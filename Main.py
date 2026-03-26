@@ -2,23 +2,52 @@ import pandas as pd
 import pulp
 import networkx as nx
 import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+from io import StringIO
+
+# ----------------------------
+# SAMPLE DATA
+# ----------------------------
+# Two-path network with node leaks only — no pipe leaks.
+#
+#   S --[cap=60]--> A --[cap=50]--> T
+#    \           (15% node leak)
+#     \--[cap=60]--> B --[cap=50]--> T
+#                 (25% node leak)
+#
+# All pipe leak_rates are 0.0 — losses only happen at junctions A and B.
+# The solver will prefer path S→A→T since A leaks less than B.
+
+EDGES_CSV = """
+u,v,capacity,leak_rate
+S,A,60,0.0
+S,B,60,0.0
+A,T,50,0.0
+B,T,50,0.0
+""".strip()
+
+# node leak_rate = fraction of arrived flow lost at that junction
+DEMANDS_CSV = """
+node,demand,leak_rate
+S,-100,0.0
+A,0,0.15
+B,0,0.25
+T,0,0.0
+""".strip()
 
 
 # ----------------------------
 # 1. LOAD DATA
 # ----------------------------
-def load_data(edge_file, demand_file=None):
-    edges_df = pd.read_csv(edge_file)
+def load_data(edges_csv, demands_csv):
+    edges_df = pd.read_csv(StringIO(edges_csv))
+    demands_df = pd.read_csv(StringIO(demands_csv))
 
     edges = list(edges_df.itertuples(index=False, name=None))
+    demands = dict(zip(demands_df.node, demands_df.demand))
+    node_leaks = dict(zip(demands_df.node, demands_df.leak_rate))
 
-    if demand_file:
-        demand_df = pd.read_csv(demand_file)
-        demands = dict(zip(demand_df.node, demand_df.demand))
-    else:
-        demands = {}
-
-    return edges, demands
+    return edges, demands, node_leaks
 
 
 # ----------------------------
@@ -26,101 +55,275 @@ def load_data(edge_file, demand_file=None):
 # ----------------------------
 def build_graph(edges):
     G = nx.DiGraph()
-    for u, v, cap in edges:
-        G.add_edge(u, v, capacity=cap)
+    for u, v, cap, leak_rate in edges:
+        G.add_edge(u, v, capacity=cap, leak_rate=leak_rate)
     return G
 
 
 # ----------------------------
-# 3. BUILD OPTIMIZATION MODEL
+# 3. IDENTIFY NODE ROLES
 # ----------------------------
-def build_model(edges, demands):
-    prob = pulp.LpProblem("Network_Flow", pulp.LpMaximize)
+def classify_nodes(edges, demands):
+    all_nodes = set([u for u, _, _, _ in edges] + [v for _, v, _, _ in edges])
+    has_outgoing = set(u for u, _, _, _ in edges)
 
-    # Variables
+    roles = {}
+    for node in all_nodes:
+        if demands.get(node, 0) < 0:
+            roles[node] = "source"
+        elif node not in has_outgoing:
+            roles[node] = "sink"
+        else:
+            roles[node] = "transit"
+    return roles
+
+
+# ----------------------------
+# 4. BUILD OPTIMISATION MODEL
+# ----------------------------
+def build_model(edges, demands, node_leaks):
+    prob = pulp.LpProblem("Network_Flow_Node_Leaks", pulp.LpMaximize)
+
     edge_vars = {
-        (u, v): pulp.LpVariable(f"{u}_{v}", lowBound=0)
-        for u, v, _ in edges
+        (u, v): pulp.LpVariable(f"flow_{u}_{v}", lowBound=0)
+        for u, v, _, _ in edges
     }
 
-    # Objective (only if source exists)
-    sources = [n for n, d in demands.items() if d < 0]
-    if sources:
-        prob += pulp.lpSum(
-            edge_vars[u, v] for (u, v) in edge_vars if u in sources
-        )
+    edge_leaks = {(u, v): lr for u, v, _, lr in edges}
+    roles = classify_nodes(edges, demands)
+
+    # Objective: maximise flow out of sources
+    sources = [n for n, r in roles.items() if r == "source"]
+    prob += pulp.lpSum(
+        edge_vars[u, v] for (u, v) in edge_vars if u in sources
+    )
 
     # Capacity constraints
-    for u, v, cap in edges:
-        prob += edge_vars[(u, v)] <= cap
+    for u, v, cap, _ in edges:
+        prob += edge_vars[(u, v)] <= cap, f"cap_{u}_{v}"
 
-    # Flow conservation
-    nodes = set([u for u, _, _ in edges] + [v for _, v, _ in edges])
+    # Flow conservation — sinks skipped, they freely absorb
+    all_nodes = set([u for u, _, _, _ in edges] + [v for _, v, _, _ in edges])
+    for node in all_nodes:
+        if roles[node] == "sink":
+            continue
 
-    for node in nodes:
-        incoming = pulp.lpSum(edge_vars[u, v] for (u, v) in edge_vars if v == node)
-        outgoing = pulp.lpSum(edge_vars[u, v] for (u, v) in edge_vars if u == node)
+        incoming_after_pipe_leaks = pulp.lpSum(
+            edge_vars[u, v] * (1 - edge_leaks.get((u, v), 0.0))
+            for (u, v) in edge_vars if v == node
+        )
+        node_loss = node_leaks.get(node, 0.0)
+        effective_incoming = incoming_after_pipe_leaks * (1 - node_loss)
 
-        prob += incoming - outgoing == demands.get(node, 0)
+        outgoing = pulp.lpSum(
+            edge_vars[u, v] for (u, v) in edge_vars if u == node
+        )
 
-    return prob, edge_vars
+        prob += effective_incoming - outgoing == demands.get(node, 0), f"conservation_{node}"
+
+    return prob, edge_vars, edge_leaks, roles
 
 
 # ----------------------------
-# 4. SOLVE
+# 5. SOLVE
 # ----------------------------
 def solve_model(prob):
-    prob.solve()
+    prob.solve(pulp.PULP_CBC_CMD(msg=0))
+    status = pulp.LpStatus[prob.status]
+    if status != "Optimal":
+        raise RuntimeError(f"Solver status: {status}. Check your network data.")
     return pulp.value(prob.objective)
 
 
 # ----------------------------
-# 5. EXTRACT RESULTS
+# 6. EXTRACT RESULTS
 # ----------------------------
 def get_flows(edge_vars):
     return {
-        (u, v): pulp.value(var)
+        (u, v): round(pulp.value(var), 4)
         for (u, v), var in edge_vars.items()
-        if pulp.value(var) > 0
     }
 
 
+def compute_node_stats(flows, edges, node_leaks):
+    edge_leaks = {(u, v): lr for u, v, _, lr in edges}
+    nodes = set([u for u, _, _, _ in edges] + [v for _, v, _, _ in edges])
+    stats = {}
+    for node in nodes:
+        arrived = sum(
+            flows.get((u, v), 0) * (1 - edge_leaks.get((u, v), 0.0))
+            for (u, v) in flows if v == node
+        )
+        lost_at_node = arrived * node_leaks.get(node, 0.0)
+        forwarded = sum(flows.get((u, v), 0) for (u, v) in flows if u == node)
+        stats[node] = {
+            "arrived":      round(arrived, 4),
+            "lost_at_node": round(lost_at_node, 4),
+            "forwarded":    round(forwarded, 4),
+        }
+    return stats
+
+
 # ----------------------------
-# 6. VISUALIZE
+# 7. PRINT RESULTS
 # ----------------------------
-def plot_graph(G, flows):
-    pos = nx.spring_layout(G)
+def print_results(obj, flows, edges, node_leaks, demands, roles):
+    edge_leaks = {(u, v): lr for u, v, _, lr in edges}
+    edge_caps  = {(u, v): cap for u, v, cap, _ in edges}
 
-    nx.draw(G, pos, with_labels=True, node_size=1500)
+    print("\n" + "=" * 60)
+    print("  NETWORK FLOW RESULTS  (node leaks only)")
+    print("=" * 60)
+    print(f"  Total flow dispatched from sources: {obj:.2f}")
+    print("=" * 60)
 
-    labels = {(u, v): f"{flows.get((u, v), 0):.1f}" for u, v in G.edges()}
-    nx.draw_networkx_edge_labels(G, pos, edge_labels=labels)
+    print("\n  EDGE FLOWS")
+    print(f"  {'Edge':<12} {'Flow':>8} {'Capacity':>10} {'Util%':>7}")
+    print("  " + "-" * 42)
+    for (u, v) in sorted(flows):
+        flow = flows[u, v]
+        cap  = edge_caps.get((u, v), 0)
+        util = (flow / cap * 100) if cap > 0 else 0
+        print(f"  {u}->{v:<8} {flow:>8.2f} {cap:>10.1f} {util:>6.1f}%")
 
+    node_stats = compute_node_stats(flows, edges, node_leaks)
+
+    print("\n  NODE SUMMARY")
+    print(f"  {'Node':<8} {'Role':<10} {'Arrived':>9} {'Node Leak':>10} {'Forwarded':>10} {'Leak%':>7}")
+    print("  " + "-" * 60)
+    for node in sorted(node_stats):
+        s  = node_stats[node]
+        nl = node_leaks.get(node, 0.0)
+        print(f"  {node:<8} {roles[node]:<10} {s['arrived']:>9.2f} "
+              f"{s['lost_at_node']:>10.2f} {s['forwarded']:>10.2f} {nl*100:>6.1f}%")
+
+    total_sent      = obj
+    total_node_loss = sum(s["lost_at_node"] for s in node_stats.values())
+    total_received  = sum(
+        s["arrived"] - s["lost_at_node"]
+        for node, s in node_stats.items()
+        if roles.get(node) == "sink"
+    )
+
+    print(f"\n  LOSS SUMMARY")
+    print(f"  {'Total dispatched:':<35} {total_sent:.2f}")
+    print(f"  {'Lost at junctions (node leaks):':<35} {total_node_loss:.2f}  "
+          f"({total_node_loss/total_sent*100:.1f}%)")
+    print(f"  {'Received at sinks:':<35} {total_received:.2f}  "
+          f"({total_received/total_sent*100:.1f}%)")
+    print("=" * 60 + "\n")
+
+
+# ----------------------------
+# 8. VISUALISE
+# ----------------------------
+def plot_graph(G, flows, edges, node_leaks, demands, roles):
+    fig, ax = plt.subplots(figsize=(11, 6))
+    ax.set_facecolor("#f8f9fa")
+    fig.patch.set_facecolor("#f8f9fa")
+
+    pos = nx.spring_layout(G, seed=42, k=2)
+
+    edge_caps = {(u, v): cap for u, v, cap, _ in edges}
+
+    # Node colours
+    colour_map = {"source": "#2ecc71", "sink": "#e74c3c", "transit": "#3498db"}
+    node_colours = []
+    for node in G.nodes():
+        if node_leaks.get(node, 0.0) > 0 and roles.get(node) == "transit":
+            node_colours.append("#f39c12")   # leaky transit: orange
+        else:
+            node_colours.append(colour_map.get(roles.get(node, "transit"), "#3498db"))
+
+    # Edge colours / widths — no pipe leaks so just utilisation
+    edge_colours, edge_widths = [], []
+    for u, v in G.edges():
+        flow = flows.get((u, v), 0)
+        cap  = edge_caps.get((u, v), 1)
+        util = flow / cap if cap > 0 else 0
+        if util > 0.8:
+            edge_colours.append("#c0392b")
+        elif util > 0:
+            edge_colours.append("#2980b9")
+        else:
+            edge_colours.append("#bdc3c7")
+        edge_widths.append(1 + 4 * util)
+
+    nx.draw_networkx_nodes(G, pos, node_color=node_colours, node_size=1800, ax=ax, alpha=0.95)
+    nx.draw_networkx_labels(G, pos, font_size=11, font_weight="bold", font_color="white", ax=ax)
+    nx.draw_networkx_edges(
+        G, pos,
+        edge_color=edge_colours, width=edge_widths,
+        arrows=True, arrowsize=20,
+        connectionstyle="arc3,rad=0.1", ax=ax
+    )
+
+    # Edge labels: flow / capacity only (no pipe leaks to show)
+    edge_labels = {
+        (u, v): f"{flows.get((u,v),0):.1f}/{edge_caps.get((u,v),'?')}"
+        for u, v in G.edges()
+    }
+    nx.draw_networkx_edge_labels(
+        G, pos, edge_labels=edge_labels, font_size=9,
+        bbox=dict(boxstyle="round,pad=0.2", fc="white", alpha=0.8), ax=ax
+    )
+
+    # Node leak annotations
+    for node, nl in node_leaks.items():
+        if nl > 0 and node in pos:
+            x, y = pos[node]
+            ax.annotate(
+                f"node leak\n{nl*100:.0f}%",
+                xy=(x, y), xytext=(x + 0.13, y + 0.13),
+                fontsize=8, color="#e67e22", ha="center",
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", alpha=0.7)
+            )
+
+    legend_handles = [
+        mpatches.Patch(color="#2ecc71", label="Source"),
+        mpatches.Patch(color="#e74c3c", label="Sink"),
+        mpatches.Patch(color="#f39c12", label="Leaky transit node"),
+        mpatches.Patch(color="#3498db", label="Clean transit node"),
+        mpatches.Patch(color="#c0392b", label="Pipe >80% utilised"),
+        mpatches.Patch(color="#2980b9", label="Flowing pipe"),
+        mpatches.Patch(color="#bdc3c7", label="Idle pipe"),
+    ]
+    ax.legend(handles=legend_handles, loc="upper left", fontsize=8, framealpha=0.9)
+    ax.set_title(
+        "Network Flow — Node Leaks Only\n"
+        "Edge labels: flow / capacity  |  node leak % shown in orange",
+        fontsize=13, pad=15
+    )
+    plt.tight_layout()
     plt.show()
 
 
 # ----------------------------
-# 7. MAIN PIPELINE
+# 9. MAIN PIPELINE
 # ----------------------------
-def run(edge_file, demand_file=None):
-    edges, demands = load_data(edge_file, demand_file)
+def run():
+    print("Loading data...")
+    edges, demands, node_leaks = load_data(EDGES_CSV, DEMANDS_CSV)
 
+    print("Building graph...")
     G = build_graph(edges)
 
-    prob, edge_vars = build_model(edges, demands)
+    print("Classifying nodes...")
+    roles = classify_nodes(edges, demands)
+    print("  " + ", ".join(f"{n}: {r}" for n, r in sorted(roles.items())))
 
+    print("Building optimisation model...")
+    prob, edge_vars, edge_leaks, roles = build_model(edges, demands, node_leaks)
+
+    print("Solving...")
     obj = solve_model(prob)
 
     flows = get_flows(edge_vars)
+    print_results(obj, flows, edges, node_leaks, demands, roles)
 
-    print("Objective:", obj)
-    for (u, v), f in flows.items():
-        print(f"{u} -> {v}: {f}")
-
-    plot_graph(G, flows)
+    print("Plotting...")
+    plot_graph(G, flows, edges, node_leaks, demands, roles)
 
 
-# ----------------------------
-# RUN
-# ----------------------------
-run("edges.csv", "demands.csv")
+if __name__ == "__main__":
+    run()
