@@ -1,0 +1,63 @@
+{
+  "balanced": true,
+  "n_samples": 120,
+  "n_nodes": 8,
+  "n_classes": 9,
+  "class_counts": [
+    14,
+    14,
+    14,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+  ],
+  "labeling": "y=0 no_leak; y=i+1 leak_at_node_i (node ids are 0..N-1)",
+  "generator": "toy_graph_distance_decay_v1",
+  "gen_params": {
+    "P0": 60.0,
+    "alpha": 1.2,
+    "sigma_global": 0.8,
+    "A_min": 0.8,
+    "A_max": 3.0,
+    "ell": 2.0,
+    "sigma_p": 0.35,
+    "sigma_q": 0.25,
+    "q0": 2.0
+  },
+  "sensor_config": {
+    "source": 0,
+    "p_nodes": [
+      2,
+      1,
+      6
+    ],
+    "q_edges": [
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "weight": null
+  },
+  "columns": [
+    "y",
+    "p_n2",
+    "p_n1",
+    "p_n6",
+    "q_e0_3",
+    "q_e3_6"
+  ],
+  "seed": 21,
+  "splits": {
+    "train": 120,
+    "val": 40,
+    "test": 40
+  }
+}
