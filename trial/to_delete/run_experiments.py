@@ -15,7 +15,7 @@ import json
 
 sys.path.insert(0, str(Path(__file__).parent / "leak-detection" / "src"))
 
-from integrated_example import run_integrated_example
+from trial.to_delete.integrated_example import run_integrated_example
 
 
 def main():

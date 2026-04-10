@@ -21,7 +21,7 @@ import matplotlib.patches as mpatches
 
 # Import the shared network generator
 sys.path.insert(0, str(Path(__file__).parent / "leak-detection" / "src"))
-from network_generator import NetworkParams, generate_random_network
+from trial.to_delete.network_generator import NetworkParams, generate_random_network
 
 
 # ----------------------------

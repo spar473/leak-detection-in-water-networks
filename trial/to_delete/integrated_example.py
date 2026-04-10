@@ -77,7 +77,7 @@ def run_integrated_example(
     # ==================================================================
     print(f"\n[2/4] Running forward model...")
     
-    from Main_v2 import (
+    from trial.to_delete.Main_v2 import (
         load_data_from_network, build_graph, classify_nodes,
         build_model, solve_model, get_flows, compute_node_stats
     )
