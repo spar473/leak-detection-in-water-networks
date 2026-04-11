@@ -18,9 +18,10 @@
 8. [Validation & Tests](#validation--tests)
 9. [Known Issues & Limitations](#known-issues--limitations)
 10. [Usage Guide](#usage-guide)
-11. [API Reference](#api-reference)
-12. [Directory Structure](#directory-structure)
-13. [Next Steps: Phase 2](#next-steps-phase-2)
+11. [Running the Forward Model](#running-the-forward-model)
+12. [API Reference](#api-reference)
+13. [Directory Structure](#directory-structure)
+14. [Next Steps: Phase 2](#next-steps-phase-2)
 
 ---
 
@@ -847,6 +848,424 @@ for i in range(10):
     leaks = leak_gen.generate(seed=42 + i)
     print(f"Scenario {i}: {np.nonzero(leaks)[0]} (count: {np.count_nonzero(leaks)})")
 ```
+
+---
+
+## Running the Forward Model
+
+### Quick Start (2 Minutes)
+
+**Goal**: Run water network simulation and visualize results with plots
+
+**What You Get**:
+- ✅ Network topology plot (nodes + edges)
+- ✅ Pressure head measurements
+- ✅ Flow directions and magnitudes
+- ✅ Leak location heatmap (optional)
+- ✅ Terminal convergence statistics
+
+#### Fastest Way to Start
+
+```bash
+cd /Users/kevinnn.park/Documents/P4P
+
+# Generate a test network (one-time)
+python network_generator.py --type ring --nodes 10 --seed 42
+
+# Run forward model with plots
+python run_forward_model.py \
+  --network data/networks_generated/network_n10_e10_42.json \
+  --plot
+
+# View the plots
+open plots/
+```
+
+**Total time: ~5 seconds** ⏱️
+
+### 3 Steps Explained
+
+| Step | What To Do | Command |
+|------|-----------|---------|
+| 1 | Generate network | `python network_generator.py --type ring --nodes 10 --seed 42` |
+| 2 | Run simulation | `python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json --plot` |
+| 3 | View results | `open plots/` (or `ls plots/`) |
+
+### File Locations
+
+```
+Generated Networks:
+  └─ data/networks_generated/network_n*.json
+
+Visualization Plots:
+  └─ plots/
+     ├─ network_n*_topology.png
+     ├─ network_n*_heads.png
+     └─ network_n*_leaks.png
+
+Main Script:
+  └─ run_forward_model.py
+```
+
+### Understanding the Plots
+
+**Topology Plot**: Network diagram
+- **Blue nodes**: Junctions (color = pressure level)
+- **Green edges**: Positive flow
+- **Red edges**: Negative flow
+
+**Heads Plot**: Pressure bar chart
+- **X-axis**: Node numbers
+- **Y-axis**: Pressure in meters
+
+**Leaks Plot** (if leaks injected): Leak visualization
+- **Bar chart**: Leak location and magnitude
+
+---
+
+### Complete Step-by-Step Guide
+
+#### Step 1: Generate Networks (Optional, use existing if preferred)
+
+Generate diverse networks for testing:
+
+```bash
+cd /Users/kevinnn.park/Documents/P4P
+
+# Ring network (simple loop)
+python network_generator.py --type ring --nodes 10 --seed 42
+
+# Random network (sparse/dense)
+python network_generator.py --type random --nodes 15 --edges 0.25 --seed 100
+
+# Grid network (urban layout)
+python network_generator.py --type grid --rows 4 --cols 4 --seed 200
+
+# Scale-free network (hub-and-spoke)
+python network_generator.py --type scale-free --nodes 12 --seed 300
+```
+
+**Output Location**: `data/networks_generated/` (automatically created)
+
+**Generated Network Files**: `network_n<nodes>_e<edges>_<seed>.json`
+
+#### Step 2: Run Forward Model on a Single Network
+
+##### 2a. Run with a Generated Network (WITH PLOTS)
+
+```bash
+python run_forward_model.py \
+  --network data/networks_generated/network_n10_e10_42.json \
+  --plot
+```
+
+**Output**:
+- Terminal: Detailed convergence info, solver stats
+- Files: 3 PNG plots in `./plots/`:
+  - `network_n10_e10_42_topology.png` - Network graph with heads colored
+  - `network_n10_e10_42_heads.png` - Head values at all nodes
+  - `network_n10_e10_42_leaks.png` - (if leaks present)
+
+##### 2b. Run with an Existing Network (Backward Compatible)
+
+```bash
+# Old P4P networks still work
+python run_forward_model.py --network trial/networks/graph10.json --plot
+
+python run_forward_model.py --network trial/networks/graph20.json --plot
+```
+
+##### 2c. Run WITHOUT Plots (Terminal Only)
+
+```bash
+python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json
+```
+
+#### Step 3: Run with Custom Demands
+
+Override the default demands (useful for sensitivity testing):
+
+```bash
+# 0.1 m³/s demand at each node
+python run_forward_model.py \
+  --network data/networks_generated/network_n10_e10_42.json \
+  --demands 0.1 \
+  --plot
+```
+
+#### Step 4: Run with Leak Scenarios
+
+Inject leaks at specific nodes (for Phase 2 inverse model testing):
+
+```bash
+# Leaks at nodes 2 and 5
+python run_forward_model.py \
+  --network data/networks_generated/network_n10_e10_42.json \
+  --leak-nodes 2,5 \
+  --leak-rates 0.01,0.01 \
+  --plot
+```
+
+**Output**: Additional plot showing leak magnitudes
+
+#### Step 5: Batch Run All Networks in a Directory
+
+Run forward model on all generated networks at once:
+
+```bash
+# Run all networks in data/networks_generated/
+python run_forward_model.py \
+  --batch data/networks_generated/ \
+  --plot
+
+# Run only first 10 networks
+python run_forward_model.py \
+  --batch data/networks_generated/ \
+  --max-networks 10 \
+  --plot
+
+# Suppress verbose output
+python run_forward_model.py \
+  --batch data/networks_generated/ \
+  --quiet
+```
+
+**Output**: Summary statistics + plots for all networks
+
+---
+
+### Full Command Reference
+
+#### Single Network Commands
+
+```bash
+# Basic run
+python run_forward_model.py --network <path_to_json>
+
+# With plots
+python run_forward_model.py --network <path_to_json> --plot
+
+# With custom demands
+python run_forward_model.py --network <path_to_json> --demands 0.05
+
+# With leaks
+python run_forward_model.py \
+  --network <path_to_json> \
+  --leak-nodes <node1,node2,...> \
+  --leak-rates <rate1,rate2,...>
+
+# Everything combined
+python run_forward_model.py \
+  --network <path_to_json> \
+  --demands 0.1 \
+  --leak-nodes 1,3,5 \
+  --leak-rates 0.01,0.02,0.015 \
+  --plot \
+  --output-dir ./my_plots
+```
+
+#### Batch Commands
+
+```bash
+# Run all networks in directory
+python run_forward_model.py --batch <directory_path>
+
+# Limit to N networks
+python run_forward_model.py --batch <directory_path> --max-networks 20
+
+# Silent mode
+python run_forward_model.py --batch <directory_path> --quiet
+
+# Custom output directory
+python run_forward_model.py --batch <directory_path> --output-dir ./results
+```
+
+### What the Forward Model Does (Step by Step)
+
+When you run a command, here's what happens:
+
+```
+[1] Loading network...
+    ✓ Loaded: N nodes, E edges
+    Demands: sum = 0.000... m³/s (balanced)
+
+[2] Solving hydraulic equations...
+    ✓ Converged: True (or False if no solution)
+    Iterations: 1 (or more if harder problem)
+    Residual: 9.2e-30 m (how close to solution)
+    Heads: min=0.000m, max=0.050m, mean=0.025m
+    Flows: min=-0.050, max=0.050 m³/s
+
+[3] Computing sensitivity matrix...
+    ✓ A matrix shape: (N, N) - ready for Phase 2!
+    Frobenius norm: 0.608
+    
+[4] Creating visualizations...
+    ✓ Plots saved to: ./plots
+```
+
+### Visualization Guide
+
+#### 1. Network Topology Plot
+- **Nodes**: Blue circles (color intensity = pressure/head)
+- **Edges**: Green=positive flow, Red=negative flow, thickness=flow magnitude
+- **Title**: Network name and origin
+
+#### 2. Heads at All Nodes
+- **X-axis**: Node indices (N0, N1, N2, ...)
+- **Y-axis**: Pressure head (meters)
+- **Use**: See pressure distribution, identify low-pressure zones
+
+#### 3. Leaks Plot
+- **Left panel**: True leak locations and magnitudes
+- **Right panel**: (Phase 2) Predicted leaks from inverse solver
+- **Y-axis**: Leak rate (m³/s)
+
+### Common Tasks
+
+#### Run on OLD networks (backward compatible)
+```bash
+python run_forward_model.py --network trial/networks/graph10.json --plot
+```
+
+#### Run with custom demands
+```bash
+python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json --demands 0.1 --plot
+```
+
+#### Inject leak scenarios (for Phase 2)
+```bash
+python run_forward_model.py \
+  --network data/networks_generated/network_n10_e10_42.json \
+  --leak-nodes 2,5,7 \
+  --leak-rates 0.01,0.015,0.008 \
+  --plot
+```
+
+#### Run multiple networks at once
+```bash
+python run_forward_model.py --batch data/networks_generated/ --plot
+```
+
+#### No plots (terminal only)
+```bash
+python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json
+```
+
+### Available Network Types
+
+```bash
+# Ring (simple loop)
+python network_generator.py --type ring --nodes 15 --seed 42
+
+# Random (Erdős-Rényi)
+python network_generator.py --type random --nodes 20 --edges 0.25 --seed 100
+
+# Grid (urban layout)
+python network_generator.py --type grid --rows 5 --cols 5 --seed 150
+
+# Scale-Free (hub-and-spoke)
+python network_generator.py --type scale-free --nodes 25 --seed 200
+```
+
+### Terminal Output Example
+
+```
+=====================================================================
+Running Forward Model
+=====================================================================
+
+[1] Loading network: network_n10_e10_42.json
+  ✓ Loaded: 10 nodes, 10 edges
+  Demands: sum = 0.000000e+00 m³/s
+
+[2] Solving hydraulic equations...
+  ✓ Converged: True
+  Iterations: 1
+  Residual: 0.00e+00 m
+  Heads: min=0.000m, max=0.050m, mean=0.025m
+  Flows: min=-0.050, max=0.050 m³/s
+
+[3] Computing sensitivity matrix...
+  ✓ A matrix shape: (10, 10)
+  Frobenius norm: 0.608
+
+[4] Creating visualizations...
+  ✓ Saved plot: plots/network_n10_e10_42_topology.png
+  ✓ Saved plot: plots/network_n10_e10_42_heads.png
+  ✓ Plots saved to: plots
+
+=====================================================================
+                    Forward Model Results
+=====================================================================
+
+Network:
+  Nodes: 10
+  Edges: 10
+  Demands: sum = 0.000000 m³/s
+
+Solver Result:
+  Converged: True
+  Iterations: 1
+  Residual: 0.00e+00 m
+  Heads: min=0.000m, max=0.050m, mean=0.025m
+  Flows: min=-0.050, max=0.050, total=-0.000 m³/s
+=====================================================================
+```
+
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| `No such file or directory: network.json` | Run `python network_generator.py` first to create networks |
+| `Module not found: 'core.network'` | Must run from `/Users/kevinnn.park/Documents/P4P/` |
+| `Plots not saving` | Check `plots/` directory exists: `mkdir plots` |
+| `Solver didn't converge` | Try simpler network or lower tolerance |
+| `ImportError` issues | Already fixed in latest code |
+
+### Command Cheat Sheet
+
+```bash
+# Single network, no plots
+python run_forward_model.py --network <path>
+
+# Single network, with plots
+python run_forward_model.py --network <path> --plot
+
+# With custom demands (m³/s per node)
+python run_forward_model.py --network <path> --demands 0.1 --plot
+
+# With leaks
+python run_forward_model.py --network <path> \
+  --leak-nodes 1,3,5 \
+  --leak-rates 0.01,0.02,0.015
+
+# Old networks (backward compatible)
+python run_forward_model.py --network trial/networks/graph10.json --plot
+
+# Batch on all networks
+python run_forward_model.py --batch data/networks_generated/ --plot
+
+# Batch limited to N networks
+python run_forward_model.py --batch data/networks_generated/ --max-networks 10
+
+# Silent mode
+python run_forward_model.py --batch data/networks_generated/ --quiet
+
+# Custom output directory
+python run_forward_model.py --network <path> --plot --output-dir ./my_results
+```
+
+### Production Status
+
+✅ **Forward model works with new generated networks**  
+✅ **Backward compatible with old P4P networks**  
+✅ **Full matplotlib visualization support**  
+✅ **Batch processing available**  
+✅ **Leak injection for Phase 2**  
+✅ **Sensitivity matrices ready for inverse modeling**  
+
+**Status**: Ready for Phase 2 LASSO/Ridge inverse solvers 🚀
 
 ---
 

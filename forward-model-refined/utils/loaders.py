@@ -9,7 +9,9 @@ from core.network import WaterNetwork
 
 def load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0):
     """
-    Load network from JSON file (networkx-style in P4P format).
+    Load network from JSON file (networkx-style in P4P or generator format).
+    
+    Supports both old P4P format and new generator format.
     
     Args:
         json_path (str): Path to JSON network file
@@ -22,39 +24,78 @@ def load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0):
     with open(json_path, 'r') as f:
         data = json.load(f)
     
-    nodes = np.array(data['nodes'])
+    # Determine format and extract nodes
+    if 'nodes' in data and isinstance(data['nodes'], list):
+        # New generator format: list of dicts with 'id' key
+        if len(data['nodes']) > 0 and isinstance(data['nodes'][0], dict):
+            nodes = np.array([node['id'] for node in data['nodes']], dtype=int)
+            # Extract demands if available
+            if 'demand' in data['nodes'][0]:
+                demands = np.array([node.get('demand', 0.0) for node in data['nodes']], dtype=float)
+            else:
+                demands = None
+        else:
+            # Old format: list of node IDs
+            nodes = np.array(data['nodes'], dtype=int)
+            demands = None
+    else:
+        nodes = np.array(data.get('nodes', []), dtype=int)
+        demands = None
     
-    # Extract edges: list of [src, tgt, {attr}]
-    edges_raw = data['edges']
+    # Extract edges with parameters
+    edges_raw = data.get('edges', [])
     edges = []
     lengths = []
+    diameters = []
+    roughnesses = []
     
     for edge_data in edges_raw:
-        if len(edge_data) == 3:
-            src, tgt, attrs = edge_data
+        if isinstance(edge_data, dict):
+            # New generator format: dict with source, target, length, diameter, roughness
+            src = edge_data['source']
+            tgt = edge_data['target']
+            length = edge_data.get('length', 1000.0)
+            diameter = edge_data.get('diameter', diameter_mm)
+            rough = edge_data.get('roughness', roughness)
+            
             edges.append([src, tgt])
-            # Use capacity as proxy for length if available
-            if 'capacity' in attrs:
-                lengths.append(attrs['capacity'] * 10)  # Heuristic scaling
+            lengths.append(length)
+            diameters.append(diameter)
+            roughnesses.append(rough)
+        elif isinstance(edge_data, (list, tuple)):
+            # Old format: [src, tgt] or [src, tgt, {attrs}]
+            if len(edge_data) >= 3 and isinstance(edge_data[2], dict):
+                src, tgt, attrs = edge_data[0], edge_data[1], edge_data[2]
+                edges.append([src, tgt])
+                if 'capacity' in attrs:
+                    lengths.append(attrs['capacity'] * 10)
+                else:
+                    lengths.append(1000.0)
             else:
+                src, tgt = edge_data[0], edge_data[1]
+                edges.append([src, tgt])
                 lengths.append(1000.0)
-        else:
-            src, tgt = edge_data[:2]
-            edges.append([src, tgt])
-            lengths.append(1000.0)
+            diameters.append(diameter_mm)
+            roughnesses.append(roughness)
     
     edges = np.array(edges, dtype=int)
     lengths = np.array(lengths, dtype=float)
+    diameters = np.array(diameters, dtype=float)
+    roughnesses = np.array(roughnesses, dtype=float)
     
-    # Create demands - assume uniform 0.01 m³/s at each node
-    # (will be overridden by specific scenarios)
-    num_nodes = len(nodes)
-    demands = np.ones(num_nodes) * 0.01
+    # Use demands from metadata if not extracted from nodes
+    if demands is None:
+        if 'metadata' in data and 'demands' in data['metadata']:
+            demands = np.array(data['metadata']['demands'], dtype=float)
+        else:
+            # Default: uniform demands
+            num_nodes = len(nodes)
+            demands = np.ones(num_nodes) * 0.01
     
     # Create pipe parameters
     params = {
-        'roughness': np.ones(len(edges)) * roughness,
-        'diameter': np.ones(len(edges)) * diameter_mm,
+        'roughness': roughnesses,
+        'diameter': diameters,
         'length': lengths,
     }
     
