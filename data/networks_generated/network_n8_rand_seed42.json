@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "demand": -0.35000000000000003
+    },
+    {
+      "id": 1,
+      "demand": 0.05
+    },
+    {
+      "id": 2,
+      "demand": 0.05
+    },
+    {
+      "id": 3,
+      "demand": 0.05
+    },
+    {
+      "id": 4,
+      "demand": 0.05
+    },
+    {
+      "id": 5,
+      "demand": 0.05
+    },
+    {
+      "id": 6,
+      "demand": 0.05
+    },
+    {
+      "id": 7,
+      "demand": 0.05
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 2,
+      "length": 949.816047538945,
+      "diameter": 295.0714306409916,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 3,
+      "length": 1092.797576724562,
+      "diameter": 259.86584841970364,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 4,
+      "length": 862.4074561769746,
+      "diameter": 215.59945203362025,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 2,
+      "length": 823.2334448672798,
+      "diameter": 286.6176145774935,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 4,
+      "length": 1040.4460046972836,
+      "diameter": 270.8072577796046,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "length": 808.233797718321,
+      "diameter": 296.9909852161994,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 7,
+      "length": 1132.9770563201687,
+      "diameter": 221.23391106782762,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 3,
+      "length": 872.7299868828402,
+      "diameter": 218.34045098534338,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "length": 921.696897183815,
+      "diameter": 252.4756431632238,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 5,
+      "length": 972.7780074568464,
+      "diameter": 229.1229140198042,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "length": 1044.7411578889519,
+      "diameter": 213.94938606520418,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 7,
+      "length": 916.8578594140872,
+      "diameter": 236.63618432936917,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "length": 982.4279936868144,
+      "diameter": 278.51759613930136,
+      "roughness": 130.0
+    }
+  ],
+  "directed": false,
+  "num_nodes": 8,
+  "num_edges": 13,
+  "metadata": {
+    "generated": true,
+    "demands": [
+      -0.35000000000000003,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ]
+  }
+}

@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 from typing import Dict, Tuple, Optional, List
 import sys
+import pandas as pd
 
 
 class ScenarioLoader:
@@ -50,13 +51,8 @@ class ScenarioLoader:
             csv_path = self.data_dir / f"{split}.csv"
             if not csv_path.exists():
                 raise FileNotFoundError(f"Missing {csv_path}")
-            
-            data = np.genfromtxt(csv_path, delimiter=',', skip_header=1)
-            
-            # Assuming: [demand_0, ..., demand_n, leak_0, ..., leak_n]
-            n = data.shape[1] // 2
-            demands = data[:, :n]
-            leaks = data[:, n:]
+
+            demands, leaks = self._load_demands_and_leaks(csv_path)
             
             splits[split] = (demands, leaks)
         
@@ -75,13 +71,49 @@ class ScenarioLoader:
         csv_path = self.data_dir / f"{split}.csv"
         if not csv_path.exists():
             raise FileNotFoundError(f"Missing {csv_path}")
-        
+
+        return self._load_demands_and_leaks(csv_path)
+
+    @staticmethod
+    def _extract_index(col_name: str) -> int:
+        """Extract numeric suffix from columns like demand_3 or leak_12."""
+        try:
+            return int(col_name.split('_')[-1])
+        except (ValueError, IndexError):
+            return -1
+
+    def _load_demands_and_leaks(self, csv_path: Path) -> Tuple[np.ndarray, np.ndarray]:
+        """
+        Load demand/leak arrays from scenario CSV.
+
+        Supports both:
+        - Basic format: [demand_*, leak_*]
+        - Extended format: [demand_*, leak_*, head_*, head_noisy_*]
+        """
+        df = pd.read_csv(csv_path)
+
+        demand_cols = sorted(
+            [c for c in df.columns if c.startswith('demand_')],
+            key=self._extract_index,
+        )
+        leak_cols = sorted(
+            [c for c in df.columns if c.startswith('leak_')],
+            key=self._extract_index,
+        )
+
+        if demand_cols and leak_cols:
+            demands = df[demand_cols].to_numpy(dtype=float)
+            leaks = df[leak_cols].to_numpy(dtype=float)
+            return demands, leaks
+
+        # Fallback for legacy no-header/compact datasets
         data = np.genfromtxt(csv_path, delimiter=',', skip_header=1)
-        
+        if data.ndim == 1:
+            data = data.reshape(1, -1)
+
         n = data.shape[1] // 2
         demands = data[:, :n]
-        leaks = data[:, n:]
-        
+        leaks = data[:, n: 2 * n]
         return demands, leaks
 
 

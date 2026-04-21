@@ -321,7 +321,9 @@ class NetworkExporter:
         nodes_list = []
         for node in sorted(G.nodes()):
             node_data = {'id': node}
-            if 'demand' in G.nodes[node]:
+            if demands is not None and node < len(demands):
+                node_data['demand'] = float(demands[node])
+            elif 'demand' in G.nodes[node]:
                 node_data['demand'] = float(G.nodes[node]['demand'])
             nodes_list.append(node_data)
         

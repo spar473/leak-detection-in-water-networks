@@ -3,12 +3,13 @@ LASSO solver for leak localization.
 
 Formulation: min ||A @ x - y||^2 + lambda * ||x||_1
 
-Uses sklearn.linear_model.LassoCV for automatic lambda selection.
+Uses sensor-wise cross-validation for automatic lambda selection.
 """
 
 import numpy as np
 from typing import Dict, Optional, Tuple, List
-from sklearn.linear_model import LassoCV, lasso_path
+from sklearn.linear_model import Lasso
+from sklearn.exceptions import ConvergenceWarning
 import warnings
 
 from .base import InverseSolver
@@ -30,6 +31,8 @@ class LassoSolver(InverseSolver):
         self,
         lambda_range: Tuple[float, float] = (1e-4, 1e-1),
         cv_folds: int = 5,
+        n_lambdas: int = 25,
+        non_negative: bool = True,
         verbose: int = 1,
         name: str = "LASSO"
     ):
@@ -39,18 +42,70 @@ class LassoSolver(InverseSolver):
         Args:
             lambda_range: (lambda_min, lambda_max) for grid search
             cv_folds: Number of CV folds for lambda selection
+            n_lambdas: Number of lambda values to evaluate on a log grid
+            non_negative: Clip predicted leaks to be >= 0
             verbose: Verbosity (0=quiet, 1=info, 2=debug)
             name: Solver name
         """
         super().__init__(name=name)
         self.lambda_range = lambda_range
         self.cv_folds = cv_folds
+        self.n_lambdas = n_lambdas
+        self.non_negative = non_negative
         self.verbose = verbose
         
-        self.lasso_model = None
         self.lambda_ = None
-        self.lambda_range_tested = None
+        self.lambdas_tested = None
         self.cv_scores = None
+
+    @staticmethod
+    def _kfold_indices(n_items: int, n_folds: int, rng: np.random.RandomState):
+        """Create deterministic shuffled folds of row indices."""
+        n_folds = max(2, min(n_folds, n_items))
+        perm = rng.permutation(n_items)
+        return np.array_split(perm, n_folds)
+
+    def _cv_score_lambda(self, A: np.ndarray, y_train: np.ndarray, lambda_: float) -> float:
+        """
+        Row-wise CV over sensor equations.
+
+        For each scenario and fold, fit on a subset of sensor rows and
+        evaluate reconstruction MSE on held-out sensor rows.
+        """
+        num_sensors = A.shape[0]
+        rng = np.random.RandomState(0)
+        folds = self._kfold_indices(num_sensors, self.cv_folds, rng)
+
+        fold_errors: List[float] = []
+        all_idx = np.arange(num_sensors)
+
+        for y_scenario in y_train:
+            for val_idx in folds:
+                if len(val_idx) == 0:
+                    continue
+
+                train_idx = np.setdiff1d(all_idx, val_idx, assume_unique=False)
+                if len(train_idx) == 0:
+                    continue
+
+                model = Lasso(
+                    alpha=lambda_,
+                    fit_intercept=False,
+                    max_iter=50000,
+                )
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", category=ConvergenceWarning)
+                    model.fit(A[train_idx, :], y_scenario[train_idx])
+                x_hat = model.coef_
+
+                if self.non_negative:
+                    x_hat = np.clip(x_hat, 0.0, None)
+
+                y_val_pred = A[val_idx, :] @ x_hat
+                mse = float(np.mean((y_scenario[val_idx] - y_val_pred) ** 2))
+                fold_errors.append(mse)
+
+        return float(np.mean(fold_errors)) if fold_errors else float("inf")
     
     def fit(
         self,
@@ -74,70 +129,39 @@ class LassoSolver(InverseSolver):
         
         # Handle single scenario
         if y_train.ndim == 1:
-            y_train = y_train.reshape(-1, 1)
+            y_train = y_train.reshape(1, -1)
         
-        # Transpose to (n_samples, n_features)
         num_nodes = A.shape[1]
         num_scenarios = y_train.shape[0]
         
         # Generate lambda sequence (log scale)
-        n_lambdas = 30
         lambda_min, lambda_max = self.lambda_range
-        lambdas = np.logspace(np.log10(lambda_min), np.log10(lambda_max), n_lambdas)
+        lambdas = np.logspace(np.log10(lambda_min), np.log10(lambda_max), self.n_lambdas)
         
         if self.verbose >= 1:
             print(f"[LASSO] Fitting with {num_scenarios} scenarios, "
                   f"{num_nodes} nodes")
             print(f"[LASSO] Lambda range: [{lambda_min:.2e}, {lambda_max:.2e}]")
-        
-        # Fit LASSO with cross-validation
-        # Note: sklearn's Lasso expects (n_samples, n_features) = (scenarios, nodes)
-        # But we have A: (sensors, nodes), y_train: (scenarios, sensors)
-        # We need to solve: A^T @ A @ x ≈ A^T @ y per scenario
-        # Or equivalently: minimize ||y - A @ x||^2 + lambda ||x||_1 for each scenario
-        
-        # Use LassoCV to find best lambda on training set
-        lasso_cv = LassoCV(
-            Cs=1.0 / lambdas,  # sklearn uses 1/(2*lambda)
-            cv=self.cv_folds,
-            fit_intercept=False,
-            tol=1e-4,
-            max_iter=10000,
-            verbose=self.verbose - 1 if self.verbose > 1 else 0,
-            n_jobs=-1  # Parallel CV
-        )
-        
-        # Transpose data for sklearn: (n_samples, n_features)
-        # We have num_scenarios scenarios, each with sensors x nodes problem
-        # Stack all scenarios: (num_scenarios * num_nodes, ?) doesn't make sense
-        
-        # Better approach: For each scenario independently, or use warm start
-        # Actually, we can solve: min ||A^T(y - Ax)||^2 + lambda||x||_1
-        # Or iteratively for multiple scenarios
-        
-        # Simplified: Fit on concatenated data (all scenarios as separate samples)
-        # Concatenate y_train measurements as pseudo-samples
-        # y_train shape: (num_scenarios, num_sensors)
-        # We want to solve for each: min ||y_scenario - A @ x||^2 + lambda ||x||_1
-        
-        # Create pseudo-samples: repeat A for each scenario
-        # A_stack: (num_scenarios * num_sensors, num_nodes)
-        # y_stack: (num_scenarios * num_sensors,)
-        A_stack = np.tile(A, (num_scenarios, 1))  # (num_scenarios * num_sensors, num_nodes)
-        y_stack = y_train.T.flatten()  # (num_scenarios * num_sensors,)
-        
-        lasso_cv.fit(A_stack, y_stack)
-        
-        self.lasso_model = lasso_cv
-        self.lambda_ = 1.0 / (2 * lasso_cv.alpha_)  # Convert back to our lambda convention
+
+        cv_scores: List[float] = []
+        for lam in lambdas:
+            score = self._cv_score_lambda(A, y_train, lam)
+            cv_scores.append(score)
+
+        best_idx = int(np.argmin(cv_scores))
+        self.lambda_ = float(lambdas[best_idx])
+        self.lambdas_tested = lambdas
+        self.cv_scores = cv_scores
         self.is_fitted = True
         
         self.fit_info = {
             "lambda_selected": self.lambda_,
             "cv_folds": self.cv_folds,
             "lambda_range": self.lambda_range,
+            "n_lambdas": self.n_lambdas,
             "num_scenarios_trained": num_scenarios,
             "num_nodes": num_nodes,
+            "cv_scores": cv_scores,
         }
         
         if self.verbose >= 1:
@@ -175,25 +199,21 @@ class LassoSolver(InverseSolver):
         
         for scenario_idx in range(num_scenarios):
             y_scenario = y[scenario_idx]
-            
-            # Use fitted model to predict
-            # Create pseudo-sample of shape (num_sensors, num_nodes) -> interpret as features
-            # Actually, we need to solve: min ||A @ x - y||^2 + lambda ||x||_1
-            
-            # Use sklearn's Lasso.coef_ directly
-            # The fitted model has learned coefficients, but we need to apply it correctly
-            
-            # Simpler approach: use LassoCV's predict doesn't work here
-            # Instead, manually use the fitted coefficients as initialization
-            # or re-fit a fresh Lasso with selected lambda
-            
-            from sklearn.linear_model import Lasso
-            lasso_fixed = Lasso(alpha=1.0 / (2 * self.lasso_model.alpha_), 
-                               fit_intercept=False, max_iter=10000)
-            # Treat y as target, A as design matrix
-            lasso_fixed.fit(A.T, y_scenario)  # A^T: (num_nodes, num_sensors), y: (num_sensors,)
-            
-            x_solutions[scenario_idx] = lasso_fixed.coef_
+
+            lasso_fixed = Lasso(
+                alpha=self.lambda_,
+                fit_intercept=False,
+                max_iter=50000,
+            )
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", category=ConvergenceWarning)
+                lasso_fixed.fit(A, y_scenario)
+            x_hat = lasso_fixed.coef_
+
+            if self.non_negative:
+                x_hat = np.clip(x_hat, 0.0, None)
+
+            x_solutions[scenario_idx] = x_hat
         
         if single_scenario:
             return x_solutions[0]
@@ -212,8 +232,6 @@ class LassoSolver(InverseSolver):
         Returns:
             Leak vector x
         """
-        from sklearn.linear_model import Lasso
-        
         single_scenario = y.ndim == 1
         if single_scenario:
             y = y.reshape(1, -1)
@@ -224,9 +242,14 @@ class LassoSolver(InverseSolver):
         
         for scenario_idx in range(num_scenarios):
             y_scenario = y[scenario_idx]
-            lasso = Lasso(alpha=1.0 / (2 * lambda_), fit_intercept=False, max_iter=10000)
-            lasso.fit(A.T, y_scenario)
-            x_solutions[scenario_idx] = lasso.coef_
+            lasso = Lasso(alpha=lambda_, fit_intercept=False, max_iter=50000)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", category=ConvergenceWarning)
+                lasso.fit(A, y_scenario)
+            x_hat = lasso.coef_
+            if self.non_negative:
+                x_hat = np.clip(x_hat, 0.0, None)
+            x_solutions[scenario_idx] = x_hat
         
         if single_scenario:
             return x_solutions[0]

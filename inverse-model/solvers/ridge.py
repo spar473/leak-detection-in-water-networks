@@ -9,8 +9,7 @@ Includes both iterative (sklearn) and closed-form solutions.
 
 import numpy as np
 from typing import Dict, Optional, Tuple
-from sklearn.linear_model import RidgeCV, Ridge
-import warnings
+from sklearn.linear_model import Ridge
 
 from .base import InverseSolver
 
@@ -32,6 +31,8 @@ class RidgeSolver(InverseSolver):
         lambda_range: Tuple[float, float] = (1e-4, 1e-1),
         cv_folds: int = 5,
         use_closed_form: bool = False,
+        n_lambdas: int = 25,
+        non_negative: bool = True,
         verbose: int = 1,
         name: str = "Ridge",
     ):
@@ -42,6 +43,8 @@ class RidgeSolver(InverseSolver):
             lambda_range: (lambda_min, lambda_max) for CV grid
             cv_folds: Number of CV folds
             use_closed_form: Use (A^T A + lambda I)^-1 A^T y instead of sklearn
+            n_lambdas: Number of lambda values to evaluate on a log grid
+            non_negative: Clip predicted leaks to be >= 0
             verbose: Verbosity level
             name: Solver name
         """
@@ -49,10 +52,52 @@ class RidgeSolver(InverseSolver):
         self.lambda_range = lambda_range
         self.cv_folds = cv_folds
         self.use_closed_form = use_closed_form
+        self.n_lambdas = n_lambdas
+        self.non_negative = non_negative
         self.verbose = verbose
         
-        self.ridge_model = None
         self.lambda_ = None
+        self.cv_scores = []
+
+    @staticmethod
+    def _solve_closed_form_single(A: np.ndarray, y: np.ndarray, lambda_: float) -> np.ndarray:
+        """Closed-form ridge solution for one scenario."""
+        num_nodes = A.shape[1]
+        ATA_reg = A.T @ A + lambda_ * np.eye(num_nodes)
+        return np.linalg.pinv(ATA_reg) @ (A.T @ y)
+
+    def _cross_validate_lambda(self, A: np.ndarray, y_train: np.ndarray, lambdas: np.ndarray):
+        """Select lambda via row-wise CV over sensor equations."""
+        num_sensors = A.shape[0]
+        if num_sensors < 2:
+            return float(lambdas[0]), []
+
+        fold_count = min(self.cv_folds, num_sensors)
+        rng = np.random.RandomState(42)
+        perm = rng.permutation(num_sensors)
+        folds = np.array_split(perm, fold_count)
+
+        scores = []
+        for lambda_ in lambdas:
+            fold_errors = []
+            for y_scenario in y_train:
+                for fold_idx in range(fold_count):
+                    val_idx = folds[fold_idx]
+                    train_idx = np.concatenate([folds[j] for j in range(fold_count) if j != fold_idx])
+                    if len(train_idx) == 0 or len(val_idx) == 0:
+                        continue
+
+                    x_hat = self._solve_closed_form_single(A[train_idx], y_scenario[train_idx], float(lambda_))
+                    if self.non_negative:
+                        x_hat = np.maximum(x_hat, 0.0)
+
+                    y_hat = A[val_idx] @ x_hat
+                    fold_errors.append(float(np.mean((y_scenario[val_idx] - y_hat) ** 2)))
+
+            scores.append(float(np.mean(fold_errors)) if fold_errors else float("inf"))
+
+        best_idx = int(np.argmin(scores))
+        return float(lambdas[best_idx]), list(zip(lambdas.tolist(), scores))
     
     def fit(
         self,
@@ -76,11 +121,10 @@ class RidgeSolver(InverseSolver):
         
         # Handle single scenario
         if y_train.ndim == 1:
-            y_train = y_train.reshape(-1, 1)
+            y_train = y_train.reshape(1, -1)
         
         num_nodes = A.shape[1]
         num_scenarios = y_train.shape[0]
-        num_sensors = A.shape[0]
         
         lambda_min, lambda_max = self.lambda_range
         
@@ -89,30 +133,18 @@ class RidgeSolver(InverseSolver):
             print(f"[Ridge] Lambda range: [{lambda_min:.2e}, {lambda_max:.2e}]")
         
         # Generate lambda sequence (log scale)
-        n_lambdas = 20
-        alphas = np.logspace(np.log10(lambda_min), np.log10(lambda_max), n_lambdas)
-        
-        # Fit RidgeCV on stacked data
-        A_stack = np.tile(A, (num_scenarios, 1))  # (num_scenarios * num_sensors, num_nodes)
-        y_stack = y_train.T.flatten()  # (num_scenarios * num_sensors,)
-        
-        ridge_cv = RidgeCV(
-            alphas=alphas,
-            cv=self.cv_folds,
-            fit_intercept=False,
-        )
-        ridge_cv.fit(A_stack, y_stack)
-        
-        self.ridge_model = ridge_cv
-        self.lambda_ = ridge_cv.alpha_
+        alphas = np.logspace(np.log10(lambda_min), np.log10(lambda_max), self.n_lambdas)
+        self.lambda_, self.cv_scores = self._cross_validate_lambda(A, y_train, alphas)
         self.is_fitted = True
         
         self.fit_info = {
             "lambda_selected": self.lambda_,
             "cv_folds": self.cv_folds,
             "lambda_range": self.lambda_range,
+            "n_lambdas": self.n_lambdas,
             "num_scenarios_trained": num_scenarios,
             "num_nodes": num_nodes,
+            "cv_scores": self.cv_scores,
         }
         
         if self.verbose >= 1:
@@ -149,19 +181,25 @@ class RidgeSolver(InverseSolver):
             # Analytical solution: x = (A^T A + lambda I)^-1 A^T y
             ATA = A.T @ A
             ATA_reg = ATA + self.lambda_ * np.eye(num_nodes)
-            ATA_reg_inv = np.linalg.inv(ATA_reg)
+            ATA_reg_inv = np.linalg.pinv(ATA_reg)
             ATy_pre = A.T  # Pre-compute for all scenarios
             
             for scenario_idx in range(num_scenarios):
                 y_scenario = y[scenario_idx]
-                x_solutions[scenario_idx] = ATA_reg_inv @ ATy_pre @ y_scenario
+                x_hat = ATA_reg_inv @ ATy_pre @ y_scenario
+                if self.non_negative:
+                    x_hat = np.maximum(x_hat, 0.0)
+                x_solutions[scenario_idx] = x_hat
         else:
             # Use sklearn's fitted model
             for scenario_idx in range(num_scenarios):
                 y_scenario = y[scenario_idx]
                 ridge_fixed = Ridge(alpha=self.lambda_, fit_intercept=False, max_iter=10000)
-                ridge_fixed.fit(A.T, y_scenario)
-                x_solutions[scenario_idx] = ridge_fixed.coef_
+                ridge_fixed.fit(A, y_scenario)
+                x_hat = ridge_fixed.coef_
+                if self.non_negative:
+                    x_hat = np.maximum(x_hat, 0.0)
+                x_solutions[scenario_idx] = x_hat
         
         if single_scenario:
             return x_solutions[0]
@@ -192,18 +230,24 @@ class RidgeSolver(InverseSolver):
             # Closed-form solution
             ATA = A.T @ A
             ATA_reg = ATA + lambda_ * np.eye(num_nodes)
-            ATA_reg_inv = np.linalg.inv(ATA_reg)
+            ATA_reg_inv = np.linalg.pinv(ATA_reg)
             
             for scenario_idx in range(num_scenarios):
                 y_scenario = y[scenario_idx]
-                x_solutions[scenario_idx] = ATA_reg_inv @ A.T @ y_scenario
+                x_hat = ATA_reg_inv @ A.T @ y_scenario
+                if self.non_negative:
+                    x_hat = np.maximum(x_hat, 0.0)
+                x_solutions[scenario_idx] = x_hat
         else:
             # sklearn
             for scenario_idx in range(num_scenarios):
                 y_scenario = y[scenario_idx]
                 ridge = Ridge(alpha=lambda_, fit_intercept=False, max_iter=10000)
-                ridge.fit(A.T, y_scenario)
-                x_solutions[scenario_idx] = ridge.coef_
+                ridge.fit(A, y_scenario)
+                x_hat = ridge.coef_
+                if self.non_negative:
+                    x_hat = np.maximum(x_hat, 0.0)
+                x_solutions[scenario_idx] = x_hat
         
         if single_scenario:
             return x_solutions[0]
@@ -235,7 +279,7 @@ class RidgeSolver(InverseSolver):
         # Precompute A^T A + lambda I
         ATA = A.T @ A
         ATA_reg = ATA + lambda_ * np.eye(num_nodes)
-        ATA_reg_inv = np.linalg.inv(ATA_reg)
+        ATA_reg_inv = np.linalg.pinv(ATA_reg)
         ATy = A.T @ y.T  # (num_nodes, num_scenarios)
         
         x = ATA_reg_inv @ ATy  # (num_nodes, num_scenarios)

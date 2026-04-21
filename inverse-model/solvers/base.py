@@ -76,7 +76,7 @@ class InverseSolver(ABC):
             raise ValueError(f"y must be 1D or 2D, got shape {y.shape}")
         
         num_sensors_A = A.shape[0]
-        num_sensors_y = y.shape[0] if y.ndim == 2 else y.shape[0]
+        num_sensors_y = y.shape[1] if y.ndim == 2 else y.shape[0]
         
         if num_sensors_A != num_sensors_y:
             raise ValueError(

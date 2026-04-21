@@ -83,14 +83,20 @@ def load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0):
     diameters = np.array(diameters, dtype=float)
     roughnesses = np.array(roughnesses, dtype=float)
     
-    # Use demands from metadata if not extracted from nodes
+    # Prefer metadata demands when available and node-level demands are missing
+    # or effectively all zeros (common in generated JSON files).
+    metadata_demands = None
+    if 'metadata' in data and isinstance(data['metadata'], dict) and 'demands' in data['metadata']:
+        metadata_demands = np.array(data['metadata']['demands'], dtype=float)
+
+    if metadata_demands is not None and len(metadata_demands) == len(nodes):
+        if demands is None or np.allclose(demands, 0.0):
+            demands = metadata_demands
+
+    # Final fallback if no demand information is available
     if demands is None:
-        if 'metadata' in data and 'demands' in data['metadata']:
-            demands = np.array(data['metadata']['demands'], dtype=float)
-        else:
-            # Default: uniform demands
-            num_nodes = len(nodes)
-            demands = np.ones(num_nodes) * 0.01
+        num_nodes = len(nodes)
+        demands = np.ones(num_nodes) * 0.01
     
     # Create pipe parameters
     params = {
