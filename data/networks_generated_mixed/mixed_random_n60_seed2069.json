@@ -1,0 +1,3128 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "demand": -3.211587582438334
+    },
+    {
+      "id": 1,
+      "demand": 0.07788782579851186
+    },
+    {
+      "id": 2,
+      "demand": 0.04118919135453813
+    },
+    {
+      "id": 3,
+      "demand": 0.09482302110758466
+    },
+    {
+      "id": 4,
+      "demand": 0.02971601798560767
+    },
+    {
+      "id": 5,
+      "demand": 0.061841187725376584
+    },
+    {
+      "id": 6,
+      "demand": 0.09075854110725025
+    },
+    {
+      "id": 7,
+      "demand": 0.029184163246871765
+    },
+    {
+      "id": 8,
+      "demand": 0.08971257844107614
+    },
+    {
+      "id": 9,
+      "demand": 0.012023685356838426
+    },
+    {
+      "id": 10,
+      "demand": 0.0543286988471735
+    },
+    {
+      "id": 11,
+      "demand": 0.08520209046108573
+    },
+    {
+      "id": 12,
+      "demand": 0.06369297199577452
+    },
+    {
+      "id": 13,
+      "demand": 0.06004125852560685
+    },
+    {
+      "id": 14,
+      "demand": 0.07989305518632395
+    },
+    {
+      "id": 15,
+      "demand": 0.0763057150085097
+    },
+    {
+      "id": 16,
+      "demand": 0.03599927001263309
+    },
+    {
+      "id": 17,
+      "demand": 0.029432392096631184
+    },
+    {
+      "id": 18,
+      "demand": 0.08879022969786561
+    },
+    {
+      "id": 19,
+      "demand": 0.07515100508924868
+    },
+    {
+      "id": 20,
+      "demand": 0.03714065010290969
+    },
+    {
+      "id": 21,
+      "demand": 0.010834590537488397
+    },
+    {
+      "id": 22,
+      "demand": 0.051884228396477085
+    },
+    {
+      "id": 23,
+      "demand": 0.0352786343090037
+    },
+    {
+      "id": 24,
+      "demand": 0.05067084714535621
+    },
+    {
+      "id": 25,
+      "demand": 0.09369142786449
+    },
+    {
+      "id": 26,
+      "demand": 0.068511785534225
+    },
+    {
+      "id": 27,
+      "demand": 0.029447601229467747
+    },
+    {
+      "id": 28,
+      "demand": 0.038069673792231036
+    },
+    {
+      "id": 29,
+      "demand": 0.0700489311967962
+    },
+    {
+      "id": 30,
+      "demand": 0.015541691119502437
+    },
+    {
+      "id": 31,
+      "demand": 0.08772137549783425
+    },
+    {
+      "id": 32,
+      "demand": 0.012235905913645744
+    },
+    {
+      "id": 33,
+      "demand": 0.03184997717037849
+    },
+    {
+      "id": 34,
+      "demand": 0.026198361494741827
+    },
+    {
+      "id": 35,
+      "demand": 0.08139399966840011
+    },
+    {
+      "id": 36,
+      "demand": 0.02530301396801533
+    },
+    {
+      "id": 37,
+      "demand": 0.024512873924180154
+    },
+    {
+      "id": 38,
+      "demand": 0.09491760846563753
+    },
+    {
+      "id": 39,
+      "demand": 0.08853803792293652
+    },
+    {
+      "id": 40,
+      "demand": 0.02061495445720861
+    },
+    {
+      "id": 41,
+      "demand": 0.012649684981850668
+    },
+    {
+      "id": 42,
+      "demand": 0.0802780059677725
+    },
+    {
+      "id": 43,
+      "demand": 0.012012868327115872
+    },
+    {
+      "id": 44,
+      "demand": 0.08221798365277705
+    },
+    {
+      "id": 45,
+      "demand": 0.023069837525879676
+    },
+    {
+      "id": 46,
+      "demand": 0.04416817044071376
+    },
+    {
+      "id": 47,
+      "demand": 0.07245254788853994
+    },
+    {
+      "id": 48,
+      "demand": 0.0818277179627758
+    },
+    {
+      "id": 49,
+      "demand": 0.09346751578135042
+    },
+    {
+      "id": 50,
+      "demand": 0.043326095484186325
+    },
+    {
+      "id": 51,
+      "demand": 0.03968334270407993
+    },
+    {
+      "id": 52,
+      "demand": 0.051009972172558336
+    },
+    {
+      "id": 53,
+      "demand": 0.042852130243707945
+    },
+    {
+      "id": 54,
+      "demand": 0.025180432126447053
+    },
+    {
+      "id": 55,
+      "demand": 0.038306834376747416
+    },
+    {
+      "id": 56,
+      "demand": 0.08543838160019063
+    },
+    {
+      "id": 57,
+      "demand": 0.0888356098140889
+    },
+    {
+      "id": 58,
+      "demand": 0.04055827443945267
+    },
+    {
+      "id": 59,
+      "demand": 0.08387310819266512
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 11,
+      "length": 1150.8618351078042,
+      "diameter": 267.3273285302989,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 12,
+      "length": 1188.4956024612993,
+      "diameter": 260.9533433253376,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 18,
+      "length": 1115.2026393897258,
+      "diameter": 294.8658561706946,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 19,
+      "length": 1042.6314738819372,
+      "diameter": 294.2847658005978,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 20,
+      "length": 1004.497078570752,
+      "diameter": 274.6270549150964,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 23,
+      "length": 1167.1157565801905,
+      "diameter": 279.8294288865414,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 24,
+      "length": 1111.2027967235708,
+      "diameter": 288.8294751035133,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 29,
+      "length": 1147.3460333522437,
+      "diameter": 264.4440388959073,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 31,
+      "length": 1043.1830935480693,
+      "diameter": 293.77234983214754,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 33,
+      "length": 1144.7800113094415,
+      "diameter": 265.07813894606096,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 35,
+      "length": 1001.8546456388631,
+      "diameter": 273.2690157758206,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 36,
+      "length": 1056.174742908897,
+      "diameter": 272.5949150807534,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 38,
+      "length": 1185.9809508099777,
+      "diameter": 282.5065475190139,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 41,
+      "length": 1043.2168916210394,
+      "diameter": 265.59426321790613,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 43,
+      "length": 1133.4420693262136,
+      "diameter": 253.07871728861247,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 47,
+      "length": 1172.714167772965,
+      "diameter": 251.24216995202542,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 51,
+      "length": 1048.5555048230633,
+      "diameter": 258.999089719301,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 56,
+      "length": 1158.6533325964447,
+      "diameter": 258.5016744266752,
+      "roughness": 130.0
+    },
+    {
+      "source": 0,
+      "target": 57,
+      "length": 1032.2508309426225,
+      "diameter": 297.1764491475764,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 3,
+      "length": 1174.5289731620812,
+      "diameter": 255.89719692067146,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 10,
+      "length": 1005.8881888485571,
+      "diameter": 289.0433366487625,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 14,
+      "length": 1004.4730407269242,
+      "diameter": 290.1211020293206,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 15,
+      "length": 1029.0440833908438,
+      "diameter": 268.98231691150767,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 21,
+      "length": 1138.7834397523109,
+      "diameter": 289.9042877570977,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 26,
+      "length": 1185.483368403001,
+      "diameter": 268.5144974912146,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 30,
+      "length": 1065.9629837868442,
+      "diameter": 272.7833178736435,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 31,
+      "length": 1073.0047338749066,
+      "diameter": 258.4335734035817,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 33,
+      "length": 1062.904076392772,
+      "diameter": 291.9102120001059,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 38,
+      "length": 1175.1902440313088,
+      "diameter": 266.97681913302927,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 39,
+      "length": 1164.162462650367,
+      "diameter": 272.7791282106839,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 54,
+      "length": 1175.7086339116158,
+      "diameter": 290.359291146302,
+      "roughness": 130.0
+    },
+    {
+      "source": 1,
+      "target": 59,
+      "length": 1166.008434582061,
+      "diameter": 251.77587594629878,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 3,
+      "length": 1081.6133579705497,
+      "diameter": 263.9603860318156,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "length": 1138.935038896212,
+      "diameter": 293.9718732190158,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 10,
+      "length": 1138.2088305340228,
+      "diameter": 268.97654908550805,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 14,
+      "length": 1152.2715332219673,
+      "diameter": 258.92089553001273,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 15,
+      "length": 1033.971562641329,
+      "diameter": 261.92826584045616,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 19,
+      "length": 1157.8219076986743,
+      "diameter": 284.2985522481625,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 28,
+      "length": 1150.5776982550049,
+      "diameter": 268.6763577951744,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 31,
+      "length": 1113.1328613529004,
+      "diameter": 267.8287019365266,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 34,
+      "length": 1028.4671411548902,
+      "diameter": 269.07520801188355,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 38,
+      "length": 1163.9348270031185,
+      "diameter": 283.7589994148032,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 41,
+      "length": 1158.7073652144802,
+      "diameter": 282.9378904959302,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 43,
+      "length": 1173.761458248088,
+      "diameter": 270.01719544741934,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 53,
+      "length": 1177.208894753064,
+      "diameter": 283.6336163087851,
+      "roughness": 130.0
+    },
+    {
+      "source": 2,
+      "target": 57,
+      "length": 1180.4062674147167,
+      "diameter": 290.52788122536884,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 4,
+      "length": 1058.318300542278,
+      "diameter": 255.29786386352043,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 5,
+      "length": 1036.8036979231738,
+      "diameter": 265.3009830543923,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 6,
+      "length": 1089.9929840262914,
+      "diameter": 295.03376673410986,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 7,
+      "length": 1091.3642283983154,
+      "diameter": 285.1765081197106,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 14,
+      "length": 1009.1707404189174,
+      "diameter": 297.37086198193003,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 20,
+      "length": 1085.2656229036352,
+      "diameter": 268.30040860441676,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 28,
+      "length": 1013.6783983526382,
+      "diameter": 262.05495802880716,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 29,
+      "length": 1081.7056125888064,
+      "diameter": 291.44467249791916,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 35,
+      "length": 1102.0324175037974,
+      "diameter": 286.21004544832124,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 37,
+      "length": 1179.5251961530087,
+      "diameter": 286.58273774126354,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 38,
+      "length": 1000.1134498962438,
+      "diameter": 294.29438186364075,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 39,
+      "length": 1081.433161654077,
+      "diameter": 266.122553202525,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 46,
+      "length": 1082.7575080268714,
+      "diameter": 276.0236584478796,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 52,
+      "length": 1021.7293070740227,
+      "diameter": 297.985544546562,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 53,
+      "length": 1147.4873407718044,
+      "diameter": 287.30468749883346,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 54,
+      "length": 1005.4241329401115,
+      "diameter": 269.96756084261136,
+      "roughness": 130.0
+    },
+    {
+      "source": 3,
+      "target": 55,
+      "length": 1176.6733574578152,
+      "diameter": 286.6830244680265,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 12,
+      "length": 1185.7669181634067,
+      "diameter": 260.5355775376932,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 22,
+      "length": 1192.8127371028147,
+      "diameter": 286.330689979589,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 24,
+      "length": 1027.0596665334986,
+      "diameter": 257.6770871623802,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 25,
+      "length": 1024.3376789039414,
+      "diameter": 287.47353738624594,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 26,
+      "length": 1088.2279586616169,
+      "diameter": 258.8274542145647,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 30,
+      "length": 1134.921006845038,
+      "diameter": 285.48306063539474,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 33,
+      "length": 1194.523243505491,
+      "diameter": 277.4265864913151,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 41,
+      "length": 1150.9328641120042,
+      "diameter": 251.92096390232768,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 43,
+      "length": 1043.0180688129815,
+      "diameter": 252.097919017059,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 49,
+      "length": 1145.6335564100348,
+      "diameter": 255.6439785764312,
+      "roughness": 130.0
+    },
+    {
+      "source": 4,
+      "target": 58,
+      "length": 1196.7287652929476,
+      "diameter": 289.73027241964127,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 7,
+      "length": 1029.9664916554932,
+      "diameter": 293.31796777770234,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 11,
+      "length": 1068.8087319746505,
+      "diameter": 259.3958182949994,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 14,
+      "length": 1137.9683410618638,
+      "diameter": 286.0307671823483,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 17,
+      "length": 1196.8131914982152,
+      "diameter": 282.78590886855994,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 21,
+      "length": 1186.4156607862844,
+      "diameter": 254.3901157845922,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 22,
+      "length": 1075.5577658386746,
+      "diameter": 260.66056402578204,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 26,
+      "length": 1126.1079546441345,
+      "diameter": 270.45756217591213,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 27,
+      "length": 1044.6015665600594,
+      "diameter": 288.4214153104482,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 30,
+      "length": 1125.6910005352368,
+      "diameter": 299.62543274210543,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 33,
+      "length": 1137.0241334492423,
+      "diameter": 287.9726056627267,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 35,
+      "length": 1129.8190794264874,
+      "diameter": 257.73804211904064,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 40,
+      "length": 1100.7949951951846,
+      "diameter": 260.27712619017194,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 41,
+      "length": 1050.3514069206374,
+      "diameter": 279.3622872853132,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 43,
+      "length": 1053.0500537041582,
+      "diameter": 281.9928838248919,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 45,
+      "length": 1165.4642227105242,
+      "diameter": 252.119193585928,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 46,
+      "length": 1046.0305655364411,
+      "diameter": 281.9088672218214,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 50,
+      "length": 1004.0597215859658,
+      "diameter": 296.93386287635263,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 52,
+      "length": 1195.698160734458,
+      "diameter": 261.6562062784007,
+      "roughness": 130.0
+    },
+    {
+      "source": 5,
+      "target": 57,
+      "length": 1147.4192480610513,
+      "diameter": 271.86536051946246,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 9,
+      "length": 1071.4397704264231,
+      "diameter": 261.3204724114689,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 11,
+      "length": 1167.82209306856,
+      "diameter": 269.55543226859766,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 13,
+      "length": 1127.9661376251013,
+      "diameter": 273.0697881073736,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 18,
+      "length": 1159.3832616043508,
+      "diameter": 261.0489803557254,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 19,
+      "length": 1070.4933668462452,
+      "diameter": 288.7499351273141,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 22,
+      "length": 1019.6344679351876,
+      "diameter": 264.51906191126517,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 30,
+      "length": 1137.6198848750762,
+      "diameter": 299.093935292703,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 32,
+      "length": 1063.5647483432608,
+      "diameter": 296.33689037047327,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 43,
+      "length": 1186.5502602437507,
+      "diameter": 269.54684861933447,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 44,
+      "length": 1027.2473704957154,
+      "diameter": 258.43722475954445,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 45,
+      "length": 1138.4923429207054,
+      "diameter": 266.73564374011386,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 52,
+      "length": 1025.7082169286964,
+      "diameter": 277.04915838524175,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 53,
+      "length": 1025.497308764238,
+      "diameter": 290.4185777215865,
+      "roughness": 130.0
+    },
+    {
+      "source": 6,
+      "target": 56,
+      "length": 1178.0747493982267,
+      "diameter": 252.57840266962845,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 14,
+      "length": 1167.0439155525373,
+      "diameter": 263.6566455157611,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 20,
+      "length": 1170.5729114299072,
+      "diameter": 268.7353687123714,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 21,
+      "length": 1008.260171379749,
+      "diameter": 267.0474506339458,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 23,
+      "length": 1154.733317561309,
+      "diameter": 281.22452292945445,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 28,
+      "length": 1126.6797628705506,
+      "diameter": 252.05453049531863,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 29,
+      "length": 1097.1594948230593,
+      "diameter": 268.85217175081056,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 58,
+      "length": 1163.8310052246434,
+      "diameter": 299.3070618635663,
+      "roughness": 130.0
+    },
+    {
+      "source": 7,
+      "target": 59,
+      "length": 1050.629279242328,
+      "diameter": 261.3693725517365,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 11,
+      "length": 1143.5752921672124,
+      "diameter": 296.59890223652985,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 14,
+      "length": 1124.0392571783743,
+      "diameter": 253.58056524271194,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 16,
+      "length": 1158.7014410211855,
+      "diameter": 280.0763296682292,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 19,
+      "length": 1060.4015201920836,
+      "diameter": 297.1305861722773,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 21,
+      "length": 1129.1849151352421,
+      "diameter": 279.94865995172927,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 24,
+      "length": 1082.7178585246927,
+      "diameter": 288.4681280459952,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 29,
+      "length": 1037.815329508631,
+      "diameter": 270.18601468469427,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 46,
+      "length": 1199.0269825043363,
+      "diameter": 275.9501475068179,
+      "roughness": 130.0
+    },
+    {
+      "source": 8,
+      "target": 53,
+      "length": 1174.0523387566168,
+      "diameter": 271.4238996772143,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 10,
+      "length": 1174.1067721891527,
+      "diameter": 261.63300750966545,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 16,
+      "length": 1145.3030945286253,
+      "diameter": 277.30593872271965,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 18,
+      "length": 1024.4727589903075,
+      "diameter": 293.53546507763906,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 26,
+      "length": 1159.792751097733,
+      "diameter": 283.59022389798156,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 37,
+      "length": 1168.5297079070137,
+      "diameter": 276.8760241798873,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 43,
+      "length": 1079.5446911895851,
+      "diameter": 272.2870045068301,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 47,
+      "length": 1150.5993106171593,
+      "diameter": 263.3772718253159,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 49,
+      "length": 1002.3108554431157,
+      "diameter": 295.2374099048443,
+      "roughness": 130.0
+    },
+    {
+      "source": 9,
+      "target": 53,
+      "length": 1088.9580572933087,
+      "diameter": 271.2429131359846,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 12,
+      "length": 1147.6975448461476,
+      "diameter": 255.89277911022037,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 28,
+      "length": 1002.8472943337974,
+      "diameter": 277.25039790673986,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 29,
+      "length": 1160.5705240109623,
+      "diameter": 279.6745921080075,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 38,
+      "length": 1170.9181568016163,
+      "diameter": 274.2016960950965,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 40,
+      "length": 1139.7712687224966,
+      "diameter": 288.9538493666222,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 41,
+      "length": 1019.8959639305585,
+      "diameter": 272.9288737347914,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 42,
+      "length": 1178.503436300671,
+      "diameter": 259.20211320269027,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 44,
+      "length": 1117.5887999979652,
+      "diameter": 251.56306267503257,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 52,
+      "length": 1158.4303641857655,
+      "diameter": 255.3651453128665,
+      "roughness": 130.0
+    },
+    {
+      "source": 10,
+      "target": 55,
+      "length": 1092.6246612802797,
+      "diameter": 258.13879163707827,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 15,
+      "length": 1191.8192095207235,
+      "diameter": 263.5006423834282,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 18,
+      "length": 1162.2879556240384,
+      "diameter": 272.9169685774707,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 19,
+      "length": 1199.808823318102,
+      "diameter": 256.4342514642251,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 20,
+      "length": 1020.6134158133341,
+      "diameter": 263.2697702795204,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 26,
+      "length": 1188.183482448121,
+      "diameter": 280.7528377144617,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 31,
+      "length": 1047.7267023926888,
+      "diameter": 288.06546409181914,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 32,
+      "length": 1033.1124047865903,
+      "diameter": 269.3158204880792,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 39,
+      "length": 1036.905415562609,
+      "diameter": 261.1693720530364,
+      "roughness": 130.0
+    },
+    {
+      "source": 11,
+      "target": 42,
+      "length": 1105.6089819768704,
+      "diameter": 297.27989459742935,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 29,
+      "length": 1111.805598340048,
+      "diameter": 274.91402093154534,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 30,
+      "length": 1020.1278500273942,
+      "diameter": 273.035603188408,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 31,
+      "length": 1180.4260135881505,
+      "diameter": 264.60444556076993,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 34,
+      "length": 1188.172144200364,
+      "diameter": 297.71420137961934,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 44,
+      "length": 1102.151850347488,
+      "diameter": 257.0256036471872,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 48,
+      "length": 1010.0801350526397,
+      "diameter": 268.5619027889716,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 53,
+      "length": 1042.8130467507826,
+      "diameter": 261.63444194875325,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 54,
+      "length": 1152.9965853921776,
+      "diameter": 299.3914675968119,
+      "roughness": 130.0
+    },
+    {
+      "source": 12,
+      "target": 55,
+      "length": 1044.4583827661454,
+      "diameter": 266.8077653908878,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 17,
+      "length": 1111.2681588326411,
+      "diameter": 263.7107514699219,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 20,
+      "length": 1009.1199226714931,
+      "diameter": 298.75096952854057,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 21,
+      "length": 1032.302115588978,
+      "diameter": 254.86761206525222,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 24,
+      "length": 1125.5583554299221,
+      "diameter": 292.7528911651564,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 28,
+      "length": 1105.2940691347537,
+      "diameter": 277.0272013277779,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 41,
+      "length": 1072.9967041347543,
+      "diameter": 255.25510711153848,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 49,
+      "length": 1190.2324603085901,
+      "diameter": 290.3750578034692,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 52,
+      "length": 1162.6400094609046,
+      "diameter": 273.47015372352354,
+      "roughness": 130.0
+    },
+    {
+      "source": 13,
+      "target": 54,
+      "length": 1085.6175179242755,
+      "diameter": 253.68269229144423,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 15,
+      "length": 1069.4102588966603,
+      "diameter": 280.7679346252146,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 17,
+      "length": 1096.2330542004838,
+      "diameter": 275.02932288981515,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 23,
+      "length": 1138.5985353009642,
+      "diameter": 273.6446255537932,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 40,
+      "length": 1198.489246284967,
+      "diameter": 294.08494033066904,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 44,
+      "length": 1129.5715005244417,
+      "diameter": 256.82965660589855,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 48,
+      "length": 1062.8216994006748,
+      "diameter": 285.1810650462071,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 49,
+      "length": 1030.4425761265259,
+      "diameter": 278.7604265073292,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 50,
+      "length": 1019.250039992408,
+      "diameter": 269.98223819025185,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 55,
+      "length": 1122.6431176929584,
+      "diameter": 251.55674509672716,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 57,
+      "length": 1183.4849746195237,
+      "diameter": 259.4402399802927,
+      "roughness": 130.0
+    },
+    {
+      "source": 14,
+      "target": 58,
+      "length": 1102.8860479489888,
+      "diameter": 292.1323917195213,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 36,
+      "length": 1191.9198956681228,
+      "diameter": 269.04175094638003,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 38,
+      "length": 1056.361223815929,
+      "diameter": 263.2132426338147,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 41,
+      "length": 1059.0631779216815,
+      "diameter": 281.0837021988504,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 47,
+      "length": 1077.4229756138598,
+      "diameter": 269.0111451286769,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 48,
+      "length": 1094.4248712666943,
+      "diameter": 270.16296827757213,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 50,
+      "length": 1066.630689063379,
+      "diameter": 280.197489924665,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 52,
+      "length": 1152.170931002374,
+      "diameter": 299.24735452828264,
+      "roughness": 130.0
+    },
+    {
+      "source": 15,
+      "target": 59,
+      "length": 1086.2958667905064,
+      "diameter": 257.11150562785645,
+      "roughness": 130.0
+    },
+    {
+      "source": 16,
+      "target": 20,
+      "length": 1107.6406180754482,
+      "diameter": 293.3585200311489,
+      "roughness": 130.0
+    },
+    {
+      "source": 16,
+      "target": 24,
+      "length": 1136.707045761141,
+      "diameter": 280.28103271206567,
+      "roughness": 130.0
+    },
+    {
+      "source": 16,
+      "target": 27,
+      "length": 1155.0116082554946,
+      "diameter": 286.5337735452258,
+      "roughness": 130.0
+    },
+    {
+      "source": 16,
+      "target": 33,
+      "length": 1015.6339490489557,
+      "diameter": 261.4008739542233,
+      "roughness": 130.0
+    },
+    {
+      "source": 16,
+      "target": 36,
+      "length": 1144.9524190055588,
+      "diameter": 264.7170611410867,
+      "roughness": 130.0
+    },
+    {
+      "source": 16,
+      "target": 40,
+      "length": 1111.4017075945444,
+      "diameter": 296.4687334764519,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 20,
+      "length": 1086.2650967937545,
+      "diameter": 292.2331333571054,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 22,
+      "length": 1002.6016395024753,
+      "diameter": 252.18542269020466,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 25,
+      "length": 1027.5921337873879,
+      "diameter": 282.7454817929499,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 26,
+      "length": 1159.9263091598475,
+      "diameter": 299.2480020248379,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 31,
+      "length": 1013.0623044345255,
+      "diameter": 282.46761697418964,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 32,
+      "length": 1132.4445993559752,
+      "diameter": 251.4607820694728,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 33,
+      "length": 1039.1259653948637,
+      "diameter": 281.1964656417507,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 39,
+      "length": 1092.5471774418963,
+      "diameter": 259.4432493261064,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 44,
+      "length": 1159.8677574310711,
+      "diameter": 267.80432419639465,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 47,
+      "length": 1040.6156729098182,
+      "diameter": 278.3279061671268,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 51,
+      "length": 1060.53592837437,
+      "diameter": 281.0887595167376,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 55,
+      "length": 1123.1117895737052,
+      "diameter": 273.52604613578626,
+      "roughness": 130.0
+    },
+    {
+      "source": 17,
+      "target": 57,
+      "length": 1057.6073061172515,
+      "diameter": 275.07393655744556,
+      "roughness": 130.0
+    },
+    {
+      "source": 18,
+      "target": 25,
+      "length": 1133.70048306414,
+      "diameter": 267.1546871266547,
+      "roughness": 130.0
+    },
+    {
+      "source": 18,
+      "target": 32,
+      "length": 1095.600922988183,
+      "diameter": 278.3481743781576,
+      "roughness": 130.0
+    },
+    {
+      "source": 18,
+      "target": 41,
+      "length": 1129.7401754917944,
+      "diameter": 276.2626064301007,
+      "roughness": 130.0
+    },
+    {
+      "source": 18,
+      "target": 48,
+      "length": 1137.9969464982628,
+      "diameter": 298.0276478908506,
+      "roughness": 130.0
+    },
+    {
+      "source": 18,
+      "target": 51,
+      "length": 1094.5321236474035,
+      "diameter": 264.0636370970923,
+      "roughness": 130.0
+    },
+    {
+      "source": 18,
+      "target": 56,
+      "length": 1099.8929259210868,
+      "diameter": 262.5339916421242,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 22,
+      "length": 1102.8202182368163,
+      "diameter": 264.06464257054796,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 23,
+      "length": 1190.1424188225296,
+      "diameter": 263.6767895182182,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 24,
+      "length": 1104.9283461164678,
+      "diameter": 251.89326280338187,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 25,
+      "length": 1145.6981394816335,
+      "diameter": 266.8379116419146,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 27,
+      "length": 1146.1831163776517,
+      "diameter": 285.10996723016353,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 33,
+      "length": 1031.408210384879,
+      "diameter": 257.9817292135255,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 34,
+      "length": 1120.4345086251244,
+      "diameter": 280.6267382845807,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 37,
+      "length": 1116.7492165734093,
+      "diameter": 250.50898553833375,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 39,
+      "length": 1005.0667595893874,
+      "diameter": 258.0088131152294,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 41,
+      "length": 1033.933502004778,
+      "diameter": 258.80450787460296,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 52,
+      "length": 1137.6182825272374,
+      "diameter": 279.86224168453356,
+      "roughness": 130.0
+    },
+    {
+      "source": 19,
+      "target": 57,
+      "length": 1103.6933733856476,
+      "diameter": 270.80635044694105,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 29,
+      "length": 1184.2786987205295,
+      "diameter": 250.5130229266266,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 39,
+      "length": 1179.8445101870568,
+      "diameter": 299.27140069520533,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 48,
+      "length": 1161.4140907787007,
+      "diameter": 285.7780410606328,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 50,
+      "length": 1147.1146029860706,
+      "diameter": 287.17154828582545,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 51,
+      "length": 1142.9110377530515,
+      "diameter": 291.84307190466404,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 54,
+      "length": 1150.930868497611,
+      "diameter": 259.4076328680537,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 55,
+      "length": 1045.0520551414966,
+      "diameter": 285.5131762823701,
+      "roughness": 130.0
+    },
+    {
+      "source": 20,
+      "target": 57,
+      "length": 1018.1860871775909,
+      "diameter": 291.3139281702428,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 25,
+      "length": 1107.8703366718232,
+      "diameter": 280.8538397219828,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 30,
+      "length": 1126.97671032897,
+      "diameter": 261.7809705677962,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 31,
+      "length": 1025.4997809766276,
+      "diameter": 257.5433748811644,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 44,
+      "length": 1120.252176525148,
+      "diameter": 269.7468993476845,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 45,
+      "length": 1169.0172055870912,
+      "diameter": 287.5986097122201,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 47,
+      "length": 1159.585469899855,
+      "diameter": 275.48474173499096,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 48,
+      "length": 1080.1214332230616,
+      "diameter": 288.72411652552535,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 52,
+      "length": 1027.5283762504764,
+      "diameter": 265.1694085470157,
+      "roughness": 130.0
+    },
+    {
+      "source": 21,
+      "target": 57,
+      "length": 1145.4229520851045,
+      "diameter": 256.3122184952104,
+      "roughness": 130.0
+    },
+    {
+      "source": 22,
+      "target": 23,
+      "length": 1159.5759480594627,
+      "diameter": 253.97162814813524,
+      "roughness": 130.0
+    },
+    {
+      "source": 22,
+      "target": 31,
+      "length": 1003.7559761173726,
+      "diameter": 269.97190645642655,
+      "roughness": 130.0
+    },
+    {
+      "source": 22,
+      "target": 36,
+      "length": 1094.8599307420054,
+      "diameter": 281.6459572722919,
+      "roughness": 130.0
+    },
+    {
+      "source": 22,
+      "target": 42,
+      "length": 1172.6269106341706,
+      "diameter": 250.99839792203878,
+      "roughness": 130.0
+    },
+    {
+      "source": 22,
+      "target": 43,
+      "length": 1001.0672921620557,
+      "diameter": 254.95570059370817,
+      "roughness": 130.0
+    },
+    {
+      "source": 22,
+      "target": 54,
+      "length": 1057.8476823791525,
+      "diameter": 297.327231009425,
+      "roughness": 130.0
+    },
+    {
+      "source": 23,
+      "target": 31,
+      "length": 1157.0286078161948,
+      "diameter": 297.74502298175264,
+      "roughness": 130.0
+    },
+    {
+      "source": 23,
+      "target": 48,
+      "length": 1152.5463505366718,
+      "diameter": 295.93093709922084,
+      "roughness": 130.0
+    },
+    {
+      "source": 23,
+      "target": 49,
+      "length": 1194.5494308021157,
+      "diameter": 251.9173200057017,
+      "roughness": 130.0
+    },
+    {
+      "source": 23,
+      "target": 54,
+      "length": 1018.073902755437,
+      "diameter": 286.41616667953167,
+      "roughness": 130.0
+    },
+    {
+      "source": 24,
+      "target": 28,
+      "length": 1160.8977180427714,
+      "diameter": 295.79556776125514,
+      "roughness": 130.0
+    },
+    {
+      "source": 24,
+      "target": 32,
+      "length": 1189.4237410399933,
+      "diameter": 255.3232607080465,
+      "roughness": 130.0
+    },
+    {
+      "source": 24,
+      "target": 34,
+      "length": 1199.6086627619873,
+      "diameter": 297.1638392447261,
+      "roughness": 130.0
+    },
+    {
+      "source": 24,
+      "target": 41,
+      "length": 1073.1203137901446,
+      "diameter": 272.9887190811635,
+      "roughness": 130.0
+    },
+    {
+      "source": 24,
+      "target": 44,
+      "length": 1078.0760079139598,
+      "diameter": 280.76382378132087,
+      "roughness": 130.0
+    },
+    {
+      "source": 24,
+      "target": 53,
+      "length": 1146.280951952366,
+      "diameter": 297.01875521046713,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 26,
+      "length": 1165.2692719840363,
+      "diameter": 298.619616595521,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 31,
+      "length": 1111.3620958132017,
+      "diameter": 257.50158618184287,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 32,
+      "length": 1177.443634720753,
+      "diameter": 254.3005785602801,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 38,
+      "length": 1124.696299076431,
+      "diameter": 284.8466314515,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 43,
+      "length": 1151.5595412182615,
+      "diameter": 285.4473845496031,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 46,
+      "length": 1031.2408752286779,
+      "diameter": 262.0511577092438,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 49,
+      "length": 1154.4327973055936,
+      "diameter": 270.4013562978627,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 53,
+      "length": 1079.8428443495313,
+      "diameter": 255.33671466890064,
+      "roughness": 130.0
+    },
+    {
+      "source": 25,
+      "target": 55,
+      "length": 1036.252976258213,
+      "diameter": 295.71896611211486,
+      "roughness": 130.0
+    },
+    {
+      "source": 26,
+      "target": 28,
+      "length": 1020.7557678591847,
+      "diameter": 259.9625229893168,
+      "roughness": 130.0
+    },
+    {
+      "source": 26,
+      "target": 29,
+      "length": 1197.5436858319022,
+      "diameter": 271.34104687580987,
+      "roughness": 130.0
+    },
+    {
+      "source": 26,
+      "target": 44,
+      "length": 1066.4202697955616,
+      "diameter": 283.8550082777996,
+      "roughness": 130.0
+    },
+    {
+      "source": 26,
+      "target": 46,
+      "length": 1162.0184661401393,
+      "diameter": 260.69647333697685,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 35,
+      "length": 1011.0905792695754,
+      "diameter": 273.71219354918065,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 38,
+      "length": 1173.766461508736,
+      "diameter": 265.1990841738392,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 39,
+      "length": 1126.7725140662772,
+      "diameter": 288.4331321153265,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 44,
+      "length": 1089.0703080970393,
+      "diameter": 257.27765774429224,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 47,
+      "length": 1112.362983566224,
+      "diameter": 270.98112682999283,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 48,
+      "length": 1079.9839156164703,
+      "diameter": 292.4682801122294,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 50,
+      "length": 1066.0451053865659,
+      "diameter": 296.48273617667377,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 52,
+      "length": 1134.062717087089,
+      "diameter": 252.6769121840784,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 55,
+      "length": 1023.5939773205556,
+      "diameter": 281.0493947118907,
+      "roughness": 130.0
+    },
+    {
+      "source": 27,
+      "target": 56,
+      "length": 1192.1953660467354,
+      "diameter": 274.5756294819871,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 35,
+      "length": 1156.837118450078,
+      "diameter": 290.94765528604864,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 37,
+      "length": 1193.1203131899524,
+      "diameter": 280.12211621945687,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 39,
+      "length": 1095.005527807983,
+      "diameter": 281.25502494213555,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 42,
+      "length": 1148.412064998079,
+      "diameter": 263.0925787973306,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 50,
+      "length": 1059.8300513708982,
+      "diameter": 283.2376463616497,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 51,
+      "length": 1012.5728407250703,
+      "diameter": 299.94739802317486,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 53,
+      "length": 1153.7373309213472,
+      "diameter": 295.27296330750124,
+      "roughness": 130.0
+    },
+    {
+      "source": 28,
+      "target": 59,
+      "length": 1190.8818534615095,
+      "diameter": 262.6551232358085,
+      "roughness": 130.0
+    },
+    {
+      "source": 29,
+      "target": 33,
+      "length": 1126.624906719461,
+      "diameter": 299.95948447617036,
+      "roughness": 130.0
+    },
+    {
+      "source": 29,
+      "target": 46,
+      "length": 1131.6538707590692,
+      "diameter": 256.5893535957316,
+      "roughness": 130.0
+    },
+    {
+      "source": 29,
+      "target": 49,
+      "length": 1198.6085563244887,
+      "diameter": 288.6120153656725,
+      "roughness": 130.0
+    },
+    {
+      "source": 29,
+      "target": 58,
+      "length": 1108.268168205182,
+      "diameter": 284.59892944474046,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 32,
+      "length": 1070.1758431211174,
+      "diameter": 251.40044554064082,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 34,
+      "length": 1146.6623401796087,
+      "diameter": 252.2288651389675,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 39,
+      "length": 1166.0573194437984,
+      "diameter": 295.2824744087022,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 42,
+      "length": 1062.265661645838,
+      "diameter": 294.28335099394815,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 43,
+      "length": 1070.2342485039871,
+      "diameter": 258.13154810429313,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 44,
+      "length": 1048.1999440746138,
+      "diameter": 256.9992259753807,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 47,
+      "length": 1136.5694281510325,
+      "diameter": 284.9338546113465,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 50,
+      "length": 1089.1075477568324,
+      "diameter": 288.85797657784576,
+      "roughness": 130.0
+    },
+    {
+      "source": 30,
+      "target": 51,
+      "length": 1033.845964721546,
+      "diameter": 283.2278824582798,
+      "roughness": 130.0
+    },
+    {
+      "source": 31,
+      "target": 44,
+      "length": 1196.7422337413611,
+      "diameter": 289.94220543559686,
+      "roughness": 130.0
+    },
+    {
+      "source": 31,
+      "target": 47,
+      "length": 1019.6423900284996,
+      "diameter": 282.41873561663704,
+      "roughness": 130.0
+    },
+    {
+      "source": 31,
+      "target": 50,
+      "length": 1058.0841512289894,
+      "diameter": 268.64927885927136,
+      "roughness": 130.0
+    },
+    {
+      "source": 31,
+      "target": 51,
+      "length": 1182.8215190447727,
+      "diameter": 258.95457906321053,
+      "roughness": 130.0
+    },
+    {
+      "source": 31,
+      "target": 54,
+      "length": 1097.824253153266,
+      "diameter": 296.5631745845716,
+      "roughness": 130.0
+    },
+    {
+      "source": 31,
+      "target": 55,
+      "length": 1056.0874057941226,
+      "diameter": 269.4464277164514,
+      "roughness": 130.0
+    },
+    {
+      "source": 32,
+      "target": 35,
+      "length": 1008.2866023306486,
+      "diameter": 296.5074542597801,
+      "roughness": 130.0
+    },
+    {
+      "source": 32,
+      "target": 37,
+      "length": 1059.1002333857646,
+      "diameter": 290.12104154198136,
+      "roughness": 130.0
+    },
+    {
+      "source": 32,
+      "target": 46,
+      "length": 1002.158283305917,
+      "diameter": 274.6079002521276,
+      "roughness": 130.0
+    },
+    {
+      "source": 32,
+      "target": 53,
+      "length": 1191.7709708421744,
+      "diameter": 284.0733612089063,
+      "roughness": 130.0
+    },
+    {
+      "source": 32,
+      "target": 54,
+      "length": 1070.9842825250996,
+      "diameter": 262.04716150697453,
+      "roughness": 130.0
+    },
+    {
+      "source": 33,
+      "target": 34,
+      "length": 1027.3753257300625,
+      "diameter": 269.6629292282578,
+      "roughness": 130.0
+    },
+    {
+      "source": 33,
+      "target": 40,
+      "length": 1011.8471382498477,
+      "diameter": 272.0382089506702,
+      "roughness": 130.0
+    },
+    {
+      "source": 33,
+      "target": 43,
+      "length": 1013.227600897284,
+      "diameter": 257.84742421586185,
+      "roughness": 130.0
+    },
+    {
+      "source": 33,
+      "target": 45,
+      "length": 1000.7665890708347,
+      "diameter": 269.92118897278823,
+      "roughness": 130.0
+    },
+    {
+      "source": 33,
+      "target": 47,
+      "length": 1114.6814497120058,
+      "diameter": 296.75355917377567,
+      "roughness": 130.0
+    },
+    {
+      "source": 33,
+      "target": 57,
+      "length": 1131.2031613280033,
+      "diameter": 293.58830424209503,
+      "roughness": 130.0
+    },
+    {
+      "source": 33,
+      "target": 59,
+      "length": 1109.421962248453,
+      "diameter": 287.36122085021657,
+      "roughness": 130.0
+    },
+    {
+      "source": 34,
+      "target": 42,
+      "length": 1077.7619882781564,
+      "diameter": 278.51257473550686,
+      "roughness": 130.0
+    },
+    {
+      "source": 34,
+      "target": 44,
+      "length": 1056.619196865949,
+      "diameter": 262.02797642895206,
+      "roughness": 130.0
+    },
+    {
+      "source": 34,
+      "target": 46,
+      "length": 1037.5489997763634,
+      "diameter": 258.611474078039,
+      "roughness": 130.0
+    },
+    {
+      "source": 34,
+      "target": 50,
+      "length": 1096.8441927621059,
+      "diameter": 271.2020102148884,
+      "roughness": 130.0
+    },
+    {
+      "source": 34,
+      "target": 53,
+      "length": 1067.0167687172689,
+      "diameter": 270.1418590812245,
+      "roughness": 130.0
+    },
+    {
+      "source": 35,
+      "target": 37,
+      "length": 1066.4738081215594,
+      "diameter": 284.0230464235453,
+      "roughness": 130.0
+    },
+    {
+      "source": 35,
+      "target": 39,
+      "length": 1170.3062920323136,
+      "diameter": 289.44137632536064,
+      "roughness": 130.0
+    },
+    {
+      "source": 35,
+      "target": 48,
+      "length": 1107.2913037670307,
+      "diameter": 255.92502196031376,
+      "roughness": 130.0
+    },
+    {
+      "source": 35,
+      "target": 49,
+      "length": 1177.801806674001,
+      "diameter": 273.38669032168383,
+      "roughness": 130.0
+    },
+    {
+      "source": 35,
+      "target": 51,
+      "length": 1023.0873685038774,
+      "diameter": 263.11381795261616,
+      "roughness": 130.0
+    },
+    {
+      "source": 35,
+      "target": 52,
+      "length": 1117.7478658313728,
+      "diameter": 251.23155968011235,
+      "roughness": 130.0
+    },
+    {
+      "source": 35,
+      "target": 57,
+      "length": 1037.8953751268675,
+      "diameter": 261.77993728912867,
+      "roughness": 130.0
+    },
+    {
+      "source": 36,
+      "target": 38,
+      "length": 1116.5408243618115,
+      "diameter": 269.3852112328527,
+      "roughness": 130.0
+    },
+    {
+      "source": 36,
+      "target": 39,
+      "length": 1103.9486303375347,
+      "diameter": 260.1894170718881,
+      "roughness": 130.0
+    },
+    {
+      "source": 36,
+      "target": 41,
+      "length": 1054.9443010319885,
+      "diameter": 251.9261343154083,
+      "roughness": 130.0
+    },
+    {
+      "source": 36,
+      "target": 52,
+      "length": 1154.2799341454606,
+      "diameter": 259.886093393779,
+      "roughness": 130.0
+    },
+    {
+      "source": 36,
+      "target": 55,
+      "length": 1157.3668487578382,
+      "diameter": 252.85488169830782,
+      "roughness": 130.0
+    },
+    {
+      "source": 36,
+      "target": 57,
+      "length": 1076.8941781974133,
+      "diameter": 256.3366421812265,
+      "roughness": 130.0
+    },
+    {
+      "source": 37,
+      "target": 40,
+      "length": 1197.596789691076,
+      "diameter": 273.47530704877187,
+      "roughness": 130.0
+    },
+    {
+      "source": 37,
+      "target": 41,
+      "length": 1185.017149291224,
+      "diameter": 274.075829917267,
+      "roughness": 130.0
+    },
+    {
+      "source": 37,
+      "target": 42,
+      "length": 1086.0144254047482,
+      "diameter": 274.44521180180175,
+      "roughness": 130.0
+    },
+    {
+      "source": 38,
+      "target": 40,
+      "length": 1157.9599358693183,
+      "diameter": 253.4851819861026,
+      "roughness": 130.0
+    },
+    {
+      "source": 38,
+      "target": 48,
+      "length": 1151.4041742376985,
+      "diameter": 277.2564691086321,
+      "roughness": 130.0
+    },
+    {
+      "source": 38,
+      "target": 52,
+      "length": 1166.0919417120192,
+      "diameter": 283.3947032465015,
+      "roughness": 130.0
+    },
+    {
+      "source": 38,
+      "target": 53,
+      "length": 1097.6599619074082,
+      "diameter": 254.99564354263,
+      "roughness": 130.0
+    },
+    {
+      "source": 38,
+      "target": 54,
+      "length": 1159.4472204596668,
+      "diameter": 298.1234236196321,
+      "roughness": 130.0
+    },
+    {
+      "source": 39,
+      "target": 40,
+      "length": 1166.95879071212,
+      "diameter": 293.14583066590933,
+      "roughness": 130.0
+    },
+    {
+      "source": 39,
+      "target": 46,
+      "length": 1192.7500335642305,
+      "diameter": 270.35949467848496,
+      "roughness": 130.0
+    },
+    {
+      "source": 39,
+      "target": 47,
+      "length": 1017.8335334878342,
+      "diameter": 271.0112172710934,
+      "roughness": 130.0
+    },
+    {
+      "source": 39,
+      "target": 48,
+      "length": 1097.6596062957726,
+      "diameter": 292.65817775838735,
+      "roughness": 130.0
+    },
+    {
+      "source": 39,
+      "target": 49,
+      "length": 1057.9176127301105,
+      "diameter": 269.2334388735861,
+      "roughness": 130.0
+    },
+    {
+      "source": 39,
+      "target": 51,
+      "length": 1012.578161129805,
+      "diameter": 292.48770207769115,
+      "roughness": 130.0
+    },
+    {
+      "source": 39,
+      "target": 54,
+      "length": 1174.2973114868398,
+      "diameter": 272.9020535662432,
+      "roughness": 130.0
+    },
+    {
+      "source": 40,
+      "target": 44,
+      "length": 1047.9716488125412,
+      "diameter": 267.41573272338974,
+      "roughness": 130.0
+    },
+    {
+      "source": 40,
+      "target": 50,
+      "length": 1192.9056721721804,
+      "diameter": 267.2099742990418,
+      "roughness": 130.0
+    },
+    {
+      "source": 40,
+      "target": 51,
+      "length": 1011.5915628044307,
+      "diameter": 251.8030380040279,
+      "roughness": 130.0
+    },
+    {
+      "source": 41,
+      "target": 46,
+      "length": 1173.6332066167724,
+      "diameter": 256.69000614778463,
+      "roughness": 130.0
+    },
+    {
+      "source": 41,
+      "target": 47,
+      "length": 1006.536982931167,
+      "diameter": 287.1547499949784,
+      "roughness": 130.0
+    },
+    {
+      "source": 41,
+      "target": 49,
+      "length": 1028.4289888743633,
+      "diameter": 270.48960970659897,
+      "roughness": 130.0
+    },
+    {
+      "source": 41,
+      "target": 52,
+      "length": 1162.0890004354337,
+      "diameter": 262.8241946239238,
+      "roughness": 130.0
+    },
+    {
+      "source": 41,
+      "target": 59,
+      "length": 1126.8548950850104,
+      "diameter": 279.81616104924893,
+      "roughness": 130.0
+    },
+    {
+      "source": 42,
+      "target": 46,
+      "length": 1048.600689558005,
+      "diameter": 269.9098055118268,
+      "roughness": 130.0
+    },
+    {
+      "source": 42,
+      "target": 51,
+      "length": 1041.7869961979386,
+      "diameter": 275.6398992808901,
+      "roughness": 130.0
+    },
+    {
+      "source": 42,
+      "target": 54,
+      "length": 1146.259019605217,
+      "diameter": 254.32151810499116,
+      "roughness": 130.0
+    },
+    {
+      "source": 43,
+      "target": 45,
+      "length": 1087.4521273247096,
+      "diameter": 299.7752608347389,
+      "roughness": 130.0
+    },
+    {
+      "source": 43,
+      "target": 55,
+      "length": 1035.5815844071742,
+      "diameter": 261.582182837445,
+      "roughness": 130.0
+    },
+    {
+      "source": 43,
+      "target": 59,
+      "length": 1084.8882550707344,
+      "diameter": 262.3357674326568,
+      "roughness": 130.0
+    },
+    {
+      "source": 44,
+      "target": 46,
+      "length": 1194.0088067922086,
+      "diameter": 296.53920073796627,
+      "roughness": 130.0
+    },
+    {
+      "source": 44,
+      "target": 47,
+      "length": 1017.8571339491442,
+      "diameter": 270.26366923011176,
+      "roughness": 130.0
+    },
+    {
+      "source": 44,
+      "target": 49,
+      "length": 1126.1658022685642,
+      "diameter": 267.00128970368695,
+      "roughness": 130.0
+    },
+    {
+      "source": 44,
+      "target": 54,
+      "length": 1070.1767065234565,
+      "diameter": 250.25844780463072,
+      "roughness": 130.0
+    },
+    {
+      "source": 44,
+      "target": 55,
+      "length": 1009.0543072196984,
+      "diameter": 286.4417803759339,
+      "roughness": 130.0
+    },
+    {
+      "source": 44,
+      "target": 56,
+      "length": 1009.5702252036955,
+      "diameter": 270.86246794443895,
+      "roughness": 130.0
+    },
+    {
+      "source": 45,
+      "target": 53,
+      "length": 1015.0312942521709,
+      "diameter": 282.73462397020535,
+      "roughness": 130.0
+    },
+    {
+      "source": 45,
+      "target": 56,
+      "length": 1024.4179208023168,
+      "diameter": 256.3657474842995,
+      "roughness": 130.0
+    },
+    {
+      "source": 45,
+      "target": 58,
+      "length": 1156.1484682175383,
+      "diameter": 270.9405940666278,
+      "roughness": 130.0
+    },
+    {
+      "source": 46,
+      "target": 48,
+      "length": 1133.4828603903616,
+      "diameter": 295.61619152114275,
+      "roughness": 130.0
+    },
+    {
+      "source": 46,
+      "target": 49,
+      "length": 1048.3610702664696,
+      "diameter": 271.1731133833078,
+      "roughness": 130.0
+    },
+    {
+      "source": 46,
+      "target": 53,
+      "length": 1090.8749135673352,
+      "diameter": 269.5558597299242,
+      "roughness": 130.0
+    },
+    {
+      "source": 46,
+      "target": 55,
+      "length": 1055.6326965890826,
+      "diameter": 260.18935849984547,
+      "roughness": 130.0
+    },
+    {
+      "source": 46,
+      "target": 57,
+      "length": 1183.0992822321434,
+      "diameter": 281.7876940759463,
+      "roughness": 130.0
+    },
+    {
+      "source": 47,
+      "target": 49,
+      "length": 1007.6964548481758,
+      "diameter": 263.4191183868223,
+      "roughness": 130.0
+    },
+    {
+      "source": 47,
+      "target": 50,
+      "length": 1089.9383958341666,
+      "diameter": 261.4076803068022,
+      "roughness": 130.0
+    },
+    {
+      "source": 47,
+      "target": 53,
+      "length": 1124.5980732970875,
+      "diameter": 297.0514206326497,
+      "roughness": 130.0
+    },
+    {
+      "source": 47,
+      "target": 57,
+      "length": 1165.7422278789354,
+      "diameter": 296.1023631467989,
+      "roughness": 130.0
+    },
+    {
+      "source": 48,
+      "target": 49,
+      "length": 1134.5925517655166,
+      "diameter": 286.189314496305,
+      "roughness": 130.0
+    },
+    {
+      "source": 48,
+      "target": 55,
+      "length": 1160.1764013013146,
+      "diameter": 283.96055475577606,
+      "roughness": 130.0
+    },
+    {
+      "source": 48,
+      "target": 58,
+      "length": 1108.9936615302217,
+      "diameter": 279.85884022884346,
+      "roughness": 130.0
+    },
+    {
+      "source": 49,
+      "target": 54,
+      "length": 1148.8422075662147,
+      "diameter": 299.00599563861675,
+      "roughness": 130.0
+    },
+    {
+      "source": 50,
+      "target": 57,
+      "length": 1122.8800237350374,
+      "diameter": 265.40742123617036,
+      "roughness": 130.0
+    },
+    {
+      "source": 50,
+      "target": 59,
+      "length": 1068.8695972586493,
+      "diameter": 297.5283597246804,
+      "roughness": 130.0
+    },
+    {
+      "source": 51,
+      "target": 58,
+      "length": 1034.608928383761,
+      "diameter": 265.55811124145447,
+      "roughness": 130.0
+    },
+    {
+      "source": 51,
+      "target": 59,
+      "length": 1067.8016678940962,
+      "diameter": 262.64559564885354,
+      "roughness": 130.0
+    },
+    {
+      "source": 52,
+      "target": 59,
+      "length": 1124.161145193694,
+      "diameter": 263.91429163434776,
+      "roughness": 130.0
+    },
+    {
+      "source": 53,
+      "target": 57,
+      "length": 1134.9491425699143,
+      "diameter": 282.237949064751,
+      "roughness": 130.0
+    },
+    {
+      "source": 54,
+      "target": 56,
+      "length": 1017.7314952258857,
+      "diameter": 267.01081504990583,
+      "roughness": 130.0
+    },
+    {
+      "source": 54,
+      "target": 58,
+      "length": 1003.8667310062996,
+      "diameter": 282.6925823675565,
+      "roughness": 130.0
+    },
+    {
+      "source": 55,
+      "target": 58,
+      "length": 1186.6713551714465,
+      "diameter": 271.20935169011807,
+      "roughness": 130.0
+    },
+    {
+      "source": 55,
+      "target": 59,
+      "length": 1011.2422273481558,
+      "diameter": 263.08691934069054,
+      "roughness": 130.0
+    },
+    {
+      "source": 56,
+      "target": 59,
+      "length": 1026.1511972206667,
+      "diameter": 283.90307378347416,
+      "roughness": 130.0
+    },
+    {
+      "source": 57,
+      "target": 58,
+      "length": 1160.9775730897397,
+      "diameter": 283.146273969938,
+      "roughness": 130.0
+    }
+  ],
+  "directed": false,
+  "num_nodes": 60,
+  "num_edges": 402,
+  "metadata": {
+    "generated": true,
+    "demands": [
+      -3.211587582438334,
+      0.07788782579851186,
+      0.04118919135453813,
+      0.09482302110758466,
+      0.02971601798560767,
+      0.061841187725376584,
+      0.09075854110725025,
+      0.029184163246871765,
+      0.08971257844107614,
+      0.012023685356838426,
+      0.0543286988471735,
+      0.08520209046108573,
+      0.06369297199577452,
+      0.06004125852560685,
+      0.07989305518632395,
+      0.0763057150085097,
+      0.03599927001263309,
+      0.029432392096631184,
+      0.08879022969786561,
+      0.07515100508924868,
+      0.03714065010290969,
+      0.010834590537488397,
+      0.051884228396477085,
+      0.0352786343090037,
+      0.05067084714535621,
+      0.09369142786449,
+      0.068511785534225,
+      0.029447601229467747,
+      0.038069673792231036,
+      0.0700489311967962,
+      0.015541691119502437,
+      0.08772137549783425,
+      0.012235905913645744,
+      0.03184997717037849,
+      0.026198361494741827,
+      0.08139399966840011,
+      0.02530301396801533,
+      0.024512873924180154,
+      0.09491760846563753,
+      0.08853803792293652,
+      0.02061495445720861,
+      0.012649684981850668,
+      0.0802780059677725,
+      0.012012868327115872,
+      0.08221798365277705,
+      0.023069837525879676,
+      0.04416817044071376,
+      0.07245254788853994,
+      0.0818277179627758,
+      0.09346751578135042,
+      0.043326095484186325,
+      0.03968334270407993,
+      0.051009972172558336,
+      0.042852130243707945,
+      0.025180432126447053,
+      0.038306834376747416,
+      0.08543838160019063,
+      0.0888356098140889,
+      0.04055827443945267,
+      0.08387310819266512
+    ]
+  }
+}
