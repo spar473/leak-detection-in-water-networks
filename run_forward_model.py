@@ -34,7 +34,8 @@ from pathlib import Path
 from glob import glob
 
 # Add forward-model to path
-sys.path.insert(0, '/Users/kevinnn.park/Documents/P4P/forward-model-refined')
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'forward-model-refined'))
 
 from core.network import WaterNetwork
 from core.solver import HydraulicSolver

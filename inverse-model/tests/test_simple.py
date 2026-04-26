@@ -7,7 +7,7 @@ import numpy as np
 from pathlib import Path
 
 # Add paths
-forward_model_path = Path('/Users/kevinnn.park/Documents/P4P/forward-model-refined')
+forward_model_path = Path(__file__).resolve().parent.parent.parent / "forward-model-refined"
 sys.path.insert(0, str(forward_model_path))
 
 from core.network import WaterNetwork
