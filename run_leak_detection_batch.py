@@ -17,6 +17,10 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -43,6 +47,15 @@ from core.solver import HydraulicSolver  # noqa: E402
 from metrics import LeakLocalizationMetrics  # noqa: E402
 from solvers import LassoSolver, RidgeSolver  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
+
+
+def ensure_connected(network) -> None:
+    """Raise a clear error when a network is disconnected."""
+    graph = nx.Graph()
+    graph.add_nodes_from(network.nodes.tolist())
+    graph.add_edges_from(network.edges.tolist())
+    if not nx.is_connected(graph):
+        raise ValueError("Network is disconnected; skipping invalid fixture.")
 
 
 def choose_sensor_nodes(num_nodes: int, sensor_count: int | None) -> List[int]:
@@ -233,6 +246,7 @@ def run_one_network(
 ) -> Dict[str, float]:
     """Run forward+inverse leak detection benchmark on one network."""
     network = load_network_from_json(str(network_path))
+    ensure_connected(network)
     solver = HydraulicSolver(network, tolerance=1e-3, relax=0.4)
 
     # Quick stability gate before expensive sensitivity analysis.

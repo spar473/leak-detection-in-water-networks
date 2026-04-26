@@ -4,17 +4,18 @@ Phase 2 Experiment: LASSO vs Ridge Baseline Comparison
 Compare LASSO and Ridge performance on test networks.
 """
 
-import sys
 import numpy as np
 from pathlib import Path
 import argparse
+import sys
 
-# Add paths
-forward_model_path = Path('/Users/kevinnn.park/Documents/P4P/forward-model-refined')
-sys.path.insert(0, str(forward_model_path))
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-inverse_model_path = Path('/Users/kevinnn.park/Documents/P4P/inverse-model')
-sys.path.insert(0, str(inverse_model_path))
+from project_paths import add_project_paths, default_network_dir
+
+add_project_paths()
 
 from core.network import WaterNetwork
 from core.solver import HydraulicSolver
@@ -43,7 +44,7 @@ def run_comparison_on_network(network_path: Path, network_name: str):
     analyzer = SensitivityAnalyzer(solver, epsilon=1e-4)
     
     # Compute A matrix
-    nominal_demands = np.full(network.num_nodes, 0.05)
+    nominal_demands = network.demands.copy()
     result = analyzer.compute_A(nominal_demands, sensor_nodes=list(range(network.num_nodes)))
     A = result['A']
     
@@ -136,8 +137,8 @@ def main():
         results = [run_comparison_on_network(network_path, network_name)]
     else:
         # Test all P4P networks
-        network_dir = Path('/Users/kevinnn.park/Documents/P4P/trial/networks')
-        networks = ['graph10.json', 'graph20.json', 'random_n8_s10.json', 'random_n8_s3.json']
+        network_dir = default_network_dir()
+        networks = [path.name for path in sorted(network_dir.glob('*.json'))[:4]]
         results = []
         
         for network_file in networks:
@@ -156,9 +157,10 @@ def main():
     
     for result in results:
         print(f"{result['network']}:")
-        lasso_f1 = result['metrics_lasso'].get('F1', 0)
-        ridge_f1 = result['metrics_ridge'].get('F1', 0)
-        print(f"  LASSO F1: {lasso_f1:.4f}, Ridge F1: {ridge_f1:.4f}")
+        print(
+            f"  LASSO top-1: {result['metrics_lasso']['top_1_accuracy']:.4f}, "
+            f"Ridge top-1: {result['metrics_ridge']['top_1_accuracy']:.4f}"
+        )
 
 
 if __name__ == "__main__":

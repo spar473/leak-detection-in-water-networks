@@ -14,6 +14,12 @@ from typing import Dict, Tuple, Optional, List
 import sys
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from project_paths import add_project_paths
+
 
 class ScenarioLoader:
     """
@@ -134,9 +140,7 @@ class SensitivityMatrixBuilder:
         self.network_path = Path(network_path)
         
         # Add forward model to path if not present
-        forward_model_path = Path('/Users/kevinnn.park/Documents/P4P/forward-model-refined')
-        if str(forward_model_path) not in sys.path:
-            sys.path.insert(0, str(forward_model_path))
+        add_project_paths()
     
     def compute_A(
         self,
@@ -169,7 +173,7 @@ class SensitivityMatrixBuilder:
         analyzer = SensitivityAnalyzer(solver, epsilon=epsilon)
         
         # Compute A
-        result = analyzer.compute_A(demands, sensor_nodes)
+        result = analyzer.compute_A(demands, sensor_nodes=sensor_nodes)
         
         return result['A']
     

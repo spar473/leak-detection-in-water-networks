@@ -17,9 +17,15 @@ Output: JSON files compatible with forward model loaders
 import numpy as np
 import json
 import argparse
+import sys
 from pathlib import Path
 from typing import Tuple, List, Dict, Optional
 import networkx as nx
+
+from project_paths import GENERATED_NETWORK_DIR
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 class NetworkTopologyGenerator:
@@ -293,7 +299,7 @@ class NetworkExporter:
         G: nx.Graph,
         demands: Optional[np.ndarray] = None,
         filename: Optional[str] = None,
-        output_dir: str = "/Users/kevinnn.park/Documents/P4P/data/networks_generated"
+        output_dir: str = str(GENERATED_NETWORK_DIR)
     ) -> Dict:
         """
         Export network to JSON (networkx format).
@@ -363,6 +369,53 @@ class NetworkExporter:
             print(f"  Demands: sum={np.sum(demands):.2e} (should be ~0)")
         
         return network_dict
+
+
+def build_connected_topology(args, seed):
+    """Generate a topology and retry random graphs until connected."""
+    if args.type == 'ring':
+        return NetworkTopologyGenerator.ring_network(
+            num_nodes=args.nodes,
+            pipe_length=args.pipe_length,
+            pipe_diameter=args.diameter,
+            roughness=args.roughness,
+            seed=seed,
+        )
+
+    if args.type == 'grid':
+        return NetworkTopologyGenerator.grid_network(
+            rows=args.rows,
+            cols=args.cols,
+            grid_spacing=args.pipe_length,
+            pipe_diameter=args.diameter,
+            roughness=args.roughness,
+            seed=seed,
+        )
+
+    if args.type == 'scale-free':
+        return NetworkTopologyGenerator.scale_free_network(
+            num_nodes=args.nodes,
+            attachment_edges=int(args.edges),
+            pipe_length_range=(args.pipe_length, args.pipe_length_max),
+            pipe_diameter_range=(args.diameter, args.diameter_max),
+            roughness=args.roughness,
+            seed=seed,
+        )
+
+    for attempt in range(25):
+        local_seed = None if seed is None else seed + attempt
+        graph = NetworkTopologyGenerator.random_network(
+            num_nodes=args.nodes,
+            edge_probability=args.edges,
+            pipe_length_range=(args.pipe_length, args.pipe_length_max),
+            pipe_diameter_range=(args.diameter, args.diameter_max),
+            roughness=args.roughness,
+            seed=local_seed,
+        )
+        if graph.number_of_edges() > 0 and nx.is_connected(graph):
+            return graph
+
+    raise RuntimeError("Failed to generate a connected random network after 25 attempts.")
 
 
 def main():
@@ -468,7 +521,7 @@ def main():
     parser.add_argument(
         '--output',
         type=str,
-        default='/Users/kevinnn.park/Documents/P4P/data/networks_generated',
+        default=str(GENERATED_NETWORK_DIR),
         help='Output directory'
     )
     parser.add_argument(
@@ -504,44 +557,7 @@ def main():
         
         # Generate topology
         print(f"Generating {args.type} network...")
-        if args.type == 'ring':
-            G = NetworkTopologyGenerator.ring_network(
-                num_nodes=args.nodes,
-                pipe_length=args.pipe_length,
-                pipe_diameter=args.diameter,
-                roughness=args.roughness,
-                seed=seed
-            )
-        
-        elif args.type == 'random':
-            G = NetworkTopologyGenerator.random_network(
-                num_nodes=args.nodes,
-                edge_probability=args.edges,
-                pipe_length_range=(args.pipe_length, args.pipe_length_max),
-                pipe_diameter_range=(args.diameter, args.diameter_max),
-                roughness=args.roughness,
-                seed=seed
-            )
-        
-        elif args.type == 'grid':
-            G = NetworkTopologyGenerator.grid_network(
-                rows=args.rows,
-                cols=args.cols,
-                grid_spacing=args.pipe_length,
-                pipe_diameter=args.diameter,
-                roughness=args.roughness,
-                seed=seed
-            )
-        
-        elif args.type == 'scale-free':
-            G = NetworkTopologyGenerator.scale_free_network(
-                num_nodes=args.nodes,
-                attachment_edges=int(args.edges),
-                pipe_length_range=(args.pipe_length, args.pipe_length_max),
-                pipe_diameter_range=(args.diameter, args.diameter_max),
-                roughness=args.roughness,
-                seed=seed
-            )
+        G = build_connected_topology(args, seed)
         
         # Generate demand profile
         print(f"Generating {args.demand_type} demands...")

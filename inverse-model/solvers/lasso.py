@@ -33,6 +33,7 @@ class LassoSolver(InverseSolver):
         cv_folds: int = 5,
         n_lambdas: int = 25,
         non_negative: bool = True,
+        normalize_columns: bool = True,
         verbose: int = 1,
         name: str = "LASSO"
     ):
@@ -44,6 +45,7 @@ class LassoSolver(InverseSolver):
             cv_folds: Number of CV folds for lambda selection
             n_lambdas: Number of lambda values to evaluate on a log grid
             non_negative: Clip predicted leaks to be >= 0
+            normalize_columns: Scale columns of A before fitting and unscale predictions
             verbose: Verbosity (0=quiet, 1=info, 2=debug)
             name: Solver name
         """
@@ -52,11 +54,39 @@ class LassoSolver(InverseSolver):
         self.cv_folds = cv_folds
         self.n_lambdas = n_lambdas
         self.non_negative = non_negative
+        self.normalize_columns = normalize_columns
         self.verbose = verbose
         
         self.lambda_ = None
         self.lambdas_tested = None
         self.cv_scores = None
+        self.column_scales_ = None
+
+    def _scale_A(self, A: np.ndarray, fit: bool = False) -> np.ndarray:
+        """
+        Optionally normalize sensitivity columns for fair LASSO regularization.
+
+        If A_scaled[:, j] = A[:, j] / s_j, LASSO solves for z where
+        y ~= A_scaled @ z. Original leak rates are x_j = z_j / s_j.
+        """
+        if not self.normalize_columns:
+            if fit:
+                self.column_scales_ = np.ones(A.shape[1], dtype=float)
+            return A
+
+        if fit:
+            scales = np.linalg.norm(A, axis=0)
+            self.column_scales_ = np.where(scales > 1e-12, scales, 1.0)
+        elif self.column_scales_ is None:
+            raise RuntimeError("LASSO column scales are missing. Call fit() first.")
+
+        return A / self.column_scales_
+
+    def _unscale_x(self, x_scaled: np.ndarray) -> np.ndarray:
+        """Convert coefficients from scaled-A units back to leak-rate units."""
+        if self.column_scales_ is None:
+            return x_scaled
+        return x_scaled / self.column_scales_
 
     @staticmethod
     def _kfold_indices(n_items: int, n_folds: int, rng: np.random.RandomState):
@@ -134,6 +164,8 @@ class LassoSolver(InverseSolver):
         num_nodes = A.shape[1]
         num_scenarios = y_train.shape[0]
         
+        A_fit = self._scale_A(A, fit=True)
+
         # Generate lambda sequence (log scale)
         lambda_min, lambda_max = self.lambda_range
         lambdas = np.logspace(np.log10(lambda_min), np.log10(lambda_max), self.n_lambdas)
@@ -145,7 +177,7 @@ class LassoSolver(InverseSolver):
 
         cv_scores: List[float] = []
         for lam in lambdas:
-            score = self._cv_score_lambda(A, y_train, lam)
+            score = self._cv_score_lambda(A_fit, y_train, lam)
             cv_scores.append(score)
 
         best_idx = int(np.argmin(cv_scores))
@@ -159,6 +191,7 @@ class LassoSolver(InverseSolver):
             "cv_folds": self.cv_folds,
             "lambda_range": self.lambda_range,
             "n_lambdas": self.n_lambdas,
+            "normalize_columns": self.normalize_columns,
             "num_scenarios_trained": num_scenarios,
             "num_nodes": num_nodes,
             "cv_scores": cv_scores,
@@ -193,6 +226,7 @@ class LassoSolver(InverseSolver):
         
         num_scenarios = y.shape[0]
         num_nodes = A.shape[1]
+        A_solve = self._scale_A(A, fit=False)
         
         # Solve for each scenario
         x_solutions = np.zeros((num_scenarios, num_nodes))
@@ -207,8 +241,8 @@ class LassoSolver(InverseSolver):
             )
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", category=ConvergenceWarning)
-                lasso_fixed.fit(A, y_scenario)
-            x_hat = lasso_fixed.coef_
+                lasso_fixed.fit(A_solve, y_scenario)
+            x_hat = self._unscale_x(lasso_fixed.coef_)
 
             if self.non_negative:
                 x_hat = np.clip(x_hat, 0.0, None)
@@ -238,6 +272,7 @@ class LassoSolver(InverseSolver):
         
         num_scenarios = y.shape[0]
         num_nodes = A.shape[1]
+        A_solve = self._scale_A(A, fit=False)
         x_solutions = np.zeros((num_scenarios, num_nodes))
         
         for scenario_idx in range(num_scenarios):
@@ -245,8 +280,8 @@ class LassoSolver(InverseSolver):
             lasso = Lasso(alpha=lambda_, fit_intercept=False, max_iter=50000)
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", category=ConvergenceWarning)
-                lasso.fit(A, y_scenario)
-            x_hat = lasso.coef_
+                lasso.fit(A_solve, y_scenario)
+            x_hat = self._unscale_x(lasso.coef_)
             if self.non_negative:
                 x_hat = np.clip(x_hat, 0.0, None)
             x_solutions[scenario_idx] = x_hat

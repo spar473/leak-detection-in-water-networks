@@ -3,6 +3,10 @@ Enhanced plotting utilities for network visualization with matplotlib.
 """
 
 import numpy as np
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.collections import LineCollection
@@ -249,3 +253,27 @@ def print_summary(network, result, leaks=None, title="Forward Model Results"):
                 print(f"  Node {node}: {leaks[node]:.5f} m³/s")
     
     print(f"{'='*70}\n")
+
+
+def plot_network(network, heads=None, flows=None, title="Water Network Topology", output_file=None, figsize=(12, 8)):
+    """Backward-compatible alias used by older examples."""
+    return plot_network_topology(
+        network,
+        heads=heads,
+        flows=flows,
+        title=title,
+        output_file=output_file,
+        figsize=figsize,
+    )
+
+
+def plot_heads(sensor_nodes, y_true, y_pred=None, title="Measured Heads at Sensors", output_file=None, figsize=(12, 6)):
+    """Backward-compatible alias used by older examples."""
+    return plot_heads_comparison(
+        sensor_nodes,
+        y_true,
+        y_pred=y_pred,
+        title=title,
+        output_file=output_file,
+        figsize=figsize,
+    )

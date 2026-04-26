@@ -102,3 +102,10 @@ class WaterNetwork:
     def get_incidence_matrix(self):
         """Return incidence matrix B."""
         return self.B
+
+    @classmethod
+    def from_json(cls, json_path):
+        """Compatibility wrapper for older scripts that expect a classmethod loader."""
+        from utils.loaders import load_network_from_json
+
+        return load_network_from_json(str(json_path))
