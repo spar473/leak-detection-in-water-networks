@@ -33,6 +33,8 @@ def generate_scenarios(
     n_val=25,
     n_test=25,
     n_test_leaks=3,
+    leak_count=None,
+    max_attempts=None,
     max_leak_rate=0.05,
     noise_std=0.02,
     seed=42,
@@ -59,7 +61,7 @@ def generate_scenarios(
         noise_std=noise_std,
     )
 
-    print(f"\n[2] Generating {n_scenarios} scenarios...")
+    print(f"\n[2] Generating {n_scenarios} scenarios (filling to target)...")
     all_data = []
     stats = {
         "total": n_scenarios,
@@ -68,17 +70,29 @@ def generate_scenarios(
         "test": n_test,
         "converged": 0,
         "failed": 0,
+        "attempts": 0,
     }
 
-    for i in range(n_scenarios):
-        if (i + 1) % 50 == 0:
-            print(f"  Progress: {i + 1}/{n_scenarios}")
+    attempts = 0
+    while len(all_data) < n_scenarios:
+        attempts += 1
+        stats["attempts"] = attempts
+        if attempts % 50 == 0:
+            print(f"  Progress attempts: {attempts}, collected: {len(all_data)}/{n_scenarios}")
+
+        if max_attempts is not None and attempts > max_attempts:
+            print(f"  Reached max_attempts={max_attempts}; stopping early")
+            break
 
         try:
             demands = network.demands.copy()
             leaks = np.zeros(network.num_nodes)
 
-            num_leaks = int(rng.randint(0, n_test_leaks + 1))
+            if leak_count is not None:
+                num_leaks = int(max(0, min(int(leak_count), network.num_nodes)))
+            else:
+                num_leaks = int(rng.randint(0, n_test_leaks + 1))
+
             if num_leaks > 0:
                 leak_locs = rng.choice(
                     network.num_nodes,
@@ -88,13 +102,14 @@ def generate_scenarios(
                 leaks[leak_locs] = rng.uniform(0.001, max_leak_rate, size=len(leak_locs))
 
             result = solver.solve(demands, leaks)
+            stats["attempts"] = attempts
             if not result["converged"]:
                 stats["failed"] += 1
                 continue
 
             stats["converged"] += 1
             heads = result["heads"]
-            heads_noisy = measurement_model.measure(heads, seed=seed + i)
+            heads_noisy = measurement_model.measure(heads, seed=seed + attempts)
 
             all_data.append(
                 {
@@ -107,7 +122,7 @@ def generate_scenarios(
             )
         except Exception as exc:
             stats["failed"] += 1
-            print(f"  Warning: scenario {i} failed: {exc}")
+            print(f"  Warning: scenario attempt {attempts} failed: {exc}")
 
     if not all_data:
         raise RuntimeError("No scenarios converged; no CSV files were created.")
@@ -196,6 +211,8 @@ def main():
     parser.add_argument("--max-leak", type=float, default=0.05, help="Max leak rate [m^3/s]")
     parser.add_argument("--noise-std", type=float, default=0.02, help="Measurement noise std")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
+    parser.add_argument("--leak-count", type=int, default=None, help="Force exactly N leak nodes per scenario")
+    parser.add_argument("--max-attempts", type=int, default=None, help="Max attempts to try for converged scenarios (None=infinite)")
 
     args = parser.parse_args()
 
@@ -215,6 +232,8 @@ def main():
         n_val=args.n_val,
         n_test=args.n_test,
         n_test_leaks=3,
+        leak_count=args.leak_count,
+        max_attempts=args.max_attempts,
         max_leak_rate=args.max_leak,
         noise_std=args.noise_std,
         seed=args.seed,

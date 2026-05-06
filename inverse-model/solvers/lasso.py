@@ -32,7 +32,7 @@ class LassoSolver(InverseSolver):
         lambda_range: Tuple[float, float] = (1e-4, 1e-1),
         cv_folds: int = 5,
         n_lambdas: int = 25,
-        non_negative: bool = True,
+        non_negative: bool = False,
         normalize_columns: bool = True,
         verbose: int = 1,
         name: str = "LASSO"
