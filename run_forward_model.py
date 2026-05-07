@@ -150,12 +150,14 @@ def run_single_network(network_path, demands_per_node=None, leak_nodes=None, lea
         
         if verbose:
             print(f"\n[4] Creating visualizations...")
+        leak_nodes_for_plot = np.where(leaks > 0)[0].tolist() if leaks.sum() > 0 else []
         
         # Network topology
         plot_network_topology(
             network,
             heads=result['heads'],
             flows=result['flows'],
+            leak_nodes=leak_nodes_for_plot,
             title=f"Network: {Path(network_path).stem}",
             output_file=str(output_dir / f"{Path(network_path).stem}_topology.png")
         )

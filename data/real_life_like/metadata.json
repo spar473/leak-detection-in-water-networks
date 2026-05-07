@@ -1,0 +1,23 @@
+{
+  "generator": "generate_real_life_like_network.py",
+  "region_archetype": "Porirua Titahi Bay scaled-down synthetic network",
+  "seed": 20260507,
+  "scale_notes": {
+    "real_area_reference_m": 2000.0,
+    "synthetic_area_m": 500.0,
+    "spatial_scale_factor": 0.25,
+    "model_population": 180,
+    "hydraulic_clock": "24-hour demand profile retained"
+  },
+  "validation": {
+    "num_nodes": 40,
+    "num_pipes": 60,
+    "meshedness": 0.28,
+    "max_degree": 4,
+    "demand_volume_l": 577166.616,
+    "leak_volume_l": 126990.8964,
+    "leakage_fraction": 0.22002,
+    "slow_leak_count": 5,
+    "burst_count": 4
+  }
+}

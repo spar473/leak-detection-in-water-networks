@@ -12,6 +12,7 @@ single-leak and multi-leak scenarios.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -50,6 +51,22 @@ class CaseResult:
     ridge_confusion: np.ndarray
 
 
+@dataclass(frozen=True)
+class CaseInfo:
+    network_name: str
+    scenario_name: str
+    num_nodes: int
+    num_pipes: int
+    leak_count: int
+    sensor_nodes: list[int]
+    train_samples: int
+    test_samples: int
+    lambda_min: float
+    lambda_max: float
+    n_lambdas: int
+    cv_folds: int
+
+
 def configure_plot_style() -> None:
     plt.rcParams.update(
         {
@@ -72,6 +89,74 @@ def parse_int_list(value: str | None) -> list[int] | None:
     if value is None or value.strip().lower() in {"", "all"}:
         return None
     return [int(item.strip()) for item in value.split(",") if item.strip()]
+
+
+def choose_sensor_nodes(num_nodes: int, sensor_nodes_arg: str | None, sensor_count: int | None, network_path: Path | None = None, random_sensors: int | None = None) -> list[int]:
+    explicit_nodes = parse_int_list(sensor_nodes_arg)
+    if explicit_nodes is not None:
+        invalid = [node for node in explicit_nodes if node < 0 or node >= num_nodes]
+        if invalid:
+            raise ValueError(f"Sensor node(s) out of range for n={num_nodes}: {invalid}")
+        return explicit_nodes
+
+    if random_sensors is not None and random_sensors > 0:
+        return _choose_random_dispersed_sensors(num_nodes, random_sensors, network_path)
+
+    if sensor_count is None or sensor_count <= 0 or sensor_count >= num_nodes:
+        return list(range(num_nodes))
+
+    return np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()
+
+
+def _choose_random_dispersed_sensors(num_nodes: int, count: int, network_path: Path | None = None) -> list[int]:
+    """Select random sensors ensuring spatial dispersion."""
+    if count >= num_nodes:
+        return list(range(num_nodes))
+    
+    # Try to use network positions for spatial awareness
+    positions = {}
+    if network_path and network_path.exists():
+        try:
+            data = load_network_json(network_path)
+            for index, node_data in enumerate(data.get("nodes", [])):
+                if isinstance(node_data, dict) and "x" in node_data and "y" in node_data:
+                    node_id = int(node_data.get("id", index))
+                    positions[node_id] = (float(node_data["x"]), float(node_data["y"]))
+        except Exception:
+            pass
+    
+    if len(positions) == num_nodes:
+        # Use spatial dispersion via farthest-point sampling
+        selected = []
+        remaining = set(range(num_nodes))
+        
+        # Start with a random node
+        first = np.random.choice(list(remaining))
+        selected.append(first)
+        remaining.remove(first)
+        
+        # Greedily add nodes that are farthest from selected set
+        while len(selected) < count and remaining:
+            max_dist = -1
+            farthest = None
+            for candidate in remaining:
+                min_dist_to_selected = min(
+                    np.hypot(positions[candidate][0] - positions[sel][0],
+                             positions[candidate][1] - positions[sel][1])
+                    for sel in selected
+                )
+                if min_dist_to_selected > max_dist:
+                    max_dist = min_dist_to_selected
+                    farthest = candidate
+            if farthest is not None:
+                selected.append(farthest)
+                remaining.remove(farthest)
+        
+        return sorted(selected)
+    else:
+        # No position data, just random selection ensuring spread
+        selected = sorted(np.random.choice(num_nodes, size=count, replace=False).tolist())
+        return selected
 
 
 def natural_int(path: Path, prefix: str) -> int:
@@ -97,6 +182,194 @@ def extract_vectors(df: pd.DataFrame, prefix: str) -> np.ndarray:
     if not cols:
         raise ValueError(f"No columns found for prefix {prefix!r}")
     return df[cols].to_numpy(dtype=float)
+
+
+def infer_leak_nodes_from_data(train_df: pd.DataFrame, test_df: pd.DataFrame) -> list[int]:
+    pattern = re.compile(r"^leak_(\d+)$")
+    leak_cols = sorted(
+        [col for col in train_df.columns if pattern.match(col)],
+        key=lambda col: int(pattern.match(col).group(1)),
+    )
+    if not leak_cols:
+        return []
+
+    combined = pd.concat([train_df[leak_cols], test_df[leak_cols]], axis=0, ignore_index=True)
+    active_mask = (combined.to_numpy(dtype=float) != 0).any(axis=0)
+    return [int(pattern.match(col).group(1)) for col, is_active in zip(leak_cols, active_mask) if is_active]
+
+
+def select_sensor_columns(values: np.ndarray, sensor_nodes: list[int]) -> np.ndarray:
+    if values.shape[1] <= max(sensor_nodes, default=-1):
+        raise ValueError(
+            f"Requested sensor node {max(sensor_nodes)} but data only has {values.shape[1]} head columns"
+        )
+    return values[:, sensor_nodes]
+
+
+def compact_int_list(values: list[int], max_items: int = 12) -> str:
+    if len(values) <= max_items:
+        return ",".join(str(value) for value in values)
+    head_count = max_items // 2
+    tail_count = max_items - head_count
+    head = ",".join(str(value) for value in values[:head_count])
+    tail = ",".join(str(value) for value in values[-tail_count:])
+    return f"{head},...,{tail}"
+
+
+def format_case_context(case_info: CaseInfo) -> str:
+    sensors = compact_int_list(case_info.sensor_nodes)
+    return (
+        f"{case_info.network_name}/{case_info.scenario_name} | "
+        f"nodes={case_info.num_nodes}, pipes={case_info.num_pipes}, leaks={case_info.leak_count}, "
+        f"sensors={len(case_info.sensor_nodes)} [{sensors}] | "
+        f"train={case_info.train_samples}, test={case_info.test_samples}, "
+        f"lambda={case_info.lambda_min:.1e}-{case_info.lambda_max:.1e} ({case_info.n_lambdas}), "
+        f"cv={case_info.cv_folds}"
+    )
+
+
+def add_plot_context(fig, context: str) -> None:
+    fig.text(0.01, 0.01, context, ha="left", va="bottom", fontsize=7.5, color="#444444")
+
+
+def load_network_json(network_path: Path) -> dict:
+    with open(network_path, "r") as file:
+        return json.load(file)
+
+
+def extract_node_positions(network_path: Path, network) -> dict[int, tuple[float, float]]:
+    data = load_network_json(network_path)
+    positions: dict[int, tuple[float, float]] = {}
+    for index, node_data in enumerate(data.get("nodes", [])):
+        if isinstance(node_data, dict) and "x" in node_data and "y" in node_data:
+            node_id = int(node_data.get("id", index))
+            positions[node_id] = (float(node_data["x"]), float(node_data["y"]))
+
+    if len(positions) == network.num_nodes:
+        return positions
+
+    angles = np.linspace(0, 2 * np.pi, network.num_nodes, endpoint=False)
+    return {
+        int(node): (float(np.cos(angle)), float(np.sin(angle)))
+        for node, angle in zip(network.nodes.tolist(), angles)
+    }
+
+
+def build_nodes_dataframe(network_path: Path, network, sensor_nodes: list[int]) -> pd.DataFrame:
+    positions = extract_node_positions(network_path, network)
+    sensor_set = set(sensor_nodes)
+    rows = []
+    for index, node in enumerate([int(node) for node in network.nodes.tolist()]):
+        x, y = positions[node]
+        rows.append(
+            {
+                "node_id": node,
+                "demand": float(network.demands[index]),
+                "x": x,
+                "y": y,
+                "is_sensor": bool(node in sensor_set),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def build_pipes_dataframe(network) -> pd.DataFrame:
+    rows = []
+    lengths = network.params.get("length", np.zeros(network.num_edges))
+    diameters = network.params.get("diameter", np.zeros(network.num_edges))
+    roughnesses = network.params.get("roughness", np.zeros(network.num_edges))
+    for pipe_id, (src, tgt) in enumerate(network.edges):
+        rows.append(
+            {
+                "pipe_id": int(pipe_id),
+                "source": int(src),
+                "target": int(tgt),
+                "length": float(lengths[pipe_id]),
+                "diameter": float(diameters[pipe_id]),
+                "roughness": float(roughnesses[pipe_id]),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def write_case_information(
+    out_dir: Path,
+    network_path: Path,
+    scenario_dir: Path,
+    network,
+    sensor_nodes: list[int],
+    case_info: CaseInfo,
+    baseline: dict,
+    row: dict[str, float | int | str],
+) -> None:
+    nodes_df = build_nodes_dataframe(network_path, network, sensor_nodes)
+    pipes_df = build_pipes_dataframe(network)
+    sensors_df = nodes_df[nodes_df["is_sensor"]].copy()
+
+    nodes_df.to_csv(out_dir / "nodes.csv", index=False)
+    pipes_df.to_csv(out_dir / "pipes.csv", index=False)
+    sensors_df.to_csv(out_dir / "sensor_nodes.csv", index=False)
+
+    report = {
+        "network_path": str(network_path),
+        "scenario_dir": str(scenario_dir),
+        "network": {
+            "name": case_info.network_name,
+            "num_nodes": int(case_info.num_nodes),
+            "num_pipes": int(case_info.num_pipes),
+            "node_ids": [int(node) for node in network.nodes.tolist()],
+            "sensor_nodes": [int(node) for node in sensor_nodes],
+        },
+        "data": {
+            "scenario": case_info.scenario_name,
+            "leak_count": int(case_info.leak_count),
+            "train_samples": int(case_info.train_samples),
+            "test_samples": int(case_info.test_samples),
+        },
+        "solver": {
+            "lambda_min": float(case_info.lambda_min),
+            "lambda_max": float(case_info.lambda_max),
+            "n_lambdas": int(case_info.n_lambdas),
+            "cv_folds": int(case_info.cv_folds),
+            "lasso_lambda": float(row["lasso_lambda"]),
+            "ridge_lambda": float(row["ridge_lambda"]),
+            "A_condition_number": float(row["A_condition_number"]),
+        },
+        "baseline": {
+            "converged": bool(baseline.get("converged", False)),
+            "iterations": int(baseline.get("iterations", 0)),
+        },
+    }
+    (out_dir / "result_info.json").write_text(json.dumps(report, indent=2) + "\n")
+
+    lines = [
+        "Result information",
+        "==================",
+        f"Network: {case_info.network_name}",
+        f"Scenario: {case_info.scenario_name}",
+        f"Network path: {network_path}",
+        f"Scenario path: {scenario_dir}",
+        f"Nodes: {case_info.num_nodes}",
+        f"Pipes: {case_info.num_pipes}",
+        f"Leak count: {case_info.leak_count}",
+        f"Sensor nodes ({len(sensor_nodes)}): {','.join(str(node) for node in sensor_nodes)}",
+        f"Train/test samples: {case_info.train_samples}/{case_info.test_samples}",
+        f"Lambda grid: {case_info.lambda_min:.6g} to {case_info.lambda_max:.6g}, n={case_info.n_lambdas}",
+        f"CV folds: {case_info.cv_folds}",
+        f"LASSO lambda: {float(row['lasso_lambda']):.6g}",
+        f"Ridge lambda: {float(row['ridge_lambda']):.6g}",
+        f"A condition number: {float(row['A_condition_number']):.6g}",
+        "",
+        "Files",
+        "-----",
+        "nodes.csv: node_id, demand, x, y, is_sensor",
+        "pipes.csv: pipe_id, source, target, length, diameter, roughness",
+        "sensor_nodes.csv: selected sensor node rows",
+        "result_info.json: machine-readable case metadata",
+    ]
+    (out_dir / "result_info.txt").write_text("\n".join(lines) + "\n")
+
+    print("\n".join(lines[:17]))
 
 
 def infer_leak_count(x_true: np.ndarray, threshold: float = 1e-8) -> int:
@@ -158,7 +431,14 @@ def save_confusion_csv(cm: np.ndarray, out_file: Path) -> None:
     pd.DataFrame(cm, index=labels, columns=labels).to_csv(out_file)
 
 
-def plot_confusion_matrix(cm: np.ndarray, out_file: Path, title: str, normalize: bool = True) -> None:
+def plot_confusion_matrix(
+    cm: np.ndarray,
+    out_file: Path,
+    title: str,
+    sensor_nodes: list[int],
+    context: str,
+    normalize: bool = True,
+) -> None:
     plot_cm = cm.copy()
     if normalize:
         row_sums = plot_cm.sum(axis=1, keepdims=True)
@@ -178,6 +458,15 @@ def plot_confusion_matrix(cm: np.ndarray, out_file: Path, title: str, normalize:
     ax.set_yticks(ticks)
     ax.set_xticklabels(ticks)
     ax.set_yticklabels(ticks)
+    sensor_set = set(sensor_nodes)
+    for label in ax.get_xticklabels():
+        if int(label.get_text()) in sensor_set:
+            label.set_color("#D62728")
+            label.set_fontweight("bold")
+    for label in ax.get_yticklabels():
+        if int(label.get_text()) in sensor_set:
+            label.set_color("#D62728")
+            label.set_fontweight("bold")
     ax.set_xlabel("Predicted leak node")
     ax.set_ylabel("True leak node")
     ax.set_title(title)
@@ -200,27 +489,148 @@ def plot_confusion_matrix(cm: np.ndarray, out_file: Path, title: str, normalize:
                     color="white" if value > threshold else "#1A1A1A",
                     fontsize=7,
                 )
-
+    ax.text(
+        0.0,
+        -0.12,
+        "Red tick labels are fixed sensor nodes.",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=8,
+        color="#555555",
+    )
+    add_plot_context(fig, context)
     fig.tight_layout()
     fig.savefig(out_file, dpi=220)
     plt.close(fig)
 
 
-def plot_sensitivity_heatmap(A: np.ndarray, out_file: Path, title: str) -> None:
+def plot_sensitivity_heatmap(A: np.ndarray, sensor_nodes: list[int], out_file: Path, title: str, context: str) -> None:
     fig, ax = plt.subplots(figsize=(10, 5.8))
     image = ax.imshow(A, aspect="auto", cmap="coolwarm")
     cbar = fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
     cbar.set_label("d(head) / d(leak)")
     ax.set_title(title)
     ax.set_xlabel("Leak node index")
-    ax.set_ylabel("Sensor index")
+    ax.set_ylabel("Sensor node")
+    if len(sensor_nodes) <= 30:
+        ax.set_yticks(np.arange(len(sensor_nodes)))
+        ax.set_yticklabels([str(node) for node in sensor_nodes])
     ax.grid(False)
+    add_plot_context(fig, context)
     fig.tight_layout()
     fig.savefig(out_file, dpi=220)
     plt.close(fig)
 
 
-def plot_metrics_comparison(metrics_lasso: dict[str, float], metrics_ridge: dict[str, float], out_file: Path) -> None:
+def plot_network_topology(
+    network_path: Path,
+    network,
+    sensor_nodes: list[int],
+    leak_nodes: list[int],
+    out_file: Path,
+    title: str,
+    context: str,
+) -> None:
+    positions = extract_node_positions(network_path, network)
+
+    fig, ax = plt.subplots(figsize=(9.5, 7.2))
+    lengths = network.params.get("length", np.ones(network.num_edges))
+    diameters = network.params.get("diameter", np.ones(network.num_edges))
+    diameter_span = float(np.ptp(diameters))
+    if diameter_span <= 1e-12:
+        edge_widths = np.full(network.num_edges, 1.8)
+    else:
+        edge_widths = 1.0 + 3.0 * (diameters - float(np.min(diameters))) / diameter_span
+
+    edge_lines = []
+    edge_colors = []
+    for edge_idx, (src, tgt) in enumerate(network.edges):
+        src_id = int(src)
+        tgt_id = int(tgt)
+        edge_lines.append([positions[src_id], positions[tgt_id]])
+        edge_colors.append(float(lengths[edge_idx]))
+
+    length_norm = plt.Normalize(vmin=min(edge_colors), vmax=max(edge_colors)) if edge_colors else None
+    for line, color_value, width in zip(edge_lines, edge_colors, edge_widths):
+        (x0, y0), (x1, y1) = line
+        edge_color = plt.cm.Greys(length_norm(color_value)) if length_norm is not None else "#7A8793"
+        ax.plot([x0, x1], [y0, y1], color=edge_color, linewidth=width, alpha=0.72, zorder=1)
+
+    node_ids = [int(node) for node in network.nodes.tolist()]
+    xs = [positions[node][0] for node in node_ids]
+    ys = [positions[node][1] for node in node_ids]
+    demands = np.asarray(network.demands, dtype=float)
+    demand_by_node = {node: float(demands[index]) for index, node in enumerate(node_ids)}
+    node_colors = ["#111827" if demand_by_node[node] < 0 else "#9ECAE1" for node in node_ids]
+    ax.scatter(xs, ys, s=190, c=node_colors, edgecolors="#1F2937", linewidths=1.3, zorder=3, label="Demand node")
+
+    sensor_set = set(sensor_nodes)
+    sensor_xs = [positions[node][0] for node in sensor_nodes]
+    sensor_ys = [positions[node][1] for node in sensor_nodes]
+    ax.scatter(
+        sensor_xs,
+        sensor_ys,
+        s=310,
+        facecolors="none",
+        edgecolors="#D62728",
+        linewidths=2.2,
+        zorder=4,
+        label="Fixed sensor",
+    )
+
+    if leak_nodes:
+        leak_xs = [positions[node][0] for node in leak_nodes]
+        leak_ys = [positions[node][1] for node in leak_nodes]
+        ax.scatter(
+            leak_xs,
+            leak_ys,
+            s=250,
+            marker="*",
+            c="#F59E0B",
+            edgecolors="#7C2D12",
+            linewidths=1.3,
+            zorder=5,
+            label="Leak node",
+        )
+
+    for node in node_ids:
+        ax.text(
+            positions[node][0],
+            positions[node][1],
+            str(node),
+            ha="center",
+            va="center",
+            fontsize=8,
+            fontweight="bold" if node in sensor_set else "normal",
+            color="white" if demand_by_node[node] < 0 else "#111827",
+            zorder=5,
+        )
+
+    if length_norm is not None:
+        sm = plt.cm.ScalarMappable(norm=length_norm, cmap="Greys")
+        sm.set_array([])
+        cbar = fig.colorbar(sm, ax=ax, fraction=0.046, pad=0.03)
+        cbar.set_label("Pipe length")
+
+    ax.set_title(title)
+    ax.set_xlabel("x coordinate")
+    ax.set_ylabel("y coordinate")
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.legend(loc="upper right")
+    ax.grid(False)
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_file, dpi=220)
+    plt.close(fig)
+
+
+def plot_metrics_comparison(
+    metrics_lasso: dict[str, float],
+    metrics_ridge: dict[str, float],
+    out_file: Path,
+    context: str,
+) -> None:
     accuracy_keys = ["top_1_accuracy", "top_3_accuracy", "top_5_accuracy"]
     error_keys = ["l2_error", "localization_error", "nrmse"]
 
@@ -239,6 +649,7 @@ def plot_metrics_comparison(metrics_lasso: dict[str, float], metrics_ridge: dict
         ax.set_ylabel("Metric value")
         ax.legend()
         ax.grid(axis="y")
+    add_plot_context(fig, context)
     fig.tight_layout()
     fig.savefig(out_file, dpi=220)
     plt.close(fig)
@@ -249,6 +660,7 @@ def plot_multi_metrics_comparison(
     metrics_ridge: dict[str, float],
     out_file: Path,
     k: int,
+    context: str,
 ) -> None:
     k_label = str(k)
     keys = [f"recall@{k_label}", f"precision@{k_label}", f"f1@{k_label}", f"jaccard@{k_label}", "exact_set_accuracy"]
@@ -266,12 +678,19 @@ def plot_multi_metrics_comparison(
     ax.set_title(f"Multi-leak localization metrics at k={k_label}")
     ax.legend()
     ax.grid(axis="y")
+    add_plot_context(fig, context)
     fig.tight_layout()
     fig.savefig(out_file, dpi=220)
     plt.close(fig)
 
 
-def plot_recall_curve(x_true: np.ndarray, predictions: dict[str, np.ndarray], out_file: Path, max_k: int = 8) -> None:
+def plot_recall_curve(
+    x_true: np.ndarray,
+    predictions: dict[str, np.ndarray],
+    out_file: Path,
+    context: str,
+    max_k: int = 8,
+) -> None:
     ks = list(range(1, min(max_k, x_true.shape[1]) + 1))
     fig, ax = plt.subplots(figsize=(7.5, 4.5))
     for solver_name, x_pred in predictions.items():
@@ -283,28 +702,160 @@ def plot_recall_curve(x_true: np.ndarray, predictions: dict[str, np.ndarray], ou
     ax.set_title("Recall curve")
     ax.legend()
     ax.grid(True)
+    add_plot_context(fig, context)
     fig.tight_layout()
     fig.savefig(out_file, dpi=220)
     plt.close(fig)
+
+
+def rmse(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
+
+
+def plot_regularization_fit(
+    A: np.ndarray,
+    y_train: np.ndarray,
+    y_test: np.ndarray,
+    y_test_clean: np.ndarray,
+    x_test: np.ndarray,
+    sensor_nodes: list[int],
+    out_dir: Path,
+    args: argparse.Namespace,
+    context: str,
+) -> pd.DataFrame:
+    """Plot data-fit and localization metrics over fixed regularization values."""
+    lambdas = np.logspace(np.log10(args.lambda_min), np.log10(args.lambda_max), args.n_lambdas)
+
+    lasso = LassoSolver(
+        lambda_range=(args.lambda_min, args.lambda_max),
+        cv_folds=args.cv_folds,
+        n_lambdas=args.n_lambdas,
+        non_negative=False,
+        verbose=0,
+    )
+    # Fit once so LASSO uses the same column scaling as the main run.
+    lasso.fit(A, y_train)
+
+    ridge = RidgeSolver(
+        lambda_range=(args.lambda_min, args.lambda_max),
+        cv_folds=args.cv_folds,
+        n_lambdas=args.n_lambdas,
+        non_negative=False,
+        verbose=0,
+        use_closed_form=True,
+    )
+
+    rows: list[dict[str, float | str]] = []
+    predictions_by_solver: dict[str, dict[float, np.ndarray]] = {"lasso": {}, "ridge": {}}
+
+    for lambda_ in lambdas:
+        for solver_name, solver in [("lasso", lasso), ("ridge", ridge)]:
+            x_pred = solver.solve_with_lambda(A, y_test, float(lambda_))
+            y_fit = x_pred @ A.T
+            metrics = LeakLocalizationMetrics.all_metrics(x_test, x_pred, A, y_true=y_test_clean)
+            rows.append(
+                {
+                    "solver": solver_name,
+                    "lambda": float(lambda_),
+                    "fit_rmse_noisy": rmse(y_test, y_fit),
+                    "fit_rmse_clean": rmse(y_test_clean, y_fit),
+                    "top_1_accuracy": float(metrics["top_1_accuracy"]),
+                    "top_3_accuracy": float(metrics["top_3_accuracy"]),
+                    "nrmse": float(metrics["nrmse"]),
+                }
+            )
+            predictions_by_solver[solver_name][float(lambda_)] = y_fit
+
+    sweep = pd.DataFrame(rows)
+    sweep.to_csv(out_dir / "regularization_fit.csv", index=False)
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.7))
+    for solver_name, group in sweep.groupby("solver"):
+        color = SOLVER_COLORS[solver_name]
+        label = solver_name.upper()
+        axes[0].plot(group["lambda"], group["fit_rmse_noisy"], marker="o", linewidth=2, label=label, color=color)
+        axes[1].plot(group["lambda"], group["top_1_accuracy"], marker="o", linewidth=2, label=label, color=color)
+
+    axes[0].set_xscale("log")
+    axes[0].set_xlabel("Regularization lambda")
+    axes[0].set_ylabel("RMSE against noisy sensor heads")
+    axes[0].set_title("Data fit across regularization")
+    axes[0].legend()
+
+    axes[1].set_xscale("log")
+    axes[1].set_ylim(0, 1)
+    axes[1].set_xlabel("Regularization lambda")
+    axes[1].set_ylabel("Top-1 localization accuracy")
+    axes[1].set_title("Localization across regularization")
+    axes[1].legend()
+
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_dir / "regularization_fit.png", dpi=220)
+    plt.close(fig)
+
+    sample_idx = max(0, min(args.example_sample, y_test.shape[0] - 1))
+    sensor_axis = np.arange(y_test.shape[1])
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.7), sharey=True)
+    for ax, solver_name in zip(axes, ["lasso", "ridge"]):
+        group = sweep[sweep["solver"] == solver_name]
+        selected_lambdas = sorted(
+            {
+                float(group.loc[group["fit_rmse_noisy"].idxmin(), "lambda"]),
+                float(group["lambda"].iloc[0]),
+                float(group["lambda"].iloc[-1]),
+            }
+        )
+        ax.plot(sensor_axis, y_test[sample_idx], "-o", color="#222222", linewidth=2.2, markersize=4, label="Measured")
+        for lambda_ in selected_lambdas:
+            y_fit = predictions_by_solver[solver_name][lambda_][sample_idx]
+            ax.plot(sensor_axis, y_fit, "--", linewidth=1.6, label=f"lambda={lambda_:.1e}")
+        ax.set_title(f"{solver_name.upper()} sample fit")
+        ax.set_xlabel("Sensor node")
+        if len(sensor_nodes) <= 20:
+            ax.set_xticks(sensor_axis)
+            ax.set_xticklabels([str(node) for node in sensor_nodes], rotation=45, ha="right")
+        ax.legend(fontsize=8)
+    axes[0].set_ylabel("Head change")
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_dir / "regularization_sample_fit.png", dpi=220)
+    plt.close(fig)
+
+    return sweep
 
 
 def plot_example_reconstruction(
     x_true: np.ndarray,
     x_lasso: np.ndarray,
     x_ridge: np.ndarray,
+    sensor_nodes: list[int],
     out_file: Path,
+    context: str,
     sample_idx: int = 0,
 ) -> None:
-    idx = min(sample_idx, x_true.shape[0] - 1)
+    idx = max(0, min(sample_idx, x_true.shape[0] - 1))
     nodes = np.arange(x_true.shape[1])
     fig, ax = plt.subplots(figsize=(10, 4.8))
     ax.plot(nodes, x_true[idx], "-o", linewidth=2.2, markersize=4, label="True", color="#222222")
     ax.plot(nodes, x_lasso[idx], "--s", linewidth=1.5, markersize=3, label="LASSO", color=SOLVER_COLORS["lasso"])
     ax.plot(nodes, x_ridge[idx], "--^", linewidth=1.5, markersize=3, label="Ridge", color=SOLVER_COLORS["ridge"])
+    for sensor_node in sensor_nodes:
+        ax.axvline(sensor_node, color="#D62728", linewidth=0.8, alpha=0.16, zorder=0)
+    ax.scatter(
+        sensor_nodes,
+        np.zeros(len(sensor_nodes)),
+        marker="v",
+        s=48,
+        color="#D62728",
+        label="Sensor node",
+        zorder=4,
+    )
     ax.set_xlabel("Node index")
     ax.set_ylabel("Leak rate")
     ax.set_title(f"Leak reconstruction, sample {idx}")
     ax.legend()
+    add_plot_context(fig, context)
     fig.tight_layout()
     fig.savefig(out_file, dpi=220)
     plt.close(fig)
@@ -315,7 +866,7 @@ def fit_and_predict(A: np.ndarray, y_train: np.ndarray, y_test: np.ndarray, args
         lambda_range=(args.lambda_min, args.lambda_max),
         cv_folds=args.cv_folds,
         n_lambdas=args.n_lambdas,
-        non_negative=True,
+        non_negative=False,
         verbose=0,
     )
     lasso.fit(A, y_train)
@@ -325,7 +876,7 @@ def fit_and_predict(A: np.ndarray, y_train: np.ndarray, y_test: np.ndarray, args
         lambda_range=(args.lambda_min, args.lambda_max),
         cv_folds=args.cv_folds,
         n_lambdas=args.n_lambdas,
-        non_negative=True,
+        non_negative=False,
         verbose=0,
         use_closed_form=True,
     )
@@ -351,12 +902,18 @@ def run_case(network_path: Path, scenario_dir: Path, out_dir: Path, args: argpar
 
     x_train = extract_vectors(train_df, "leak")
     x_test = extract_vectors(test_df, "leak")
-    y_train = extract_vectors(train_df, "head_noisy")
-    y_test = extract_vectors(test_df, "head_noisy")
-    y_test_clean = extract_vectors(test_df, "head")
+    leak_nodes = infer_leak_nodes_from_data(train_df, test_df)
+    y_train_all = extract_vectors(train_df, "head_noisy")
+    y_test_all = extract_vectors(test_df, "head_noisy")
+    y_test_clean_all = extract_vectors(test_df, "head")
+
+    sensor_nodes = choose_sensor_nodes(network.num_nodes, args.sensor_nodes, args.sensor_count, network_path, args.random_sensors)
+    y_train = select_sensor_columns(y_train_all, sensor_nodes)
+    y_test = select_sensor_columns(y_test_all, sensor_nodes)
+    y_test_clean = select_sensor_columns(y_test_clean_all, sensor_nodes)
 
     analyzer = SensitivityAnalyzer(solver, epsilon=args.epsilon)
-    A = analyzer.compute_A(network.demands, sensor_nodes=list(range(network.num_nodes)))["A"]
+    A = analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)["A"]
 
     lasso, ridge, x_lasso, x_ridge = fit_and_predict(A, y_train, y_test, args)
 
@@ -369,19 +926,83 @@ def run_case(network_path: Path, scenario_dir: Path, out_dir: Path, args: argpar
         add_multi_leak_metrics(metrics_ridge, x_test, x_ridge, leak_count)
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    case_info = CaseInfo(
+        network_name=network_path.stem,
+        scenario_name=scenario_dir.name,
+        num_nodes=int(network.num_nodes),
+        num_pipes=int(network.num_edges),
+        leak_count=int(leak_count),
+        sensor_nodes=[int(node) for node in sensor_nodes],
+        train_samples=int(len(train_df)),
+        test_samples=int(len(test_df)),
+        lambda_min=float(args.lambda_min),
+        lambda_max=float(args.lambda_max),
+        n_lambdas=int(args.n_lambdas),
+        cv_folds=int(args.cv_folds),
+    )
+    plot_context = format_case_context(case_info)
     case_label = f"n{network.num_nodes}, {leak_count} leak{'s' if leak_count != 1 else ''}"
-    plot_sensitivity_heatmap(A, out_dir / "sensitivity_heatmap.png", f"Sensitivity matrix ({case_label})")
-    plot_metrics_comparison(metrics_lasso, metrics_ridge, out_dir / "metrics_comparison.png")
-    plot_example_reconstruction(x_test, x_lasso, x_ridge, out_dir / "example_reconstruction.png")
-    plot_recall_curve(x_test, {"lasso": x_lasso, "ridge": x_ridge}, out_dir / "recall_curve.png", max_k=max(8, leak_count))
+    sensor_label = "all sensors" if len(sensor_nodes) == network.num_nodes else f"{len(sensor_nodes)} fixed sensors"
+    plot_network_topology(
+        network_path,
+        network,
+        sensor_nodes,
+        leak_nodes,
+        out_dir / "network_topology.png",
+        f"Network topology ({case_label}, {sensor_label})",
+        plot_context,
+    )
+    plot_sensitivity_heatmap(
+        A,
+        sensor_nodes,
+        out_dir / "sensitivity_heatmap.png",
+        f"Sensitivity matrix ({case_label}, {sensor_label})",
+        plot_context,
+    )
+    plot_metrics_comparison(metrics_lasso, metrics_ridge, out_dir / "metrics_comparison.png", plot_context)
+    plot_example_reconstruction(
+        x_test,
+        x_lasso,
+        x_ridge,
+        sensor_nodes,
+        out_dir / "example_reconstruction.png",
+        plot_context,
+        sample_idx=args.example_sample,
+    )
+    plot_recall_curve(
+        x_test,
+        {"lasso": x_lasso, "ridge": x_ridge},
+        out_dir / "recall_curve.png",
+        plot_context,
+        max_k=max(8, leak_count),
+    )
+    plot_regularization_fit(A, y_train, y_test, y_test_clean, x_test, sensor_nodes, out_dir, args, plot_context)
 
     if leak_count > 1:
-        plot_multi_metrics_comparison(metrics_lasso, metrics_ridge, out_dir / "multi_leak_metrics.png", leak_count)
+        plot_multi_metrics_comparison(
+            metrics_lasso,
+            metrics_ridge,
+            out_dir / "multi_leak_metrics.png",
+            leak_count,
+            plot_context,
+        )
 
     lasso_cm = build_localization_confusion(x_test, x_lasso, network.num_nodes)
     ridge_cm = build_localization_confusion(x_test, x_ridge, network.num_nodes)
-    plot_confusion_matrix(lasso_cm, out_dir / "confusion_matrix_lasso.png", f"LASSO localization confusion ({case_label})")
-    plot_confusion_matrix(ridge_cm, out_dir / "confusion_matrix_ridge.png", f"Ridge localization confusion ({case_label})")
+    plot_confusion_matrix(
+        lasso_cm,
+        out_dir / "confusion_matrix_lasso.png",
+        f"LASSO localization confusion ({case_label}, {sensor_label})",
+        sensor_nodes,
+        plot_context,
+    )
+    plot_confusion_matrix(
+        ridge_cm,
+        out_dir / "confusion_matrix_ridge.png",
+        f"Ridge localization confusion ({case_label}, {sensor_label})",
+        sensor_nodes,
+        plot_context,
+    )
     save_confusion_csv(lasso_cm, out_dir / "confusion_matrix_lasso.csv")
     save_confusion_csv(ridge_cm, out_dir / "confusion_matrix_ridge.csv")
 
@@ -393,6 +1014,8 @@ def run_case(network_path: Path, scenario_dir: Path, out_dir: Path, args: argpar
         "leak_count": int(leak_count),
         "train_samples": int(len(train_df)),
         "test_samples": int(len(test_df)),
+        "num_sensors": int(len(sensor_nodes)),
+        "sensor_nodes": ",".join(str(node) for node in sensor_nodes),
         "A_condition_number": float(np.linalg.cond(A)),
         "lasso_lambda": float(lasso.lambda_),
         "ridge_lambda": float(ridge.lambda_),
@@ -401,6 +1024,7 @@ def run_case(network_path: Path, scenario_dir: Path, out_dir: Path, args: argpar
     row.update({f"ridge_{key}": float(value) for key, value in metrics_ridge.items()})
 
     pd.DataFrame([row]).to_csv(out_dir / "summary.csv", index=False)
+    write_case_information(out_dir, network_path, scenario_dir, network, sensor_nodes, case_info, baseline, row)
     return CaseResult(row=row, lasso_confusion=lasso_cm, ridge_confusion=ridge_cm)
 
 
@@ -443,6 +1067,13 @@ def plot_summary_heatmap(summary: pd.DataFrame, metric: str, out_file: Path, tit
     ax.set_ylabel("Leak count")
     ax.set_title(title)
     ax.grid(False)
+    if "num_sensors" in summary.columns:
+        sensor_values = sorted(summary["num_sensors"].dropna().unique().tolist())
+        if len(sensor_values) == 1:
+            context = f"Summary over {len(summary)} cases | fixed sensors={int(sensor_values[0])}"
+        else:
+            context = f"Summary over {len(summary)} cases | sensors={','.join(str(int(value)) for value in sensor_values)}"
+        add_plot_context(fig, context)
 
     values = pivot.to_numpy()
     if values.size:
@@ -488,12 +1119,31 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--network-dir", type=str, default=str(ROOT / "data" / "networks_generated_sweep"))
     parser.add_argument("--node-counts", type=str, default=None, help="Comma-separated node counts, or omit for all")
     parser.add_argument("--leak-counts", type=str, default=None, help="Comma-separated leak counts, or omit for all")
+    parser.add_argument(
+        "--sensor-nodes",
+        type=str,
+        default=None,
+        help="Comma-separated fixed sensor node indices. Use all nodes when omitted.",
+    )
+    parser.add_argument(
+        "--sensor-count",
+        type=int,
+        default=None,
+        help="Fixed number of uniformly spaced sensors. Ignored when --sensor-nodes is set. Use all nodes when omitted or <=0.",
+    )
+    parser.add_argument(
+        "--random-sensors",
+        type=int,
+        default=None,
+        help="Random number of spatially-dispersed sensors. Ensures sensors are spread out, not clustered.",
+    )
     parser.add_argument("--train-samples", type=int, default=150)
     parser.add_argument("--test-samples", type=int, default=25)
     parser.add_argument("--cv-folds", type=int, default=3)
     parser.add_argument("--n-lambdas", type=int, default=10)
     parser.add_argument("--lambda-min", type=float, default=1e-4)
     parser.add_argument("--lambda-max", type=float, default=1e-1)
+    parser.add_argument("--example-sample", type=int, default=0, help="Test sample index used in example fit plots")
     parser.add_argument("--epsilon", type=float, default=1e-4)
     return parser
 
@@ -516,7 +1166,19 @@ def main() -> None:
         print(f"\nSaved sweep visualizations to: {output_dir}")
         print(f"Summary: {output_dir / 'summary_all.csv'}")
         if not summary.empty:
-            print(summary[["num_nodes", "leak_count", "lasso_top_1_accuracy", "ridge_top_1_accuracy", "lasso_nrmse", "ridge_nrmse"]].to_string(index=False))
+            print(
+                summary[
+                    [
+                        "num_nodes",
+                        "leak_count",
+                        "num_sensors",
+                        "lasso_top_1_accuracy",
+                        "ridge_top_1_accuracy",
+                        "lasso_nrmse",
+                        "ridge_nrmse",
+                    ]
+                ].to_string(index=False)
+            )
         return
 
     result = run_case(Path(args.network), Path(args.scenario_dir), output_dir, args)

@@ -1,0 +1,23 @@
+Result information
+==================
+Network: network
+Scenario: scenario_n40_2leaks
+Network path: data/real_life_like/network.json
+Scenario path: data/real_life_like/scenario_n40_2leaks
+Nodes: 40
+Pipes: 60
+Leak count: 2
+Sensor nodes (8): 3,5,7,10,11,25,27,39
+Train/test samples: 25/10
+Lambda grid: 0.0001 to 0.1, n=10
+CV folds: 3
+LASSO lambda: 0.0001
+Ridge lambda: 0.1
+A condition number: 628.645
+
+Files
+-----
+nodes.csv: node_id, demand, x, y, is_sensor
+pipes.csv: pipe_id, source, target, length, diameter, roughness
+sensor_nodes.csv: selected sensor node rows
+result_info.json: machine-readable case metadata
