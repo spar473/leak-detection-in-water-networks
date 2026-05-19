@@ -400,20 +400,14 @@ Shape:
 
 **Key Classes/Functions**:
 
-- `NetworkTopologyGenerator.ring_network(num_nodes, ...) -> nx.Graph`
-  - Creates a cycle graph with randomized pipe length and diameter.
-- `NetworkTopologyGenerator.random_network(num_nodes, edge_probability, ...) -> nx.Graph`
-  - Creates an Erdos-Renyi graph with pipe attributes.
-- `NetworkTopologyGenerator.grid_network(rows, cols, ...) -> nx.Graph`
-  - Creates a 2D grid mesh.
-- `NetworkTopologyGenerator.scale_free_network(num_nodes, attachment_edges, ...) -> nx.Graph`
-  - Creates a Barabasi-Albert graph.
-- `DemandProfileGenerator.uniform_demands(num_nodes, demand_per_node) -> np.ndarray`
-  - Assigns equal positive demand to all non-source nodes and negative supply to node `0`.
-- `DemandProfileGenerator.random_demands(num_nodes, demand_range, seed) -> np.ndarray`
-  - Samples consumer demands and balances with node `0`.
-- `DemandProfileGenerator.peak_valley_demands(...) -> np.ndarray`
-  - Creates heterogeneous demand distribution.
+- `NetworkTopologyGenerator.random_network(num_nodes, num_edges, ...) -> nx.Graph`
+  - Creates a connected random graph with an exact pipe count.
+- `NetworkTopologyGenerator.scale_free_network(num_nodes, num_edges, attachment_edges, ...) -> nx.Graph`
+  - Creates a Barabasi-Albert graph and adjusts it to the requested pipe count.
+- `DemandProfileGenerator.choose_source_and_demand_nodes(num_nodes, num_sources, num_demand_nodes, seed) -> tuple`
+  - Selects non-overlapping source and demand nodes, keeping node `0` as a source.
+- `DemandProfileGenerator.generate_demands(...) -> np.ndarray`
+  - Creates balanced uniform, random, or peak-valley demands across explicit source/demand nodes.
 - `NetworkExporter.to_json(G, demands, filename, output_dir) -> dict`
   - Serializes graph and pipe metadata to disk.
 - `build_connected_topology(args, seed) -> nx.Graph`
@@ -422,8 +416,8 @@ Shape:
 **Example Usage**:
 
 ```bash
-python network_generator.py --type random --nodes 15 --edges 0.3 --seed 42
-python network_generator.py --type grid --rows 5 --cols 4 --seed 42
+python network_generator.py --type random --nodes 15 --sources 2 --demand-nodes 10 --edges 24 --seed 42
+python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-nodes 12 --edges 35 --seed 42
 ```
 
 ### `forward-model-refined/core/hydraulics.py` - Hydraulic Equations
@@ -656,7 +650,8 @@ Implementation note: non-negativity is post-processing via `np.clip`, not an opt
 **Key Functions**:
 
 - `choose_sensor_nodes(num_nodes, sensor_count) -> list[int]`
-- `generate_random_networks(...) -> list[Path]`
+- `generate_networks(...) -> list[Path]`
+  - Generates random or scale-free networks with exact node, edge, source, and demand-node counts.
 - `build_synthetic_leaks(...) -> np.ndarray`
 - `make_measurements(x_true, A, noise_level, rng) -> tuple[np.ndarray, np.ndarray]`
 - `run_one_network(...) -> dict`
@@ -1112,28 +1107,18 @@ pip install -r requirements.txt
 
 ### 11.2 Generate a Network
 
-Ring network:
-
-```bash
-python network_generator.py --type ring --nodes 10 --seed 42
-```
-
 Random connected network:
 
 ```bash
-python network_generator.py --type random --nodes 15 --edges 0.3 --seed 42
+python network_generator.py --type random --nodes 15 --sources 2 --demand-nodes 10 --edges 24 --seed 42
 ```
 
-Grid network:
-
-```bash
-python network_generator.py --type grid --rows 5 --cols 4 --seed 42
-```
+If `--demand-type` is omitted, generated networks use random demand magnitudes by default.
 
 Scale-free network:
 
 ```bash
-python network_generator.py --type scale-free --nodes 20 --edges 2 --seed 42
+python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-nodes 12 --edges 35 --seed 42
 ```
 
 Typical output:
