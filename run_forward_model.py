@@ -32,9 +32,14 @@ import json
 import argparse
 from pathlib import Path
 from glob import glob
+import networkx as nx
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # Add forward-model to path
-sys.path.insert(0, '/Users/kevinnn.park/Documents/P4P/forward-model-refined')
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'forward-model-refined'))
 
 from core.network import WaterNetwork
 from core.solver import HydraulicSolver
@@ -42,6 +47,15 @@ from core.sensitivity import SensitivityAnalyzer
 from utils.loaders import load_network_from_json
 from utils.plotting import (plot_network_topology, plot_heads_comparison, 
                            plot_leaks_heatmap, plot_convergence, print_summary)
+
+
+def ensure_connected(network):
+    """Raise a clear error when a network is disconnected."""
+    graph = nx.Graph()
+    graph.add_nodes_from(network.nodes.tolist())
+    graph.add_edges_from(network.edges.tolist())
+    if not nx.is_connected(graph):
+        raise ValueError("Network is disconnected; hydraulic solve requires one connected component.")
 
 
 def run_single_network(network_path, demands_per_node=None, leak_nodes=None, leak_rates=None,
@@ -69,6 +83,7 @@ def run_single_network(network_path, demands_per_node=None, leak_nodes=None, lea
     
     # Load network
     network = load_network_from_json(network_path)
+    ensure_connected(network)
     
     if verbose:
         print(f"  ✓ Loaded: {network.num_nodes} nodes, {network.num_edges} edges")
@@ -135,12 +150,14 @@ def run_single_network(network_path, demands_per_node=None, leak_nodes=None, lea
         
         if verbose:
             print(f"\n[4] Creating visualizations...")
+        leak_nodes_for_plot = np.where(leaks > 0)[0].tolist() if leaks.sum() > 0 else []
         
         # Network topology
         plot_network_topology(
             network,
             heads=result['heads'],
             flows=result['flows'],
+            leak_nodes=leak_nodes_for_plot,
             title=f"Network: {Path(network_path).stem}",
             output_file=str(output_dir / f"{Path(network_path).stem}_topology.png")
         )

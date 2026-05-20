@@ -49,6 +49,82 @@ class LeakLocalizationMetrics:
                 num_correct += 1
         
         return num_correct / max(num_scenarios, 1)
+
+    @staticmethod
+    def _true_sets(x_true: np.ndarray, threshold: float = 1e-6) -> list[set[int]]:
+        if x_true.ndim == 1:
+            x_true = x_true.reshape(1, -1)
+        true_sets = []
+        for i in range(x_true.shape[0]):
+            true_sets.append(set(np.where(x_true[i] > threshold)[0]))
+        return true_sets
+
+    @staticmethod
+    def _topk_sets(x_pred: np.ndarray, ks: list[int]) -> list[list[set[int]]]:
+        if x_pred.ndim == 1:
+            x_pred = x_pred.reshape(1, -1)
+        ranked = np.argsort(-np.abs(x_pred), axis=1)
+        topk_sets = []
+        for k in ks:
+            k = max(1, int(k))
+            topk_sets.append([set(row[:k]) for row in ranked])
+        return topk_sets
+
+    @staticmethod
+    def recall_at_k(x_true: np.ndarray, x_pred: np.ndarray, k: int = 3, threshold: float = 1e-6) -> float:
+        true_sets = LeakLocalizationMetrics._true_sets(x_true, threshold=threshold)
+        pred_sets = LeakLocalizationMetrics._topk_sets(x_pred, [k])[0]
+        recalls = []
+        for true_set, pred_set in zip(true_sets, pred_sets):
+            if not true_set:
+                continue
+            recalls.append(len(true_set & pred_set) / float(len(true_set)))
+        return float(np.mean(recalls)) if recalls else 0.0
+
+    @staticmethod
+    def precision_at_k(x_true: np.ndarray, x_pred: np.ndarray, k: int = 3, threshold: float = 1e-6) -> float:
+        true_sets = LeakLocalizationMetrics._true_sets(x_true, threshold=threshold)
+        pred_sets = LeakLocalizationMetrics._topk_sets(x_pred, [k])[0]
+        precisions = []
+        for true_set, pred_set in zip(true_sets, pred_sets):
+            if not pred_set:
+                continue
+            precisions.append(len(true_set & pred_set) / float(len(pred_set)))
+        return float(np.mean(precisions)) if precisions else 0.0
+
+    @staticmethod
+    def f1_at_k(x_true: np.ndarray, x_pred: np.ndarray, k: int = 3, threshold: float = 1e-6) -> float:
+        precision = LeakLocalizationMetrics.precision_at_k(x_true, x_pred, k=k, threshold=threshold)
+        recall = LeakLocalizationMetrics.recall_at_k(x_true, x_pred, k=k, threshold=threshold)
+        if precision + recall == 0:
+            return 0.0
+        return 2.0 * precision * recall / (precision + recall)
+
+    @staticmethod
+    def jaccard_at_k(x_true: np.ndarray, x_pred: np.ndarray, k: int = 3, threshold: float = 1e-6) -> float:
+        true_sets = LeakLocalizationMetrics._true_sets(x_true, threshold=threshold)
+        pred_sets = LeakLocalizationMetrics._topk_sets(x_pred, [k])[0]
+        scores = []
+        for true_set, pred_set in zip(true_sets, pred_sets):
+            union = true_set | pred_set
+            if not union:
+                continue
+            scores.append(len(true_set & pred_set) / float(len(union)))
+        return float(np.mean(scores)) if scores else 0.0
+
+    @staticmethod
+    def exact_set_accuracy(x_true: np.ndarray, x_pred: np.ndarray, threshold: float = 1e-6) -> float:
+        if x_true.ndim == 1:
+            x_true = x_true.reshape(1, -1)
+            x_pred = x_pred.reshape(1, -1)
+
+        accuracies = []
+        for i in range(x_true.shape[0]):
+            true_set = set(np.where(x_true[i] > threshold)[0])
+            k = max(1, len(true_set))
+            pred_set = set(np.argsort(-np.abs(x_pred[i]))[:k])
+            accuracies.append(1.0 if pred_set == true_set else 0.0)
+        return float(np.mean(accuracies)) if accuracies else 0.0
     
     @staticmethod
     def localization_error(x_true: np.ndarray, x_pred: np.ndarray) -> float:

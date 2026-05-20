@@ -3,6 +3,10 @@ Enhanced plotting utilities for network visualization with matplotlib.
 """
 
 import numpy as np
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.collections import LineCollection
@@ -10,7 +14,7 @@ from pathlib import Path
 
 
 def plot_network_topology(network, heads=None, flows=None, title="Water Network Topology", 
-                          output_file=None, figsize=(12, 8)):
+                          output_file=None, figsize=(12, 8), leak_nodes=None):
     """
     Plot network topology with nodes and edges.
     
@@ -21,6 +25,7 @@ def plot_network_topology(network, heads=None, flows=None, title="Water Network 
         title (str): Plot title
         output_file (str, optional): Save plot to file
         figsize (tuple): Figure size
+        leak_nodes (list, optional): Node indices with leaks to highlight
     """
     fig, ax = plt.subplots(figsize=figsize)
     
@@ -56,6 +61,20 @@ def plot_network_topology(network, heads=None, flows=None, title="Water Network 
             )
         
         # Draw node labels
+        if leak_nodes:
+            leak_x = [pos[i][0] for i in leak_nodes]
+            leak_y = [pos[i][1] for i in leak_nodes]
+            ax.scatter(
+                leak_x,
+                leak_y,
+                c='#F59E0B',
+                s=280,
+                marker='*',
+                edgecolors='#7C2D12',
+                linewidths=1.2,
+                zorder=4,
+                label='Leak node'
+            )
         for i in range(network.num_nodes):
             ax.text(pos[i][0], pos[i][1], str(i), ha='center', va='center',
                    fontsize=9, fontweight='bold', zorder=4)
@@ -79,6 +98,8 @@ def plot_network_topology(network, heads=None, flows=None, title="Water Network 
         ax.set_title(title, fontsize=14, fontweight='bold')
         ax.axis('off')
         
+        if leak_nodes:
+            ax.legend(loc='best')
         if output_file:
             plt.savefig(output_file, dpi=150, bbox_inches='tight')
             print(f"  ✓ Saved plot: {output_file}")
@@ -249,3 +270,27 @@ def print_summary(network, result, leaks=None, title="Forward Model Results"):
                 print(f"  Node {node}: {leaks[node]:.5f} m³/s")
     
     print(f"{'='*70}\n")
+
+
+def plot_network(network, heads=None, flows=None, title="Water Network Topology", output_file=None, figsize=(12, 8)):
+    """Backward-compatible alias used by older examples."""
+    return plot_network_topology(
+        network,
+        heads=heads,
+        flows=flows,
+        title=title,
+        output_file=output_file,
+        figsize=figsize,
+    )
+
+
+def plot_heads(sensor_nodes, y_true, y_pred=None, title="Measured Heads at Sensors", output_file=None, figsize=(12, 6)):
+    """Backward-compatible alias used by older examples."""
+    return plot_heads_comparison(
+        sensor_nodes,
+        y_true,
+        y_pred=y_pred,
+        title=title,
+        output_file=output_file,
+        figsize=figsize,
+    )
