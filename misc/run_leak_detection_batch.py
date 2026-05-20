@@ -67,16 +67,21 @@ def choose_sensor_nodes(num_nodes: int, sensor_count: int | None) -> List[int]:
     return sorted(set(idx.tolist()))
 
 
-def generate_random_networks(
+def generate_networks(
     output_dir: Path,
     count: int,
     num_nodes: int,
-    edge_probability: float,
+    num_edges: int,
+    num_sources: int,
+    num_demand_nodes: int,
+    demand_type: str,
     demand_per_node: float,
+    demand_min: float,
+    demand_max: float,
     seed: int,
     topology: str,
 ) -> List[Path]:
-    """Generate random network files and return their paths."""
+    """Generate network files and return their paths."""
     output_dir.mkdir(parents=True, exist_ok=True)
     created = []
 
@@ -86,21 +91,17 @@ def generate_random_networks(
         graph = None
         for attempt in range(20):
             local_seed = run_seed + attempt
-            if topology == "ring":
-                graph_candidate = NetworkTopologyGenerator.ring_network(
-                    num_nodes=num_nodes,
-                    seed=local_seed,
-                )
-            elif topology == "scale-free":
+            if topology == "scale-free":
                 graph_candidate = NetworkTopologyGenerator.scale_free_network(
                     num_nodes=num_nodes,
+                    num_edges=num_edges,
                     attachment_edges=max(1, min(3, num_nodes - 1)),
                     seed=local_seed,
                 )
             else:
                 graph_candidate = NetworkTopologyGenerator.random_network(
                     num_nodes=num_nodes,
-                    edge_probability=edge_probability,
+                    num_edges=num_edges,
                     seed=local_seed,
                 )
 
@@ -115,9 +116,20 @@ def generate_random_networks(
                 f"Could not generate a connected {topology} graph after retries (seed={run_seed})"
             )
 
-        demands = DemandProfileGenerator.uniform_demands(
+        source_nodes, demand_nodes = DemandProfileGenerator.choose_source_and_demand_nodes(
             num_nodes=num_nodes,
+            num_sources=num_sources,
+            num_demand_nodes=num_demand_nodes,
+            seed=run_seed,
+        )
+        demands = DemandProfileGenerator.generate_demands(
+            num_nodes=num_nodes,
+            source_nodes=source_nodes,
+            demand_nodes=demand_nodes,
+            demand_type=demand_type,
             demand_per_node=demand_per_node,
+            demand_range=(demand_min, demand_max),
+            seed=run_seed,
         )
 
         filename = f"network_n{num_nodes}_rand_seed{run_seed}.json"
@@ -126,6 +138,8 @@ def generate_random_networks(
             demands=demands,
             filename=filename,
             output_dir=str(output_dir),
+            source_nodes=source_nodes,
+            demand_nodes=demand_nodes,
         )
         created.append(output_dir / filename)
 
@@ -357,11 +371,27 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Batch forward+inverse leak detection runner")
 
     parser.add_argument("--networks-dir", type=str, default=str(ROOT / "data" / "networks_generated"))
-    parser.add_argument("--generate-networks", type=int, default=0, help="How many new random networks to create")
-    parser.add_argument("--topology", type=str, choices=["random", "ring", "scale-free"], default="random")
+    parser.add_argument("--generate-networks", type=int, default=0, help="How many new networks to create")
+    parser.add_argument("--topology", type=str, choices=["random", "scale-free"], default="random")
     parser.add_argument("--num-nodes", type=int, default=12)
-    parser.add_argument("--edge-probability", type=float, default=0.25)
+    parser.add_argument("--edges", type=int, default=18, help="Exact number of pipes/edges for generated networks")
+    parser.add_argument("--sources", type=int, default=1, help="Number of source nodes for generated networks")
+    parser.add_argument(
+        "--demand-nodes",
+        type=int,
+        default=0,
+        help="Number of demand nodes for generated networks; 0 means all non-source nodes",
+    )
+    parser.add_argument(
+        "--demand-type",
+        type=str,
+        choices=["uniform", "random", "peak-valley"],
+        default="random",
+        help="Demand profile type for generated networks",
+    )
     parser.add_argument("--demand-per-node", type=float, default=0.05)
+    parser.add_argument("--demand-min", type=float, default=0.01)
+    parser.add_argument("--demand-max", type=float, default=0.1)
 
     parser.add_argument("--max-networks", type=int, default=0, help="0 means use all available")
     parser.add_argument("--sensor-count", type=int, default=0, help="0 means all nodes")
@@ -387,12 +417,18 @@ def main():
 
     if args.generate_networks > 0:
         print(f"Generating {args.generate_networks} new network(s) in {networks_dir}...")
-        generate_random_networks(
+        demand_nodes = args.demand_nodes if args.demand_nodes > 0 else args.num_nodes - args.sources
+        generate_networks(
             output_dir=networks_dir,
             count=args.generate_networks,
             num_nodes=args.num_nodes,
-            edge_probability=args.edge_probability,
+            num_edges=args.edges,
+            num_sources=args.sources,
+            num_demand_nodes=demand_nodes,
+            demand_type=args.demand_type,
             demand_per_node=args.demand_per_node,
+            demand_min=args.demand_min,
+            demand_max=args.demand_max,
             seed=args.seed,
             topology=args.topology,
         )

@@ -135,10 +135,16 @@ Thumbs.db
 data/networks_generated/*.json
 data/synthetic/**/*.csv
 plots/**/*.png
+plots/**/*.csv
+plots/**/*.svg
+plots/**/*.html
 plots/**/*.pdf
 results/**/*.csv
 results/**/*.json
 results/**/*.log
+results/**/*.png
+results/**/*.svg
+results/**/*.html
 *.log
 
 # Generated data (keep structure, ignore contents)

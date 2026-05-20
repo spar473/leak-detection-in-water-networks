@@ -1,6 +1,6 @@
-"""Utility layer - plotting and metrics."""
+"""Utility layer - loading and plotting helpers."""
 
-from .metrics import compute_metrics
+from .loaders import load_network_from_json, load_network_simple
 from .plotting import (
     plot_network_topology,
     plot_heads_comparison,
@@ -12,7 +12,8 @@ from .plotting import (
 )
 
 __all__ = [
-    "compute_metrics",
+    "load_network_from_json",
+    "load_network_simple",
     "plot_network_topology",
     "plot_heads_comparison",
     "plot_leaks_heatmap",

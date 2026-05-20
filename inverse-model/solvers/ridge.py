@@ -32,7 +32,7 @@ class RidgeSolver(InverseSolver):
         cv_folds: int = 5,
         use_closed_form: bool = False,
         n_lambdas: int = 25,
-        non_negative: bool = True,
+        non_negative: bool = False,
         verbose: int = 1,
         name: str = "Ridge",
     ):
