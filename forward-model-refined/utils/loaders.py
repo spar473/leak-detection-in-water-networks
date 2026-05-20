@@ -108,7 +108,7 @@ def load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0):
     return WaterNetwork(nodes, edges, demands, params)
 
 
-def load_network_simple(num_nodes=4, num_edges=4, seed=None):
+def load_network_simple(num_nodes=4, num_edges=None, seed=None):
     """
     Create a simple ring or grid network for testing.
     
@@ -125,6 +125,9 @@ def load_network_simple(num_nodes=4, num_edges=4, seed=None):
     
     nodes = np.arange(num_nodes)
     
+    if num_edges is None:
+        num_edges = num_nodes
+
     # Simple ring topology
     edges = []
     for i in range(num_nodes):
