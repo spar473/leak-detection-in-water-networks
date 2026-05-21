@@ -18,10 +18,14 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import gettempdir
 from typing import Iterable
 
-ROOT = Path(__file__).resolve().parent
-os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/p4p-matplotlib-cache")
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
+os.environ.setdefault("MPLCONFIGDIR", str(Path(gettempdir()) / "p4p-matplotlib-cache"))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import matplotlib
 
@@ -33,7 +37,7 @@ import pandas as pd
 
 from project_paths import add_project_paths  # noqa: E402
 
-add_project_paths()
+add_project_paths(include_root=False)
 
 from core.sensitivity import SensitivityAnalyzer  # noqa: E402
 from core.solver import HydraulicSolver  # noqa: E402
@@ -42,6 +46,16 @@ from solvers import LassoSolver, RidgeSolver  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
 
 SOLVER_COLORS = {"lasso": "#2E86AB", "ridge": "#F18F01"}
+
+
+def metric_or_nan(metrics: dict[str, float], key: str) -> float:
+    value = metrics.get(key)
+    if value is None:
+        return float("nan")
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return float("nan")
 
 
 @dataclass(frozen=True)
@@ -91,7 +105,14 @@ def parse_int_list(value: str | None) -> list[int] | None:
     return [int(item.strip()) for item in value.split(",") if item.strip()]
 
 
-def choose_sensor_nodes(num_nodes: int, sensor_nodes_arg: str | None, sensor_count: int | None, network_path: Path | None = None, random_sensors: int | None = None) -> list[int]:
+def choose_sensor_nodes(
+    num_nodes: int,
+    sensor_nodes_arg: str | None,
+    sensor_count: int | None,
+    network_path: Path | None = None,
+    random_sensors: int | None = None,
+    rng: np.random.Generator | None = None,
+) -> list[int]:
     explicit_nodes = parse_int_list(sensor_nodes_arg)
     if explicit_nodes is not None:
         invalid = [node for node in explicit_nodes if node < 0 or node >= num_nodes]
@@ -100,7 +121,9 @@ def choose_sensor_nodes(num_nodes: int, sensor_nodes_arg: str | None, sensor_cou
         return explicit_nodes
 
     if random_sensors is not None and random_sensors > 0:
-        return _choose_random_dispersed_sensors(num_nodes, random_sensors, network_path)
+        if rng is None:
+            raise ValueError("Random sensor selection requires an RNG instance.")
+        return _choose_random_dispersed_sensors(num_nodes, random_sensors, network_path, rng)
 
     if sensor_count is None or sensor_count <= 0 or sensor_count >= num_nodes:
         return list(range(num_nodes))
@@ -108,8 +131,15 @@ def choose_sensor_nodes(num_nodes: int, sensor_nodes_arg: str | None, sensor_cou
     return np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()
 
 
-def _choose_random_dispersed_sensors(num_nodes: int, count: int, network_path: Path | None = None) -> list[int]:
+def _choose_random_dispersed_sensors(
+    num_nodes: int,
+    count: int,
+    network_path: Path | None = None,
+    rng: np.random.Generator | None = None,
+) -> list[int]:
     """Select random sensors ensuring spatial dispersion."""
+    if rng is None:
+        raise ValueError("Random sensor selection requires an RNG instance.")
     if count >= num_nodes:
         return list(range(num_nodes))
     
@@ -117,7 +147,7 @@ def _choose_random_dispersed_sensors(num_nodes: int, count: int, network_path: P
     positions = {}
     if network_path and network_path.exists():
         try:
-            data = load_network_json(network_path)
+            data = read_network_json_file(network_path)
             for index, node_data in enumerate(data.get("nodes", [])):
                 if isinstance(node_data, dict) and "x" in node_data and "y" in node_data:
                     node_id = int(node_data.get("id", index))
@@ -131,7 +161,7 @@ def _choose_random_dispersed_sensors(num_nodes: int, count: int, network_path: P
         remaining = set(range(num_nodes))
         
         # Start with a random node
-        first = np.random.choice(list(remaining))
+        first = int(rng.choice(np.array(sorted(remaining), dtype=int)))
         selected.append(first)
         remaining.remove(first)
         
@@ -155,7 +185,7 @@ def _choose_random_dispersed_sensors(num_nodes: int, count: int, network_path: P
         return sorted(selected)
     else:
         # No position data, just random selection ensuring spread
-        selected = sorted(np.random.choice(num_nodes, size=count, replace=False).tolist())
+        selected = sorted(rng.choice(num_nodes, size=count, replace=False).tolist())
         return selected
 
 
@@ -232,13 +262,13 @@ def add_plot_context(fig, context: str) -> None:
     fig.text(0.01, 0.01, context, ha="left", va="bottom", fontsize=7.5, color="#444444")
 
 
-def load_network_json(network_path: Path) -> dict:
+def read_network_json_file(network_path: Path) -> dict:
     with open(network_path, "r") as file:
         return json.load(file)
 
 
 def extract_node_positions(network_path: Path, network) -> dict[int, tuple[float, float]]:
-    data = load_network_json(network_path)
+    data = read_network_json_file(network_path)
     positions: dict[int, tuple[float, float]] = {}
     for index, node_data in enumerate(data.get("nodes", [])):
         if isinstance(node_data, dict) and "x" in node_data and "y" in node_data:
@@ -641,8 +671,20 @@ def plot_metrics_comparison(
     ]:
         x = np.arange(len(keys))
         width = 0.36
-        ax.bar(x - width / 2, [float(metrics_lasso[k]) for k in keys], width, label="LASSO", color=SOLVER_COLORS["lasso"])
-        ax.bar(x + width / 2, [float(metrics_ridge[k]) for k in keys], width, label="Ridge", color=SOLVER_COLORS["ridge"])
+        ax.bar(
+            x - width / 2,
+            [metric_or_nan(metrics_lasso, k) for k in keys],
+            width,
+            label="LASSO",
+            color=SOLVER_COLORS["lasso"],
+        )
+        ax.bar(
+            x + width / 2,
+            [metric_or_nan(metrics_ridge, k) for k in keys],
+            width,
+            label="Ridge",
+            color=SOLVER_COLORS["ridge"],
+        )
         ax.set_xticks(x)
         ax.set_xticklabels(labels)
         ax.set_title(title)
@@ -669,8 +711,20 @@ def plot_multi_metrics_comparison(
     x = np.arange(len(keys))
     width = 0.36
     fig, ax = plt.subplots(figsize=(8.8, 4.8))
-    ax.bar(x - width / 2, [float(metrics_lasso[k]) for k in keys], width, label="LASSO", color=SOLVER_COLORS["lasso"])
-    ax.bar(x + width / 2, [float(metrics_ridge[k]) for k in keys], width, label="Ridge", color=SOLVER_COLORS["ridge"])
+    ax.bar(
+        x - width / 2,
+        [metric_or_nan(metrics_lasso, k) for k in keys],
+        width,
+        label="LASSO",
+        color=SOLVER_COLORS["lasso"],
+    )
+    ax.bar(
+        x + width / 2,
+        [metric_or_nan(metrics_ridge, k) for k in keys],
+        width,
+        label="Ridge",
+        color=SOLVER_COLORS["ridge"],
+    )
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylim(0, 1)
@@ -759,9 +813,9 @@ def plot_regularization_fit(
                     "lambda": float(lambda_),
                     "fit_rmse_noisy": rmse(y_test, y_fit),
                     "fit_rmse_clean": rmse(y_test_clean, y_fit),
-                    "top_1_accuracy": float(metrics["top_1_accuracy"]),
-                    "top_3_accuracy": float(metrics["top_3_accuracy"]),
-                    "nrmse": float(metrics["nrmse"]),
+                    "top_1_accuracy": metric_or_nan(metrics, "top_1_accuracy"),
+                    "top_3_accuracy": metric_or_nan(metrics, "top_3_accuracy"),
+                    "nrmse": metric_or_nan(metrics, "nrmse"),
                 }
             )
             predictions_by_solver[solver_name][float(lambda_)] = y_fit
@@ -886,7 +940,13 @@ def fit_and_predict(A: np.ndarray, y_train: np.ndarray, y_test: np.ndarray, args
     return lasso, ridge, x_lasso, x_ridge
 
 
-def run_case(network_path: Path, scenario_dir: Path, out_dir: Path, args: argparse.Namespace) -> CaseResult:
+def run_case(
+    network_path: Path,
+    scenario_dir: Path,
+    out_dir: Path,
+    args: argparse.Namespace,
+    rng: np.random.Generator,
+) -> CaseResult:
     network = load_network_from_json(str(network_path))
     solver = HydraulicSolver(network, tolerance=1e-3, relax=0.4)
     baseline = solver.solve(network.demands, leaks=None)
@@ -907,7 +967,14 @@ def run_case(network_path: Path, scenario_dir: Path, out_dir: Path, args: argpar
     y_test_all = extract_vectors(test_df, "head_noisy")
     y_test_clean_all = extract_vectors(test_df, "head")
 
-    sensor_nodes = choose_sensor_nodes(network.num_nodes, args.sensor_nodes, args.sensor_count, network_path, args.random_sensors)
+    sensor_nodes = choose_sensor_nodes(
+        network.num_nodes,
+        args.sensor_nodes,
+        args.sensor_count,
+        network_path,
+        args.random_sensors,
+        rng,
+    )
     y_train = select_sensor_columns(y_train_all, sensor_nodes)
     y_test = select_sensor_columns(y_test_all, sensor_nodes)
     y_test_clean = select_sensor_columns(y_test_clean_all, sensor_nodes)
@@ -1145,12 +1212,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--lambda-max", type=float, default=1e-1)
     parser.add_argument("--example-sample", type=int, default=0, help="Test sample index used in example fit plots")
     parser.add_argument("--epsilon", type=float, default=1e-4)
+    parser.add_argument("--seed", type=int, default=20260521, help="Random seed for reproducible sensor selection")
     return parser
 
 
 def main() -> None:
     configure_plot_style()
     args = build_parser().parse_args()
+    rng = np.random.default_rng(args.seed)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1159,7 +1228,7 @@ def main() -> None:
         cases = list(iter_sweep_cases(args))
         for index, (network_path, scenario_dir, case_out) in enumerate(cases, start=1):
             print(f"[{index}/{len(cases)}] {network_path.name} / {scenario_dir.parent.name}/{scenario_dir.name}")
-            result = run_case(network_path, scenario_dir, case_out, args)
+            result = run_case(network_path, scenario_dir, case_out, args, rng)
             rows.append(result.row)
         summary = pd.DataFrame(rows)
         plot_overall_summary(summary, output_dir)
@@ -1181,7 +1250,7 @@ def main() -> None:
             )
         return
 
-    result = run_case(Path(args.network), Path(args.scenario_dir), output_dir, args)
+    result = run_case(Path(args.network), Path(args.scenario_dir), output_dir, args, rng)
     print(f"Saved visualizations to: {output_dir}")
     print(pd.DataFrame([result.row]).to_string(index=False))
 

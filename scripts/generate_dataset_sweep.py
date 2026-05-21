@@ -12,8 +12,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-ROOT = Path(__file__).resolve().parent
+from project_paths import add_project_paths  # noqa: E402
+
+add_project_paths(include_root=False)
 
 
 def run_command(command: list[str]) -> None:

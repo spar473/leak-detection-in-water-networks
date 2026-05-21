@@ -16,7 +16,7 @@ PLOTS_DIR = ROOT / "plots"
 RESULTS_DIR = ROOT / "results"
 
 
-def add_project_paths(include_root: bool = True) -> None:
+def add_project_paths(include_root: bool = False) -> None:
     """Ensure repo-local modules can be imported from scripts anywhere."""
     paths = [FORWARD_MODEL_DIR, INVERSE_MODEL_DIR]
     if include_root:
