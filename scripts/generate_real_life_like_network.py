@@ -21,18 +21,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 import networkx as nx
 import numpy as np
 import pandas as pd
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from project_paths import add_project_paths
+
+add_project_paths(include_root=True)
+
 from network_generator import NetworkTopologyGenerator, _meshedness_coefficient
 
-
-ROOT = Path(__file__).resolve().parent
 DEFAULT_OUTPUT_DIR = ROOT / "data" / "real_life_like"
 
 
@@ -103,14 +110,14 @@ def nz_residential_diurnal_pattern() -> np.ndarray:
 
 def build_spatial_network(
     num_nodes: int,
-    meshedness: float,
+    edge_probability: float,
     area_size_m: float,
     seed: int,
 ) -> nx.Graph:
     """Build a connected, near-planar graph and orient source as node 0."""
     graph = NetworkTopologyGenerator.random_network(
         num_nodes=num_nodes,
-        edge_probability=meshedness,
+        edge_probability=edge_probability,
         pipe_diameter_range=(80.0, 300.0),
         roughness=130.0,
         seed=seed,
@@ -313,7 +320,8 @@ def generate_demand_timeseries(nodes_df: pd.DataFrame, days: int, rng: np.random
             total += value
         row["N0"] = round(-total, 5)
         records.append(row)
-    columns = ["hour", "clock_time", "N0"] + [f"N{i}" for i in nodes_df["node_index"] if i != 0]
+    node_indexes = sorted({int(node_index) for node_index in nodes_df["node_index"].tolist()})
+    columns = ["hour", "clock_time", "N0"] + [f"N{i}" for i in node_indexes if i != 0]
     return pd.DataFrame(records)[columns]
 
 
@@ -466,7 +474,8 @@ def write_outputs(
 def generate_real_life_like_network(args: argparse.Namespace) -> dict:
     """Generate the network and return a summary dictionary."""
     rng = np.random.default_rng(args.seed)
-    graph = build_spatial_network(args.nodes, args.meshedness, args.area_size, args.seed)
+    edge_probability = args.edge_probability if args.edge_probability is not None else args.meshedness
+    graph = build_spatial_network(args.nodes, edge_probability, args.area_size, args.seed)
     nodes_df = assign_node_attributes(graph, rng, args.area_size, args.population)
     pipes_df = assign_pipe_attributes(graph, rng)
     valves_df = generate_valves_and_hydrants(graph, rng)
@@ -494,6 +503,7 @@ def generate_real_life_like_network(args: argparse.Namespace) -> dict:
             "num_nodes": graph.number_of_nodes(),
             "num_pipes": graph.number_of_edges(),
             "meshedness": round(_meshedness_coefficient(graph), 4),
+            "edge_probability": round(float(edge_probability), 4),
             "max_degree": max(dict(graph.degree()).values()),
             **{k: round(v, 5) if isinstance(v, float) else v for k, v in leak_summary.items()},
         },
@@ -512,6 +522,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--population", type=int, default=180, help="Scaled model population equivalent")
     parser.add_argument("--area-size", type=float, default=500.0, help="Synthetic square area side length [m]")
     parser.add_argument("--meshedness", type=float, default=0.28, help="Target planar loop redundancy [0-1]")
+    parser.add_argument(
+        "--edge-probability",
+        type=float,
+        default=None,
+        help="Underlying graph edge probability used by the generator [0-1]. Overrides --meshedness when set.",
+    )
     parser.add_argument("--days", type=int, default=14, help="Length of demand/leak event window")
     parser.add_argument(
         "--target-leakage-fraction",
@@ -530,6 +546,8 @@ def main() -> None:
         raise ValueError("--nodes must be at least 8 for a meaningful distribution network")
     if not 0.0 <= args.meshedness <= 1.0:
         raise ValueError("--meshedness must be in [0, 1]")
+    if args.edge_probability is not None and not 0.0 <= args.edge_probability <= 1.0:
+        raise ValueError("--edge-probability must be in [0, 1]")
     if args.population < args.nodes - 1:
         raise ValueError("--population should be at least the number of consumer nodes")
 
