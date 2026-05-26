@@ -27,7 +27,8 @@ from solvers import RidgeSolver  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
 
 
-DEFAULT_NETWORK_DIR = ROOT / "data" / "networks_generated"
+DEFAULT_NETWORK = ROOT / "data" / "real_life_like" / "network.json"
+DEFAULT_NETWORK_DIR = ROOT / "data" / "real_life_like" / "networks"
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "ridge_l_curve"
 
 
@@ -109,6 +110,64 @@ def l_curve_points(
     return rows
 
 
+def add_l_curve_curvature(rows: list[dict[str, float]], elbow_count: int = 2) -> list[dict[str, float]]:
+    """Add log-log L-curve curvature values and return selected elbow rows."""
+    if len(rows) < 5:
+        raise ValueError("At least 5 lambda samples are required for curvature selection.")
+
+    lambdas = np.array([row["lambda"] for row in rows], dtype=float)
+    residuals = np.array([row["residual_norm"] for row in rows], dtype=float)
+    solutions = np.array([row["solution_norm"] for row in rows], dtype=float)
+
+    t = np.log(lambdas)
+    u = np.log(np.maximum(residuals, 1e-300))
+    v = np.log(np.maximum(solutions, 1e-300))
+
+    du = np.gradient(u, t)
+    dv = np.gradient(v, t)
+    d2u = np.gradient(du, t)
+    d2v = np.gradient(dv, t)
+
+    denominator = np.power(du**2 + dv**2, 1.5)
+    curvature = np.divide(
+        np.abs(du * d2v - dv * d2u),
+        denominator,
+        out=np.zeros_like(denominator),
+        where=denominator > 0,
+    )
+
+    # Edge finite differences are less reliable, so select from interior points.
+    curvature[:2] = 0.0
+    curvature[-2:] = 0.0
+    local_maxima = [
+        idx
+        for idx in range(2, len(curvature) - 2)
+        if curvature[idx] > 0
+        and curvature[idx] >= curvature[idx - 1]
+        and curvature[idx] >= curvature[idx + 1]
+    ]
+    if not local_maxima:
+        local_maxima = list(range(2, len(curvature) - 2))
+
+    min_separation = max(5, len(rows) // 20)
+    selected_indices: list[int] = []
+    for idx in sorted(local_maxima, key=lambda item: curvature[item], reverse=True):
+        if all(abs(idx - selected) >= min_separation for selected in selected_indices):
+            selected_indices.append(idx)
+        if len(selected_indices) == elbow_count:
+            break
+
+    if not selected_indices:
+        selected_indices = [int(np.argmax(curvature))]
+
+    for idx, row in enumerate(rows):
+        row["curvature"] = float(curvature[idx])
+        row["is_l_curve_elbow"] = int(idx in selected_indices)
+        row["elbow_rank"] = selected_indices.index(idx) + 1 if idx in selected_indices else 0
+
+    return [rows[idx] for idx in selected_indices]
+
+
 def write_csv(rows: list[dict[str, float]], output_file: Path) -> None:
     """Write L-curve points to CSV."""
     with open(output_file, "w", newline="", encoding="utf-8") as f:
@@ -129,11 +188,13 @@ def write_interactive_html(rows: list[dict[str, float]], output_file: Path) -> N
   <style>
     body {{ font-family: Arial, sans-serif; margin: 24px; background: #f7f7f5; color: #17202a; }}
     #wrap {{ max-width: 1050px; position: relative; background: white; border: 1px solid #d8dee6; padding: 16px; }}
+    #hint {{ max-width: 1050px; color: #4b5563; font-size: 13px; margin: 8px 0 0; }}
     svg {{ width: 100%; height: auto; display: block; }}
     .axis {{ stroke: #263238; stroke-width: 1.4; }}
     .grid {{ stroke: #e3e8ef; stroke-width: 1; }}
     .curve {{ fill: none; stroke: #2e86ab; stroke-width: 2; }}
     .point {{ stroke: white; stroke-width: 1; cursor: crosshair; }}
+    .elbow {{ stroke: #111827; stroke-width: 2.5; }}
     #tooltip {{
       position: absolute; opacity: 0; pointer-events: none; background: rgba(17,24,39,.94);
       color: white; border-radius: 4px; padding: 8px 10px; font-size: 13px; line-height: 1.45;
@@ -147,6 +208,7 @@ def write_interactive_html(rows: list[dict[str, float]], output_file: Path) -> N
     <svg id="plot" viewBox="0 0 960 640"></svg>
     <div id="tooltip"></div>
   </div>
+  <div id="hint">Mouse wheel: zoom. Drag: pan. Double-click: reset.</div>
   <script>
     const points = {payload};
     const svg = document.getElementById("plot");
@@ -161,13 +223,20 @@ def write_interactive_html(rows: list[dict[str, float]], output_file: Path) -> N
     const yValue = p => Math.log10(Math.max(p.solution_norm, 1e-300));
     const xs = points.map(xValue);
     const ys = points.map(yValue);
-    let xMin = Math.min(...xs), xMax = Math.max(...xs);
-    let yMin = Math.min(...ys), yMax = Math.max(...ys);
-    if (xMin === xMax) {{ xMin -= 1; xMax += 1; }}
-    if (yMin === yMax) {{ yMin -= 1; yMax += 1; }}
+    const fullDomain = {{
+      xMin: Math.min(...xs),
+      xMax: Math.max(...xs),
+      yMin: Math.min(...ys),
+      yMax: Math.max(...ys),
+    }};
+    if (fullDomain.xMin === fullDomain.xMax) {{ fullDomain.xMin -= 1; fullDomain.xMax += 1; }}
+    if (fullDomain.yMin === fullDomain.yMax) {{ fullDomain.yMin -= 1; fullDomain.yMax += 1; }}
+    let domain = {{ ...fullDomain }};
 
-    const sx = x => margin.left + ((x - xMin) / (xMax - xMin)) * plotW;
-    const sy = y => margin.top + ((yMax - y) / (yMax - yMin)) * plotH;
+    const sx = x => margin.left + ((x - domain.xMin) / (domain.xMax - domain.xMin)) * plotW;
+    const sy = y => margin.top + ((domain.yMax - y) / (domain.yMax - domain.yMin)) * plotH;
+    const xFromPx = px => domain.xMin + ((px - margin.left) / plotW) * (domain.xMax - domain.xMin);
+    const yFromPx = py => domain.yMax - ((py - margin.top) / plotH) * (domain.yMax - domain.yMin);
     const fmt = v => Number(v).toExponential(4);
     const colorFor = i => `hsl(${{220 - (i / Math.max(points.length - 1, 1)) * 190}}, 72%, 44%)`;
 
@@ -179,35 +248,112 @@ def write_interactive_html(rows: list[dict[str, float]], output_file: Path) -> N
       return node;
     }}
 
-    for (let i = 0; i <= 5; i++) {{
-      const xt = xMin + (i / 5) * (xMax - xMin);
-      const yt = yMin + (i / 5) * (yMax - yMin);
-      el("line", {{ x1: sx(xt), y1: margin.top, x2: sx(xt), y2: height - margin.bottom, class: "grid" }});
-      el("line", {{ x1: margin.left, y1: sy(yt), x2: width - margin.right, y2: sy(yt), class: "grid" }});
-      el("text", {{ x: sx(xt), y: height - margin.bottom + 24, "text-anchor": "middle", "font-size": "12" }}, xt.toFixed(2));
-      el("text", {{ x: margin.left - 10, y: sy(yt) + 4, "text-anchor": "end", "font-size": "12" }}, yt.toFixed(2));
+    function render() {{
+      svg.replaceChildren();
+
+      for (let i = 0; i <= 5; i++) {{
+        const xt = domain.xMin + (i / 5) * (domain.xMax - domain.xMin);
+        const yt = domain.yMin + (i / 5) * (domain.yMax - domain.yMin);
+        el("line", {{ x1: sx(xt), y1: margin.top, x2: sx(xt), y2: height - margin.bottom, class: "grid" }});
+        el("line", {{ x1: margin.left, y1: sy(yt), x2: width - margin.right, y2: sy(yt), class: "grid" }});
+        el("text", {{ x: sx(xt), y: height - margin.bottom + 24, "text-anchor": "middle", "font-size": "12" }}, xt.toFixed(2));
+        el("text", {{ x: margin.left - 10, y: sy(yt) + 4, "text-anchor": "end", "font-size": "12" }}, yt.toFixed(2));
+      }}
+
+      el("line", {{ x1: margin.left, y1: height - margin.bottom, x2: width - margin.right, y2: height - margin.bottom, class: "axis" }});
+      el("line", {{ x1: margin.left, y1: margin.top, x2: margin.left, y2: height - margin.bottom, class: "axis" }});
+      el("text", {{ x: width / 2, y: height - 25, "text-anchor": "middle", "font-size": "15" }}, "log10 residual norm ||Ax - y||2");
+      const ylabel = el("text", {{ x: 22, y: height / 2, "text-anchor": "middle", "font-size": "15" }}, "log10 solution norm ||x||2");
+      ylabel.setAttribute("transform", `rotate(-90 22 ${{height / 2}})`);
+
+      const polyline = points.map(p => `${{sx(xValue(p))}},${{sy(yValue(p))}}`).join(" ");
+      el("polyline", {{ points: polyline, class: "curve" }});
+
+      points.forEach((p, i) => {{
+        const c = el("circle", {{
+          cx: sx(xValue(p)),
+          cy: sy(yValue(p)),
+          r: p.is_l_curve_elbow ? (p.elbow_rank === 1 ? 7 : 6) : 3,
+          fill: p.elbow_rank === 1 ? "#ef4444" : (p.elbow_rank === 2 ? "#f59e0b" : colorFor(i)),
+          class: p.is_l_curve_elbow ? "point elbow" : "point"
+        }});
+        c.addEventListener("mousemove", event => {{
+          tooltip.innerHTML = `${{p.is_l_curve_elbow ? `L-curve elbow ${{p.elbow_rank}}<br>` : ""}}lambda: ${{fmt(p.lambda)}}<br>residual: ${{fmt(p.residual_norm)}}<br>solution: ${{fmt(p.solution_norm)}}<br>curvature: ${{fmt(p.curvature)}}`;
+          const rect = wrap.getBoundingClientRect();
+          tooltip.style.left = `${{event.clientX - rect.left}}px`;
+          tooltip.style.top = `${{event.clientY - rect.top}}px`;
+          tooltip.style.opacity = 1;
+        }});
+        c.addEventListener("mouseleave", () => tooltip.style.opacity = 0);
+      }});
     }}
 
-    el("line", {{ x1: margin.left, y1: height - margin.bottom, x2: width - margin.right, y2: height - margin.bottom, class: "axis" }});
-    el("line", {{ x1: margin.left, y1: margin.top, x2: margin.left, y2: height - margin.bottom, class: "axis" }});
-    el("text", {{ x: width / 2, y: height - 25, "text-anchor": "middle", "font-size": "15" }}, "log10 residual norm ||Ax - y||2");
-    const ylabel = el("text", {{ x: 22, y: height / 2, "text-anchor": "middle", "font-size": "15" }}, "log10 solution norm ||x||2");
-    ylabel.setAttribute("transform", `rotate(-90 22 ${{height / 2}})`);
+    function clientToSvg(event) {{
+      const rect = svg.getBoundingClientRect();
+      return {{
+        x: (event.clientX - rect.left) * width / rect.width,
+        y: (event.clientY - rect.top) * height / rect.height,
+      }};
+    }}
 
-    const polyline = points.map(p => `${{sx(xValue(p))}},${{sy(yValue(p))}}`).join(" ");
-    el("polyline", {{ points: polyline, class: "curve" }});
+    function clampDomain() {{
+      const minSpanX = (fullDomain.xMax - fullDomain.xMin) / 200;
+      const minSpanY = (fullDomain.yMax - fullDomain.yMin) / 200;
+      if (domain.xMax - domain.xMin < minSpanX) {{
+        const mid = (domain.xMin + domain.xMax) / 2;
+        domain.xMin = mid - minSpanX / 2;
+        domain.xMax = mid + minSpanX / 2;
+      }}
+      if (domain.yMax - domain.yMin < minSpanY) {{
+        const mid = (domain.yMin + domain.yMax) / 2;
+        domain.yMin = mid - minSpanY / 2;
+        domain.yMax = mid + minSpanY / 2;
+      }}
+    }}
 
-    points.forEach((p, i) => {{
-      const c = el("circle", {{ cx: sx(xValue(p)), cy: sy(yValue(p)), r: 3, fill: colorFor(i), class: "point" }});
-      c.addEventListener("mousemove", event => {{
-        tooltip.innerHTML = `lambda: ${{fmt(p.lambda)}}<br>residual: ${{fmt(p.residual_norm)}}<br>solution: ${{fmt(p.solution_norm)}}`;
-        const rect = wrap.getBoundingClientRect();
-        tooltip.style.left = `${{event.clientX - rect.left}}px`;
-        tooltip.style.top = `${{event.clientY - rect.top}}px`;
-        tooltip.style.opacity = 1;
-      }});
-      c.addEventListener("mouseleave", () => tooltip.style.opacity = 0);
+    svg.addEventListener("wheel", event => {{
+      event.preventDefault();
+      const pos = clientToSvg(event);
+      if (pos.x < margin.left || pos.x > width - margin.right || pos.y < margin.top || pos.y > height - margin.bottom) return;
+
+      const focusX = xFromPx(pos.x);
+      const focusY = yFromPx(pos.y);
+      const factor = event.deltaY < 0 ? 0.82 : 1.22;
+      domain = {{
+        xMin: focusX - (focusX - domain.xMin) * factor,
+        xMax: focusX + (domain.xMax - focusX) * factor,
+        yMin: focusY - (focusY - domain.yMin) * factor,
+        yMax: focusY + (domain.yMax - focusY) * factor,
+      }};
+      clampDomain();
+      render();
+    }}, {{ passive: false }});
+
+    let dragStart = null;
+    svg.addEventListener("mousedown", event => {{
+      const pos = clientToSvg(event);
+      dragStart = {{ pos, domain: {{ ...domain }} }};
     }});
+    window.addEventListener("mousemove", event => {{
+      if (!dragStart) return;
+      const pos = clientToSvg(event);
+      const dx = (pos.x - dragStart.pos.x) / plotW * (dragStart.domain.xMax - dragStart.domain.xMin);
+      const dy = (pos.y - dragStart.pos.y) / plotH * (dragStart.domain.yMax - dragStart.domain.yMin);
+      domain = {{
+        xMin: dragStart.domain.xMin - dx,
+        xMax: dragStart.domain.xMax - dx,
+        yMin: dragStart.domain.yMin + dy,
+        yMax: dragStart.domain.yMax + dy,
+      }};
+      render();
+    }});
+    window.addEventListener("mouseup", () => {{ dragStart = null; }});
+    svg.addEventListener("dblclick", () => {{
+      domain = {{ ...fullDomain }};
+      render();
+    }});
+
+    render();
   </script>
 </body>
 </html>
@@ -216,7 +362,9 @@ def write_interactive_html(rows: list[dict[str, float]], output_file: Path) -> N
 
 
 def run(args: argparse.Namespace) -> None:
-    network_path = Path(args.network) if args.network else newest_network(Path(args.networks_dir))
+    network_path = Path(args.network) if args.network else DEFAULT_NETWORK
+    if not network_path.exists():
+        network_path = newest_network(Path(args.networks_dir))
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -227,6 +375,7 @@ def run(args: argparse.Namespace) -> None:
 
     _, y = build_measurement(A, max_leaks=args.max_leaks, noise_level=args.noise_level, seed=args.seed)
     rows = l_curve_points(A, y, args.lambda_min, args.lambda_max, args.n_lambdas)
+    elbows = add_l_curve_curvature(rows, elbow_count=2)
 
     stem = network_path.stem
     csv_path = output_dir / f"{stem}_ridge_l_curve.csv"
@@ -240,6 +389,15 @@ def run(args: argparse.Namespace) -> None:
     print(f"Lambdas: {args.n_lambdas} from {args.lambda_min:.1e} to {args.lambda_max:.1e}")
     print(f"CSV: {csv_path}")
     print(f"HTML: {html_path}")
+    print("\nL-curve elbows by log-log curvature:")
+    for elbow in elbows:
+        print(
+            f"  rank={int(elbow['elbow_rank'])} "
+            f"lambda={elbow['lambda']:.6e} "
+            f"residual_norm={elbow['residual_norm']:.6e} "
+            f"solution_norm={elbow['solution_norm']:.6e} "
+            f"curvature={elbow['curvature']:.6e}"
+        )
 
     sample_indices = sorted(set(np.linspace(0, len(rows) - 1, min(8, len(rows)), dtype=int).tolist()))
     print("\nDiagnostics:")
@@ -260,7 +418,7 @@ def run(args: argparse.Namespace) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run project-native Ridge L-curve sweep")
-    parser.add_argument("--network", type=str, default=None, help="Network JSON. Defaults to newest generated network.")
+    parser.add_argument("--network", type=str, default=None, help="Network JSON. Defaults to data/real_life_like/network.json.")
     parser.add_argument("--networks-dir", type=str, default=str(DEFAULT_NETWORK_DIR))
     parser.add_argument("--output-dir", type=str, default=str(DEFAULT_OUTPUT_DIR))
     parser.add_argument("--lambda-min", type=float, default=1e-8)

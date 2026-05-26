@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate train/test scenario CSVs from a real-life-like dataset.
 
-Produces `train.csv` and `test.csv` with the same column layout as the
-synthetic scenarios used by `visualize_single_leak_results.py`.
+Produces `train.csv` and `test.csv` with full-network demand/leak columns and
+head measurements only at the selected sensor nodes.
 """
 from __future__ import annotations
 
@@ -48,12 +48,28 @@ def map_pipe_to_target_node(network_json: Path) -> dict[str, int]:
     return mapping
 
 
-def build_sample_row(num_nodes: int, demands_vec: np.ndarray, leak_nodes: list[int], leak_rates: list[float], baseline_heads: np.ndarray, A: np.ndarray, noise_scale: float = 1e-3):
+def choose_sensor_nodes(num_nodes: int, sensor_count: int) -> list[int]:
+    """Use all nodes by default, or choose fixed sensors evenly by node index."""
+    if sensor_count <= 0 or sensor_count >= num_nodes:
+        return list(range(num_nodes))
+    return sorted(set(np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()))
+
+
+def build_sample_row(
+    num_nodes: int,
+    demands_vec: np.ndarray,
+    leak_nodes: list[int],
+    leak_rates: list[float],
+    sensor_nodes: list[int],
+    baseline_sensor_heads: np.ndarray,
+    A: np.ndarray,
+    noise_scale: float = 1e-3,
+):
     x = np.zeros(num_nodes, dtype=float)
     for node, rate in zip(leak_nodes, leak_rates):
         x[int(node)] += float(rate)
 
-    head_clean = baseline_heads + A @ x
+    head_clean = baseline_sensor_heads + A @ x
     rng = np.random.default_rng()
     noise = rng.normal(scale=max(1e-6, noise_scale * np.std(head_clean)), size=head_clean.shape)
     head_noisy = head_clean + noise
@@ -63,10 +79,10 @@ def build_sample_row(num_nodes: int, demands_vec: np.ndarray, leak_nodes: list[i
         row[f"demand_{i}"] = float(demands_vec[i])
     for i in range(num_nodes):
         row[f"leak_{i}"] = float(x[i])
-    for i in range(num_nodes):
-        row[f"head_{i}"] = float(head_clean[i])
-    for i in range(num_nodes):
-        row[f"head_noisy_{i}"] = float(head_noisy[i])
+    for col_idx, node in enumerate(sensor_nodes):
+        row[f"head_{node}"] = float(head_clean[col_idx])
+    for col_idx, node in enumerate(sensor_nodes):
+        row[f"head_noisy_{node}"] = float(head_noisy[col_idx])
 
     return row
 
@@ -79,6 +95,7 @@ def main():
     parser.add_argument("--test-samples", type=int, default=25)
     parser.add_argument("--leak-count", type=int, default=2)
     parser.add_argument("--noise-scale", type=float, default=1e-3)
+    parser.add_argument("--sensor-count", type=int, default=0, help="0 means use all nodes as sensors")
     parser.add_argument("--seed", type=int, default=20260507)
     args = parser.parse_args()
 
@@ -100,6 +117,7 @@ def main():
     analyzer = SensitivityAnalyzer(solver, epsilon=1e-5)
 
     num_nodes = int(network.num_nodes)
+    sensor_nodes = choose_sensor_nodes(num_nodes, args.sensor_count)
 
     # Use average daily demand profile as nodal demands for scenario generation
     # demand_timeseries.csv columns are N0..N{n-1}
@@ -112,10 +130,10 @@ def main():
     else:
         avg_profile = np.array(network.demands, dtype=float)
 
-    # Compute sensitivity matrix A and baseline heads (use full-node sensors)
-    A_res = analyzer.compute_A(avg_profile, baseline_leaks=None, sensor_nodes=list(range(num_nodes)))
+    # Compute sensitivity matrix A for the selected sensor nodes only.
+    A_res = analyzer.compute_A(avg_profile, baseline_leaks=None, sensor_nodes=sensor_nodes)
     A = A_res["A"]
-    baseline_heads = A_res["baseline_heads"]
+    baseline_sensor_heads = np.asarray(A_res["baseline_heads"], dtype=float)[sensor_nodes]
 
     rng = np.random.default_rng(args.seed)
 
@@ -145,7 +163,16 @@ def main():
         # jitter rates around event rate
         leak_rates = [max(0.0, candidate_rates[i] * float(rng.normal(1.0, 0.08))) for i in idxs]
 
-        row = build_sample_row(num_nodes, avg_profile, leak_nodes, leak_rates, baseline_heads, A, noise_scale=args.noise_scale)
+        row = build_sample_row(
+            num_nodes,
+            avg_profile,
+            leak_nodes,
+            leak_rates,
+            sensor_nodes,
+            baseline_sensor_heads,
+            A,
+            noise_scale=args.noise_scale,
+        )
         rows.append(row)
 
     df = pd.DataFrame(rows)
@@ -155,8 +182,24 @@ def main():
 
     train.to_csv(out_dir / "train.csv", index=False)
     test.to_csv(out_dir / "test.csv", index=False)
+    pd.DataFrame({"sensor_node": sensor_nodes}).to_csv(out_dir / "sensor_nodes.csv", index=False)
+    with open(out_dir / "metadata.json", "w", encoding="utf-8") as handle:
+        json.dump(
+            {
+                "num_nodes": num_nodes,
+                "num_sensors": len(sensor_nodes),
+                "sensor_nodes": sensor_nodes,
+                "sensor_selection": "all" if len(sensor_nodes) == num_nodes else "evenly_spaced_by_node_index",
+                "noise_scale": args.noise_scale,
+                "leak_count": args.leak_count,
+                "seed": args.seed,
+            },
+            handle,
+            indent=2,
+        )
 
     print(f"Wrote scenario to: {out_dir}")
+    print(f"Sensor nodes ({len(sensor_nodes)}/{num_nodes}): {','.join(str(node) for node in sensor_nodes)}")
 
 
 if __name__ == "__main__":

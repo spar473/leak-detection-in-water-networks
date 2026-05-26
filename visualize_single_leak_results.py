@@ -174,6 +174,11 @@ def load_split(split_path: Path) -> pd.DataFrame:
 
 
 def extract_vectors(df: pd.DataFrame, prefix: str) -> np.ndarray:
+    values, _node_ids = extract_vectors_with_node_ids(df, prefix)
+    return values
+
+
+def extract_vectors_with_node_ids(df: pd.DataFrame, prefix: str) -> tuple[np.ndarray, list[int]]:
     pattern = re.compile(rf"^{re.escape(prefix)}_(\d+)$")
     cols = sorted(
         [col for col in df.columns if pattern.match(col)],
@@ -181,7 +186,8 @@ def extract_vectors(df: pd.DataFrame, prefix: str) -> np.ndarray:
     )
     if not cols:
         raise ValueError(f"No columns found for prefix {prefix!r}")
-    return df[cols].to_numpy(dtype=float)
+    node_ids = [int(pattern.match(col).group(1)) for col in cols]
+    return df[cols].to_numpy(dtype=float), node_ids
 
 
 def infer_leak_nodes_from_data(train_df: pd.DataFrame, test_df: pd.DataFrame) -> list[int]:
@@ -903,14 +909,23 @@ def run_case(network_path: Path, scenario_dir: Path, out_dir: Path, args: argpar
     x_train = extract_vectors(train_df, "leak")
     x_test = extract_vectors(test_df, "leak")
     leak_nodes = infer_leak_nodes_from_data(train_df, test_df)
-    y_train_all = extract_vectors(train_df, "head_noisy")
-    y_test_all = extract_vectors(test_df, "head_noisy")
-    y_test_clean_all = extract_vectors(test_df, "head")
+    y_train_all, train_head_nodes = extract_vectors_with_node_ids(train_df, "head_noisy")
+    y_test_all, test_head_nodes = extract_vectors_with_node_ids(test_df, "head_noisy")
+    y_test_clean_all, clean_head_nodes = extract_vectors_with_node_ids(test_df, "head")
 
-    sensor_nodes = choose_sensor_nodes(network.num_nodes, args.sensor_nodes, args.sensor_count, network_path, args.random_sensors)
-    y_train = select_sensor_columns(y_train_all, sensor_nodes)
-    y_test = select_sensor_columns(y_test_all, sensor_nodes)
-    y_test_clean = select_sensor_columns(y_test_clean_all, sensor_nodes)
+    if train_head_nodes != test_head_nodes or train_head_nodes != clean_head_nodes:
+        raise ValueError("Train/test head columns do not describe the same sensor nodes")
+
+    if train_head_nodes == list(range(network.num_nodes)):
+        sensor_nodes = choose_sensor_nodes(network.num_nodes, args.sensor_nodes, args.sensor_count, network_path, args.random_sensors)
+        y_train = select_sensor_columns(y_train_all, sensor_nodes)
+        y_test = select_sensor_columns(y_test_all, sensor_nodes)
+        y_test_clean = select_sensor_columns(y_test_clean_all, sensor_nodes)
+    else:
+        sensor_nodes = train_head_nodes
+        y_train = y_train_all
+        y_test = y_test_all
+        y_test_clean = y_test_clean_all
 
     analyzer = SensitivityAnalyzer(solver, epsilon=args.epsilon)
     A = analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)["A"]
