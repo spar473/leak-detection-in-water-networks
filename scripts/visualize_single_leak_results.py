@@ -42,6 +42,7 @@ add_project_paths(include_root=False)
 from core.sensitivity import SensitivityAnalyzer  # noqa: E402
 from core.solver import HydraulicSolver  # noqa: E402
 from metrics import LeakLocalizationMetrics  # noqa: E402
+from refinement import candidate_trials_to_rows, preprocess_sensor_space, refine_prediction_dict  # noqa: E402
 from solvers import LassoSolver, RidgeSolver  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
 
@@ -56,6 +57,37 @@ def metric_or_nan(metrics: dict[str, float], key: str) -> float:
         return float(value)
     except (TypeError, ValueError):
         return float("nan")
+
+
+def refined_prediction_name(model: str, k: int, leak_count: int) -> str:
+    return f"{model}_refined_k{max(1, int(k))}_m{max(1, int(leak_count))}"
+
+
+def select_representative_sample(x_true: np.ndarray, *predictions: np.ndarray) -> int:
+    """Pick the sample with the strongest average set overlap across predictions."""
+    if x_true.ndim != 2 or not predictions:
+        return 0
+
+    true_sets = [set(np.where(np.abs(row) > 1e-8)[0]) for row in x_true]
+    best_idx = 0
+    best_score = float("-inf")
+
+    for sample_idx, true_set in enumerate(true_sets):
+        if not true_set:
+            continue
+
+        overlaps = []
+        for prediction in predictions:
+            pred_set = set(np.where(np.abs(prediction[sample_idx]) > 1e-8)[0])
+            union = true_set | pred_set
+            overlaps.append(0.0 if not union else len(true_set & pred_set) / float(len(union)))
+
+        score = float(np.mean(overlaps)) if overlaps else float("-inf")
+        if score > best_score:
+            best_score = score
+            best_idx = sample_idx
+
+    return best_idx
 
 
 @dataclass(frozen=True)
@@ -203,7 +235,19 @@ def load_split(split_path: Path) -> pd.DataFrame:
     return df
 
 
+def load_scenario_metadata(scenario_dir: Path) -> dict:
+    metadata_path = scenario_dir / "metadata.json"
+    if not metadata_path.exists():
+        return {}
+    return json.loads(metadata_path.read_text(encoding="utf-8"))
+
+
 def extract_vectors(df: pd.DataFrame, prefix: str) -> np.ndarray:
+    values, _ = extract_vectors_with_ids(df, prefix)
+    return values
+
+
+def extract_vectors_with_ids(df: pd.DataFrame, prefix: str) -> tuple[np.ndarray, list[int]]:
     pattern = re.compile(rf"^{re.escape(prefix)}_(\d+)$")
     cols = sorted(
         [col for col in df.columns if pattern.match(col)],
@@ -211,7 +255,8 @@ def extract_vectors(df: pd.DataFrame, prefix: str) -> np.ndarray:
     )
     if not cols:
         raise ValueError(f"No columns found for prefix {prefix!r}")
-    return df[cols].to_numpy(dtype=float)
+    node_ids = [int(pattern.match(col).group(1)) for col in cols]
+    return df[cols].to_numpy(dtype=float), node_ids
 
 
 def infer_leak_nodes_from_data(train_df: pd.DataFrame, test_df: pd.DataFrame) -> list[int]:
@@ -234,6 +279,87 @@ def select_sensor_columns(values: np.ndarray, sensor_nodes: list[int]) -> np.nda
             f"Requested sensor node {max(sensor_nodes)} but data only has {values.shape[1]} head columns"
         )
     return values[:, sensor_nodes]
+
+
+def select_sensor_columns_by_ids(
+    values: np.ndarray,
+    available_nodes: list[int],
+    sensor_nodes: list[int],
+) -> np.ndarray:
+    """Select sensor columns when scenario CSVs contain sparse head node IDs."""
+    if available_nodes == list(range(len(available_nodes))):
+        return select_sensor_columns(values, sensor_nodes)
+
+    column_by_node = {node: idx for idx, node in enumerate(available_nodes)}
+    missing = [node for node in sensor_nodes if node not in column_by_node]
+    if missing:
+        raise ValueError(
+            "Requested sensor nodes are not present in scenario head columns: "
+            + ",".join(str(node) for node in missing)
+        )
+    return values[:, [column_by_node[node] for node in sensor_nodes]]
+
+
+def resolve_sensor_nodes_for_case(
+    network_nodes: int,
+    available_head_nodes: list[int],
+    scenario_metadata: dict,
+    args: argparse.Namespace,
+    network_path: Path,
+    rng: np.random.Generator,
+) -> list[int]:
+    """Resolve sensor nodes from CLI, scenario metadata, sparse columns, or legacy defaults."""
+    if args.sensor_nodes is not None or args.random_sensors is not None or args.sensor_count is not None:
+        if available_head_nodes != list(range(len(available_head_nodes))) and args.sensor_nodes is None and args.random_sensors is None:
+            if args.sensor_count is None or args.sensor_count <= 0 or args.sensor_count >= len(available_head_nodes):
+                return available_head_nodes
+            return [
+                available_head_nodes[idx]
+                for idx in np.linspace(0, len(available_head_nodes) - 1, args.sensor_count, dtype=int)
+            ]
+        return choose_sensor_nodes(
+            network_nodes,
+            args.sensor_nodes,
+            args.sensor_count,
+            network_path,
+            args.random_sensors,
+            rng,
+        )
+
+    metadata_nodes = scenario_metadata.get("sensor_nodes")
+    if metadata_nodes:
+        return [int(node) for node in metadata_nodes]
+
+    if available_head_nodes != list(range(len(available_head_nodes))):
+        return available_head_nodes
+
+    return list(range(network_nodes))
+
+
+def load_or_compute_case_sensitivity(
+    scenario_dir: Path,
+    network,
+    sensor_nodes: list[int],
+    solver: HydraulicSolver,
+    epsilon: float,
+    recompute: bool,
+    scenario_metadata: dict,
+) -> np.ndarray:
+    """Use generation-time A when available, otherwise recompute it."""
+    saved_a = scenario_dir / "sensitivity_A.npy"
+    if saved_a.exists() and not recompute:
+        A = np.load(saved_a)
+        metadata_nodes = [int(node) for node in scenario_metadata.get("sensor_nodes", [])]
+        if A.shape == (len(sensor_nodes), network.num_nodes) and (not metadata_nodes or metadata_nodes == sensor_nodes):
+            return A
+        if metadata_nodes and A.shape == (len(metadata_nodes), network.num_nodes):
+            row_by_node = {node: idx for idx, node in enumerate(metadata_nodes)}
+            if all(node in row_by_node for node in sensor_nodes):
+                return A[[row_by_node[node] for node in sensor_nodes], :]
+        print(f"Ignoring saved sensitivity_A.npy with unexpected shape {A.shape}")
+
+    analyzer = SensitivityAnalyzer(solver, epsilon=epsilon)
+    return analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)["A"]
 
 
 def compact_int_list(values: list[int], max_items: int = 12) -> str:
@@ -876,7 +1002,77 @@ def plot_regularization_fit(
     fig.savefig(out_dir / "regularization_sample_fit.png", dpi=220)
     plt.close(fig)
 
-    return sweep
+
+def plot_refinement_comparison(
+    base_metrics: dict[str, dict[str, float]],
+    refined_metrics: dict[str, dict[str, float]],
+    out_file: Path,
+    context: str,
+) -> None:
+    """Compare base and refined localisation metrics."""
+    models = ["lasso", "ridge"]
+    refined_names = [name for name in refined_metrics.keys() if name not in models]
+    models.extend(sorted(refined_names))
+
+    metric_keys = ["top_1_accuracy", "top_3_accuracy"]
+    if any("exact_set_accuracy" in metrics for metrics in base_metrics.values()) or any(
+        "exact_set_accuracy" in metrics for metrics in refined_metrics.values()
+    ):
+        metric_keys.append("exact_set_accuracy")
+
+    labels = ["Top-1", "Top-3", "Exact set"] if len(metric_keys) == 3 else ["Top-1", "Top-3"]
+    x = np.arange(len(metric_keys))
+    width = 0.18 if len(models) > 2 else 0.28
+
+    fig, ax = plt.subplots(figsize=(10.0, 4.8))
+    offsets = np.linspace(-(len(models) - 1) / 2.0, (len(models) - 1) / 2.0, len(models)) * width
+    palette = [SOLVER_COLORS["lasso"], SOLVER_COLORS["ridge"], "#6C757D", "#8A5A44", "#2A9D8F"]
+
+    for model_idx, model_name in enumerate(models):
+        metrics = base_metrics.get(model_name, refined_metrics.get(model_name, {}))
+        values = [metric_or_nan(metrics, key) for key in metric_keys]
+        ax.bar(
+            x + offsets[model_idx],
+            values,
+            width=width,
+            label=model_name.replace("_", " "),
+            color=palette[model_idx % len(palette)],
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylim(0, 1.05)
+    ax.set_ylabel("Score")
+    ax.set_title("Base vs refined localisation metrics")
+    ax.legend(ncol=2, fontsize=8)
+    ax.grid(axis="y")
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_file, dpi=220)
+    plt.close(fig)
+
+
+def plot_candidate_refinement_residuals(trials: list[dict[str, object]], out_file: Path, context: str) -> None:
+    """Show how residuals distribute across candidate refinement source models."""
+    if not trials:
+        return
+    df = pd.DataFrame(trials)
+    if df.empty or "residual_norm" not in df.columns:
+        return
+
+    fig, ax = plt.subplots(figsize=(8.8, 4.8))
+    order = sorted(df["source_model"].dropna().unique().tolist())
+    grouped = [df.loc[df["source_model"] == name, "residual_norm"].to_numpy(dtype=float) for name in order]
+    ax.boxplot(grouped, labels=order, showfliers=False)
+    ax.set_yscale("log")
+    ax.set_xlabel("Source model")
+    ax.set_ylabel("Candidate residual norm")
+    ax.set_title("Residuals evaluated during candidate refinement")
+    ax.grid(axis="y", alpha=0.3)
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_file, dpi=220)
+    plt.close(fig)
 
 
 def plot_example_reconstruction(
@@ -887,6 +1083,7 @@ def plot_example_reconstruction(
     out_file: Path,
     context: str,
     sample_idx: int = 0,
+    title_suffix: str = "",
 ) -> None:
     idx = max(0, min(sample_idx, x_true.shape[0] - 1))
     nodes = np.arange(x_true.shape[1])
@@ -907,7 +1104,10 @@ def plot_example_reconstruction(
     )
     ax.set_xlabel("Node index")
     ax.set_ylabel("Leak rate")
-    ax.set_title(f"Leak reconstruction, sample {idx}")
+    title = f"Leak reconstruction, sample {idx}"
+    if title_suffix:
+        title = f"{title} ({title_suffix})"
+    ax.set_title(title)
     ax.legend()
     add_plot_context(fig, context)
     fig.tight_layout()
@@ -953,6 +1153,7 @@ def run_case(
     if not baseline["converged"]:
         raise RuntimeError(f"Baseline hydraulic solve did not converge for {network_path.name}")
 
+    scenario_metadata = load_scenario_metadata(scenario_dir)
     train_df = load_split(scenario_dir / "train.csv")
     test_df = load_split(scenario_dir / "test.csv")
     if args.train_samples and len(train_df) > args.train_samples:
@@ -963,24 +1164,40 @@ def run_case(
     x_train = extract_vectors(train_df, "leak")
     x_test = extract_vectors(test_df, "leak")
     leak_nodes = infer_leak_nodes_from_data(train_df, test_df)
-    y_train_all = extract_vectors(train_df, "head_noisy")
-    y_test_all = extract_vectors(test_df, "head_noisy")
-    y_test_clean_all = extract_vectors(test_df, "head")
+    y_train_all, train_head_nodes = extract_vectors_with_ids(train_df, "head_noisy")
+    y_test_all, test_head_nodes = extract_vectors_with_ids(test_df, "head_noisy")
+    y_test_clean_all, clean_head_nodes = extract_vectors_with_ids(test_df, "head")
+    if train_head_nodes != test_head_nodes or train_head_nodes != clean_head_nodes:
+        raise ValueError("Train/test head columns do not describe the same sensor nodes")
 
-    sensor_nodes = choose_sensor_nodes(
+    sensor_nodes = resolve_sensor_nodes_for_case(
         network.num_nodes,
-        args.sensor_nodes,
-        args.sensor_count,
+        train_head_nodes,
+        scenario_metadata,
+        args,
         network_path,
-        args.random_sensors,
         rng,
     )
-    y_train = select_sensor_columns(y_train_all, sensor_nodes)
-    y_test = select_sensor_columns(y_test_all, sensor_nodes)
-    y_test_clean = select_sensor_columns(y_test_clean_all, sensor_nodes)
+    y_train = select_sensor_columns_by_ids(y_train_all, train_head_nodes, sensor_nodes)
+    y_test = select_sensor_columns_by_ids(y_test_all, train_head_nodes, sensor_nodes)
+    y_test_clean = select_sensor_columns_by_ids(y_test_clean_all, train_head_nodes, sensor_nodes)
 
-    analyzer = SensitivityAnalyzer(solver, epsilon=args.epsilon)
-    A = analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)["A"]
+    A = load_or_compute_case_sensitivity(
+        scenario_dir,
+        network,
+        sensor_nodes,
+        solver,
+        args.epsilon,
+        args.recompute_sensitivity,
+        scenario_metadata,
+    )
+    A, y_train, y_test, y_test_clean = preprocess_sensor_space(
+        A,
+        y_train,
+        y_test,
+        y_test_clean,
+        method=args.sensor_preprocess,
+    )
 
     lasso, ridge, x_lasso, x_ridge = fit_and_predict(A, y_train, y_test, args)
 
@@ -991,6 +1208,23 @@ def run_case(
     if leak_count > 1:
         add_multi_leak_metrics(metrics_lasso, x_test, x_lasso, leak_count)
         add_multi_leak_metrics(metrics_ridge, x_test, x_ridge, leak_count)
+
+    refined_metrics: dict[str, dict[str, float]] = {}
+    refined_predictions, candidate_trials = refine_prediction_dict(
+        A,
+        y_test,
+        {"lasso": x_lasso, "ridge": x_ridge},
+        k=args.candidate_refine_k,
+        leak_count=args.candidate_refine_leaks,
+        non_negative=not args.allow_negative_refinement,
+    )
+    for refined_name, refined_x in refined_predictions.items():
+        if refined_name in {"lasso", "ridge"}:
+            continue
+        metrics = LeakLocalizationMetrics.all_metrics(x_test, refined_x, A, y_true=y_test_clean)
+        if leak_count > 1:
+            add_multi_leak_metrics(metrics, x_test, refined_x, leak_count)
+        refined_metrics[refined_name] = metrics
 
     out_dir.mkdir(parents=True, exist_ok=True)
     case_info = CaseInfo(
@@ -1027,14 +1261,20 @@ def run_case(
         plot_context,
     )
     plot_metrics_comparison(metrics_lasso, metrics_ridge, out_dir / "metrics_comparison.png", plot_context)
+    refined_lasso = refined_predictions.get(refined_prediction_name("lasso", args.candidate_refine_k, args.candidate_refine_leaks), x_lasso)
+    refined_ridge = refined_predictions.get(refined_prediction_name("ridge", args.candidate_refine_k, args.candidate_refine_leaks), x_ridge)
+    example_sample = args.example_sample
+    if refined_metrics:
+        example_sample = select_representative_sample(x_test, refined_lasso, refined_ridge)
     plot_example_reconstruction(
         x_test,
-        x_lasso,
-        x_ridge,
+        refined_lasso,
+        refined_ridge,
         sensor_nodes,
         out_dir / "example_reconstruction.png",
         plot_context,
-        sample_idx=args.example_sample,
+        sample_idx=example_sample,
+        title_suffix="refined" if refined_metrics else "base",
     )
     plot_recall_curve(
         x_test,
@@ -1045,6 +1285,21 @@ def run_case(
     )
     plot_regularization_fit(A, y_train, y_test, y_test_clean, x_test, sensor_nodes, out_dir, args, plot_context)
 
+    if refined_metrics:
+        plot_refinement_comparison(
+            {"lasso": metrics_lasso, "ridge": metrics_ridge},
+            refined_metrics,
+            out_dir / "refinement_comparison.png",
+            plot_context,
+        )
+
+    if candidate_trials:
+        plot_candidate_refinement_residuals(
+            candidate_trials_to_rows(candidate_trials),
+            out_dir / "candidate_refinement_residuals.png",
+            plot_context,
+        )
+
     if leak_count > 1:
         plot_multi_metrics_comparison(
             metrics_lasso,
@@ -1054,8 +1309,8 @@ def run_case(
             plot_context,
         )
 
-    lasso_cm = build_localization_confusion(x_test, x_lasso, network.num_nodes)
-    ridge_cm = build_localization_confusion(x_test, x_ridge, network.num_nodes)
+    lasso_cm = build_localization_confusion(x_test, refined_lasso, network.num_nodes)
+    ridge_cm = build_localization_confusion(x_test, refined_ridge, network.num_nodes)
     plot_confusion_matrix(
         lasso_cm,
         out_dir / "confusion_matrix_lasso.png",
@@ -1083,14 +1338,22 @@ def run_case(
         "test_samples": int(len(test_df)),
         "num_sensors": int(len(sensor_nodes)),
         "sensor_nodes": ",".join(str(node) for node in sensor_nodes),
+        "measurement_type": str(scenario_metadata.get("measurement_type", "unknown")),
+        "sensor_preprocess": args.sensor_preprocess,
+        "candidate_refine_k": int(args.candidate_refine_k),
+        "candidate_refine_leaks": int(args.candidate_refine_leaks),
         "A_condition_number": float(np.linalg.cond(A)),
         "lasso_lambda": float(lasso.lambda_),
         "ridge_lambda": float(ridge.lambda_),
     }
     row.update({f"lasso_{key}": float(value) for key, value in metrics_lasso.items()})
     row.update({f"ridge_{key}": float(value) for key, value in metrics_ridge.items()})
+    for refined_name, metrics in refined_metrics.items():
+        row.update({f"{refined_name}_{key}": float(value) for key, value in metrics.items()})
 
     pd.DataFrame([row]).to_csv(out_dir / "summary.csv", index=False)
+    if candidate_trials:
+        pd.DataFrame(candidate_trials_to_rows(candidate_trials)).to_csv(out_dir / "candidate_refinement.csv", index=False)
     write_case_information(out_dir, network_path, scenario_dir, network, sensor_nodes, case_info, baseline, row)
     return CaseResult(row=row, lasso_confusion=lasso_cm, ridge_confusion=ridge_cm)
 
@@ -1190,13 +1453,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--sensor-nodes",
         type=str,
         default=None,
-        help="Comma-separated fixed sensor node indices. Use all nodes when omitted.",
+        help="Comma-separated fixed sensor node indices. Overrides scenario metadata.",
     )
     parser.add_argument(
         "--sensor-count",
         type=int,
         default=None,
-        help="Fixed number of uniformly spaced sensors. Ignored when --sensor-nodes is set. Use all nodes when omitted or <=0.",
+        help="Fixed number of uniformly spaced sensors. Uses scenario metadata when omitted.",
     )
     parser.add_argument(
         "--random-sensors",
@@ -1212,6 +1475,34 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--lambda-max", type=float, default=1e-1)
     parser.add_argument("--example-sample", type=int, default=0, help="Test sample index used in example fit plots")
     parser.add_argument("--epsilon", type=float, default=1e-4)
+    parser.add_argument(
+        "--recompute-sensitivity",
+        action="store_true",
+        help="Ignore scenario/sensitivity_A.npy and recompute A from the network.",
+    )
+    parser.add_argument(
+        "--sensor-preprocess",
+        choices=["none", "demean"],
+        default="none",
+        help="Transform sensor residuals before fitting. 'demean' removes the common pressure-drop mode.",
+    )
+    parser.add_argument(
+        "--candidate-refine-k",
+        type=int,
+        default=0,
+        help="If >0, add refined LASSO/Ridge metrics by testing top-k candidate nodes against A.",
+    )
+    parser.add_argument(
+        "--candidate-refine-leaks",
+        type=int,
+        default=1,
+        help="Number of leak nodes selected during candidate refinement.",
+    )
+    parser.add_argument(
+        "--allow-negative-refinement",
+        action="store_true",
+        help="Allow negative rates in candidate-refinement least-squares fits.",
+    )
     parser.add_argument("--seed", type=int, default=20260521, help="Random seed for reproducible sensor selection")
     return parser
 

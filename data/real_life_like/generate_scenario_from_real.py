@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Generate train/test scenario CSVs from a real-life-like dataset.
 
-Produces `train.csv` and `test.csv` with the same column layout as the
-synthetic scenarios used by `visualize_single_leak_results.py`.
+The inverse model consumes pressure residuals at selected sensor nodes:
+
+    head_noisy ~= A @ leak + noise
+
+Full-node measurements are available only when ``--sensor-count 0`` is used.
 """
 from __future__ import annotations
 
@@ -73,14 +76,44 @@ def map_pipe_to_target_node(network_json: Path) -> dict[str, int]:
     return mapping
 
 
-def build_sample_row(num_nodes: int, demands_vec: np.ndarray, leak_nodes: list[int], leak_rates: list[float], baseline_heads: np.ndarray, A: np.ndarray, noise_scale: float = 1e-3):
+def choose_sensor_nodes(
+    num_nodes: int,
+    sensor_count: int,
+    placement: str,
+    rng: np.random.Generator,
+) -> list[int]:
+    """Choose all, evenly spaced, or random sensor nodes."""
+    if sensor_count <= 0 or sensor_count >= num_nodes:
+        return list(range(num_nodes))
+    if placement == "even":
+        return sorted(set(np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()))
+    if placement == "random":
+        return sorted(rng.choice(np.arange(num_nodes), size=sensor_count, replace=False).astype(int).tolist())
+    raise ValueError(f"Unknown sensor placement: {placement}")
+
+
+def build_sample_row(
+    num_nodes: int,
+    demands_vec: np.ndarray,
+    leak_nodes: list[int],
+    leak_rates: list[float],
+    sensor_nodes: list[int],
+    baseline_sensor_heads: np.ndarray,
+    A: np.ndarray,
+    noise_scale: float,
+    measurement_type: str,
+    rng: np.random.Generator,
+):
     x = np.zeros(num_nodes, dtype=float)
     for node, rate in zip(leak_nodes, leak_rates):
         x[int(node)] += float(rate)
 
-    head_clean = baseline_heads + A @ x
-    rng = np.random.default_rng()
-    noise = rng.normal(scale=max(1e-6, noise_scale * np.std(head_clean)), size=head_clean.shape)
+    residual_clean = A @ x
+    if measurement_type == "absolute":
+        head_clean = baseline_sensor_heads + residual_clean
+    else:
+        head_clean = residual_clean
+    noise = rng.normal(scale=max(1e-12, noise_scale * max(float(np.std(head_clean)), 1e-12)), size=head_clean.shape)
     head_noisy = head_clean + noise
 
     row = {}
@@ -88,10 +121,10 @@ def build_sample_row(num_nodes: int, demands_vec: np.ndarray, leak_nodes: list[i
         row[f"demand_{i}"] = float(demands_vec[i])
     for i in range(num_nodes):
         row[f"leak_{i}"] = float(x[i])
-    for i in range(num_nodes):
-        row[f"head_{i}"] = float(head_clean[i])
-    for i in range(num_nodes):
-        row[f"head_noisy_{i}"] = float(head_noisy[i])
+    for col_idx, node in enumerate(sensor_nodes):
+        row[f"head_{node}"] = float(head_clean[col_idx])
+    for col_idx, node in enumerate(sensor_nodes):
+        row[f"head_noisy_{node}"] = float(head_noisy[col_idx])
 
     return row
 
@@ -104,10 +137,20 @@ def main():
     parser.add_argument("--test-samples", type=int, default=25)
     parser.add_argument("--leak-count", type=int, default=2)
     parser.add_argument("--noise-scale", type=float, default=1e-3)
+    parser.add_argument("--sensor-count", type=int, default=10, help="0 means use all nodes as sensors")
+    parser.add_argument("--sensor-placement", choices=["random", "even"], default="random")
+    parser.add_argument(
+        "--measurement-type",
+        choices=["residual", "absolute"],
+        default="residual",
+        help="Write pressure residuals by default. Use absolute only for legacy experiments.",
+    )
+    parser.add_argument("--epsilon", type=float, default=1e-5)
     parser.add_argument("--seed", type=int, default=20260507)
     args = parser.parse_args()
 
     real_folder = resolve_real_folder(Path(args.real_folder))
+    rng = np.random.default_rng(args.seed)
 
     # Load network and auxiliary data
     network_json = real_folder / "network.json"
@@ -120,9 +163,10 @@ def main():
     # Create network object and solver
     network = load_network_from_json(str(network_json))
     solver = HydraulicSolver(network, tolerance=1e-6)
-    analyzer = SensitivityAnalyzer(solver, epsilon=1e-5)
+    analyzer = SensitivityAnalyzer(solver, epsilon=args.epsilon)
 
     num_nodes = int(network.num_nodes)
+    sensor_nodes = choose_sensor_nodes(num_nodes, args.sensor_count, args.sensor_placement, rng)
 
     if args.out_dir:
         out_dir = Path(args.out_dir)
@@ -141,12 +185,11 @@ def main():
     else:
         avg_profile = np.array(network.demands, dtype=float)
 
-    # Compute sensitivity matrix A and baseline heads (use full-node sensors)
-    A_res = analyzer.compute_A(avg_profile, baseline_leaks=None, sensor_nodes=list(range(num_nodes)))
+    # Compute sensitivity matrix A for the selected sensor nodes only.
+    A_res = analyzer.compute_A(avg_profile, baseline_leaks=None, sensor_nodes=sensor_nodes)
     A = A_res["A"]
-    baseline_heads = A_res["baseline_heads"]
-
-    rng = np.random.default_rng(args.seed)
+    baseline_heads = np.asarray(A_res["baseline_heads"], dtype=float)
+    baseline_sensor_heads = baseline_heads[sensor_nodes] if baseline_heads.shape[0] == num_nodes else baseline_heads
 
     rows = []
     total = args.train_samples + args.test_samples
@@ -174,7 +217,18 @@ def main():
         # jitter rates around event rate
         leak_rates = [max(0.0, candidate_rates[i] * float(rng.normal(1.0, 0.08))) for i in idxs]
 
-        row = build_sample_row(num_nodes, avg_profile, leak_nodes, leak_rates, baseline_heads, A, noise_scale=args.noise_scale)
+        row = build_sample_row(
+            num_nodes=num_nodes,
+            demands_vec=avg_profile,
+            leak_nodes=leak_nodes,
+            leak_rates=leak_rates,
+            sensor_nodes=sensor_nodes,
+            baseline_sensor_heads=baseline_sensor_heads,
+            A=A,
+            noise_scale=args.noise_scale,
+            measurement_type=args.measurement_type,
+            rng=rng,
+        )
         rows.append(row)
 
     df = pd.DataFrame(rows)
@@ -184,8 +238,47 @@ def main():
 
     train.to_csv(out_dir / "train.csv", index=False)
     test.to_csv(out_dir / "test.csv", index=False)
+    pd.DataFrame({"sensor_node": sensor_nodes}).to_csv(out_dir / "sensor_nodes.csv", index=False)
+    pd.DataFrame(
+        {
+            "node": np.arange(num_nodes),
+            "baseline_head": baseline_heads if baseline_heads.shape[0] == num_nodes else np.nan,
+            "is_sensor": [node in set(sensor_nodes) for node in range(num_nodes)],
+        }
+    ).to_csv(out_dir / "baseline_heads.csv", index=False)
+    np.save(out_dir / "sensitivity_A.npy", A)
+    pd.DataFrame(
+        A,
+        index=[f"sensor_{node}" for node in sensor_nodes],
+        columns=[f"leak_{node}" for node in range(num_nodes)],
+    ).to_csv(out_dir / "sensitivity_A.csv")
+    metadata = {
+        "generator": "data/real_life_like/generate_scenario_from_real.py",
+        "measurement_type": args.measurement_type,
+        "measurement_equation": (
+            "head_noisy ~= A @ leak + noise"
+            if args.measurement_type == "residual"
+            else "head_noisy ~= baseline_head + A @ leak + noise"
+        ),
+        "num_nodes": num_nodes,
+        "num_sensors": len(sensor_nodes),
+        "sensor_nodes": sensor_nodes,
+        "sensor_selection": "all" if len(sensor_nodes) == num_nodes else args.sensor_placement,
+        "leak_model": "pipe_events_mapped_to_target_nodes",
+        "leak_count": args.leak_count,
+        "noise_scale": args.noise_scale,
+        "epsilon": args.epsilon,
+        "train_samples": args.train_samples,
+        "test_samples": args.test_samples,
+        "seed": args.seed,
+        "real_folder": str(real_folder),
+        "network_path": str(network_json),
+    }
+    (out_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
     print(f"Wrote scenario to: {out_dir}")
+    print(f"Sensor nodes ({len(sensor_nodes)}/{num_nodes}): {','.join(str(node) for node in sensor_nodes)}")
+    print(f"Measurement type: {args.measurement_type}")
 
 
 if __name__ == "__main__":
