@@ -258,3 +258,182 @@ def print_metrics(metrics: Dict[str, float], prefix: str = ""):
             print(f"  {key:.<30} {value:.4f}")
         else:
             print(f"  {key:.<30} {value}")
+
+
+def _prepare_threshold_data(
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    true_threshold: float,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Prepare boolean truth labels and prediction magnitudes."""
+    if x_true.ndim == 1:
+        x_true = x_true.reshape(1, -1)
+    if x_pred.ndim == 1:
+        x_pred = x_pred.reshape(1, -1)
+    true_mask = x_true > true_threshold
+    pred_mag = np.abs(x_pred)
+    return true_mask, pred_mag
+
+
+def _threshold_grid(
+    pred_mag: np.ndarray,
+    thresholds: Optional[np.ndarray],
+    num_thresholds: int,
+) -> np.ndarray:
+    """Generate monotonic threshold grid for sweep."""
+    if thresholds is not None:
+        grid = np.asarray(thresholds, dtype=float)
+        if grid.size == 0:
+            raise ValueError("thresholds must contain at least one value")
+        return np.unique(grid)
+
+    mags = pred_mag.ravel()
+    if mags.size == 0:
+        return np.array([0.0], dtype=float)
+
+    max_val = float(np.max(mags))
+    if max_val <= 0.0:
+        return np.array([0.0, 1e-12], dtype=float)
+
+    quantiles = np.linspace(0.0, 1.0, max(2, num_thresholds))
+    grid = np.quantile(mags, quantiles)
+    grid = np.concatenate(([0.0], grid, [max_val + 1e-12]))
+    return np.unique(grid)
+
+
+def threshold_sweep(
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    thresholds: Optional[np.ndarray] = None,
+    true_threshold: float = 1e-6,
+    num_thresholds: int = 80,
+) -> Dict[str, np.ndarray]:
+    """
+    Sweep prediction thresholds and compute confusion statistics.
+    """
+    true_mask, pred_mag = _prepare_threshold_data(x_true, x_pred, true_threshold)
+    grid = _threshold_grid(pred_mag, thresholds, num_thresholds)
+
+    tp = []
+    fp = []
+    tn = []
+    fn = []
+    precision = []
+    recall = []
+    fpr = []
+    fnr = []
+
+    for threshold in grid:
+        pred_mask = pred_mag >= threshold
+        tp_count = int(np.sum(pred_mask & true_mask))
+        fp_count = int(np.sum(pred_mask & ~true_mask))
+        tn_count = int(np.sum(~pred_mask & ~true_mask))
+        fn_count = int(np.sum(~pred_mask & true_mask))
+
+        tp.append(tp_count)
+        fp.append(fp_count)
+        tn.append(tn_count)
+        fn.append(fn_count)
+
+        precision.append(tp_count / (tp_count + fp_count) if (tp_count + fp_count) > 0 else 0.0)
+        recall.append(tp_count / (tp_count + fn_count) if (tp_count + fn_count) > 0 else 0.0)
+        fpr.append(fp_count / (fp_count + tn_count) if (fp_count + tn_count) > 0 else 0.0)
+        fnr.append(fn_count / (fn_count + tp_count) if (fn_count + tp_count) > 0 else 0.0)
+
+    return {
+        "thresholds": grid,
+        "tp": np.asarray(tp, dtype=float),
+        "fp": np.asarray(fp, dtype=float),
+        "tn": np.asarray(tn, dtype=float),
+        "fn": np.asarray(fn, dtype=float),
+        "precision": np.asarray(precision, dtype=float),
+        "recall": np.asarray(recall, dtype=float),
+        "fpr": np.asarray(fpr, dtype=float),
+        "fnr": np.asarray(fnr, dtype=float),
+    }
+
+
+def compute_roc_curve(
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    thresholds: Optional[np.ndarray] = None,
+    true_threshold: float = 1e-6,
+    num_thresholds: int = 80,
+) -> Dict[str, np.ndarray]:
+    """Compute ROC curve data from leak predictions."""
+    sweep = threshold_sweep(
+        x_true,
+        x_pred,
+        thresholds=thresholds,
+        true_threshold=true_threshold,
+        num_thresholds=num_thresholds,
+    )
+    return {
+        "thresholds": sweep["thresholds"],
+        "tpr": sweep["recall"],
+        "fpr": sweep["fpr"],
+        "tp": sweep["tp"],
+        "fp": sweep["fp"],
+        "tn": sweep["tn"],
+        "fn": sweep["fn"],
+    }
+
+
+def compute_precision_recall_curve(
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    thresholds: Optional[np.ndarray] = None,
+    true_threshold: float = 1e-6,
+    num_thresholds: int = 80,
+) -> Dict[str, np.ndarray]:
+    """Compute precision-recall curve data from leak predictions."""
+    sweep = threshold_sweep(
+        x_true,
+        x_pred,
+        thresholds=thresholds,
+        true_threshold=true_threshold,
+        num_thresholds=num_thresholds,
+    )
+    return {
+        "thresholds": sweep["thresholds"],
+        "precision": sweep["precision"],
+        "recall": sweep["recall"],
+        "tp": sweep["tp"],
+        "fp": sweep["fp"],
+        "fn": sweep["fn"],
+    }
+
+
+def compute_risk_curve(
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    c_fp: float = 1.0,
+    c_fn: float = 5.0,
+    thresholds: Optional[np.ndarray] = None,
+    true_threshold: float = 1e-6,
+    num_thresholds: int = 80,
+) -> Dict[str, np.ndarray | float]:
+    """Compute decision risk curve and optimal threshold."""
+    sweep = threshold_sweep(
+        x_true,
+        x_pred,
+        thresholds=thresholds,
+        true_threshold=true_threshold,
+        num_thresholds=num_thresholds,
+    )
+    risk = c_fp * sweep["fp"] + c_fn * sweep["fn"]
+    best_idx = int(np.argmin(risk)) if risk.size else 0
+    return {
+        "thresholds": sweep["thresholds"],
+        "risk": risk,
+        "tp": sweep["tp"],
+        "fp": sweep["fp"],
+        "tn": sweep["tn"],
+        "fn": sweep["fn"],
+        "precision": sweep["precision"],
+        "recall": sweep["recall"],
+        "fpr": sweep["fpr"],
+        "fnr": sweep["fnr"],
+        "optimal_threshold": float(sweep["thresholds"][best_idx]),
+        "min_risk": float(risk[best_idx]) if risk.size else float("inf"),
+    }
