@@ -44,14 +44,8 @@ from network_generator import (  # noqa: E402
 )
 from core.sensitivity import SensitivityAnalyzer  # noqa: E402
 from core.solver import HydraulicSolver  # noqa: E402
-from metrics import (  # noqa: E402
-    LeakLocalizationMetrics,
-    compute_precision_recall_curve,
-    compute_risk_curve,
-    compute_roc_curve,
-)
+from metrics import LeakLocalizationMetrics  # noqa: E402
 from solvers import LassoSolver, RidgeSolver  # noqa: E402
-from solvers.lasso import compute_l_curve  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
 
 
@@ -64,51 +58,13 @@ def ensure_connected(network) -> None:
         raise ValueError("Network is disconnected; skipping invalid fixture.")
 
 
-def _network_graph(network) -> nx.Graph:
-    """Build a NetworkX graph in index space."""
-    graph = nx.Graph()
-    node_indices = list(range(network.num_nodes))
-    graph.add_nodes_from(node_indices)
-    node_map = {int(node_id): idx for idx, node_id in enumerate(network.nodes)}
-    for src, tgt in network.edges:
-        graph.add_edge(node_map[int(src)], node_map[int(tgt)])
-    return graph
-
-
-def choose_sensor_nodes(
-    network,
-    sensor_count: int | None,
-    strategy: str,
-    seed: int,
-) -> List[int]:
-    """Pick sensor nodes using a selection strategy."""
-    num_nodes = network.num_nodes
+def choose_sensor_nodes(num_nodes: int, sensor_count: int | None) -> List[int]:
+    """Pick sensor nodes uniformly across node index space."""
     if sensor_count is None or sensor_count >= num_nodes:
         return list(range(num_nodes))
 
-    rng = np.random.RandomState(seed)
-    graph = _network_graph(network)
-
-    if strategy == "random":
-        return sorted(rng.choice(num_nodes, size=sensor_count, replace=False).tolist())
-
-    if strategy == "high-degree":
-        degree_sorted = sorted(graph.degree, key=lambda item: item[1], reverse=True)
-        return sorted([node for node, _ in degree_sorted[:sensor_count]])
-
-    if strategy == "centrality":
-        centrality = nx.betweenness_centrality(graph, normalized=True)
-        nodes_sorted = sorted(centrality.items(), key=lambda item: item[1], reverse=True)
-        return sorted([node for node, _ in nodes_sorted[:sensor_count]])
-
-    if strategy == "clustered":
-        degree_sorted = sorted(graph.degree, key=lambda item: item[1], reverse=True)
-        seed_node = degree_sorted[0][0] if degree_sorted else 0
-        distances = nx.single_source_shortest_path_length(graph, seed_node)
-        nodes_sorted = sorted(distances.items(), key=lambda item: item[1])
-        return sorted([node for node, _ in nodes_sorted[:sensor_count]])
-
-    raise ValueError(f"Unknown sensor strategy: {strategy}")
+    idx = np.linspace(0, num_nodes - 1, sensor_count, dtype=int)
+    return sorted(set(idx.tolist()))
 
 
 def generate_networks(
@@ -214,19 +170,12 @@ def build_synthetic_leaks(
 def make_measurements(
     x_true: np.ndarray,
     A: np.ndarray,
-    sigma_abs: float,
-    sigma_rel: float,
-    sensor_noise_std: float,
+    noise_level: float,
     rng: np.random.RandomState,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Compute y = A x + noise and return both noisy and clean measurements."""
     y_clean = x_true @ A.T
-    sensor_scales = np.ones(y_clean.shape[1])
-    if sensor_noise_std > 0.0:
-        sensor_scales = rng.normal(1.0, sensor_noise_std, size=y_clean.shape[1])
-        sensor_scales = np.clip(sensor_scales, 0.0, None)
-
-    noise_scale = (sigma_abs + sigma_rel * np.abs(y_clean)) * sensor_scales
+    noise_scale = noise_level * np.maximum(np.abs(y_clean), 1e-10)
     noise = rng.normal(0.0, noise_scale, size=y_clean.shape)
     y_noisy = y_clean + noise
     return y_noisy, y_clean
@@ -297,70 +246,16 @@ def plot_example_reconstruction(
     plt.close()
 
 
-def save_curve_csv(curve: Dict[str, np.ndarray], out_file: Path, columns: List[str]) -> None:
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    df = pd.DataFrame({col: curve[col] for col in columns})
-    df.to_csv(out_file, index=False)
-
-
-def plot_roc_curve(curve: Dict[str, np.ndarray], out_file: Path, title: str) -> None:
-    plt.figure(figsize=(6, 5))
-    plt.plot(curve["fpr"], curve["tpr"], "-o", markersize=3)
-    plt.plot([0, 1], [0, 1], "--", color="gray", alpha=0.5)
-    plt.xlabel("False Positive Rate")
-    plt.ylabel("True Positive Rate")
-    plt.title(title)
-    plt.grid(alpha=0.3)
-    plt.tight_layout()
-    plt.savefig(out_file, dpi=180)
-    plt.close()
-
-
-def plot_pr_curve(curve: Dict[str, np.ndarray], out_file: Path, title: str) -> None:
-    plt.figure(figsize=(6, 5))
-    plt.plot(curve["recall"], curve["precision"], "-o", markersize=3)
-    plt.xlabel("Recall")
-    plt.ylabel("Precision")
-    plt.title(title)
-    plt.grid(alpha=0.3)
-    plt.tight_layout()
-    plt.savefig(out_file, dpi=180)
-    plt.close()
-
-
-def plot_l_curve(rows: List[Dict[str, float]], out_file: Path, title: str) -> None:
-    if not rows:
-        return
-    residuals = np.array([row["residual_norm"] for row in rows])
-    solutions = np.array([row["solution_norm"] for row in rows])
-    plt.figure(figsize=(6, 5))
-    plt.plot(residuals, solutions, "-o", markersize=3)
-    plt.xscale("log")
-    plt.yscale("log")
-    plt.xlabel("Residual norm ||Ax - y||2")
-    plt.ylabel("Solution norm ||x||1")
-    plt.title(title)
-    plt.grid(alpha=0.3, which="both")
-    plt.tight_layout()
-    plt.savefig(out_file, dpi=180)
-    plt.close()
-
-
 def run_one_network(
     network_path: Path,
-    results_dirs: Dict[str, Path],
+    out_dir: Path,
     sensor_count: int | None,
-    sensor_strategy: str,
     train_samples: int,
     test_samples: int,
-    sigma_abs: float,
-    sigma_rel: float,
-    sensor_noise_std: float,
+    noise_level: float,
     max_leaks: int,
     min_leak_rate: float,
     max_leak_rate: float,
-    cost_fp: float,
-    cost_fn: float,
     seed: int,
 ) -> Dict[str, float]:
     """Run forward+inverse leak detection benchmark on one network."""
@@ -375,7 +270,7 @@ def run_one_network(
             f"Unstable baseline solve (converged={baseline['converged']}, residual={baseline['residual']:.2e})"
         )
 
-    sensor_nodes = choose_sensor_nodes(network, sensor_count, sensor_strategy, seed=seed)
+    sensor_nodes = choose_sensor_nodes(network.num_nodes, sensor_count)
     analyzer = SensitivityAnalyzer(solver, epsilon=1e-4)
     A_result = analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)
     A = A_result["A"]
@@ -398,17 +293,11 @@ def run_one_network(
         max_leak_rate=max_leak_rate,
     )
 
-    y_train, _ = make_measurements(x_train, A, sigma_abs, sigma_rel, sensor_noise_std, rng)
-    y_test, y_test_clean = make_measurements(x_test, A, sigma_abs, sigma_rel, sensor_noise_std, rng)
+    y_train, _ = make_measurements(x_train, A, noise_level, rng)
+    y_test, y_test_clean = make_measurements(x_test, A, noise_level, rng)
 
-    lasso = LassoSolver(
-        lambda_range=(1e-4, 1e-1),
-        cv_folds=5,
-        verbose=0,
-        normalize_grid=[True, False],
-        max_iter_grid=[10000, 50000],
-    )
-    lasso.fit(A, y_train, x_train=x_train)
+    lasso = LassoSolver(lambda_range=(1e-4, 1e-1), cv_folds=5, verbose=0)
+    lasso.fit(A, y_train)
     x_lasso = lasso.solve(A, y_test)
 
     ridge = RidgeSolver(lambda_range=(1e-4, 1e-1), cv_folds=5, verbose=0, use_closed_form=True)
@@ -418,63 +307,12 @@ def run_one_network(
     metrics_lasso = LeakLocalizationMetrics.all_metrics(x_test, x_lasso, A, y_true=y_test_clean)
     metrics_ridge = LeakLocalizationMetrics.all_metrics(x_test, x_ridge, A, y_true=y_test_clean)
 
-    l_curve_rows = compute_l_curve(
-        A,
-        y_train,
-        lasso.lambdas_tested,
-        normalize_columns=lasso.normalize_columns,
-        max_iter=lasso.max_iter,
-        non_negative=lasso.non_negative,
-    )
-    l_curve_csv = results_dirs["l_curves"] / f"{network_path.stem}_lasso_l_curve.csv"
-    l_curve_png = results_dirs["l_curves"] / f"{network_path.stem}_lasso_l_curve.png"
-    pd.DataFrame(l_curve_rows).to_csv(l_curve_csv, index=False)
-    plot_l_curve(l_curve_rows, l_curve_png, f"LASSO L-Curve: {network_path.stem}")
-
-    case_dir = results_dirs["sensitivity_plots"] / network_path.stem
+    case_dir = out_dir / network_path.stem
     case_dir.mkdir(parents=True, exist_ok=True)
 
     plot_sensitivity_heatmap(A, case_dir / "sensitivity_heatmap.png", f"Sensitivity Matrix: {network_path.stem}")
     plot_metrics_comparison(metrics_lasso, metrics_ridge, case_dir / "metrics_comparison.png")
     plot_example_reconstruction(x_test, x_lasso, x_ridge, case_dir / "example_reconstruction.png")
-
-    decision_summary: Dict[str, Dict[str, float]] = {}
-    for solver_name, x_pred in {"lasso": x_lasso, "ridge": x_ridge}.items():
-        risk_curve = compute_risk_curve(x_test, x_pred, c_fp=cost_fp, c_fn=cost_fn)
-        thresholds = risk_curve["thresholds"]
-        roc_curve = compute_roc_curve(x_test, x_pred, thresholds=thresholds)
-        pr_curve = compute_precision_recall_curve(x_test, x_pred, thresholds=thresholds)
-
-        best_idx = int(np.argmin(risk_curve["risk"]))
-        precision = float(risk_curve["precision"][best_idx])
-        recall = float(risk_curve["recall"][best_idx])
-        f1 = 2.0 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
-
-        decision_summary[solver_name] = {
-            "optimal_threshold": float(risk_curve["optimal_threshold"]),
-            "risk": float(risk_curve["min_risk"]),
-            "f1": f1,
-            "fpr": float(risk_curve["fpr"][best_idx]),
-            "fnr": float(risk_curve["fnr"][best_idx]),
-        }
-
-        roc_csv = results_dirs["roc_curves"] / f"{network_path.stem}_{solver_name}_roc.csv"
-        roc_png = results_dirs["roc_curves"] / f"{network_path.stem}_{solver_name}_roc.png"
-        save_curve_csv(roc_curve, roc_csv, ["thresholds", "fpr", "tpr"])
-        plot_roc_curve(roc_curve, roc_png, f"ROC ({solver_name.upper()}): {network_path.stem}")
-
-        pr_payload = {
-            "thresholds": pr_curve["thresholds"],
-            "precision": pr_curve["precision"],
-            "recall": pr_curve["recall"],
-            "fpr": roc_curve["fpr"],
-            "fnr": risk_curve["fnr"],
-            "risk": risk_curve["risk"],
-        }
-        pr_csv = results_dirs["pr_curves"] / f"{network_path.stem}_{solver_name}_pr.csv"
-        pr_png = results_dirs["pr_curves"] / f"{network_path.stem}_{solver_name}_pr.png"
-        save_curve_csv(pr_payload, pr_csv, ["thresholds", "precision", "recall", "fpr", "fnr", "risk"])
-        plot_pr_curve(pr_curve, pr_png, f"PR ({solver_name.upper()}): {network_path.stem}")
 
     row = {
         "network": network_path.stem,
@@ -484,16 +322,6 @@ def run_one_network(
         "A_condition_number": float(np.linalg.cond(A)),
         "lasso_lambda": float(lasso.lambda_),
         "ridge_lambda": float(ridge.lambda_),
-        "lasso_opt_threshold": decision_summary["lasso"]["optimal_threshold"],
-        "ridge_opt_threshold": decision_summary["ridge"]["optimal_threshold"],
-        "lasso_f1": decision_summary["lasso"]["f1"],
-        "ridge_f1": decision_summary["ridge"]["f1"],
-        "lasso_fpr": decision_summary["lasso"]["fpr"],
-        "ridge_fpr": decision_summary["ridge"]["fpr"],
-        "lasso_fnr": decision_summary["lasso"]["fnr"],
-        "ridge_fnr": decision_summary["ridge"]["fnr"],
-        "lasso_risk": decision_summary["lasso"]["risk"],
-        "ridge_risk": decision_summary["ridge"]["risk"],
     }
 
     for key, value in metrics_lasso.items():
@@ -567,27 +395,15 @@ def parse_args() -> argparse.Namespace:
 
     parser.add_argument("--max-networks", type=int, default=0, help="0 means use all available")
     parser.add_argument("--sensor-count", type=int, default=0, help="0 means all nodes")
-    parser.add_argument(
-        "--sensor-strategy",
-        type=str,
-        choices=["random", "high-degree", "centrality", "clustered"],
-        default="random",
-        help="Sensor placement strategy",
-    )
     parser.add_argument("--train-samples", type=int, default=160)
     parser.add_argument("--test-samples", type=int, default=60)
     parser.add_argument("--max-leaks", type=int, default=3)
     parser.add_argument("--min-leak-rate", type=float, default=0.001)
     parser.add_argument("--max-leak-rate", type=float, default=0.05)
-    parser.add_argument("--noise-level", type=float, default=0.02, help="Legacy relative noise scale")
-    parser.add_argument("--sigma-abs", type=float, default=0.0, help="Absolute noise floor")
-    parser.add_argument("--sigma-rel", type=float, default=None, help="Relative noise scale")
-    parser.add_argument("--sensor-noise-std", type=float, default=0.0, help="Per-sensor noise std")
-    parser.add_argument("--cost-fp", type=float, default=1.0, help="False positive cost")
-    parser.add_argument("--cost-fn", type=float, default=5.0, help="False negative cost")
+    parser.add_argument("--noise-level", type=float, default=0.02)
 
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output-dir", type=str, default=str(ROOT / "results"))
+    parser.add_argument("--output-dir", type=str, default=str(ROOT / "plots" / "batch_leak_detection"))
 
     return parser.parse_args()
 
@@ -598,15 +414,6 @@ def main():
     networks_dir = Path(args.networks_dir)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-
-    results_dirs = {
-        "roc_curves": output_dir / "roc_curves",
-        "pr_curves": output_dir / "pr_curves",
-        "l_curves": output_dir / "l_curves",
-        "sensitivity_plots": output_dir / "sensitivity_plots",
-    }
-    for path in results_dirs.values():
-        path.mkdir(parents=True, exist_ok=True)
 
     if args.generate_networks > 0:
         print(f"Generating {args.generate_networks} new network(s) in {networks_dir}...")
@@ -634,7 +441,6 @@ def main():
         raise FileNotFoundError(f"No network JSON files found in {networks_dir}")
 
     sensor_count = None if args.sensor_count <= 0 else args.sensor_count
-    sigma_rel = args.sigma_rel if args.sigma_rel is not None else args.noise_level
 
     rows = []
     for i, network_path in enumerate(network_files, start=1):
@@ -642,19 +448,14 @@ def main():
         try:
             row = run_one_network(
                 network_path=network_path,
-                results_dirs=results_dirs,
+                out_dir=output_dir,
                 sensor_count=sensor_count,
-                sensor_strategy=args.sensor_strategy,
                 train_samples=args.train_samples,
                 test_samples=args.test_samples,
-                sigma_abs=args.sigma_abs,
-                sigma_rel=sigma_rel,
-                sensor_noise_std=args.sensor_noise_std,
+                noise_level=args.noise_level,
                 max_leaks=args.max_leaks,
                 min_leak_rate=args.min_leak_rate,
                 max_leak_rate=args.max_leak_rate,
-                cost_fp=args.cost_fp,
-                cost_fn=args.cost_fn,
                 seed=args.seed + i,
             )
             rows.append(row)
@@ -664,11 +465,11 @@ def main():
     summary_df = pd.DataFrame(rows)
     summary_path = output_dir / "summary.csv"
     summary_df.to_csv(summary_path, index=False)
-    plot_overall_summary(summary_df, results_dirs["sensitivity_plots"])
+    plot_overall_summary(summary_df, output_dir)
 
     print("\nBatch run complete.")
     print(f"Summary saved: {summary_path}")
-    print(f"Per-network plots saved under: {results_dirs['sensitivity_plots']}")
+    print(f"Per-network plots saved under: {output_dir}")
 
     if not summary_df.empty:
         print("\nMean metrics:")

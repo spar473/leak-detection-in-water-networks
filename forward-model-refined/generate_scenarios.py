@@ -35,23 +35,14 @@ def generate_scenarios(
     n_test_leaks=3,
     leak_count=None,
     max_attempts=None,
-    min_leak_rate=0.001,
     max_leak_rate=0.05,
-    num_leaks_range=None,
-    scenario_mode="multi_leak_sparse",
     noise_std=0.02,
-    sigma_abs=0.0,
-    sigma_rel=None,
-    sensor_noise_std=0.0,
     seed=42,
 ):
     """
     Generate leak scenarios for one network and save train/val/test CSV files.
     """
     rng = np.random.RandomState(seed)
-    split_rng = np.random.RandomState(seed + 131)
-    if sigma_rel is None:
-        sigma_rel = noise_std
 
     print(f"\n{'=' * 70}")
     print(f"Generating scenarios for: {Path(network_path).name}")
@@ -67,10 +58,7 @@ def generate_scenarios(
     solver = HydraulicSolver(network, max_iterations=200, tolerance=1e-3)
     measurement_model = MeasurementModel(
         sensor_nodes=list(range(network.num_nodes)),
-        sigma_abs=sigma_abs,
-        sigma_rel=sigma_rel,
-        sensor_noise_std=sensor_noise_std,
-        seed=seed,
+        noise_std=noise_std,
     )
 
     print(f"\n[2] Generating {n_scenarios} scenarios (filling to target)...")
@@ -102,23 +90,8 @@ def generate_scenarios(
 
             if leak_count is not None:
                 num_leaks = int(max(0, min(int(leak_count), network.num_nodes)))
-            elif scenario_mode == "no_leak":
-                num_leaks = 0
-            elif scenario_mode == "single_leak":
-                num_leaks = 1
-            elif scenario_mode == "dense_leak":
-                if num_leaks_range is None:
-                    min_dense = max(1, int(0.5 * network.num_nodes))
-                    max_dense = network.num_nodes
-                    num_leaks_range = (min_dense, max_dense)
-                min_leaks, max_leaks = num_leaks_range
-                num_leaks = int(rng.randint(min_leaks, max_leaks + 1))
             else:
-                if num_leaks_range is None:
-                    max_leaks = max(1, int(n_test_leaks))
-                    num_leaks_range = (1, max_leaks)
-                min_leaks, max_leaks = num_leaks_range
-                num_leaks = int(rng.randint(min_leaks, max_leaks + 1))
+                num_leaks = int(rng.randint(0, n_test_leaks + 1))
 
             if num_leaks > 0:
                 leak_locs = rng.choice(
@@ -126,7 +99,7 @@ def generate_scenarios(
                     size=min(num_leaks, network.num_nodes),
                     replace=False,
                 )
-                leaks[leak_locs] = rng.uniform(min_leak_rate, max_leak_rate, size=len(leak_locs))
+                leaks[leak_locs] = rng.uniform(0.001, max_leak_rate, size=len(leak_locs))
 
             result = solver.solve(demands, leaks)
             stats["attempts"] = attempts
@@ -158,7 +131,7 @@ def generate_scenarios(
 
     print("\n[3] Splitting into train/val/test...")
     indices = np.arange(len(all_data))
-    split_rng.shuffle(indices)
+    rng.shuffle(indices)
 
     train_idx = indices[:n_train]
     val_idx = indices[n_train : n_train + n_val]
@@ -235,42 +208,8 @@ def main():
     parser.add_argument("--n-train", type=int, default=150, help="Training scenarios")
     parser.add_argument("--n-val", type=int, default=25, help="Validation scenarios")
     parser.add_argument("--n-test", type=int, default=25, help="Test scenarios")
-    parser.add_argument(
-        "--scenario-mode",
-        type=str,
-        choices=["single_leak", "multi_leak_sparse", "dense_leak", "no_leak"],
-        default="multi_leak_sparse",
-        help="Leak scenario mode",
-    )
-    parser.add_argument("--min-leak-rate", type=float, default=0.001, help="Minimum leak rate [m^3/s]")
-    parser.add_argument(
-        "--max-leak",
-        "--max-leak-rate",
-        dest="max_leak_rate",
-        type=float,
-        default=0.05,
-        help="Maximum leak rate [m^3/s]",
-    )
-    parser.add_argument(
-        "--num-leaks-range",
-        type=str,
-        default=None,
-        help="Leak count range as min,max (used for multi_leak_sparse/dense)",
-    )
-    parser.add_argument(
-        "--noise-std",
-        type=float,
-        default=0.02,
-        help="Legacy relative noise scale (alias for sigma_rel)",
-    )
-    parser.add_argument("--sigma-abs", type=float, default=0.0, help="Absolute sensor noise")
-    parser.add_argument("--sigma-rel", type=float, default=None, help="Relative sensor noise")
-    parser.add_argument(
-        "--sensor-noise-std",
-        type=float,
-        default=0.0,
-        help="Per-sensor noise scale std dev",
-    )
+    parser.add_argument("--max-leak", type=float, default=0.05, help="Max leak rate [m^3/s]")
+    parser.add_argument("--noise-std", type=float, default=0.02, help="Measurement noise std")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument("--leak-count", type=int, default=None, help="Force exactly N leak nodes per scenario")
     parser.add_argument("--max-attempts", type=int, default=None, help="Max attempts to try for converged scenarios (None=infinite)")
@@ -285,14 +224,6 @@ def main():
     if not output_dir.is_absolute():
         output_dir = ROOT / args.output
 
-    num_leaks_range = None
-    if args.num_leaks_range:
-        parts = [int(part.strip()) for part in args.num_leaks_range.split(",") if part.strip()]
-        if len(parts) == 2:
-            num_leaks_range = (min(parts), max(parts))
-        else:
-            raise ValueError("--num-leaks-range must be formatted as min,max")
-
     generate_scenarios(
         network_path=str(network_path),
         output_dir=str(output_dir),
@@ -303,14 +234,8 @@ def main():
         n_test_leaks=3,
         leak_count=args.leak_count,
         max_attempts=args.max_attempts,
-        min_leak_rate=args.min_leak_rate,
-        max_leak_rate=args.max_leak_rate,
-        num_leaks_range=num_leaks_range,
-        scenario_mode=args.scenario_mode,
+        max_leak_rate=args.max_leak,
         noise_std=args.noise_std,
-        sigma_abs=args.sigma_abs,
-        sigma_rel=args.sigma_rel,
-        sensor_noise_std=args.sensor_noise_std,
         seed=args.seed,
     )
 
