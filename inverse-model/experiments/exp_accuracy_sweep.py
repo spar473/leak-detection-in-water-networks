@@ -1,567 +1,421 @@
 #!/usr/bin/env python3
 """
-Sweep sensor count and noise level for leak-localization accuracy.
-
-This is a quick robustness/accuracy diagnostic:
-- load one or more network JSON files
-- compute a sensitivity matrix for each sensor-count setting
-- generate shared train/test leak scenarios
-- evaluate LASSO and Ridge across noise levels
-- write a summary CSV and simple plots
+Decision-aware accuracy sweep for leak localization.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
-import os
-import sys
 from pathlib import Path
-from typing import Dict, Iterable, List, Tuple
-
-os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/p4p-matplotlib-cache")
+import sys
+from typing import Dict, List, Tuple
 
 import matplotlib
 
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
-import networkx as nx
 import numpy as np
 import pandas as pd
+import networkx as nx
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+FORWARD_MODEL_DIR = ROOT / "forward-model-refined"
+INVERSE_MODEL_DIR = ROOT / "inverse-model"
 
-from project_paths import RESULTS_DIR, add_project_paths, default_network_dir
-
-add_project_paths()
+for path in (FORWARD_MODEL_DIR, INVERSE_MODEL_DIR, ROOT):
+    path_str = str(path)
+    if path_str not in sys.path:
+        sys.path.insert(0, path_str)
 
 from core.sensitivity import SensitivityAnalyzer  # noqa: E402
 from core.solver import HydraulicSolver  # noqa: E402
-from metrics import LeakClassificationMetrics, LeakLocalizationMetrics  # noqa: E402
-from solvers import LassoSolver, RidgeSolver  # noqa: E402
+from metrics import (  # noqa: E402
+    LeakLocalizationMetrics,
+    compute_precision_recall_curve,
+    compute_risk_curve,
+    compute_roc_curve,
+)
+from solvers import LassoSolver  # noqa: E402
+from solvers.lasso import compute_l_curve  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
 
 
-def parse_csv_floats(value: str) -> List[float]:
-    return [float(item.strip()) for item in value.split(",") if item.strip()]
-
-
-def parse_leak_rate_bins_lps(value: str) -> List[Tuple[str, float, float]]:
-    """Parse L/s leak-rate bins and convert them to m3/s for the solvers."""
-    bins: List[Tuple[str, float, float]] = []
-    for item in value.split(","):
-        item = item.strip()
-        if not item:
-            continue
-        low_lps, high_lps = [float(part.strip()) for part in item.split(":")]
-        label = f"{low_lps:g}-{high_lps:g}_Lps"
-        bins.append((label, low_lps / 1000.0, high_lps / 1000.0))
-    return bins
-
-
-def parse_sensor_counts(value: str) -> List[int | None]:
-    counts: List[int | None] = []
-    for item in value.split(","):
-        item = item.strip().lower()
-        if not item:
-            continue
-        counts.append(None if item in {"all", "full", "0"} else int(item))
-    return counts
-
-
-def sensor_count_label(sensor_count: int | None, num_nodes: int) -> str:
-    return "all" if sensor_count is None or sensor_count >= num_nodes else str(sensor_count)
-
-
-def load_node_positions(network_path: Path, num_nodes: int) -> dict[int, tuple[float, float]]:
-    try:
-        with open(network_path, "r", encoding="utf-8") as handle:
-            data = json.load(handle)
-        positions = {}
-        for index, node in enumerate(data.get("nodes", [])):
-            if isinstance(node, dict) and "x" in node and "y" in node:
-                positions[int(node.get("id", index))] = (float(node["x"]), float(node["y"]))
-        if len(positions) == num_nodes:
-            return positions
-    except Exception:
-        pass
-    angles = np.linspace(0, 2 * np.pi, num_nodes, endpoint=False)
-    return {idx: (float(np.cos(angle)), float(np.sin(angle))) for idx, angle in enumerate(angles)}
-
-
-def choose_sensor_nodes(
-    num_nodes: int,
-    sensor_count: int | None,
-    mode: str,
-    rng: np.random.RandomState,
-    network_path: Path,
-) -> List[int]:
-    if sensor_count is None or sensor_count >= num_nodes:
-        return list(range(num_nodes))
-    if sensor_count <= 0:
-        raise ValueError("sensor_count must be positive, or use 'all'")
-
-    mode = mode.lower()
-    if mode == "random":
-        return sorted(rng.choice(num_nodes, size=sensor_count, replace=False).tolist())
-
-    if mode in {"spatial", "spatial_dispersed"}:
-        positions = load_node_positions(network_path, num_nodes)
-        selected = [0]
-        remaining = set(range(num_nodes)) - set(selected)
-        while len(selected) < sensor_count and remaining:
-            farthest = max(
-                remaining,
-                key=lambda candidate: min(
-                    np.hypot(
-                        positions[candidate][0] - positions[chosen][0],
-                        positions[candidate][1] - positions[chosen][1],
-                    )
-                    for chosen in selected
-                ),
-            )
-            selected.append(int(farthest))
-            remaining.remove(farthest)
-        return sorted(selected)
-
-    idx = np.linspace(0, num_nodes - 1, sensor_count, dtype=int)
-    return sorted(set(idx.tolist()))
-
-
-def ensure_connected(network) -> None:
+def _network_graph(network) -> nx.Graph:
     graph = nx.Graph()
-    graph.add_nodes_from(network.nodes.tolist())
-    graph.add_edges_from(network.edges.tolist())
-    if not nx.is_connected(graph):
-        raise ValueError("Network is disconnected.")
+    graph.add_nodes_from(range(network.num_nodes))
+    node_map = {int(node_id): idx for idx, node_id in enumerate(network.nodes)}
+    for src, tgt in network.edges:
+        graph.add_edge(node_map[int(src)], node_map[int(tgt)])
+    return graph
+
+
+def choose_sensor_nodes(network, sensor_count: int, strategy: str, seed: int) -> List[int]:
+    if sensor_count <= 0 or sensor_count >= network.num_nodes:
+        return list(range(network.num_nodes))
+
+    rng = np.random.RandomState(seed)
+    graph = _network_graph(network)
+
+    if strategy == "random":
+        return sorted(rng.choice(network.num_nodes, size=sensor_count, replace=False).tolist())
+    if strategy == "high-degree":
+        degree_sorted = sorted(graph.degree, key=lambda item: item[1], reverse=True)
+        return sorted([node for node, _ in degree_sorted[:sensor_count]])
+    if strategy == "centrality":
+        centrality = nx.betweenness_centrality(graph, normalized=True)
+        nodes_sorted = sorted(centrality.items(), key=lambda item: item[1], reverse=True)
+        return sorted([node for node, _ in nodes_sorted[:sensor_count]])
+    if strategy == "clustered":
+        degree_sorted = sorted(graph.degree, key=lambda item: item[1], reverse=True)
+        seed_node = degree_sorted[0][0] if degree_sorted else 0
+        distances = nx.single_source_shortest_path_length(graph, seed_node)
+        nodes_sorted = sorted(distances.items(), key=lambda item: item[1])
+        return sorted([node for node, _ in nodes_sorted[:sensor_count]])
+
+    raise ValueError(f"Unknown sensor strategy: {strategy}")
 
 
 def build_synthetic_leaks(
     rng: np.random.RandomState,
     num_samples: int,
     num_nodes: int,
-    max_leaks: int,
+    num_leaks: int,
     min_leak_rate: float,
     max_leak_rate: float,
 ) -> np.ndarray:
     x = np.zeros((num_samples, num_nodes), dtype=float)
+    if num_leaks <= 0:
+        return x
 
     for i in range(num_samples):
-        num_active = int(rng.randint(1, max(2, max_leaks + 1)))
-        num_active = min(num_active, num_nodes)
-        leak_nodes = rng.choice(num_nodes, size=num_active, replace=False)
-        leak_rates = rng.uniform(min_leak_rate, max_leak_rate, size=num_active)
+        leak_nodes = rng.choice(num_nodes, size=min(num_leaks, num_nodes), replace=False)
+        leak_rates = rng.uniform(min_leak_rate, max_leak_rate, size=len(leak_nodes))
         x[i, leak_nodes] = leak_rates
-
     return x
 
 
 def make_measurements(
     x_true: np.ndarray,
     A: np.ndarray,
-    noise_level: float,
+    sigma_abs: float,
+    sigma_rel: float,
+    sensor_noise_std: float,
     rng: np.random.RandomState,
-    noise_mode: str = "relative",
-    absolute_noise_std: float = 0.0,
 ) -> Tuple[np.ndarray, np.ndarray]:
     y_clean = x_true @ A.T
-    noise_mode = noise_mode.lower()
-    relative_scale = noise_level * np.maximum(np.abs(y_clean), 1e-10)
-    absolute_scale = np.full_like(y_clean, absolute_noise_std, dtype=float)
-    if noise_mode == "absolute":
-        noise_scale = absolute_scale
-    elif noise_mode == "mixed":
-        noise_scale = np.sqrt(relative_scale**2 + absolute_scale**2)
-    else:
-        noise_scale = relative_scale
+    sensor_scales = np.ones(y_clean.shape[1])
+    if sensor_noise_std > 0.0:
+        sensor_scales = rng.normal(1.0, sensor_noise_std, size=y_clean.shape[1])
+        sensor_scales = np.clip(sensor_scales, 0.0, None)
+    noise_scale = (sigma_abs + sigma_rel * np.abs(y_clean)) * sensor_scales
     noise = rng.normal(0.0, noise_scale, size=y_clean.shape)
     return y_clean + noise, y_clean
 
 
-def prefixed_metrics(prefix: str, metrics: Dict[str, float]) -> Dict[str, float]:
-    return {f"{prefix}_{key}": float(value) for key, value in metrics.items()}
+def compute_linearization_error(
+    solver: HydraulicSolver,
+    demands: np.ndarray,
+    A: np.ndarray,
+    sensor_nodes: List[int],
+    leak_cases: np.ndarray,
+    max_cases: int,
+) -> float:
+    baseline = solver.solve(demands, leaks=None)
+    baseline_heads = baseline["heads"]
+    errors = []
+    for idx, leaks in enumerate(leak_cases):
+        if idx >= max_cases:
+            break
+        result = solver.solve(demands, leaks=leaks)
+        if not result["converged"]:
+            continue
+        actual = result["heads"][sensor_nodes] - baseline_heads[sensor_nodes]
+        predicted = A @ leaks
+        denom = np.linalg.norm(actual, ord=2) + 1e-12
+        errors.append(float(np.linalg.norm(predicted - actual, ord=2) / denom))
+    return float(np.mean(errors)) if errors else 0.0
+
+
+def save_curve_csv(curve: Dict[str, np.ndarray], out_file: Path, columns: List[str]) -> None:
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    df = pd.DataFrame({col: curve[col] for col in columns})
+    df.to_csv(out_file, index=False)
+
+
+def plot_l_curve(rows: List[Dict[str, float]], out_file: Path, title: str) -> None:
+    if not rows:
+        return
+    residuals = np.array([row["residual_norm"] for row in rows])
+    solutions = np.array([row["solution_norm"] for row in rows])
+    plt.figure(figsize=(6, 5))
+    plt.plot(residuals, solutions, "-o", markersize=3)
+    plt.xscale("log")
+    plt.yscale("log")
+    plt.xlabel("Residual norm ||Ax - y||2")
+    plt.ylabel("Solution norm ||x||1")
+    plt.title(title)
+    plt.grid(alpha=0.3, which="both")
+    plt.tight_layout()
+    plt.savefig(out_file, dpi=180)
+    plt.close()
+
+
+def plot_metric_vs_noise(summary: pd.DataFrame, metric: str, out_file: Path) -> None:
+    plt.figure(figsize=(7, 5))
+    for sensors in sorted(summary["sensors"].unique()):
+        subset = summary[summary["sensors"] == sensors]
+        grouped = subset.groupby("noise")[metric].mean().reset_index()
+        plt.plot(grouped["noise"], grouped[metric], "-o", label=f"{sensors} sensors")
+    plt.xlabel("Noise (sigma_rel)")
+    plt.ylabel(metric)
+    plt.title(f"{metric} vs noise")
+    plt.grid(alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(out_file, dpi=180)
+    plt.close()
+
+
+def plot_metric_vs_sensors(summary: pd.DataFrame, metric: str, out_file: Path) -> None:
+    plt.figure(figsize=(7, 5))
+    for noise in sorted(summary["noise"].unique()):
+        subset = summary[summary["noise"] == noise]
+        grouped = subset.groupby("sensors")[metric].mean().reset_index()
+        plt.plot(grouped["sensors"], grouped[metric], "-o", label=f"noise={noise:.3f}")
+    plt.xlabel("Sensor count")
+    plt.ylabel(metric)
+    plt.title(f"{metric} vs sensors")
+    plt.grid(alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(out_file, dpi=180)
+    plt.close()
 
 
 def run_case(
     network_path: Path,
-    sensor_count: int | None,
-    sensor_mode: str,
+    sensor_count: int,
     noise_level: float,
-    noise_mode: str,
-    absolute_noise_std: float,
-    leak_bin_label: str,
+    num_leaks: int,
+    max_leak_rate: float,
+    min_leak_rate: float,
     train_samples: int,
     test_samples: int,
-    max_leaks: int,
-    min_leak_rate: float,
-    max_leak_rate: float,
-    lambda_range: Tuple[float, float],
-    n_lambdas: int,
-    cv_folds: int,
-    threshold_method: str,
-    true_leak_threshold: float,
-    epsilon: float,
-    fd_mode: str,
-    fd_allow_negative: bool,
-    rank_tol: float,
+    sigma_abs: float,
+    sigma_rel: float,
+    sensor_noise_std: float,
+    cost_fp: float,
+    cost_fn: float,
+    sensor_strategy: str,
+    l_curve_dir: Path,
+    roc_dir: Path,
+    pr_dir: Path,
+    linearization_samples: int,
     seed: int,
-) -> Dict[str, float | int | str]:
+) -> Dict[str, float]:
     network = load_network_from_json(str(network_path))
-    ensure_connected(network)
-
     solver = HydraulicSolver(network, tolerance=1e-3, relax=0.4)
-    baseline = solver.solve(network.demands, leaks=None)
-    if (not baseline["converged"]) or baseline["residual"] > 1e-2:
-        raise RuntimeError(
-            f"Unstable baseline solve: converged={baseline['converged']} residual={baseline['residual']:.2e}"
-        )
+    sensor_nodes = choose_sensor_nodes(network, sensor_count, sensor_strategy, seed)
+
+    analyzer = SensitivityAnalyzer(solver, epsilon=1e-4)
+    A_result = analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)
+    A = A_result["A"]
 
     rng = np.random.RandomState(seed)
-    sensor_nodes = choose_sensor_nodes(network.num_nodes, sensor_count, sensor_mode, rng, network_path)
-    analyzer = SensitivityAnalyzer(
-        solver,
-        epsilon=epsilon,
-        method=fd_mode,
-        one_sided_if_negative=not fd_allow_negative,
-    )
-    A = analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)["A"]
-
     x_train = build_synthetic_leaks(
-        rng,
-        num_samples=train_samples,
-        num_nodes=network.num_nodes,
-        max_leaks=max_leaks,
-        min_leak_rate=min_leak_rate,
-        max_leak_rate=max_leak_rate,
+        rng, train_samples, network.num_nodes, num_leaks, min_leak_rate, max_leak_rate
     )
     x_test = build_synthetic_leaks(
-        rng,
-        num_samples=test_samples,
-        num_nodes=network.num_nodes,
-        max_leaks=max_leaks,
-        min_leak_rate=min_leak_rate,
-        max_leak_rate=max_leak_rate,
+        rng, test_samples, network.num_nodes, num_leaks, min_leak_rate, max_leak_rate
     )
 
-    y_train, _ = make_measurements(
-        x_train, A, noise_level, rng, noise_mode=noise_mode, absolute_noise_std=absolute_noise_std
-    )
-    y_test, y_test_clean = make_measurements(
-        x_test, A, noise_level, rng, noise_mode=noise_mode, absolute_noise_std=absolute_noise_std
-    )
+    y_train, _ = make_measurements(x_train, A, sigma_abs, sigma_rel, sensor_noise_std, rng)
+    y_test, y_test_clean = make_measurements(x_test, A, sigma_abs, sigma_rel, sensor_noise_std, rng)
 
     lasso = LassoSolver(
-        lambda_range=lambda_range,
-        cv_folds=cv_folds,
-        n_lambdas=n_lambdas,
-        non_negative=True,
+        lambda_range=(1e-4, 1e-1),
+        cv_folds=5,
         verbose=0,
+        normalize_grid=[True, False],
+        max_iter_grid=[10000, 50000],
     )
-    lasso.fit(A, y_train)
-    x_lasso_train = lasso.solve(A, y_train)
-    x_lasso = lasso.solve(A, y_test)
+    lasso.fit(A, y_train, x_train=x_train)
+    x_pred = lasso.solve(A, y_test)
 
-    ridge = RidgeSolver(
-        lambda_range=lambda_range,
-        cv_folds=cv_folds,
-        n_lambdas=n_lambdas,
-        non_negative=True,
-        use_closed_form=True,
-        verbose=0,
+    l_curve_rows = compute_l_curve(
+        A,
+        y_train,
+        lasso.lambdas_tested,
+        normalize_columns=lasso.normalize_columns,
+        max_iter=lasso.max_iter,
+        non_negative=lasso.non_negative,
     )
-    ridge.fit(A, y_train)
-    x_ridge_train = ridge.solve(A, y_train)
-    x_ridge = ridge.solve(A, y_test)
+    stem = f"{network_path.stem}_n{sensor_count}_noise{noise_level:.3f}_leaks{num_leaks}_rate{max_leak_rate:.3f}"
+    l_curve_csv = l_curve_dir / f"{stem}_lasso_l_curve.csv"
+    l_curve_png = l_curve_dir / f"{stem}_lasso_l_curve.png"
+    pd.DataFrame(l_curve_rows).to_csv(l_curve_csv, index=False)
+    plot_l_curve(l_curve_rows, l_curve_png, f"LASSO L-Curve: {network_path.stem}")
 
-    lasso_threshold, _ = LeakClassificationMetrics.select_threshold(
-        x_train, x_lasso_train, method=threshold_method, true_threshold=true_leak_threshold
-    )
-    ridge_threshold, _ = LeakClassificationMetrics.select_threshold(
-        x_train, x_ridge_train, method=threshold_method, true_threshold=true_leak_threshold
-    )
-    lasso_classification = LeakClassificationMetrics.all_metrics(
-        x_test, x_lasso, score_threshold=lasso_threshold, true_threshold=true_leak_threshold
-    )
-    ridge_classification = LeakClassificationMetrics.all_metrics(
-        x_test, x_ridge, score_threshold=ridge_threshold, true_threshold=true_leak_threshold
+    metrics = LeakLocalizationMetrics.all_metrics(x_test, x_pred, A, y_true=y_test_clean)
+    linearization_error = compute_linearization_error(
+        solver, network.demands, A, sensor_nodes, x_test, linearization_samples
     )
 
-    singular_values = np.linalg.svd(A, compute_uv=False)
-    if singular_values.size:
-        max_sv = float(singular_values[0])
-        min_sv = float(singular_values[-1])
-        rank = int(np.sum(singular_values > rank_tol * singular_values[0]))
-    else:
-        max_sv = 0.0
-        min_sv = 0.0
-        rank = 0
+    risk_curve = compute_risk_curve(x_test, x_pred, c_fp=cost_fp, c_fn=cost_fn)
+    thresholds = risk_curve["thresholds"]
+    roc_curve = compute_roc_curve(x_test, x_pred, thresholds=thresholds)
+    pr_curve = compute_precision_recall_curve(x_test, x_pred, thresholds=thresholds)
 
-    A_norm = A / (np.linalg.norm(A, axis=0, keepdims=True) + 1e-12)
-    gram = np.abs(A_norm.T @ A_norm)
-    np.fill_diagonal(gram, 0.0)
-    max_coherence = float(np.max(gram)) if gram.size else 0.0
+    best_idx = int(np.argmin(risk_curve["risk"]))
+    precision = float(risk_curve["precision"][best_idx])
+    recall = float(risk_curve["recall"][best_idx])
+    f1 = 2.0 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
 
-    row: Dict[str, float | int | str] = {
-        "network": network_path.stem,
-        "num_nodes": int(network.num_nodes),
-        "num_edges": int(network.num_edges),
-        "sensor_count": sensor_count_label(sensor_count, network.num_nodes),
-        "sensor_mode": sensor_mode,
-        "num_sensors": int(len(sensor_nodes)),
-        "noise_level": float(noise_level),
-        "noise_mode": noise_mode,
-        "absolute_noise_std": float(absolute_noise_std),
-        "leak_rate_bin": leak_bin_label,
-        "min_leak_rate_lps": float(min_leak_rate * 1000.0),
-        "max_leak_rate_lps": float(max_leak_rate * 1000.0),
-        "train_samples": int(train_samples),
-        "test_samples": int(test_samples),
-        "max_leaks": int(max_leaks),
-        "A_condition_number": float(np.linalg.cond(A)),
-        "A_rank": int(rank),
-        "A_min_singular": float(min_sv),
-        "A_max_singular": float(max_sv),
-        "A_max_coherence": float(max_coherence),
-        "lasso_lambda": float(lasso.lambda_),
-        "ridge_lambda": float(ridge.lambda_),
+    save_curve_csv(
+        roc_curve,
+        roc_dir / f"{stem}_lasso_roc.csv",
+        ["thresholds", "fpr", "tpr"],
+    )
+    pr_payload = {
+        "thresholds": pr_curve["thresholds"],
+        "precision": pr_curve["precision"],
+        "recall": pr_curve["recall"],
+        "fpr": roc_curve["fpr"],
+        "fnr": risk_curve["fnr"],
+        "risk": risk_curve["risk"],
     }
-    row.update(
-        prefixed_metrics(
-            "lasso",
-            LeakLocalizationMetrics.all_metrics(x_test, x_lasso, A, y_true=y_test_clean),
-        )
-    )
-    row.update(
-        prefixed_metrics(
-            "ridge",
-            LeakLocalizationMetrics.all_metrics(x_test, x_ridge, A, y_true=y_test_clean),
-        )
-    )
-    row.update(prefixed_metrics("lasso_classification", lasso_classification))
-    row.update(prefixed_metrics("ridge_classification", ridge_classification))
-    row["lasso_classification_threshold"] = float(lasso_threshold)
-    row["ridge_classification_threshold"] = float(ridge_threshold)
-    return row
-
-
-def plot_metric_grid(summary: pd.DataFrame, out_dir: Path, metric: str, title: str) -> None:
-    if summary.empty or metric not in summary.columns:
-        return
-
-    grouped = (
-        summary.groupby(["num_sensors", "noise_level"], as_index=False)[metric]
-        .mean()
-        .sort_values(["noise_level", "num_sensors"])
+    save_curve_csv(
+        pr_payload,
+        pr_dir / f"{stem}_lasso_pr.csv",
+        ["thresholds", "precision", "recall", "fpr", "fnr", "risk"],
     )
 
-    plt.figure(figsize=(8, 5))
-    for noise_level, group in grouped.groupby("noise_level"):
-        plt.plot(
-            group["num_sensors"],
-            group[metric],
-            marker="o",
-            linewidth=1.8,
-            label=f"noise={noise_level:g}",
-        )
-
-    plt.xlabel("Number of sensors")
-    plt.ylabel(metric.replace("_", " "))
-    plt.title(title)
-    plt.grid(alpha=0.25)
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(out_dir / f"{metric}.png", dpi=180)
-    plt.close()
-
-
-def plot_outputs(summary: pd.DataFrame, out_dir: Path) -> None:
-    plot_metric_grid(summary, out_dir, "lasso_top_1_accuracy", "LASSO Top-1 Accuracy")
-    plot_metric_grid(summary, out_dir, "lasso_top_3_accuracy", "LASSO Top-3 Accuracy")
-    plot_metric_grid(summary, out_dir, "lasso_nrmse", "LASSO Measurement NRMSE")
-    plot_metric_grid(summary, out_dir, "ridge_top_1_accuracy", "Ridge Top-1 Accuracy")
-    plot_metric_grid(summary, out_dir, "lasso_classification_false_positive_rate", "LASSO False Positive Rate")
-    plot_metric_grid(summary, out_dir, "lasso_classification_false_negative_rate", "LASSO False Negative Rate")
-
-
-def iter_network_files(networks_dir: Path, max_networks: int) -> Iterable[Path]:
-    direct_network = networks_dir / "network.json"
-    if direct_network.exists():
-        files = [direct_network]
-    else:
-        files = sorted(
-            path
-            for path in networks_dir.glob("*.json")
-            if path.name.startswith("network") or path.name == "network.json"
-        )
-    if max_networks > 0:
-        files = files[:max_networks]
-    return files
+    return {
+        "network": network_path.stem,
+        "noise": noise_level,
+        "sensors": sensor_count,
+        "leak_rate": max_leak_rate,
+        "num_leaks": num_leaks,
+        "model": "LASSO",
+        "lambda": float(lasso.lambda_),
+        "f1": f1,
+        "fpr": float(risk_curve["fpr"][best_idx]),
+        "fnr": float(risk_curve["fnr"][best_idx]),
+        "risk": float(risk_curve["min_risk"]),
+        "nrmse": float(metrics["nrmse"]),
+        "l2_error": float(metrics["l2_error"]),
+        "linearization_error": linearization_error,
+    }
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Sweep inverse-model accuracy settings.")
-    parser.add_argument("--networks-dir", type=str, default=str(default_network_dir()))
-    parser.add_argument("--max-networks", type=int, default=0, help="0 means all networks")
-    parser.add_argument("--sensor-counts", type=str, default="4,8,all")
+    parser = argparse.ArgumentParser(description="Decision-aware accuracy sweep experiment")
+    parser.add_argument("--networks-dir", type=str, default=str(ROOT / "data" / "networks_generated"))
+    parser.add_argument("--max-networks", type=int, default=0, help="0 means all")
+    parser.add_argument("--output-dir", type=str, default=str(ROOT / "results" / "accuracy_sweep"))
     parser.add_argument(
-        "--sensor-modes",
+        "--sensor-strategy",
         type=str,
-        default="uniform_index",
-        help="Comma-separated sensor placement modes: uniform_index, random, spatial",
+        choices=["random", "high-degree", "centrality", "clustered"],
+        default="random",
     )
-    parser.add_argument("--noise-levels", type=str, default="0,0.01,0.02,0.05")
-    parser.add_argument(
-        "--noise-mode",
-        type=str,
-        choices=["relative", "absolute", "mixed"],
-        default="relative",
-        help="Measurement noise model",
-    )
-    parser.add_argument(
-        "--absolute-noise-std",
-        type=float,
-        default=0.0,
-        help="Absolute head-delta noise standard deviation used by absolute/mixed noise modes",
-    )
-    parser.add_argument("--train-samples", type=int, default=80)
-    parser.add_argument("--test-samples", type=int, default=30)
-    parser.add_argument("--max-leaks", type=int, default=3)
+
+    parser.add_argument("--noise-levels", type=str, default="0.0,0.01,0.02,0.05")
+    parser.add_argument("--sensor-counts", type=str, default="0,4,6,8")
+    parser.add_argument("--leak-rates", type=str, default="0.01,0.05,0.1,0.2")
+    parser.add_argument("--num-leaks", type=str, default="1,2,3")
     parser.add_argument("--min-leak-rate", type=float, default=0.001)
-    parser.add_argument("--max-leak-rate", type=float, default=0.05)
-    parser.add_argument(
-        "--leak-rate-bins-lps",
-        type=str,
-        default="0.005:0.05,0.05:0.5,0.5:5,5:50",
-        help="Comma-separated real-world leak-rate bins in L/s; converted internally to m3/s",
-    )
-    parser.add_argument("--lambda-min", type=float, default=1e-8)
-    parser.add_argument("--lambda-max", type=float, default=1e1)
-    parser.add_argument("--n-lambdas", type=int, default=41)
-    parser.add_argument("--cv-folds", type=int, default=5)
-    parser.add_argument(
-        "--threshold-method",
-        type=str,
-        choices=["f1", "youden", "risk"],
-        default="f1",
-        help="Training-set method for selecting node-wise 0/1 classification thresholds",
-    )
-    parser.add_argument("--true-leak-threshold", type=float, default=1e-6)
-    parser.add_argument(
-        "--epsilon",
-        type=float,
-        default=1e-4,
-        help="Finite-difference step for sensitivity computation",
-    )
-    parser.add_argument(
-        "--fd-mode",
-        type=str,
-        choices=["forward", "central"],
-        default="forward",
-        help="Finite-difference mode for sensitivity computation",
-    )
-    parser.add_argument(
-        "--fd-allow-negative",
-        action="store_true",
-        help="Allow negative leaks for central differences (disables one-sided fallback)",
-    )
-    parser.add_argument(
-        "--rank-tol",
-        type=float,
-        default=1e-10,
-        help="Relative tolerance for numerical rank (fraction of max singular value)",
-    )
+    parser.add_argument("--train-samples", type=int, default=150)
+    parser.add_argument("--test-samples", type=int, default=60)
+
+    parser.add_argument("--sigma-abs", type=float, default=0.0)
+    parser.add_argument("--sigma-rel", type=float, default=0.02)
+    parser.add_argument("--sensor-noise-std", type=float, default=0.0)
+    parser.add_argument("--cost-fp", type=float, default=1.0)
+    parser.add_argument("--cost-fn", type=float, default=5.0)
+    parser.add_argument("--linearization-samples", type=int, default=12)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument(
-        "--output-dir",
-        type=str,
-        default=str(RESULTS_DIR / "accuracy_sweep"),
-    )
     return parser.parse_args()
+
+
+def parse_list(values: str) -> List[float]:
+    return [float(val.strip()) for val in values.split(",") if val.strip()]
+
+
+def parse_int_list(values: str) -> List[int]:
+    return [int(val.strip()) for val in values.split(",") if val.strip()]
 
 
 def main() -> None:
     args = parse_args()
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    results_dirs = {
+        "roc_curves": output_dir / "roc_curves",
+        "pr_curves": output_dir / "pr_curves",
+        "l_curves": output_dir / "l_curves",
+        "sensitivity_plots": output_dir / "sensitivity_plots",
+    }
+    for path in results_dirs.values():
+        path.mkdir(parents=True, exist_ok=True)
 
     networks_dir = Path(args.networks_dir)
-    out_dir = Path(args.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    network_files = list(iter_network_files(networks_dir, args.max_networks))
+    network_files = sorted(networks_dir.glob("*.json"))
+    if args.max_networks > 0:
+        network_files = network_files[: args.max_networks]
     if not network_files:
         raise FileNotFoundError(f"No network JSON files found in {networks_dir}")
 
-    sensor_counts = parse_sensor_counts(args.sensor_counts)
-    sensor_modes = [item.strip() for item in args.sensor_modes.split(",") if item.strip()]
-    noise_levels = parse_csv_floats(args.noise_levels)
-    leak_rate_bins = parse_leak_rate_bins_lps(args.leak_rate_bins_lps)
-    lambda_range = (args.lambda_min, args.lambda_max)
+    noise_levels = parse_list(args.noise_levels)
+    sensor_counts = parse_int_list(args.sensor_counts)
+    leak_rates = parse_list(args.leak_rates)
+    num_leaks_list = parse_int_list(args.num_leaks)
 
     rows = []
-    total = len(network_files) * len(sensor_counts) * len(sensor_modes) * len(noise_levels) * len(leak_rate_bins)
-    completed = 0
-
-    for network_idx, network_path in enumerate(network_files):
-        for sensor_count in sensor_counts:
-            for sensor_mode in sensor_modes:
-                for noise_level in noise_levels:
-                    for leak_bin_label, min_leak_rate, max_leak_rate in leak_rate_bins:
-                        completed += 1
-                        label = "all" if sensor_count is None else str(sensor_count)
-                        print(
-                            f"[{completed}/{total}] {network_path.name} "
-                            f"sensors={label}/{sensor_mode} noise={noise_level:g} leak={leak_bin_label}"
+    case_seed = args.seed
+    for network_path in network_files:
+        for noise_level in noise_levels:
+            for sensor_count in sensor_counts:
+                for leak_rate in leak_rates:
+                    for num_leaks in num_leaks_list:
+                        case_seed += 1
+                        row = run_case(
+                            network_path=network_path,
+                            sensor_count=sensor_count,
+                            noise_level=noise_level,
+                            num_leaks=num_leaks,
+                            max_leak_rate=leak_rate,
+                            min_leak_rate=args.min_leak_rate,
+                            train_samples=args.train_samples,
+                            test_samples=args.test_samples,
+                            sigma_abs=args.sigma_abs,
+                            sigma_rel=noise_level,
+                            sensor_noise_std=args.sensor_noise_std,
+                            cost_fp=args.cost_fp,
+                            cost_fn=args.cost_fn,
+                            sensor_strategy=args.sensor_strategy,
+                            l_curve_dir=results_dirs["l_curves"],
+                            roc_dir=results_dirs["roc_curves"],
+                            pr_dir=results_dirs["pr_curves"],
+                            linearization_samples=args.linearization_samples,
+                            seed=case_seed,
                         )
-                        try:
-                            rows.append(
-                                run_case(
-                                    network_path=network_path,
-                                    sensor_count=sensor_count,
-                                    sensor_mode=sensor_mode,
-                                    noise_level=noise_level,
-                                    noise_mode=args.noise_mode,
-                                    absolute_noise_std=args.absolute_noise_std,
-                                    leak_bin_label=leak_bin_label,
-                                    train_samples=args.train_samples,
-                                    test_samples=args.test_samples,
-                                    max_leaks=args.max_leaks,
-                                    min_leak_rate=min_leak_rate,
-                                    max_leak_rate=max_leak_rate,
-                                    lambda_range=lambda_range,
-                                    n_lambdas=args.n_lambdas,
-                                    cv_folds=args.cv_folds,
-                                    threshold_method=args.threshold_method,
-                                    true_leak_threshold=args.true_leak_threshold,
-                                    epsilon=args.epsilon,
-                                    fd_mode=args.fd_mode,
-                                    fd_allow_negative=args.fd_allow_negative,
-                                    rank_tol=args.rank_tol,
-                                    seed=args.seed + network_idx * 1000 + completed,
-                                )
-                            )
-                        except Exception as exc:
-                            print(f"  Skipped: {exc}")
+                        rows.append(row)
 
     summary = pd.DataFrame(rows)
-    summary_path = out_dir / "summary.csv"
+    summary_path = output_dir / "summary.csv"
     summary.to_csv(summary_path, index=False)
-    plot_outputs(summary, out_dir)
 
-    print("\nAccuracy sweep complete.")
-    print(f"Summary saved: {summary_path}")
-    print(f"Plots saved under: {out_dir}")
     if not summary.empty:
-        print("\nMean LASSO metrics by sensor count and noise:")
-        cols = [
-            "lasso_top_1_accuracy",
-            "lasso_top_3_accuracy",
-            "lasso_nrmse",
-            "lasso_classification_false_positive_rate",
-            "lasso_classification_false_negative_rate",
-        ]
-        print(summary.groupby(["num_sensors", "noise_level", "leak_rate_bin"])[cols].mean().round(3))
+        plot_metric_vs_noise(summary, "f1", results_dirs["sensitivity_plots"] / "f1_vs_noise.png")
+        plot_metric_vs_sensors(summary, "f1", results_dirs["sensitivity_plots"] / "f1_vs_sensors.png")
+        plot_metric_vs_noise(summary, "nrmse", results_dirs["sensitivity_plots"] / "nrmse_vs_noise.png")
+        plot_metric_vs_sensors(summary, "nrmse", results_dirs["sensitivity_plots"] / "nrmse_vs_sensors.png")
+
+    print(f"Summary saved: {summary_path}")
+    print(f"Outputs stored under: {output_dir}")
 
 
 if __name__ == "__main__":

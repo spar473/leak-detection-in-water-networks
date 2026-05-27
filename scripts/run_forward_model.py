@@ -37,9 +37,14 @@ import networkx as nx
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-# Add forward-model to path
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'forward-model-refined'))
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from project_paths import add_project_paths  # noqa: E402
+
+add_project_paths(include_root=False)
 
 from core.network import WaterNetwork
 from core.solver import HydraulicSolver

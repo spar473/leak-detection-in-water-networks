@@ -52,7 +52,9 @@ def synthetic_leak(num_nodes: int, max_leaks: int, seed: int) -> np.ndarray:
 def build_measurement(
     A: np.ndarray,
     max_leaks: int,
-    noise_level: float,
+    sigma_rel: float,
+    sigma_abs: float,
+    sensor_noise_std: float,
     seed: int,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Generate x_true and y = A @ x_true + noise."""
@@ -60,7 +62,11 @@ def build_measurement(
     y_clean = A @ x_true
 
     rng = np.random.RandomState(seed + 1)
-    noise_scale = noise_level * np.maximum(np.abs(y_clean), 1e-10)
+    sensor_scales = np.ones(y_clean.shape)
+    if sensor_noise_std > 0.0:
+        sensor_scales = rng.normal(1.0, sensor_noise_std, size=y_clean.shape)
+        sensor_scales = np.clip(sensor_scales, 0.0, None)
+    noise_scale = (sigma_abs + sigma_rel * np.abs(y_clean)) * sensor_scales
     y = y_clean + rng.normal(0.0, noise_scale, size=y_clean.shape)
 
     return x_true, y
@@ -225,7 +231,14 @@ def run(args: argparse.Namespace) -> None:
     analyzer = SensitivityAnalyzer(solver, epsilon=args.epsilon)
     A = analyzer.compute_A(network.demands, sensor_nodes=list(range(network.num_nodes)))["A"]
 
-    _, y = build_measurement(A, max_leaks=args.max_leaks, noise_level=args.noise_level, seed=args.seed)
+    _, y = build_measurement(
+        A,
+        max_leaks=args.max_leaks,
+        sigma_rel=args.noise_level,
+        sigma_abs=args.sigma_abs,
+        sensor_noise_std=args.sensor_noise_std,
+        seed=args.seed,
+    )
     rows = l_curve_points(A, y, args.lambda_min, args.lambda_max, args.n_lambdas)
 
     stem = network_path.stem
@@ -267,7 +280,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lambda-max", type=float, default=1e1)
     parser.add_argument("--n-lambdas", type=int, default=121)
     parser.add_argument("--max-leaks", type=int, default=3)
-    parser.add_argument("--noise-level", type=float, default=0.02)
+    parser.add_argument("--noise-level", type=float, default=0.02, help="Relative noise scale")
+    parser.add_argument("--sigma-abs", type=float, default=0.0, help="Absolute noise floor")
+    parser.add_argument("--sensor-noise-std", type=float, default=0.0, help="Per-sensor noise std")
     parser.add_argument("--epsilon", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
