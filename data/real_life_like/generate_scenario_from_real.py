@@ -36,6 +36,31 @@ def load_demand_timeseries(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def resolve_real_folder(path: Path) -> Path:
+    """Resolve either a direct run folder or the newest generated run under a root folder."""
+    path = Path(path)
+    if (path / "network.json").exists():
+        return path
+
+    latest = path / "latest"
+    if (latest / "network.json").exists():
+        return latest
+
+    runs_dir = path / "runs"
+    if runs_dir.exists():
+        candidates = sorted(
+            (candidate for candidate in runs_dir.iterdir() if (candidate / "network.json").exists()),
+            key=lambda candidate: candidate.stat().st_mtime,
+            reverse=True,
+        )
+        if candidates:
+            return candidates[0]
+
+    raise FileNotFoundError(
+        f"Could not find a network.json in {path} or any run directory under {runs_dir}"
+    )
+
+
 def map_pipe_to_target_node(network_json: Path) -> dict[str, int]:
     with open(network_json, "r") as f:
         data = json.load(f)
@@ -74,7 +99,7 @@ def build_sample_row(num_nodes: int, demands_vec: np.ndarray, leak_nodes: list[i
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--real-folder", type=str, default=str(ROOT / "data" / "real_life_like"))
-    parser.add_argument("--out-dir", type=str, default=str(ROOT / "data" / "real_life_like" / "scenario_n40_2leaks"))
+    parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--train-samples", type=int, default=150)
     parser.add_argument("--test-samples", type=int, default=25)
     parser.add_argument("--leak-count", type=int, default=2)
@@ -82,9 +107,7 @@ def main():
     parser.add_argument("--seed", type=int, default=20260507)
     args = parser.parse_args()
 
-    real_folder = Path(args.real_folder)
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
+    real_folder = resolve_real_folder(Path(args.real_folder))
 
     # Load network and auxiliary data
     network_json = real_folder / "network.json"
@@ -100,6 +123,12 @@ def main():
     analyzer = SensitivityAnalyzer(solver, epsilon=1e-5)
 
     num_nodes = int(network.num_nodes)
+
+    if args.out_dir:
+        out_dir = Path(args.out_dir)
+    else:
+        out_dir = real_folder / f"scenario_n{num_nodes}_{args.leak_count}leaks"
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     # Use average daily demand profile as nodal demands for scenario generation
     # demand_timeseries.csv columns are N0..N{n-1}

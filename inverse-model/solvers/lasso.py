@@ -29,9 +29,9 @@ class LassoSolver(InverseSolver):
     
     def __init__(
         self,
-        lambda_range: Tuple[float, float] = (1e-4, 1e-1),
+        lambda_range: Tuple[float, float] = (1e-8, 1e1),
         cv_folds: int = 5,
-        n_lambdas: int = 25,
+        n_lambdas: int = 41,
         non_negative: bool = False,
         normalize_columns: bool = True,
         verbose: int = 1,

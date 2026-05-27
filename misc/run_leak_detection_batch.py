@@ -296,11 +296,11 @@ def run_one_network(
     y_train, _ = make_measurements(x_train, A, noise_level, rng)
     y_test, y_test_clean = make_measurements(x_test, A, noise_level, rng)
 
-    lasso = LassoSolver(lambda_range=(1e-4, 1e-1), cv_folds=5, verbose=0)
+    lasso = LassoSolver(lambda_range=(1e-8, 1e1), cv_folds=5, n_lambdas=41, verbose=0)
     lasso.fit(A, y_train)
     x_lasso = lasso.solve(A, y_test)
 
-    ridge = RidgeSolver(lambda_range=(1e-4, 1e-1), cv_folds=5, verbose=0, use_closed_form=True)
+    ridge = RidgeSolver(lambda_range=(1e-8, 1e1), cv_folds=5, n_lambdas=41, verbose=0, use_closed_form=True)
     ridge.fit(A, y_train)
     x_ridge = ridge.solve(A, y_test)
 

@@ -28,7 +28,7 @@
 
 ## 1. Executive Summary
 
-P4P is a two-phase water leak detection project. The forward phase simulates hydraulic heads and pipe flows for water distribution networks using Hazen-Williams pipe physics. The inverse phase uses a finite-difference sensitivity matrix and regularized regression models to estimate sparse leak locations from noisy pressure measurements.
+P4P is a two-phase water leak detection project. The forward phase simulates hydraulic heads and pipe flows for water distribution networks using Hazen-Williams pipe physics. The inverse phase uses a finite-difference sensitivity matrix and regularized regression models to estimate sparse leak locations from noisy pressure measurements. Recent updates added regional real-life-like network generation, node-wise leak classification metrics, and grouped inverse evaluation workflows.
 
 The system exists to answer a practical infrastructure question: given a network layout and pressure sensor readings, which nodes are most likely leaking, and at what approximate rates? Inputs are network JSON files, nodal demand vectors, leak scenarios, and sensor configurations. Outputs are hydraulic solutions, sensitivity matrices, predicted leak vectors, metrics, CSV summaries, and plots.
 
@@ -38,7 +38,7 @@ Key strengths:
 - Reproducible synthetic experiments through seeded network and leak generation.
 - Physically meaningful model structure: leaks are represented as extra nodal demand, and pressure changes are derived from hydraulic solves.
 - Robust baseline comparison between sparse LASSO and smooth Ridge inverse models.
-- Scriptable workflows for single-network runs, batch leak detection, scenario generation, and accuracy sweeps.
+- Scriptable workflows for single-network runs, batch leak detection, scenario generation, accuracy sweeps, and grouped inverse evaluation.
 
 ---
 
@@ -203,8 +203,8 @@ x = (A.T A + lambda I)^(-1) A.T y
 Regularization parameter selection:
 
 - The solvers generate a log-spaced lambda grid.
-- Default range is typically `(1e-4, 1e-1)`.
-- `n_lambdas` defaults to `25` in solvers.
+- Current defaults in the solvers are typically `(1e-8, 1e1)`.
+- `n_lambdas` defaults to `41` in the current solver and experiment scripts.
 - Cross-validation is row-wise over sensor equations.
 - The best lambda is stored as `lambda_`.
 
@@ -216,6 +216,7 @@ The codebase is organized into five functional layers.
 
 ```text
 Generation layer
+  generate_real_life_like_network.py
   network_generator.py
   forward-model-refined/generate_scenarios.py
 
@@ -238,6 +239,7 @@ Experiment and orchestration layer
   run_forward_model.py
   run_leak_detection_batch.py
   inverse-model/experiments/
+  inverse-model/experiments/exp_grouped_inverse.py
   forward-model-refined/tests/
   inverse-model/tests/
 ```
@@ -478,7 +480,7 @@ python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-no
 **Key Classes/Functions**:
 
 - `SensitivityAnalyzer(solver, epsilon=1e-5)`
-  - Binds to a forward solver and perturbation size.
+  - Binds to a forward solver and perturbation size. Current implementation also supports forward or central finite differences with a one-sided fallback when a negative perturbation would be invalid.
 - `compute_A(demands, baseline_leaks=None, sensor_nodes=None) -> dict`
   - Computes baseline heads and then perturbs every possible leak node.
 - `compute_A_cached(...) -> dict`
@@ -615,6 +617,10 @@ Implementation note: non-negativity is post-processing via `np.clip`, not an opt
   - Computes all standard metrics.
 - `print_metrics(metrics, prefix="") -> None`
   - Prints metrics to console.
+- `LeakClassificationMetrics.select_threshold(x_true, x_pred, method="f1", ...) -> tuple[float, dict]`
+  - Selects a leak/non-leak threshold using F1, Youden, or decision-risk criteria.
+- `LeakClassificationMetrics.all_metrics(x_true, x_pred, score_threshold, ...) -> dict`
+  - Computes TP/FP/TN/FN counts and classification rates for node-wise leak decisions.
 
 ### `inverse-model/data_loaders/__init__.py` - Data Management
 
@@ -676,6 +682,17 @@ Implementation note: non-negativity is post-processing via `np.clip`, not an opt
   - Executes one network/sensor/noise experiment.
 - `plot_metric_grid(summary, out_dir, metric, title) -> None`
   - Plots metric vs number of sensors grouped by noise.
+
+### `inverse-model/experiments/exp_grouped_inverse.py` - Grouped Inverse Evaluation
+
+**Responsibility**: Runs inverse solvers at grouped node/zone level using a provided group map.
+
+**Key Functions**:
+
+- `load_group_map(group_csv, num_nodes) -> list[list[int]]`
+- `group_matrix(A, groups, mode) -> np.ndarray`
+- `group_leaks(x, groups) -> np.ndarray`
+- `run_case(...) -> dict`
 
 ---
 
@@ -1196,7 +1213,16 @@ results/leak_detection_run/<network>/metrics_comparison.png
 results/leak_detection_run/<network>/example_reconstruction.png
 ```
 
-### 11.6 Run Baseline Comparison
+### 11.6 Run Grouped Inverse Evaluation
+
+```bash
+python inverse-model/experiments/exp_grouped_inverse.py \
+  --results_dir results/real_life_like_viz_n40_2leaks \
+  --group_map data/group_maps/node_groups.csv \
+  --output_dir results/grouped_inverse_run
+```
+
+### 11.7 Run Baseline Comparison
 
 ```bash
 python inverse-model/experiments/exp_baseline_comparison.py
@@ -1208,7 +1234,7 @@ Single network:
 python inverse-model/experiments/exp_baseline_comparison.py --network data/networks_generated/network_n10_e10_42.json
 ```
 
-### 11.7 Run Accuracy Sweep
+### 11.8 Run Accuracy Sweep
 
 ```bash
 python inverse-model/experiments/exp_accuracy_sweep.py \
@@ -1218,7 +1244,7 @@ python inverse-model/experiments/exp_accuracy_sweep.py \
   --output-dir results/accuracy_sweep
 ```
 
-### 11.8 Run Validation Scripts
+### 11.9 Run Validation Scripts
 
 Forward final validation:
 
@@ -1569,6 +1595,7 @@ Outputs:
 ```text
 P4P/
 ├── COMPLETE_DOCUMENTATION.md
+├── generate_real_life_like_network.py
 ├── network_generator.py
 ├── project_paths.py
 ├── requirements.txt
@@ -1607,7 +1634,8 @@ P4P/
 │   │   └── __init__.py
 │   ├── experiments/
 │   │   ├── exp_accuracy_sweep.py
-│   │   └── exp_baseline_comparison.py
+│   │   ├── exp_baseline_comparison.py
+│   │   └── exp_grouped_inverse.py
 │   ├── metrics/
 │   │   └── __init__.py
 │   ├── notebooks/
@@ -1626,6 +1654,7 @@ P4P/
 
 Folder purposes:
 
+- `generate_real_life_like_network.py`: regional real-life-like network generator for Titahi Bay, Onehunga, and Wellington variants.
 - `forward-model-refined/core`: hydraulic physics, network representation, nonlinear solve, sensitivity analysis.
 - `forward-model-refined/simulation`: synthetic measurement and leak scenario helpers.
 - `forward-model-refined/utils`: JSON loading, plotting, and summary metrics.
@@ -1633,7 +1662,7 @@ Folder purposes:
 - `inverse-model/solvers`: LASSO and Ridge inverse estimators.
 - `inverse-model/metrics`: leak-localization evaluation metrics.
 - `inverse-model/data_loaders`: scenario CSV loading and sensitivity matrix caching.
-- `inverse-model/experiments`: benchmark and sweep scripts.
+- `inverse-model/experiments`: benchmark, sweep, and grouped inverse scripts.
 - `data`: generated or cached input data.
 - `plots`: generated visualization outputs.
 - `results`: experiment summaries and plots.

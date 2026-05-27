@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Generate a scaled-down, real-life-like synthetic water network.
 
-The defaults are based on the Titahi Bay / Porirua profile described in
-``deep-research-report.md``: coastal-to-hill elevation, aging mixed-material
-pipe stock, moderate loop redundancy, residential diurnal demand, hydrants,
-isolation valves, and stochastic leak events calibrated to a realistic leakage
-fraction.
+The defaults are based on the Titahi Bay / Porirua real-life-like profile:
+coastal-to-hill elevation, aging mixed-material pipe stock, moderate loop
+redundancy, residential diurnal demand, hydrants, isolation valves, and
+stochastic leak events calibrated to a realistic leakage fraction.
 
 Outputs:
   - network.json: compatible with the existing forward model loader
@@ -23,7 +22,6 @@ import argparse
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 import networkx as nx
 import numpy as np
@@ -33,7 +31,7 @@ from network_generator import NetworkTopologyGenerator, _meshedness_coefficient
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_OUTPUT_DIR = ROOT / "data" / "real_life_like"
+DEFAULT_OUTPUT_ROOT = ROOT / "data" / "real_life_like" / "runs"
 
 
 @dataclass(frozen=True)
@@ -45,6 +43,29 @@ class MaterialProfile:
     hazen_williams_c: tuple[float, float]
     roughness_mm: tuple[float, float]
     base_leak_weight: float
+
+
+@dataclass(frozen=True)
+class RegionProfile:
+    """High-level real-world archetype controls for a generated network."""
+
+    label: str
+    description: str
+    real_area_reference_m: float
+    default_nodes: int
+    default_population: int
+    default_area_size_m: float
+    default_meshedness: float
+    default_leakage_fraction: float
+    litres_per_person_day: float
+    demand_sigma: float
+    elevation_model: str
+    source_corner: str
+    soil_probabilities: tuple[float, float, float, float]
+    low_zone_threshold_m: float
+    material_probs_core: tuple[tuple[str, ...], tuple[float, ...]]
+    material_probs_mid: tuple[tuple[str, ...], tuple[float, ...]]
+    material_probs_edge: tuple[tuple[str, ...], tuple[float, ...]]
 
 
 MATERIALS: dict[str, MaterialProfile] = {
@@ -64,6 +85,66 @@ JOINT_TYPES = {
     "PVC": ("solvent_weld", "rubber_ring"),
     "HDPE": ("electrofusion", "butt_welded"),
     "Steel": ("welded", "flanged"),
+}
+
+REGION_PROFILES: dict[str, RegionProfile] = {
+    "titahi_bay": RegionProfile(
+        label="Porirua Titahi Bay scaled-down synthetic network",
+        description="Coastal-to-hill Wellington residential zone with aging mixed-material mains.",
+        real_area_reference_m=2000.0,
+        default_nodes=40,
+        default_population=180,
+        default_area_size_m=500.0,
+        default_meshedness=0.28,
+        default_leakage_fraction=0.22,
+        litres_per_person_day=225.0,
+        demand_sigma=18.0,
+        elevation_model="coastal_hills",
+        source_corner="north_west",
+        soil_probabilities=(0.42, 0.20, 0.18, 0.20),
+        low_zone_threshold_m=28.0,
+        material_probs_core=(("CI", "DI", "Steel", "AC"), (0.25, 0.35, 0.25, 0.15)),
+        material_probs_mid=(("CI", "DI", "AC", "PVC"), (0.30, 0.25, 0.20, 0.25)),
+        material_probs_edge=(("CI", "AC", "PVC", "HDPE"), (0.25, 0.20, 0.40, 0.15)),
+    ),
+    "onehunga_auckland": RegionProfile(
+        label="Auckland Onehunga legacy cast-iron synthetic network",
+        description="Older inner-suburban Auckland network with flatter terrain and cast-iron-heavy mains.",
+        real_area_reference_m=1800.0,
+        default_nodes=45,
+        default_population=230,
+        default_area_size_m=480.0,
+        default_meshedness=0.34,
+        default_leakage_fraction=0.18,
+        litres_per_person_day=235.0,
+        demand_sigma=20.0,
+        elevation_model="volcanic_suburb",
+        source_corner="north_east",
+        soil_probabilities=(0.36, 0.08, 0.16, 0.40),
+        low_zone_threshold_m=36.0,
+        material_probs_core=(("CI", "DI", "Steel", "AC"), (0.48, 0.22, 0.18, 0.12)),
+        material_probs_mid=(("CI", "DI", "AC", "PVC"), (0.45, 0.18, 0.16, 0.21)),
+        material_probs_edge=(("CI", "AC", "PVC", "HDPE"), (0.38, 0.14, 0.36, 0.12)),
+    ),
+    "wellington_cbd_thorndon": RegionProfile(
+        label="Wellington CBD Thorndon dense mixed-age synthetic network",
+        description="Dense central Wellington network with compact blocks, older trunk mains, and high demand concentration.",
+        real_area_reference_m=1400.0,
+        default_nodes=50,
+        default_population=320,
+        default_area_size_m=420.0,
+        default_meshedness=0.40,
+        default_leakage_fraction=0.26,
+        litres_per_person_day=260.0,
+        demand_sigma=28.0,
+        elevation_model="harbour_terrace",
+        source_corner="south_west",
+        soil_probabilities=(0.24, 0.24, 0.30, 0.22),
+        low_zone_threshold_m=24.0,
+        material_probs_core=(("CI", "DI", "Steel", "AC"), (0.35, 0.20, 0.32, 0.13)),
+        material_probs_mid=(("CI", "DI", "AC", "PVC"), (0.38, 0.17, 0.24, 0.21)),
+        material_probs_edge=(("CI", "AC", "PVC", "HDPE"), (0.30, 0.20, 0.34, 0.16)),
+    ),
 }
 
 
@@ -106,6 +187,7 @@ def build_spatial_network(
     meshedness: float,
     area_size_m: float,
     seed: int,
+    profile: RegionProfile,
 ) -> nx.Graph:
     """Build a connected, near-planar graph and orient source as node 0."""
     graph = NetworkTopologyGenerator.random_network(
@@ -117,21 +199,43 @@ def build_spatial_network(
         area_size=area_size_m,
     )
 
-    # Treat the highest north-western point as the reservoir / source.
-    source = max(
-        graph.nodes,
-        key=lambda n: 0.65 * graph.nodes[n]["y"] + 0.35 * (area_size_m - graph.nodes[n]["x"]),
-    )
+    def source_score(node: int) -> float:
+        x = float(graph.nodes[node]["x"])
+        y = float(graph.nodes[node]["y"])
+        if profile.source_corner == "north_east":
+            return 0.60 * y + 0.40 * x
+        if profile.source_corner == "south_west":
+            return 0.55 * (area_size_m - y) + 0.45 * (area_size_m - x)
+        return 0.65 * y + 0.35 * (area_size_m - x)
+
+    source = max(graph.nodes, key=source_score)
     if source != 0:
         mapping = {source: 0, 0: source}
         graph = nx.relabel_nodes(graph, mapping, copy=True)
     return graph
 
 
-def node_elevation(x: float, y: float, area_size_m: float, rng: np.random.Generator) -> float:
-    """Synthetic Titahi-Bay-like elevation: low coast east/south, hills west/north."""
+def node_elevation(
+    x: float,
+    y: float,
+    area_size_m: float,
+    rng: np.random.Generator,
+    profile: RegionProfile,
+) -> float:
+    """Synthetic elevation by region archetype."""
     x_norm = x / area_size_m
     y_norm = y / area_size_m
+
+    if profile.elevation_model == "volcanic_suburb":
+        ridge = 20.0 + 14.0 * y_norm + 9.0 * np.sin(np.pi * x_norm)
+        low_coast = 5.0 * np.exp(-((x_norm - 0.25) ** 2 + (y_norm - 0.05) ** 2) / 0.10)
+        return float(np.clip(ridge - low_coast + rng.normal(0.0, 1.2), 8.0, 58.0))
+
+    if profile.elevation_model == "harbour_terrace":
+        terrace = 4.0 + 42.0 * (1.0 - y_norm) + 8.0 * (1.0 - x_norm)
+        harbour_flat = 16.0 * np.exp(-((x_norm - 0.72) ** 2 + (y_norm - 0.86) ** 2) / 0.06)
+        return float(np.clip(terrace - harbour_flat + rng.normal(0.0, 2.0), 3.0, 70.0))
+
     hill = 8.0 + 34.0 * y_norm + 12.0 * (1.0 - x_norm)
     coastal_dip = 12.0 * np.exp(-((x_norm - 0.82) ** 2 + (y_norm - 0.20) ** 2) / 0.08)
     return float(np.clip(hill - coastal_dip + rng.normal(0.0, 1.5), 2.0, 58.0))
@@ -142,6 +246,7 @@ def assign_node_attributes(
     rng: np.random.Generator,
     area_size_m: float,
     model_population: int,
+    profile: RegionProfile,
 ) -> pd.DataFrame:
     """Attach elevation, zone, and base demand attributes to graph nodes."""
     consumer_nodes = [n for n in sorted(graph.nodes) if n != 0]
@@ -154,8 +259,8 @@ def assign_node_attributes(
     for i, node in enumerate(sorted(graph.nodes)):
         x = float(graph.nodes[node]["x"])
         y = float(graph.nodes[node]["y"])
-        elev = node_elevation(x, y, area_size_m, rng)
-        zone = 1 if elev < 28.0 else 2
+        elev = node_elevation(x, y, area_size_m, rng, profile)
+        zone = 1 if elev < profile.low_zone_threshold_m else 2
 
         if node == 0:
             people = 0
@@ -164,7 +269,7 @@ def assign_node_attributes(
             elev = max(elev, 55.0)
         else:
             people = int(people_by_node[consumer_nodes.index(node)])
-            litres_per_person_day = rng.normal(225.0, 18.0)
+            litres_per_person_day = rng.normal(profile.litres_per_person_day, profile.demand_sigma)
             base_lps = people * litres_per_person_day / 86400.0
             node_type = "Junction"
             total_demand_m3s += base_lps / 1000.0
@@ -196,21 +301,18 @@ def assign_node_attributes(
     return pd.DataFrame(rows)
 
 
-def choose_material(edge_centrality: float, rng: np.random.Generator) -> str:
+def choose_material(edge_centrality: float, rng: np.random.Generator, profile: RegionProfile) -> str:
     """Choose material with older stock more likely on peripheral pipes."""
     if edge_centrality > 0.70:
-        choices = ("CI", "DI", "Steel", "AC")
-        probs = (0.25, 0.35, 0.25, 0.15)
+        choices, probs = profile.material_probs_core
     elif edge_centrality > 0.35:
-        choices = ("CI", "DI", "AC", "PVC")
-        probs = (0.30, 0.25, 0.20, 0.25)
+        choices, probs = profile.material_probs_mid
     else:
-        choices = ("CI", "AC", "PVC", "HDPE")
-        probs = (0.25, 0.20, 0.40, 0.15)
+        choices, probs = profile.material_probs_edge
     return str(rng.choice(choices, p=probs))
 
 
-def assign_pipe_attributes(graph: nx.Graph, rng: np.random.Generator) -> pd.DataFrame:
+def assign_pipe_attributes(graph: nx.Graph, rng: np.random.Generator, profile: RegionProfile) -> pd.DataFrame:
     """Attach pipe material, diameter, age, soil, and roughness attributes."""
     centrality = nx.edge_betweenness_centrality(graph, normalized=True)
     max_centrality = max(centrality.values(), default=1.0)
@@ -218,19 +320,19 @@ def assign_pipe_attributes(graph: nx.Graph, rng: np.random.Generator) -> pd.Data
 
     for pipe_index, (u, v) in enumerate(sorted(graph.edges), start=1):
         edge_cent = centrality.get((u, v), centrality.get((v, u), 0.0)) / max(max_centrality, 1e-9)
-        material = choose_material(edge_cent, rng)
-        profile = MATERIALS[material]
+        material = choose_material(edge_cent, rng, profile)
+        material_profile = MATERIALS[material]
 
-        diameter_mm = int(rng.choice(profile.diameter_choices_mm))
+        diameter_mm = int(rng.choice(material_profile.diameter_choices_mm))
         if edge_cent > 0.70:
             diameter_mm = max(diameter_mm, int(rng.choice((200, 250, 300, 400))))
         elif edge_cent > 0.35:
             diameter_mm = max(diameter_mm, int(rng.choice((100, 150, 200))))
 
-        age_years = int(rng.integers(profile.age_range_years[0], profile.age_range_years[1] + 1))
-        roughness = float(rng.uniform(*profile.hazen_williams_c))
-        external_roughness_mm = float(rng.uniform(*profile.roughness_mm))
-        soil = str(rng.choice(SOIL_TYPES, p=(0.42, 0.20, 0.18, 0.20)))
+        age_years = int(rng.integers(material_profile.age_range_years[0], material_profile.age_range_years[1] + 1))
+        roughness = float(rng.uniform(*material_profile.hazen_williams_c))
+        external_roughness_mm = float(rng.uniform(*material_profile.roughness_mm))
+        soil = str(rng.choice(SOIL_TYPES, p=profile.soil_probabilities))
         soil_factor = {"sandy_clay": 1.15, "marine_sand": 0.90, "weathered_greywacke": 0.75, "urban_fill": 1.25}[soil]
 
         graph[u][v].update(
@@ -242,7 +344,7 @@ def assign_pipe_attributes(graph: nx.Graph, rng: np.random.Generator) -> pd.Data
             external_roughness_mm=external_roughness_mm,
             joint_type=str(rng.choice(JOINT_TYPES[material])),
             soil_type=soil,
-            leak_weight=profile.base_leak_weight * soil_factor * (1.0 + age_years / 100.0),
+            leak_weight=material_profile.base_leak_weight * soil_factor * (1.0 + age_years / 100.0),
         )
 
         rows.append(
@@ -386,6 +488,18 @@ def generate_leak_events(
     return leak_df, summary
 
 
+def resolve_run_name(args: argparse.Namespace) -> str:
+    """Build a stable run name for a generated network."""
+    if args.run_name:
+        return str(args.run_name).strip().replace(" ", "_")
+    return f"{args.region_profile}_n{args.nodes}_p{args.population}_seed{args.seed}"
+
+
+def resolve_output_dir(args: argparse.Namespace) -> Path:
+    """Place each generated network in its own run directory."""
+    return Path(args.output_root) / resolve_run_name(args)
+
+
 def build_network_json(graph: nx.Graph, nodes_df: pd.DataFrame, pipes_df: pd.DataFrame, metadata: dict) -> dict:
     """Build forward-model-compatible network JSON with extra asset fields."""
     demands = np.zeros(len(nodes_df), dtype=float)
@@ -463,12 +577,14 @@ def write_outputs(
         json.dump(metadata, handle, indent=2)
 
 
-def generate_real_life_like_network(args: argparse.Namespace) -> dict:
+def generate_real_life_like_network(args: argparse.Namespace, output_dir: Path | None = None) -> dict:
     """Generate the network and return a summary dictionary."""
+    profile = REGION_PROFILES[args.region_profile]
     rng = np.random.default_rng(args.seed)
-    graph = build_spatial_network(args.nodes, args.meshedness, args.area_size, args.seed)
-    nodes_df = assign_node_attributes(graph, rng, args.area_size, args.population)
-    pipes_df = assign_pipe_attributes(graph, rng)
+    output_dir = Path(output_dir) if output_dir is not None else resolve_output_dir(args)
+    graph = build_spatial_network(args.nodes, args.meshedness, args.area_size, args.seed, profile)
+    nodes_df = assign_node_attributes(graph, rng, args.area_size, args.population, profile)
+    pipes_df = assign_pipe_attributes(graph, rng, profile)
     valves_df = generate_valves_and_hydrants(graph, rng)
     demand_df = generate_demand_timeseries(nodes_df, args.days, rng)
     leak_df, leak_summary = generate_leak_events(
@@ -481,12 +597,16 @@ def generate_real_life_like_network(args: argparse.Namespace) -> dict:
 
     metadata = {
         "generator": "generate_real_life_like_network.py",
-        "region_archetype": "Porirua Titahi Bay scaled-down synthetic network",
+        "region_profile": args.region_profile,
+        "region_archetype": profile.label,
+        "region_description": profile.description,
         "seed": args.seed,
+        "run_name": resolve_run_name(args),
+        "output_dir": str(output_dir),
         "scale_notes": {
-            "real_area_reference_m": 2000.0,
+            "real_area_reference_m": profile.real_area_reference_m,
             "synthetic_area_m": args.area_size,
-            "spatial_scale_factor": round(args.area_size / 2000.0, 4),
+            "spatial_scale_factor": round(args.area_size / profile.real_area_reference_m, 4),
             "model_population": args.population,
             "hydraulic_clock": "24-hour demand profile retained",
         },
@@ -499,7 +619,7 @@ def generate_real_life_like_network(args: argparse.Namespace) -> dict:
         },
     }
     network_json = build_network_json(graph, nodes_df, pipes_df, metadata)
-    write_outputs(args.output, network_json, nodes_df, pipes_df, valves_df, demand_df, leak_df, metadata)
+    write_outputs(output_dir, network_json, nodes_df, pipes_df, valves_df, demand_df, leak_df, metadata)
     return metadata["validation"]
 
 
@@ -508,24 +628,49 @@ def build_parser() -> argparse.ArgumentParser:
         description="Generate a generic scaled-down real-life-like synthetic water network",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument("--nodes", type=int, default=40, help="Total nodes including reservoir/source")
-    parser.add_argument("--population", type=int, default=180, help="Scaled model population equivalent")
-    parser.add_argument("--area-size", type=float, default=500.0, help="Synthetic square area side length [m]")
-    parser.add_argument("--meshedness", type=float, default=0.28, help="Target planar loop redundancy [0-1]")
+    parser.add_argument(
+        "--region-profile",
+        type=str,
+        choices=sorted(REGION_PROFILES),
+        default="titahi_bay",
+        help="Real-world archetype to use for terrain, material mix, demand, and leakage defaults",
+    )
+    parser.add_argument("--nodes", type=int, default=None, help="Total nodes including reservoir/source")
+    parser.add_argument("--population", type=int, default=None, help="Scaled model population equivalent")
+    parser.add_argument("--area-size", type=float, default=None, help="Synthetic square area side length [m]")
+    parser.add_argument("--meshedness", type=float, default=None, help="Target planar loop redundancy [0-1]")
     parser.add_argument("--days", type=int, default=14, help="Length of demand/leak event window")
     parser.add_argument(
         "--target-leakage-fraction",
         type=float,
-        default=0.22,
+        default=None,
         help="Target leak volume divided by demand volume",
     )
+    parser.add_argument("--run-name", type=str, default=None, help="Optional name for the output run folder")
+    parser.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_OUTPUT_ROOT,
+        help="Root directory that will contain one subfolder per generated run",
+    )
     parser.add_argument("--seed", type=int, default=20260507, help="Random seed")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory")
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
+    profile = REGION_PROFILES[args.region_profile]
+    if args.nodes is None:
+        args.nodes = profile.default_nodes
+    if args.population is None:
+        args.population = profile.default_population
+    if args.area_size is None:
+        args.area_size = profile.default_area_size_m
+    if args.meshedness is None:
+        args.meshedness = profile.default_meshedness
+    if args.target_leakage_fraction is None:
+        args.target_leakage_fraction = profile.default_leakage_fraction
+
     if args.nodes < 8:
         raise ValueError("--nodes must be at least 8 for a meaningful distribution network")
     if not 0.0 <= args.meshedness <= 1.0:
@@ -533,10 +678,12 @@ def main() -> None:
     if args.population < args.nodes - 1:
         raise ValueError("--population should be at least the number of consumer nodes")
 
-    summary = generate_real_life_like_network(args)
-    print(f"Saved real-life-like network artifacts to: {args.output}")
+    output_dir = resolve_output_dir(args)
+    summary = generate_real_life_like_network(args, output_dir)
+    print(f"Saved real-life-like network artifacts to: {output_dir}")
     print(
         "Summary: "
+        f"{args.region_profile}, "
         f"{summary['num_nodes']} nodes, {summary['num_pipes']} pipes, "
         f"meshedness={summary['meshedness']}, "
         f"leakage_fraction={summary['leakage_fraction']:.3f}"
