@@ -131,7 +131,10 @@ generate_dataset_sweep.py
 : Noise multiplier used when creating noisy head measurements in scenario CSVs.
 
 `--sensor-count`
-: Number of sensor nodes to use when writing `head_*` and `head_noisy_*` scenario columns. `0` means every network node is treated as a sensor. A positive value less than `--nodes` chooses evenly spaced node IDs, for example 5 sensors in a 40-node network gives a small fixed subset across the network.
+: Number of sensor nodes to use when writing `head_*` and `head_noisy_*` scenario columns. `0` means every network node is treated as a sensor.
+
+`--sensor-placement`
+: How to choose sensor nodes when `--sensor-count` is smaller than `--nodes`. The core generator defaults to `random`; use `even` only as a controlled baseline.
 
 `--leak-count`
 : Number of active leak nodes sampled per inverse-model scenario.
@@ -161,6 +164,13 @@ Generate one core 40-node network with 10 sensors and direct nodal leaks:
 
 ```powershell
 python generate_core_dataset.py --nodes 40 --sensor-count 10 --leak-count 1
+```
+
+The command above uses random sensor placement by default. To force the older
+evenly spaced control layout:
+
+```powershell
+python generate_core_dataset.py --nodes 40 --sensor-count 10 --sensor-placement even --leak-count 1
 ```
 
 Generate one core 40-node network with 10 sensors and two simultaneous nodal leaks:

@@ -42,11 +42,23 @@ from network_generator import DemandProfileGenerator, NetworkExporter, NetworkTo
 from utils.loaders import load_network_from_json  # noqa: E402
 
 
-def choose_sensor_nodes(num_nodes: int, sensor_count: int) -> list[int]:
-    """Use all nodes by default, or choose fixed sensors evenly by node index."""
+def choose_sensor_nodes(
+    num_nodes: int,
+    sensor_count: int,
+    placement: str,
+    rng: np.random.Generator,
+) -> list[int]:
+    """Choose sensor nodes for the generated scenarios."""
     if sensor_count <= 0 or sensor_count >= num_nodes:
         return list(range(num_nodes))
-    return sorted(set(np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()))
+
+    if placement == "even":
+        return sorted(set(np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()))
+
+    if placement == "random":
+        return sorted(rng.choice(np.arange(num_nodes), size=sensor_count, replace=False).astype(int).tolist())
+
+    raise ValueError(f"Unknown sensor placement: {placement}")
 
 
 def generate_leak_vectors(
@@ -134,7 +146,12 @@ def generate_core_dataset(args: argparse.Namespace) -> None:
 
     network_path = network_dir / "network.json"
     network = load_network_from_json(str(network_path))
-    sensor_nodes = choose_sensor_nodes(network.num_nodes, args.sensor_count)
+    sensor_nodes = choose_sensor_nodes(
+        network.num_nodes,
+        args.sensor_count,
+        args.sensor_placement,
+        rng,
+    )
 
     solver = HydraulicSolver(network, tolerance=args.hydraulic_tolerance, relax=args.relax)
     analyzer = SensitivityAnalyzer(solver, epsilon=args.epsilon)
@@ -182,7 +199,7 @@ def generate_core_dataset(args: argparse.Namespace) -> None:
         "num_edges": int(network.num_edges),
         "num_sensors": len(sensor_nodes),
         "sensor_nodes": sensor_nodes,
-        "sensor_selection": "all" if len(sensor_nodes) == network.num_nodes else "evenly_spaced_by_node_index",
+        "sensor_selection": "all" if len(sensor_nodes) == network.num_nodes else args.sensor_placement,
         "leak_model": "direct_nodal_outflow",
         "leak_count": args.leak_count,
         "leak_min": args.leak_min,
@@ -218,6 +235,12 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a bare-bones nodal-leak inverse-modelling dataset")
     parser.add_argument("--nodes", type=int, default=40, help="Total network nodes including source node 0")
     parser.add_argument("--sensor-count", type=int, default=10, help="0 means use all nodes as sensors")
+    parser.add_argument(
+        "--sensor-placement",
+        choices=["random", "even"],
+        default="random",
+        help="How to choose sensor nodes when sensor-count is less than nodes",
+    )
     parser.add_argument("--leak-count", type=int, default=1, help="Active leaking nodes per scenario")
     parser.add_argument("--train-samples", type=int, default=150)
     parser.add_argument("--test-samples", type=int, default=25)
