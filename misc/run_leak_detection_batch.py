@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 import networkx as nx
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FORWARD_MODEL_DIR = ROOT / "forward-model-refined"
 INVERSE_MODEL_DIR = ROOT / "inverse-model"
 
@@ -50,6 +50,7 @@ from metrics import (  # noqa: E402
     compute_risk_curve,
     compute_roc_curve,
 )
+from experiments.full_experiment import ExperimentConfig, run_full_experiment  # noqa: E402
 from solvers import LassoSolver, RidgeSolver  # noqa: E402
 from solvers.lasso import compute_l_curve  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
@@ -588,6 +589,17 @@ def parse_args() -> argparse.Namespace:
 
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", type=str, default=str(ROOT / "results"))
+    parser.add_argument(
+        "--research-pipeline",
+        action="store_true",
+        help="Use run_full_experiment with standardized schema and diagnostics",
+    )
+    parser.add_argument(
+        "--experiment-name-prefix",
+        type=str,
+        default="batch_research",
+        help="Prefix for research experiment folder names",
+    )
 
     return parser.parse_args()
 
@@ -637,6 +649,50 @@ def main():
     sigma_rel = args.sigma_rel if args.sigma_rel is not None else args.noise_level
 
     rows = []
+    if args.research_pipeline:
+        for i, network_path in enumerate(network_files, start=1):
+            print(f"[{i}/{len(network_files)}] Research pipeline: {network_path.name}")
+            try:
+                experiment_name = f"{args.experiment_name_prefix}_{network_path.stem}"
+                cfg = ExperimentConfig(
+                    experiment_name=experiment_name,
+                    network_path=str(network_path),
+                    output_root=str(output_dir),
+                    sensor_count=args.sensor_count,
+                    sensor_strategy=args.sensor_strategy,
+                    train_samples=args.train_samples,
+                    val_samples=max(16, args.train_samples // 2),
+                    test_samples=args.test_samples,
+                    noise_sigma_abs=args.sigma_abs,
+                    noise_sigma_rel=sigma_rel,
+                    sensor_noise_std=args.sensor_noise_std,
+                    min_leaks=1,
+                    max_leaks=args.max_leaks,
+                    min_leak_rate=args.min_leak_rate,
+                    max_leak_rate=args.max_leak_rate,
+                    seed=args.seed + i,
+                )
+                result = run_full_experiment(cfg)
+                rows.append(
+                    {
+                        "network": network_path.stem,
+                        "experiment": experiment_name,
+                        "summary_csv": result["summary_csv"],
+                        "rank": result["topology"]["rank"],
+                        "condition_number": result["topology"]["condition_number"],
+                        "effective_degrees_of_freedom": result["topology"]["effective_degrees_of_freedom"],
+                    }
+                )
+            except Exception as exc:
+                print(f"  Research pipeline failed for {network_path.name}: {exc}")
+
+        summary_df = pd.DataFrame(rows)
+        summary_path = output_dir / "research_pipeline_summary.csv"
+        summary_df.to_csv(summary_path, index=False)
+        print("\nResearch batch run complete.")
+        print(f"Research summary saved: {summary_path}")
+        return
+
     for i, network_path in enumerate(network_files, start=1):
         print(f"[{i}/{len(network_files)}] Running {network_path.name}")
         try:

@@ -146,6 +146,10 @@ results/**/*.log
 results/**/*.png
 results/**/*.svg
 results/**/*.html
+results/archive/
+results/archive/**
+!results/real_life_like_research/
+!results/real_life_like_research/**
 *.log
 
 # Generated data (keep structure, ignore contents)

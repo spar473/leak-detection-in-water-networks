@@ -1,0 +1,23 @@
+Result information
+==================
+Network: network
+Scenario: scenario_titahi_bay_like
+Network path: data/real_life_like/network.json
+Scenario path: data/real_life_like/scenario_titahi_bay_like
+Nodes: 40
+Pipes: 60
+Leak count: 2
+Sensor nodes (10): 0,4,8,13,17,21,26,30,34,39
+Train/test samples: 150/25
+Lambda grid: 1e-08 to 1e+08, n=21
+CV folds: 3
+LASSO lambda: 6.30957e-08
+Ridge lambda: 0.000630957
+A condition number: inf
+
+Files
+-----
+nodes.csv: node_id, demand, x, y, is_sensor
+pipes.csv: pipe_id, source, target, length, diameter, roughness
+sensor_nodes.csv: selected sensor node rows
+result_info.json: machine-readable case metadata

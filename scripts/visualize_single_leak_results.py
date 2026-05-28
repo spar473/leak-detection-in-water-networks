@@ -892,6 +892,64 @@ def rmse(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
 
 
+
+def plot_topology_diagnostics(
+    A: np.ndarray,
+    sensor_nodes: list[int],
+    out_dir: Path,
+    context: str,
+) -> None:
+    """Save topology-aware diagnostics for the current sensitivity matrix."""
+    singular_values = np.linalg.svd(A, compute_uv=False)
+    eps = np.finfo(float).eps
+    rank_tol = max(A.shape) * (singular_values[0] * eps if singular_values.size else eps)
+    rank = int(np.sum(singular_values > rank_tol)) if singular_values.size else 0
+
+    norm_cols = np.linalg.norm(A, axis=0, keepdims=True)
+    norm_cols = np.where(norm_cols > 1e-12, norm_cols, 1.0)
+    corr = (A / norm_cols).T @ (A / norm_cols)
+
+    diagnostics = {
+        "num_sensors": int(A.shape[0]),
+        "num_nodes": int(A.shape[1]),
+        "sensor_nodes": [int(node) for node in sensor_nodes],
+        "rank": rank,
+        "rank_tolerance": float(rank_tol),
+        "condition_number": float(np.linalg.cond(A)),
+        "max_singular_value": float(singular_values[0]) if singular_values.size else 0.0,
+        "min_singular_value": float(singular_values[-1]) if singular_values.size else 0.0,
+    }
+    (out_dir / "topology_diagnostics.json").write_text(json.dumps(diagnostics, indent=2) + "\n", encoding="utf-8")
+    pd.DataFrame({"index": np.arange(1, len(singular_values) + 1), "singular_value": singular_values}).to_csv(
+        out_dir / "topology_singular_values.csv", index=False
+    )
+
+    fig, ax = plt.subplots(figsize=(8.2, 4.6))
+    if singular_values.size:
+        ax.plot(np.arange(1, len(singular_values) + 1), singular_values, "-o", linewidth=2, markersize=4)
+    ax.set_yscale("log")
+    ax.set_xlabel("Singular index")
+    ax.set_ylabel("Singular value")
+    ax.set_title("Singular value decay")
+    ax.grid(True, which="both", alpha=0.3)
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_dir / "topology_singular_values.png", dpi=220)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(7.0, 5.8))
+    image = ax.imshow(corr, cmap="coolwarm", vmin=-1.0, vmax=1.0)
+    cbar = fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
+    cbar.set_label("Column correlation")
+    ax.set_xlabel("Leak node index")
+    ax.set_ylabel("Leak node index")
+    ax.set_title("Sensitivity column correlation")
+    ax.grid(False)
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_dir / "topology_column_correlation.png", dpi=220)
+    plt.close(fig)
+
 def plot_regularization_fit(
     A: np.ndarray,
     y_train: np.ndarray,
@@ -925,6 +983,7 @@ def plot_regularization_fit(
         use_closed_form=True,
     )
 
+    leak_count = infer_leak_count(x_test)
     rows: list[dict[str, float | str]] = []
     predictions_by_solver: dict[str, dict[float, np.ndarray]] = {"lasso": {}, "ridge": {}}
 
@@ -933,14 +992,28 @@ def plot_regularization_fit(
             x_pred = solver.solve_with_lambda(A, y_test, float(lambda_))
             y_fit = x_pred @ A.T
             metrics = LeakLocalizationMetrics.all_metrics(x_test, x_pred, A, y_true=y_test_clean)
+            residual_norm = float(np.mean(np.linalg.norm(y_test - y_fit, axis=1)))
+            if solver_name == "lasso":
+                solution_norm = float(np.mean(np.sum(np.abs(x_pred), axis=1)))
+            else:
+                solution_norm = float(np.mean(np.linalg.norm(x_pred, axis=1)))
+            sparsity_pred = float(np.mean(np.sum(np.abs(x_pred) > 1e-8, axis=1) / x_pred.shape[1]))
+            recall_k = LeakLocalizationMetrics.recall_at_k(x_test, x_pred, k=leak_count)
+            precision_k = LeakLocalizationMetrics.precision_at_k(x_test, x_pred, k=leak_count)
             rows.append(
                 {
                     "solver": solver_name,
                     "lambda": float(lambda_),
                     "fit_rmse_noisy": rmse(y_test, y_fit),
                     "fit_rmse_clean": rmse(y_test_clean, y_fit),
+                    "residual_norm": residual_norm,
+                    "solution_norm": solution_norm,
+                    "sparsity_pred": sparsity_pred,
                     "top_1_accuracy": metric_or_nan(metrics, "top_1_accuracy"),
                     "top_3_accuracy": metric_or_nan(metrics, "top_3_accuracy"),
+                    "top_5_accuracy": metric_or_nan(metrics, "top_5_accuracy"),
+                    f"recall@{leak_count}": float(recall_k),
+                    f"precision@{leak_count}": float(precision_k),
                     "nrmse": metric_or_nan(metrics, "nrmse"),
                 }
             )
@@ -948,6 +1021,8 @@ def plot_regularization_fit(
 
     sweep = pd.DataFrame(rows)
     sweep.to_csv(out_dir / "regularization_fit.csv", index=False)
+    for solver_name, group in sweep.groupby("solver"):
+        group.to_csv(out_dir / f"lambda_sweep_{solver_name}.csv", index=False)
 
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.7))
     for solver_name, group in sweep.groupby("solver"):
@@ -972,6 +1047,96 @@ def plot_regularization_fit(
     add_plot_context(fig, context)
     fig.tight_layout()
     fig.savefig(out_dir / "regularization_fit.png", dpi=220)
+    plt.close(fig)
+
+    fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.4))
+    for solver_name, group in sweep.groupby("solver"):
+        color = SOLVER_COLORS[solver_name]
+        label = solver_name.upper()
+        axes[0, 0].plot(group["lambda"], group["residual_norm"], marker="o", linewidth=1.8, label=label, color=color)
+        axes[0, 1].plot(group["lambda"], group["solution_norm"], marker="o", linewidth=1.8, label=label, color=color)
+        axes[1, 0].plot(group["lambda"], group["sparsity_pred"], marker="o", linewidth=1.8, label=label, color=color)
+        axes[1, 1].plot(group["lambda"], group["top_3_accuracy"], marker="o", linewidth=1.8, label=f"{label} Top-3", color=color)
+        axes[1, 1].plot(
+            group["lambda"],
+            group["top_5_accuracy"],
+            marker="s",
+            linestyle="--",
+            linewidth=1.4,
+            label=f"{label} Top-5",
+            color=color,
+            alpha=0.9,
+        )
+
+    axes[0, 0].set_xscale("log")
+    axes[0, 0].set_yscale("log")
+    axes[0, 0].set_title("Residual norm vs lambda")
+    axes[0, 0].set_xlabel("Lambda")
+    axes[0, 0].set_ylabel("Mean ||y - Ax||2")
+
+    axes[0, 1].set_xscale("log")
+    axes[0, 1].set_yscale("log")
+    axes[0, 1].set_title("Solution norm vs lambda")
+    axes[0, 1].set_xlabel("Lambda")
+    axes[0, 1].set_ylabel("Mean solution norm")
+
+    axes[1, 0].set_xscale("log")
+    axes[1, 0].set_ylim(0, 1)
+    axes[1, 0].set_title("Predicted sparsity vs lambda")
+    axes[1, 0].set_xlabel("Lambda")
+    axes[1, 0].set_ylabel("Non-zero fraction")
+
+    axes[1, 1].set_xscale("log")
+    axes[1, 1].set_ylim(0, 1)
+    axes[1, 1].set_title("Localization (Top-k) vs lambda")
+    axes[1, 1].set_xlabel("Lambda")
+    axes[1, 1].set_ylabel("Accuracy")
+
+    for ax in axes.ravel():
+        ax.legend(fontsize=8)
+        ax.grid(True, alpha=0.3)
+
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_dir / "regularization_diagnostics.png", dpi=220)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8.6, 5.4))
+    for solver_name, group in sweep.groupby("solver"):
+        color = SOLVER_COLORS[solver_name]
+        label = solver_name.upper()
+        ax.plot(group["solution_norm"], group["residual_norm"], "-o", linewidth=2, markersize=4, color=color, label=label)
+        best_idx = int(group["fit_rmse_noisy"].idxmin())
+        best_row = sweep.loc[best_idx]
+        ax.scatter(
+            [float(best_row["solution_norm"])],
+            [float(best_row["residual_norm"])],
+            s=80,
+            marker="*",
+            color=color,
+            edgecolors="black",
+            linewidths=0.6,
+            zorder=5,
+        )
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    positive_solution = sweep["solution_norm"][sweep["solution_norm"] > 0]
+    positive_residual = sweep["residual_norm"][sweep["residual_norm"] > 0]
+    if not positive_solution.empty and not positive_residual.empty:
+        x_min = float(positive_solution.min())
+        x_max = float(positive_solution.max())
+        y_min = float(positive_residual.min())
+        y_max = float(positive_residual.max())
+        ax.set_xlim(x_min * 0.82, x_max * 1.18)
+        ax.set_ylim(y_min * 0.82, y_max * 1.18)
+    ax.set_xlabel("Solution norm")
+    ax.set_ylabel("Residual norm")
+    ax.set_title("L-curve by model")
+    ax.legend()
+    ax.grid(True, which="both", alpha=0.3)
+    add_plot_context(fig, context)
+    fig.tight_layout()
+    fig.savefig(out_dir / "regularization_lcurve.png", dpi=220)
     plt.close(fig)
 
     sample_idx = max(0, min(args.example_sample, y_test.shape[0] - 1))
@@ -1001,6 +1166,8 @@ def plot_regularization_fit(
     fig.tight_layout()
     fig.savefig(out_dir / "regularization_sample_fit.png", dpi=220)
     plt.close(fig)
+
+    return sweep
 
 
 def plot_refinement_comparison(
@@ -1260,6 +1427,7 @@ def run_case(
         f"Sensitivity matrix ({case_label}, {sensor_label})",
         plot_context,
     )
+    plot_topology_diagnostics(A, sensor_nodes, out_dir, plot_context)
     plot_metrics_comparison(metrics_lasso, metrics_ridge, out_dir / "metrics_comparison.png", plot_context)
     refined_lasso = refined_predictions.get(refined_prediction_name("lasso", args.candidate_refine_k, args.candidate_refine_leaks), x_lasso)
     refined_ridge = refined_predictions.get(refined_prediction_name("ridge", args.candidate_refine_k, args.candidate_refine_leaks), x_ridge)
@@ -1470,9 +1638,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--train-samples", type=int, default=150)
     parser.add_argument("--test-samples", type=int, default=25)
     parser.add_argument("--cv-folds", type=int, default=3)
-    parser.add_argument("--n-lambdas", type=int, default=10)
-    parser.add_argument("--lambda-min", type=float, default=1e-4)
-    parser.add_argument("--lambda-max", type=float, default=1e-1)
+    parser.add_argument("--n-lambdas", type=int, default=21)
+    parser.add_argument("--lambda-min", type=float, default=1e-8)
+    parser.add_argument("--lambda-max", type=float, default=1e8)
     parser.add_argument("--example-sample", type=int, default=0, help="Test sample index used in example fit plots")
     parser.add_argument("--epsilon", type=float, default=1e-4)
     parser.add_argument(

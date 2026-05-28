@@ -9,6 +9,7 @@ Phase 2: Sparse inverse problem solvers
 
 from .base import InverseSolver
 from .lasso import LassoSolver
+from .ols import OlsSolver
 from .ridge import RidgeSolver
 
-__all__ = ["InverseSolver", "LassoSolver", "RidgeSolver"]
+__all__ = ["InverseSolver", "LassoSolver", "RidgeSolver", "OlsSolver"]
