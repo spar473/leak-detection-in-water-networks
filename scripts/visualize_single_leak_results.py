@@ -1638,9 +1638,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--train-samples", type=int, default=150)
     parser.add_argument("--test-samples", type=int, default=25)
     parser.add_argument("--cv-folds", type=int, default=3)
-    parser.add_argument("--n-lambdas", type=int, default=21)
-    parser.add_argument("--lambda-min", type=float, default=1e-8)
-    parser.add_argument("--lambda-max", type=float, default=1e8)
+    parser.add_argument("--n-lambdas", type=int, default=31)
+    parser.add_argument("--lambda-min", type=float, default=1e-12)
+    parser.add_argument("--lambda-max", type=float, default=1e12)
     parser.add_argument("--example-sample", type=int, default=0, help="Test sample index used in example fit plots")
     parser.add_argument("--epsilon", type=float, default=1e-4)
     parser.add_argument(
@@ -1657,13 +1657,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--candidate-refine-k",
         type=int,
-        default=0,
+        default=10,
         help="If >0, add refined LASSO/Ridge metrics by testing top-k candidate nodes against A.",
     )
     parser.add_argument(
         "--candidate-refine-leaks",
         type=int,
-        default=1,
+        default=2,
         help="Number of leak nodes selected during candidate refinement.",
     )
     parser.add_argument(

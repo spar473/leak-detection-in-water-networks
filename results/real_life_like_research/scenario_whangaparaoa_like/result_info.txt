@@ -9,7 +9,7 @@ Pipes: 60
 Leak count: 2
 Sensor nodes (10): 2,4,13,17,19,25,35,36,38,39
 Train/test samples: 150/25
-Lambda grid: 1e-08 to 1e+08, n=21
+Lambda grid: 1e-12 to 1e+12, n=31
 CV folds: 3
 LASSO lambda: 3.98107e-07
 Ridge lambda: 1
