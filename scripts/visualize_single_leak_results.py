@@ -49,6 +49,12 @@ from utils.loaders import load_network_from_json  # noqa: E402
 SOLVER_COLORS = {"lasso": "#2E86AB", "ridge": "#F18F01"}
 
 
+def progress_log(args: argparse.Namespace, message: str) -> None:
+    if getattr(args, "quiet_progress", False):
+        return
+    print(f"[progress] {message}", flush=True)
+
+
 def metric_or_nan(metrics: dict[str, float], key: str) -> float:
     value = metrics.get(key)
     if value is None:
@@ -1314,12 +1320,15 @@ def run_case(
     args: argparse.Namespace,
     rng: np.random.Generator,
 ) -> CaseResult:
+    progress_log(args, f"Loading network: {network_path.name}")
     network = load_network_from_json(str(network_path))
     solver = HydraulicSolver(network, tolerance=1e-3, relax=0.4)
+    progress_log(args, "Running baseline hydraulic solve")
     baseline = solver.solve(network.demands, leaks=None)
     if not baseline["converged"]:
         raise RuntimeError(f"Baseline hydraulic solve did not converge for {network_path.name}")
 
+    progress_log(args, f"Loading scenario splits: {scenario_dir.name}")
     scenario_metadata = load_scenario_metadata(scenario_dir)
     train_df = load_split(scenario_dir / "train.csv")
     test_df = load_split(scenario_dir / "test.csv")
@@ -1349,6 +1358,7 @@ def run_case(
     y_test = select_sensor_columns_by_ids(y_test_all, train_head_nodes, sensor_nodes)
     y_test_clean = select_sensor_columns_by_ids(y_test_clean_all, train_head_nodes, sensor_nodes)
 
+    progress_log(args, "Building/reading sensitivity matrix")
     A = load_or_compute_case_sensitivity(
         scenario_dir,
         network,
@@ -1366,6 +1376,7 @@ def run_case(
         method=args.sensor_preprocess,
     )
 
+    progress_log(args, "Fitting LASSO and Ridge models")
     lasso, ridge, x_lasso, x_ridge = fit_and_predict(A, y_train, y_test, args)
 
     metrics_lasso = LeakLocalizationMetrics.all_metrics(x_test, x_lasso, A, y_true=y_test_clean)
@@ -1376,6 +1387,7 @@ def run_case(
         add_multi_leak_metrics(metrics_lasso, x_test, x_lasso, leak_count)
         add_multi_leak_metrics(metrics_ridge, x_test, x_ridge, leak_count)
 
+    progress_log(args, "Running candidate refinement")
     refined_metrics: dict[str, dict[str, float]] = {}
     refined_predictions, candidate_trials = refine_prediction_dict(
         A,
@@ -1393,6 +1405,7 @@ def run_case(
             add_multi_leak_metrics(metrics, x_test, refined_x, leak_count)
         refined_metrics[refined_name] = metrics
 
+    progress_log(args, f"Rendering plots and tables to {out_dir}")
     out_dir.mkdir(parents=True, exist_ok=True)
     case_info = CaseInfo(
         network_name=network_path.stem,
@@ -1523,6 +1536,7 @@ def run_case(
     if candidate_trials:
         pd.DataFrame(candidate_trials_to_rows(candidate_trials)).to_csv(out_dir / "candidate_refinement.csv", index=False)
     write_case_information(out_dir, network_path, scenario_dir, network, sensor_nodes, case_info, baseline, row)
+    progress_log(args, "Case complete")
     return CaseResult(row=row, lasso_confusion=lasso_cm, ridge_confusion=ridge_cm)
 
 
@@ -1670,6 +1684,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--allow-negative-refinement",
         action="store_true",
         help="Allow negative rates in candidate-refinement least-squares fits.",
+    )
+    parser.add_argument(
+        "--quiet-progress",
+        action="store_true",
+        help="Suppress stage-by-stage progress messages.",
     )
     parser.add_argument("--seed", type=int, default=20260521, help="Random seed for reproducible sensor selection")
     return parser

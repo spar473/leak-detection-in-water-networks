@@ -1,0 +1,37 @@
+{
+  "generator": "data/real_life_like/generate_scenario_from_real.py",
+  "measurement_type": "residual",
+  "measurement_equation": "head_noisy ~= A @ leak + noise",
+  "num_nodes": 60,
+  "num_sensors": 15,
+  "sensor_nodes": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    30,
+    34,
+    38,
+    42,
+    46,
+    50,
+    54,
+    59
+  ],
+  "sensor_selection": "even",
+  "excluded_nodes": [
+    0
+  ],
+  "leak_model": "pipe_events_mapped_to_target_nodes",
+  "leak_count": 2,
+  "noise_scale": 0.001,
+  "epsilon": 1e-05,
+  "train_samples": 150,
+  "test_samples": 25,
+  "seed": 20260604,
+  "real_folder": "data/real_life_like/titahi_bay_n60_base",
+  "network_path": "data/real_life_like/titahi_bay_n60_base/network.json"
+}

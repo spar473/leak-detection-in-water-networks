@@ -81,14 +81,19 @@ def choose_sensor_nodes(
     sensor_count: int,
     placement: str,
     rng: np.random.Generator,
+    exclude_nodes: set[int] | None = None,
 ) -> list[int]:
     """Choose all, evenly spaced, or random sensor nodes."""
-    if sensor_count <= 0 or sensor_count >= num_nodes:
-        return list(range(num_nodes))
+    candidates = [node for node in range(num_nodes) if not exclude_nodes or node not in exclude_nodes]
+    if not candidates:
+        raise ValueError("No candidate sensor nodes are available")
+    if sensor_count <= 0 or sensor_count >= len(candidates):
+        return candidates
     if placement == "even":
-        return sorted(set(np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()))
+        idxs = np.linspace(0, len(candidates) - 1, sensor_count, dtype=int).tolist()
+        return sorted({candidates[idx] for idx in idxs})
     if placement == "random":
-        return sorted(rng.choice(np.arange(num_nodes), size=sensor_count, replace=False).astype(int).tolist())
+        return sorted(rng.choice(np.asarray(candidates), size=sensor_count, replace=False).astype(int).tolist())
     raise ValueError(f"Unknown sensor placement: {placement}")
 
 
@@ -140,6 +145,11 @@ def main():
     parser.add_argument("--sensor-count", type=int, default=10, help="0 means use all nodes as sensors")
     parser.add_argument("--sensor-placement", choices=["random", "even"], default="random")
     parser.add_argument(
+        "--exclude-source",
+        action="store_true",
+        help="Exclude fixed source node 0 from sensor placement and leak candidates.",
+    )
+    parser.add_argument(
         "--measurement-type",
         choices=["residual", "absolute"],
         default="residual",
@@ -166,7 +176,14 @@ def main():
     analyzer = SensitivityAnalyzer(solver, epsilon=args.epsilon)
 
     num_nodes = int(network.num_nodes)
-    sensor_nodes = choose_sensor_nodes(num_nodes, args.sensor_count, args.sensor_placement, rng)
+    excluded_nodes = {0} if args.exclude_source else set()
+    sensor_nodes = choose_sensor_nodes(
+        num_nodes,
+        args.sensor_count,
+        args.sensor_placement,
+        rng,
+        exclude_nodes=excluded_nodes,
+    )
 
     if args.out_dir:
         out_dir = Path(args.out_dir)
@@ -201,6 +218,8 @@ def main():
         pid = str(r.get("pipe_id"))
         node = pipe_to_target.get(pid)
         if node is None:
+            continue
+        if int(node) in excluded_nodes:
             continue
         candidate_nodes.append(int(node))
         # leak_events.csv stores rates in L/s (liters per second).
@@ -264,6 +283,7 @@ def main():
         "num_sensors": len(sensor_nodes),
         "sensor_nodes": sensor_nodes,
         "sensor_selection": "all" if len(sensor_nodes) == num_nodes else args.sensor_placement,
+        "excluded_nodes": sorted(excluded_nodes),
         "leak_model": "pipe_events_mapped_to_target_nodes",
         "leak_count": args.leak_count,
         "noise_scale": args.noise_scale,

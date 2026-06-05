@@ -8,11 +8,18 @@ from pathlib import Path
 from typing import Any, Dict, List
 import shutil
 
-import networkx as nx
 import numpy as np
 import pandas as pd
 
-from analysis import LambdaSweepRunner, ModelEvaluator, TopologyDiagnostics, generate_leak_matrix
+from analysis import (
+    LambdaSweepRunner,
+    ModelEvaluator,
+    TopologyDiagnostics,
+    choose_sensor_nodes,
+    generate_leak_matrix,
+    make_measurements,
+    network_graph,
+)
 from analysis.model_evaluator import ModelSpec
 from core.sensitivity import SensitivityAnalyzer
 from core.solver import HydraulicSolver
@@ -58,56 +65,6 @@ class ExperimentConfig:
             self.lambda_grid = np.logspace(-6, 2, 41).tolist()
 
 
-def _network_graph(network) -> nx.Graph:
-    graph = nx.Graph()
-    graph.add_nodes_from(range(network.num_nodes))
-    node_map = {int(node_id): idx for idx, node_id in enumerate(network.nodes)}
-    for src, tgt in network.edges:
-        graph.add_edge(node_map[int(src)], node_map[int(tgt)])
-    return graph
-
-
-def choose_sensor_nodes(network, sensor_count: int, strategy: str, seed: int) -> List[int]:
-    if sensor_count <= 0 or sensor_count >= network.num_nodes:
-        return list(range(network.num_nodes))
-
-    rng = np.random.RandomState(seed)
-    graph = _network_graph(network)
-
-    if strategy == "random":
-        return sorted(rng.choice(network.num_nodes, size=sensor_count, replace=False).tolist())
-    if strategy == "high-degree":
-        return sorted([node for node, _ in sorted(graph.degree, key=lambda item: item[1], reverse=True)[:sensor_count]])
-    if strategy == "centrality":
-        centrality = nx.betweenness_centrality(graph, normalized=True)
-        return sorted([node for node, _ in sorted(centrality.items(), key=lambda item: item[1], reverse=True)[:sensor_count]])
-    if strategy == "clustered":
-        degree_sorted = sorted(graph.degree, key=lambda item: item[1], reverse=True)
-        seed_node = degree_sorted[0][0] if degree_sorted else 0
-        distances = nx.single_source_shortest_path_length(graph, seed_node)
-        return sorted([node for node, _ in sorted(distances.items(), key=lambda item: item[1])[:sensor_count]])
-
-    raise ValueError(f"Unknown sensor strategy: {strategy}")
-
-
-def make_measurements(
-    x_true: np.ndarray,
-    A: np.ndarray,
-    sigma_abs: float,
-    sigma_rel: float,
-    sensor_noise_std: float,
-    rng: np.random.RandomState,
-) -> tuple[np.ndarray, np.ndarray]:
-    y_clean = x_true @ A.T
-    sensor_scales = np.ones(y_clean.shape[1])
-    if sensor_noise_std > 0.0:
-        sensor_scales = rng.normal(1.0, sensor_noise_std, size=y_clean.shape[1])
-        sensor_scales = np.clip(sensor_scales, 0.0, None)
-    noise_scale = (sigma_abs + sigma_rel * np.abs(y_clean)) * sensor_scales
-    y_noisy = y_clean + rng.normal(0.0, noise_scale, size=y_clean.shape)
-    return y_noisy, y_clean
-
-
 def _build_schema_dirs(root: Path, experiment_name: str, models: List[str]) -> Dict[str, Path]:
     base = root / experiment_name
     dirs = {
@@ -142,7 +99,7 @@ def run_full_experiment(config: ExperimentConfig | Dict[str, Any]) -> Dict[str, 
     analyzer = SensitivityAnalyzer(hydraulic_solver, epsilon=1e-4)
     A = analyzer.compute_A(network.demands, sensor_nodes=sensor_nodes)["A"]
 
-    graph = _network_graph(network)
+    graph = network_graph(network)
 
     x_train = generate_leak_matrix(
         num_samples=cfg.train_samples,

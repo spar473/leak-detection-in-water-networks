@@ -1,0 +1,28 @@
+{
+  "network": "network",
+  "scenario": "scenario_titahi_bay_like_n60_2leaks",
+  "network_path": "/Users/kevinnn.park/Documents/P4P/data/real_life_like/titahi_bay_n60_base/network.json",
+  "scenario_path": "/Users/kevinnn.park/Documents/P4P/data/real_life_like/scenario_titahi_bay_like_n60_2leaks",
+  "nodes": 60,
+  "pipes": 92,
+  "leak_count": 2,
+  "sensor_nodes": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    30,
+    34,
+    38,
+    42,
+    46,
+    50,
+    54,
+    59
+  ],
+  "train_test_samples": "150/25",
+  "A_condition_number": 29090.208865277833
+}

@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
 import matplotlib
 
@@ -44,6 +44,7 @@ from network_generator import (  # noqa: E402
 )
 from core.sensitivity import SensitivityAnalyzer  # noqa: E402
 from core.solver import HydraulicSolver  # noqa: E402
+from analysis import choose_sensor_nodes, make_measurements  # noqa: E402
 from metrics import (  # noqa: E402
     LeakLocalizationMetrics,
     compute_precision_recall_curve,
@@ -63,53 +64,6 @@ def ensure_connected(network) -> None:
     graph.add_edges_from(network.edges.tolist())
     if not nx.is_connected(graph):
         raise ValueError("Network is disconnected; skipping invalid fixture.")
-
-
-def _network_graph(network) -> nx.Graph:
-    """Build a NetworkX graph in index space."""
-    graph = nx.Graph()
-    node_indices = list(range(network.num_nodes))
-    graph.add_nodes_from(node_indices)
-    node_map = {int(node_id): idx for idx, node_id in enumerate(network.nodes)}
-    for src, tgt in network.edges:
-        graph.add_edge(node_map[int(src)], node_map[int(tgt)])
-    return graph
-
-
-def choose_sensor_nodes(
-    network,
-    sensor_count: int | None,
-    strategy: str,
-    seed: int,
-) -> List[int]:
-    """Pick sensor nodes using a selection strategy."""
-    num_nodes = network.num_nodes
-    if sensor_count is None or sensor_count >= num_nodes:
-        return list(range(num_nodes))
-
-    rng = np.random.RandomState(seed)
-    graph = _network_graph(network)
-
-    if strategy == "random":
-        return sorted(rng.choice(num_nodes, size=sensor_count, replace=False).tolist())
-
-    if strategy == "high-degree":
-        degree_sorted = sorted(graph.degree, key=lambda item: item[1], reverse=True)
-        return sorted([node for node, _ in degree_sorted[:sensor_count]])
-
-    if strategy == "centrality":
-        centrality = nx.betweenness_centrality(graph, normalized=True)
-        nodes_sorted = sorted(centrality.items(), key=lambda item: item[1], reverse=True)
-        return sorted([node for node, _ in nodes_sorted[:sensor_count]])
-
-    if strategy == "clustered":
-        degree_sorted = sorted(graph.degree, key=lambda item: item[1], reverse=True)
-        seed_node = degree_sorted[0][0] if degree_sorted else 0
-        distances = nx.single_source_shortest_path_length(graph, seed_node)
-        nodes_sorted = sorted(distances.items(), key=lambda item: item[1])
-        return sorted([node for node, _ in nodes_sorted[:sensor_count]])
-
-    raise ValueError(f"Unknown sensor strategy: {strategy}")
 
 
 def generate_networks(
@@ -210,27 +164,6 @@ def build_synthetic_leaks(
         x[i, leak_nodes] = leak_rates
 
     return x
-
-
-def make_measurements(
-    x_true: np.ndarray,
-    A: np.ndarray,
-    sigma_abs: float,
-    sigma_rel: float,
-    sensor_noise_std: float,
-    rng: np.random.RandomState,
-) -> Tuple[np.ndarray, np.ndarray]:
-    """Compute y = A x + noise and return both noisy and clean measurements."""
-    y_clean = x_true @ A.T
-    sensor_scales = np.ones(y_clean.shape[1])
-    if sensor_noise_std > 0.0:
-        sensor_scales = rng.normal(1.0, sensor_noise_std, size=y_clean.shape[1])
-        sensor_scales = np.clip(sensor_scales, 0.0, None)
-
-    noise_scale = (sigma_abs + sigma_rel * np.abs(y_clean)) * sensor_scales
-    noise = rng.normal(0.0, noise_scale, size=y_clean.shape)
-    y_noisy = y_clean + noise
-    return y_noisy, y_clean
 
 
 def plot_sensitivity_heatmap(A: np.ndarray, out_file: Path, title: str):
