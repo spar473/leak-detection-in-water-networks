@@ -146,6 +146,16 @@ results/**/*.log
 results/**/*.png
 results/**/*.svg
 results/**/*.html
+results/archive/
+results/archive/**
+!results/real_life_like_research/
+!results/real_life_like_research/**
+results/**/_tmp*/
+results/**/_tmp*/**
+**/archive/
+**/archive/**
+**/*archive*/
+**/*archive*/**
 *.log
 
 # Generated data (keep structure, ignore contents)
@@ -155,7 +165,11 @@ data/networks_generated_batch/
 # Temporary files
 *.tmp
 *.temp
+*.bak
 .tmp/
+tmp/
+temp/
+_tmp*/
 .tmp_single_network_run/
 
 # OS files

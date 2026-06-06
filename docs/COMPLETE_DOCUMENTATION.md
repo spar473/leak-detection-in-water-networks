@@ -39,6 +39,7 @@ Key strengths:
 - Physically meaningful model structure: leaks are represented as extra nodal demand, and pressure changes are derived from hydraulic solves.
 - Robust baseline comparison between sparse LASSO and smooth Ridge inverse models.
 - Scriptable workflows for single-network runs, batch leak detection, scenario generation, and accuracy sweeps.
+- Recent additions include direct nodal-leak dataset generation, sensor-space demeaning, candidate refinement, validation-based lambda selection, and sensor-count sweep automation.
 
 ---
 
@@ -208,6 +209,31 @@ Regularization parameter selection:
 - Cross-validation is row-wise over sensor equations.
 - The best lambda is stored as `lambda_`.
 
+### 3.7 Recent Workflow Updates
+
+The newer core modelling workflow adds a controlled direct-nodal dataset path and stronger inverse-model selection logic.
+
+Direct nodal dataset generation:
+
+- `generate_core_dataset.py` builds a network, computes a generation-time sensitivity matrix, samples sparse direct leak vectors, and writes train/test CSVs.
+- Leaks are direct nodal outflows rather than pipe events mapped back onto nodes.
+- The measurement relation is recorded as pressure residuals with `head_noisy ~= A @ leak + noise`.
+- The generated sensitivity matrix is saved as `sensitivity_A.npy` and `sensitivity_A.csv` alongside `metadata.json` and `baseline_heads.csv`.
+
+Sensor-space preprocessing and refinement:
+
+- `inverse-model/refinement.py` provides `preprocess_sensor_space(..., method="demean")`, `refine_prediction_dict(...)`, and CSV-friendly candidate trial summaries.
+- Demeaning removes the common pressure-drop mode by centering each sensor sample and each sensitivity column.
+- Candidate refinement treats LASSO, Ridge, or Elastic Net as candidate generators, then re-tests the top-ranked nodes with direct forward-model consistency checks.
+- Single-leak refinement uses a scalar least-squares estimate; multi-leak refinement uses a small active-set NNLS search when non-negative refinement is enabled.
+
+Validation-based selection and sweeps:
+
+- `compare_lasso_ridge_classification.py` selects lambda and threshold values using validation classification metrics rather than reconstruction error alone.
+- Supported selection metrics are `f1`, `expected_cost`, `recall`, `precision`, `top1`, and `top3`.
+- `run_sensor_count_sweep.py` regenerates controlled datasets for multiple sensor counts and aggregates top-1, top-3, NRMSE, selected lambda, and refinement settings.
+- `scripts/visualize_single_leak_results.py` can use the same preprocessing and candidate-refinement path for single-scenario inspection.
+
 ---
 
 ## 4. System Architecture
@@ -237,9 +263,14 @@ Inverse modeling layer
 Experiment and orchestration layer
   run_forward_model.py
   run_leak_detection_batch.py
+  generate_core_dataset.py
+  compare_lasso_ridge_classification.py
+  run_sensor_count_sweep.py
+  scripts/visualize_single_leak_results.py
   inverse-model/experiments/
   forward-model-refined/tests/
   inverse-model/tests/
+  inverse-model/refinement.py
 ```
 
 Data flow:
@@ -254,6 +285,8 @@ NetworkTopologyGenerator
   -> make_measurements / DataManager.get_measurements
   -> LassoSolver.fit / RidgeSolver.fit
   -> LassoSolver.solve / RidgeSolver.solve
+  -> preprocess_sensor_space / refine_prediction_dict
+  -> validation-based lambda / threshold selection
   -> LeakLocalizationMetrics.all_metrics
   -> plots and summary CSVs
 ```
@@ -549,6 +582,50 @@ python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-no
 
 - `generate_scenarios(network_path, output_dir, n_scenarios=200, n_train=150, n_val=25, n_test=25, ...) -> dict`
   - Loads a network, samples leaks, solves hydraulics, measures noisy heads, and writes CSV splits.
+
+### `generate_core_dataset.py` - Controlled Nodal Dataset Generation
+
+**Responsibility**: Builds a direct nodal-leak dataset with generation-time sensitivity caching.
+
+**Key Functions**:
+
+- `generate_core_dataset(args: argparse.Namespace) -> None`
+  - Creates a synthetic network, computes `A`, samples sparse direct nodal leaks, and writes train/test scenario CSVs plus metadata and cached sensitivity matrices.
+
+### `inverse-model/refinement.py` - Sensor Preprocessing and Candidate Refinement
+
+**Responsibility**: Preprocesses sensor space and refines candidate leak predictions by direct residual checks.
+
+**Key Classes/Functions**:
+
+- `preprocess_sensor_space(A, *sensor_arrays, method="none") -> tuple[np.ndarray, ...]`
+  - Returns the original arrays unchanged for `none`, or demeans `A` across sensors and each measurement matrix across samples for `demean`.
+- `refine_candidates(A, y, x_pred, k, leak_count=1, non_negative=True, source_model="model") -> tuple[np.ndarray, list[CandidateTrial]]`
+  - Re-tests the top-k predicted nodes and keeps the candidate set with the smallest residual norm.
+- `refine_prediction_dict(A, y, predictions, k, leak_count=1, non_negative=True) -> tuple[dict[str, np.ndarray], list[CandidateTrial]]`
+  - Applies candidate refinement to every model in a prediction dictionary.
+- `candidate_trials_to_rows(trials) -> list[dict[str, object]]`
+  - Converts refinement diagnostics into CSV rows.
+
+### `compare_lasso_ridge_classification.py` - Validation-Based Model Comparison
+
+**Responsibility**: Compares inverse models using leak-localization classification metrics instead of reconstruction-only tuning.
+
+**Key Functions**:
+
+- `run(args: argparse.Namespace) -> None`
+  - Loads train/test CSVs, optionally reuses `sensitivity_A.npy`, applies sensor preprocessing, selects lambda/threshold values from validation metrics, optionally refines predictions, and writes summary CSVs.
+- `predict_with_validation(A, x_validation, y_validation, y_test, args) -> tuple[dict[str, np.ndarray], dict[str, dict], pd.DataFrame]`
+  - Tunes LASSO, Ridge, and optional Elastic Net by classification metrics.
+
+### `run_sensor_count_sweep.py` - Sensor Sweep Orchestration
+
+**Responsibility**: Repeats the controlled dataset and comparison workflow across multiple sensor counts.
+
+**Key Functions**:
+
+- `run_sweep(args: argparse.Namespace) -> None`
+  - Regenerates datasets for each sensor count, runs the classification comparison, and writes a combined summary CSV.
 
 ### `inverse-model/solvers/base.py` - Inverse Solver Interface
 
@@ -914,6 +991,27 @@ Step 4: Write summary CSV.
 Step 5: Save overall top-1 and NRMSE plots.
 ```
 
+### 7.9 Controlled Classification Workflow
+
+```text
+Input: core nodal dataset, validation metric, preprocessing choice, refinement settings
+
+Step 1: Load train/test scenario CSVs and sensor metadata.
+Step 2: Reuse saved sensitivity_A.npy if the shape matches the sensor layout.
+Step 3: Apply optional sensor-space preprocessing.
+Step 4: Split training rows into validation and fitting subsets.
+Step 5: Tune lambda and threshold values with classification metrics.
+Step 6: Predict the test scenarios with LASSO, Ridge, and optional Elastic Net.
+Step 7: Optionally refine top-k candidates by forward-model residual checks.
+Step 8: Write lambda_selection.csv, classification_thresholds.csv, reconstruction_summary.csv, node_predictions.csv, and optional candidate_refinement.csv.
+```
+
+Why it works:
+
+- The validation objective is aligned with localization quality rather than only pressure reconstruction.
+- Demeaning suppresses the common-mode pressure drop that can dominate correlated sensitivity columns.
+- Candidate refinement resolves ties and near-ties by checking which candidate set best fits the forward model.
+
 ---
 
 ## 8. Implementation Details
@@ -965,6 +1063,7 @@ Scaling considerations:
 - Repository-relative path helper to avoid absolute-path coupling.
 - Deterministic experiments through `numpy.random.RandomState`.
 - Cache-on-demand for sensitivity matrices via `DataManager`.
+- Validation-driven tuning and candidate refinement remain layered on top of the same `A`/measurement contract.
 
 ### 8.5 Non-Negativity Handling
 
@@ -1041,6 +1140,18 @@ This reflects the physical assumption that leaks are extra outflow. It is not a 
 - Writes `summary.csv`.
 - Plots selected LASSO and Ridge metrics.
 
+`compare_lasso_ridge_classification.py`
+
+- Loads the controlled nodal dataset and selects lambda and threshold values from classification metrics.
+- Optionally applies sensor-space demeaning and candidate refinement.
+- Writes validation scores, classification thresholds, reconstruction summaries, and prediction tables.
+
+`run_sensor_count_sweep.py`
+
+- Regenerates controlled datasets across sensor counts.
+- Reuses the comparison harness for each case.
+- Aggregates top-1, top-3, NRMSE, and selected hyperparameters into one CSV.
+
 ### 9.4 Expected Validation Signals
 
 Healthy runs should show:
@@ -1087,6 +1198,8 @@ Healthy runs should show:
 - Some outputs are plots and CSVs without a formal result schema version.
 - There is no package installation metadata or test runner configuration.
 - The notebook is exploratory and not part of automated validation.
+- The controlled nodal dataset path now stores `sensitivity_A.npy` and `metadata.json` so the comparison harness can reuse the generation-time linearization.
+- The validation-based comparison path still depends on the linearized `A @ x` model, so large leaks can reduce refinement quality.
 
 ### 10.5 Code Quality / Production Readiness
 
@@ -1173,7 +1286,68 @@ data/synthetic/network_n10/val.csv
 data/synthetic/network_n10/test.csv
 ```
 
-### 11.5 Run End-to-End Leak Detection
+### 11.5 Generate Controlled Nodal Datasets
+
+```bash
+python generate_core_dataset.py \
+  --nodes 40 \
+  --sensor-count 10 \
+  --sensor-placement random \
+  --leak-count 1 \
+  --train-samples 150 \
+  --test-samples 25
+```
+
+Outputs:
+
+```text
+data/core_nodal/network/network.json
+data/core_nodal/scenario/train.csv
+data/core_nodal/scenario/test.csv
+data/core_nodal/scenario/sensitivity_A.npy
+data/core_nodal/scenario/metadata.json
+```
+
+### 11.6 Run Validation-Based Comparison
+
+```bash
+python compare_lasso_ridge_classification.py \
+  --network data/core_nodal/network/network.json \
+  --scenario-dir data/core_nodal/scenario \
+  --output-dir results/core_nodal_lasso_ridge \
+  --lambda-selection-metric f1 \
+  --sensor-preprocess demean \
+  --candidate-refine-k 3 \
+  --candidate-refine-leaks 1
+```
+
+Outputs:
+
+```text
+results/core_nodal_lasso_ridge/lambda_selection.csv
+results/core_nodal_lasso_ridge/classification_thresholds.csv
+results/core_nodal_lasso_ridge/reconstruction_summary.csv
+results/core_nodal_lasso_ridge/node_predictions.csv
+results/core_nodal_lasso_ridge/classification_metadata.json
+```
+
+### 11.7 Run Sensor Count Sweeps
+
+```bash
+python run_sensor_count_sweep.py \
+  --sensor-counts 5,10,15,20,40 \
+  --sensor-preprocess demean \
+  --candidate-refine-k 3 \
+  --candidate-refine-leaks 1
+```
+
+Outputs:
+
+```text
+results/sensor_count_sweep/sensor_count_sweep_summary.csv
+```
+
+### 11.8 Run End-to-End Leak Detection
 
 ```bash
 python run_leak_detection_batch.py \
@@ -1196,7 +1370,7 @@ results/leak_detection_run/<network>/metrics_comparison.png
 results/leak_detection_run/<network>/example_reconstruction.png
 ```
 
-### 11.6 Run Baseline Comparison
+### 11.9 Run Baseline Comparison
 
 ```bash
 python inverse-model/experiments/exp_baseline_comparison.py
@@ -1208,7 +1382,7 @@ Single network:
 python inverse-model/experiments/exp_baseline_comparison.py --network data/networks_generated/network_n10_e10_42.json
 ```
 
-### 11.7 Run Accuracy Sweep
+### 11.10 Run Accuracy Sweep
 
 ```bash
 python inverse-model/experiments/exp_accuracy_sweep.py \
@@ -1218,7 +1392,20 @@ python inverse-model/experiments/exp_accuracy_sweep.py \
   --output-dir results/accuracy_sweep
 ```
 
-### 11.8 Run Validation Scripts
+### 11.11 Run Single-Scenario Visualization
+
+```bash
+python scripts/visualize_single_leak_results.py \
+  --network data/core_nodal/network/network.json \
+  --scenario-dir data/core_nodal/scenario \
+  --sensor-preprocess demean \
+  --candidate-refine-k 3 \
+  --candidate-refine-leaks 1
+```
+
+This script uses the same preprocessing and candidate-refinement helpers as the validation-based comparison path and writes the same candidate-refinement diagnostics when enabled.
+
+### 11.12 Run Validation Scripts
 
 Forward final validation:
 
@@ -1533,6 +1720,36 @@ Outputs:
 
 - Predicted leak vector(s).
 
+### `preprocess_sensor_space(A, *sensor_arrays, method="none") -> tuple[np.ndarray, ...]`
+
+Description: Apply an optional shared sensor-space transform before inverse fitting.
+
+Inputs:
+
+- `A`: sensitivity matrix.
+- `sensor_arrays`: measurement matrices such as train, validation, and test heads.
+- `method`: `none` or `demean`.
+
+Outputs:
+
+- Tuple containing the transformed arrays.
+
+### `refine_prediction_dict(A, y, predictions, k, leak_count=1, non_negative=True) -> tuple[dict[str, np.ndarray], list[CandidateTrial]]`
+
+Description: Refine model predictions by re-testing the top-k candidate nodes against the forward model.
+
+Inputs:
+
+- `A`: sensitivity matrix.
+- `y`: measurement matrix.
+- `predictions`: dictionary of model score arrays.
+- `k`: candidate count.
+- `leak_count`: expected number of active leaks to test.
+
+Outputs:
+
+- Refined prediction dictionary and candidate-trial diagnostics.
+
 ### `LeakLocalizationMetrics.all_metrics(x_true, x_pred, A, y_true=None) -> dict`
 
 Description: Compute standard inverse-model metrics.
@@ -1569,11 +1786,16 @@ Outputs:
 ```text
 P4P/
 ├── COMPLETE_DOCUMENTATION.md
+├── compare_lasso_ridge_classification.py
+├── generate_core_dataset.py
 ├── network_generator.py
 ├── project_paths.py
 ├── requirements.txt
 ├── run_forward_model.py
 ├── run_leak_detection_batch.py
+├── run_sensor_count_sweep.py
+├── scripts/
+│   └── visualize_single_leak_results.py
 ├── data/
 │   └── synthetic/
 │       └── smoke_n15/
@@ -1603,6 +1825,7 @@ P4P/
 │       └── plotting.py
 ├── inverse-model/
 │   ├── __init__.py
+│   ├── refinement.py
 │   ├── data_loaders/
 │   │   └── __init__.py
 │   ├── experiments/
