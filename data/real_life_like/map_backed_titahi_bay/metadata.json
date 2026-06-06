@@ -1,0 +1,40 @@
+{
+  "place": "Titahi Bay, Porirua, New Zealand",
+  "seed": 20260606,
+  "target_nodes": 45,
+  "target_pipes": null,
+  "sensor_count": 8,
+  "population_equivalent": 180,
+  "days": 14,
+  "data_source_mode": "osm-road-proxy",
+  "pipe_geometry_source": "osm_road_centrelines_proxy",
+  "road_line_count": 350,
+  "warnings": [
+    "Wellington Water/PCC GIS unavailable or unusable; fell back to road proxy: ArcGIS layer 13 query failed with HTTP 500: \n<!DOCTYPE html>\n<html>\n<head id=\"Head1\">\n    <link rel=\"stylesheet\" href=\"/server1/css/webadaptor.css\" />\n    <title>Application Error</title>\n</head>\n<body>\n    <div class=\"helpHolder\">\n        <p id=\"helpLinkElement\" "
+  ],
+  "attribute_sources": {
+    "geometry": {
+      "road_proxy": 61
+    },
+    "length_m": {
+      "computed": 61
+    },
+    "diameter_mm": {
+      "imputed": 61
+    },
+    "material": {
+      "imputed": 61
+    },
+    "install_year": {
+      "imputed": 61
+    }
+  },
+  "disclaimer": "Synthetic research network. Pipe alignments follow public road centrelines as a fallback proxy, not real utility assets.",
+  "fallback_from": "wellington-water",
+  "assumptions": {
+    "pipe_alignment": "Public PCC/Wellington Water water-main GIS geometry is used when data_source_mode is wellington-water; road centrelines are used only as a recorded fallback/proxy.",
+    "elevation": "Public reservoir/tank elevation is used where exported; otherwise a fallback coastal-to-hill synthetic elevation model is used for model nodes.",
+    "demand": "Residential baseline demand uses 225 L/person/day with stochastic node allocation.",
+    "leaks": "Leak candidates/events are synthetic and sampled from pipe age/material propensity."
+  }
+}

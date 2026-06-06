@@ -453,6 +453,59 @@ python network_generator.py --type random --nodes 15 --sources 2 --demand-nodes 
 python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-nodes 12 --edges 35 --seed 42
 ```
 
+### `scripts/generate_realistic_map_network.py` - Map-Backed Real-Life-Like Network
+
+**Responsibility**: Builds a small research water distribution network in a real-world coordinate frame. The default path queries public Wellington Water / Porirua City Council 3-waters GIS asset layers for drinking-water mains and asset markers. OpenStreetMap is kept as the basemap and is used as pipe proxy geometry only when the public water-asset service is unavailable or when `--data-source osm-road-proxy` is selected.
+
+This workflow is for research visualization and scenario generation only. Public GIS data indicates expected asset locations only and is not suitable for construction or operational use without field verification.
+
+**Primary command**:
+
+```bash
+python scripts/generate_realistic_map_network.py \
+  --data-source wellington-water \
+  --place "Titahi Bay, Porirua, New Zealand" \
+  --target-nodes 45 \
+  --sensor-count 8 \
+  --seed 20260606 \
+  --make-html \
+  --output-dir data/real_life_like/map_backed_titahi_bay
+```
+
+**Explicit fallback modes**:
+
+```bash
+python scripts/generate_realistic_map_network.py \
+  --data-source osm-road-proxy \
+  --target-nodes 45 \
+  --sensor-count 8 \
+  --seed 20260606 \
+  --make-html \
+  --output-dir data/real_life_like/map_backed_titahi_bay_osm_proxy
+
+python scripts/generate_realistic_map_network.py \
+  --offline \
+  --target-nodes 40 \
+  --sensor-count 7 \
+  --seed 20260606 \
+  --make-html \
+  --output-dir data/real_life_like/map_backed_titahi_bay_offline_test
+```
+
+**Outputs**:
+
+- `network_topology.png`: static report figure with OSM basemap where available, blue pipe overlays, black junctions, magenta source, green sensors, and red leak markers.
+- `network_topology.html`: optional interactive Folium map.
+- `network.json`: loader-compatible network with `nodes`, `edges`, `demands`, `length`, `diameter`, `roughness`, `directed`, `num_nodes`, `num_edges`, and metadata.
+- `nodes.csv`, `pipes.csv`, `sensor_nodes.csv`, `demand_timeseries.csv`, `leak_candidates.csv`, `leak_events.csv`, `asset_markers.csv`, `valves_hydrants.csv`, `metadata.json`, and `validation_summary.json`.
+- `raw_gis/*.geojson` snapshots when the Wellington Water / PCC ArcGIS layers are successfully downloaded.
+
+**Validation notes**:
+
+- The generator checks connectivity, positive pipe lengths/diameters, demand balance, and attempts the current hydraulic solver at strict tolerance `1e-6` and project tolerance `1e-3`.
+- `metadata.json` records `data_source_mode`, whether fallback occurred, and which attributes are real, computed from geometry, or synthetic/imputed.
+- If the public ArcGIS service is unavailable, the script records the failure in `metadata.json` and `validation_summary.json`, then falls back only when `--allow-fallback` is enabled.
+
 ### `forward-model-refined/core/hydraulics.py` - Hydraulic Equations
 
 **Responsibility**: Implements Hazen-Williams resistance, head loss, derivatives, and continuity residual helpers.

@@ -1,0 +1,11 @@
+{
+  "service_url": "https://gis.wellingtonwater.co.nz/server1/rest/services/Councils/PCC_3_Waters_Underground_Services/MapServer",
+  "bbox_south_west_north_east": [
+    -41.1152,
+    174.827,
+    -41.089,
+    174.8555
+  ],
+  "error": "ArcGIS layer 13 query failed with HTTP 500: \n<!DOCTYPE html>\n<html>\n<head id=\"Head1\">\n    <link rel=\"stylesheet\" href=\"/server1/css/webadaptor.css\" />\n    <title>Application Error</title>\n</head>\n<body>\n    <div class=\"helpHolder\">\n        <p id=\"helpLinkElement\" ",
+  "note": "No raw water-main GeoJSON snapshot was available because the public ArcGIS query failed before a usable layer response."
+}

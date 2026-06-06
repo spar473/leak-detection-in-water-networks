@@ -1,0 +1,44 @@
+{
+  "connected": true,
+  "num_nodes": 45,
+  "num_edges": 61,
+  "source_node": 0,
+  "sensor_nodes": [
+    2,
+    4,
+    12,
+    26,
+    27,
+    35,
+    41,
+    43
+  ],
+  "positive_lengths": true,
+  "positive_diameters": true,
+  "total_demand_m3s": 0.000480745,
+  "demand_balance_m3s": -3.000000000050624e-09,
+  "hydraulic_solver": {
+    "strict_tolerance_1e-6": {
+      "attempted": true,
+      "tolerance": 1e-06,
+      "converged": true,
+      "residual": 4.014886418658194e-12,
+      "iterations": 218
+    },
+    "project_tolerance_1e-3": {
+      "attempted": true,
+      "tolerance": 0.001,
+      "converged": true,
+      "residual": 4.014886418658194e-12,
+      "iterations": 218
+    }
+  },
+  "warnings": [
+    "Wellington Water/PCC GIS unavailable or unusable; fell back to road proxy: ArcGIS layer 13 query failed with HTTP 500: \n<!DOCTYPE html>\n<html>\n<head id=\"Head1\">\n    <link rel=\"stylesheet\" href=\"/server1/css/webadaptor.css\" />\n    <title>Application Error</title>\n</head>\n<body>\n    <div class=\"helpHolder\">\n        <p id=\"helpLinkElement\" "
+  ],
+  "basemap": {
+    "osm_tiles": true,
+    "status": "osm_tiles"
+  },
+  "html_written": true
+}
