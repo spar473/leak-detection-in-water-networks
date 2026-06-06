@@ -394,6 +394,15 @@ def add_plot_context(fig, context: str) -> None:
     fig.text(0.01, 0.01, context, ha="left", va="bottom", fontsize=7.5, color="#444444")
 
 
+def symlog_linthresh(values: np.ndarray | pd.Series | list[float], fallback: float = 1e-12) -> float:
+    """Choose a small linear band so zero-valued diagnostics stay visible."""
+    arr = np.asarray(values, dtype=float)
+    positive = np.abs(arr[np.isfinite(arr) & (arr != 0)])
+    if positive.size == 0:
+        return fallback
+    return max(float(np.min(positive)) * 0.5, fallback)
+
+
 def read_network_json_file(network_path: Path) -> dict:
     with open(network_path, "r") as file:
         return json.load(file)
@@ -601,6 +610,14 @@ def plot_confusion_matrix(
     context: str,
     normalize: bool = True,
 ) -> None:
+    display_nodes = np.arange(cm.shape[0])
+    active_mask = (cm.sum(axis=0) + cm.sum(axis=1)) > 0
+    active_nodes = np.where(active_mask)[0]
+    cropped = 0 < len(active_nodes) < cm.shape[0]
+    if cropped:
+        display_nodes = active_nodes
+        cm = cm[np.ix_(display_nodes, display_nodes)]
+
     plot_cm = cm.copy()
     if normalize:
         row_sums = plot_cm.sum(axis=1, keepdims=True)
@@ -608,7 +625,7 @@ def plot_confusion_matrix(
         plot_cm = plot_cm / row_sums
 
     n_classes = plot_cm.shape[0]
-    fig_size = max(6.0, min(11.0, n_classes * 0.28))
+    fig_size = max(6.0, min(11.0, n_classes * 0.34))
     fig, ax = plt.subplots(figsize=(fig_size, fig_size * 0.86))
     image = ax.imshow(plot_cm, interpolation="nearest", cmap="Blues", vmin=0.0, vmax=1.0 if normalize else None)
     cbar = fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
@@ -618,8 +635,8 @@ def plot_confusion_matrix(
     ticks = np.arange(0, n_classes, tick_step)
     ax.set_xticks(ticks)
     ax.set_yticks(ticks)
-    ax.set_xticklabels(ticks)
-    ax.set_yticklabels(ticks)
+    ax.set_xticklabels([str(int(display_nodes[idx])) for idx in ticks])
+    ax.set_yticklabels([str(int(display_nodes[idx])) for idx in ticks])
     sensor_set = set(sensor_nodes)
     for label in ax.get_xticklabels():
         if int(label.get_text()) in sensor_set:
@@ -654,7 +671,9 @@ def plot_confusion_matrix(
     ax.text(
         0.0,
         -0.12,
-        "Red tick labels are fixed sensor nodes.",
+        "Shown nodes have non-zero confusion counts. Red tick labels are fixed sensor nodes."
+        if cropped
+        else "Red tick labels are fixed sensor nodes.",
         transform=ax.transAxes,
         ha="left",
         va="top",
@@ -933,7 +952,7 @@ def plot_topology_diagnostics(
     fig, ax = plt.subplots(figsize=(8.2, 4.6))
     if singular_values.size:
         ax.plot(np.arange(1, len(singular_values) + 1), singular_values, "-o", linewidth=2, markersize=4)
-    ax.set_yscale("log")
+    ax.set_yscale("symlog", linthresh=symlog_linthresh(singular_values))
     ax.set_xlabel("Singular index")
     ax.set_ylabel("Singular value")
     ax.set_title("Singular value decay")
@@ -1075,13 +1094,13 @@ def plot_regularization_fit(
         )
 
     axes[0, 0].set_xscale("log")
-    axes[0, 0].set_yscale("log")
+    axes[0, 0].set_yscale("symlog", linthresh=symlog_linthresh(sweep["residual_norm"]))
     axes[0, 0].set_title("Residual norm vs lambda")
     axes[0, 0].set_xlabel("Lambda")
     axes[0, 0].set_ylabel("Mean ||y - Ax||2")
 
     axes[0, 1].set_xscale("log")
-    axes[0, 1].set_yscale("log")
+    axes[0, 1].set_yscale("symlog", linthresh=symlog_linthresh(sweep["solution_norm"]))
     axes[0, 1].set_title("Solution norm vs lambda")
     axes[0, 1].set_xlabel("Lambda")
     axes[0, 1].set_ylabel("Mean solution norm")
@@ -1124,17 +1143,8 @@ def plot_regularization_fit(
             linewidths=0.6,
             zorder=5,
         )
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    positive_solution = sweep["solution_norm"][sweep["solution_norm"] > 0]
-    positive_residual = sweep["residual_norm"][sweep["residual_norm"] > 0]
-    if not positive_solution.empty and not positive_residual.empty:
-        x_min = float(positive_solution.min())
-        x_max = float(positive_solution.max())
-        y_min = float(positive_residual.min())
-        y_max = float(positive_residual.max())
-        ax.set_xlim(x_min * 0.82, x_max * 1.18)
-        ax.set_ylim(y_min * 0.82, y_max * 1.18)
+    ax.set_xscale("symlog", linthresh=symlog_linthresh(sweep["solution_norm"]))
+    ax.set_yscale("symlog", linthresh=symlog_linthresh(sweep["residual_norm"]))
     ax.set_xlabel("Solution norm")
     ax.set_ylabel("Residual norm")
     ax.set_title("L-curve by model")
