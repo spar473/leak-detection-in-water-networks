@@ -118,6 +118,12 @@ def parse_bbox(raw: str | None) -> tuple[float, float, float, float]:
     return south, west, north, east
 
 
+def parse_keyword_list(raw: str | None) -> list[str]:
+    if not raw:
+        return []
+    return [part.strip() for part in raw.split(",") if part.strip()]
+
+
 def lonlat_to_web_mercator(lon: float, lat: float) -> tuple[float, float]:
     lat = min(max(lat, -85.05112878), 85.05112878)
     x = EARTH_RADIUS_M * math.radians(lon)
@@ -246,12 +252,12 @@ def arcgis_query_layer_geojson(
         response = requests.get(url, params=params, headers=headers, timeout=timeout)
         if response.status_code >= 400:
             raise RuntimeError(
-                f"ArcGIS layer {layer_id} query failed with HTTP {response.status_code}: "
+                f"ArcGIS layer {layer_id} GeoJSON query failed with HTTP {response.status_code}: "
                 f"{response.text[:220]}"
             )
         payload = response.json()
         if "error" in payload:
-            raise RuntimeError(f"ArcGIS layer {layer_id} query error: {payload['error']}")
+            raise RuntimeError(f"ArcGIS layer {layer_id} GeoJSON query error: {payload['error']}")
         batch = payload.get("features", [])
         features.extend(batch)
         layer_crs = layer_crs or payload.get("crs")
@@ -260,6 +266,104 @@ def arcgis_query_layer_geojson(
         offset += page_size
 
     return {"type": "FeatureCollection", "features": features, "crs": layer_crs}
+
+
+def arcgis_feature_to_geojson_feature(feature: dict) -> dict | None:
+    """Convert a small subset of ArcGIS REST JSON features into GeoJSON."""
+    geometry = feature.get("geometry") or {}
+    properties = feature.get("attributes") or {}
+    if "paths" in geometry:
+        paths = geometry.get("paths") or []
+        if len(paths) == 1:
+            geo_geometry = {
+                "type": "LineString",
+                "coordinates": [[float(x), float(y)] for x, y, *_ in paths[0]],
+            }
+        else:
+            geo_geometry = {
+                "type": "MultiLineString",
+                "coordinates": [
+                    [[float(x), float(y)] for x, y, *_ in path]
+                    for path in paths
+                    if len(path) >= 2
+                ],
+            }
+    elif "x" in geometry and "y" in geometry:
+        geo_geometry = {"type": "Point", "coordinates": [float(geometry["x"]), float(geometry["y"])]}
+    else:
+        return None
+    return {"type": "Feature", "properties": properties, "geometry": geo_geometry}
+
+
+def arcgis_query_layer_json_as_geojson(
+    service_url: str,
+    layer_id: int,
+    bbox: tuple[float, float, float, float],
+    timeout: int,
+    page_size: int = 2000,
+) -> dict:
+    """Query ArcGIS as Esri JSON and convert to GeoJSON.
+
+    Some Wellington Water MapServer layers intermittently return HTTP 500 for
+    ``f=geojson`` while still answering the standard ``f=json`` query shape.
+    Keeping this fallback preserves the public GIS-first workflow.
+    """
+    south, west, north, east = bbox
+    url = f"{normalize_service_url(service_url)}/{layer_id}/query"
+    headers = {"User-Agent": USER_AGENT}
+    features: list[dict] = []
+    offset = 0
+
+    while True:
+        params = {
+            "f": "json",
+            "where": "1=1",
+            "outFields": "*",
+            "returnGeometry": "true",
+            "geometry": f"{west},{south},{east},{north}",
+            "geometryType": "esriGeometryEnvelope",
+            "inSR": "4326",
+            "spatialRel": "esriSpatialRelIntersects",
+            "outSR": "4326",
+            "resultOffset": offset,
+            "resultRecordCount": page_size,
+        }
+        response = requests.get(url, params=params, headers=headers, timeout=timeout)
+        if response.status_code >= 400:
+            raise RuntimeError(
+                f"ArcGIS layer {layer_id} JSON query failed with HTTP {response.status_code}: "
+                f"{response.text[:220]}"
+            )
+        payload = response.json()
+        if "error" in payload:
+            raise RuntimeError(f"ArcGIS layer {layer_id} JSON query error: {payload['error']}")
+        batch = payload.get("features", [])
+        for feature in batch:
+            converted = arcgis_feature_to_geojson_feature(feature)
+            if converted is not None:
+                features.append(converted)
+        if len(batch) < page_size:
+            break
+        offset += page_size
+
+    return {"type": "FeatureCollection", "features": features, "crs": {"properties": {"name": "EPSG:4326"}}}
+
+
+def query_arcgis_layer(
+    service_url: str,
+    layer_id: int,
+    bbox: tuple[float, float, float, float],
+    timeout: int,
+) -> tuple[dict, str]:
+    try:
+        return arcgis_query_layer_geojson(service_url, layer_id, bbox, timeout=timeout), "geojson"
+    except Exception as geojson_exc:
+        try:
+            payload = arcgis_query_layer_json_as_geojson(service_url, layer_id, bbox, timeout=timeout)
+        except Exception as json_exc:
+            raise RuntimeError(f"{geojson_exc}; JSON fallback also failed: {json_exc}") from json_exc
+        payload["__query_warning__"] = f"GeoJSON query failed; used JSON fallback: {geojson_exc}"
+        return payload, "json_fallback"
 
 
 def fetch_wellington_water_layers(
@@ -275,12 +379,17 @@ def fetch_wellington_water_layers(
     query_warnings: list[str] = []
     for layer_name, layer_id in WELLINGTON_WATER_LAYERS.items():
         try:
-            payload = arcgis_query_layer_geojson(service_url, layer_id, bbox, timeout=timeout)
+            payload, query_format = query_arcgis_layer(service_url, layer_id, bbox, timeout=timeout)
         except Exception as exc:
             if layer_name == "water_pipes":
                 raise
             query_warnings.append(f"Optional ArcGIS layer {layer_name} ({layer_id}) query failed: {exc}")
             payload = {"type": "FeatureCollection", "features": []}
+            query_format = "failed"
+        warning = payload.pop("__query_warning__", None)
+        if warning:
+            query_warnings.append(f"{layer_name} ({layer_id}): {warning}")
+        payload.setdefault("metadata", {})["query_format"] = query_format
         layers[layer_name] = payload
         with open(raw_dir / f"{layer_name}.geojson", "w", encoding="utf-8") as handle:
             json.dump(payload, handle, indent=2)
@@ -517,21 +626,45 @@ def choose_asset_source_node(
     graph: nx.Graph,
     asset_points_df: pd.DataFrame,
     bbox: tuple[float, float, float, float],
+    preferred_dma_keywords: Iterable[str] | None = None,
 ) -> object:
     if not asset_points_df.empty:
         reservoirs = asset_points_df[asset_points_df["asset_layer"] == "water_reservoirs_tanks"]
         if not reservoirs.empty:
+            preferred_keywords = [keyword.lower() for keyword in (preferred_dma_keywords or []) if keyword]
+            if preferred_keywords:
+                preferred_rows = []
+                for row in reservoirs.itertuples(index=False):
+                    try:
+                        props = json.loads(str(row.properties_json))
+                    except json.JSONDecodeError:
+                        props = {}
+                    dma = str(props.get("DMA_Zone", "")).lower()
+                    notes = str(props.get("Notes", "")).lower()
+                    if any(keyword in dma or keyword in notes for keyword in preferred_keywords):
+                        preferred_rows.append(row._asdict())
+                if preferred_rows:
+                    reservoirs = pd.DataFrame(preferred_rows)
             best = None
             best_score = float("inf")
             best_asset_id = ""
+            best_props: dict = {}
             for row in reservoirs.itertuples(index=False):
                 node, dist = nearest_graph_node(graph, float(row.longitude), float(row.latitude))
                 if dist < best_score:
                     best = node
                     best_score = dist
                     best_asset_id = str(row.asset_id)
+                    try:
+                        best_props = json.loads(str(row.properties_json))
+                    except json.JSONDecodeError:
+                        best_props = {}
             if best is not None:
                 graph.nodes[best]["source_asset_id"] = best_asset_id
+                for field in ("TWL_m", "Elevation_m", "DMA_Zone", "Alias"):
+                    value = best_props.get(field)
+                    if value not in (None, ""):
+                        graph.nodes[best][f"source_{field.lower()}"] = value
                 return best
     return choose_source_node(graph, bbox)
 
@@ -570,6 +703,7 @@ def build_graph_from_water_mains(
     bbox: tuple[float, float, float, float],
     snap_tolerance_m: float,
     rng: np.random.Generator,
+    preferred_source_dma_keywords: Iterable[str] | None = None,
 ) -> tuple[nx.Graph, pd.DataFrame, dict]:
     """Build an endpoint-snapped graph from public water-main polylines."""
     south, _west, north, _east = bbox
@@ -669,7 +803,7 @@ def build_graph_from_water_mains(
         graph.nodes[node].pop("y_local", None)
 
     asset_points = build_asset_points_dataframe(layers)
-    source = choose_asset_source_node(graph, asset_points, bbox)
+    source = choose_asset_source_node(graph, asset_points, bbox, preferred_source_dma_keywords)
     mapping = {source: 0}
     remaining = [node for node in graph.nodes if node != source]
     remaining.sort(key=lambda n: (graph.nodes[n]["lat"], graph.nodes[n]["lon"]))
@@ -1121,7 +1255,14 @@ def build_nodes_dataframe(
             node_type = "source"
             people = 0
             base_lps = 0.0
-            elev = max(elev, 58.0)
+            source_twl = data.get("source_twl_m")
+            source_elev = data.get("source_elevation_m")
+            if source_twl not in (None, ""):
+                elev = float(source_twl)
+            elif source_elev not in (None, ""):
+                elev = float(source_elev)
+            else:
+                elev = max(elev, 58.0)
         else:
             node_type = "sensor" if node in sensor_nodes else "demand"
             people = int(people_lookup[node])
@@ -1269,6 +1410,8 @@ def generate_leak_tables(
     candidate_count: int,
     true_leak_count: int,
     rng: np.random.Generator,
+    total_demand_lps: float,
+    target_leakage_fraction: float = 0.22,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     weights = pipes_df["leak_propensity"].to_numpy(dtype=float)
     weights = weights / weights.sum()
@@ -1297,12 +1440,13 @@ def generate_leak_tables(
     for idx in true_idxs:
         candidate = candidates_df.iloc[int(idx)]
         leak_type = "Burst" if len(events) == 0 else "SlowLeak"
+        nominal_lps = float(candidate.nominal_leak_rate_lps)
         if leak_type == "Burst":
             duration_h = float(rng.uniform(1.0, min(18.0, days * 24.0)))
-            flow_lps = float(rng.lognormal(mean=np.log(5.5), sigma=0.45))
+            flow_lps = float(max(nominal_lps * rng.uniform(2.5, 5.0), rng.lognormal(mean=np.log(0.9), sigma=0.35)))
         else:
             duration_h = float(rng.uniform(days * 8.0, days * 24.0))
-            flow_lps = float(rng.lognormal(mean=np.log(0.25), sigma=0.55))
+            flow_lps = float(max(nominal_lps * rng.uniform(0.55, 1.25), rng.lognormal(mean=np.log(0.16), sigma=0.45)))
         start_h = float(rng.uniform(0.0, max(1.0, days * 24.0 - duration_h)))
         events.append(
             {
@@ -1318,7 +1462,25 @@ def generate_leak_tables(
                 "leak_type": leak_type,
             }
         )
-    return candidates_df, pd.DataFrame(events)
+    events_df = pd.DataFrame(events)
+    if not events_df.empty and total_demand_lps > 0.0:
+        demand_volume_l = float(total_demand_lps) * 3600.0 * 24.0 * float(days)
+        target_leak_volume_l = demand_volume_l * target_leakage_fraction / max(1e-9, 1.0 - target_leakage_fraction)
+        durations_h = events_df["end_time_h"].astype(float) - events_df["start_time_h"].astype(float)
+        raw_leak_volume_l = float((events_df["flow_rate_lps"].astype(float) * durations_h * 3600.0).sum())
+        if raw_leak_volume_l > 0.0:
+            scale = float(np.clip(target_leak_volume_l / raw_leak_volume_l, 0.05, 2.5))
+            events_df["flow_rate_lps"] = (events_df["flow_rate_lps"].astype(float) * scale).round(5)
+            events_df["flow_rate_m3s"] = (events_df["flow_rate_lps"].astype(float) / 1000.0).round(9)
+            events_df["calibration_scale"] = round(scale, 5)
+            durations_h = events_df["end_time_h"].astype(float) - events_df["start_time_h"].astype(float)
+            calibrated_volume_l = float((events_df["flow_rate_lps"].astype(float) * durations_h * 3600.0).sum())
+            events_df["target_leakage_fraction"] = round(target_leakage_fraction, 5)
+            events_df["calibrated_event_leakage_fraction"] = round(
+                calibrated_volume_l / max(demand_volume_l + calibrated_volume_l, 1e-9),
+                5,
+            )
+    return candidates_df, events_df
 
 
 def build_network_json(
@@ -1874,6 +2036,7 @@ def generate_map_network(args: argparse.Namespace) -> dict:
                 bbox,
                 args.snap_tolerance_m,
                 rng,
+                preferred_source_dma_keywords=parse_keyword_list(args.preferred_source_dma),
             )
             source_metadata = {
                 "data_source_mode": "wellington-water",
@@ -1943,6 +2106,8 @@ def generate_map_network(args: argparse.Namespace) -> dict:
         args.leak_candidate_count,
         args.true_leak_count,
         rng,
+        total_demand_lps=float(nodes_df.loc[~nodes_df["is_source"], "base_demand_lps"].sum()),
+        target_leakage_fraction=args.target_leakage_fraction,
     )
 
     metadata = {
@@ -1951,6 +2116,7 @@ def generate_map_network(args: argparse.Namespace) -> dict:
         "target_nodes": args.target_nodes,
         "target_pipes": args.target_pipes,
         "sensor_count": args.sensor_count,
+        "preferred_source_dma": args.preferred_source_dma,
         "population_equivalent": args.population,
         "days": args.days,
         **source_metadata,
@@ -1962,6 +2128,7 @@ def generate_map_network(args: argparse.Namespace) -> dict:
             "elevation": "Public reservoir/tank elevation is used where exported; otherwise a fallback coastal-to-hill synthetic elevation model is used for model nodes.",
             "demand": "Residential baseline demand uses 225 L/person/day with stochastic node allocation.",
             "leaks": "Leak candidates/events are synthetic and sampled from pipe age/material propensity.",
+            "leakage_fraction_target": f"{args.target_leakage_fraction:.2f} event-volume fraction over the generated window.",
         },
     }
     network_json = build_network_json(water_graph, nodes_df, pipes_df, sensor_nodes, bbox, metadata)
@@ -2042,6 +2209,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--allow-fallback", action=argparse.BooleanOptionalAction, default=True, help="Allow fallback from Wellington Water GIS to OSM/offline proxy if public GIS is unavailable")
     parser.add_argument("--arcgis-service-url", default=WELLINGTON_WATER_MAPSERVER, help="ArcGIS MapServer URL for PCC 3 Waters Underground Services")
     parser.add_argument("--arcgis-timeout", type=int, default=90, help="ArcGIS query timeout in seconds")
+    parser.add_argument("--preferred-source-dma", default="Titahi_Bay,Gloaming_Hill", help="Comma-separated DMA/notes keywords used to prefer a reservoir/tank source in public GIS mode")
     parser.add_argument("--snap-tolerance-m", type=float, default=1.0, help="Endpoint snapping tolerance for water-main endpoints")
     parser.add_argument("--overpass-url", default="https://overpass-api.de/api/interpreter", help="Overpass API endpoint")
     parser.add_argument("--overpass-timeout", type=int, default=90, help="Overpass timeout in seconds")
@@ -2050,6 +2218,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--days", type=int, default=14, help="Demand/leak event window length")
     parser.add_argument("--leak-candidate-count", type=int, default=10, help="Number of leak candidate markers")
     parser.add_argument("--true-leak-count", type=int, default=2, help="Number of synthetic true leak events")
+    parser.add_argument("--target-leakage-fraction", type=float, default=0.22, help="Target event leakage volume fraction used to scale generated true leak events")
     return parser
 
 

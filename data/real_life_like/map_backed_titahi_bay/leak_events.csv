@@ -1,3 +1,5 @@
-leak_id,candidate_id,pipe_id,node_id,node_index,start_time_h,end_time_h,flow_rate_lps,flow_rate_m3s,leak_type
-L1,C9,P38,N25,25,223.637,227.372,4.30788,0.004307884,Burst
-L2,C2,P45,N34,34,61.96,234.905,0.23351,0.000233507,SlowLeak
+leak_id,candidate_id,pipe_id,node_id,node_index,start_time_h,end_time_h,flow_rate_lps,flow_rate_m3s,leak_type,calibration_scale,target_leakage_fraction,calibrated_event_leakage_fraction
+L1,C2,P53,N35,35,297.974,314.835,0.17001,0.00017001,Burst,0.12808,0.22,0.22
+L2,C9,P38,N26,26,31.803,287.319,0.19403,0.00019403,SlowLeak,0.12808,0.22,0.22
+L3,C4,P29,N23,23,135.903,299.405,0.0521,5.21e-05,SlowLeak,0.12808,0.22,0.22
+L4,C12,P32,N27,27,8.51,286.282,0.01909,1.909e-05,SlowLeak,0.12808,0.22,0.22

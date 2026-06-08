@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 203,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.84980009789086,
+          -41.10738446209887
+        ]
+      },
+      "properties": {
+        "OBJECTID": 203,
+        "Asset_ID": "PCC_PWRS261",
+        "Alias": "Gloaming Hill",
+        "Tag_ID": "PC_W_RES061",
+        "Operational_Status": "In Use",
+        "System_Type": "Potable Water",
+        "Type": "Reservoir",
+        "Owner": "PCC",
+        "Maintenance": "Wellington Water Alliance",
+        "Date_Installed": -441849600000,
+        "Date_Decommissioned": null,
+        "Location": "116A Gloaming Hl",
+        "Tank_Shape": null,
+        "Capacity_m3": 1100,
+        "Inlet_Level_m": null,
+        "Outlet_Level_m": null,
+        "TWL_m": 89.66,
+        "BWL_m": null,
+        "Elevation_m": 85.58,
+        "Material": "RCON",
+        "Liner": null,
+        "Buried": null,
+        "DMA_Zone": "Gloaming_Hill",
+        "Condition_Grade": 3,
+        "Acquisition_Code": "FOUND",
+        "Acquisition_Date": null,
+        "Historic_ID": "RES004",
+        "Key": 23493,
+        "Plan_Reference": "2/-/80",
+        "Location_Accuracy": null,
+        "Region": "Porirua City",
+        "Notes": "ACCESS VIA DRIVEWAY BETWEEN 114 & 116 GLOAMING HLLOT 54 DP 35131.  Note:Water Level = Top Water LevelGround Elev = Bottom Water LevelOverflow Elev = Overflow Level",
+        "X": 1755321.9641000004,
+        "Y": 5447673.3494,
+        "uid": "9E299D32D8624894BA1E58E1D5C833F2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 204,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.82801986483312,
+          -41.11142952363543
+        ]
+      },
+      "properties": {
+        "OBJECTID": 204,
+        "Asset_ID": "PCC_PWRS263",
+        "Alias": "Tuna Terrace",
+        "Tag_ID": "PC_W_RES063",
+        "Operational_Status": "In Use",
+        "System_Type": "Potable Water",
+        "Type": "Reservoir",
+        "Owner": "PCC",
+        "Maintenance": "Wellington Water Alliance",
+        "Date_Installed": -441849600000,
+        "Date_Decommissioned": null,
+        "Location": "Tuna Tce",
+        "Tank_Shape": null,
+        "Capacity_m3": 1100,
+        "Inlet_Level_m": null,
+        "Outlet_Level_m": null,
+        "TWL_m": 90.65,
+        "BWL_m": null,
+        "Elevation_m": 86.58,
+        "Material": "RCON",
+        "Liner": null,
+        "Buried": null,
+        "DMA_Zone": "Pikarere",
+        "Condition_Grade": 4,
+        "Acquisition_Code": "FOUND",
+        "Acquisition_Date": null,
+        "Historic_ID": "RES005",
+        "Key": 23494,
+        "Plan_Reference": "2/-/80",
+        "Location_Accuracy": null,
+        "Region": "Porirua City",
+        "Notes": "ACCESS VIA DRIVEWAY BETWEEN 4 & 12 TUNA TELOT 54 DP 48429.  Note:Water Level = Top Water LevelGround Elev = Bottom Water LevelOverflow Elev = Overflow Level",
+        "X": 1753483.6363000004,
+        "Y": 5447262.8749,
+        "uid": "A6A37945C1E94CA9A5BE4B90EE8C693C"
+      }
+    }
+  ],
+  "crs": null,
+  "metadata": {
+    "query_format": "geojson"
+  }
+}

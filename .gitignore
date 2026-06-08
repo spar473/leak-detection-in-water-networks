@@ -133,6 +133,7 @@ dmypy.json
 Thumbs.db
 
 # Project-specific
+**/.tile_cache/
 data/networks_generated/*.json
 data/synthetic/**/*.csv
 plots/**/*.png

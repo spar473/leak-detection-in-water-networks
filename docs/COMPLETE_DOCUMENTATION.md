@@ -466,10 +466,31 @@ python scripts/generate_realistic_map_network.py \
   --data-source wellington-water \
   --place "Titahi Bay, Porirua, New Zealand" \
   --target-nodes 45 \
-  --sensor-count 8 \
+  --sensor-count 12 \
+  --population 270 \
+  --leak-candidate-count 12 \
+  --true-leak-count 4 \
+  --target-leakage-fraction 0.22 \
+  --preferred-source-dma Titahi_Bay,Gloaming_Hill \
   --seed 20260606 \
   --make-html \
   --output-dir data/real_life_like/map_backed_titahi_bay
+```
+
+Then generate the inverse-model train/test scenario from the map-backed network decisions:
+
+```bash
+python data/real_life_like/generate_scenario_from_real.py \
+  --real-folder data/real_life_like/map_backed_titahi_bay \
+  --out-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --train-samples 150 \
+  --test-samples 25 \
+  --leak-count 2 \
+  --sensor-count 12 \
+  --sensor-placement network \
+  --leak-source candidates \
+  --exclude-source \
+  --seed 20260606
 ```
 
 **Explicit fallback modes**:
@@ -505,6 +526,7 @@ python scripts/generate_realistic_map_network.py \
 - The generator checks connectivity, positive pipe lengths/diameters, demand balance, and attempts the current hydraulic solver at strict tolerance `1e-6` and project tolerance `1e-3`.
 - `metadata.json` records `data_source_mode`, whether fallback occurred, and which attributes are real, computed from geometry, or synthetic/imputed.
 - If the public ArcGIS service is unavailable, the script records the failure in `metadata.json` and `validation_summary.json`, then falls back only when `--allow-fallback` is enabled.
+- Scenario generation should use `--sensor-placement network` for map-backed data so the train/test CSVs keep the topology-aware pressure sensors written in `network.json`. Use `--leak-source candidates` when training/evaluating a candidate-location distribution; use `--leak-source events` only when the scenario should replay the small set of marked event rows from `leak_events.csv`.
 
 ### `forward-model-refined/core/hydraulics.py` - Hydraulic Equations
 
