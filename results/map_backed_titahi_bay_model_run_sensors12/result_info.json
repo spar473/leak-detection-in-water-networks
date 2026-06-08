@@ -78,8 +78,8 @@
     "lambda_max": 10.0,
     "n_lambdas": 9,
     "cv_folds": 2,
-    "lasso_lambda": 7.498942093324558e-06,
-    "ridge_lambda": 1.333521432163324,
+    "lasso_lambda": 1e-06,
+    "ridge_lambda": 1e-06,
     "A_condition_number": 4688.502442408889
   },
   "baseline": {

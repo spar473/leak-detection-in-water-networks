@@ -11,8 +11,8 @@ Sensor nodes (12): 2,4,8,9,19,20,26,28,35,36,37,43
 Train/test samples: 150/25
 Lambda grid: 1e-06 to 10, n=9
 CV folds: 2
-LASSO lambda: 7.49894e-06
-Ridge lambda: 1.33352
+LASSO lambda: 1e-06
+Ridge lambda: 1e-06
 A condition number: 4688.5
 
 Files

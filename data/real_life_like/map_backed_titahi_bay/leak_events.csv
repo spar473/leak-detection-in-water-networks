@@ -1,5 +1,5 @@
-leak_id,candidate_id,pipe_id,node_id,node_index,start_time_h,end_time_h,flow_rate_lps,flow_rate_m3s,leak_type,calibration_scale,target_leakage_fraction,calibrated_event_leakage_fraction
-L1,C2,P53,N35,35,297.974,314.835,0.17001,0.00017001,Burst,0.12808,0.22,0.22
-L2,C9,P38,N26,26,31.803,287.319,0.19403,0.00019403,SlowLeak,0.12808,0.22,0.22
-L3,C4,P29,N23,23,135.903,299.405,0.0521,5.21e-05,SlowLeak,0.12808,0.22,0.22
-L4,C12,P32,N27,27,8.51,286.282,0.01909,1.909e-05,SlowLeak,0.12808,0.22,0.22
+leak_id,candidate_id,pipe_id,node_id,node_index,start_time_h,end_time_h,flow_rate_lps,flow_rate_m3s,leak_type,calibration_scale,calibration_clipped_to_lps_bounds,target_leakage_fraction,calibrated_event_leakage_fraction
+L1,C2,P53,N35,35,6.878,23.738,0.07553,7.553e-05,Burst,1.24222,False,0.08,0.08001
+L2,C9,P38,N26,26,13.715,334.859,0.03727,3.727e-05,SlowLeak,1.24222,False,0.08,0.08001
+L3,C4,P29,N23,23,40.73,199.581,0.03205,3.205e-05,SlowLeak,1.24222,False,0.08,0.08001
+L4,C12,P32,N27,27,142.463,297.639,0.01352,1.352e-05,SlowLeak,1.24222,False,0.08,0.08001

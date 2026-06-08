@@ -75,6 +75,28 @@ ROAD_PROXY_DISCLAIMER = (
     "Synthetic research network. Pipe alignments follow public road centrelines "
     "as a fallback proxy, not real utility assets."
 )
+PUBLIC_PROPERTY_EXCLUDE_KEYS = {
+    "historic_id",
+    "key",
+    "location",
+    "notes",
+    "service_address",
+    "tag_id",
+}
+PUBLIC_PROPERTY_EXCLUDE_FRAGMENTS = ("scada", "telemetry")
+
+
+def sanitize_public_properties(props: dict) -> dict:
+    """Drop operational/privacy-leaning public fields from derived research CSVs."""
+    sanitized = {}
+    for key, value in props.items():
+        normalized = str(key).strip().lower().replace(" ", "_")
+        if normalized in PUBLIC_PROPERTY_EXCLUDE_KEYS:
+            continue
+        if any(fragment in normalized for fragment in PUBLIC_PROPERTY_EXCLUDE_FRAGMENTS):
+            continue
+        sanitized[key] = value
+    return sanitized
 
 
 @dataclass(frozen=True)
@@ -594,6 +616,7 @@ def build_asset_points_dataframe(layers: dict[str, dict]) -> pd.DataFrame:
             if point is None:
                 continue
             props = feature_properties(feature)
+            public_props = sanitize_public_properties(props)
             asset_key, asset_id = first_present(props, ("Asset_ID", "AssetID", "OBJECTID", "GlobalID", "uid"))
             type_key, asset_type = first_present(props, ("Type", "Asset_Type", "System_Type", "Valve_Type"))
             rows.append(
@@ -604,7 +627,7 @@ def build_asset_points_dataframe(layers: dict[str, dict]) -> pd.DataFrame:
                     "longitude": point[0],
                     "latitude": point[1],
                     "source_field_asset_id": asset_key or "",
-                    "properties_json": json.dumps(props, default=str),
+                    "properties_json": json.dumps(public_props, default=str),
                 }
             )
     return pd.DataFrame(rows)
@@ -1412,7 +1435,17 @@ def generate_leak_tables(
     rng: np.random.Generator,
     total_demand_lps: float,
     target_leakage_fraction: float = 0.22,
+    candidate_leak_rate_min_lps: float = 0.002,
+    candidate_leak_rate_max_lps: float = 0.08,
+    candidate_leak_rate_median_lps: float = 0.018,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if candidate_leak_rate_min_lps <= 0.0:
+        raise ValueError("--candidate-leak-rate-min-lps must be positive")
+    if candidate_leak_rate_max_lps <= candidate_leak_rate_min_lps:
+        raise ValueError("--candidate-leak-rate-max-lps must be greater than --candidate-leak-rate-min-lps")
+    if not (candidate_leak_rate_min_lps <= candidate_leak_rate_median_lps <= candidate_leak_rate_max_lps):
+        raise ValueError("--candidate-leak-rate-median-lps must sit within the configured min/max bounds")
+
     weights = pipes_df["leak_propensity"].to_numpy(dtype=float)
     weights = weights / weights.sum()
     candidate_count = min(candidate_count, len(pipes_df))
@@ -1421,7 +1454,13 @@ def generate_leak_tables(
     candidate_rows = []
     for idx in candidate_idxs:
         pipe = pipes_df.iloc[int(idx)]
-        rate_lps = float(rng.lognormal(mean=np.log(0.35), sigma=0.65))
+        rate_lps = float(
+            np.clip(
+                rng.lognormal(mean=np.log(candidate_leak_rate_median_lps), sigma=0.55),
+                candidate_leak_rate_min_lps,
+                candidate_leak_rate_max_lps,
+            )
+        )
         candidate_rows.append(
             {
                 "candidate_id": f"C{len(candidate_rows) + 1}",
@@ -1443,10 +1482,21 @@ def generate_leak_tables(
         nominal_lps = float(candidate.nominal_leak_rate_lps)
         if leak_type == "Burst":
             duration_h = float(rng.uniform(1.0, min(18.0, days * 24.0)))
-            flow_lps = float(max(nominal_lps * rng.uniform(2.5, 5.0), rng.lognormal(mean=np.log(0.9), sigma=0.35)))
+            stress_floor_lps = min(candidate_leak_rate_max_lps, max(0.03, nominal_lps * 1.5))
+            if stress_floor_lps >= candidate_leak_rate_max_lps:
+                flow_lps = float(candidate_leak_rate_max_lps)
+            else:
+                flow_lps = float(rng.uniform(stress_floor_lps, candidate_leak_rate_max_lps))
         else:
             duration_h = float(rng.uniform(days * 8.0, days * 24.0))
-            flow_lps = float(max(nominal_lps * rng.uniform(0.55, 1.25), rng.lognormal(mean=np.log(0.16), sigma=0.45)))
+            moderate_upper_lps = min(candidate_leak_rate_max_lps, 0.03)
+            flow_lps = float(
+                np.clip(
+                    nominal_lps * rng.uniform(0.6, 1.4),
+                    candidate_leak_rate_min_lps,
+                    moderate_upper_lps,
+                )
+            )
         start_h = float(rng.uniform(0.0, max(1.0, days * 24.0 - duration_h)))
         events.append(
             {
@@ -1470,9 +1520,15 @@ def generate_leak_tables(
         raw_leak_volume_l = float((events_df["flow_rate_lps"].astype(float) * durations_h * 3600.0).sum())
         if raw_leak_volume_l > 0.0:
             scale = float(np.clip(target_leak_volume_l / raw_leak_volume_l, 0.05, 2.5))
-            events_df["flow_rate_lps"] = (events_df["flow_rate_lps"].astype(float) * scale).round(5)
+            events_df["flow_rate_lps"] = (
+                events_df["flow_rate_lps"].astype(float) * scale
+            ).clip(candidate_leak_rate_min_lps, candidate_leak_rate_max_lps).round(5)
             events_df["flow_rate_m3s"] = (events_df["flow_rate_lps"].astype(float) / 1000.0).round(9)
             events_df["calibration_scale"] = round(scale, 5)
+            events_df["calibration_clipped_to_lps_bounds"] = bool(
+                (events_df["flow_rate_lps"].astype(float) <= candidate_leak_rate_min_lps).any()
+                or (events_df["flow_rate_lps"].astype(float) >= candidate_leak_rate_max_lps).any()
+            )
             durations_h = events_df["end_time_h"].astype(float) - events_df["start_time_h"].astype(float)
             calibrated_volume_l = float((events_df["flow_rate_lps"].astype(float) * durations_h * 3600.0).sum())
             events_df["target_leakage_fraction"] = round(target_leakage_fraction, 5)
@@ -2108,7 +2164,12 @@ def generate_map_network(args: argparse.Namespace) -> dict:
         rng,
         total_demand_lps=float(nodes_df.loc[~nodes_df["is_source"], "base_demand_lps"].sum()),
         target_leakage_fraction=args.target_leakage_fraction,
+        candidate_leak_rate_min_lps=args.candidate_leak_rate_min_lps,
+        candidate_leak_rate_max_lps=args.candidate_leak_rate_max_lps,
+        candidate_leak_rate_median_lps=args.candidate_leak_rate_median_lps,
     )
+    source_rows = nodes_df[nodes_df["is_source"]]
+    source_row = source_rows.iloc[0] if not source_rows.empty else nodes_df.iloc[0]
 
     metadata = {
         "place": args.place,
@@ -2119,6 +2180,19 @@ def generate_map_network(args: argparse.Namespace) -> dict:
         "preferred_source_dma": args.preferred_source_dma,
         "population_equivalent": args.population,
         "days": args.days,
+        "source_node": int(source_row.node_index),
+        "source_asset_id": str(source_row.source_asset_id),
+        "source_latitude": float(source_row.latitude),
+        "source_longitude": float(source_row.longitude),
+        "source_elevation_m": float(source_row.elevation_m),
+        "candidate_leak_rate_min_lps": args.candidate_leak_rate_min_lps,
+        "candidate_leak_rate_max_lps": args.candidate_leak_rate_max_lps,
+        "candidate_leak_rate_median_lps": args.candidate_leak_rate_median_lps,
+        "source_model_scope": "single-source Titahi Bay/Gloaming Hill pressure-zone research graph",
+        "alternative_source_note": (
+            "PCC_PWRS263 Tuna Terrace/Pikarere is treated as a separate pressure-zone scenario "
+            "or future multi-boundary extension, not as the default source for this graph."
+        ),
         **source_metadata,
         "assumptions": {
             "pipe_alignment": (
@@ -2127,8 +2201,16 @@ def generate_map_network(args: argparse.Namespace) -> dict:
             ),
             "elevation": "Public reservoir/tank elevation is used where exported; otherwise a fallback coastal-to-hill synthetic elevation model is used for model nodes.",
             "demand": "Residential baseline demand uses 225 L/person/day with stochastic node allocation.",
-            "leaks": "Leak candidates/events are synthetic and sampled from pipe age/material propensity.",
+            "sensors": "Pressure sensors are hypothetical topology-aware logger placements, not claimed real deployed field sensors.",
+            "leaks": (
+                "Leak candidates/events are synthetic and sampled from pipe age/material propensity, "
+                "with rates bounded for a small local graph."
+            ),
             "leakage_fraction_target": f"{args.target_leakage_fraction:.2f} event-volume fraction over the generated window.",
+            "public_data_hygiene": (
+                "Derived asset marker CSVs omit SCADA-like tags and exact address/location/notes fields; "
+                "raw public GIS snapshots, when present, are retained only as provenance."
+            ),
         },
     }
     network_json = build_network_json(water_graph, nodes_df, pipes_df, sensor_nodes, bbox, metadata)
@@ -2218,7 +2300,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--days", type=int, default=14, help="Demand/leak event window length")
     parser.add_argument("--leak-candidate-count", type=int, default=10, help="Number of leak candidate markers")
     parser.add_argument("--true-leak-count", type=int, default=2, help="Number of synthetic true leak events")
-    parser.add_argument("--target-leakage-fraction", type=float, default=0.22, help="Target event leakage volume fraction used to scale generated true leak events")
+    parser.add_argument("--target-leakage-fraction", type=float, default=0.08, help="Target event leakage volume fraction used to scale generated true leak events")
+    parser.add_argument("--candidate-leak-rate-min-lps", type=float, default=0.002, help="Minimum candidate leak rate in L/s for local small-leak training data")
+    parser.add_argument("--candidate-leak-rate-max-lps", type=float, default=0.08, help="Maximum candidate leak rate in L/s; values near the cap are burst-like stress examples")
+    parser.add_argument("--candidate-leak-rate-median-lps", type=float, default=0.018, help="Median of the lognormal candidate leak-rate sampler in L/s")
     return parser
 
 

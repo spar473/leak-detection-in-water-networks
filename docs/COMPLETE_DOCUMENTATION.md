@@ -459,6 +459,8 @@ python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-no
 
 This workflow is for research visualization and scenario generation only. Public GIS data indicates expected asset locations only and is not suitable for construction or operational use without field verification.
 
+The public-source assumptions for the current Titahi Bay/Gloaming Hill build are summarized in `docs/TITAHI_BAY_PUBLIC_SOURCE_REVIEW.md`.
+
 **Primary command**:
 
 ```bash
@@ -470,7 +472,10 @@ python scripts/generate_realistic_map_network.py \
   --population 270 \
   --leak-candidate-count 12 \
   --true-leak-count 4 \
-  --target-leakage-fraction 0.22 \
+  --target-leakage-fraction 0.08 \
+  --candidate-leak-rate-min-lps 0.002 \
+  --candidate-leak-rate-median-lps 0.018 \
+  --candidate-leak-rate-max-lps 0.08 \
   --preferred-source-dma Titahi_Bay,Gloaming_Hill \
   --seed 20260606 \
   --make-html \
@@ -527,6 +532,10 @@ python scripts/generate_realistic_map_network.py \
 - `metadata.json` records `data_source_mode`, whether fallback occurred, and which attributes are real, computed from geometry, or synthetic/imputed.
 - If the public ArcGIS service is unavailable, the script records the failure in `metadata.json` and `validation_summary.json`, then falls back only when `--allow-fallback` is enabled.
 - Scenario generation should use `--sensor-placement network` for map-backed data so the train/test CSVs keep the topology-aware pressure sensors written in `network.json`. Use `--leak-source candidates` when training/evaluating a candidate-location distribution; use `--leak-source events` only when the scenario should replay the small set of marked event rows from `leak_events.csv`.
+- The current Titahi Bay run is scoped as a single-source Gloaming Hill / Titahi Bay research graph. `PCC_PWRS261` Gloaming Hill is the preferred source boundary for this scenario; `PCC_PWRS263` Tuna Terrace / Pikarere should be generated as a separate pressure-zone scenario or treated later with a multi-boundary solver.
+- Pressure sensors are hypothetical topology-aware logger placements, not claimed real deployed field sensors. Twelve sensors is a dense research-pilot layout for identifiability checks; six to eight sensors is a more conservative sparse-deployment comparison.
+- Candidate leak rates should stay small relative to the local graph demand. The default range is 0.002-0.08 L/s, with normal training dominated by slow/moderate leaks and values near 0.08 L/s treated as burst-like stress examples.
+- Derived asset marker CSVs strip operational/privacy-leaning public fields such as SCADA-like tags, exact location/address fields, and free-text notes. Raw GIS snapshots, when retained, are provenance only and should not be treated as an operational-control dataset.
 
 ### `forward-model-refined/core/hydraulics.py` - Hydraulic Equations
 
