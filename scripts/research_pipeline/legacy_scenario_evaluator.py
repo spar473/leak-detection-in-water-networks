@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run inverse solvers on generated scenario CSVs and render result plots.
+"""Evaluate generated scenario CSVs and render result plots.
 
 The script supports two modes:
 - single case: pass --network and --scenario-dir
@@ -21,8 +21,7 @@ from pathlib import Path
 from tempfile import gettempdir
 from typing import Iterable
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
+ROOT = Path(__file__).resolve().parents[2]
 os.environ.setdefault("MPLCONFIGDIR", str(Path(gettempdir()) / "p4p-matplotlib-cache"))
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -1632,10 +1631,10 @@ def plot_overall_summary(summary: pd.DataFrame, output_dir: Path) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Evaluate inverse models and generate consistent visualizations")
+    parser = argparse.ArgumentParser(description="Evaluate generated scenario CSVs and render diagnostic plots")
     parser.add_argument("--network", type=str, default=str(ROOT / "data" / "networks_generated_sweep" / "network_n15.json"))
     parser.add_argument("--scenario-dir", type=str, default=str(ROOT / "data" / "synthetic" / "sweep" / "n15" / "leaks_1"))
-    parser.add_argument("--output-dir", type=str, default=str(ROOT / "results" / "single_leak_viz"))
+    parser.add_argument("--output-dir", type=str, default=str(ROOT / "results" / "generated_scenario_evaluation"))
     parser.add_argument("--run-sweep", action="store_true", help="Process all matching n*/leaks_* scenario directories")
     parser.add_argument("--sweep-root", type=str, default=str(ROOT / "data" / "synthetic" / "sweep"))
     parser.add_argument("--network-dir", type=str, default=str(ROOT / "data" / "networks_generated_sweep"))

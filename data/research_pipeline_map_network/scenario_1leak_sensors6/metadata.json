@@ -1,0 +1,31 @@
+{
+  "generator": "data/real_life_like/generate_scenario_from_real.py",
+  "measurement_type": "residual",
+  "measurement_equation": "head_noisy ~= A @ leak + noise",
+  "num_nodes": 35,
+  "num_sensors": 6,
+  "sensor_nodes": [
+    2,
+    3,
+    13,
+    19,
+    25,
+    34
+  ],
+  "sensor_selection": "network",
+  "excluded_nodes": [
+    0
+  ],
+  "leak_model": "leak_candidates_mapped_to_target_nodes",
+  "leak_source": "candidates",
+  "candidate_node_count": 9,
+  "candidate_sample_count": 10,
+  "leak_count": 1,
+  "noise_scale": 0.001,
+  "epsilon": 1e-05,
+  "train_samples": 20,
+  "test_samples": 5,
+  "seed": 20260611,
+  "real_folder": "data/research_pipeline_map_network",
+  "network_path": "data/research_pipeline_map_network/network.json"
+}

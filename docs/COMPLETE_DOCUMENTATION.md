@@ -232,7 +232,7 @@ Validation-based selection and sweeps:
 - `compare_lasso_ridge_classification.py` selects lambda and threshold values using validation classification metrics rather than reconstruction error alone.
 - Supported selection metrics are `f1`, `expected_cost`, `recall`, `precision`, `top1`, and `top3`.
 - `run_sensor_count_sweep.py` regenerates controlled datasets for multiple sensor counts and aggregates top-1, top-3, NRMSE, selected lambda, and refinement settings.
-- `scripts/visualize_single_leak_results.py` can use the same preprocessing and candidate-refinement path for single-scenario inspection.
+- `scripts/evaluate_generated_scenarios.py` can use the same preprocessing and candidate-refinement path for generated scenario inspection.
 
 ---
 
@@ -266,7 +266,7 @@ Experiment and orchestration layer
   generate_core_dataset.py
   compare_lasso_ridge_classification.py
   run_sensor_count_sweep.py
-  scripts/visualize_single_leak_results.py
+  scripts/evaluate_generated_scenarios.py
   inverse-model/experiments/
   forward-model-refined/tests/
   inverse-model/tests/
@@ -1477,10 +1477,10 @@ python inverse-model/experiments/exp_accuracy_sweep.py \
   --output-dir results/accuracy_sweep
 ```
 
-### 11.11 Run Single-Scenario Visualization
+### 11.11 Run Generated-Scenario Evaluation
 
 ```bash
-python scripts/visualize_single_leak_results.py \
+python scripts/evaluate_generated_scenarios.py \
   --network data/core_nodal/network/network.json \
   --scenario-dir data/core_nodal/scenario \
   --sensor-preprocess demean \
@@ -1488,7 +1488,7 @@ python scripts/visualize_single_leak_results.py \
   --candidate-refine-leaks 1
 ```
 
-This script uses the same preprocessing and candidate-refinement helpers as the validation-based comparison path and writes the same candidate-refinement diagnostics when enabled.
+This script evaluates an existing generated scenario, uses the same preprocessing and candidate-refinement helpers as the validation-based comparison path, and writes diagnostic plots when enabled.
 
 ### 11.12 Run Validation Scripts
 
@@ -1882,7 +1882,7 @@ P4P/
 ├── run_leak_detection_batch.py
 ├── run_sensor_count_sweep.py
 ├── scripts/
-│   └── visualize_single_leak_results.py
+│   └── evaluate_generated_scenarios.py
 ├── data/
 │   └── synthetic/
 │       └── smoke_n15/
