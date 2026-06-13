@@ -23,6 +23,7 @@ import math
 import os
 import sys
 import time
+import textwrap
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -151,6 +152,12 @@ def lonlat_to_web_mercator(lon: float, lat: float) -> tuple[float, float]:
     x = EARTH_RADIUS_M * math.radians(lon)
     y = EARTH_RADIUS_M * math.log(math.tan(math.pi / 4.0 + math.radians(lat) / 2.0))
     return x, y
+
+
+def web_mercator_to_lonlat(x: float, y: float) -> tuple[float, float]:
+    lon = math.degrees(x / EARTH_RADIUS_M)
+    lat = math.degrees(2.0 * math.atan(math.exp(y / EARTH_RADIUS_M)) - math.pi / 2.0)
+    return lon, lat
 
 
 def segment_length_m(coords: Iterable[tuple[float, float]]) -> float:
@@ -1678,6 +1685,33 @@ def add_scale_bar(ax: plt.Axes, extent: tuple[float, float, float, float]) -> No
     ax.text(sx + length / 2.0, sy + (y1 - y0) * 0.018, f"{int(length)} m", ha="center", va="bottom", fontsize=9)
 
 
+def padded_square_extent(
+    xs: Iterable[float],
+    ys: Iterable[float],
+    min_padding_m: float = 180.0,
+    padding_fraction: float = 0.11,
+) -> tuple[float, float, float, float]:
+    x_arr = np.asarray(list(xs), dtype=float)
+    y_arr = np.asarray(list(ys), dtype=float)
+    if x_arr.size == 0 or y_arr.size == 0:
+        raise ValueError("Cannot build plot extent without coordinates")
+    x_min, x_max = float(np.nanmin(x_arr)), float(np.nanmax(x_arr))
+    y_min, y_max = float(np.nanmin(y_arr)), float(np.nanmax(y_arr))
+    span = max(x_max - x_min, y_max - y_min, 500.0)
+    padding = max(min_padding_m, span * padding_fraction)
+    half_span = span / 2.0 + padding
+    cx = (x_min + x_max) / 2.0
+    cy = (y_min + y_max) / 2.0
+    return cx - half_span, cx + half_span, cy - half_span, cy + half_span
+
+
+def extent_to_bbox(extent: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
+    left_x, right_x, bottom_y, top_y = extent
+    west, south = web_mercator_to_lonlat(left_x, bottom_y)
+    east, north = web_mercator_to_lonlat(right_x, top_y)
+    return south, west, north, east
+
+
 def plot_network_topology(
     graph: nx.Graph,
     road_lines: list[RoadLine],
@@ -1695,51 +1729,87 @@ def plot_network_topology(
     disclaimer: str,
 ) -> tuple[bool, str | None]:
     output_png.parent.mkdir(parents=True, exist_ok=True)
-    south, west, north, east = bbox
-    left_x, bottom_y = lonlat_to_web_mercator(west, south)
-    right_x, top_y = lonlat_to_web_mercator(east, north)
-    plot_extent = (left_x, right_x, bottom_y, top_y)
+    network_xs = nodes_df["x_web_mercator"].astype(float).tolist()
+    network_ys = nodes_df["y_web_mercator"].astype(float).tolist()
+    for _u, _v, data in graph.edges(data=True):
+        for lon, lat in data.get("geometry", []):
+            x, y = lonlat_to_web_mercator(lon, lat)
+            network_xs.append(x)
+            network_ys.append(y)
+    focused_extent = padded_square_extent(network_xs, network_ys)
 
-    fig, ax = plt.subplots(figsize=(10.5, 10.5))
+    fig, ax = plt.subplots(figsize=(11.4, 10.2), constrained_layout=True)
     basemap_status = "osm_tiles"
-    basemap = build_osm_basemap(bbox, tile_zoom, cache_dir)
+    basemap = build_osm_basemap(extent_to_bbox(focused_extent), tile_zoom, cache_dir)
+    if basemap is None:
+        basemap = build_osm_basemap(bbox, tile_zoom, cache_dir)
     if basemap is not None:
         image, image_extent = basemap
-        ax.imshow(image, extent=image_extent, origin="upper", alpha=0.68, zorder=0)
+        ax.imshow(image, extent=image_extent, origin="upper", alpha=0.73, zorder=0)
+        plot_extent = (
+            max(focused_extent[0], image_extent[0]),
+            min(focused_extent[1], image_extent[1]),
+            max(focused_extent[2], image_extent[2]),
+            min(focused_extent[3], image_extent[3]),
+        )
+        if plot_extent[0] >= plot_extent[1] or plot_extent[2] >= plot_extent[3]:
+            plot_extent = image_extent
     else:
         basemap_status = "road_lines_only"
         ax.set_facecolor("#f2f2ef")
+        plot_extent = focused_extent
 
-    for line in road_lines:
-        xy = [lonlat_to_web_mercator(lon, lat) for lon, lat in line.coords]
-        ax.plot([p[0] for p in xy], [p[1] for p in xy], color="#9d9d9d", linewidth=0.7, alpha=0.50, zorder=1)
+    left_x, right_x, bottom_y, top_y = plot_extent
+
+    if basemap is None:
+        for line in road_lines:
+            xy = [lonlat_to_web_mercator(lon, lat) for lon, lat in line.coords]
+            ax.plot([p[0] for p in xy], [p[1] for p in xy], color="#9d9d9d", linewidth=0.7, alpha=0.50, zorder=1)
 
     role_style = {
-        "trunk": ("#0037b3", 4.2),
-        "distribution": ("#064ee4", 3.2),
-        "local_service_proxy": ("#5aa2ff", 2.0),
+        "trunk": ("#0037b3", 4.6),
+        "distribution": ("#0b57d0", 3.5),
+        "local_service_proxy": ("#3f8cff", 2.2),
     }
     edge_lookup = {row.pipe_id: row for row in pipes_df.itertuples(index=False)}
     for _u, _v, data in graph.edges(data=True):
         pipe = edge_lookup[data["pipe_id"]]
         color, width = role_style.get(pipe.role, ("#064ee4", 2.5))
         xy = [lonlat_to_web_mercator(lon, lat) for lon, lat in data["geometry"]]
+        ax.plot(
+            [p[0] for p in xy],
+            [p[1] for p in xy],
+            color="white",
+            linewidth=width + 2.2,
+            alpha=0.78,
+            solid_capstyle="round",
+            zorder=2,
+        )
         ax.plot([p[0] for p in xy], [p[1] for p in xy], color=color, linewidth=width, alpha=0.96, zorder=3)
 
     x_by_node = {int(row.node_index): float(row.x_web_mercator) for row in nodes_df.itertuples(index=False)}
     y_by_node = {int(row.node_index): float(row.y_web_mercator) for row in nodes_df.itertuples(index=False)}
     node_ids = [int(n) for n in graph.nodes]
     demand_nodes = [n for n in node_ids if n != 0 and n not in sensor_nodes]
-    ax.scatter([x_by_node[n] for n in demand_nodes], [y_by_node[n] for n in demand_nodes], s=30, c="black", zorder=5)
-    ax.scatter([x_by_node[0]], [y_by_node[0]], s=170, c="#ff4fd8", edgecolors="black", linewidths=0.8, zorder=7)
+    ax.scatter(
+        [x_by_node[n] for n in demand_nodes],
+        [y_by_node[n] for n in demand_nodes],
+        s=22,
+        c="#111111",
+        edgecolors="white",
+        linewidths=0.35,
+        alpha=0.86,
+        zorder=5,
+    )
+    ax.scatter([x_by_node[0]], [y_by_node[0]], s=190, c="#ff4fd8", edgecolors="black", linewidths=0.9, zorder=7)
     if sensor_nodes:
         ax.scatter(
             [x_by_node[n] for n in sensor_nodes],
             [y_by_node[n] for n in sensor_nodes],
-            s=78,
+            s=96,
             c="#1fbf75",
             edgecolors="black",
-            linewidths=0.7,
+            linewidths=0.8,
             zorder=8,
         )
 
@@ -1748,10 +1818,10 @@ def plot_network_topology(
         ax.scatter(
             [x_by_node[n] for n in candidate_nodes],
             [y_by_node[n] for n in candidate_nodes],
-            s=104,
+            s=116,
             facecolors="none",
             edgecolors="#e30000",
-            linewidths=1.7,
+            linewidths=1.8,
             zorder=9,
         )
     true_nodes = sorted(set(int(n) for n in leak_events.get("node_index", pd.Series(dtype=int)).tolist()))
@@ -1759,20 +1829,20 @@ def plot_network_topology(
         ax.scatter(
             [x_by_node[n] for n in true_nodes],
             [y_by_node[n] for n in true_nodes],
-            s=88,
+            s=118,
             c="#e30000",
             marker="x",
-            linewidths=2.0,
+            linewidths=2.4,
             zorder=10,
         )
 
     if asset_points_df is not None and not asset_points_df.empty:
         asset_styles = {
-            "water_hydrants": ("^", "#f39c12", 24, "Hydrant"),
-            "water_valves": ("s", "#777777", 20, "Valve"),
-            "water_reservoirs_tanks": ("D", "#ff4fd8", 42, "Reservoir/tank asset"),
+            "water_hydrants": ("^", "#d97706", 18, 0.48, "Hydrant"),
+            "water_valves": ("s", "#6b7280", 10, 0.26, "Valve"),
+            "water_reservoirs_tanks": ("D", "#ff4fd8", 54, 0.84, "Reservoir/tank asset"),
         }
-        for layer_name, (marker, color, size, _label) in asset_styles.items():
+        for layer_name, (marker, color, size, alpha, _label) in asset_styles.items():
             subset = asset_points_df[asset_points_df["asset_layer"] == layer_name]
             if subset.empty:
                 continue
@@ -1784,19 +1854,45 @@ def plot_network_topology(
                     xs.append(x)
                     ys.append(y)
             if xs:
-                ax.scatter(xs, ys, s=size, marker=marker, c=color, edgecolors="black", linewidths=0.35, alpha=0.80, zorder=6)
+                ax.scatter(xs, ys, s=size, marker=marker, c=color, edgecolors="black", linewidths=0.25, alpha=alpha, zorder=4)
 
     ax.set_xlim(left_x, right_x)
     ax.set_ylim(bottom_y, top_y)
     ax.set_xticks([])
     ax.set_yticks([])
-    ax.set_title(title, fontsize=15, pad=12)
+    ax.set_title(title, fontsize=16, pad=10)
+    asset_count = 0 if asset_points_df is None else int(len(asset_points_df))
+    source_summary = (
+        "Road-centreline proxy reduced to research graph"
+        if "road centrelines" in disclaimer.lower()
+        else "Public GIS water mains reduced to research graph"
+    )
+    summary_lines = [
+        source_summary,
+        f"{len(node_ids)} generated nodes / {graph.number_of_edges()} pipes",
+        f"{len(sensor_nodes)} pressure sensors; {len(candidate_nodes)} leak candidates",
+        f"{asset_count:,} public GIS asset markers retained as context",
+    ]
+    ax.text(
+        0.99,
+        0.99,
+        "\n".join(summary_lines),
+        transform=ax.transAxes,
+        fontsize=8.8,
+        color="#111827",
+        ha="right",
+        va="top",
+        linespacing=1.25,
+        bbox={"facecolor": "white", "edgecolor": "#666666", "alpha": 0.86, "pad": 5},
+        zorder=21,
+    )
+    wrapped_disclaimer = textwrap.fill(disclaimer, width=116)
     ax.text(
         0.01,
         0.012,
-        disclaimer,
+        wrapped_disclaimer,
         transform=ax.transAxes,
-        fontsize=8.5,
+        fontsize=7.9,
         color="#2f2f2f",
         ha="left",
         va="bottom",
@@ -1806,9 +1902,9 @@ def plot_network_topology(
     add_scale_bar(ax, plot_extent)
 
     legend_items = [
-        Line2D([0], [0], color="#0037b3", lw=4.2, label="Trunk/backbone pipe"),
-        Line2D([0], [0], color="#064ee4", lw=3.2, label="Distribution pipe"),
-        Line2D([0], [0], color="#5aa2ff", lw=2.0, label="Local/service proxy"),
+        Line2D([0], [0], color="#0037b3", lw=4.6, label="Trunk/backbone pipe"),
+        Line2D([0], [0], color="#0b57d0", lw=3.5, label="Distribution pipe"),
+        Line2D([0], [0], color="#3f8cff", lw=2.2, label="Local/service proxy"),
         Line2D([0], [0], marker="o", color="black", lw=0, markersize=6, label="Junction/demand node"),
         Line2D([0], [0], marker="o", color="#ff4fd8", markeredgecolor="black", lw=0, markersize=10, label="Source/reservoir"),
         Line2D([0], [0], marker="o", color="#1fbf75", markeredgecolor="black", lw=0, markersize=8, label="Pressure sensor"),
@@ -1821,10 +1917,93 @@ def plot_network_topology(
         if not asset_points_df[asset_points_df["asset_layer"] == "water_valves"].empty:
             legend_items.append(Line2D([0], [0], marker="s", color="#777777", markeredgecolor="black", lw=0, markersize=5, label="Public GIS valve"))
     ax.legend(handles=legend_items, loc="upper left", fontsize=8.5, framealpha=0.88)
-    fig.tight_layout()
     fig.savefig(output_png, dpi=260)
     plt.close(fig)
     return basemap_status == "osm_tiles", basemap_status
+
+
+def graph_from_network_json(network_json: dict) -> nx.Graph:
+    graph = nx.Graph()
+    node_lonlat = {
+        int(node["id"]): (float(node["lon"]), float(node["lat"]))
+        for node in network_json.get("nodes", [])
+    }
+    graph.add_nodes_from(node_lonlat)
+    for edge in network_json.get("edges", []):
+        source = int(edge["source"])
+        target = int(edge["target"])
+        geometry = edge.get("geometry_lonlat") or [node_lonlat[source], node_lonlat[target]]
+        geometry = [(float(lon), float(lat)) for lon, lat in geometry]
+        graph.add_edge(source, target, pipe_id=edge.get("pipe_id"), geometry=geometry)
+    return graph
+
+
+def read_existing_sensor_nodes(output_dir: Path, network_json: dict) -> list[int]:
+    sensor_path = output_dir / "sensor_nodes.csv"
+    if sensor_path.exists():
+        sensor_df = pd.read_csv(sensor_path)
+        if "sensor_node" in sensor_df.columns:
+            return [int(node) for node in sensor_df["sensor_node"].dropna().tolist()]
+    return [int(node) for node in network_json.get("metadata", {}).get("sensor_nodes", [])]
+
+
+def refresh_existing_topology(output_dir: Path, tile_zoom: int, place: str) -> dict:
+    network_path = output_dir / "network.json"
+    if not network_path.exists():
+        raise FileNotFoundError(f"Cannot refresh topology; missing {network_path}")
+    with open(network_path, "r", encoding="utf-8") as handle:
+        network_json = json.load(handle)
+
+    nodes_df = pd.read_csv(output_dir / "nodes.csv")
+    pipes_df = pd.read_csv(output_dir / "pipes.csv")
+    leak_candidates = pd.read_csv(output_dir / "leak_candidates.csv") if (output_dir / "leak_candidates.csv").exists() else pd.DataFrame()
+    leak_events = pd.read_csv(output_dir / "leak_events.csv") if (output_dir / "leak_events.csv").exists() else pd.DataFrame()
+    asset_points_df = pd.read_csv(output_dir / "asset_markers.csv") if (output_dir / "asset_markers.csv").exists() else None
+
+    metadata = network_json.get("metadata", {})
+    bbox = tuple(metadata.get("bbox_south_west_north_east", DEFAULT_BBOX))
+    graph = graph_from_network_json(network_json)
+    sensor_nodes = read_existing_sensor_nodes(output_dir, network_json)
+    title = f"Titahi Bay / Gloaming Hill research network - {len(graph.nodes)} nodes, {len(sensor_nodes)} sensors"
+    basemap_ok, basemap_status = plot_network_topology(
+        graph,
+        [],
+        nodes_df,
+        pipes_df,
+        sensor_nodes,
+        leak_candidates,
+        leak_events,
+        asset_points_df,
+        bbox,
+        output_dir / "network_topology.png",
+        tile_zoom,
+        output_dir / ".tile_cache",
+        title=title,
+        disclaimer=metadata.get("disclaimer", ASSET_DISCLAIMER),
+    )
+
+    validation_path = output_dir / "validation_summary.json"
+    if validation_path.exists():
+        with open(validation_path, "r", encoding="utf-8") as handle:
+            validation = json.load(handle)
+    else:
+        validation = {}
+    validation["basemap"] = {"osm_tiles": basemap_ok, "status": basemap_status}
+    validation["topology_plot"] = {
+        "style": "focused_map_backed_presentation",
+        "refreshed_from_existing_artifacts": True,
+        "title": title,
+        "png": "network_topology.png",
+        "notes": [
+            "Plot extent is cropped to the generated network footprint with padding.",
+            "Public GIS asset markers are retained as subdued context.",
+            "Generated research pipes, pressure sensors, and leak markers are drawn as the foreground data.",
+        ],
+    }
+    with open(validation_path, "w", encoding="utf-8") as handle:
+        json.dump(validation, handle, indent=2)
+        handle.write("\n")
+    return validation
 
 
 def write_html_map(
@@ -2244,7 +2423,7 @@ def generate_map_network(args: argparse.Namespace) -> dict:
         args.output_dir / "network_topology.png",
         args.tile_zoom,
         args.output_dir / ".tile_cache",
-        title=f"Map-backed synthetic water network - {args.place}",
+        title=f"Titahi Bay / Gloaming Hill research network - {len(water_graph.nodes)} nodes, {len(sensor_nodes)} sensors",
         disclaimer=metadata["disclaimer"],
     )
     validation["basemap"] = {"osm_tiles": basemap_ok, "status": basemap_status}
@@ -2287,6 +2466,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=20260606, help="Deterministic random seed")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory")
     parser.add_argument("--make-html", action="store_true", help="Also write network_topology.html with Folium")
+    parser.add_argument(
+        "--refresh-topology-only",
+        action="store_true",
+        help="Redraw network_topology.png from existing output-dir artifacts without regenerating the dataset",
+    )
     parser.add_argument("--offline", action="store_true", help="Compatibility shortcut for --data-source offline")
     parser.add_argument("--allow-fallback", action=argparse.BooleanOptionalAction, default=True, help="Allow fallback from Wellington Water GIS to OSM/offline proxy if public GIS is unavailable")
     parser.add_argument("--arcgis-service-url", default=WELLINGTON_WATER_MAPSERVER, help="ArcGIS MapServer URL for PCC 3 Waters Underground Services")
@@ -2309,6 +2493,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.refresh_topology_only:
+        validation = refresh_existing_topology(args.output_dir, args.tile_zoom, args.place)
+        print(f"Refreshed map-backed topology plot in: {args.output_dir}")
+        if validation.get("basemap", {}).get("status") != "osm_tiles":
+            print(f"Basemap status: {validation.get('basemap', {}).get('status')}")
+        return
+
     validation = generate_map_network(args)
     print(f"Saved map-backed network artifacts to: {args.output_dir}")
     print(

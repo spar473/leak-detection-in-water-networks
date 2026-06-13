@@ -42,5 +42,16 @@
     "osm_tiles": true,
     "status": "osm_tiles"
   },
-  "html_written": true
+  "html_written": true,
+  "topology_plot": {
+    "style": "focused_map_backed_presentation",
+    "refreshed_from_existing_artifacts": true,
+    "title": "Titahi Bay / Gloaming Hill research network - 60 nodes, 12 sensors",
+    "png": "network_topology.png",
+    "notes": [
+      "Plot extent is cropped to the generated network footprint with padding.",
+      "Public GIS asset markers are retained as subdued context.",
+      "Generated research pipes, pressure sensors, and leak markers are drawn as the foreground data."
+    ]
+  }
 }
