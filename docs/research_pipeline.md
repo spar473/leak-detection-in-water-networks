@@ -34,6 +34,7 @@ The top-level `scripts/` directory keeps runnable entry points and existing proj
 
 - `scripts/run_full_experiment.py` is the command-line runner for this research pipeline.
 - `scripts/evaluate_generated_scenarios.py` is the legacy generated-CSV scenario evaluator; it also renders diagnostic plots for those scenarios.
+- `scripts/run_research_analysis_suite.py` runs focused scenario-file analyses for existing `sensitivity_A.npy`, `train.csv`, and `test.csv` folders. Use `--only` to run one analysis group instead of the full suite.
 - `scripts/research_pipeline/` contains the implementation modules used by that runner.
 
 The helper package is split by responsibility:
@@ -41,6 +42,7 @@ The helper package is split by responsibility:
 - `common.py`: network loading, sensitivity caching, leak simulation, metrics helpers.
 - `inverse_solvers.py`: OLS, Ridge, and LASSO linear inverse solvers.
 - `diagnostics.py`: rank, conditioning, singular values, and L-curve plotting.
+- `research_analysis.py`: shared CSV loading, matrix diagnostics, inverse-solve, metric, and graph helpers for the scenario-file analysis scripts.
 - `node_importance.py`: centrality, redundancy, and sensitivity importance.
 - `effective_network.py`: geographic/topology clustering and reduced solves.
 - `regional_search.py`: hierarchical region refinement.
@@ -105,6 +107,65 @@ Figures:
 HTML:
 
 - `html/map_backed_prediction_<case>.html`
+
+## Scenario-File Research Analyses
+
+These scripts analyse existing generated scenario folders without replacing the current pipeline. They expect the usual files: `sensitivity_A.npy`, `train.csv`, `test.csv`, optional `metadata.json`, and optional `network.json`.
+
+Quick suite run:
+
+```bash
+python scripts/run_research_analysis_suite.py \
+  --network data/real_life_like/map_backed_titahi_bay/network.json \
+  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --output-dir results/research_analysis/full_suite \
+  --skip-demand-uncertainty \
+  --skip-sensor-sweep
+```
+
+Single-analysis runs use the same entry point with `--only`:
+
+```bash
+python scripts/run_research_analysis_suite.py \
+  --network data/real_life_like/map_backed_titahi_bay/network.json \
+  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --output-dir results/research_analysis/identifiability_only \
+  --only identifiability
+
+python scripts/run_research_analysis_suite.py \
+  --network data/real_life_like/map_backed_titahi_bay/network.json \
+  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --output-dir results/research_analysis/ols_only \
+  --only ols
+
+python scripts/run_research_analysis_suite.py \
+  --network data/real_life_like/map_backed_titahi_bay/network.json \
+  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --output-dir results/research_analysis/lambda_only \
+  --only lambda
+```
+
+The analysis outputs support dissertation claims as follows:
+
+- Identifiability analysis reports rank, entropy effective rank, singular values, condition number, column norms, and highly correlated leak-node pairs.
+- OLS variant analysis compares pseudoinverse OLS, clipped OLS, non-negative least squares, truncated SVD OLS, and Ridge reference predictions.
+- Lambda sweep analysis produces Ridge/LASSO L-curves, accuracy and sparsity curves, and selected-lambda summaries.
+- Sensor sweep analysis compares random, degree, greedy-rank, and greedy-conditioning placements.
+- Demand uncertainty analysis recomputes `A` under perturbed assumed demands and evaluates robustness on the same test scenarios.
+- Topology analysis joins degree, centrality, source distance, articulation status, and clustering coefficient to sensitivity observability and optional prediction errors.
+- Refinement analysis evaluates the existing residual-based candidate refinement logic.
+- Error-map plotting turns prediction CSVs into confusion, error-frequency, top-k success, and example true-vs-predicted network maps.
+
+Interpretation guide:
+
+- Rank is the number of independent sensor equations available in `A`; if it is much smaller than candidate-node count, the inverse problem is underdetermined.
+- Effective rank is entropy-based and shows how many singular directions carry meaningful information, even when algebraic rank is nonzero.
+- A large condition number means sensor noise or demand/model mismatch can strongly perturb reconstructed leaks.
+- Fast singular-value decay means only a few leak-pattern directions are well observed.
+- Low column norms mark weakly observable leak nodes.
+- High absolute column correlations mark node pairs that produce similar sensor signatures and are likely to be confused.
+- L-curve corners are practical compromises between fitting `Ax ~= y` and controlling the solution norm.
+- Topology metrics help explain where poor observability or repeated errors arise, but should be interpreted alongside sensitivity metrics.
 
 ## Assumptions
 

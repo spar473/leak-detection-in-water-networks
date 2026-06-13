@@ -9,6 +9,16 @@ import numpy as np
 import pandas as pd
 
 
+def entropy_effective_rank(singular_values: np.ndarray) -> float:
+    """Entropy effective rank from normalised singular values."""
+    singular_values = np.asarray(singular_values, dtype=float)
+    if singular_values.size == 0:
+        return 0.0
+    weights = singular_values / (np.sum(singular_values) + 1e-30)
+    entropy = -float(np.sum(weights * np.log(weights + 1e-30)))
+    return float(np.exp(entropy))
+
+
 def matrix_diagnostics(A: np.ndarray, case_id: str, sensor_count: int, noise_level: float) -> dict[str, object]:
     """Compute rank, singular values, conditioning, and problem type."""
     singular_values = np.linalg.svd(A, compute_uv=False)
@@ -16,6 +26,7 @@ def matrix_diagnostics(A: np.ndarray, case_id: str, sensor_count: int, noise_lev
     cond = float(np.linalg.cond(A))
     m, n = A.shape
     effective = int(np.sum(singular_values / (singular_values[0] if singular_values.size else 1.0) > 1e-3))
+    entropy_rank = entropy_effective_rank(singular_values)
     if m < n:
         problem_type = "underdetermined"
     elif m > n:
@@ -34,6 +45,7 @@ def matrix_diagnostics(A: np.ndarray, case_id: str, sensor_count: int, noise_lev
         "rank": rank,
         "condition_number": cond,
         "effective_identifiable_parameters": effective,
+        "effective_rank_entropy": entropy_rank,
         "problem_type": problem_type,
         "singular_values": singular_values,
     }
@@ -68,4 +80,3 @@ def plot_l_curve(l_curve_df: pd.DataFrame, out_path: Path, title: str) -> None:
     plt.tight_layout()
     plt.savefig(out_path, dpi=220)
     plt.close()
-
