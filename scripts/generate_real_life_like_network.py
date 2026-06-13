@@ -327,9 +327,9 @@ def generate_demand_timeseries(nodes_df: pd.DataFrame, days: int, rng: np.random
 
 def weighted_pipe_ids(pipes_df: pd.DataFrame, rng: np.random.Generator, size: int) -> np.ndarray:
     """Sample pipe IDs using leak risk weights."""
-    weights = pipes_df["leak_risk_weight"].to_numpy(dtype=float)
+    weights = np.asarray(pipes_df["leak_risk_weight"], dtype=float)
     weights = weights / weights.sum()
-    return rng.choice(pipes_df["pipe_id"].to_numpy(), size=size, replace=True, p=weights)
+    return rng.choice(np.asarray(pipes_df["pipe_id"]), size=size, replace=True, p=weights)
 
 
 def generate_leak_events(

@@ -1446,7 +1446,7 @@ def generate_leak_tables(
     if not (candidate_leak_rate_min_lps <= candidate_leak_rate_median_lps <= candidate_leak_rate_max_lps):
         raise ValueError("--candidate-leak-rate-median-lps must sit within the configured min/max bounds")
 
-    weights = pipes_df["leak_propensity"].to_numpy(dtype=float)
+    weights = np.asarray(pipes_df["leak_propensity"], dtype=float)
     weights = weights / weights.sum()
     candidate_count = min(candidate_count, len(pipes_df))
     candidate_idxs = rng.choice(np.arange(len(pipes_df)), size=candidate_count, replace=False, p=weights)

@@ -13,7 +13,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Any, cast
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
 
@@ -28,7 +30,7 @@ from research_pipeline.effective_network import (
     save_cluster_map,
     topology_clusters,
 )
-from research_pipeline.inverse_solvers import ridge_l_curve, solve_all_methods
+from research_pipeline.inverse_solvers import SolverResult, ridge_l_curve, solve_all_methods
 from research_pipeline.maintenance_strategy import build_maintenance_recommendations
 from research_pipeline.node_importance import compute_node_importance, save_node_importance_outputs
 from research_pipeline.regional_search import plot_regional_search, regional_search
@@ -50,6 +52,38 @@ from research_pipeline.visualisation import (
     plot_prediction_overlay,
     write_prediction_html,
 )
+
+
+@dataclass(frozen=True)
+class CasePayload:
+    x_true: np.ndarray
+    predictions: dict[str, np.ndarray]
+    sensors: list[int]
+    sensor_count: int
+    noise_level: float
+    leak_count: int
+
+
+def dataframe_records(df: pd.DataFrame) -> list[dict[str, object]]:
+    columns = [str(column) for column in df.columns]
+    return [dict(zip(columns, row)) for row in df.itertuples(index=False, name=None)]
+
+
+def select_columns(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
+    return df.loc[:, columns].copy()
+
+
+def rows_matching(df: pd.DataFrame, column: str, value: str) -> pd.DataFrame:
+    mask = np.asarray(df[column].astype(str) == value, dtype=bool)
+    return df.loc[mask, :].copy()
+
+
+def as_int(value: object) -> int:
+    return int(cast(Any, value))
+
+
+def as_float(value: object) -> float:
+    return float(cast(Any, value))
 
 
 def parse_args() -> argparse.Namespace:
@@ -84,7 +118,7 @@ def evaluate_solution(
     x_true: np.ndarray,
     y: np.ndarray,
     A: np.ndarray,
-    solver_result,
+    solver_result: SolverResult,
 ) -> dict[str, object]:
     """Convert one solver result into reportable metrics."""
     x_hat = solver_result.x_hat
@@ -135,15 +169,25 @@ def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
         .sort_values(["mean_graph_distance", "mean_residual_norm"])
     )
     best = grouped.iloc[0].to_dict() if not grouped.empty else {}
-    worst_cases = (
-        results_df.sort_values(["graph_distance_error", "residual_norm"], ascending=False)
-        .head(10)[["case_id", "method", "true_leak_node", "predicted_top_node", "graph_distance_error", "residual_norm"]]
-        .to_dict(orient="records")
+    worst_cases = dataframe_records(
+        select_columns(
+            results_df.sort_values("residual_norm", ascending=False)
+            .sort_values("graph_distance_error", ascending=False)
+            .head(10),
+            ["case_id", "method", "true_leak_node", "predicted_top_node", "graph_distance_error", "residual_norm"],
+        )
     )
-    ols_rows = results_df[results_df["method"] == "OLS"]
-    ols_unstable = bool((ols_rows["condition_number_A"].replace([np.inf, -np.inf], np.nan).median() > 1e8) or (ols_rows["sparsity"].median() > max(5, results_df["sensor_count"].median())))
+    ols_rows = rows_matching(results_df, "method", "OLS")
+    ols_condition = np.asarray(ols_rows["condition_number_A"], dtype=float)
+    ols_condition = np.where(np.isfinite(ols_condition), ols_condition, np.nan)
+    ols_sparsity = np.asarray(ols_rows["sparsity"], dtype=float)
+    sensor_counts = np.asarray(results_df["sensor_count"], dtype=float)
+    median_condition = float(np.nanmedian(ols_condition)) if ols_condition.size else 0.0
+    median_sparsity = float(np.nanmedian(ols_sparsity)) if ols_sparsity.size else 0.0
+    median_sensor_count = float(np.nanmedian(sensor_counts)) if sensor_counts.size else 0.0
+    ols_unstable = bool(median_condition > 1e8 or median_sparsity > max(5.0, median_sensor_count))
     payload = {
-        "by_method": grouped.to_dict(orient="records"),
+        "by_method": dataframe_records(grouped),
         "best_performing_method": best,
         "worst_failure_cases": worst_cases,
         "ols_unstable": ols_unstable,
@@ -154,25 +198,30 @@ def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
 
 def identify_lasso_failures(results_df: pd.DataFrame, cluster_map: dict[int, int], out_path: Path) -> pd.DataFrame:
     """Classify LASSO failure cases for visual review."""
-    lasso = results_df[results_df["method"] == "LASSO"].copy()
+    lasso = rows_matching(results_df, "method", "LASSO")
     rows = []
-    for row in lasso.itertuples():
-        true_cluster = cluster_map.get(int(row.true_leak_node), -1)
-        pred_cluster = cluster_map.get(int(row.predicted_top_node), -2)
-        if int(row.graph_distance_error) == 0:
+    for item in dataframe_records(lasso):
+        true_node = as_int(item["true_leak_node"])
+        pred_node = as_int(item["predicted_top_node"])
+        graph_error = as_float(item["graph_distance_error"])
+        predicted_magnitude = as_float(item["predicted_magnitude"])
+        true_cluster = cluster_map.get(true_node, -1)
+        pred_cluster = cluster_map.get(pred_node, -2)
+        if int(graph_error) == 0:
             failure_type = "correct"
         elif true_cluster == pred_cluster:
             failure_type = "right_region_wrong_node"
-        elif row.predicted_magnitude <= 1e-10:
+        elif predicted_magnitude <= 1e-10:
             failure_type = "missed_leak"
         else:
             failure_type = "wrong_region"
-        item = row._asdict()
-        item.pop("Index", None)
         item["failure_type"] = failure_type
         rows.append(item)
     failure_df = pd.DataFrame(rows)
-    failure_df = failure_df[failure_df["failure_type"] != "correct"].sort_values(["graph_distance_error", "residual_norm"], ascending=False)
+    if not failure_df.empty:
+        incorrect_mask = np.asarray(failure_df["failure_type"].astype(str) != "correct", dtype=bool)
+        failure_df = failure_df.loc[incorrect_mask, :].copy()
+        failure_df = failure_df.sort_values("residual_norm", ascending=False).sort_values("graph_distance_error", ascending=False)
     failure_df.to_csv(out_path, index=False)
     return failure_df
 
@@ -204,7 +253,7 @@ def main() -> None:
     diagnostic_rows: list[dict[str, object]] = []
     effective_rows: list[dict[str, object]] = []
     regional_rows: list[dict[str, object]] = []
-    case_payloads: dict[str, dict[str, object]] = {}
+    case_payloads: dict[str, CasePayload] = {}
     first_case_id: str | None = None
     first_sensors: list[int] | None = None
 
@@ -241,14 +290,14 @@ def main() -> None:
 
                     solver_results = solve_all_methods(A, y_cases[trial], args.ridge_alpha, args.lasso_alpha)
                     predictions = {method: result.x_hat for method, result in solver_results.items()}
-                    case_payloads[case_id] = {
-                        "x_true": x_cases[trial],
-                        "predictions": predictions,
-                        "sensors": sensors,
-                        "sensor_count": sensor_count,
-                        "noise_level": noise_level,
-                        "leak_count": leak_count,
-                    }
+                    case_payloads[case_id] = CasePayload(
+                        x_true=x_cases[trial],
+                        predictions=predictions,
+                        sensors=sensors,
+                        sensor_count=sensor_count,
+                        noise_level=noise_level,
+                        leak_count=leak_count,
+                    )
                     for method, solver_result in solver_results.items():
                         result_rows.append(
                             evaluate_solution(
@@ -319,7 +368,7 @@ def main() -> None:
                                 plot_prediction_overlay(
                                     network,
                                     x_cases[trial],
-                                    {"Full Ridge": eff["full_solution"]},
+                                    {"Full Ridge": cast(np.ndarray, eff["full_solution"])},
                                     sensors,
                                     figures_dir / f"effective_network_prediction_{case_id}.png",
                                     f"Effective Network Refinement {case_id}: cluster={eff['top_cluster']}",
@@ -337,6 +386,7 @@ def main() -> None:
                             seed=args.seed,
                         )
                         true_node = int(network.nodes[int(np.argmax(x_cases[trial]))])
+                        pred_node = as_int(regional["pred_node"])
                         regional_rows.append(
                             {
                                 "case_id": case_id,
@@ -344,9 +394,9 @@ def main() -> None:
                                 "noise_level": noise_level,
                                 "leak_count": leak_count,
                                 "true_node": true_node,
-                                "pred_node": int(regional["pred_node"]),
-                                "graph_distance_error": graph_distance(network, true_node, int(regional["pred_node"])),
-                                "euclidean_distance_error": euclidean_distance(network, true_node, int(regional["pred_node"])),
+                                "pred_node": pred_node,
+                                "graph_distance_error": graph_distance(network, true_node, pred_node),
+                                "euclidean_distance_error": euclidean_distance(network, true_node, pred_node),
                                 "steps_json": json.dumps(regional["steps"]),
                             }
                         )
@@ -380,39 +430,42 @@ def main() -> None:
     regional_df.to_csv(results_dir / "regional_search_results.csv", index=False)
 
     lasso_failures = identify_lasso_failures(results_df, cluster_maps["geographic"], results_dir / "lasso_failure_cases.csv")
-    for idx, row in enumerate(lasso_failures.head(5).itertuples()):
-        payload = case_payloads.get(row.case_id)
+    for idx, row in enumerate(dataframe_records(lasso_failures.head(5))):
+        case_id = str(row["case_id"])
+        payload = case_payloads.get(case_id)
         if payload is None:
             continue
+        failure_type = str(row["failure_type"])
+        graph_error = as_float(row["graph_distance_error"])
         plot_prediction_overlay(
             network,
-            payload["x_true"],
-            payload["predictions"],
-            payload["sensors"],
+            payload.x_true,
+            payload.predictions,
+            payload.sensors,
             figures_dir / f"lasso_failure_case_{idx}.png",
-            f"LASSO Failure {idx}: {row.failure_type}, graph error={row.graph_distance_error:g}",
+            f"LASSO Failure {idx}: {failure_type}, graph error={graph_error:g}",
         )
         plot_prediction_overlay(
             network,
-            payload["x_true"],
-            payload["predictions"],
-            payload["sensors"],
+            payload.x_true,
+            payload.predictions,
+            payload.sensors,
             figures_dir / f"model_prediction_overlay_{idx}.png",
-            f"Prediction Overlay {idx}: case {row.case_id}",
+            f"Prediction Overlay {idx}: case {case_id}",
         )
 
     if first_case_id is not None:
         first = case_payloads[first_case_id]
         plot_prediction_overlay(
             network,
-            first["x_true"],
-            first["predictions"],
-            first["sensors"],
+            first.x_true,
+            first.predictions,
+            first.sensors,
             figures_dir / "network_topology_enhanced.png",
-            f"Enhanced Topology {first_case_id}: sensors={first['sensor_count']}, noise={first['noise_level']:g}",
+            f"Enhanced Topology {first_case_id}: sensors={first.sensor_count}, noise={first.noise_level:g}",
             importance=node_importance_df,
         )
-        hotspot_scores = results_df.groupby("predicted_top_node").size()
+        hotspot_scores = pd.Series(results_df.groupby("predicted_top_node").size())
         plot_error_heatmap(
             network,
             hotspot_scores,
@@ -434,6 +487,9 @@ def main() -> None:
     if not effective_df.empty:
         effective_improvement = float((effective_df["full_graph_error"] - effective_df["refined_graph_error"]).mean())
 
+    worst_failure_cases = summary.get("worst_failure_cases", [])
+    if not isinstance(worst_failure_cases, list):
+        worst_failure_cases = []
     run_summary = {
         "network": str(Path(args.network).resolve()),
         "num_nodes": network.num_nodes,
@@ -443,11 +499,13 @@ def main() -> None:
         "leak_counts": args.leak_counts,
         "n_trials": args.n_trials,
         "best_performing_method": summary.get("best_performing_method", {}),
-        "worst_failure_cases": summary.get("worst_failure_cases", [])[:5],
+        "worst_failure_cases": worst_failure_cases[:5],
         "most_important_nodes": node_importance_df.head(5)["node_id"].astype(int).tolist(),
         "ols_unstable": summary.get("ols_unstable"),
         "effective_network_mean_graph_error_improvement": effective_improvement,
-        "top_maintenance_nodes": maintenance_df.head(5)[["node_id", "recommended_action", "maintenance_score"]].to_dict(orient="records"),
+        "top_maintenance_nodes": dataframe_records(
+            select_columns(maintenance_df.head(5), ["node_id", "recommended_action", "maintenance_score"])
+        ),
     }
     (results_dir / "research_pipeline_run_summary.json").write_text(json.dumps(run_summary, indent=2), encoding="utf-8")
     print(json.dumps(run_summary, indent=2))

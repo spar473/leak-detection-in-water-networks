@@ -82,8 +82,8 @@ class LambdaSweepRunner:
     @staticmethod
     def select_lcurve_corner(df: pd.DataFrame) -> float:
         """Heuristic corner detection using max distance from chord in log-log space."""
-        x = np.log10(np.maximum(df["solution_norm"].to_numpy(dtype=float), 1e-20))
-        y = np.log10(np.maximum(df["residual_norm"].to_numpy(dtype=float), 1e-20))
+        x = np.log10(np.maximum(np.asarray(df["solution_norm"], dtype=float), 1e-20))
+        y = np.log10(np.maximum(np.asarray(df["residual_norm"], dtype=float), 1e-20))
         p0 = np.array([x[0], y[0]])
         p1 = np.array([x[-1], y[-1]])
         line = p1 - p0

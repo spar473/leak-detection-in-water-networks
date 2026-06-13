@@ -81,7 +81,7 @@ def save_node_importance_outputs(df: pd.DataFrame, network: NetworkData, results
     pos = {node: tuple(network.xy[network.id_to_index[node]]) for node in network.nodes}
     plt.figure(figsize=(8.5, 6.5))
     nx.draw_networkx_edges(network.graph, pos, width=1.2, alpha=0.45, edge_color="#6b7280")
-    values = df.set_index("node_id").loc[network.nodes, "importance_score"].to_numpy()
+    values = np.asarray(df.set_index("node_id").loc[network.nodes, "importance_score"], dtype=float)
     nodes = nx.draw_networkx_nodes(network.graph, pos, node_color=values, cmap="viridis", node_size=80, linewidths=0.4, edgecolors="black")
     top = df.head(8)
     labels = {int(row.node_id): str(int(row.node_id)) for row in top.itertuples()}

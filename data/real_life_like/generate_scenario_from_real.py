@@ -224,7 +224,7 @@ def main():
     # demand_timeseries.csv columns are N0..N{n-1}
     demand_cols = [f"N{i}" for i in range(num_nodes) if f"N{i}" in demand_ts.columns]
     if demand_cols:
-        avg_profile = demand_ts[demand_cols].astype(float).mean(axis=0).to_numpy(dtype=float)
+        avg_profile = np.asarray(demand_ts.loc[:, demand_cols].astype(float).mean(axis=0), dtype=float)
         # ensure ordering by node index
         if len(avg_profile) != num_nodes:
             avg_profile = np.array(network.demands, dtype=float)

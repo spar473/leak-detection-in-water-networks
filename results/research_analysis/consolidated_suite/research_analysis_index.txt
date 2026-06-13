@@ -1,0 +1,36 @@
+Research Analysis Index
+
+Identifiability
+- results/research_analysis/consolidated_suite/identifiability/identifiability_summary.csv
+- results/research_analysis/consolidated_suite/identifiability/identifiability_summary.json
+- results/research_analysis/consolidated_suite/identifiability/singular_value_spectrum.png
+
+OLS Variants
+- results/research_analysis/consolidated_suite/ols_variants/ols_variant_summary.csv
+- results/research_analysis/consolidated_suite/ols_variants/node_predictions.csv
+- results/research_analysis/consolidated_suite/ols_variants/example_reconstruction.png
+
+Lambda Sweep
+- results/research_analysis/consolidated_suite/lambda_sweep/lambda_sweep_summary.csv
+- results/research_analysis/consolidated_suite/lambda_sweep/best_lambda_summary.json
+- results/research_analysis/consolidated_suite/lambda_sweep/ridge_l_curve.png
+- results/research_analysis/consolidated_suite/lambda_sweep/lasso_l_curve.png
+
+Topology
+- results/research_analysis/consolidated_suite/topology_identifiability/topology_identifiability_nodes.csv
+- results/research_analysis/consolidated_suite/topology_identifiability/topology_vs_observability.png
+- results/research_analysis/consolidated_suite/topology_identifiability/network_metric_overlay.png
+
+Refinement
+- results/research_analysis/consolidated_suite/refinement_gain/refinement_gain_summary.csv
+- results/research_analysis/consolidated_suite/refinement_gain/candidate_trials.csv
+- results/research_analysis/consolidated_suite/refinement_gain/refinement_gain_barplot.png
+
+Error Maps
+- results/research_analysis/consolidated_suite/error_maps/confusion_heatmap_true_vs_pred.png
+- results/research_analysis/consolidated_suite/error_maps/topk_success_map.png
+- results/research_analysis/consolidated_suite/error_maps/example_true_vs_pred_map.png
+
+Sensor Sweep
+
+Demand Uncertainty

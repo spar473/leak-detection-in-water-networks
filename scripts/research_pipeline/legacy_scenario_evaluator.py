@@ -261,7 +261,7 @@ def extract_vectors_with_ids(df: pd.DataFrame, prefix: str) -> tuple[np.ndarray,
     if not cols:
         raise ValueError(f"No columns found for prefix {prefix!r}")
     node_ids = [int(pattern.match(col).group(1)) for col in cols]
-    return df[cols].to_numpy(dtype=float), node_ids
+    return np.asarray(df.loc[:, cols], dtype=float), node_ids
 
 
 def infer_leak_nodes_from_data(train_df: pd.DataFrame, test_df: pd.DataFrame) -> list[int]:
@@ -274,7 +274,7 @@ def infer_leak_nodes_from_data(train_df: pd.DataFrame, test_df: pd.DataFrame) ->
         return []
 
     combined = pd.concat([train_df[leak_cols], test_df[leak_cols]], axis=0, ignore_index=True)
-    active_mask = (combined.to_numpy(dtype=float) != 0).any(axis=0)
+    active_mask = (np.asarray(combined, dtype=float) != 0).any(axis=0)
     return [int(pattern.match(col).group(1)) for col, is_active in zip(leak_cols, active_mask) if is_active]
 
 
@@ -1244,7 +1244,7 @@ def plot_candidate_refinement_residuals(trials: list[dict[str, object]], out_fil
 
     fig, ax = plt.subplots(figsize=(8.8, 4.8))
     order = sorted(df["source_model"].dropna().unique().tolist())
-    grouped = [df.loc[df["source_model"] == name, "residual_norm"].to_numpy(dtype=float) for name in order]
+    grouped = [np.asarray(df.loc[df["source_model"] == name, "residual_norm"], dtype=float) for name in order]
     ax.boxplot(grouped, labels=order, showfliers=False)
     ax.set_yscale("log")
     ax.set_xlabel("Source model")
@@ -1577,7 +1577,7 @@ def plot_summary_heatmap(summary: pd.DataFrame, metric: str, out_file: Path, tit
         return
     pivot = summary.pivot_table(index="leak_count", columns="num_nodes", values=metric, aggfunc="mean")
     fig, ax = plt.subplots(figsize=(9.5, 5.8))
-    image = ax.imshow(pivot.to_numpy(), aspect="auto", cmap="viridis")
+    image = ax.imshow(np.asarray(pivot, dtype=float), aspect="auto", cmap="viridis")
     cbar = fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
     cbar.set_label(metric)
     ax.set_xticks(np.arange(len(pivot.columns)))
@@ -1596,7 +1596,7 @@ def plot_summary_heatmap(summary: pd.DataFrame, metric: str, out_file: Path, tit
             context = f"Summary over {len(summary)} cases | sensors={','.join(str(int(value)) for value in sensor_values)}"
         add_plot_context(fig, context)
 
-    values = pivot.to_numpy()
+    values = np.asarray(pivot, dtype=float)
     if values.size:
         threshold = np.nanmin(values) + (np.nanmax(values) - np.nanmin(values)) * 0.55
         for i in range(values.shape[0]):
