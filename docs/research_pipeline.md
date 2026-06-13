@@ -6,7 +6,7 @@ This pipeline runs a structured set of experiments for physics-based leak locali
 
 ```bash
 python scripts/run_full_experiment.py \
-  --network data/real_life_like/map_backed_titahi_bay/network.json \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --n_trials 50 \
   --sensor_counts 5 10 20 \
   --noise_levels 0.0 0.01 0.05
@@ -16,7 +16,7 @@ For a quick smoke test:
 
 ```bash
 python scripts/run_full_experiment.py \
-  --network data/real_life_like/map_backed_titahi_bay/network.json \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --n_trials 1 \
   --sensor_counts 5 \
   --noise_levels 0.01 \
@@ -116,8 +116,8 @@ Quick suite run:
 
 ```bash
 python scripts/run_research_analysis_suite.py \
-  --network data/real_life_like/map_backed_titahi_bay/network.json \
-  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --output-dir results/research_analysis/full_suite \
   --skip-demand-uncertainty \
   --skip-sensor-sweep
@@ -127,20 +127,20 @@ Single-analysis runs use the same entry point with `--only`:
 
 ```bash
 python scripts/run_research_analysis_suite.py \
-  --network data/real_life_like/map_backed_titahi_bay/network.json \
-  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --output-dir results/research_analysis/identifiability_only \
   --only identifiability
 
 python scripts/run_research_analysis_suite.py \
-  --network data/real_life_like/map_backed_titahi_bay/network.json \
-  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --output-dir results/research_analysis/ols_only \
   --only ols
 
 python scripts/run_research_analysis_suite.py \
-  --network data/real_life_like/map_backed_titahi_bay/network.json \
-  --scenario-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --output-dir results/research_analysis/lambda_only \
   --only lambda
 ```

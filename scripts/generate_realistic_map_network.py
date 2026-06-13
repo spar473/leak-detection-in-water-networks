@@ -48,7 +48,7 @@ from project_paths import add_project_paths
 
 add_project_paths(include_root=True)
 
-DEFAULT_OUTPUT_DIR = ROOT / "data" / "real_life_like" / "map_backed_titahi_bay"
+DEFAULT_OUTPUT_DIR = ROOT / "data" / "current" / "titahi_bay_gloaming_hill_n45_sensors12"
 DEFAULT_PLACE = "Titahi Bay, Porirua, New Zealand"
 # south, west, north, east; compact Titahi Bay / western Porirua extent.
 DEFAULT_BBOX = (-41.1152, 174.8270, -41.0890, 174.8555)
@@ -2283,7 +2283,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--target-nodes", type=int, default=45, help="Reduced network node count target")
     parser.add_argument("--target-pipes", type=int, default=None, help="Reduced pipe count target; default is about 1.35x nodes")
-    parser.add_argument("--sensor-count", type=int, default=8, help="Number of pressure sensor nodes")
+    parser.add_argument("--sensor-count", type=int, default=12, help="Number of pressure sensor nodes")
     parser.add_argument("--seed", type=int, default=20260606, help="Deterministic random seed")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory")
     parser.add_argument("--make-html", action="store_true", help="Also write network_topology.html with Folium")

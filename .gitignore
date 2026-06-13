@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
+data/**/.tile_cache/
+data/current/**/network_topology.html
+data/current/**/raw_gis/
 
 # C extensions
 *.so

@@ -479,15 +479,15 @@ python scripts/generate_realistic_map_network.py \
   --preferred-source-dma Titahi_Bay,Gloaming_Hill \
   --seed 20260606 \
   --make-html \
-  --output-dir data/real_life_like/map_backed_titahi_bay
+  --output-dir data/current/titahi_bay_gloaming_hill_n45_sensors12
 ```
 
 Then generate the inverse-model train/test scenario from the map-backed network decisions:
 
 ```bash
 python data/real_life_like/generate_scenario_from_real.py \
-  --real-folder data/real_life_like/map_backed_titahi_bay \
-  --out-dir data/real_life_like/map_backed_titahi_bay/scenario_2leaks_sensors12 \
+  --real-folder data/current/titahi_bay_gloaming_hill_n45_sensors12 \
+  --out-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --train-samples 150 \
   --test-samples 25 \
   --leak-count 2 \
@@ -507,7 +507,7 @@ python scripts/generate_realistic_map_network.py \
   --sensor-count 8 \
   --seed 20260606 \
   --make-html \
-  --output-dir data/real_life_like/map_backed_titahi_bay_osm_proxy
+  --output-dir data/archive/map_backed_titahi_bay_osm_proxy
 
 python scripts/generate_realistic_map_network.py \
   --offline \
@@ -515,7 +515,7 @@ python scripts/generate_realistic_map_network.py \
   --sensor-count 7 \
   --seed 20260606 \
   --make-html \
-  --output-dir data/real_life_like/map_backed_titahi_bay_offline_test
+  --output-dir data/archive/map_backed_titahi_bay_offline_test
 ```
 
 **Outputs**:

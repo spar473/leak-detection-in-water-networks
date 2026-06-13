@@ -155,7 +155,11 @@ def build_sample_row(
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--real-folder", type=str, default=str(ROOT / "data" / "real_life_like"))
+    parser.add_argument(
+        "--real-folder",
+        type=str,
+        default=str(ROOT / "data" / "current" / "titahi_bay_gloaming_hill_n45_sensors12"),
+    )
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--train-samples", type=int, default=150)
     parser.add_argument("--test-samples", type=int, default=25)

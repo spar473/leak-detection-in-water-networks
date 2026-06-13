@@ -2,7 +2,7 @@
 
 Example:
     python scripts/run_full_experiment.py \
-        --network data/real_life_like/map_backed_titahi_bay/network.json \
+        --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
         --n_trials 50 \
         --sensor_counts 5 10 20 \
         --noise_levels 0.0 0.01 0.05
