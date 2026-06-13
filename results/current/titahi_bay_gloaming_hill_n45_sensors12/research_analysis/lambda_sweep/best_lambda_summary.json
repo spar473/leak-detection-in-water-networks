@@ -1,0 +1,12 @@
+{
+  "ridge": {
+    "l_curve_corner_lambda": 4.294487988789272e-08,
+    "best_accuracy_lambda": 4.294487988789272e-08,
+    "best_accuracy_top_1": 0.04
+  },
+  "lasso": {
+    "l_curve_corner_lambda": 0.0037121050090663573,
+    "best_accuracy_lambda": 1e-10,
+    "best_accuracy_top_1": 0.04
+  }
+}

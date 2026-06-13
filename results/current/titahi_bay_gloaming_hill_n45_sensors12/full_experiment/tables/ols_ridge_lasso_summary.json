@@ -1,0 +1,123 @@
+{
+  "by_method": [
+    {
+      "method": "OLS",
+      "mean_graph_distance": 3.675,
+      "median_graph_distance": 2.0,
+      "mean_geo_error_m": 522.1682733127708,
+      "mean_magnitude_error": 0.022232120611693936,
+      "mean_residual_norm": 2.441107515465116e-14,
+      "mean_sparsity": 43.65
+    },
+    {
+      "method": "LASSO",
+      "mean_graph_distance": 3.7,
+      "median_graph_distance": 2.0,
+      "mean_geo_error_m": 516.1623305281889,
+      "mean_magnitude_error": 0.03997192699883211,
+      "mean_residual_norm": 0.19140967823744062,
+      "mean_sparsity": 9.225
+    },
+    {
+      "method": "Ridge",
+      "mean_graph_distance": 3.8,
+      "median_graph_distance": 2.0,
+      "mean_geo_error_m": 463.3105011495865,
+      "mean_magnitude_error": 0.017536772768847374,
+      "mean_residual_norm": 47.945708821176105,
+      "mean_sparsity": 24.75
+    }
+  ],
+  "best_performing_method": {
+    "method": "OLS",
+    "mean_graph_distance": 3.675,
+    "median_graph_distance": 2.0,
+    "mean_geo_error_m": 522.1682733127708,
+    "mean_magnitude_error": 0.022232120611693936,
+    "mean_residual_norm": 2.441107515465116e-14,
+    "mean_sparsity": 43.65
+  },
+  "worst_failure_cases": [
+    {
+      "case_id": "c03cd810c9",
+      "method": "Ridge",
+      "true_leak_node": 5,
+      "predicted_top_node": 7,
+      "graph_distance_error": 16.0,
+      "residual_norm": 39.555113455214645
+    },
+    {
+      "case_id": "a289df9ed2",
+      "method": "OLS",
+      "true_leak_node": 23,
+      "predicted_top_node": 2,
+      "graph_distance_error": 14.0,
+      "residual_norm": 2.997542755635689e-14
+    },
+    {
+      "case_id": "a289df9ed2",
+      "method": "LASSO",
+      "true_leak_node": 23,
+      "predicted_top_node": 1,
+      "graph_distance_error": 14.0,
+      "residual_norm": 0.0014890365897441262
+    },
+    {
+      "case_id": "d1bf1a7c14",
+      "method": "OLS",
+      "true_leak_node": 0,
+      "predicted_top_node": 2,
+      "graph_distance_error": 14.0,
+      "residual_norm": 1.8408620379898378e-15
+    },
+    {
+      "case_id": "d1bf1a7c14",
+      "method": "Ridge",
+      "true_leak_node": 0,
+      "predicted_top_node": 2,
+      "graph_distance_error": 14.0,
+      "residual_norm": 0.16766177072638933
+    },
+    {
+      "case_id": "9e76476f03",
+      "method": "OLS",
+      "true_leak_node": 17,
+      "predicted_top_node": 2,
+      "graph_distance_error": 14.0,
+      "residual_norm": 1.305763418900567e-14
+    },
+    {
+      "case_id": "9e76476f03",
+      "method": "Ridge",
+      "true_leak_node": 17,
+      "predicted_top_node": 2,
+      "graph_distance_error": 14.0,
+      "residual_norm": 124.46946524835167
+    },
+    {
+      "case_id": "9d60d72ce8",
+      "method": "LASSO",
+      "true_leak_node": 1,
+      "predicted_top_node": 17,
+      "graph_distance_error": 14.0,
+      "residual_norm": 0.29115280709376096
+    },
+    {
+      "case_id": "a289df9ed2",
+      "method": "Ridge",
+      "true_leak_node": 23,
+      "predicted_top_node": 2,
+      "graph_distance_error": 14.0,
+      "residual_norm": 0.9111404975801694
+    },
+    {
+      "case_id": "d1bf1a7c14",
+      "method": "LASSO",
+      "true_leak_node": 0,
+      "predicted_top_node": 1,
+      "graph_distance_error": 14.0,
+      "residual_norm": 0.0012000000000004776
+    }
+  ],
+  "ols_unstable": true
+}

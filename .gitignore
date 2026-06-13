@@ -2,9 +2,11 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.DS_Store
 data/**/.tile_cache/
 data/current/**/network_topology.html
 data/current/**/raw_gis/
+results/current/**/full_experiment/cache/
 
 # C extensions
 *.so
@@ -150,10 +152,12 @@ results/**/*.log
 results/**/*.png
 results/**/*.svg
 results/**/*.html
+!results/current/
+!results/current/**
+results/current/**/full_experiment/cache/
+results/current/**/full_experiment/cache/**
 results/archive/
 results/archive/**
-!results/real_life_like_research/
-!results/real_life_like_research/**
 results/**/_tmp*/
 results/**/_tmp*/**
 **/archive/

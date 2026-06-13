@@ -24,9 +24,9 @@ python scripts/run_full_experiment.py \
   --n_clusters 5
 ```
 
-The first run computes and caches the all-node hydraulic sensitivity matrix in `results/research_pipeline/cache/`. Later runs reuse that cache unless the network file changes.
+The first run computes and caches the all-node hydraulic sensitivity matrix under the configured `--cache_dir`. Later runs reuse that cache unless the network file changes.
 
-By default, generated tables, figures, HTML, and cache files are kept under `results/research_pipeline/` so the project root does not gain separate `figures/` or `html/` folders. You can still override this with `--results_dir`, `--figures_dir`, `--html_dir`, and `--cache_dir`.
+By default, generated tables, figures, HTML, and cache files are kept under `results/current/manual_full_experiment/` so the project root does not gain separate `figures/` or `html/` folders. For named current datasets, pass `--results_dir`, `--figures_dir`, `--html_dir`, and `--cache_dir` under that dataset's `results/current/<dataset>/full_experiment/` folder.
 
 ## Code Layout
 
@@ -82,7 +82,7 @@ Results:
 - `results/regional_search_results.csv`
 - `results/lasso_failure_cases.csv`
 - `results/maintenance_recommendations.csv`
-- `results/research_pipeline_run_summary.json`
+- `results/current/<dataset>/full_experiment/tables/research_pipeline_run_summary.json`
 
 Figures:
 
@@ -118,7 +118,7 @@ Quick suite run:
 python scripts/run_research_analysis_suite.py \
   --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
-  --output-dir results/research_analysis/full_suite \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis \
   --skip-demand-uncertainty \
   --skip-sensor-sweep
 ```
@@ -129,19 +129,19 @@ Single-analysis runs use the same entry point with `--only`:
 python scripts/run_research_analysis_suite.py \
   --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
-  --output-dir results/research_analysis/identifiability_only \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis_identifiability_only \
   --only identifiability
 
 python scripts/run_research_analysis_suite.py \
   --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
-  --output-dir results/research_analysis/ols_only \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis_ols_only \
   --only ols
 
 python scripts/run_research_analysis_suite.py \
   --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
-  --output-dir results/research_analysis/lambda_only \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis_lambda_only \
   --only lambda
 ```
 

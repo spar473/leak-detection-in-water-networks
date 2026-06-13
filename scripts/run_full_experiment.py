@@ -100,10 +100,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ridge_alpha", type=float, default=1e-3)
     parser.add_argument("--lasso_alpha", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--results_dir", default="results/research_pipeline/tables")
-    parser.add_argument("--figures_dir", default="results/research_pipeline/figures")
-    parser.add_argument("--html_dir", default="results/research_pipeline/html")
-    parser.add_argument("--cache_dir", default="results/research_pipeline/cache")
+    parser.add_argument("--results_dir", default="results/current/manual_full_experiment/tables")
+    parser.add_argument("--figures_dir", default="results/current/manual_full_experiment/figures")
+    parser.add_argument("--html_dir", default="results/current/manual_full_experiment/html")
+    parser.add_argument("--cache_dir", default="results/current/manual_full_experiment/cache")
     return parser.parse_args()
 
 
