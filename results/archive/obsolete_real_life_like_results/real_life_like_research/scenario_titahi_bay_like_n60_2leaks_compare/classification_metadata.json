@@ -1,0 +1,85 @@
+{
+  "network": "data/real_life_like/titahi_bay_n60_base/network.json",
+  "scenario_dir": "data/real_life_like/scenario_titahi_bay_like_n60_2leaks",
+  "num_nodes": 60,
+  "num_sensors": 15,
+  "sensor_nodes": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    30,
+    34,
+    38,
+    42,
+    46,
+    50,
+    54,
+    59
+  ],
+  "sensor_preprocess": "none",
+  "lambda_selection_metric": "f1",
+  "candidate_refine_k": 10,
+  "candidate_refine_leaks": 2,
+  "validation_samples": 38,
+  "epsilon": 1e-05,
+  "fit_info": {
+    "lasso": {
+      "lambda_selected": 0.0017433288221999908,
+      "threshold_selected": 8.406532035915702e-08,
+      "l1_ratio_selected": null,
+      "selection_metric": "f1",
+      "validation_f1": 0.3434343434343434,
+      "validation_recall": 0.23943661971830985,
+      "validation_precision": 0.6071428571428571,
+      "validation_expected_cost": 281.0,
+      "validation_top_1_accuracy": 0.02631578947368421,
+      "validation_top_3_accuracy": 0.02631578947368421
+    },
+    "ridge": {
+      "lambda_selected": 0.0788046281566992,
+      "threshold_selected": 0.0001476242842944076,
+      "l1_ratio_selected": null,
+      "selection_metric": "f1",
+      "validation_f1": 0.3157894736842105,
+      "validation_recall": 0.2112676056338028,
+      "validation_precision": 0.625,
+      "validation_expected_cost": 289.0,
+      "validation_top_1_accuracy": 0.18421052631578946,
+      "validation_top_3_accuracy": 0.3157894736842105
+    },
+    "lasso_refined_k10_m2": {
+      "lambda_selected": 0.0017433288221999908,
+      "threshold_selected": 8.406532035915702e-08,
+      "l1_ratio_selected": null,
+      "selection_metric": "f1",
+      "validation_f1": 0.3434343434343434,
+      "validation_recall": 0.23943661971830985,
+      "validation_precision": 0.6071428571428571,
+      "validation_expected_cost": 281.0,
+      "validation_top_1_accuracy": 0.02631578947368421,
+      "validation_top_3_accuracy": 0.02631578947368421,
+      "source_model": "lasso"
+    },
+    "ridge_refined_k10_m2": {
+      "lambda_selected": 0.0788046281566992,
+      "threshold_selected": 0.0001476242842944076,
+      "l1_ratio_selected": null,
+      "selection_metric": "f1",
+      "validation_f1": 0.3157894736842105,
+      "validation_recall": 0.2112676056338028,
+      "validation_precision": 0.625,
+      "validation_expected_cost": 289.0,
+      "validation_top_1_accuracy": 0.18421052631578946,
+      "validation_top_3_accuracy": 0.3157894736842105,
+      "source_model": "ridge"
+    }
+  },
+  "base_models": [
+    "lasso",
+    "ridge"
+  ]
+}

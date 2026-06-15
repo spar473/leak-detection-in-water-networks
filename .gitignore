@@ -2,6 +2,11 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.DS_Store
+data/**/.tile_cache/
+data/current/**/network_topology.html
+data/current/**/raw_gis/
+results/current/**/full_experiment/cache/
 
 # C extensions
 *.so
@@ -42,6 +47,7 @@ htmlcov/
 .coverage
 .coverage.*
 .cache
+.cache/
 nosetests.xml
 coverage.xml
 *.cover
@@ -132,6 +138,7 @@ dmypy.json
 Thumbs.db
 
 # Project-specific
+**/.tile_cache/
 data/networks_generated/*.json
 data/synthetic/**/*.csv
 plots/**/*.png
@@ -145,6 +152,18 @@ results/**/*.log
 results/**/*.png
 results/**/*.svg
 results/**/*.html
+!results/current/
+!results/current/**
+results/current/**/full_experiment/cache/
+results/current/**/full_experiment/cache/**
+results/archive/
+results/archive/**
+results/**/_tmp*/
+results/**/_tmp*/**
+**/archive/
+**/archive/**
+**/*archive*/
+**/*archive*/**
 *.log
 
 # Generated data (keep structure, ignore contents)
@@ -154,9 +173,13 @@ data/networks_generated_batch/
 # Temporary files
 *.tmp
 *.temp
+*.bak
 .tmp/
+tmp/
+temp/
+_tmp*/
+.tmp_single_network_run/
 
 # OS files
 .DS_Store
 Thumbs.db
-

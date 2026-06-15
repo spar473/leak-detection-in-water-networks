@@ -19,19 +19,24 @@ class SensitivityAnalyzer:
         A[i,j] ≈ (h_i(l_j + δ) - h_i(l_j)) / δ
     """
     
-    def __init__(self, solver, epsilon=1e-5):
+    def __init__(self, solver, epsilon=1e-5, method="forward", one_sided_if_negative=True):
         """
         Initialize sensitivity analyzer.
         
         Args:
             solver (HydraulicSolver): Hydraulic solver instance
             epsilon (float): Finite-difference perturbation magnitude
+            method (str): Finite-difference mode: forward or central
+            one_sided_if_negative (bool): Use forward difference if central would
+                require a negative leak at a node
         """
         self.solver = solver
         self.epsilon = epsilon
+        self.method = method
+        self.one_sided_if_negative = one_sided_if_negative
         self.baseline_solution = None
     
-    def compute_A(self, demands, baseline_leaks=None, sensor_nodes=None):
+    def compute_A(self, demands, baseline_leaks=None, sensor_nodes=None, method=None, one_sided_if_negative=None):
         """
         Compute full sensitivity matrix A.
         
@@ -66,19 +71,36 @@ class SensitivityAnalyzer:
         
         # Initialize sensitivity matrix
         A = np.zeros((num_sensors, num_nodes))
+
+        fd_method = (method or self.method or "forward").lower()
+        use_one_sided = self.one_sided_if_negative if one_sided_if_negative is None else one_sided_if_negative
+        if fd_method not in {"forward", "central"}:
+            raise ValueError(f"Unknown finite-difference method: {fd_method}")
         
         # Compute sensitivity for each node (leak location)
         for j in range(num_nodes):
-            # Perturb leak at node j
-            leak_pert = baseline_leaks.copy()
-            leak_pert[j] += self.epsilon
-            
-            # Solve perturbed system
-            pert_sol = self.solver.solve(demands, leaks=leak_pert)
-            pert_heads = pert_sol['heads']
-            
-            # Compute finite-difference sensitivity
-            head_change = (pert_heads - baseline_heads) / self.epsilon
+            if fd_method == "central":
+                leak_plus = baseline_leaks.copy()
+                leak_plus[j] += self.epsilon
+                leak_minus = baseline_leaks.copy()
+                leak_minus[j] -= self.epsilon
+
+                if use_one_sided and leak_minus[j] < 0:
+                    fd_method_local = "forward"
+                else:
+                    fd_method_local = "central"
+            else:
+                fd_method_local = "forward"
+
+            if fd_method_local == "central":
+                plus_sol = self.solver.solve(demands, leaks=leak_plus)
+                minus_sol = self.solver.solve(demands, leaks=leak_minus)
+                head_change = (plus_sol['heads'] - minus_sol['heads']) / (2.0 * self.epsilon)
+            else:
+                leak_pert = baseline_leaks.copy()
+                leak_pert[j] += self.epsilon
+                pert_sol = self.solver.solve(demands, leaks=leak_pert)
+                head_change = (pert_sol['heads'] - baseline_heads) / self.epsilon
             
             # Extract sensitivities at sensor nodes
             A[:, j] = head_change[sensor_nodes]

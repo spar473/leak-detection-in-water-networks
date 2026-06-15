@@ -1,0 +1,23 @@
+Result information
+==================
+Network: network
+Scenario: scenario_2leaks
+Network path: data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json
+Scenario path: data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks
+Nodes: 45
+Pipes: 61
+Leak count: 2
+Sensor nodes (12): 2,4,8,9,19,20,26,28,35,36,37,43
+Train/test samples: 150/25
+Lambda grid: 1e-06 to 10, n=9
+CV folds: 2
+LASSO lambda: 1e-06
+Ridge lambda: 1e-06
+A condition number: 4688.5
+
+Files
+-----
+nodes.csv: node_id, demand, x, y, is_sensor
+pipes.csv: pipe_id, source, target, length, diameter, roughness
+sensor_nodes.csv: selected sensor node rows
+result_info.json: machine-readable case metadata

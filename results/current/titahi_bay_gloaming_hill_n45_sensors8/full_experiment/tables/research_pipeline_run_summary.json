@@ -1,0 +1,104 @@
+{
+  "network": "/Users/kevinnn.park/Documents/P4P/data/current/titahi_bay_gloaming_hill_n45_sensors8/network.json",
+  "num_nodes": 45,
+  "num_edges": 61,
+  "sensor_counts": [
+    8
+  ],
+  "noise_levels": [
+    0.0,
+    0.01
+  ],
+  "leak_counts": [
+    1,
+    2
+  ],
+  "n_trials": 10,
+  "best_performing_method": {
+    "method": "Ridge",
+    "mean_graph_distance": 3.175,
+    "median_graph_distance": 1.5,
+    "mean_geo_error_m": 425.60164881607386,
+    "mean_magnitude_error": 0.020529202684752088,
+    "mean_residual_norm": 14.020312077370216,
+    "mean_sparsity": 27.05
+  },
+  "worst_failure_cases": [
+    {
+      "case_id": "739730256a",
+      "method": "LASSO",
+      "true_leak_node": 11,
+      "predicted_top_node": 7,
+      "graph_distance_error": 17.0,
+      "residual_norm": 0.310042364640395
+    },
+    {
+      "case_id": "b4b56f2e40",
+      "method": "LASSO",
+      "true_leak_node": 11,
+      "predicted_top_node": 7,
+      "graph_distance_error": 17.0,
+      "residual_norm": 0.09631541008733223
+    },
+    {
+      "case_id": "b4b56f2e40",
+      "method": "OLS",
+      "true_leak_node": 11,
+      "predicted_top_node": 26,
+      "graph_distance_error": 13.0,
+      "residual_norm": 5.45517321749251e-14
+    },
+    {
+      "case_id": "b4b56f2e40",
+      "method": "Ridge",
+      "true_leak_node": 11,
+      "predicted_top_node": 26,
+      "graph_distance_error": 13.0,
+      "residual_norm": 16.304298096064887
+    },
+    {
+      "case_id": "739730256a",
+      "method": "Ridge",
+      "true_leak_node": 11,
+      "predicted_top_node": 26,
+      "graph_distance_error": 13.0,
+      "residual_norm": 21.464314043755277
+    }
+  ],
+  "most_important_nodes": [
+    28,
+    31,
+    19,
+    34,
+    24
+  ],
+  "ols_unstable": true,
+  "effective_network_mean_graph_error_improvement": -1.55,
+  "top_maintenance_nodes": [
+    {
+      "node_id": 26,
+      "recommended_action": "inspect manually",
+      "maintenance_score": 0.5379486815319007
+    },
+    {
+      "node_id": 27,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.4969583928121726
+    },
+    {
+      "node_id": 20,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.4389948332194541
+    },
+    {
+      "node_id": 29,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.37224892411556326
+    },
+    {
+      "node_id": 41,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.3390952866380127
+    }
+  ]
+}

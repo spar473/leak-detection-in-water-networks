@@ -1,0 +1,82 @@
+{
+  "network_path": "data/real_life_like/network.json",
+  "scenario_dir": "data/real_life_like/scenario_titahi_bay_like",
+  "network": {
+    "name": "network",
+    "num_nodes": 40,
+    "num_pipes": 60,
+    "node_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "sensor_nodes": [
+      0,
+      4,
+      8,
+      13,
+      17,
+      21,
+      26,
+      30,
+      34,
+      39
+    ]
+  },
+  "data": {
+    "scenario": "scenario_titahi_bay_like",
+    "leak_count": 2,
+    "train_samples": 150,
+    "test_samples": 25
+  },
+  "solver": {
+    "lambda_min": 1e-12,
+    "lambda_max": 1000000000000.0,
+    "n_lambdas": 31,
+    "cv_folds": 3,
+    "lasso_lambda": 6.309573444801943e-08,
+    "ridge_lambda": 0.0006309573444801943,
+    "A_condition_number": Infinity
+  },
+  "baseline": {
+    "converged": true,
+    "iterations": 165
+  }
+}
