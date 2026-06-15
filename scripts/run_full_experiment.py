@@ -97,6 +97,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--top_k_regions", type=int, default=2)
     parser.add_argument("--max_recursion_depth", type=int, default=2)
     parser.add_argument("--min_region_size", type=int, default=4)
+    parser.add_argument("--within_cluster_max_leaks", type=int, default=2)
+    parser.add_argument("--within_cluster_shortlist_size", type=int, default=12)
+    parser.add_argument("--within_cluster_resamples", type=int, default=50)
+    parser.add_argument("--within_cluster_noise_fraction", type=float, default=0.01)
     parser.add_argument("--ridge_alpha", type=float, default=1e-3)
     parser.add_argument("--lasso_alpha", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=42)
@@ -253,6 +257,7 @@ def main() -> None:
     diagnostic_rows: list[dict[str, object]] = []
     effective_rows: list[dict[str, object]] = []
     regional_rows: list[dict[str, object]] = []
+    within_cluster_rows: list[dict[str, object]] = []
     case_payloads: dict[str, CasePayload] = {}
     first_case_id: str | None = None
     first_sensors: list[int] | None = None
@@ -383,10 +388,18 @@ def main() -> None:
                             max_depth=args.max_recursion_depth,
                             min_region_size=args.min_region_size,
                             solver_type="Ridge",
+                            within_cluster_max_leaks=args.within_cluster_max_leaks,
+                            within_cluster_shortlist_size=args.within_cluster_shortlist_size,
+                            resample_repeats=args.within_cluster_resamples,
+                            resample_noise_fraction=args.within_cluster_noise_fraction,
                             seed=args.seed,
                         )
                         true_node = int(network.nodes[int(np.argmax(x_cases[trial]))])
                         pred_node = as_int(regional["pred_node"])
+                        within_cluster = cast(dict[str, object], regional["within_cluster"])
+                        local_pred_node = as_int(within_cluster["local_pred_node"])
+                        combo_pred_node = as_int(within_cluster["combo_pred_node"])
+                        resample_pred_node = as_int(within_cluster["resample_pred_node"])
                         regional_rows.append(
                             {
                                 "case_id": case_id,
@@ -395,11 +408,32 @@ def main() -> None:
                                 "leak_count": leak_count,
                                 "true_node": true_node,
                                 "pred_node": pred_node,
+                                "local_pred_node": local_pred_node,
+                                "combo_pred_node": combo_pred_node,
+                                "resample_pred_node": resample_pred_node,
+                                "resample_confidence": float(cast(float, within_cluster["resample_confidence"])),
+                                "candidate_count": len(cast(list[int], within_cluster["candidate_nodes"])),
+                                "shortlist_nodes": ";".join(map(str, cast(list[int], within_cluster["shortlist_nodes"]))),
                                 "graph_distance_error": graph_distance(network, true_node, pred_node),
+                                "local_graph_distance_error": graph_distance(network, true_node, local_pred_node),
+                                "combo_graph_distance_error": graph_distance(network, true_node, combo_pred_node),
+                                "resample_graph_distance_error": graph_distance(network, true_node, resample_pred_node),
                                 "euclidean_distance_error": euclidean_distance(network, true_node, pred_node),
                                 "steps_json": json.dumps(regional["steps"]),
                             }
                         )
+                        for row in cast(list[dict[str, object]], within_cluster["trial_rows"]):
+                            within_cluster_rows.append(
+                                {
+                                    "case_id": case_id,
+                                    "sensor_count": sensor_count,
+                                    "noise_level": noise_level,
+                                    "leak_count": leak_count,
+                                    "true_node": true_node,
+                                    "regional_pred_node": pred_node,
+                                    **row,
+                                }
+                            )
                         if trial == 0:
                             plot_regional_search(
                                 network,
@@ -428,6 +462,8 @@ def main() -> None:
     effective_df.to_csv(results_dir / "effective_network_results.csv", index=False)
     regional_df = pd.DataFrame(regional_rows)
     regional_df.to_csv(results_dir / "regional_search_results.csv", index=False)
+    within_cluster_df = pd.DataFrame(within_cluster_rows)
+    within_cluster_df.to_csv(results_dir / "within_cluster_search_trials.csv", index=False)
 
     lasso_failures = identify_lasso_failures(results_df, cluster_maps["geographic"], results_dir / "lasso_failure_cases.csv")
     for idx, row in enumerate(dataframe_records(lasso_failures.head(5))):
@@ -481,6 +517,7 @@ def main() -> None:
         first_sensors or choose_sensor_nodes(network, args.sensor_counts[0], args.seed),
         figures_dir,
         results_dir,
+        regional_df=regional_df,
     )
 
     effective_improvement = None
@@ -503,8 +540,10 @@ def main() -> None:
         "most_important_nodes": node_importance_df.head(5)["node_id"].astype(int).tolist(),
         "ols_unstable": summary.get("ols_unstable"),
         "effective_network_mean_graph_error_improvement": effective_improvement,
+        "within_cluster_mean_graph_error": float(regional_df["graph_distance_error"].mean()) if not regional_df.empty else None,
+        "within_cluster_mean_resample_confidence": float(regional_df["resample_confidence"].mean()) if not regional_df.empty else None,
         "top_maintenance_nodes": dataframe_records(
-            select_columns(maintenance_df.head(5), ["node_id", "recommended_action", "maintenance_score"])
+            select_columns(maintenance_df.head(5), ["node_id", "recommended_action", "maintenance_score", "recommendation_reason"])
         ),
     }
     (results_dir / "research_pipeline_run_summary.json").write_text(json.dumps(run_summary, indent=2), encoding="utf-8")
