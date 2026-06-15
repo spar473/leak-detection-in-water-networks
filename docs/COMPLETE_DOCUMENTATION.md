@@ -1,106 +1,166 @@
 # P4P Water Leak Detection System: Complete Documentation
 
-**Project**: Physics-based water distribution network simulation and inverse leak localization  
-**Component**: Forward hydraulic model, sensitivity analysis, synthetic data generation, and inverse ML pipeline  
-**Date**: 2026-04-30  
-**Status**: In Progress - core workflows are implemented and testable, but the system remains research/prototype grade because validation is script-based, numerical assumptions are simplified, and production packaging is not yet present.
+- **Project**: Physics-based water distribution network simulation and inverse leak localization
+- **Branch audited**: `kevin-test` tracking `origin/kevin-test`
+- **Documentation refreshed**: 2026-06-16
+- **Status**: Research/prototype grade. The core forward model, inverse solvers, map-backed scenario generation, research-analysis scripts, result artifacts, and unit tests are present and usable. The project is not yet production packaged, and the current hydraulic assumptions remain simplified.
 
 ---
 
 ## Table of Contents
 
 1. [Executive Summary](#1-executive-summary)
-2. [System Overview](#2-system-overview)
-3. [Core Concepts / Theory](#3-core-concepts--theory)
-4. [System Architecture](#4-system-architecture)
-5. [Data Structures & Representations](#5-data-structures--representations)
-6. [Core Modules](#6-core-modules)
-7. [Algorithms & Workflows](#7-algorithms--workflows)
-8. [Implementation Details](#8-implementation-details)
-9. [Validation & Testing](#9-validation--testing)
-10. [Known Issues & Limitations](#10-known-issues--limitations)
-11. [Usage Guide](#11-usage-guide)
-12. [API Reference](#12-api-reference)
-13. [Directory Structure](#13-directory-structure)
-14. [Future Work / Next Steps](#14-future-work--next-steps)
+2. [Current Branch Snapshot](#2-current-branch-snapshot)
+3. [System Overview](#3-system-overview)
+4. [Core Theory](#4-core-theory)
+5. [Architecture](#5-architecture)
+6. [Data, Scenarios, and Results](#6-data-scenarios-and-results)
+7. [Core Modules](#7-core-modules)
+8. [Algorithms and Workflows](#8-algorithms-and-workflows)
+9. [Usage Guide](#9-usage-guide)
+10. [Validation and Testing](#10-validation-and-testing)
+11. [API Reference](#11-api-reference)
+12. [Directory Structure](#12-directory-structure)
+13. [Known Limitations](#13-known-limitations)
+14. [Next Steps](#14-next-steps)
 
 ---
 
 ## 1. Executive Summary
 
-P4P is a two-phase water leak detection project. The forward phase simulates hydraulic heads and pipe flows for water distribution networks using Hazen-Williams pipe physics. The inverse phase uses a finite-difference sensitivity matrix and regularized regression models to estimate sparse leak locations from noisy pressure measurements.
+P4P is a two-phase water leak localization project.
 
-The system exists to answer a practical infrastructure question: given a network layout and pressure sensor readings, which nodes are most likely leaking, and at what approximate rates? Inputs are network JSON files, nodal demand vectors, leak scenarios, and sensor configurations. Outputs are hydraulic solutions, sensitivity matrices, predicted leak vectors, metrics, CSV summaries, and plots.
+The forward phase models a water distribution network as a graph of junctions and pipes, solves hydraulic heads and pipe flows with Hazen-Williams physics, and computes a finite-difference sensitivity matrix that maps nodal leak demand to pressure/head changes at sensors.
 
-Key strengths:
+The inverse phase treats localization as a linearized sparse reconstruction problem:
 
-- Clear separation between network generation, forward simulation, sensitivity analysis, inverse solving, and evaluation.
-- Reproducible synthetic experiments through seeded network and leak generation.
-- Physically meaningful model structure: leaks are represented as extra nodal demand, and pressure changes are derived from hydraulic solves.
-- Robust baseline comparison between sparse LASSO and smooth Ridge inverse models.
-- Scriptable workflows for single-network runs, batch leak detection, scenario generation, and accuracy sweeps.
-- Recent additions include direct nodal-leak dataset generation, sensor-space demeaning, candidate refinement, validation-based lambda selection, and sensor-count sweep automation.
+```text
+y = A @ x + noise
+```
+
+Where:
+
+- `A` is the leak-to-sensor sensitivity matrix.
+- `x` is the nodal leak vector.
+- `y` is the pressure residual vector at sensor nodes.
+
+The current branch includes:
+
+- Map-backed Titahi Bay / Gloaming Hill research network generation from public Wellington Water / Porirua City Council GIS layers, with OSM/road-proxy/offline fallbacks.
+- Current generated datasets under `data/current/` for 45-node/8-sensor, 45-node/12-sensor, and 60-node/12-sensor network variants.
+- Current result artifacts under `results/current/`, including model runs, full experiment outputs, research-analysis suites, plots, HTML maps, CSV summaries, and JSON summaries.
+- OLS, Ridge, LASSO, NNLS, truncated-SVD, lambda-sweep, identifiability, topology, refinement, sensor-placement, demand-uncertainty, regional-search, effective-network, and maintenance-priority analyses.
+- A small formal `unittest` suite in `tests/` covering OLS, LASSO L-curve output, decision metrics, and measurement noise.
+
+The project should be interpreted as a research system, not an operational utility model. Public GIS geometry is used for realistic context, but sensors and leaks are synthetic/hypothetical, and field verification would be required for real-world asset decisions.
 
 ---
 
-## 2. System Overview
+## 2. Current Branch Snapshot
 
-At a high level, the system turns network topology and demand assumptions into pressure/flow predictions, then uses those predictions to solve a linearized inverse problem.
+### 2.1 Active Top-Level Files
 
-Pipeline:
+The current branch has these active root-level project files:
+
+| Path | Purpose |
+|---|---|
+| `network_generator.py` | Synthetic random/scale-free/structured network generation and JSON export. |
+| `project_paths.py` | Repository-relative import-path and generated-network path helpers. |
+| `requirements.txt` | Runtime dependencies. |
+| `pyrightconfig.json` | Type-checking configuration. |
+| `tests/*.py` | Formal unit tests runnable with `python -m unittest discover`. |
+
+Important note: older documentation referred to root-level scripts such as `run_forward_model.py`, `generate_core_dataset.py`, `compare_lasso_ridge_classification.py`, and `run_sensor_count_sweep.py`. Those files are not present in the current `kevin-test` checkout. The active equivalents now live under `scripts/`, `misc/`, `inverse-model/experiments/`, and `data/real_life_like/`.
+
+### 2.2 Active Workflow Entry Points
+
+| Entry point | Current role |
+|---|---|
+| `scripts/generate_realistic_map_network.py` | Main map-backed network generator for Titahi Bay / Gloaming Hill. |
+| `data/real_life_like/generate_scenario_from_real.py` | Builds train/test scenario CSVs and sensor sensitivity matrices from a generated real-life-like network folder. |
+| `scripts/run_full_experiment.py` | Main full research pipeline: OLS/Ridge/LASSO comparison, diagnostics, effective-network refinement, regional search, node importance, maintenance recommendations, plots, HTML maps, summaries. |
+| `scripts/run_research_analysis_suite.py` | Scenario-file analysis suite for identifiability, OLS variants, lambda sweeps, topology, refinement, error maps, sensor sweeps, and demand uncertainty. |
+| `scripts/evaluate_generated_scenarios.py` | Legacy wrapper around `scripts/research_pipeline/legacy_scenario_evaluator.py`. |
+| `misc/run_leak_detection_batch.py` | Legacy end-to-end batch inverse workflow. |
+| `inverse-model/experiments/exp_accuracy_sweep.py` | Decision-aware robustness sweep over sensors, noise, leak rates, and leak counts. |
+| `inverse-model/experiments/full_experiment.py` | Programmatic full-experiment helper using `ExperimentConfig`. |
+
+### 2.3 Dependencies
+
+`requirements.txt` currently lists:
+
+- `numpy>=1.26.0`
+- `scipy>=1.11.0`
+- `networkx>=3.2.0`
+- `scikit-learn>=1.4.0`
+- `pandas>=2.2.0`
+- `requests>=2.31.0`
+- `matplotlib>=3.8.0`
+- `seaborn>=0.13.0`
+- `pillow>=10.0.0`
+- `folium>=0.16.0`
+- `notebook>=7.0.0`
+- `ipython>=8.0.0`
+
+---
+
+## 3. System Overview
+
+The standard research flow is:
 
 ```text
-Network JSON
+Network JSON / GIS-derived network folder
   -> WaterNetwork graph representation
-  -> HydraulicSolver forward solve
-  -> SensitivityAnalyzer finite-difference Jacobian A
-  -> Synthetic leaks x
-  -> Measurements y = x @ A.T + noise
-  -> LASSO / Ridge inverse solver
-  -> Leak predictions and evaluation metrics
+  -> HydraulicSolver baseline solve
+  -> SensitivityAnalyzer finite-difference matrix A
+  -> Scenario generation: sparse leak vectors x
+  -> Sensor measurements: y = A @ x + noise
+  -> OLS / Ridge / LASSO / NNLS / TSVD inverse models
+  -> Localization metrics, diagnostics, maps, CSVs, JSON summaries
 ```
 
 Inputs:
 
-- Network files: JSON with `nodes`, `edges`, pipe parameters, and optional demand metadata.
-- Demands: one value per node. Positive values are withdrawals; negative values are supply.
-- Leaks: non-negative extra nodal withdrawals.
-- Sensors: list of node indices where head measurements are observed.
-- Experiment settings: noise level, train/test sample counts, regularization grid, maximum number of leaks.
+- Network topology: `network.json` with nodes, edges, demands, pipe lengths, diameters, roughness, and metadata.
+- Scenario CSVs: `train.csv` and `test.csv` containing `demand_*`, `leak_*`, `head_*`, and `head_noisy_*` columns.
+- Sensitivity matrix: `sensitivity_A.npy` / `sensitivity_A.csv`.
+- Sensor definitions: `sensor_nodes.csv` or `metadata.sensor_nodes`.
+- Experiment settings: sensor counts, noise levels, leak counts, lambdas, clustering count, random seed, and output directories.
 
 Outputs:
 
-- Forward results: nodal heads, pipe flows, convergence flag, residuals, iteration/function-evaluation count.
-- Sensitivity matrix: `A`, shape `(num_sensors, num_nodes)`.
-- Inverse predictions: leak vectors, shape `(num_nodes,)` or `(num_scenarios, num_nodes)`.
-- Metrics: top-k accuracy, localization error, L2 error, normalized RMSE, sparsity.
-- Artifacts: generated network JSONs, scenario CSVs, cached `.npy` matrices, PNG plots, summary CSVs.
+- Hydraulic outputs: heads, flows, residuals, convergence flags, iteration/function-evaluation counts.
+- Sensitivity outputs: `A`, baseline heads, sensor nodes, matrix diagnostics.
+- Inverse predictions: per-model leak vectors and top-k node predictions.
+- Metrics: graph/geographic/euclidean localization error, residual norm, magnitude error, sparsity, rank, condition number, top-k accuracy, NRMSE, ROC/PR/risk curves.
+- Artifacts: CSV tables, JSON summaries, PNG plots, Folium HTML maps, cached `.npy` matrices.
 
-Assumptions:
+Core assumptions:
 
-- Networks are connected.
-- Node `0` is the reference head and compensating source.
-- Demands are expected to balance, but the solver adjusts node `0` if total demand plus leaks is imbalanced.
-- Leaks are small enough for linear sensitivity approximation to be useful.
-- Leak rates are physically non-negative; negative inverse estimates are clipped to zero after solving.
-- The current inverse model uses linearized pressure deltas rather than a full nonlinear inverse solve.
+- Node `0` is the fixed reference head and demand-imbalance compensating source.
+- Demands are positive withdrawals except source compensation.
+- Leaks are represented as non-negative extra nodal withdrawal.
+- The inverse model uses local linear sensitivity around the baseline operating point.
+- Current generated Titahi Bay / Gloaming Hill scenarios are single-source pressure-zone research graphs.
 
 ---
 
-## 3. Core Concepts / Theory
+## 4. Core Theory
 
-### 3.1 Network Hydraulics
+### 4.1 Network Hydraulics
 
-The network is modeled as a graph:
+The network is represented as a graph:
 
-- Nodes are junctions or source/sink points.
+- Nodes are junctions/source-equivalent points.
 - Edges are pipes.
 - Each pipe has length, diameter, and Hazen-Williams roughness.
-- Each node has a demand. Positive demand means flow leaves the network at that node.
+- Each node has baseline demand.
 
-### 3.2 Hazen-Williams Head Loss
+The incidence matrix `B` has shape `(num_nodes, num_edges)`. The implementation uses `+1` at an edge source and `-1` at its target. The sign convention is internal and is used consistently in continuity residuals.
 
-Pipe head loss is modeled with Hazen-Williams physics:
+### 4.2 Hazen-Williams Head Loss
+
+Head loss follows:
 
 ```text
 h_f = r * |Q|^alpha * sign(Q)
@@ -110,18 +170,17 @@ r = 10.67 * C^(-1.852) * L / D^4.87
 
 Where:
 
-- `h_f` is head loss across the pipe.
-- `Q` is pipe flow rate in cubic meters per second.
-- `C` is roughness coefficient.
-- `L` is pipe length in meters.
-- `D` is pipe diameter in meters after converting from millimeters.
-- `r` is the pipe resistance coefficient.
+- `Q` is pipe flow in m3/s.
+- `C` is roughness.
+- `L` is length in meters.
+- `D` is diameter in meters after converting from millimeters.
+- `r` is pipe resistance.
 
-Plain-English interpretation: larger flows, longer pipes, smaller diameters, and lower roughness all increase pressure loss.
+Longer pipes, smaller diameters, lower roughness, and larger flows increase head loss.
 
-### 3.3 Continuity
+### 4.3 Continuity
 
-For each node, conservation of flow is:
+Continuity is:
 
 ```text
 B @ q = d
@@ -129,65 +188,48 @@ B @ q = d
 
 Where:
 
-- `B` is the node-edge incidence matrix, shape `(num_nodes, num_edges)`.
-- `q` is the pipe flow vector, shape `(num_edges,)`.
-- `d` is the total nodal demand vector, shape `(num_nodes,)`.
+- `q` is pipe flow.
+- `d` is total nodal demand after adding leaks and source compensation.
 
-The implementation uses an incidence convention where each edge contributes `+1` at the source node and `-1` at the target node. This sign convention is internal; the solver consistently uses it to compute continuity residuals.
+### 4.4 Head-Based Solver
 
-### 3.4 Head-Based Forward Solve
+The solver fixes `head[0] = 0` and solves for `head[1:]`.
 
-The current solver fixes node `0` to reference head `0` and solves for all other node heads. Flows are recovered from head differences using inverse Hazen-Williams:
+Flow recovery:
 
 ```text
 Q_ij = sign(h_i - h_j) * (|h_i - h_j| / r_ij)^(1 / alpha)
 ```
 
-The nonlinear root problem is:
+Root problem:
 
 ```text
 Find h[1:] such that (B @ q(h) - d)[1:] = 0
 ```
 
-Node `0` is excluded from the root equations because it acts as the reference and compensating source.
+Node `0` is excluded from the equations because it is both the pressure reference and compensating source.
 
-### 3.5 Sensitivity Matrix
+### 4.5 Sensitivity Matrix
 
-The inverse model uses a linearized pressure response:
-
-```text
-y = A @ x + epsilon
-```
-
-In implementation, batches are often written as:
+For each possible leak node `j`, the finite-difference sensitivity column is:
 
 ```text
-y = x @ A.T + noise
+A[:, j] ~= (heads_with_leak_j_at_epsilon[sensor_nodes] - baseline_heads[sensor_nodes]) / epsilon
 ```
 
-Where:
-
-- `x` is a leak vector, shape `(num_nodes,)`.
-- `y` is a pressure/head change vector at sensors, shape `(num_sensors,)`.
-- `A` is the sensitivity matrix, shape `(num_sensors, num_nodes)`.
-
-Each entry is approximated by finite difference:
+The current default epsilon in map-backed scenario generation is `1e-5`. The matrix shape is:
 
 ```text
-A[i, j] ~= (h_i(leak_j + delta) - h_i(baseline)) / delta
+(num_sensors, num_nodes)
 ```
 
-### 3.6 Inverse Regularization
+### 4.6 Inverse Solvers
 
-The inverse problem is ill-conditioned when there are fewer sensors than possible leak locations or when sensitivity columns are correlated. The project uses two regularized solvers.
-
-LASSO:
+OLS:
 
 ```text
-min_x ||A x - y||_2^2 + lambda ||x||_1
+min_x ||A x - y||_2
 ```
-
-LASSO encourages sparse leak vectors, which matches the assumption that only a few nodes leak at once.
 
 Ridge:
 
@@ -195,276 +237,605 @@ Ridge:
 min_x ||A x - y||_2^2 + lambda ||x||_2^2
 ```
 
-Ridge provides a smooth, stable baseline and can be solved in closed form:
+LASSO:
 
 ```text
-x = (A.T A + lambda I)^(-1) A.T y
+min_x ||A x - y||_2^2 + lambda ||x||_1
 ```
 
-Regularization parameter selection:
-
-- The solvers generate a log-spaced lambda grid.
-- Default range is typically `(1e-4, 1e-1)`.
-- `n_lambdas` defaults to `25` in solvers.
-- Cross-validation is scenario-level over full measurement vectors.
-- The best lambda is stored as `lambda_`.
-
-### 3.7 Recent Workflow Updates
-
-The newer core modelling workflow adds a controlled direct-nodal dataset path and stronger inverse-model selection logic.
-
-Direct nodal dataset generation:
-
-- `generate_core_dataset.py` builds a network, computes a generation-time sensitivity matrix, samples sparse direct leak vectors, and writes train/test CSVs.
-- Leaks are direct nodal outflows rather than pipe events mapped back onto nodes.
-- The measurement relation is recorded as pressure residuals with `head_noisy ~= A @ leak + noise`.
-- The generated sensitivity matrix is saved as `sensitivity_A.npy` and `sensitivity_A.csv` alongside `metadata.json` and `baseline_heads.csv`.
-
-Sensor-space preprocessing and refinement:
-
-- `inverse-model/refinement.py` provides `preprocess_sensor_space(..., method="demean")`, `refine_prediction_dict(...)`, and CSV-friendly candidate trial summaries.
-- Demeaning removes the common pressure-drop mode by centering each sensor sample and each sensitivity column.
-- Candidate refinement treats LASSO, Ridge, or Elastic Net as candidate generators, then re-tests the top-ranked nodes with direct forward-model consistency checks.
-- Single-leak refinement uses a scalar least-squares estimate; multi-leak refinement uses a small active-set NNLS search when non-negative refinement is enabled.
-
-Validation-based selection and sweeps:
-
-- `compare_lasso_ridge_classification.py` selects lambda and threshold values using validation classification metrics rather than reconstruction error alone.
-- Supported selection metrics are `f1`, `expected_cost`, `recall`, `precision`, `top1`, and `top3`.
-- `run_sensor_count_sweep.py` regenerates controlled datasets for multiple sensor counts and aggregates top-1, top-3, NRMSE, selected lambda, and refinement settings.
-- `scripts/evaluate_generated_scenarios.py` can use the same preprocessing and candidate-refinement path for generated scenario inspection.
+NNLS and active-set candidate refinement are used in analysis/refinement paths when non-negative reconstruction is required. Ridge and LASSO solvers in `inverse-model/solvers/` still apply non-negativity as post-solve clipping, not as a true constrained optimization objective.
 
 ---
 
-## 4. System Architecture
-
-The codebase is organized into five functional layers.
+## 5. Architecture
 
 ```text
 Generation layer
   network_generator.py
-  forward-model-refined/generate_scenarios.py
+  scripts/generate_realistic_map_network.py
+  scripts/generate_real_life_like_network.py
+  data/real_life_like/generate_scenario_from_real.py
 
 Forward physics layer
-  forward-model-refined/core/network.py
   forward-model-refined/core/hydraulics.py
+  forward-model-refined/core/network.py
   forward-model-refined/core/solver.py
   forward-model-refined/core/sensitivity.py
 
-Simulation and utilities layer
-  forward-model-refined/simulation/
-  forward-model-refined/utils/
+Simulation and utility layer
+  forward-model-refined/simulation/measurement.py
+  forward-model-refined/utils/loaders.py
+  forward-model-refined/utils/plotting.py
+  forward-model-refined/utils/plotting_research.py
 
-Inverse modeling layer
-  inverse-model/data_loaders/
-  inverse-model/solvers/
-  inverse-model/metrics/
-
-Experiment and orchestration layer
-  run_forward_model.py
-  run_leak_detection_batch.py
-  generate_core_dataset.py
-  compare_lasso_ridge_classification.py
-  run_sensor_count_sweep.py
-  scripts/evaluate_generated_scenarios.py
-  inverse-model/experiments/
-  forward-model-refined/tests/
-  inverse-model/tests/
+Inverse-model layer
+  inverse-model/solvers/base.py
+  inverse-model/solvers/ols.py
+  inverse-model/solvers/ridge.py
+  inverse-model/solvers/lasso.py
+  inverse-model/metrics/__init__.py
   inverse-model/refinement.py
+  inverse-model/analysis/*.py
+
+Research orchestration layer
+  scripts/run_full_experiment.py
+  scripts/run_research_analysis_suite.py
+  scripts/evaluate_generated_scenarios.py
+  scripts/research_pipeline/*.py
+  inverse-model/experiments/*.py
+  misc/run_leak_detection_batch.py
 ```
 
-Data flow:
+The most important contract between the forward and inverse phases is the explicit sensitivity matrix `A`. Most inverse logic can run without graph internals once it has:
 
-```text
-NetworkTopologyGenerator
-  -> NetworkExporter.to_json
-  -> load_network_from_json / WaterNetwork.from_json
-  -> HydraulicSolver.solve
-  -> SensitivityAnalyzer.compute_A
-  -> build_synthetic_leaks / ScenarioLoader
-  -> make_measurements / DataManager.get_measurements
-  -> LassoSolver.fit / RidgeSolver.fit
-  -> LassoSolver.solve / RidgeSolver.solve
-  -> preprocess_sensor_space / refine_prediction_dict
-  -> validation-based lambda / threshold selection
-  -> LeakLocalizationMetrics.all_metrics
-  -> plots and summary CSVs
-```
-
-Why the architecture is designed this way:
-
-- The forward model is reusable: it supports direct hydraulic simulation, sensitivity computation, and scenario generation.
-- The inverse model depends only on `A` and measurements, so solvers are decoupled from graph details.
-- Network generation is separate from solving, allowing reproducible topologies and experiment fixtures.
-- Scripts are thin orchestration layers around reusable classes, which makes batch experiments straightforward.
-- Shared path helpers in `project_paths.py` reduce hardcoded absolute paths.
+- `A`
+- leak truth matrix `x_true`
+- sensor measurement matrix `y`
+- optional graph/node metadata for distance and visualization metrics
 
 ---
 
-## 5. Data Structures & Representations
+## 6. Data, Scenarios, and Results
 
-### 5.1 Network JSON
+### 6.1 Current Data Folders
 
-Generated network files use this shape:
+Current branch datasets live under `data/current/`:
 
-```json
-{
-  "nodes": [
-    {"id": 0, "demand": -0.45},
-    {"id": 1, "demand": 0.05}
-  ],
-  "edges": [
-    {
-      "source": 0,
-      "target": 1,
-      "length": 1000.0,
-      "diameter": 250.0,
-      "roughness": 130.0
-    }
-  ],
-  "directed": false,
-  "num_nodes": 2,
-  "num_edges": 1,
-  "metadata": {
-    "generated": true,
-    "demands": [-0.45, 0.05]
-  }
-}
-```
-
-The loader also supports older list-based edge formats.
-
-### 5.2 `WaterNetwork`
-
-Key fields:
-
-| Field | Type | Shape | Meaning |
+| Folder | Network | Sensors | Scenario |
 |---|---:|---:|---|
-| `nodes` | `np.ndarray` | `(num_nodes,)` | Node IDs |
-| `edges` | `np.ndarray` | `(num_edges, 2)` | Source/target pairs |
-| `demands` | `np.ndarray` | `(num_nodes,)` | Baseline nodal demand |
-| `params["roughness"]` | `np.ndarray` | `(num_edges,)` | Hazen-Williams roughness |
-| `params["diameter"]` | `np.ndarray` | `(num_edges,)` | Pipe diameter in mm |
-| `params["length"]` | `np.ndarray` | `(num_edges,)` | Pipe length in m |
-| `B` | `scipy.sparse.csr_matrix` | `(num_nodes, num_edges)` | Incidence matrix |
+| `data/current/titahi_bay_gloaming_hill_n45_sensors8` | 45 nodes, 61 pipes | 8 | `scenario_2leaks` |
+| `data/current/titahi_bay_gloaming_hill_n45_sensors12` | 45 nodes, 61 pipes | 12 | `scenario_2leaks` |
+| `data/current/titahi_bay_gloaming_hill_n60_sensors12` | 60 nodes, 81 pipes | 12 | `scenario_2leaks` |
 
-### 5.3 Demand and Leak Vectors
+Each network folder contains:
 
-Demands:
+- `network.json`
+- `nodes.csv`
+- `pipes.csv`
+- `sensor_nodes.csv`
+- `demand_timeseries.csv`
+- `leak_candidates.csv`
+- `leak_events.csv`
+- `asset_markers.csv`
+- `valves_hydrants.csv`
+- `metadata.json`
+- `validation_summary.json`
+- `network_topology.png`
+- `network_topology.html`
+- `raw_gis/*.geojson`
+- `scenario_2leaks/`
 
-- Shape: `(num_nodes,)`
-- Positive values consume water.
-- Negative values supply water.
-- The generator balances demands by making node `0` negative.
+Each `scenario_2leaks/` folder contains:
 
-Leaks:
+- `train.csv`
+- `test.csv`
+- `sensor_nodes.csv`
+- `baseline_heads.csv`
+- `sensitivity_A.npy`
+- `sensitivity_A.csv`
+- `metadata.json`
 
-- Shape: `(num_nodes,)`
-- Non-negative values represent additional withdrawal.
-- Solvers can accept no leak vector, which is equivalent to zeros.
+### 6.2 Map-Backed Network Metadata
 
-### 5.4 Forward Solver Result
+All three current network variants use these shared metadata assumptions:
 
-`HydraulicSolver.solve()` returns a dictionary:
+- Place: Titahi Bay, Porirua, New Zealand.
+- Seed: `20260606`.
+- Data source mode: `wellington-water`.
+- Pipe geometry source: Wellington Water / PCC 3 Waters GIS water pipes.
+- ArcGIS service: `https://gis.wellingtonwater.co.nz/server1/rest/services/Councils/PCC_3_Waters_Underground_Services/MapServer`.
+- ArcGIS layers: water pipes `13`, hydrants `6`, valves `7`, reservoirs/tanks `8`, fittings/nodes `12`.
+- Preferred source DMA: `Titahi_Bay,Gloaming_Hill`.
+- Source node: `0`.
+- Source asset: `PCC_PWRS261`.
+- Source coordinates: latitude `-41.1073853`, longitude `174.84968369`.
+- Source elevation: `89.66 m`.
+- Population equivalent: `270`.
+- Demand assumption: `225 L/person/day` residential baseline with stochastic node allocation.
+- Generated window: `14` days.
+- Leak-candidate rate bounds: min `0.002 L/s`, median `0.018 L/s`, max `0.08 L/s`.
+- Target event-volume leakage fraction: `0.08`.
+- Raw water graph before reduction: `4547` nodes and `2710` edges.
+- Largest connected component: `770` nodes and `869` edges.
+- Snap tolerance: `1.0 m`.
+- Public-data hygiene: derived asset marker CSVs omit SCADA-like tags, exact addresses/location fields, and free-text notes; raw GIS snapshots are retained as provenance only.
 
-| Key | Type | Meaning |
-|---|---|---|
-| `heads` | `np.ndarray` | Nodal hydraulic heads |
-| `flows` | `np.ndarray` | Pipe flows |
-| `converged` | `bool` | Whether SciPy root succeeded and residual is below tolerance |
-| `iterations` | `int` | Function evaluations from SciPy root |
-| `residual` | `float` | Max of continuity and energy residual |
-| `residuals` | `list[float]` | Compatibility list containing final residual |
+Attribute source counts in the generated raw GIS-derived graph:
 
-### 5.5 Sensitivity Matrix
+| Attribute | Real | Computed/Imputed |
+|---|---:|---:|
+| `length_m` | 2732 | 0 computed |
+| `diameter_mm` | 2718 | 14 imputed |
+| `material` | 2125 | 607 imputed |
+| `install_year` | 1068 | 1664 imputed |
+| `geometry` | 2732 | 0 imputed |
 
-`A` has shape:
+### 6.3 Network Validation Summaries
 
-```text
-(num_sensors, num_nodes)
-```
+| Dataset | Connected | Nodes | Edges | Sensors | Demand sum | Demand balance | Strict residual | Strict iterations |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| `n45_sensors8` | yes | 45 | 61 | `4,8,9,19,20,28,35,43` | `0.000699227 m3/s` | `-1.0e-9 m3/s` | `3.4880402841226676e-10` | 165 |
+| `n45_sensors12` | yes | 45 | 61 | `2,4,8,9,19,20,26,28,35,36,37,43` | `0.000699227 m3/s` | `-1.0e-9 m3/s` | `3.4880402841226676e-10` | 165 |
+| `n60_sensors12` | yes | 60 | 81 | `1,3,6,11,16,25,26,29,31,45,47,55` | `0.00070665 m3/s` | `-3.0e-9 m3/s` | `1.4324363863198978e-11` | 215 |
 
-Rows correspond to sensor locations. Columns correspond to possible leak locations.
+Each current network has:
 
-### 5.6 Scenario CSV
+- `positive_lengths=true`
+- `positive_diameters=true`
+- strict solver tolerance `1e-6` converged
+- project solver tolerance `1e-3` converged
+- OSM basemap tiles available
+- HTML topology map written
+- focused map-backed topology plot refreshed from existing artifacts
 
-Scenario CSVs are written as:
+### 6.4 Scenario Metadata
 
-```text
-demand_0, ..., demand_n, leak_0, ..., leak_n, head_0, ..., head_n, head_noisy_0, ..., head_noisy_n
-```
+All three current scenario folders use:
 
-The inverse data loader requires `demand_*` and `leak_*` columns and tolerates additional `head_*` columns.
+- Generator: `data/real_life_like/generate_scenario_from_real.py`
+- Measurement type: `residual`
+- Measurement equation: `head_noisy ~= A @ leak + noise`
+- Sensor selection: `network`
+- Excluded nodes: `[0]`
+- Leak source: `candidates`
+- Leak model: `leak_candidates_mapped_to_target_nodes`
+- Leak count per sample: `2`
+- Noise scale: `0.001`
+- Sensitivity epsilon: `1e-5`
+- Train samples: `150`
+- Test samples: `25`
+- Seed: `20260606`
 
-### 5.7 Measurements
+Scenario-specific counts:
 
-For inverse experiments:
+| Scenario | Nodes | Sensors | Candidate node count | Candidate sample count | `A` shape |
+|---|---:|---:|---:|---:|---|
+| `n45_sensors8/scenario_2leaks` | 45 | 8 | 10 | 12 | `(8, 45)` |
+| `n45_sensors12/scenario_2leaks` | 45 | 12 | 10 | 12 | `(12, 45)` |
+| `n60_sensors12/scenario_2leaks` | 60 | 12 | 15 | 16 | `(12, 60)` |
 
-```text
-y_clean = x_true @ A.T
-noise_scale = sigma_abs + sigma_rel * abs(y_clean)
-y_noisy = y_clean + Normal(0, noise_scale)
-```
+### 6.5 Current Model-Run Summaries
 
-Shape:
+`results/current/*/model_run/result_info.json` records the legacy generated-scenario model run for each current dataset.
 
-- `x_true`: `(num_scenarios, num_nodes)`
-- `A`: `(num_sensors, num_nodes)`
-- `y_clean`, `y_noisy`: `(num_scenarios, num_sensors)`
+| Dataset | LASSO lambda | Ridge lambda | Lambda range | Lambdas | CV folds | A condition number | Baseline iterations |
+|---|---:|---:|---|---:|---:|---:|---:|
+| `n45_sensors8` | `1e-6` | `10.0` | `1e-6` to `10.0` | 9 | 2 | `1722.732959876252` | 165 |
+| `n45_sensors12` | `1e-6` | `1e-6` | `1e-6` to `10.0` | 9 | 2 | `4688.502442408889` | 165 |
+| `n60_sensors12` | `1e-6` | `10.0` | `1e-6` to `10.0` | 9 | 2 | `143864.9415564375` | 215 |
+
+Model-run output files include:
+
+- `summary.csv`
+- `result_info.json`
+- `result_info.txt`
+- `lambda_sweep_lasso.csv`
+- `lambda_sweep_ridge.csv`
+- `regularization_fit.csv`
+- `topology_singular_values.csv`
+- `topology_diagnostics.json`
+- `multi_leak_metrics.png`
+- `metrics_comparison.png`
+- `sensitivity_heatmap.png`
+- `regularization_lcurve.png`
+- `regularization_diagnostics.png`
+- `candidate_refinement.csv`
+- `candidate_refinement_residuals.png`
+- `confusion_matrix_lasso.csv/.png`
+- `confusion_matrix_ridge.csv/.png`
+- `network_topology.png`
+- `example_reconstruction.png`
+
+### 6.6 Current Full-Experiment Summaries
+
+`scripts/run_full_experiment.py` generated current full-experiment results under:
+
+- `results/current/titahi_bay_gloaming_hill_n45_sensors8/full_experiment/`
+- `results/current/titahi_bay_gloaming_hill_n45_sensors12/full_experiment/`
+- `results/current/titahi_bay_gloaming_hill_n60_sensors12/full_experiment/`
+
+Each current full experiment used:
+
+- `sensor_counts`: the dataset sensor count only.
+- `noise_levels`: `[0.0, 0.01]`.
+- `leak_counts`: `[1, 2]`.
+- `n_trials`: `10`.
+
+Best-method summaries:
+
+| Dataset | Best method | Mean graph distance | Median graph distance | Mean geo error | Mean magnitude error | Mean residual norm | Mean sparsity | OLS unstable |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `n45_sensors8` | Ridge | `3.175` | `1.5` | `425.60164881607386 m` | `0.020529202684752088` | `14.020312077370216` | `27.05` | true |
+| `n45_sensors12` | OLS | `3.675` | `2.0` | `522.1682733127708 m` | `0.022232120611693936` | `2.441107515465116e-14` | `43.65` | true |
+| `n60_sensors12` | Ridge | `5.05` | `3.0` | `522.7070048686635 m` | `0.021965691412968134` | `78.3727987612164` | `23.15` | true |
+
+Most important nodes:
+
+| Dataset | Top node-importance nodes |
+|---|---|
+| `n45_sensors8` | `28, 31, 19, 34, 24` |
+| `n45_sensors12` | `28, 31, 19, 34, 24` |
+| `n60_sensors12` | `45, 50, 25, 51, 57` |
+
+Top maintenance recommendations:
+
+| Dataset | Top recommended nodes |
+|---|---|
+| `n45_sensors8` | node `26` inspect manually (`0.5379486815319007`), node `27` monitor, node `20` monitor, node `29` monitor, node `41` monitor |
+| `n45_sensors12` | node `26` inspect manually (`0.5497332293804681`), node `13` monitor, node `27` monitor, node `29` monitor, node `2` monitor |
+| `n60_sensors12` | node `39` inspect manually (`0.650843547506173`), node `33` inspect manually, node `35` add sensor, node `14` monitor, node `20` monitor |
+
+Effective-network mean graph-error improvement:
+
+- `n45_sensors8`: `-1.55`
+- `n45_sensors12`: `-0.2`
+- `n60_sensors12`: `-1.5`
+
+Negative values mean the effective-network refinement was worse on average for the sampled cases and should not be treated as validated improvement.
+
+### 6.7 Current Identifiability Summaries
+
+| Dataset | Matrix shape | Rank | Effective rank | Condition number | Leading singular values |
+|---|---|---:|---:|---:|---|
+| `n45_sensors8` | `(8, 45)` | 8 | `1.5312928736796698` | `1722.732959876252` | `4979.0666, 223.6815, 103.1576, 69.3115, 58.1629` |
+| `n45_sensors12` | `(12, 45)` | 12 | `1.5413891501332517` | `4688.502442408889` | `5936.3174, 256.1004, 115.2246, 77.1378, 58.1784` |
+| `n60_sensors12` | `(12, 60)` | 12 | `1.113079801763259` | `143864.9415564375` | `41531.1568, 321.0479, 101.5692, 79.6963, 74.1811` |
+
+Notable identifiability conclusions:
+
+- All matrices are underdetermined because candidate leak nodes exceed sensors.
+- Effective rank is low despite full row rank, indicating that most sensitivity energy is concentrated in a small number of modes.
+- Many candidate leak nodes have nearly identical sensitivity columns. Examples include `(43,44)`, `(1,5)`, `(12,16)`, `(3,8)`, `(19,22)` in the 45-node datasets and multiple exact/near-exact correlations in the 60-node dataset.
+- Node `0` has zero sensitivity because it is the fixed source/reference/compensation node and is excluded from scenario leak candidates.
+
+### 6.8 Current Lambda Sweep Summaries
+
+| Dataset | Ridge L-curve lambda | Ridge best-accuracy lambda | Ridge best top-1 | LASSO L-curve lambda | LASSO best-accuracy lambda | LASSO best top-1 |
+|---|---:|---:|---:|---:|---:|---:|
+| `n45_sensors8` | `150.3886946955407` | `4.294487988789272e-08` | `0.0` | `0.005422221006501581` | `6.092704661368674e-07` | `0.08` |
+| `n45_sensors12` | `4.294487988789272e-08` | `4.294487988789272e-08` | `0.04` | `0.0037121050090663573` | `1e-10` | `0.04` |
+| `n60_sensors12` | `1.5941590374559964` | `468.6904192314173` | `0.0` | `0.03605471154250499` | `8.899530352885224e-07` | `0.0` |
+
+Interpretation:
+
+- Reconstruction-oriented residuals and localization-oriented top-1 accuracy are poorly aligned in the current data.
+- Top-1 accuracy is very low in these scenario-file lambda sweeps, consistent with strong matrix correlation and underdetermination.
+- Top-k, region-level, and maintenance-priority analyses are more informative than only single-node top-1 accuracy for this branch state.
 
 ---
 
-## 6. Core Modules
+## 7. Core Modules
 
-### `project_paths.py` - Shared Paths
+### 7.1 `network_generator.py`
 
-**Responsibility**: Provides repository-relative path constants and import-path setup helpers.
+Responsibilities:
 
-**Key Functions**:
+- Generate synthetic networks independent of GIS.
+- Attach pipe lengths, diameters, roughness, material, spatial coordinates, and demand profiles.
+- Export loader-compatible JSON files.
 
-- `add_project_paths(include_root=True) -> None`
-  - Adds project root, forward model directory, and inverse model directory to `sys.path`.
-- `default_network_dir(prefer_mixed=False) -> Path`
-  - Chooses the most useful available generated-network directory.
+Important APIs:
 
-### `network_generator.py` - Network Generation
+- `NetworkTopologyGenerator.random_network(...)`
+- `NetworkTopologyGenerator.scale_free_network(...)`
+- `NetworkTopologyGenerator.grid_network(...)`
+- `NetworkTopologyGenerator.tree_network(...)`
+- `DemandProfileGenerator.choose_source_and_demand_nodes(...)`
+- `DemandProfileGenerator.generate_demands(...)`
+- `NetworkExporter.to_json(...)`
+- `build_connected_topology(args, seed)`
 
-**Responsibility**: Generates synthetic water network topologies and exports compatible JSON.
+### 7.2 `scripts/generate_realistic_map_network.py`
 
-**Key Classes/Functions**:
+Responsibilities:
 
-- `NetworkTopologyGenerator.random_network(num_nodes, num_edges, ...) -> nx.Graph`
-  - Creates a connected random graph with an exact pipe count.
-- `NetworkTopologyGenerator.scale_free_network(num_nodes, num_edges, attachment_edges, ...) -> nx.Graph`
-  - Creates a Barabasi-Albert graph and adjusts it to the requested pipe count.
-- `DemandProfileGenerator.choose_source_and_demand_nodes(num_nodes, num_sources, num_demand_nodes, seed) -> tuple`
-  - Selects non-overlapping source and demand nodes, keeping node `0` as a source.
-- `DemandProfileGenerator.generate_demands(...) -> np.ndarray`
-  - Creates balanced uniform, random, or peak-valley demands across explicit source/demand nodes.
-- `NetworkExporter.to_json(G, demands, filename, output_dir) -> dict`
-  - Serializes graph and pipe metadata to disk.
-- `build_connected_topology(args, seed) -> nx.Graph`
-  - Retries random generation until a connected graph is found.
+- Query GIS/OSM data.
+- Build a reduced local water-main graph.
+- Select source and sensor nodes.
+- Generate nodes, pipes, demands, leak candidates, leak events, asset markers, maps, metadata, and validation summaries.
 
-**Example Usage**:
+Important implementation details:
 
-```bash
-python network_generator.py --type random --nodes 15 --sources 2 --demand-nodes 10 --edges 24 --seed 42
-python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-nodes 12 --edges 35 --seed 42
+- `fetch_wellington_water_layers(...)` reads public PCC/Wellington Water ArcGIS layers.
+- `fallback_road_proxy(...)` and `build_road_proxy_network(...)` provide non-water-asset fallback generation.
+- `reduce_asset_graph_if_needed(...)` reduces the large GIS graph to a target node count.
+- `choose_asset_source_node(...)` prefers public reservoir/tank assets matching the requested DMA where available.
+- `generate_leak_tables(...)` creates synthetic leak candidates/events from material/age propensity.
+- `validate_outputs(...)` checks connectivity, lengths, diameters, demand balance, and solver convergence.
+
+### 7.3 `data/real_life_like/generate_scenario_from_real.py`
+
+Responsibilities:
+
+- Convert a generated real-life-like network folder into inverse-model scenario files.
+- Use network-defined sensor nodes when `--sensor-placement network`.
+- Compute `sensitivity_A.npy` for the selected sensors.
+- Write residual or absolute measurements.
+
+Important APIs:
+
+- `resolve_real_folder(path)`
+- `choose_sensor_nodes(num_nodes, sensor_count, placement, rng, exclude_nodes, network_sensor_nodes)`
+- `build_sample_row(...)`
+
+Measurement modes:
+
+- `residual`: `head_noisy ~= A @ leak + noise`.
+- `absolute`: `head_noisy ~= baseline_head + A @ leak + noise`.
+
+### 7.4 Forward Physics Modules
+
+`forward-model-refined/core/hydraulics.py`:
+
+- `HeadLossModel.compute_resistance_coefficient(...)`
+- `HeadLossModel.head_loss(...)`
+- `HeadLossModel.head_loss_derivative(...)`
+- `ContinuityConstraint.residual(...)`
+- `HydraulicEquations.compute_head_loss_vector(...)`
+- `HydraulicEquations.compute_head_loss_jacobian(...)`
+
+`forward-model-refined/core/network.py`:
+
+- `WaterNetwork`
+- Builds sparse incidence matrix.
+- Stores nodes, edges, demands, and pipe params.
+- Supports `set_leak_vector(...)`, `get_total_demands()`, `get_incidence_matrix()`, and `from_json(...)`.
+
+`forward-model-refined/core/solver.py`:
+
+- `HydraulicSolver`
+- Uses `scipy.optimize.root(method="hybr")`.
+- Balances total demand at node `0`.
+- Fixes `head[0] = 0`.
+- Returns heads, flows, convergence flag, iteration count, residual, and residual compatibility list.
+
+`forward-model-refined/core/sensitivity.py`:
+
+- `SensitivityAnalyzer`
+- Computes finite-difference sensitivity matrices.
+- `compute_A_cached(...)` currently delegates to `compute_A(...)`; persistent caching is handled by higher-level scripts.
+
+### 7.5 Simulation and Plotting
+
+`forward-model-refined/simulation/measurement.py`:
+
+- `MeasurementModel(sensor_nodes, sigma_abs=0.0, sigma_rel=0.0, sensor_noise_std=0.0, seed=None)`
+- Adds deterministic-seed heteroscedastic Gaussian noise to selected sensor readings.
+
+`forward-model-refined/utils/loaders.py`:
+
+- `load_network_from_json(...)`
+- `load_network_simple(...)`
+
+`forward-model-refined/utils/plotting.py`:
+
+- `plot_network_topology(...)`
+- `plot_heads_comparison(...)`
+- `plot_leaks_heatmap(...)`
+- `plot_convergence(...)`
+- `print_summary(...)`
+- Backward-compatible aliases `plot_network(...)` and `plot_heads(...)`.
+
+`forward-model-refined/utils/plotting_research.py`:
+
+- Research plot helpers for L-curves, lambda metrics, model comparison, reconstruction heatmaps, and topology diagnostics.
+
+### 7.6 Inverse Solvers and Metrics
+
+`inverse-model/solvers/base.py`:
+
+- `InverseSolver` abstract base class with `fit(...)`, `solve(...)`, `get_info()`, and `validate_inputs(...)`.
+
+`inverse-model/solvers/ols.py`:
+
+- `OlsSolver(method="lstsq"|"pinv", non_negative=False)`
+- Supports batched scenarios.
+- Stores matrix rank and condition number during `fit(...)`.
+
+`inverse-model/solvers/ridge.py`:
+
+- `RidgeSolver(...)`
+- Supports closed-form or scikit-learn Ridge.
+- Supports `solve_with_lambda(...)` and static `solve_closed_form(...)`.
+
+`inverse-model/solvers/lasso.py`:
+
+- `LassoSolver(...)`
+- Supports lambda search, column normalization, `solve_with_lambda(...)`, and `compute_l_curve(...)`.
+
+`inverse-model/metrics/__init__.py`:
+
+- `LeakLocalizationMetrics`
+- `LeakClassificationMetrics`
+- `threshold_sweep(...)`
+- `compute_roc_curve(...)`
+- `compute_precision_recall_curve(...)`
+- `compute_risk_curve(...)`
+
+### 7.7 Research Pipeline Modules
+
+`scripts/research_pipeline/common.py`:
+
+- `NetworkData`
+- `load_network_data(...)`
+- `choose_sensor_nodes(...)`
+- `compute_or_load_full_sensitivity(...)`
+- `build_measurements(...)`
+- `simulate_leaks(...)`
+- graph/euclidean/geographic distance helpers
+
+`scripts/research_pipeline/inverse_solvers.py`:
+
+- Lightweight research OLS/Ridge/LASSO wrappers returning `SolverResult`.
+- `solve_all_methods(...)` returns OLS, Ridge, and LASSO for one measurement vector.
+
+`scripts/research_pipeline/diagnostics.py`:
+
+- Matrix rank, singular values, condition number, effective rank, and plots.
+
+`scripts/research_pipeline/effective_network.py`:
+
+- Geographic/topology clustering.
+- Reduced-matrix solving and full-node refinement from cluster solutions.
+
+`scripts/research_pipeline/regional_search.py`:
+
+- Recursive regional search using clustered candidate subsets.
+
+`scripts/research_pipeline/node_importance.py`:
+
+- Sensitivity/centrality-based node importance scoring and outputs.
+
+`scripts/research_pipeline/maintenance_strategy.py`:
+
+- Combines model results and node importance into maintenance recommendation rows.
+
+`scripts/research_pipeline/research_analysis.py`:
+
+- Shared scenario-file analysis helpers for singular diagnostics, OLS variants, Ridge/LASSO/NNLS/TSVD solving, prediction metrics, and graph loading.
+
+---
+
+## 8. Algorithms and Workflows
+
+### 8.1 Forward Solve
+
+```text
+Input: WaterNetwork, baseline demands, optional leaks
+
+1. Copy demands.
+2. Add leak vector if supplied.
+3. If total demand is not balanced, adjust node 0.
+4. Fix head[0] = 0.
+5. Solve continuity residuals for nodes 1..n-1.
+6. Recover pipe flows from head differences using inverse Hazen-Williams.
+7. Compute continuity and energy residuals.
+8. Mark converged only if SciPy succeeds and residual < tolerance.
 ```
 
-### `scripts/generate_realistic_map_network.py` - Map-Backed Real-Life-Like Network
+### 8.2 Sensitivity Matrix Computation
 
-**Responsibility**: Builds a small research water distribution network in a real-world coordinate frame. The default path queries public Wellington Water / Porirua City Council 3-waters GIS asset layers for drinking-water mains and asset markers. OpenStreetMap is kept as the basemap and is used as pipe proxy geometry only when the public water-asset service is unavailable or when `--data-source osm-road-proxy` is selected.
+```text
+Input: solver, demand vector, optional baseline leaks, sensor nodes, epsilon
 
-This workflow is for research visualization and scenario generation only. Public GIS data indicates expected asset locations only and is not suitable for construction or operational use without field verification.
+1. Solve baseline hydraulics.
+2. For every candidate node j:
+   a. Add epsilon leak at j.
+   b. Solve hydraulics.
+   c. Compute sensor head difference divided by epsilon.
+   d. Store as A[:, j].
+3. Return A, sensor nodes, baseline heads, baseline solution, epsilon.
+```
 
-The public-source assumptions for the current Titahi Bay/Gloaming Hill build are summarized in `docs/TITAHI_BAY_PUBLIC_SOURCE_REVIEW.md`.
+### 8.3 Map-Backed Network Generation
 
-**Primary command**:
+```text
+1. Parse place, bbox, target nodes, sensor count, population, leak settings, source preferences.
+2. Fetch Wellington Water/PCC GIS layers when requested and available.
+3. Build water-main graph from GIS lines.
+4. Snap nearby endpoints and choose the largest connected component.
+5. Select preferred source asset, usually PCC_PWRS261 for the current Gloaming Hill / Titahi Bay graph.
+6. Reduce graph to requested target node count.
+7. Assign node coordinates/elevations/demands and pipe attributes.
+8. Choose topology-aware sensors.
+9. Generate leak candidates and event markers.
+10. Export network/scenario support files, maps, raw provenance snapshots, metadata, and validation summary.
+```
+
+### 8.4 Scenario Generation From Real-Life-Like Networks
+
+```text
+1. Resolve the input network folder.
+2. Load network.json, demand_timeseries.csv, leak_events.csv, and leak_candidates.csv.
+3. Select sensor nodes from network metadata or fallback rules.
+4. Average the generated demand time series into one baseline demand vector.
+5. Compute A at selected sensors.
+6. Sample two leak candidates per row in the current scenarios.
+7. Jitter candidate leak rates by Normal(1.0, 0.08).
+8. Build residual measurements with y = A @ x + noise.
+9. Write train/test CSVs, sensor_nodes.csv, baseline_heads.csv, sensitivity_A.npy/csv, and metadata.json.
+```
+
+### 8.5 Full Research Experiment
+
+`scripts/run_full_experiment.py` does the following:
+
+```text
+1. Load network JSON into NetworkData.
+2. Compute or load full all-node sensitivity.
+3. Compute node importance and save ranked outputs.
+4. Build geographic and topology cluster maps.
+5. For each sensor count:
+   a. Select sensors.
+   b. Slice A.
+   c. For each noise level:
+      i. Save singular-value and L-curve diagnostics.
+      ii. For each leak count:
+          - Simulate leak vectors.
+          - Build measurements.
+          - Solve with OLS, Ridge, LASSO.
+          - Compute graph, euclidean, geographic, residual, sparsity, magnitude metrics.
+          - Plot first-trial overlays and HTML map outputs.
+          - Run effective-network and regional-search cases for early trials.
+6. Save comparison, diagnostics, effective-network, regional-search, LASSO-failure, node-importance, and maintenance tables.
+7. Save summary JSON with best method, worst cases, important nodes, and maintenance recommendations.
+```
+
+### 8.6 Research Analysis Suite
+
+`scripts/run_research_analysis_suite.py` consumes an existing scenario folder and can run:
+
+- `identifiability`: rank, condition number, effective rank, singular values, column norms, column correlations, least/most observable nodes.
+- `ols`: pseudoinverse, clipped pseudoinverse, NNLS, Ridge reference, and truncated-SVD variants.
+- `lambda`: Ridge and LASSO sweeps over a logarithmic lambda grid.
+- `topology`: graph centrality and observability/error overlays.
+- `refinement`: Ridge/LASSO candidate-set residual refinement for `k in {3,5,10}` and leak counts `{1,2}`.
+- `maps`: confusion heatmap, node error frequency, top-k success map, example true-vs-predicted map.
+- `sensor`: random, degree, greedy-condition, and greedy-rank placement comparisons.
+- `demand`: recomputes sensitivity under demand perturbation levels and compares model robustness.
+
+---
+
+## 9. Usage Guide
+
+### 9.1 Install Dependencies
 
 ```bash
-python scripts/generate_realistic_map_network.py \
+python3 -m pip install -r requirements.txt
+```
+
+### 9.2 Run Unit Tests
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+### 9.3 Generate a Current Map-Backed Network
+
+Example matching the current 45-node/12-sensor branch data:
+
+```bash
+python3 scripts/generate_realistic_map_network.py \
   --data-source wellington-water \
   --place "Titahi Bay, Porirua, New Zealand" \
   --target-nodes 45 \
@@ -482,10 +853,10 @@ python scripts/generate_realistic_map_network.py \
   --output-dir data/current/titahi_bay_gloaming_hill_n45_sensors12
 ```
 
-Then generate the inverse-model train/test scenario from the map-backed network decisions:
+### 9.4 Generate a Scenario From a Current Network
 
 ```bash
-python data/real_life_like/generate_scenario_from_real.py \
+python3 data/real_life_like/generate_scenario_from_real.py \
   --real-folder data/current/titahi_bay_gloaming_hill_n45_sensors12 \
   --out-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --train-samples 150 \
@@ -495,1508 +866,405 @@ python data/real_life_like/generate_scenario_from_real.py \
   --sensor-placement network \
   --leak-source candidates \
   --exclude-source \
+  --measurement-type residual \
+  --epsilon 1e-5 \
   --seed 20260606
 ```
 
-**Explicit fallback modes**:
+### 9.5 Run the Full Research Pipeline
 
 ```bash
-python scripts/generate_realistic_map_network.py \
-  --data-source osm-road-proxy \
-  --target-nodes 45 \
-  --sensor-count 8 \
+python3 scripts/run_full_experiment.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --n_trials 10 \
+  --sensor_counts 12 \
+  --noise_levels 0.0 0.01 \
+  --leak_counts 1 2 \
   --seed 20260606 \
-  --make-html \
-  --output-dir data/archive/map_backed_titahi_bay_osm_proxy
-
-python scripts/generate_realistic_map_network.py \
-  --offline \
-  --target-nodes 40 \
-  --sensor-count 7 \
-  --seed 20260606 \
-  --make-html \
-  --output-dir data/archive/map_backed_titahi_bay_offline_test
+  --results_dir results/current/titahi_bay_gloaming_hill_n45_sensors12/full_experiment/tables \
+  --figures_dir results/current/titahi_bay_gloaming_hill_n45_sensors12/full_experiment/figures \
+  --html_dir results/current/titahi_bay_gloaming_hill_n45_sensors12/full_experiment/html \
+  --cache_dir results/current/titahi_bay_gloaming_hill_n45_sensors12/full_experiment/cache
 ```
 
-**Outputs**:
-
-- `network_topology.png`: static report figure with OSM basemap where available, blue pipe overlays, black junctions, magenta source, green sensors, and red leak markers.
-- `network_topology.html`: optional interactive Folium map.
-- `network.json`: loader-compatible network with `nodes`, `edges`, `demands`, `length`, `diameter`, `roughness`, `directed`, `num_nodes`, `num_edges`, and metadata.
-- `nodes.csv`, `pipes.csv`, `sensor_nodes.csv`, `demand_timeseries.csv`, `leak_candidates.csv`, `leak_events.csv`, `asset_markers.csv`, `valves_hydrants.csv`, `metadata.json`, and `validation_summary.json`.
-- `raw_gis/*.geojson` snapshots when the Wellington Water / PCC ArcGIS layers are successfully downloaded.
-
-**Validation notes**:
-
-- The generator checks connectivity, positive pipe lengths/diameters, demand balance, and attempts the current hydraulic solver at strict tolerance `1e-6` and project tolerance `1e-3`.
-- `metadata.json` records `data_source_mode`, whether fallback occurred, and which attributes are real, computed from geometry, or synthetic/imputed.
-- If the public ArcGIS service is unavailable, the script records the failure in `metadata.json` and `validation_summary.json`, then falls back only when `--allow-fallback` is enabled.
-- Scenario generation should use `--sensor-placement network` for map-backed data so the train/test CSVs keep the topology-aware pressure sensors written in `network.json`. Use `--leak-source candidates` when training/evaluating a candidate-location distribution; use `--leak-source events` only when the scenario should replay the small set of marked event rows from `leak_events.csv`.
-- The current Titahi Bay run is scoped as a single-source Gloaming Hill / Titahi Bay research graph. `PCC_PWRS261` Gloaming Hill is the preferred source boundary for this scenario; `PCC_PWRS263` Tuna Terrace / Pikarere should be generated as a separate pressure-zone scenario or treated later with a multi-boundary solver.
-- Pressure sensors are hypothetical topology-aware logger placements, not claimed real deployed field sensors. Twelve sensors is a dense research-pilot layout for identifiability checks; six to eight sensors is a more conservative sparse-deployment comparison.
-- Candidate leak rates should stay small relative to the local graph demand. The default range is 0.002-0.08 L/s, with normal training dominated by slow/moderate leaks and values near 0.08 L/s treated as burst-like stress examples.
-- Derived asset marker CSVs strip operational/privacy-leaning public fields such as SCADA-like tags, exact location/address fields, and free-text notes. Raw GIS snapshots, when retained, are provenance only and should not be treated as an operational-control dataset.
-
-### `forward-model-refined/core/hydraulics.py` - Hydraulic Equations
-
-**Responsibility**: Implements Hazen-Williams resistance, head loss, derivatives, and continuity residual helpers.
-
-**Key Classes/Functions**:
-
-- `HeadLossModel.compute_resistance_coefficient(roughness, diameter, length) -> np.ndarray`
-  - Computes pipe resistance coefficient `r`.
-- `HeadLossModel.head_loss(q, r) -> np.ndarray`
-  - Computes signed head loss.
-- `HeadLossModel.head_loss_derivative(q, r) -> np.ndarray`
-  - Computes derivative with a small flow clamp near zero.
-- `ContinuityConstraint.residual(B, q, demands) -> np.ndarray`
-  - Computes `B @ q - demands`.
-- `HydraulicEquations.compute_head_loss_vector(q, resistance) -> np.ndarray`
-  - Vectorized head-loss wrapper.
-- `HydraulicEquations.compute_head_loss_jacobian(q, resistance) -> np.ndarray`
-  - Vectorized derivative wrapper.
-
-### `forward-model-refined/core/network.py` - Network Model
-
-**Responsibility**: Represents the hydraulic network and builds the sparse incidence matrix.
-
-**Key Classes/Functions**:
-
-- `WaterNetwork(nodes, edges, demands, params)`
-  - Stores topology, demand, and pipe parameters.
-- `WaterNetwork.set_leak_vector(leak_vector) -> None`
-  - Stores leak vector on the network.
-- `WaterNetwork.get_total_demands() -> np.ndarray`
-  - Returns baseline demands plus leaks if present.
-- `WaterNetwork.get_incidence_matrix() -> csr_matrix`
-  - Returns sparse node-edge incidence matrix.
-- `WaterNetwork.from_json(json_path) -> WaterNetwork`
-  - Compatibility wrapper around `utils.loaders.load_network_from_json`.
-
-### `forward-model-refined/core/solver.py` - Forward Solver
-
-**Responsibility**: Solves nonlinear hydraulic equations and returns heads and flows.
-
-**Key Classes/Functions**:
-
-- `HydraulicSolver(network, max_iterations=200, tolerance=1e-3, relax=0.4)`
-  - Initializes pipe resistances, dense incidence matrix, and edge endpoint index arrays.
-- `solve(demands, leaks=None) -> dict`
-  - Balances total demand at node `0`, solves node heads using `scipy.optimize.root`, recovers flows, and reports residuals.
-- `_flows_from_heads(heads) -> np.ndarray`
-  - Converts head differences to signed flows with inverse Hazen-Williams.
-- `_init_flows(d)`, `_project_continuity(q_trial, d)`, `_heads_from_flows(q)`
-  - Legacy compatibility helpers retained for exploratory scripts.
-
-### `forward-model-refined/core/sensitivity.py` - Sensitivity Analysis
-
-**Responsibility**: Computes finite-difference Jacobian from leaks to sensor head changes.
-
-**Key Classes/Functions**:
-
-- `SensitivityAnalyzer(solver, epsilon=1e-5)`
-  - Binds to a forward solver and perturbation size.
-- `compute_A(demands, baseline_leaks=None, sensor_nodes=None) -> dict`
-  - Computes baseline heads and then perturbs every possible leak node.
-- `compute_A_cached(...) -> dict`
-  - Currently delegates to `compute_A`; cache reuse is not implemented here.
-- `analytical_sensitivity_test(...) -> dict`
-  - Diagnostic wrapper returning finite-difference sensitivity for one sensor.
-
-### `forward-model-refined/simulation/measurement.py` - Measurement Model
-
-**Responsibility**: Adds heteroscedastic Gaussian noise to head readings at selected sensor nodes.
-
-**Key Classes/Functions**:
-
-- `MeasurementModel(sensor_nodes, sigma_abs=0.0, sigma_rel=0.0, sensor_noise_std=0.0)`
-  - Stores sensor list, absolute noise floor, relative noise scale, and per-sensor variability.
-- `measure(heads, seed=None) -> np.ndarray`
-  - Returns `heads[sensor_nodes]` plus noise sampled from
-    `Normal(0, sigma_abs + sigma_rel * |signal|)` with optional per-sensor scaling.
-
-### `forward-model-refined/simulation/scenarios.py` - Leak Scenario Generator
-
-**Responsibility**: Generates sparse synthetic leak vectors.
-
-**Key Classes/Functions**:
-
-- `LeakScenario(num_nodes, num_leaks=1, max_leak_rate=0.1, seed=None)`
-  - Configures leak count and maximum rate.
-- `generate(seed=None) -> np.ndarray`
-  - Samples leak locations without replacement and assigns uniform random leak rates.
-
-### `forward-model-refined/utils/loaders.py` - Network Loaders
-
-**Responsibility**: Loads JSON network formats into `WaterNetwork`.
-
-**Key Functions**:
-
-- `load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0) -> WaterNetwork`
-  - Supports generated JSON and older edge-list formats.
-- `load_network_simple(num_nodes=4, num_edges=None, seed=None) -> WaterNetwork`
-  - Creates simple ring networks for tests.
-
-### `forward-model-refined/utils/plotting.py` - Plotting Utilities
-
-**Responsibility**: Generates non-interactive Matplotlib figures for network topology, heads, leaks, and convergence.
-
-**Key Functions**:
-
-- `plot_network_topology(network, heads=None, flows=None, ...)`
-- `plot_heads_comparison(sensor_nodes, y_true, y_pred=None, ...)`
-- `plot_leaks_heatmap(network, leaks_true, leaks_pred=None, ...)`
-- `plot_convergence(iterations_list, residuals_list, ...)`
-- `print_summary(network, result, leaks=None, ...)`
-- Backward-compatible aliases: `plot_network`, `plot_heads`.
-
-### `forward-model-refined/utils/metrics.py` - Forward Summary Metrics
-
-**Responsibility**: Provides compact descriptive metrics for exploratory forward-model checks.
-
-**Key Functions**:
-
-- `compute_metrics(heads, flows, demands=None) -> dict`
-  - Returns min/max/mean head, flow range, flow norm, and optional demand sum.
-
-### `forward-model-refined/generate_scenarios.py` - Scenario CSV Generation
-
-**Responsibility**: Runs forward solves for configurable leak scenario modes and exports train/val/test CSV files.
-
-**Key Functions**:
-
-- `generate_scenarios(network_path, output_dir, n_scenarios=200, n_train=150, n_val=25, n_test=25, ...) -> dict`
-  - Loads a network, samples leaks with scenario modes (single, sparse, dense, no-leak), solves hydraulics, measures noisy heads, and writes CSV splits.
-
-### `generate_core_dataset.py` - Controlled Nodal Dataset Generation
-
-**Responsibility**: Builds a direct nodal-leak dataset with generation-time sensitivity caching.
-
-**Key Functions**:
-
-- `generate_core_dataset(args: argparse.Namespace) -> None`
-  - Creates a synthetic network, computes `A`, samples sparse direct nodal leaks, and writes train/test scenario CSVs plus metadata and cached sensitivity matrices.
-
-### `inverse-model/refinement.py` - Sensor Preprocessing and Candidate Refinement
-
-**Responsibility**: Preprocesses sensor space and refines candidate leak predictions by direct residual checks.
-
-**Key Classes/Functions**:
-
-- `preprocess_sensor_space(A, *sensor_arrays, method="none") -> tuple[np.ndarray, ...]`
-  - Returns the original arrays unchanged for `none`, or demeans `A` across sensors and each measurement matrix across samples for `demean`.
-- `refine_candidates(A, y, x_pred, k, leak_count=1, non_negative=True, source_model="model") -> tuple[np.ndarray, list[CandidateTrial]]`
-  - Re-tests the top-k predicted nodes and keeps the candidate set with the smallest residual norm.
-- `refine_prediction_dict(A, y, predictions, k, leak_count=1, non_negative=True) -> tuple[dict[str, np.ndarray], list[CandidateTrial]]`
-  - Applies candidate refinement to every model in a prediction dictionary.
-- `candidate_trials_to_rows(trials) -> list[dict[str, object]]`
-  - Converts refinement diagnostics into CSV rows.
-
-### `compare_lasso_ridge_classification.py` - Validation-Based Model Comparison
-
-**Responsibility**: Compares inverse models using leak-localization classification metrics instead of reconstruction-only tuning.
-
-**Key Functions**:
-
-- `run(args: argparse.Namespace) -> None`
-  - Loads train/test CSVs, optionally reuses `sensitivity_A.npy`, applies sensor preprocessing, selects lambda/threshold values from validation metrics, optionally refines predictions, and writes summary CSVs.
-- `predict_with_validation(A, x_validation, y_validation, y_test, args) -> tuple[dict[str, np.ndarray], dict[str, dict], pd.DataFrame]`
-  - Tunes LASSO, Ridge, and optional Elastic Net by classification metrics.
-
-### `run_sensor_count_sweep.py` - Sensor Sweep Orchestration
-
-**Responsibility**: Repeats the controlled dataset and comparison workflow across multiple sensor counts.
-
-**Key Functions**:
-
-- `run_sweep(args: argparse.Namespace) -> None`
-  - Regenerates datasets for each sensor count, runs the classification comparison, and writes a combined summary CSV.
-
-### `inverse-model/solvers/base.py` - Inverse Solver Interface
-
-**Responsibility**: Defines the abstract interface and input validation for inverse solvers.
-
-**Key Classes/Functions**:
-
-- `InverseSolver.fit(A, y_train, val_data=None) -> dict`
-- `InverseSolver.solve(A, y) -> np.ndarray`
-- `InverseSolver.get_info() -> dict`
-- `InverseSolver.validate_inputs(A, y) -> None`
-
-### `inverse-model/solvers/lasso.py` - Sparse LASSO Solver
-
-**Responsibility**: Solves sparse inverse leak localization with scikit-learn LASSO.
-
-**Key Classes/Functions**:
-
-- `LassoSolver(lambda_range=(1e-4, 1e-1), cv_folds=5, n_lambdas=25, non_negative=True, normalize_columns=True, ...)`
-  - Configures regularization search (lambda, normalization, max_iter) and output clipping.
-- `fit(A, y_train, val_data=None) -> dict`
-  - Normalizes columns if enabled, validates hyperparameters on scenarios, and stores `lambda_`.
-- `solve(A, y) -> np.ndarray`
-  - Fits one fixed-lambda LASSO per scenario and clips negative predicted leaks to zero.
-- `solve_with_lambda(A, y, lambda_) -> np.ndarray`
-  - Runs prediction with a caller-specified lambda.
-
-Implementation note: non-negativity is post-processing via `np.clip`, not an optimization constraint.
-
-### `inverse-model/solvers/ridge.py` - Ridge Baseline Solver
-
-**Responsibility**: Solves smooth regularized inverse leak localization.
-
-**Key Classes/Functions**:
-
-- `RidgeSolver(lambda_range=(1e-4, 1e-1), cv_folds=5, use_closed_form=False, n_lambdas=25, non_negative=True, ...)`
-  - Configures Ridge mode and regularization search.
-- `fit(A, y_train, val_data=None) -> dict`
-  - Selects lambda by scenario-level validation (optionally tuning normalization and max_iter).
-- `solve(A, y) -> np.ndarray`
-  - Uses either closed-form Ridge or scikit-learn Ridge per scenario.
-- `solve_with_lambda(A, y, lambda_) -> np.ndarray`
-  - Runs prediction with a caller-specified lambda.
-- `solve_closed_form(A, y, lambda_) -> np.ndarray`
-  - Static direct closed-form Ridge solver.
-
-### `inverse-model/metrics/__init__.py` - Inverse Metrics
-
-**Responsibility**: Evaluates localization and reconstruction quality.
-
-**Key Classes/Functions**:
-
-- `LeakLocalizationMetrics.top_k_accuracy(x_true, x_pred, k=3) -> float`
-  - Fraction of scenarios where all true leak nodes are in the predicted top-k set.
-- `localization_error(x_true, x_pred) -> float`
-  - Mean symmetric-difference count between true and predicted nonzero node sets.
-- `l2_error(x_true, x_pred) -> float`
-  - RMSE over leak rates.
-- `normalized_rmse(y_true, y_pred) -> float`
-  - RMSE normalized by mean absolute true measurement magnitude.
-- `sparsity(x, threshold=1e-6) -> float`
-  - Mean fraction of nodes considered nonzero.
-- `all_metrics(x_true, x_pred, A, y_true=None) -> dict`
-  - Computes all standard metrics.
-- `print_metrics(metrics, prefix="") -> None`
-  - Prints metrics to console.
-
-### `inverse-model/data_loaders/__init__.py` - Data Management
-
-**Responsibility**: Loads scenario CSVs, computes or caches sensitivity matrices, and produces inverse measurements.
-
-**Key Classes/Functions**:
-
-- `ScenarioLoader(data_dir, network_name)`
-  - Loads `train.csv`, `val.csv`, and `test.csv`.
-- `ScenarioLoader.load_single_split(split="train") -> tuple[np.ndarray, np.ndarray]`
-  - Returns demands and leaks.
-- `SensitivityMatrixBuilder(network_path)`
-  - Computes `A` from a network JSON and nominal demands.
-- `DataManager(network_path, scenario_dir, sensor_nodes, cache_A=True)`
-  - Unifies scenario loading and sensitivity caching.
-- `DataManager.get_measurements(split="train", noise_level=0.0, seed=None) -> tuple[np.ndarray, np.ndarray]`
-  - Returns `(y_measurements, x_true)`.
-
-### `run_forward_model.py` - Forward CLI Runner
-
-**Responsibility**: Provides single-network and batch forward simulation workflows.
-
-**Key Functions**:
-
-- `ensure_connected(network) -> None`
-- `run_single_network(network_path, demands_per_node=None, leak_nodes=None, leak_rates=None, plot=False, ...) -> dict`
-- `run_batch(network_dir, max_networks=None, plot=False, ...) -> list[dict]`
-
-### `run_leak_detection_batch.py` - End-to-End Batch Pipeline
-
-**Responsibility**: Runs generated or existing networks through sensitivity analysis, synthetic inverse data generation, solver fitting, evaluation, and plotting.
-
-**Key Functions**:
-
-- `choose_sensor_nodes(num_nodes, sensor_count) -> list[int]`
-- `generate_networks(...) -> list[Path]`
-  - Generates random or scale-free networks with exact node, edge, source, and demand-node counts.
-- `build_synthetic_leaks(...) -> np.ndarray`
-- `make_measurements(x_true, A, noise_level, rng) -> tuple[np.ndarray, np.ndarray]`
-- `run_one_network(...) -> dict`
-- `plot_overall_summary(summary_df, out_dir) -> None`
-
-### `inverse-model/experiments/exp_baseline_comparison.py` - Solver Comparison
-
-**Responsibility**: Compares LASSO and Ridge on one or more networks using synthetic leaks.
-
-**Key Functions**:
-
-- `run_comparison_on_network(network_path, network_name) -> dict`
-  - Computes `A`, generates train/test leaks, adds noise, fits solvers, prints metrics.
-
-### `inverse-model/experiments/exp_accuracy_sweep.py` - Decision-Aware Robustness Sweep
-
-**Responsibility**: Sweeps noise, sensor counts, leak rates, and number of leaks; writes decision-aware summary CSV and plots aggregate metrics.
-
-**Key Functions**:
-
-- `run_case(...) -> dict`
-  - Executes one network/sensor/noise/leak experiment and returns regression + decision metrics.
-- `plot_metric_vs_noise(...)` / `plot_metric_vs_sensors(...)`
-  - Plots performance vs noise and performance vs sensors.
-
----
-
-## 7. Algorithms & Workflows
-
-### 7.1 Network Generation Workflow
-
-```text
-Step 1: Parse CLI topology, size, pipe, demand, seed, and output options.
-Step 2: Generate a NetworkX graph.
-Step 3: For random topologies, retry until connected.
-Step 4: Attach pipe attributes to every edge.
-Step 5: Generate balanced demand vector.
-Step 6: Export JSON with nodes, edges, parameters, and metadata.
-```
-
-Why it works:
-
-- A connected graph is required for a meaningful hydraulic solve.
-- Demand balancing at generation time reduces the chance of inconsistent fixtures.
-- Pipe attributes are included per edge, so downstream solvers do not need external configuration.
-
-### 7.2 Forward Hydraulic Solve
-
-Pseudocode:
-
-```text
-Input: WaterNetwork, demands, optional leaks
-
-Step 1: Store leak vector on the network.
-Step 2: Compute total demand d = demands + leaks.
-Step 3: If sum(d) is not zero, subtract imbalance from d[0].
-Step 4: Fix head[0] = 0.
-Step 5: Define residual over unknown heads h[1:]:
-        a. Build full head vector.
-        b. Recover pipe flows from head differences.
-        c. Compute continuity residual B @ flows - d.
-        d. Return residual entries for nodes 1..n-1.
-Step 6: Call scipy.optimize.root(method="hybr").
-Step 7: Recover full heads and flows.
-Step 8: Compute continuity residual and energy residual.
-Step 9: Mark converged if root succeeds and residual < tolerance.
-Step 10: Return heads, flows, residuals, convergence metadata.
-```
-
-Convergence logic:
-
-- `scipy.optimize.root` drives non-reference-node continuity residuals to zero.
-- The solver then computes a combined residual:
-  - Continuity error: `max(abs(B @ flows - d))`
-  - Energy error: `max(abs(head_diff - head_loss(flows)))`
-- `converged` is `True` only if SciPy reports success and combined residual is below tolerance.
-
-Numerical tricks:
-
-- Node `0` is used as a fixed reference head to remove the arbitrary pressure offset.
-- Node `0` also absorbs demand imbalance created by leaks or unbalanced inputs.
-- Pipe resistance denominators are clamped with `max(r, 1e-12)` when recovering flows.
-- The derivative helper clamps near-zero flow, though the current root solve does not directly use that derivative.
-
-Why it works:
-
-- If heads are known, Hazen-Williams gives flows directly.
-- Solving continuity in terms of heads ensures energy consistency by construction because flows are derived from head losses.
-- Removing node `0` from the nonlinear system avoids singularity associated with absolute head reference.
-
-### 7.3 Sensitivity Matrix Workflow
-
-Pseudocode:
-
-```text
-Input: solver, demands, baseline leaks, sensor nodes, epsilon
-
-Step 1: Use zero baseline leaks if none are provided.
-Step 2: Use all nodes as sensors if no sensor list is provided.
-Step 3: Solve the baseline hydraulic system.
-Step 4: For each candidate leak node j:
-        a. Copy baseline leak vector.
-        b. Add epsilon to leak[j].
-        c. Solve the perturbed hydraulic system.
-        d. Compute head_change = (perturbed_heads - baseline_heads) / epsilon.
-        e. Store head_change at sensor nodes in column j of A.
-Step 5: Return A, sensor nodes, baseline heads, baseline solution, epsilon.
-```
-
-Why it works:
-
-- The finite-difference column approximates the local derivative of sensor head with respect to leak rate at one node.
-- For small leaks around the baseline operating point, nonlinear hydraulic response can be approximated as linear.
-
-Important limitation:
-
-- `compute_A_cached()` does not currently reuse a stored matrix; it calls `compute_A()` either way. Caching is implemented in `DataManager`, not inside `SensitivityAnalyzer`.
-
-### 7.4 Scenario CSV Generation
-
-Pseudocode:
-
-```text
-Input: network path, output directory, split sizes, max leak rate, noise std, seed
-
-Step 1: Load network.
-Step 2: Create HydraulicSolver and MeasurementModel.
-Step 3: For each scenario:
-        a. Copy baseline demands.
-        b. Sample number of leak nodes from 0..n_test_leaks.
-        c. Sample leak locations and rates.
-        d. Solve forward hydraulics.
-        e. If solve converged, store demands, leaks, heads, noisy heads, flows.
-Step 4: Shuffle converged scenarios.
-Step 5: Slice train, val, and test splits.
-Step 6: Write each split as CSV.
-```
-
-Why it works:
-
-- The CSV format preserves the true leak vector and hydraulic outputs, enabling repeatable inverse experiments.
-- Noisy measurements emulate imperfect pressure sensors.
-
-### 7.5 Inverse Measurement Generation
-
-Pseudocode:
-
-```text
-Input: leak matrix x_true, sensitivity matrix A, noise level
-
-Step 1: Compute y_clean = x_true @ A.T.
-Step 2: Compute per-measurement noise scale.
-Step 3: Draw Gaussian noise.
-Step 4: Return y_noisy and y_clean.
-```
-
-Why it works:
-
-- The sensitivity matrix maps leak rate vectors into expected pressure deltas.
-- Relative noise scales uncertainty with signal magnitude while avoiding exact zero scale.
-
-### 7.6 LASSO Fitting Workflow
-
-Pseudocode:
-
-```text
-Input: A, y_train
-
-Step 1: Validate dimensions.
-Step 2: Convert single scenario to batch shape if needed.
-Step 3: Optionally normalize columns of A:
-        scale_j = ||A[:, j]||_2
-        A_scaled[:, j] = A[:, j] / scale_j
-Step 4: Generate log-spaced lambda grid.
-Step 5: For each lambda:
-        a. Split sensor rows into deterministic CV folds.
-        b. For each scenario and fold:
-             i. Fit sklearn Lasso on training sensor rows.
-             ii. Clip negative coefficients if non_negative is enabled.
-             iii. Predict held-out sensor rows.
-             iv. Record MSE.
-        c. Average fold MSE.
-Step 6: Select lambda with lowest average MSE.
-Step 7: Store lambda_, lambdas_tested, cv_scores, and fit_info.
-```
-
-Prediction:
-
-```text
-Step 1: Scale A using fitted column scales.
-Step 2: For each scenario:
-        a. Fit sklearn Lasso with selected lambda.
-        b. Unscale coefficients.
-        c. Clip negative leaks to zero.
-Step 3: Return leak predictions.
-```
-
-Why it works:
-
-- L1 regularization tends to set many coefficients exactly to zero, which matches sparse leaks.
-- Column normalization prevents high-sensitivity columns from being penalized unfairly relative to low-sensitivity columns.
-- Row-wise CV estimates how well a lambda reconstructs held-out sensor observations.
-
-### 7.7 Ridge Fitting Workflow
-
-Pseudocode:
-
-```text
-Input: A, y_train
-
-Step 1: Validate dimensions.
-Step 2: Generate log-spaced lambda grid.
-Step 3: For each lambda:
-        a. Split sensor rows into deterministic CV folds.
-        b. For each scenario and fold:
-             i. Solve closed-form Ridge using training sensor rows.
-             ii. Clip negative coefficients if enabled.
-             iii. Predict held-out sensor rows.
-             iv. Record MSE.
-        c. Average fold MSE.
-Step 4: Select lambda with lowest average MSE.
-Step 5: Store lambda_ and cv_scores.
-```
-
-Closed-form prediction:
-
-```text
-ATA_reg = A.T @ A + lambda * I
-x = pinv(ATA_reg) @ A.T @ y
-x = max(x, 0)
-```
-
-Why it works:
-
-- Ridge stabilizes inverse solutions when `A.T @ A` is ill-conditioned.
-- The pseudoinverse avoids failure on singular or near-singular systems.
-- Ridge does not impose sparsity; it is a useful baseline and often reconstructs measurements smoothly.
-
-### 7.8 End-to-End Batch Leak Detection
-
-Pseudocode:
-
-```text
-Input: network directory, experiment settings
-
-Step 1: Optionally generate new network JSON files.
-Step 2: Collect network JSON files.
-Step 3: For each network:
-        a. Load and validate connectivity.
-        b. Run baseline hydraulic solve as a stability gate.
-        c. Choose sensor nodes.
-        d. Compute sensitivity matrix A.
-        e. Generate train and test leak matrices.
-        f. Generate noisy measurements.
-        g. Fit LASSO and Ridge.
-        h. Solve test measurements.
-        i. Compute metrics.
-        j. Save sensitivity heatmap, metric plot, and reconstruction plot.
-Step 4: Write summary CSV.
-Step 5: Save overall top-1 and NRMSE plots.
-```
-
-### 7.9 Controlled Classification Workflow
-
-```text
-Input: core nodal dataset, validation metric, preprocessing choice, refinement settings
-
-Step 1: Load train/test scenario CSVs and sensor metadata.
-Step 2: Reuse saved sensitivity_A.npy if the shape matches the sensor layout.
-Step 3: Apply optional sensor-space preprocessing.
-Step 4: Split training rows into validation and fitting subsets.
-Step 5: Tune lambda and threshold values with classification metrics.
-Step 6: Predict the test scenarios with LASSO, Ridge, and optional Elastic Net.
-Step 7: Optionally refine top-k candidates by forward-model residual checks.
-Step 8: Write lambda_selection.csv, classification_thresholds.csv, reconstruction_summary.csv, node_predictions.csv, and optional candidate_refinement.csv.
-```
-
-Why it works:
-
-- The validation objective is aligned with localization quality rather than only pressure reconstruction.
-- Demeaning suppresses the common-mode pressure drop that can dominate correlated sensitivity columns.
-- Candidate refinement resolves ties and near-ties by checking which candidate set best fits the forward model.
-
----
-
-## 8. Implementation Details
-
-### 8.1 Dependencies
-
-From `requirements.txt`:
-
-- `numpy`: vectorized arrays and numerical operations.
-- `scipy`: sparse matrices and nonlinear root solving.
-- `networkx`: graph generation, connectivity checks, plotting layouts.
-- `scikit-learn`: LASSO and optional Ridge regression.
-- `pandas`: CSV scenario loading and experiment summaries.
-- `matplotlib`: non-interactive plotting.
-- `seaborn`, `notebook`, `ipython`: exploratory analysis support.
-
-### 8.2 Numerical Stability
-
-Implemented safeguards:
-
-- Demand imbalance is absorbed at node `0`.
-- Reference head is fixed at node `0`.
-- Flow recovery clamps resistance denominator with `1e-12`.
-- Head-loss derivative clamps very small flows with `1e-10`.
-- Ridge uses `np.linalg.pinv` rather than direct inverse.
-- LASSO column normalization reduces scale bias.
-- Noise generation uses `sigma_abs + sigma_rel * |y_clean|` in batch pipelines.
-- Baseline solve gates reject networks with non-convergence or residual above `1e-2` in batch experiments.
-
-### 8.3 Performance Characteristics
-
-Dominant costs:
-
-- Forward solve: one nonlinear root solve per baseline or perturbed leak configuration.
-- Sensitivity matrix: `num_nodes + 1` forward solves per sensor configuration.
-- LASSO CV: `n_lambdas * num_scenarios * cv_folds` scikit-learn fits.
-- Ridge CV: `n_lambdas * num_scenarios * cv_folds` closed-form solves on row subsets.
-
-Scaling considerations:
-
-- Sensitivity computation scales linearly with number of candidate leak nodes.
-- Dense `B` is used in the solver even though the network stores sparse `B`; this is acceptable for small experiments but may become expensive for large networks.
-- Inverse experiments are practical for small to moderate networks but not optimized for very large systems.
-
-### 8.4 Design Patterns
-
-- Abstract base class for inverse solvers.
-- Thin CLI scripts over reusable modules.
-- Repository-relative path helper to avoid absolute-path coupling.
-- Deterministic experiments through `numpy.random.RandomState`.
-- Cache-on-demand for sensitivity matrices via `DataManager`.
-- Validation-driven tuning and candidate refinement remain layered on top of the same `A`/measurement contract.
-
-### 8.5 Non-Negativity Handling
-
-Both inverse solvers default to `non_negative=True`, but the constraint is applied after fitting:
-
-```text
-LASSO: x_hat = np.clip(x_hat, 0.0, None)
-Ridge: x_hat = np.maximum(x_hat, 0.0)
-```
-
-This reflects the physical assumption that leaks are extra outflow. It is not a true constrained optimization solve.
-
----
-
-## 9. Validation & Testing
-
-### 9.1 Forward Model Tests
-
-`forward-model-refined/tests/validate_final.py`
-
-- Runs simple ring networks with 4, 6, and 8 nodes.
-- Runs all bundled generated JSON networks.
-- Reports convergence, iterations, residual, and continuity error.
-- Computes a sensitivity matrix on one representative network.
-- Compares linearized leak response `A @ leaks` against actual head delta.
-
-`forward-model-refined/tests/test_suite.py`
-
-- Smoke tests simple networks with and without leaks.
-- Tests first few bundled JSON networks.
-- Computes sensitivity matrix for selected sensors.
-- Sweeps leak sizes to inspect convergence behavior.
-
-`forward-model-refined/tests/test_detailed.py`
-
-- Checks solver physics with balanced demands.
-- Explicitly compares pipe head differences against Hazen-Williams head losses.
-- Reports continuity error.
-- Tests sensitivity matrix shape, norm, condition number, and linearity error.
-- Runs robustness scenarios with different demand distributions.
-
-`forward-model-refined/tests/example_forward_model.py`
-
-- Builds a minimal 4-node network in code.
-- Runs baseline and leak solves.
-- Computes sensitivity matrix.
-- Compares measured head delta to linearized prediction.
-- Calls plotting helpers.
-
-### 9.2 Inverse Model Tests
-
-`inverse-model/tests/test_simple.py`
-
-- Builds a 4-node ring network.
-- Computes all-node sensitivity matrix.
-- Generates 50 sparse leak scenarios.
-- Adds 2 percent relative Gaussian noise.
-- Uses 40 scenarios for training and 10 for testing.
-- Fits LASSO and Ridge.
-- Prints top-k, localization, L2, NRMSE, and sparsity metrics.
-
-### 9.3 Experiment Scripts
-
-`inverse-model/experiments/exp_baseline_comparison.py`
-
-- Compares LASSO vs Ridge across one or more networks.
-- Generates train/test leaks internally.
-- Prints per-metric winner.
-
-`inverse-model/experiments/exp_accuracy_sweep.py`
-
-- Sweeps sensor counts and noise levels.
-- Uses configurable lambda range, CV folds, train/test sizes, and leak rates.
-- Writes `summary.csv`.
-- Plots selected LASSO and Ridge metrics.
-
-`compare_lasso_ridge_classification.py`
-
-- Loads the controlled nodal dataset and selects lambda and threshold values from classification metrics.
-- Optionally applies sensor-space demeaning and candidate refinement.
-- Writes validation scores, classification thresholds, reconstruction summaries, and prediction tables.
-
-`run_sensor_count_sweep.py`
-
-- Regenerates controlled datasets across sensor counts.
-- Reuses the comparison harness for each case.
-- Aggregates top-1, top-3, NRMSE, and selected hyperparameters into one CSV.
-
-### 9.4 Expected Validation Signals
-
-Healthy runs should show:
-
-- `converged=True` for connected, well-conditioned networks.
-- Forward residual below solver tolerance, typically `1e-3` unless a script uses a looser stability gate.
-- Continuity error near zero after accounting for demand balancing behavior.
-- Sensitivity matrix shape equal to `(num_sensors, num_nodes)`.
-- Lower linearization error for smaller leaks.
-- LASSO predictions sparser than Ridge predictions in most settings.
-
----
-
-## 10. Known Issues & Limitations
-
-### 10.1 Forward Model
-
-- The solver uses node `0` as both reference head and imbalance compensator. This is convenient but embeds a single-source assumption.
-- Absolute heads are relative to node `0 = 0`; there is no reservoir/tank pressure boundary condition model beyond this reference.
-- The current model does not include pumps, valves, tanks, time dynamics, pressure-dependent demands, or multiple fixed-head sources.
-- Network connectivity is checked in runners and experiments, but not inside `HydraulicSolver`.
-- The solver stores a dense incidence matrix internally, limiting scalability for large sparse networks.
-- `max_iterations` and `relax` are accepted by `HydraulicSolver`, but the current SciPy root path primarily uses `maxfev`; `relax` is retained for compatibility and is not part of the current nonlinear update.
-
-### 10.2 Sensitivity and Linearization
-
-- `A` is local to the baseline operating point. Large leaks can violate the linear approximation.
-- Finite-difference epsilon is fixed by caller defaults, typically `1e-4`; poor epsilon choices can cause truncation or numerical noise.
-- `compute_A_cached()` does not implement actual cache reuse.
-- The sensitivity matrix may be ill-conditioned, especially with few sensors or highly correlated network responses.
-
-### 10.3 Inverse Solvers
-
-- Non-negativity is applied by clipping after solve, not as a constrained optimization problem.
-- LASSO uses scikit-learn `Lasso` without `positive=True`; negative coefficients can influence fit before clipping.
-- Row-wise CV over sensors is a pragmatic heuristic, not a full held-out-scenario validation strategy.
-- LASSO `alpha` is used as the project lambda, but scikit-learn's objective has its own scaling convention. Comparisons should be interpreted consistently within this codebase.
-- Ridge closed-form solve uses pseudoinverse, which is robust but may hide severe identifiability issues.
-
-### 10.4 Data and Experiments
-
-- Synthetic leaks are sampled independently of realistic pressure-dependent hydraulic constraints.
-- Scenario CSV generation can include scenarios with zero leaks, while batch inverse generation creates at least one leak.
-- Some outputs are plots and CSVs without a formal result schema version.
-- There is no package installation metadata or test runner configuration.
-- The notebook is exploratory and not part of automated validation.
-- The controlled nodal dataset path now stores `sensitivity_A.npy` and `metadata.json` so the comparison harness can reuse the generation-time linearization.
-- The validation-based comparison path still depends on the linearized `A @ x` model, so large leaks can reduce refinement quality.
-
-### 10.5 Code Quality / Production Readiness
-
-- Tests are executable scripts rather than a formal pytest suite.
-- There is limited exception taxonomy; scripts often print and skip failures.
-- Plotting functions contain terminal text with encoding artifacts in some legacy strings.
-- There is no CI/CD, logging framework, configuration management layer, or model registry.
-
----
-
-## 11. Usage Guide
-
-### 11.1 Install Dependencies
+### 9.6 Run the Scenario Research Analysis Suite
 
 ```bash
-pip install -r requirements.txt
+python3 scripts/run_research_analysis_suite.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis \
+  --only all \
+  --seed 20260606
 ```
 
-### 11.2 Generate a Network
-
-Random connected network:
+Useful reduced runs:
 
 ```bash
-python network_generator.py --type random --nodes 15 --sources 2 --demand-nodes 10 --edges 24 --seed 42
+python3 scripts/run_research_analysis_suite.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis \
+  --only identifiability,lambda,topology \
+  --skip-sensor-sweep \
+  --skip-demand-uncertainty
 ```
 
-If `--demand-type` is omitted, generated networks use random demand magnitudes by default.
-
-Scale-free network:
+### 9.7 Run Legacy Generated-Scenario Evaluation
 
 ```bash
-python network_generator.py --type scale-free --nodes 20 --sources 3 --demand-nodes 12 --edges 35 --seed 42
+python3 scripts/evaluate_generated_scenarios.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/model_run
 ```
 
-Typical output:
+`scripts/evaluate_generated_scenarios.py` is a wrapper around `scripts/research_pipeline/legacy_scenario_evaluator.py`.
 
-```text
-data/networks_generated/network_n{nodes}_e{edges}_{random}.json
-```
-
-### 11.3 Run the Forward Model
-
-Single network:
+### 9.8 Generate Synthetic Non-GIS Networks
 
 ```bash
-python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json
+python3 network_generator.py \
+  --type random \
+  --nodes 15 \
+  --edges 0.3 \
+  --demand-type random \
+  --seed 42
 ```
-
-With plots:
 
 ```bash
-python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json --plot
+python3 network_generator.py \
+  --type scale-free \
+  --nodes 20 \
+  --edges 3 \
+  --demand-type peak-valley \
+  --seed 42
 ```
 
-Batch:
+### 9.9 Run Decision-Aware Accuracy Sweep
 
 ```bash
-python run_forward_model.py --batch data/networks_generated --plot
-```
-
-With explicit leaks:
-
-```bash
-python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json --leak-nodes 2,5 --leak-rates 0.01,0.01
-```
-
-### 11.4 Generate Scenario CSVs
-
-```bash
-python forward-model-refined/generate_scenarios.py \
-  --network data/networks_generated/network_n10_e10_42.json \
-  --output data/synthetic/network_n10 \
-  --n-scenarios 200 \
-  --n-train 150 \
-  --n-val 25 \
-  --n-test 25
-```
-
-Outputs:
-
-```text
-data/synthetic/network_n10/train.csv
-data/synthetic/network_n10/val.csv
-data/synthetic/network_n10/test.csv
-```
-
-### 11.5 Generate Controlled Nodal Datasets
-
-```bash
-python generate_core_dataset.py \
-  --nodes 40 \
-  --sensor-count 10 \
-  --sensor-placement random \
-  --leak-count 1 \
-  --train-samples 150 \
-  --test-samples 25
-```
-
-Outputs:
-
-```text
-data/core_nodal/network/network.json
-data/core_nodal/scenario/train.csv
-data/core_nodal/scenario/test.csv
-data/core_nodal/scenario/sensitivity_A.npy
-data/core_nodal/scenario/metadata.json
-```
-
-### 11.6 Run Validation-Based Comparison
-
-```bash
-python compare_lasso_ridge_classification.py \
-  --network data/core_nodal/network/network.json \
-  --scenario-dir data/core_nodal/scenario \
-  --output-dir results/core_nodal_lasso_ridge \
-  --lambda-selection-metric f1 \
-  --sensor-preprocess demean \
-  --candidate-refine-k 3 \
-  --candidate-refine-leaks 1
-```
-
-Outputs:
-
-```text
-results/core_nodal_lasso_ridge/lambda_selection.csv
-results/core_nodal_lasso_ridge/classification_thresholds.csv
-results/core_nodal_lasso_ridge/reconstruction_summary.csv
-results/core_nodal_lasso_ridge/node_predictions.csv
-results/core_nodal_lasso_ridge/classification_metadata.json
-```
-
-### 11.7 Run Sensor Count Sweeps
-
-```bash
-python run_sensor_count_sweep.py \
-  --sensor-counts 5,10,15,20,40 \
-  --sensor-preprocess demean \
-  --candidate-refine-k 3 \
-  --candidate-refine-leaks 1
-```
-
-Outputs:
-
-```text
-results/sensor_count_sweep/sensor_count_sweep_summary.csv
-```
-
-### 11.8 Run End-to-End Leak Detection
-
-```bash
-python run_leak_detection_batch.py \
-  --networks-dir data/networks_generated \
-  --sensor-count 8 \
-  --train-samples 160 \
-  --test-samples 60 \
-  --noise-level 0.02 \
-  --output-dir results/leak_detection_run
-```
-
-Outputs:
-
-```text
-results/leak_detection_run/summary.csv
-results/leak_detection_run/overall_top1_accuracy.png
-results/leak_detection_run/overall_nrmse.png
-results/leak_detection_run/<network>/sensitivity_heatmap.png
-results/leak_detection_run/<network>/metrics_comparison.png
-results/leak_detection_run/<network>/example_reconstruction.png
-```
-
-### 11.9 Run Baseline Comparison
-
-```bash
-python inverse-model/experiments/exp_baseline_comparison.py
-```
-
-Single network:
-
-```bash
-python inverse-model/experiments/exp_baseline_comparison.py --network data/networks_generated/network_n10_e10_42.json
-```
-
-### 11.10 Run Accuracy Sweep
-
-```bash
-python inverse-model/experiments/exp_accuracy_sweep.py \
-  --networks-dir data/networks_generated \
+python3 inverse-model/experiments/exp_accuracy_sweep.py \
+  --networks-dir data/current \
   --sensor-counts 4,8,all \
   --noise-levels 0,0.01,0.02,0.05 \
-  --output-dir results/accuracy_sweep
+  --output-dir results/current/manual_accuracy_sweep
 ```
 
-### 11.11 Run Generated-Scenario Evaluation
+Check the script help before using it with a new folder layout:
 
 ```bash
-python scripts/evaluate_generated_scenarios.py \
-  --network data/core_nodal/network/network.json \
-  --scenario-dir data/core_nodal/scenario \
-  --sensor-preprocess demean \
-  --candidate-refine-k 3 \
-  --candidate-refine-leaks 1
-```
-
-This script evaluates an existing generated scenario, uses the same preprocessing and candidate-refinement helpers as the validation-based comparison path, and writes diagnostic plots when enabled.
-
-### 11.12 Run Validation Scripts
-
-Forward final validation:
-
-```bash
-python forward-model-refined/tests/validate_final.py
-```
-
-Forward smoke suite:
-
-```bash
-python forward-model-refined/tests/test_suite.py
-```
-
-Detailed forward checks:
-
-```bash
-python forward-model-refined/tests/test_detailed.py
-```
-
-Inverse simple test:
-
-```bash
-python inverse-model/tests/test_simple.py
+python3 inverse-model/experiments/exp_accuracy_sweep.py --help
 ```
 
 ---
 
-## 12. API Reference
+## 10. Validation and Testing
+
+### 10.1 Formal Unit Tests
+
+The current formal test files are:
+
+| File | Coverage |
+|---|---|
+| `tests/test_ols_solver.py` | `OlsSolver` full-rank recovery and pseudoinverse behavior for underdetermined systems. |
+| `tests/test_lasso_l_curve.py` | `compute_l_curve(...)` row count and output fields. |
+| `tests/test_decision_metrics.py` | ROC, precision-recall, and risk curve threshold behavior. |
+| `tests/test_measurement_model.py` | Measurement noise reproducibility and deterministic per-sensor variability. |
+
+Run:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+### 10.2 Script-Level Validation
+
+The current map-backed generated datasets also have validation artifacts:
+
+- `data/current/*/validation_summary.json`
+- `data/current/*/network_topology.png`
+- `data/current/*/network_topology.html`
+- `results/current/*/research_analysis/identifiability/identifiability_summary.json`
+- `results/current/*/model_run/result_info.json`
+- `results/current/*/full_experiment/tables/research_pipeline_run_summary.json`
+
+Healthy current-network signals:
+
+- Network is connected.
+- Pipe lengths and diameters are positive.
+- Demand balance is near zero after source compensation.
+- Strict hydraulic solve at tolerance `1e-6` converges.
+- Scenario `A` shape matches `(num_sensors, num_nodes)`.
+- Matrix rank equals sensor count for current scenario matrices, but effective rank remains low.
+
+---
+
+## 11. API Reference
 
 ### `WaterNetwork(nodes, edges, demands, params)`
 
-Description: Graph-backed water network representation.
+Graph-backed network representation with:
 
-Inputs:
+- `nodes`
+- `edges`
+- `demands`
+- `params`
+- `num_nodes`
+- `num_edges`
+- `B`
+- `id_to_index`
 
-- `nodes`: node IDs.
-- `edges`: edge pairs.
-- `demands`: nodal demands.
-- `params`: dict with `roughness`, `diameter`, `length`.
+Important methods:
 
-Outputs:
-
-- Object with network attributes and sparse incidence matrix.
-
-### `WaterNetwork.from_json(json_path) -> WaterNetwork`
-
-Description: Load network from JSON using the project loader.
-
-Inputs:
-
-- `json_path`: network JSON path.
-
-Outputs:
-
-- `WaterNetwork`.
-
-### `HeadLossModel.compute_resistance_coefficient(roughness, diameter, length) -> np.ndarray`
-
-Description: Compute Hazen-Williams resistance coefficient.
-
-Inputs:
-
-- `roughness`: scalar or array.
-- `diameter`: scalar or array in mm.
-- `length`: scalar or array in m.
-
-Outputs:
-
-- Resistance coefficient array.
-
-### `HeadLossModel.head_loss(q, r) -> np.ndarray`
-
-Description: Compute signed head loss for pipe flows.
-
-Inputs:
-
-- `q`: flow rate.
-- `r`: resistance coefficient.
-
-Outputs:
-
-- Head loss.
+- `set_leak_vector(leak_vector)`
+- `get_total_demands()`
+- `get_incidence_matrix()`
+- `from_json(json_path)`
 
 ### `HydraulicSolver(network, max_iterations=200, tolerance=1e-3, relax=0.4)`
 
-Description: Nonlinear hydraulic solver.
+Forward hydraulic solver.
 
-Inputs:
+Important method:
 
-- `network`: `WaterNetwork`.
-- `max_iterations`: compatibility/control parameter used to set SciPy max function evaluations.
-- `tolerance`: residual threshold.
-- `relax`: legacy compatibility parameter.
+- `solve(demands, leaks=None) -> dict`
 
-Outputs:
+Returns:
 
-- Solver object.
-
-### `HydraulicSolver.solve(demands, leaks=None) -> dict`
-
-Description: Solve hydraulic heads and flows.
-
-Inputs:
-
-- `demands`: baseline nodal demands, shape `(num_nodes,)`.
-- `leaks`: optional leak vector, shape `(num_nodes,)`.
-
-Outputs:
-
-- Dict with `heads`, `flows`, `converged`, `iterations`, `residual`, `residuals`.
+- `heads`
+- `flows`
+- `converged`
+- `iterations`
+- `residual`
+- `residuals`
 
 ### `SensitivityAnalyzer(solver, epsilon=1e-5)`
 
-Description: Finite-difference sensitivity builder.
+Finite-difference leak sensitivity builder.
 
-Inputs:
+Important methods:
 
-- `solver`: `HydraulicSolver`.
-- `epsilon`: perturbation size.
+- `compute_A(demands, baseline_leaks=None, sensor_nodes=None) -> dict`
+- `compute_A_cached(...) -> dict`
+- `analytical_sensitivity_test(...) -> dict`
 
-Outputs:
+### `MeasurementModel(sensor_nodes, sigma_abs=0.0, sigma_rel=0.0, sensor_noise_std=0.0, seed=None)`
 
-- Analyzer object.
+Sensor measurement simulator.
 
-### `SensitivityAnalyzer.compute_A(demands, baseline_leaks=None, sensor_nodes=None) -> dict`
+Important method:
 
-Description: Compute leak-to-head Jacobian.
+- `measure(heads, seed=None) -> np.ndarray`
 
-Inputs:
+Noise scale:
 
-- `demands`: nominal demand vector.
-- `baseline_leaks`: optional baseline leak vector.
-- `sensor_nodes`: optional sensor node indices.
+```text
+sigma = sigma_abs + sigma_rel * abs(signal)
+```
 
-Outputs:
+Optional `sensor_noise_std` multiplies the per-sensor scale.
 
-- Dict with `A`, `sensor_nodes`, `baseline_heads`, `baseline_solution`, `epsilon`.
+### `OlsSolver(method="lstsq", non_negative=False, name="OLS")`
 
-### `MeasurementModel(sensor_nodes, sigma_abs=0.0, sigma_rel=0.0, sensor_noise_std=0.0)`
+OLS inverse solver.
 
-Description: Pressure sensor measurement simulator with absolute + relative noise.
+Important methods:
 
-Inputs:
+- `fit(A, y_train, val_data=None) -> dict`
+- `solve(A, y) -> np.ndarray`
+- `solve_with_diagnostics(A, y) -> tuple[np.ndarray, dict]`
 
-- `sensor_nodes`: list of node indices.
-- `sigma_abs`: absolute Gaussian noise floor.
-- `sigma_rel`: relative noise scale applied to `|signal|`.
-- `sensor_noise_std`: per-sensor variability for noise scale.
+### `RidgeSolver(...)`
 
-Outputs:
+Ridge inverse solver.
 
-- Measurement model object.
+Important methods:
 
-### `MeasurementModel.measure(heads, seed=None) -> np.ndarray`
+- `fit(A, y_train, val_data=None) -> dict`
+- `solve(A, y) -> np.ndarray`
+- `solve_with_lambda(A, y, lambda_) -> np.ndarray`
+- `solve_closed_form(A, y, lambda_) -> np.ndarray`
 
-Description: Select sensor heads and add heteroscedastic noise.
+### `LassoSolver(...)`
 
-Inputs:
+LASSO inverse solver.
 
-- `heads`: full head vector.
-- `seed`: optional random seed.
+Important methods:
 
-Outputs:
+- `fit(A, y_train, val_data=None) -> dict`
+- `solve(A, y) -> np.ndarray`
+- `solve_with_lambda(A, y, lambda_) -> np.ndarray`
+- `compute_l_curve(A, y, lambdas) -> list[dict]`
 
-- Measurement vector, shape `(num_sensors,)`.
+### `LeakLocalizationMetrics`
 
-### `LeakScenario(num_nodes, num_leaks=1, max_leak_rate=0.1, seed=None)`
+Important methods:
 
-Description: Sparse leak vector generator.
+- `top_k_accuracy(x_true, x_pred, k=3)`
+- `localization_error(x_true, x_pred)`
+- `l2_error(x_true, x_pred)`
+- `normalized_rmse(y_true, y_pred)`
+- `sparsity(x, threshold=1e-6)`
+- `all_metrics(x_true, x_pred, A, y_true=None)`
 
-Inputs:
+### Decision Metrics
 
-- `num_nodes`: number of network nodes.
-- `num_leaks`: number of active leak locations.
-- `max_leak_rate`: maximum sampled leak rate.
-- `seed`: optional seed.
+Important functions/classes:
 
-Outputs:
+- `LeakClassificationMetrics`
+- `threshold_sweep(...)`
+- `compute_roc_curve(...)`
+- `compute_precision_recall_curve(...)`
+- `compute_risk_curve(...)`
 
-- Scenario generator object.
+### Candidate Refinement
 
-### `LeakScenario.generate(seed=None) -> np.ndarray`
+`inverse-model/refinement.py`:
 
-Description: Generate one sparse leak vector.
-
-Inputs:
-
-- `seed`: optional override seed.
-
-Outputs:
-
-- Leak vector, shape `(num_nodes,)`.
-
-### `load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0) -> WaterNetwork`
-
-Description: Load generated or legacy JSON network.
-
-Inputs:
-
-- `json_path`: file path.
-- `roughness`: fallback roughness.
-- `diameter_mm`: fallback diameter.
-
-Outputs:
-
-- `WaterNetwork`.
-
-### `load_network_simple(num_nodes=4, num_edges=None, seed=None) -> WaterNetwork`
-
-Description: Create a small ring network for tests.
-
-Inputs:
-
-- `num_nodes`: number of nodes.
-- `num_edges`: optional edge limit.
-- `seed`: optional seed.
-
-Outputs:
-
-- `WaterNetwork`.
-
-### `InverseSolver.validate_inputs(A, y) -> None`
-
-Description: Validate inverse matrix/measurement dimensions.
-
-Inputs:
-
-- `A`: sensitivity matrix, shape `(num_sensors, num_nodes)`.
-- `y`: measurement vector or matrix.
-
-Outputs:
-
-- Raises `ValueError` on mismatch.
-
-### `LassoSolver.fit(A, y_train, val_data=None) -> dict`
-
-Description: Select LASSO lambda by scenario-level validation.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `y_train`: training measurements.
-- `val_data`: currently unused.
-
-Outputs:
-
-- Fit metadata including selected lambda.
-
-### `LassoSolver.solve(A, y) -> np.ndarray`
-
-Description: Predict leak vector using selected LASSO lambda.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `y`: measurement vector or matrix.
-
-Outputs:
-
-- Predicted leak vector(s).
-
-### `LassoSolver.solve_with_lambda(A, y, lambda_) -> np.ndarray`
-
-Description: Predict with explicit lambda.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `y`: measurement vector or matrix.
-- `lambda_`: regularization parameter.
-
-Outputs:
-
-- Predicted leak vector(s).
-
-### `RidgeSolver.fit(A, y_train, val_data=None) -> dict`
-
-Description: Select Ridge lambda by row-wise CV.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `y_train`: training measurements.
-- `val_data`: currently unused.
-
-Outputs:
-
-- Fit metadata including selected lambda.
-
-### `RidgeSolver.solve(A, y) -> np.ndarray`
-
-Description: Predict leak vector using selected Ridge lambda.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `y`: measurement vector or matrix.
-
-Outputs:
-
-- Predicted leak vector(s).
-
-### `RidgeSolver.solve_closed_form(A, y, lambda_) -> np.ndarray`
-
-Description: Static closed-form Ridge solve.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `y`: measurement vector or matrix.
-- `lambda_`: regularization parameter.
-
-Outputs:
-
-- Predicted leak vector(s).
-
-### `preprocess_sensor_space(A, *sensor_arrays, method="none") -> tuple[np.ndarray, ...]`
-
-Description: Apply an optional shared sensor-space transform before inverse fitting.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `sensor_arrays`: measurement matrices such as train, validation, and test heads.
-- `method`: `none` or `demean`.
-
-Outputs:
-
-- Tuple containing the transformed arrays.
-
-### `refine_prediction_dict(A, y, predictions, k, leak_count=1, non_negative=True) -> tuple[dict[str, np.ndarray], list[CandidateTrial]]`
-
-Description: Refine model predictions by re-testing the top-k candidate nodes against the forward model.
-
-Inputs:
-
-- `A`: sensitivity matrix.
-- `y`: measurement matrix.
-- `predictions`: dictionary of model score arrays.
-- `k`: candidate count.
-- `leak_count`: expected number of active leaks to test.
-
-Outputs:
-
-- Refined prediction dictionary and candidate-trial diagnostics.
-
-### `LeakLocalizationMetrics.all_metrics(x_true, x_pred, A, y_true=None) -> dict`
-
-Description: Compute standard inverse-model metrics.
-
-Inputs:
-
-- `x_true`: true leak vector(s).
-- `x_pred`: predicted leak vector(s).
-- `A`: sensitivity matrix.
-- `y_true`: optional clean measurements.
-
-Outputs:
-
-- Dict with L2 error, localization error, top-k accuracy, sparsity, and NRMSE.
-
-### `DataManager.get_measurements(split="train", noise_level=0.0, seed=None) -> tuple[np.ndarray, np.ndarray]`
-
-Description: Load leaks for a split, compute linearized measurements, and add optional noise.
-
-Inputs:
-
-- `split`: `train`, `val`, or `test`.
-- `noise_level`: relative Gaussian noise scale.
-- `seed`: optional seed.
-
-Outputs:
-
-- `(y_measurements, x_true)`.
+- `preprocess_sensor_space(A, *sensor_arrays, method="none"|"demean")`
+- `refine_candidates(A, y, x_pred, k, leak_count=1, non_negative=True, source_model="model")`
+- `refine_prediction_dict(A, y, predictions, k, leak_count=1, non_negative=True)`
+- `candidate_trials_to_rows(trials)`
 
 ---
 
-## 13. Directory Structure
+## 12. Directory Structure
+
+Current important tree:
 
 ```text
 P4P/
-├── COMPLETE_DOCUMENTATION.md
-├── compare_lasso_ridge_classification.py
-├── generate_core_dataset.py
-├── network_generator.py
-├── project_paths.py
-├── requirements.txt
-├── run_forward_model.py
-├── run_leak_detection_batch.py
-├── run_sensor_count_sweep.py
-├── scripts/
-│   └── evaluate_generated_scenarios.py
+├── docs/
+│   ├── COMPLETE_DOCUMENTATION.md
+│   ├── TITAHI_BAY_PUBLIC_SOURCE_REVIEW.md
+│   ├── deep-research-report.md
+│   ├── research_pipeline.md
+│   └── water-leak-localization-research.md
 ├── data/
-│   └── synthetic/
-│       └── smoke_n15/
-│           └── A_matrix.npy
+│   ├── README.md
+│   ├── current/
+│   │   ├── titahi_bay_gloaming_hill_n45_sensors8/
+│   │   ├── titahi_bay_gloaming_hill_n45_sensors12/
+│   │   └── titahi_bay_gloaming_hill_n60_sensors12/
+│   ├── previous_generated/
+│   └── real_life_like/
+│       └── generate_scenario_from_real.py
 ├── forward-model-refined/
-│   ├── generate_scenarios.py
 │   ├── core/
-│   │   ├── __init__.py
 │   │   ├── hydraulics.py
 │   │   ├── network.py
 │   │   ├── sensitivity.py
 │   │   └── solver.py
 │   ├── simulation/
-│   │   ├── __init__.py
-│   │   ├── measurement.py
-│   │   └── scenarios.py
-│   ├── tests/
-│   │   ├── __init__.py
-│   │   ├── example_forward_model.py
-│   │   ├── test_detailed.py
-│   │   ├── test_suite.py
-│   │   └── validate_final.py
+│   │   └── measurement.py
 │   └── utils/
-│       ├── __init__.py
 │       ├── loaders.py
-│       ├── metrics.py
-│       └── plotting.py
+│       ├── plotting.py
+│       └── plotting_research.py
 ├── inverse-model/
-│   ├── __init__.py
-│   ├── refinement.py
-│   ├── data_loaders/
-│   │   └── __init__.py
+│   ├── analysis/
+│   │   ├── lambda_sweep.py
+│   │   ├── measurements.py
+│   │   ├── model_evaluator.py
+│   │   ├── scenario_generation.py
+│   │   ├── sensor_selection.py
+│   │   └── topology_diagnostics.py
 │   ├── experiments/
 │   │   ├── exp_accuracy_sweep.py
-│   │   └── exp_baseline_comparison.py
+│   │   └── full_experiment.py
 │   ├── metrics/
 │   │   └── __init__.py
 │   ├── notebooks/
-│   │   └── phase2_exploration.ipynb
-│   ├── solvers/
-│   │   ├── __init__.py
-│   │   ├── base.py
-│   │   ├── lasso.py
-│   │   └── ridge.py
-│   └── tests/
-│       ├── __init__.py
-│       └── test_simple.py
-├── plots/
-└── results/
+│   ├── refinement.py
+│   └── solvers/
+│       ├── base.py
+│       ├── lasso.py
+│       ├── ols.py
+│       └── ridge.py
+├── misc/
+│   └── run_leak_detection_batch.py
+├── results/
+│   ├── README.md
+│   ├── current/
+│   └── previous_generated/
+├── scripts/
+│   ├── generate_real_life_like_network.py
+│   ├── generate_realistic_map_network.py
+│   ├── evaluate_generated_scenarios.py
+│   ├── run_full_experiment.py
+│   ├── run_research_analysis_suite.py
+│   └── research_pipeline/
+├── tests/
+│   ├── test_decision_metrics.py
+│   ├── test_lasso_l_curve.py
+│   ├── test_measurement_model.py
+│   └── test_ols_solver.py
+├── network_generator.py
+├── project_paths.py
+├── pyrightconfig.json
+└── requirements.txt
 ```
-
-Folder purposes:
-
-- `forward-model-refined/core`: hydraulic physics, network representation, nonlinear solve, sensitivity analysis.
-- `forward-model-refined/simulation`: synthetic measurement and leak scenario helpers.
-- `forward-model-refined/utils`: JSON loading, plotting, and summary metrics.
-- `forward-model-refined/tests`: executable validation scripts for forward model behavior.
-- `inverse-model/solvers`: LASSO and Ridge inverse estimators.
-- `inverse-model/metrics`: leak-localization evaluation metrics.
-- `inverse-model/data_loaders`: scenario CSV loading and sensitivity matrix caching.
-- `inverse-model/experiments`: benchmark and sweep scripts.
-- `data`: generated or cached input data.
-- `plots`: generated visualization outputs.
-- `results`: experiment summaries and plots.
 
 ---
 
-## 14. Future Work / Next Steps
+## 13. Known Limitations
 
-### Hydraulic Model Improvements
+### 13.1 Hydraulic Model
 
-- Add support for fixed-head reservoirs, pumps, valves, tanks, and multiple sources.
-- Preserve sparse linear algebra in the solver for larger networks.
-- Add explicit pressure units and boundary-condition documentation.
-- Expose solver diagnostics from SciPy root more directly.
-- Add configurable source/compensation node instead of hardcoding node `0`.
+- Node `0` is hardcoded as both fixed head and demand-imbalance compensator.
+- Absolute pressures are relative to the reference head; there is no full reservoir/tank boundary-condition model.
+- Pumps, valves, tanks, pressure-dependent demand, and multi-source fixed-head behavior are not modeled.
+- The solver uses dense incidence internally, which limits scalability.
+- `relax` is retained for compatibility but is not central to the current `scipy.optimize.root` solve path.
 
-### Sensitivity and Inverse Modeling
+### 13.2 Sensitivity and Identifiability
 
-- Implement true constrained non-negative LASSO/Ridge or use `positive=True` where appropriate.
-- Add nonlinear inverse refinement after the linearized estimate.
-- Add adaptive finite-difference epsilon selection.
-- Cache sensitivity matrices with metadata including network hash, sensors, demands, epsilon, and solver version.
-- Add sensor placement optimization.
-- Add confidence scores or uncertainty intervals for predicted leak locations.
+- Sensitivity is local to the baseline operating point.
+- Large leaks can violate the linear approximation.
+- Current matrices are underdetermined and highly correlated.
+- Effective ranks are low, especially in the 60-node/12-sensor case.
+- Many nodes are indistinguishable from current sensor layouts.
+- `SensitivityAnalyzer.compute_A_cached(...)` is not a true persistent cache.
 
-### Data and Experimentation
+### 13.3 Inverse Modeling
 
-- Convert script-style tests to pytest with assertions and fixtures.
-- Add reproducible benchmark datasets and expected metric thresholds.
-- Version scenario CSV schema and result summary schema.
-- Add train/validation/test split objects instead of ad hoc CSV slicing.
-- Expand experiments to larger and more realistic network topologies.
+- Non-negativity is often post-solve clipping, not constrained optimization.
+- OLS can produce near-zero residuals while being physically/localization-wise unstable.
+- LASSO top-1 performance is weak in current scenario-file lambda sweeps.
+- Ridge is smoother but can spread mass across many nodes.
+- Top-1 node localization is too strict for highly correlated sensor responses; region-level and top-k analyses are more useful.
 
-### Production Engineering
+### 13.4 Data Realism
 
-- Package the project as an installable Python package.
-- Replace `sys.path` manipulation with package imports.
-- Add structured logging.
-- Add configuration files for experiments.
-- Add CI checks for linting, formatting, tests, and documentation freshness.
-- Add type checking with `mypy` or `pyright`.
-- Add API or CLI entry points for common workflows.
+- Public GIS data gives expected asset locations only and is not construction/operations grade.
+- Sensors are hypothetical topology-aware placements, not known deployed field loggers.
+- Leak candidates/events are synthetic and sampled from pipe age/material propensity.
+- Leak rates are bounded for research-scale local graphs.
+- Demand is synthetic residential baseline demand, not observed SCADA/customer-meter demand.
 
-### Visualization and UX
+### 13.5 Engineering
 
-- Add standardized report generation for experiment runs.
-- Add interactive plots for network topology and leak predictions.
-- Add a dashboard or notebook template for comparing networks, sensors, and solvers.
+- The project is not packaged as an installable Python module.
+- Several scripts manipulate `sys.path`.
+- There is no CI configuration in the current checkout.
+- Tests cover important utilities but not the full research pipeline end to end.
+- Result schemas are implicit CSV/JSON contracts rather than versioned schemas.
+- Network and result artifacts are large and branch-specific; documentation must be refreshed when regenerating them.
 
-### Key Design Decisions to Preserve
+---
 
-- Keep forward physics independent from inverse solvers.
-- Keep sensitivity matrix as the explicit contract between phases.
-- Keep network generation reproducible through seeds.
-- Keep LASSO and Ridge side by side for sparse-vs-smooth comparison.
-- Keep metrics focused on both localization quality and measurement reconstruction.
+## 14. Next Steps
+
+Recommended technical next steps:
+
+- Add an installable package layout or consistent module import strategy.
+- Add pytest or unittest coverage for `HydraulicSolver`, `SensitivityAnalyzer`, and current research-pipeline scripts.
+- Add metadata-hash based sensitivity cache validation.
+- Add constrained non-negative solvers where feasible.
+- Add sensor-placement optimization based on rank, condition number, and top-k localization metrics.
+- Add multi-source/fixed-head boundary support for more realistic pressure-zone modeling.
+- Add scenario/result schema versions.
+- Add CI for tests and type checks.
+- Separate public-GIS provenance from generated research artifacts in a documented data-governance structure.
+- Treat current results as a baseline benchmark, then regenerate after each major modeling change and update this document with new exact metrics.
