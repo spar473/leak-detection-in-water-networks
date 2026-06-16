@@ -167,6 +167,160 @@ Interpretation guide:
 - L-curve corners are practical compromises between fitting `Ax ~= y` and controlling the solution norm.
 - Topology metrics help explain where poor observability or repeated errors arise, but should be interpreted alongside sensitivity metrics.
 
+## Inverse Diagnostics: OLS Instability
+
+Task 1 of the inverse diagnostics workflow is implemented as a standalone analysis, so it can be run without changing the existing hydraulic or model-evaluation pipeline.
+
+Single dataset:
+
+```bash
+python scripts/analyze_ols_instability.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/inverse_diagnostics/ols_instability \
+  --make-plots \
+  --overwrite
+```
+
+All three current datasets:
+
+```bash
+python scripts/run_inverse_diagnostics.py \
+  --make-plots \
+  --overwrite
+```
+
+Current default datasets:
+
+- `data/current/titahi_bay_gloaming_hill_n45_sensors8/`
+- `data/current/titahi_bay_gloaming_hill_n45_sensors12/`
+- `data/current/titahi_bay_gloaming_hill_n60_sensors12/`
+
+The wrapper writes stage outputs under:
+
+```text
+results/current/<dataset>/inverse_diagnostics/ols_instability/
+results/current/<dataset>/inverse_diagnostics/topology_analysis/
+results/current/<dataset>/inverse_diagnostics/effective_network/
+```
+
+It also writes:
+
+```text
+results/current/inverse_diagnostics_summary.md
+```
+
+### OLS Instability Outputs
+
+Tables:
+
+- `config.json`: reproducibility record with dataset paths, seed, selected samples, timestamp, and git branch/hash when available.
+- `ols_instability_summary.csv`: method-level residual, localisation, sparsity, rank, nullity, conditioning, and effective-rank summary.
+- `ols_instability_summary.json`: matrix diagnostics, method summary, failure-case counts, and interpretation notes.
+- `ols_per_sample_metrics.csv`: one row per method and test sample with true nodes, predicted top-k nodes, graph/geographic/euclidean error, residual norm, magnitude error, sparsity, support overlap, and top-k hit flags.
+- `singular_values.csv`: singular values, relative singular values, and cumulative energy.
+- `most_correlated_nodes.csv`: most similar node pairs by sensitivity-column signature, with graph and coordinate distances.
+- `ols_failure_cases.csv`: curated examples where residual fit and localisation disagree.
+
+Plots:
+
+- `singular_values.png`: shows singular-value decay and effective observability.
+- `cumulative_singular_energy.png`: shows how many singular directions explain most measured energy.
+- `residual_vs_localisation_error.png`: the key plot for showing that low residual can still mean poor localisation.
+- `condition_number_summary.png`: compact rank/nullity/effective-rank/conditioning evidence.
+- `method_comparison_boxplots.png`: residual, graph-error, and leak-magnitude comparison across OLS variants and regularised references.
+- `ols_prediction_sparsity.png`: shows how unstable OLS can spread leak mass over many nodes.
+- `low_residual_bad_localisation_examples.png`: concrete sample reconstructions to bring to discussion meetings.
+
+Notebook:
+
+```text
+inverse-model/notebooks/01_ols_instability_and_identifiability.ipynb
+```
+
+The notebook loads the generated CSVs and focuses the discussion on:
+
+- why OLS is unstable;
+- how much of `A` is actually observable;
+- whether low residuals are misleading;
+- which nodes are nearly indistinguishable;
+- which plots and examples are strongest for discussion.
+
+### Interpretation For Meetings
+
+- If `num_unknowns` is much larger than `rank`, the inverse problem has a large null space. Many leak vectors can fit the same sensor residual.
+- If entropy effective rank and 95% energy rank are small, most measurable information lives in only a few singular directions.
+- If the condition number is large or infinite, small measurement noise and model mismatch can strongly change the OLS reconstruction.
+- If `most_correlated_nodes.csv` contains node pairs with correlation near `1`, those nodes have nearly indistinguishable sensor signatures.
+- If raw OLS has a lower residual than Ridge/LASSO but worse graph localisation, residual minimisation alone is not a defensible localisation objective.
+- If truncated SVD or clipping improves localisation, the improvement is evidence that suppressing unstable directions can be more useful than fitting every measured component.
+
+### Topology vs Localisation Failure
+
+Single dataset:
+
+```bash
+python scripts/analyze_topology_vs_error.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/inverse_diagnostics/topology_analysis \
+  --make-plots \
+  --overwrite
+```
+
+Main outputs:
+
+- `node_topology_error_analysis.csv`: one row per node with graph metrics, sensor-distance metrics, redundancy metrics, sensitivity observability, and node-level localisation error aggregates.
+- `topology_metric_correlations.csv`: Pearson and Spearman correlations between topology/observability metrics and localisation outcomes.
+- `commonly_confused_node_pairs.csv`: common true-node to predicted-node mistakes.
+- `topology_error_summary.json`: high-error nodes, strongest correlations, and interpretation notes.
+- `improved_network_topology_metrics.png`: topology map coloured by mean localisation error, with sensors, source node, leak candidates, and common confusion edges.
+- `confusion_edges_on_network.png`: network plot focused on common confusion pairs.
+
+Notebook:
+
+```text
+inverse-model/notebooks/02_topology_vs_localisation_failure.ipynb
+```
+
+Use this stage to answer whether high-error nodes are topologically special, whether distance from sensors explains error, whether sensitivity-column similarity explains confusion, and whether redundant regions create ambiguity.
+
+### Effective Network / Regional Inverse
+
+Single dataset:
+
+```bash
+python scripts/analyze_effective_network.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/inverse_diagnostics/effective_network \
+  --make-plots \
+  --overwrite
+```
+
+This stage sweeps topology/community, geographic, sensor-distance Voronoi, sensitivity-signature, and hybrid groupings across multiple cluster counts. It builds reduced sensitivity matrices with mean and sum aggregation, solves the region problem, then refines locally inside the top predicted regions.
+
+Main outputs:
+
+- `effective_network_summary.csv`: one row per grouping/count/aggregation/solver configuration.
+- `effective_network_summary.json`: best configuration, failure modes, and interpretation notes.
+- `effective_network_per_sample.csv`: per-sample regional top-k, local refinement, residual, error, sparsity, search-space reduction, and failure-mode metrics.
+- `region_assignments.csv`: node-to-region mappings for every grouping/count.
+- `cluster_count_sweep.csv`: same configuration-level sweep table, useful for plotting by cluster count.
+- `region_confusion_matrix.csv`: true-region to predicted-region counts for the selected best configuration.
+- `region_assignments_map.png`: best region assignment map.
+- `cluster_count_vs_accuracy.png`, `cluster_count_vs_error.png`, `search_space_reduction.png`: sweep plots.
+- `direct_vs_regional_refinement.png`: direct full-network inverse vs region-then-local refinement.
+- `sample_region_refinement_examples.png`: high-error sample comparison examples.
+
+Notebook:
+
+```text
+inverse-model/notebooks/03_effective_network_regional_inverse.ipynb
+```
+
+Use this stage to decide whether regional solving improves localisation, mainly improves interpretability, or mainly reduces the node-level search space.
+
 ## Assumptions
 
 - The inverse measurement model is linearised as `y = A x`, where `A` is the finite-difference hydraulic sensitivity matrix and `x` is the leak vector.

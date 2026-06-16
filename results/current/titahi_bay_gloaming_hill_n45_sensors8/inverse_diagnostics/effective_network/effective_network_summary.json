@@ -1,0 +1,65 @@
+{
+  "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+  "best_config": {
+    "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+    "grouping_method": "sensitivity",
+    "cluster_count": 8,
+    "aggregation": "mean",
+    "solver": "ridge",
+    "num_samples": 25,
+    "region_top1_any_hit_rate": 0.84,
+    "region_top2_any_hit_rate": 0.88,
+    "region_top3_any_hit_rate": 0.88,
+    "region_top3_all_hit_rate": 0.6,
+    "node_top1_any_hit_rate": 0.4,
+    "node_top3_any_hit_rate": 0.88,
+    "node_top5_any_hit_rate": 0.88,
+    "node_top3_all_hit_rate": 0.24,
+    "mean_refined_graph_error": 2.48,
+    "median_refined_graph_error": 2.0,
+    "mean_direct_graph_error": 2.94,
+    "mean_refined_residual_norm": 0.004556357896353728,
+    "mean_direct_residual_norm": 0.005131131395637629,
+    "mean_candidate_node_count": 24.04,
+    "mean_search_space_reduction": 0.46577777777777774,
+    "runtime_seconds_config": 0.02299124999990454,
+    "most_common_failure_mode": "correct_region_wrong_node"
+  },
+  "cluster_counts": [
+    4,
+    6,
+    7,
+    8,
+    10,
+    12
+  ],
+  "grouping_methods": [
+    "topology",
+    "geographic",
+    "sensor_voronoi",
+    "sensitivity",
+    "hybrid"
+  ],
+  "aggregations": [
+    "mean",
+    "sum"
+  ],
+  "solvers": [
+    "ridge",
+    "nnls"
+  ],
+  "top_failure_modes": {
+    "correct_region_wrong_node": 1351,
+    "partial_region_hit": 681,
+    "true_region_ranked_second_or_third": 402,
+    "success_different_regions": 264,
+    "wrong_region": 155,
+    "success_same_region": 124,
+    "success_single_leak": 23
+  },
+  "interpretation": {
+    "accuracy": "Compare node top-k rates and graph error against direct full-network baselines.",
+    "interpretability": "Region top-k rates show whether the coarse problem identifies plausible areas even when node-level refinement misses.",
+    "search_space": "Search-space reduction records how much the local inverse candidate set shrinks."
+  }
+}
