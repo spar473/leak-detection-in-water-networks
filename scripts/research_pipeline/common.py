@@ -139,7 +139,8 @@ def compute_or_load_full_sensitivity(network_path: str | Path, cache_dir: Path, 
     network_path = Path(network_path)
     cache_dir.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha1(network_path.read_bytes()).hexdigest()[:12]
-    cache_file = cache_dir / f"sensitivity_all_nodes_{network_path.stem}_{digest}.npy"
+    epsilon_label = f"{float(epsilon):.0e}".replace("+", "")
+    cache_file = cache_dir / f"sensitivity_all_nodes_{network_path.stem}_{digest}_eps{epsilon_label}.npy"
     if cache_file.exists():
         return np.load(cache_file)
 

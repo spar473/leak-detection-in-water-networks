@@ -13,13 +13,13 @@ from pathlib import Path
 from typing import cast
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
+os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
 
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
 
-from research_pipeline.common import compute_or_load_full_sensitivity
 from research_pipeline.research_analysis import (
     column_metrics,
     ensure_output_dir,
@@ -27,7 +27,6 @@ from research_pipeline.research_analysis import (
     load_network_graph,
     load_scenario_arrays,
     parse_float_list,
-    parse_int_list,
     prediction_metrics,
     prediction_rows,
     read_json_optional,
@@ -41,6 +40,7 @@ from research_pipeline.research_analysis import (
     top_correlated_pairs,
     write_json,
 )
+from research_pipeline.sensor_placement import NODE56_AMBIGUITY_FAMILY, run_sensor
 from refinement import candidate_trials_to_rows, refine_candidates
 
 
@@ -69,6 +69,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sensor-counts", default="4,8,12,15,20,all")
     parser.add_argument("--placements", default="random,degree,greedy_condition,greedy_rank")
     parser.add_argument("--random-repeats", type=int, default=50)
+    parser.add_argument("--sensor-models", default="nnls,ridge,tsvd_k8_clipped,ols_pinv_raw,ols_pinv_clipped")
+    parser.add_argument("--sensor-measurement-modes", default="clean")
+    parser.add_argument("--sensor-output-subdir", default="sensor_identifiability_sweep")
+    parser.add_argument("--node56-family", default=",".join(map(str, NODE56_AMBIGUITY_FAMILY)))
     parser.add_argument("--uncertainty-levels", default="0,0.05,0.1,0.2")
     parser.add_argument("--demand-repeats", type=int, default=20)
     parser.add_argument("--models", default="ridge,lasso")
@@ -458,112 +462,6 @@ def run_maps(network: Path, predictions: Path, out: Path) -> None:
     print(f"Saved map outputs to {out}")
 
 
-def condition_score(A: np.ndarray) -> tuple[int, float, float]:
-    s = np.linalg.svd(A, compute_uv=False)
-    rank = int(np.linalg.matrix_rank(A))
-    smallest = float(s[-1]) if s.size else 0.0
-    cond = float(s[0] / s[-1]) if s.size and s[-1] > 1e-15 else float("inf")
-    return rank, smallest, cond
-
-
-def choose_greedy(A_all: np.ndarray, candidates: list[int], count: int, mode: str) -> list[int]:
-    selected: list[int] = []
-    remaining = list(candidates)
-    while len(selected) < count and remaining:
-        best_node = None
-        best_key = None
-        for node in remaining:
-            trial = selected + [node]
-            rank, smallest, cond = condition_score(A_all[trial, :])
-            key = (rank, smallest, -cond, -node) if mode == "greedy_rank" else (smallest, rank, -cond, -node)
-            if best_key is None or key > best_key:
-                best_key = key
-                best_node = node
-        if best_node is None:
-            break
-        selected.append(int(best_node))
-        remaining.remove(int(best_node))
-    return sorted(selected)
-
-
-def run_sensor(network: Path, scenario: Path, out: Path, seed: int, ridge_alpha: float, lasso_alpha: float, sensor_counts: str, placements_text: str, random_repeats: int) -> None:
-    out = ensure_output_dir(out)
-    _, graph, _, _ = load_network_graph(network)
-    A_all = compute_or_load_full_sensitivity(network, out / "cache")
-    scenario_A = np.load(scenario / "sensitivity_A.npy")
-    metadata = read_json_optional(scenario / "metadata.json")
-    _, x_test, _, _, _, _ = load_scenario_arrays(scenario / "test.csv", scenario_A, metadata)
-    rng = np.random.default_rng(seed)
-    counts = [A_all.shape[0] if v == "all" else int(v) for v in parse_int_list(sensor_counts, allow_all=True)]
-    counts = sorted(set(min(max(1, count), A_all.shape[0]) for count in counts))
-    placements = [item.strip() for item in placements_text.split(",") if item.strip()]
-    candidates = list(range(A_all.shape[0]))
-    degree_sorted = [int(node) for node, _ in sorted(graph.degree(), key=lambda item: (item[1], -item[0]), reverse=True) if int(node) in candidates]
-    rows = []
-    for count in counts:
-        for placement in placements:
-            repeats = random_repeats if placement == "random" else 1
-            for repeat in range(repeats):
-                if placement == "random":
-                    sensors = sorted(rng.choice(candidates, size=count, replace=False).astype(int).tolist())
-                elif placement == "degree":
-                    sensors = sorted(degree_sorted[:count])
-                elif placement in {"greedy_rank", "greedy_condition"}:
-                    sensors = choose_greedy(A_all, candidates, count, placement)
-                else:
-                    raise ValueError(f"Unknown placement: {placement}")
-                A = A_all[sensors, :]
-                y = x_test @ A.T
-                diag = singular_diagnostics(A)
-                row = {
-                    "sensor_count": count,
-                    "placement": placement,
-                    "repeat": repeat,
-                    "sensor_nodes": ";".join(map(str, sensors)),
-                    "rank": diag["rank"],
-                    "effective_rank": diag["effective_rank"],
-                    "condition_number": diag["condition_number"],
-                }
-                for model, pred in {"ridge": solve_ridge(A, y, ridge_alpha, True), "lasso": solve_lasso(A, y, lasso_alpha, True)}.items():
-                    metrics = prediction_metrics(x_test, pred, A, y, top_ks=(1, 3))
-                    row[f"{model}_top_1_accuracy"] = metrics["top_1_accuracy"]
-                    row[f"{model}_top_3_accuracy"] = metrics["top_3_accuracy"]
-                    row[f"{model}_nrmse"] = metrics["nrmse"]
-                rows.append(row)
-    df = pd.DataFrame(rows)
-    df.to_csv(out / "sensor_sweep_summary.csv", index=False)
-    agg = df.groupby(["sensor_count", "placement"], as_index=False).mean(numeric_only=True)
-    for metric, fname, ylabel, yscale in [("rank", "rank_vs_sensor_count.png", "Rank", None), ("condition_number", "condition_vs_sensor_count.png", "Condition number", "log"), ("ridge_top_1_accuracy", "accuracy_vs_sensor_count.png", "Ridge top-1 accuracy", None)]:
-        plt.figure(figsize=(7.2, 4.6))
-        for placement in agg["placement"].unique():
-            sub = agg[agg["placement"] == placement]
-            plt.plot(sub["sensor_count"], sub[metric], marker="o", label=placement)
-        if yscale:
-            plt.yscale(yscale)
-        plt.title(ylabel + " vs sensor count")
-        plt.xlabel("Sensor count")
-        plt.ylabel(ylabel)
-        plt.legend()
-        plt.grid(alpha=0.3, which="both")
-        plt.tight_layout()
-        plt.savefig(out / fname, dpi=220)
-        plt.close()
-    plt.figure(figsize=(8, 5))
-    for placement in agg["placement"].unique():
-        sub = agg[agg["placement"] == placement]
-        plt.plot(sub["rank"], sub["condition_number"], marker="o", label=placement)
-    plt.yscale("log")
-    plt.title("Placement Comparison: Rank vs Conditioning")
-    plt.xlabel("Rank")
-    plt.ylabel("Condition number")
-    plt.legend()
-    plt.grid(alpha=0.3, which="both")
-    plt.tight_layout()
-    plt.savefig(out / "placement_comparison.png", dpi=220)
-    plt.close()
-    print(f"Saved sensor outputs to {out}")
-
-
 def recompute_A_for_demands(network: Path, sensor_nodes: list[int], demands: np.ndarray) -> np.ndarray:
     from core.sensitivity import SensitivityAnalyzer
     from core.solver import HydraulicSolver
@@ -685,7 +583,7 @@ def main() -> None:
         "topology": out / "topology_identifiability",
         "refinement": out / "refinement_gain",
         "maps": out / "error_maps",
-        "sensor": out / "sensor_identifiability_sweep",
+        "sensor": out / args.sensor_output_subdir,
         "demand": out / "demand_uncertainty",
     }
     predictions = dirs["ols"] / "node_predictions.csv"
@@ -704,7 +602,20 @@ def main() -> None:
     if "maps" in chosen:
         run_maps(network, predictions, dirs["maps"])
     if "sensor" in chosen:
-        run_sensor(network, scenario, dirs["sensor"], args.seed, args.ridge_alpha, args.lasso_alpha, args.sensor_counts, args.placements, args.random_repeats)
+        run_sensor(
+            network,
+            scenario,
+            dirs["sensor"],
+            args.seed,
+            args.ridge_alpha,
+            args.lasso_alpha,
+            args.sensor_counts,
+            args.placements,
+            args.random_repeats,
+            args.sensor_models,
+            args.sensor_measurement_modes,
+            args.node56_family,
+        )
     if "demand" in chosen:
         run_demand(network, scenario, dirs["demand"], args.ridge_alpha, args.lasso_alpha, args.uncertainty_levels, args.demand_repeats, args.models, args.seed)
 
@@ -715,7 +626,7 @@ def main() -> None:
         ("Topology", dirs["topology"], ["topology_identifiability_nodes.csv", "topology_vs_observability.png", "network_metric_overlay.png"]),
         ("Refinement", dirs["refinement"], ["refinement_gain_summary.csv", "candidate_trials.csv", "refinement_gain_barplot.png"]),
         ("Error Maps", dirs["maps"], ["confusion_heatmap_true_vs_pred.png", "topk_success_map.png", "example_true_vs_pred_map.png"]),
-        ("Sensor Sweep", dirs["sensor"], ["sensor_sweep_summary.csv", "rank_vs_sensor_count.png", "condition_vs_sensor_count.png"]),
+        ("Sensor Sweep", dirs["sensor"], ["sensor_sweep_summary.csv", "sensor_placement_strategy_summary.csv", "sensor_placement_report.md"]),
         ("Demand Uncertainty", dirs["demand"], ["demand_uncertainty_summary.csv", "accuracy_vs_demand_uncertainty.png", "nrmse_vs_demand_uncertainty.png"]),
     ]
     write_index(out, root, sections)

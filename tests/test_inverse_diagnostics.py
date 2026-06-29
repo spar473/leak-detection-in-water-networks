@@ -1,6 +1,13 @@
+import inspect
 import json
+import os
 import sys
+import tempfile
+import unittest
 from pathlib import Path
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
+os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
 
 import numpy as np
 import pandas as pd
@@ -18,6 +25,27 @@ from research_pipeline.effective_network import reduced_matrix  # noqa: E402
 from research_pipeline.effective_network_deep_analysis import build_reduced_sensitivity_matrix, main as run_effective_network  # noqa: E402
 from research_pipeline.ols_instability_analysis import main as run_ols_instability  # noqa: E402
 from research_pipeline.topology_localisation_analysis import compute_topology_metric_table, main as run_topology_error  # noqa: E402
+
+
+def load_tests(loader, tests, pattern):
+    suite = unittest.TestSuite()
+    for name, func in sorted(globals().items()):
+        if name.startswith("test_") and callable(func):
+            suite.addTest(unittest.FunctionTestCase(_unittest_callable(func), description=name))
+    return suite
+
+
+def _unittest_callable(func):
+    signature = inspect.signature(func)
+
+    def call():
+        if "tmp_path" in signature.parameters:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                return func(Path(tmpdir))
+        return func()
+
+    call.__name__ = func.__name__
+    return call
 
 
 def _write_tiny_network(path: Path) -> None:
