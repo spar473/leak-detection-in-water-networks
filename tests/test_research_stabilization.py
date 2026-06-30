@@ -1,7 +1,10 @@
+import importlib.util
 import os
 import sys
 import unittest
+import warnings
 from pathlib import Path
+from types import SimpleNamespace
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
 os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
@@ -15,10 +18,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "inverse-model"))
 
 from analyze_regional_refinement_v2 import _node56_family, _summarise  # noqa: E402
+from benchmarks.create_expanded_sensor_density_visuals import parse_dataset_label, scorecard_rows  # noqa: E402
+from research_pipeline import research_analysis  # noqa: E402
+from benchmarks.run_expanded_sensor_density_benchmark import BenchmarkCase, validate_reused_baseline_stages  # noqa: E402
 from research_pipeline.sensor_placement import (  # noqa: E402
     FIXED_SOURCE_REFERENCE_NODE,
+    choose_ambiguity_reduction,
     choose_ambiguity_family_cover,
+    choose_greedy,
+    choose_spread,
     node56_family_from_text,
+    placement_evidence_class,
     parse_sensor_counts_for_sweep,
     sensor_placement_candidates,
 )
@@ -55,6 +65,185 @@ class SensorPlacementHelperTests(unittest.TestCase):
         self.assertEqual(len(sensors), 4)
         self.assertIn(5, sensors)
         self.assertNotIn(FIXED_SOURCE_REFERENCE_NODE, sensors)
+
+    def test_generated_placement_helpers_exclude_node_zero(self):
+        graph = nx.path_graph(6)
+        candidates = sensor_placement_candidates(6)
+        A_all = np.array(
+            [
+                [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+                [1.0, 0.2, 0.1, 0.0, 0.3, 0.4],
+                [0.3, 1.0, 0.2, 0.5, 0.0, 0.1],
+                [0.4, 0.1, 1.0, 0.2, 0.5, 0.0],
+                [0.0, 0.4, 0.2, 1.0, 0.1, 0.3],
+                [0.2, 0.0, 0.4, 0.3, 1.0, 0.1],
+            ],
+            dtype=float,
+        )
+
+        placements = [
+            choose_greedy(A_all, candidates, count=3, mode="greedy_condition"),
+            choose_greedy(A_all, candidates, count=3, mode="greedy_rank"),
+            choose_spread(graph, candidates, count=3, seed=42),
+            choose_ambiguity_reduction(A_all, candidates, count=3, node56_family=[1, 2], target=5),
+            choose_ambiguity_family_cover(graph, candidates, count=3, node56_family=[0, 1, 2], target=5),
+        ]
+
+        for sensors in placements:
+            self.assertNotIn(FIXED_SOURCE_REFERENCE_NODE, sensors)
+
+    def test_placement_evidence_class_separates_oracle_rows(self):
+        self.assertEqual(placement_evidence_class("current"), "current_reference")
+        self.assertEqual(placement_evidence_class("degree"), "deployable_generated")
+        self.assertEqual(placement_evidence_class("ambiguity_node56"), "diagnostic_ambiguity_targeted")
+        self.assertEqual(placement_evidence_class("ambiguity_family_cover"), "diagnostic_oracle")
+
+
+class PackageImportStabilizationTests(unittest.TestCase):
+    def test_experiment_exports_are_real_objects(self):
+        from experiments import ExperimentConfig, run_full_experiment  # noqa: E402
+
+        self.assertIsNotNone(ExperimentConfig)
+        self.assertTrue(callable(run_full_experiment))
+        self.assertEqual(ExperimentConfig.__name__, "ExperimentConfig")
+
+    def test_inverse_package_does_not_export_missing_data_loader_placeholders(self):
+        spec = importlib.util.spec_from_file_location(
+            "inverse_model_import_test",
+            ROOT / "inverse-model" / "__init__.py",
+            submodule_search_locations=[str(ROOT / "inverse-model")],
+        )
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        try:
+            self.assertIsNotNone(spec.loader)
+            spec.loader.exec_module(module)
+        finally:
+            sys.modules.pop(spec.name, None)
+
+        self.assertTrue(callable(module.OlsSolver))
+        self.assertNotIn("DataManager", module.__all__)
+        self.assertFalse(hasattr(module, "DataManager"))
+
+
+class ExpandedVisualSummaryTests(unittest.TestCase):
+    def test_parse_dataset_label_accepts_full_or_short_names(self):
+        self.assertEqual(
+            parse_dataset_label("titahi_bay_gloaming_hill_n75_sensors15"),
+            ("n75_sensors15", 75, 15),
+        )
+        self.assertEqual(parse_dataset_label("n100_sensors20"), ("n100_sensors20", 100, 20))
+
+    def test_scorecard_keeps_deployable_and_diagnostic_rows_separate(self):
+        base = {
+            "dataset": "n75_sensors15",
+            "node_count": 75,
+            "reference_sensor_count": 15,
+            "source_run": "expanded_v1",
+            "measurement_mode": "clean",
+            "model": "nnls",
+            "median_graph_localisation_error": 1.0,
+            "top1_any_hit_rate": 0.2,
+            "top3_any_hit_rate": 0.4,
+            "top5_any_hit_rate": 0.5,
+            "top3_all_hit_rate": 0.1,
+            "mean_residual_norm": 1e-6,
+            "mean_prediction_sparsity": 4.0,
+            "eligible_sensor_candidate_count": 74,
+            "includes_fixed_source_reference_node0": 0,
+            "placement_sensor_label": "current s=15",
+            "condition_number": 10.0,
+        }
+        rows = [
+            {
+                **base,
+                "placement": "current",
+                "sensor_count": 15,
+                "placement_evidence_class": "current_reference",
+                "mean_graph_localisation_error": 2.0,
+            },
+            {
+                **base,
+                "placement": "degree",
+                "sensor_count": 15,
+                "placement_sensor_label": "degree s=15",
+                "placement_evidence_class": "deployable_generated",
+                "mean_graph_localisation_error": 1.5,
+            },
+            {
+                **base,
+                "placement": "ambiguity_family_cover",
+                "sensor_count": 15,
+                "placement_sensor_label": "ambiguity_family_cover s=15",
+                "placement_evidence_class": "diagnostic_oracle",
+                "mean_graph_localisation_error": 0.2,
+            },
+            {
+                **base,
+                "placement": "current",
+                "sensor_count": 15,
+                "measurement_mode": "synthetic_noise",
+                "placement_evidence_class": "current_reference",
+                "mean_graph_localisation_error": 2.4,
+            },
+        ]
+
+        scorecard = scorecard_rows(pd.DataFrame(rows))
+        deployable = scorecard[scorecard["row_type"] == "best_deployable_generated"].iloc[0]
+        diagnostic = scorecard[scorecard["row_type"] == "best_diagnostic_or_probe"].iloc[0]
+
+        self.assertEqual(deployable["placement"], "degree")
+        self.assertEqual(diagnostic["placement"], "ambiguity_family_cover")
+        self.assertEqual(diagnostic["evidence_class"], "diagnostic_oracle")
+        self.assertAlmostEqual(float(deployable["graph_error_delta_vs_current"]), -0.5)
+        self.assertAlmostEqual(float(deployable["current_synthetic_noise_mean_graph_error"]), 2.4)
+
+
+class ExpandedBenchmarkRunnerSafetyTests(unittest.TestCase):
+    def test_force_cannot_regenerate_reused_baseline_data(self):
+        case = BenchmarkCase(45, 12, (6, 8, 12, 15), 15, "titahi_bay_gloaming_hill_n45_sensors12")
+        case_data = ROOT / "data" / "current" / case.existing_dataset
+        args = SimpleNamespace(skip_generate=False, skip_scenario=True, force=True)
+
+        with self.assertRaisesRegex(RuntimeError, "Refusing network generation"):
+            validate_reused_baseline_stages(
+                case,
+                case_data,
+                case_data / "network.json",
+                case_data / "scenario_2leaks" / "sensitivity_A.npy",
+                args,
+            )
+
+    def test_force_analysis_only_is_allowed_for_reused_baseline_data(self):
+        case = BenchmarkCase(60, 12, (8, 12, 16), 16, "titahi_bay_gloaming_hill_n60_sensors12")
+        case_data = ROOT / "data" / "current" / case.existing_dataset
+        args = SimpleNamespace(skip_generate=True, skip_scenario=True, force=True)
+
+        validate_reused_baseline_stages(
+            case,
+            case_data,
+            case_data / "network.json",
+            case_data / "scenario_2leaks" / "sensitivity_A.npy",
+            args,
+        )
+
+
+class NnlsRobustnessTests(unittest.TestCase):
+    def test_nnls_batch_falls_back_when_active_set_hits_iteration_cap(self):
+        original_nnls = research_analysis.nnls
+
+        def failing_nnls(*_args, **_kwargs):
+            raise RuntimeError("Maximum number of iterations reached.")
+
+        research_analysis.nnls = failing_nnls
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", RuntimeWarning)
+                x = research_analysis.solve_nnls_batch(np.eye(2), np.array([1.0, 2.0]), maxiter=10)
+        finally:
+            research_analysis.nnls = original_nnls
+
+        np.testing.assert_allclose(x, np.array([1.0, 2.0]), atol=1e-10)
 
 
 class RegionalRefinementHelperTests(unittest.TestCase):

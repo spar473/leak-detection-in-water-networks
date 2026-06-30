@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
-from scipy.optimize import nnls
+from scipy.optimize import lsq_linear, nnls
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import Lasso
 import warnings
@@ -210,10 +210,42 @@ def solve_pinv(A: np.ndarray, y: np.ndarray) -> np.ndarray:
     return x[0] if single else x
 
 
-def solve_nnls_batch(A: np.ndarray, y: np.ndarray) -> np.ndarray:
+def warn_nnls_fallback_once() -> None:
+    if getattr(warn_nnls_fallback_once, "_warned", False):
+        return
+    warnings.warn(
+        "scipy.optimize.nnls reached its iteration cap for at least one row; falling back to bounded least squares for those rows.",
+        RuntimeWarning,
+        stacklevel=2,
+    )
+    warn_nnls_fallback_once._warned = True
+
+
+def solve_nnls_batch(A: np.ndarray, y: np.ndarray, maxiter: int | None = None) -> np.ndarray:
     single = y.ndim == 1
     y2 = y.reshape(1, -1) if single else y
-    x = np.vstack([nnls(A, row)[0] for row in y2])
+    iteration_cap = int(maxiter) if maxiter is not None else max(1000, 20 * A.shape[1])
+    rows = []
+    for row in y2:
+        try:
+            rows.append(nnls(A, row, maxiter=iteration_cap)[0])
+        except RuntimeError as exc:
+            if "Maximum number of iterations reached" not in str(exc):
+                raise
+            warn_nnls_fallback_once()
+            result = lsq_linear(
+                A,
+                row,
+                bounds=(0.0, np.inf),
+                method="trf",
+                tol=1e-10,
+                lsq_solver="exact",
+                max_iter=iteration_cap,
+            )
+            if not result.success:
+                raise RuntimeError(f"NNLS fallback failed: {result.message}") from exc
+            rows.append(np.clip(result.x, 0.0, None))
+    x = np.vstack(rows)
     return x[0] if single else x
 
 

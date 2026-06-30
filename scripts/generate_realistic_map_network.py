@@ -426,6 +426,36 @@ def fetch_wellington_water_layers(
     return layers
 
 
+def load_local_gis_snapshot(snapshot_dir: Path, output_dir: Path) -> dict[str, dict]:
+    """Load a previously captured public-GIS snapshot for reproducible offline runs."""
+    snapshot_dir = Path(snapshot_dir)
+    if not snapshot_dir.exists():
+        raise FileNotFoundError(f"GIS snapshot directory does not exist: {snapshot_dir}")
+
+    raw_dir = output_dir / "raw_gis"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    layers: dict[str, dict] = {}
+    warnings: list[str] = [
+        f"Using local public-GIS snapshot from {snapshot_dir}; no live ArcGIS query was made."
+    ]
+    for layer_name in WELLINGTON_WATER_LAYERS:
+        path = snapshot_dir / f"{layer_name}.geojson"
+        if not path.exists():
+            if layer_name == "water_pipes":
+                raise FileNotFoundError(f"Required water-main snapshot missing: {path}")
+            warnings.append(f"Optional GIS snapshot layer missing: {path}")
+            payload = {"type": "FeatureCollection", "features": []}
+        else:
+            with open(path, "r", encoding="utf-8") as handle:
+                payload = json.load(handle)
+        payload.setdefault("metadata", {})["query_format"] = "local_snapshot"
+        layers[layer_name] = payload
+        with open(raw_dir / f"{layer_name}.geojson", "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, indent=2)
+    layers["__query_warnings__"] = {"warnings": warnings}
+    return layers
+
+
 def feature_properties(feature: dict) -> dict:
     props = feature.get("properties") or {}
     return props if isinstance(props, dict) else {}
@@ -2313,6 +2343,45 @@ def generate_map_network(args: argparse.Namespace) -> dict:
             )
             source_metadata["fallback_from"] = "wellington-water"
             source_metadata["warnings"].insert(0, f"Wellington Water/PCC GIS unavailable or unusable; fell back to road proxy: {exc}")
+    elif args.data_source == "local-gis-snapshot":
+        try:
+            layers = load_local_gis_snapshot(args.gis_snapshot_dir, args.output_dir)
+            query_warnings = list(layers.pop("__query_warnings__", {}).get("warnings", []))
+            water_graph, asset_points_df, gis_metadata = build_graph_from_water_mains(
+                layers,
+                bbox,
+                args.snap_tolerance_m,
+                rng,
+                preferred_source_dma_keywords=parse_keyword_list(args.preferred_source_dma),
+            )
+            source_metadata = {
+                "data_source_mode": "local-gis-snapshot",
+                "pipe_geometry_source": "local_snapshot_of_wellington_water_pcc_3_waters_gis_water_pipes",
+                "gis_snapshot_dir": str(args.gis_snapshot_dir),
+                "arcgis_service_url": args.arcgis_service_url,
+                "arcgis_layers": WELLINGTON_WATER_LAYERS,
+                "warnings": query_warnings,
+                "disclaimer": ASSET_DISCLAIMER,
+                **gis_metadata,
+            }
+            if water_graph.number_of_nodes() > args.target_nodes:
+                source_metadata["pre_reduction_nodes"] = water_graph.number_of_nodes()
+                source_metadata["pre_reduction_edges"] = water_graph.number_of_edges()
+                water_graph = reduce_asset_graph_if_needed(water_graph, args.target_nodes, args.target_pipes, args.seed)
+                source_metadata["reduced_to_target_nodes"] = True
+            else:
+                source_metadata["reduced_to_target_nodes"] = False
+        except Exception as exc:
+            if not args.allow_fallback:
+                raise
+            water_graph, road_lines, asset_points_df, _unused, source_metadata = build_road_proxy_network(
+                args,
+                bbox,
+                rng,
+                force_offline=True,
+            )
+            source_metadata["fallback_from"] = "local-gis-snapshot"
+            source_metadata["warnings"].insert(0, f"Local GIS snapshot unavailable or unusable; fell back to offline road proxy: {exc}")
     elif args.data_source == "osm-road-proxy":
         water_graph, road_lines, asset_points_df, _unused, source_metadata = build_road_proxy_network(
             args,
@@ -2456,9 +2525,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--bbox", default=None, help="Optional override as 'south,west,north,east'")
     parser.add_argument(
         "--data-source",
-        choices=["wellington-water", "osm-road-proxy", "offline"],
+        choices=["wellington-water", "local-gis-snapshot", "osm-road-proxy", "offline"],
         default="wellington-water",
         help="Primary geometry source. OSM roads are only pipe proxy geometry in osm-road-proxy/offline modes or fallback.",
+    )
+    parser.add_argument(
+        "--gis-snapshot-dir",
+        type=Path,
+        default=ROOT / "data" / "previous_generated" / "map_backed_titahi_bay_20260613" / "raw_gis",
+        help="Directory containing cached water_*.geojson files for --data-source local-gis-snapshot.",
     )
     parser.add_argument("--target-nodes", type=int, default=45, help="Reduced network node count target")
     parser.add_argument("--target-pipes", type=int, default=None, help="Reduced pipe count target; default is about 1.35x nodes")

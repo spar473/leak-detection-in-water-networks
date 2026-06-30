@@ -31,11 +31,29 @@ from research_pipeline.research_analysis import (
 
 NODE56_AMBIGUITY_FAMILY = (43, 17, 10, 21, 19, 58, 8, 55, 35)
 FIXED_SOURCE_REFERENCE_NODE = 0
+CURRENT_REFERENCE_PLACEMENTS = {"current"}
+DEPLOYABLE_GENERATED_PLACEMENTS = {"random", "degree", "greedy_condition", "greedy_rank", "spread", "topology_spread"}
+DIAGNOSTIC_AMBIGUITY_PLACEMENTS = {"ambiguity", "ambiguity_node56", "node56_ambiguity"}
+ORACLE_DIAGNOSTIC_PLACEMENTS = {"ambiguity_family_cover", "node56_family_cover"}
 
 
 def sensor_placement_candidates(full_count: int, fixed_reference_node: int = FIXED_SOURCE_REFERENCE_NODE) -> list[int]:
     """Candidate sensor rows, excluding the fixed source/reference node."""
     return [node for node in range(max(0, int(full_count))) if node != int(fixed_reference_node)]
+
+
+def placement_evidence_class(placement: str) -> str:
+    """Classify placement rows so deployable and diagnostic evidence are not mixed."""
+    name = str(placement).strip().lower()
+    if name in CURRENT_REFERENCE_PLACEMENTS:
+        return "current_reference"
+    if name in DEPLOYABLE_GENERATED_PLACEMENTS:
+        return "deployable_generated"
+    if name in DIAGNOSTIC_AMBIGUITY_PLACEMENTS:
+        return "diagnostic_ambiguity_targeted"
+    if name in ORACLE_DIAGNOSTIC_PLACEMENTS:
+        return "diagnostic_oracle"
+    return "unknown"
 
 
 def condition_score(A: np.ndarray) -> tuple[int, float, float]:
@@ -423,9 +441,20 @@ def write_sensor_report(out: Path, summary: pd.DataFrame, aggregate: pd.DataFram
     metric_order = ["mean_graph_localisation_error", "top3_any_hit_rate", "condition_number"]
     nnls = report_aggregate[report_aggregate["model"] == "nnls"].sort_values(metric_order, ascending=[True, False, True])
     best_nnls = nnls.iloc[0] if not nnls.empty else None
+    if "placement_evidence_class" in report_aggregate.columns:
+        deployable_aggregate = report_aggregate[report_aggregate["placement_evidence_class"] == "deployable_generated"].copy()
+        diagnostic_aggregate = report_aggregate[report_aggregate["placement_evidence_class"].astype(str).str.startswith("diagnostic_")].copy()
+    else:
+        deployable_aggregate = report_aggregate.copy()
+        diagnostic_aggregate = report_aggregate.iloc[0:0].copy()
+    deployable_nnls = deployable_aggregate[deployable_aggregate["model"] == "nnls"].sort_values(metric_order, ascending=[True, False, True])
+    diagnostic_nnls = diagnostic_aggregate[diagnostic_aggregate["model"] == "nnls"].sort_values(metric_order, ascending=[True, False, True])
+    best_deployable_nnls = deployable_nnls.iloc[0] if not deployable_nnls.empty else None
+    best_diagnostic_nnls = diagnostic_nnls.iloc[0] if not diagnostic_nnls.empty else None
     current_nnls = report_aggregate[(report_aggregate["placement"] == "current") & (report_aggregate["model"] == "nnls")]
     current_best = report_aggregate[report_aggregate["placement"] == "current"].sort_values(metric_order, ascending=[True, False, True]).head(1)
     best_overall = report_aggregate.sort_values(metric_order, ascending=[True, False, True]).head(1)
+    best_deployable_overall = deployable_aggregate.sort_values(metric_order, ascending=[True, False, True]).head(1)
     current_noisy = aggregate[(aggregate["placement"] == "current") & (aggregate["model"] == "nnls") & (aggregate.get("measurement_mode", "") == "scenario_noisy")]
     lines = [
         "# Sensor Placement Sweep",
@@ -437,6 +466,7 @@ def write_sensor_report(out: Path, summary: pd.DataFrame, aggregate: pd.DataFram
         "- Primary dataset: current scenario passed to the runner.",
         "- Current placement is compared with random, degree, greedy-rank, greedy-conditioning, topology-spread, and node-56 ambiguity-reduction placements when requested.",
         "- Generated placement candidates exclude node 0, the fixed source/reference node; current placements are evaluated as-is and explicitly flagged if they include it.",
+        "- Placement rows are labelled as `current_reference`, `deployable_generated`, `diagnostic_ambiguity_targeted`, or `diagnostic_oracle`; oracle rows such as `ambiguity_family_cover` are not deployment evidence.",
         "- Graph localisation error and top-k hit rates are computed on the same test leak samples.",
         "- The headline comparison below uses `measurement_mode=clean` unless only another mode is available.",
         "",
@@ -445,19 +475,32 @@ def write_sensor_report(out: Path, summary: pd.DataFrame, aggregate: pd.DataFram
     ]
     if best_nnls is not None:
         lines.append(
-            f"Best NNLS placement by mean graph error: `{best_nnls['placement']}` with mean graph error `{best_nnls['mean_graph_localisation_error']:.2f}`, top-3 any-hit `{best_nnls['top3_any_hit_rate']:.2f}`, effective rank `{best_nnls['effective_rank']:.2f}`, and condition number `{best_nnls['condition_number']:.3g}`."
+            f"Best NNLS placement by mean graph error across all labelled rows: `{best_nnls['placement']}` (`{best_nnls.get('placement_evidence_class', 'unlabelled')}`) with mean graph error `{best_nnls['mean_graph_localisation_error']:.2f}`, top-3 any-hit `{best_nnls['top3_any_hit_rate']:.2f}`, effective rank `{best_nnls['effective_rank']:.2f}`, and condition number `{best_nnls['condition_number']:.3g}`."
+        )
+    if best_deployable_nnls is not None:
+        lines.append(
+            f"Best deployable-generated NNLS row: `{best_deployable_nnls['placement']}` with mean graph error `{best_deployable_nnls['mean_graph_localisation_error']:.2f}`, top-3 any-hit `{best_deployable_nnls['top3_any_hit_rate']:.2f}`, effective rank `{best_deployable_nnls['effective_rank']:.2f}`, and condition number `{best_deployable_nnls['condition_number']:.3g}`."
+        )
+    if best_diagnostic_nnls is not None:
+        lines.append(
+            f"Best diagnostic/oracle NNLS row: `{best_diagnostic_nnls['placement']}` (`{best_diagnostic_nnls.get('placement_evidence_class', 'diagnostic')}`) with mean graph error `{best_diagnostic_nnls['mean_graph_localisation_error']:.2f}` and top-3 any-hit `{best_diagnostic_nnls['top3_any_hit_rate']:.2f}`; this row is not deployable evidence."
         )
     if not best_overall.empty:
         row = best_overall.iloc[0]
         lines.append(
-            f"Best overall placement/solver row: `{row['placement']}` + `{row['model']}` with mean graph error `{row['mean_graph_localisation_error']:.2f}` and top-3 any-hit `{row['top3_any_hit_rate']:.2f}`."
+            f"Best overall placement/solver row: `{row['placement']}` (`{row.get('placement_evidence_class', 'unlabelled')}`) + `{row['model']}` with mean graph error `{row['mean_graph_localisation_error']:.2f}` and top-3 any-hit `{row['top3_any_hit_rate']:.2f}`."
         )
     if not current_nnls.empty and best_nnls is not None:
         cur = current_nnls.iloc[0]
-        placement_gain = float(cur["mean_graph_localisation_error"] - best_nnls["mean_graph_localisation_error"])
+        all_labelled_gain = float(cur["mean_graph_localisation_error"] - best_nnls["mean_graph_localisation_error"])
         lines.append(
-            f"Current NNLS placement has mean graph error `{cur['mean_graph_localisation_error']:.2f}` and top-3 any-hit `{cur['top3_any_hit_rate']:.2f}`; the best NNLS placement changes mean graph error by `{placement_gain:.2f}` hops."
+            f"Current NNLS placement has mean graph error `{cur['mean_graph_localisation_error']:.2f}` and top-3 any-hit `{cur['top3_any_hit_rate']:.2f}`; the best all-labelled NNLS row changes mean graph error by `{all_labelled_gain:.2f}` hops."
         )
+        if best_deployable_nnls is not None:
+            deployable_gain = float(cur["mean_graph_localisation_error"] - best_deployable_nnls["mean_graph_localisation_error"])
+            lines.append(
+                f"Against deployable-generated NNLS rows only, the change from current NNLS is `{deployable_gain:.2f}` hops."
+            )
     if not current_noisy.empty:
         noisy = current_noisy.iloc[0]
         lines.append(
@@ -467,17 +510,26 @@ def write_sensor_report(out: Path, summary: pd.DataFrame, aggregate: pd.DataFram
         cur_best = current_best.iloc[0]
         all_best = best_overall.iloc[0]
         solver_gain = float(current_nnls.iloc[0]["mean_graph_localisation_error"] - cur_best["mean_graph_localisation_error"]) if not current_nnls.empty else float("nan")
-        placement_plus_solver_gain = float(current_nnls.iloc[0]["mean_graph_localisation_error"] - all_best["mean_graph_localisation_error"]) if not current_nnls.empty else float("nan")
-        lines.append(
-            f"Within the current placement, the best solver is `{cur_best['model']}` with mean graph error `{cur_best['mean_graph_localisation_error']:.2f}`. Solver-only gain from current NNLS is `{solver_gain:.2f}` hops; placement-plus-solver gain is `{placement_plus_solver_gain:.2f}` hops."
+        deployable_plus_solver_gain = (
+            float(current_nnls.iloc[0]["mean_graph_localisation_error"] - best_deployable_overall.iloc[0]["mean_graph_localisation_error"])
+            if not current_nnls.empty and not best_deployable_overall.empty
+            else float("nan")
         )
-        if np.isfinite(solver_gain) and np.isfinite(placement_plus_solver_gain):
-            if placement_plus_solver_gain > solver_gain + 0.25:
-                lines.append("Placement changes are larger than solver-only changes for this sweep.")
-            elif solver_gain > placement_plus_solver_gain + 0.25:
-                lines.append("Solver choice is larger than placement changes for this sweep.")
+        lines.append(
+            f"Within the current placement, the best solver is `{cur_best['model']}` with mean graph error `{cur_best['mean_graph_localisation_error']:.2f}`. Solver-only gain from current NNLS is `{solver_gain:.2f}` hops; deployable placement-plus-solver gain is `{deployable_plus_solver_gain:.2f}` hops."
+        )
+        if str(all_best.get("placement_evidence_class", "")).startswith("diagnostic_"):
+            all_labelled_plus_solver_gain = float(current_nnls.iloc[0]["mean_graph_localisation_error"] - all_best["mean_graph_localisation_error"]) if not current_nnls.empty else float("nan")
+            lines.append(
+                f"The all-labelled placement-plus-solver gain is `{all_labelled_plus_solver_gain:.2f}` hops, but that best row is `{all_best.get('placement_evidence_class', 'diagnostic')}` and should not be read as deployable evidence."
+            )
+        if np.isfinite(solver_gain) and np.isfinite(deployable_plus_solver_gain):
+            if deployable_plus_solver_gain > solver_gain + 0.25:
+                lines.append("Deployable placement changes are larger than solver-only changes for this sweep.")
+            elif solver_gain > deployable_plus_solver_gain + 0.25:
+                lines.append("Solver choice is larger than deployable placement changes for this sweep.")
             else:
-                lines.append("Placement and solver changes are comparable or both small in this sweep.")
+                lines.append("Deployable placement and solver changes are comparable or both small in this sweep.")
     if current_diff is not None:
         lines.append(f"Current metadata sensor rows versus the recomputed all-node sensitivity cache differ by max absolute `A` entry `{current_diff:.3g}`.")
     if "includes_fixed_source_reference_node0" in aggregate.columns:
@@ -488,6 +540,9 @@ def write_sensor_report(out: Path, summary: pd.DataFrame, aggregate: pd.DataFram
     lines.extend(["", "## Node 56 Ambiguity", ""])
     if node56_family:
         lines.append("Tracked node-56 ambiguity family: " + ", ".join(map(str, node56_family)) + ".")
+        lines.append(
+            "Interpret this as a configured fixed-ID diagnostic unless the node-56 family has been re-derived for the current graph; on expanded graph sizes, matching node IDs do not by themselves prove the same physical ambiguity as the original n60 case."
+        )
     current_clean = report_aggregate[(report_aggregate["placement"] == "current") & (report_aggregate["model"] == "nnls")]
     corr_rows = report_aggregate.sort_values(["node56_family_max_abs_corr", "mean_graph_localisation_error"], ascending=[True, True], na_position="last")
     if not current_clean.empty and not corr_rows.empty and np.isfinite(float(current_clean.iloc[0].get("node56_family_max_abs_corr", np.nan))):
@@ -613,11 +668,16 @@ def run_sensor(
                 A = A_all[sensors, :]
                 y_clean = x_test @ A.T
                 matrix_metrics = placement_matrix_metrics(A, node_ids, node56_family)
+                evidence_class = placement_evidence_class(placement)
                 base_row = {
                     "sensor_count": count,
                     "placement": placement,
                     "repeat": repeat,
                     "sensor_nodes": ";".join(map(str, sensors)),
+                    "placement_evidence_class": evidence_class,
+                    "is_deployable_strategy": int(evidence_class == "deployable_generated"),
+                    "is_diagnostic_strategy": int(evidence_class.startswith("diagnostic_")),
+                    "is_oracle_diagnostic_strategy": int(evidence_class == "diagnostic_oracle"),
                     "eligible_sensor_candidate_count": int(len(candidates)),
                     "fixed_source_reference_node": int(FIXED_SOURCE_REFERENCE_NODE),
                     "includes_fixed_source_reference_node0": int(FIXED_SOURCE_REFERENCE_NODE in sensors),
@@ -697,11 +757,14 @@ def run_sensor(
         "eligible_sensor_candidate_count",
         "fixed_source_reference_node",
         "includes_fixed_source_reference_node0",
+        "is_deployable_strategy",
+        "is_diagnostic_strategy",
+        "is_oracle_diagnostic_strategy",
         "current_sensor_overlap_count",
     ]
     present_agg_cols = [col for col in agg_cols if col in df.columns]
     aggregate = df.groupby(["sensor_count", "placement", "measurement_mode", "model"], as_index=False)[present_agg_cols].mean(numeric_only=True)
-    mode_cols = ["sensor_nodes", "top1_attractor_node", "node56_family_top1_attractor_node"]
+    mode_cols = ["sensor_nodes", "placement_evidence_class", "top1_attractor_node", "node56_family_top1_attractor_node"]
     for col in mode_cols:
         if col in df.columns:
             modes = (

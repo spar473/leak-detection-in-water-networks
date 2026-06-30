@@ -1,29 +1,23 @@
 """Sparse inverse problem solvers for water network leak localization."""
 
+import os
 import sys
 from pathlib import Path
-import os
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
 os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
-if str(PACKAGE_ROOT) not in sys.path:
-    sys.path.insert(0, str(PACKAGE_ROOT))
+PROJECT_ROOT = PACKAGE_ROOT.parent
+FORWARD_MODEL_ROOT = PROJECT_ROOT / "forward-model-refined"
 
-try:
-    from .solvers import InverseSolver, LassoSolver, OlsSolver, RidgeSolver
-    from .metrics import LeakLocalizationMetrics, print_metrics
-except ImportError:
-    from solvers import InverseSolver, LassoSolver, OlsSolver, RidgeSolver
-    from metrics import LeakLocalizationMetrics, print_metrics
+for path in (PACKAGE_ROOT, FORWARD_MODEL_ROOT, PROJECT_ROOT):
+    path_str = str(path)
+    if path.exists() and path_str not in sys.path:
+        sys.path.insert(0, path_str)
 
-try:
-    from .data_loaders import DataManager, ScenarioLoader, SensitivityMatrixBuilder
-except ImportError:
-    DataManager = None
-    ScenarioLoader = None
-    SensitivityMatrixBuilder = None
+from .solvers import InverseSolver, LassoSolver, OlsSolver, RidgeSolver
+from .metrics import LeakLocalizationMetrics, print_metrics
 
 __version__ = "0.1.0"
 __all__ = [
@@ -31,9 +25,6 @@ __all__ = [
     "OlsSolver",
     "RidgeSolver",
     "InverseSolver",
-    "DataManager",
-    "ScenarioLoader",
-    "SensitivityMatrixBuilder",
     "LeakLocalizationMetrics",
     "print_metrics",
 ]
