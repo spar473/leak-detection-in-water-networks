@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "inverse-model"))
 
 from analyze_regional_refinement_v2 import _node56_family, _summarise  # noqa: E402
 from benchmarks.create_expanded_sensor_density_visuals import parse_dataset_label, scorecard_rows  # noqa: E402
+from benchmarks.run_sensor_density_full_scenario_grid import iter_cases as iter_full_grid_cases  # noqa: E402
 from research_pipeline import research_analysis  # noqa: E402
 from benchmarks.run_expanded_sensor_density_benchmark import BenchmarkCase, validate_reused_baseline_stages  # noqa: E402
 from research_pipeline.sensor_placement import (  # noqa: E402
@@ -226,6 +227,40 @@ class ExpandedBenchmarkRunnerSafetyTests(unittest.TestCase):
             case_data / "scenario_2leaks" / "sensitivity_A.npy",
             args,
         )
+
+
+class FullScenarioGridRunnerTests(unittest.TestCase):
+    def test_main_grid_expands_to_one_case_per_node_sensor_pair(self):
+        args = SimpleNamespace(
+            phase="main",
+            node_sizes=None,
+            node_sensor_pairs=None,
+            max_cases=None,
+            use_case_seed_overrides=True,
+            seed=20260606,
+        )
+
+        cases = iter_full_grid_cases(args)
+        pairs = {(case.node_count, case.sensor_count) for case in cases}
+
+        self.assertEqual(len(cases), 16)
+        self.assertIn((45, 6), pairs)
+        self.assertIn((150, 36), pairs)
+        self.assertEqual({case.seed for case in cases if case.node_count == 150}, {20260609})
+
+    def test_grid_can_select_explicit_node_sensor_pair(self):
+        args = SimpleNamespace(
+            phase="main",
+            node_sizes=None,
+            node_sensor_pairs="75:10",
+            max_cases=None,
+            use_case_seed_overrides=True,
+            seed=20260606,
+        )
+
+        cases = iter_full_grid_cases(args)
+
+        self.assertEqual([(case.node_count, case.sensor_count) for case in cases], [(75, 10)])
 
 
 class NnlsRobustnessTests(unittest.TestCase):
