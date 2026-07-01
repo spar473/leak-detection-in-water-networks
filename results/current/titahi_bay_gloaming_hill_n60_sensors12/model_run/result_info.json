@@ -89,16 +89,16 @@
     "test_samples": 25
   },
   "solver": {
-    "lambda_min": 1e-06,
-    "lambda_max": 10.0,
-    "n_lambdas": 9,
-    "cv_folds": 2,
-    "lasso_lambda": 1e-06,
-    "ridge_lambda": 10.0,
+    "lambda_min": 1e-12,
+    "lambda_max": 1000000000000.0,
+    "n_lambdas": 31,
+    "cv_folds": 3,
+    "lasso_lambda": 2.5118864315095823e-06,
+    "ridge_lambda": 6.309573444801943,
     "A_condition_number": 143864.9415564375
   },
   "baseline": {
     "converged": true,
-    "iterations": 215
+    "iterations": 217
   }
 }

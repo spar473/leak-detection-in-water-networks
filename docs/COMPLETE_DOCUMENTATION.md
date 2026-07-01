@@ -2,7 +2,7 @@
 
 - **Project**: Physics-based water distribution network simulation and inverse leak localization
 - **Branch audited**: `kevin-test` tracking `origin/kevin-test`
-- **Documentation refreshed**: 2026-06-16
+- **Documentation refreshed**: 2026-07-01
 - **Status**: Research/prototype grade. The core forward model, inverse solvers, map-backed scenario generation, research-analysis scripts, result artifacts, and unit tests are present and usable. The project is not yet production packaged, and the current hydraulic assumptions remain simplified.
 
 ---
@@ -48,7 +48,7 @@ The current branch includes:
 
 - Map-backed Titahi Bay / Gloaming Hill research network generation from public Wellington Water / Porirua City Council GIS layers, with OSM/road-proxy/offline fallbacks.
 - Current generated datasets under `data/current/` for 45-node/8-sensor, 45-node/12-sensor, and 60-node/12-sensor network variants.
-- Current result artifacts under `results/current/`, including model runs, full experiment outputs, research-analysis suites, plots, HTML maps, CSV summaries, and JSON summaries.
+- Current result artifacts under `results/current/`, including model runs, full experiment outputs, research-analysis suites, plots, HTML maps, CSV summaries, and JSON summaries regenerated with engineering-aware localisation metrics.
 - OLS, Ridge, LASSO, NNLS, truncated-SVD, lambda-sweep, identifiability, topology, refinement, sensor-placement, demand-uncertainty, regional-search, effective-network, and maintenance-priority analyses.
 - A small formal `unittest` suite in `tests/` covering OLS, LASSO L-curve output, decision metrics, and measurement noise.
 
@@ -461,13 +461,39 @@ Each current full experiment used:
 - `leak_counts`: `[1, 2]`.
 - `n_trials`: `10`.
 
+The July 2026 regeneration uses engineering-aware ranking:
+
+```text
+1. mean_graph_distance, ascending
+2. mean_geographic_error_m, ascending
+3. within_2_hop_accuracy, descending
+4. top_5_accuracy, descending
+5. residual_norm, ascending, only as a supporting diagnostic
+```
+
+Top-1 is preserved in the tables, but it is no longer the primary selector.
+
 Best-method summaries:
 
-| Dataset | Best method | Mean graph distance | Median graph distance | Mean geo error | Mean magnitude error | Mean residual norm | Mean sparsity | OLS unstable |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| `n45_sensors8` | Ridge | `3.175` | `1.5` | `425.60164881607386 m` | `0.020529202684752088` | `14.020312077370216` | `27.05` | true |
-| `n45_sensors12` | OLS | `3.675` | `2.0` | `522.1682733127708 m` | `0.022232120611693936` | `2.441107515465116e-14` | `43.65` | true |
-| `n60_sensors12` | Ridge | `5.05` | `3.0` | `522.7070048686635 m` | `0.021965691412968134` | `78.3727987612164` | `23.15` | true |
+| Dataset | Method | Mean graph distance | Mean geo error | Within 2-hop | Top-5 exact | Top-1 exact | Mean residual norm |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `n45_sensors8` | Ridge | `2.975` | `444.777 m` | `0.650` | `0.375` | `0.125` | `11.8263` |
+| `n45_sensors8` | OLS | `3.050` | `453.222 m` | `0.650` | `0.350` | `0.125` | `4.50e-14` |
+| `n45_sensors8` | LASSO | `3.550` | `488.639 m` | `0.525` | `0.300` | `0.200` | `0.1546` |
+| `n45_sensors12` | LASSO | `2.575` | `418.911 m` | `0.575` | `0.225` | `0.100` | `0.2183` |
+| `n45_sensors12` | Ridge | `2.650` | `361.976 m` | `0.675` | `0.300` | `0.125` | `24.3370` |
+| `n45_sensors12` | OLS | `3.050` | `409.596 m` | `0.675` | `0.275` | `0.125` | `2.37e-14` |
+| `n60_sensors12` | Ridge | `4.175` | `415.468 m` | `0.525` | `0.300` | `0.100` | `47.8930` |
+| `n60_sensors12` | OLS | `4.475` | `419.403 m` | `0.525` | `0.300` | `0.100` | `0.0560` |
+| `n60_sensors12` | LASSO | `5.550` | `399.601 m` | `0.400` | `0.325` | `0.150` | `0.3540` |
+
+Best methods under the new ranking:
+
+- `n45_sensors8`: Ridge.
+- `n45_sensors12`: LASSO by the primary graph-distance sort, although Ridge has better geographic error, within-2-hop accuracy, and Top-5 exact success. This is a borderline selection and should be discussed as a tradeoff rather than a decisive win.
+- `n60_sensors12`: Ridge.
+
+The new metrics change the story most clearly for `n45_sensors12`: the old residual-driven summary selected OLS, but OLS is no longer preferred once exact residual fit is treated as diagnostic rather than localisation quality. OLS remains unstable because it can fit sensor residuals nearly exactly while placing leak mass on distant or physically implausible nodes.
 
 Most important nodes:
 
@@ -485,11 +511,11 @@ Top maintenance recommendations:
 | `n45_sensors12` | node `26` inspect manually (`0.5497332293804681`), node `13` monitor, node `27` monitor, node `29` monitor, node `2` monitor |
 | `n60_sensors12` | node `39` inspect manually (`0.650843547506173`), node `33` inspect manually, node `35` add sensor, node `14` monitor, node `20` monitor |
 
-Effective-network mean graph-error improvement:
+Effective-network mean graph-error improvement after regeneration:
 
-- `n45_sensors8`: `-1.55`
-- `n45_sensors12`: `-0.2`
-- `n60_sensors12`: `-1.5`
+- `n45_sensors8`: `-3.875`
+- `n45_sensors12`: `1.075`
+- `n60_sensors12`: `-1.45`
 
 Negative values mean the effective-network refinement was worse on average for the sampled cases and should not be treated as validated improvement.
 
@@ -510,17 +536,21 @@ Notable identifiability conclusions:
 
 ### 6.8 Current Lambda Sweep Summaries
 
-| Dataset | Ridge L-curve lambda | Ridge best-accuracy lambda | Ridge best top-1 | LASSO L-curve lambda | LASSO best-accuracy lambda | LASSO best top-1 |
-|---|---:|---:|---:|---:|---:|---:|
-| `n45_sensors8` | `150.3886946955407` | `4.294487988789272e-08` | `0.0` | `0.005422221006501581` | `6.092704661368674e-07` | `0.08` |
-| `n45_sensors12` | `4.294487988789272e-08` | `4.294487988789272e-08` | `0.04` | `0.0037121050090663573` | `1e-10` | `0.04` |
-| `n60_sensors12` | `1.5941590374559964` | `468.6904192314173` | `0.0` | `0.03605471154250499` | `8.899530352885224e-07` | `0.0` |
+| Dataset | Model | L-curve lambda | Best engineering lambda | Best mean graph distance | Best mean geo error | Best within 2-hop | Best Top-5 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `n45_sensors8` | Ridge | `150.3886946955407` | `8.395578619995104e-05` | `0.80` | `183.284 m` | `0.88` | `0.40` |
+| `n45_sensors8` | LASSO | `0.005422221006501581` | `0.0025413430367026337` | `1.44` | `244.184 m` | `0.88` | `0.16` |
+| `n45_sensors12` | Ridge | `4.294487988789272e-08` | `1.2999422244132448e-06` | `0.40` | `68.053 m` | `1.00` | `0.60` |
+| `n45_sensors12` | LASSO | `0.0037121050090663573` | `0.0011911031332830055` | `1.16` | `199.652 m` | `0.88` | `0.16` |
+| `n60_sensors12` | Ridge | `1.5941590374559964` | `15.48365256585496` | `0.52` | `100.512 m` | `0.96` | `0.28` |
+| `n60_sensors12` | LASSO | `0.03605471154250499` | `0.00017912844546220022` | `1.36` | `265.415 m` | `0.80` | `0.08` |
 
 Interpretation:
 
-- Reconstruction-oriented residuals and localization-oriented top-1 accuracy are poorly aligned in the current data.
-- Top-1 accuracy is very low in these scenario-file lambda sweeps, consistent with strong matrix correlation and underdetermination.
-- Top-k, region-level, and maintenance-priority analyses are more informative than only single-node top-1 accuracy for this branch state.
+- Reconstruction-oriented residuals and exact Top-1 accuracy are poorly aligned with engineering localisation quality.
+- Best engineering lambdas are selected by graph distance first, not by Top-1 or residual.
+- Top-1 remains low, but Ridge often achieves strong within-2-hop performance in the scenario-file lambda sweeps, especially with 12 sensors.
+- Top-k, within-hop, graph/geographic distance, and maintenance-priority analyses are more informative than only single-node Top-1 accuracy for this branch state.
 
 ---
 
@@ -672,6 +702,21 @@ Measurement modes:
 - `compute_precision_recall_curve(...)`
 - `compute_risk_curve(...)`
 
+The localisation metric suite now treats exact-node Top-1 as a strict benchmark rather than the headline result. The primary engineering-aware metrics are:
+
+- Exact-node metrics: `top_1_accuracy`, `top_3_accuracy`, `top_5_accuracy`, and configurable `top_k_accuracy`.
+- Graph-distance metrics: `mean_graph_distance`, `median_graph_distance`, `graph_distance_top1`, `min_graph_distance_to_top3`, `min_graph_distance_to_top5`, and within-hop success rates for 1, 2, and 3 hops.
+- Geographic-distance metrics: `mean_geographic_error_m`, `median_geographic_error_m`, `geographic_distance_top1_m`, `min_geographic_distance_to_top3_m`, `min_geographic_distance_to_top5_m`, and within-distance success rates for 25 m, 50 m, 100 m, and 250 m.
+- Inspection-cost metrics: ranked inspection nodes until the first hit, inspection success at 3/5/10 nodes, and average graph/geographic search radius from the top prediction.
+- Multi-leak metrics: best-matching graph/geographic distances between true leaks and ranked predictions, leak-level recall at k, and scenario-level success at k. Scenario-level success is intentionally stricter because all true leaks must be covered.
+
+Interpretation:
+
+- `top_1_accuracy` answers whether the exact true node is the single highest-ranked prediction. This is useful for comparability but too strict for highly correlated neighbouring nodes.
+- `top_3_accuracy` and `top_5_accuracy` answer whether the true leak set is contained in a short ranked candidate list. These are best read as dispatch shortlist metrics.
+- Within-hop accuracy gives credit when the top prediction is in the correct local network neighbourhood. `within_2_hop_accuracy` is the main regional success metric because inspecting adjacent pipes/nodes is realistic for maintenance crews.
+- Geographic error in metres connects graph predictions to field inspection effort and asset geography.
+
 ### 7.7 Research Pipeline Modules
 
 `scripts/research_pipeline/common.py`:
@@ -794,11 +839,12 @@ Input: solver, demand vector, optional baseline leaks, sensor nodes, epsilon
           - Simulate leak vectors.
           - Build measurements.
           - Solve with OLS, Ridge, LASSO.
-          - Compute graph, euclidean, geographic, residual, sparsity, magnitude metrics.
+          - Compute exact Top-k, graph-distance, geographic-distance, inspection-cost, multi-leak matching, residual, sparsity, and magnitude metrics.
           - Plot first-trial overlays and HTML map outputs.
           - Run effective-network and regional-search cases for early trials.
 6. Save comparison, diagnostics, effective-network, regional-search, LASSO-failure, node-importance, and maintenance tables.
-7. Save summary JSON with best method, worst cases, important nodes, and maintenance recommendations.
+7. Save graph-distance distribution, geographic-error distribution, within-hop success, inspection success, and Top-k success plots.
+8. Save summary JSON with best method, worst cases, important nodes, and maintenance recommendations.
 ```
 
 ### 8.6 Research Analysis Suite
@@ -807,12 +853,12 @@ Input: solver, demand vector, optional baseline leaks, sensor nodes, epsilon
 
 - `identifiability`: rank, condition number, effective rank, singular values, column norms, column correlations, least/most observable nodes.
 - `ols`: pseudoinverse, clipped pseudoinverse, NNLS, Ridge reference, and truncated-SVD variants.
-- `lambda`: Ridge and LASSO sweeps over a logarithmic lambda grid.
+- `lambda`: Ridge and LASSO sweeps over a logarithmic lambda grid, selecting best engineering lambdas by graph distance, geographic error, within-hop accuracy, Top-5, then residual.
 - `topology`: graph centrality and observability/error overlays.
 - `refinement`: Ridge/LASSO candidate-set residual refinement for `k in {3,5,10}` and leak counts `{1,2}`.
 - `maps`: confusion heatmap, node error frequency, top-k success map, example true-vs-predicted map.
 - `sensor`: random, degree, greedy-condition, and greedy-rank placement comparisons.
-- `demand`: recomputes sensitivity under demand perturbation levels and compares model robustness.
+- `demand`: recomputes sensitivity under demand perturbation levels and compares model robustness. Non-converged hydraulic perturbations are retained as `demand_converged = 0` rows rather than aborting the suite.
 
 ---
 
@@ -1106,7 +1152,10 @@ Important methods:
 - `l2_error(x_true, x_pred)`
 - `normalized_rmse(y_true, y_pred)`
 - `sparsity(x, threshold=1e-6)`
-- `all_metrics(x_true, x_pred, A, y_true=None)`
+- `engineering_metrics(x_true, x_pred, graph=None, coordinates=None, geographic_coordinates=None, node_ids=None, top_ks=(1,3,5), configurable_k=5)`
+- `all_metrics(x_true, x_pred, A, y_true=None, graph=None, coordinates=None, geographic_coordinates=None, node_ids=None, top_k=5)`
+
+`all_metrics(...)` preserves legacy keys such as `l2_error`, `localization_error`, `top_1_accuracy`, `top_3_accuracy`, `top_5_accuracy`, `sparsity_pred`, and `nrmse`, while adding graph/geographic/inspection/multi-leak metrics when graph or coordinate context is supplied.
 
 ### Decision Metrics
 
@@ -1231,11 +1280,20 @@ P4P/
 
 - Non-negativity is often post-solve clipping, not constrained optimization.
 - OLS can produce near-zero residuals while being physically/localization-wise unstable.
-- LASSO top-1 performance is weak in current scenario-file lambda sweeps.
+- Exact-node Top-1 performance is weak in current scenario-file lambda sweeps.
 - Ridge is smoother but can spread mass across many nodes.
-- Top-1 node localization is too strict for highly correlated sensor responses; region-level and top-k analyses are more useful.
+- Top-1 node localization is too strict for highly correlated sensor responses; graph distance, geographic distance, within-hop success, Top-3/Top-5, and maintenance-priority analyses are more useful.
 
-### 13.4 Data Realism
+### 13.4 Engineering-Aware Metric Limitations
+
+- Graph distance treats all hops equally, even though real pipe lengths, access constraints, valves, and road layouts vary.
+- Geographic distance is straight-line distance between node coordinates, not walking/driving distance or pipe-trace distance.
+- Within-hop tolerances are decision-support thresholds, not physical guarantees that the correct asset segment is reachable or isolated.
+- Inspection-count metrics assume crews inspect ranked candidate nodes in model order and that exact node IDs correspond to actionable field assets.
+- Multi-leak best matching evaluates coverage of true leak nodes by ranked predictions, but it does not prove that simultaneous leak rates are hydraulically identifiable.
+- Missing coordinates or disconnected graph components are handled gracefully, but resulting NaN or infinite distances should be interpreted as data/model limitations rather than model successes.
+
+### 13.5 Data Realism
 
 - Public GIS data gives expected asset locations only and is not construction/operations grade.
 - Sensors are hypothetical topology-aware placements, not known deployed field loggers.
@@ -1243,7 +1301,7 @@ P4P/
 - Leak rates are bounded for research-scale local graphs.
 - Demand is synthetic residential baseline demand, not observed SCADA/customer-meter demand.
 
-### 13.5 Engineering
+### 13.6 Engineering
 
 - The project is not packaged as an installable Python module.
 - Several scripts manipulate `sys.path`.

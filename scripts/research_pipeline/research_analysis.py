@@ -32,6 +32,7 @@ from project_paths import add_project_paths  # noqa: E402
 add_project_paths(include_root=True)
 
 from .diagnostics import entropy_effective_rank  # noqa: E402
+from metrics import LeakLocalizationMetrics  # noqa: E402
 
 
 def fail_missing(path: str | Path, label: str) -> Path:
@@ -259,16 +260,39 @@ def solve_truncated_svd(A: np.ndarray, y: np.ndarray, rank: int) -> np.ndarray:
     return x[0] if single else x
 
 
-def prediction_metrics(x_true: np.ndarray, x_pred: np.ndarray, A: np.ndarray, y_true: np.ndarray, top_ks: Iterable[int] = (1, 3, 5), threshold: float = 1e-8) -> dict:
+def prediction_metrics(
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    A: np.ndarray,
+    y_true: np.ndarray,
+    top_ks: Iterable[int] = (1, 3, 5),
+    threshold: float = 1e-8,
+    graph: nx.Graph | None = None,
+    coordinates: np.ndarray | None = None,
+    geographic_coordinates: np.ndarray | None = None,
+    node_ids: list[int] | None = None,
+    top_k: int = 5,
+) -> dict:
     if x_true.ndim == 1:
         x_true = x_true.reshape(1, -1)
     if x_pred.ndim == 1:
         x_pred = x_pred.reshape(1, -1)
     y_pred = x_pred @ A.T
-    rows = {}
+    rows = LeakLocalizationMetrics.all_metrics(
+        x_true,
+        x_pred,
+        A,
+        y_true=y_true,
+        graph=graph,
+        coordinates=coordinates,
+        geographic_coordinates=geographic_coordinates,
+        node_ids=node_ids,
+        top_k=top_k,
+    )
     for k in top_ks:
-        rows[f"top_{int(k)}_accuracy"] = topk_accuracy(x_true, x_pred, int(k))
-    rows["localisation_error"] = localisation_error(x_true, x_pred)
+        rows[f"top_{int(k)}_accuracy"] = LeakLocalizationMetrics.top_k_accuracy(x_true, x_pred, int(k))
+    graph_error = float(rows.get("mean_graph_distance", float("nan")))
+    rows["localisation_error"] = graph_error if np.isfinite(graph_error) else localisation_error(x_true, x_pred)
     rows["l2_error"] = float(np.sqrt(np.mean((x_true - x_pred) ** 2)))
     rows["nrmse"] = float(np.sqrt(np.mean((y_true - y_pred) ** 2)) / (np.mean(np.abs(y_true)) + 1e-30))
     rows["sparsity_pred"] = float(np.mean(np.sum(np.abs(x_pred) > threshold, axis=1) / x_pred.shape[1]))
@@ -300,12 +324,31 @@ def localisation_error(x_true: np.ndarray, x_pred: np.ndarray, threshold: float 
     return float(np.mean(errors)) if errors else 0.0
 
 
-def prediction_rows(model_name: str, x_true: np.ndarray, x_pred: np.ndarray, top_ks: Iterable[int] = (1, 3, 5)) -> list[dict]:
+def prediction_rows(
+    model_name: str,
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    top_ks: Iterable[int] = (1, 3, 5),
+    graph: nx.Graph | None = None,
+    coordinates: np.ndarray | None = None,
+    geographic_coordinates: np.ndarray | None = None,
+    node_ids: list[int] | None = None,
+) -> list[dict]:
     rows = []
     max_k = max(int(k) for k in top_ks)
-    for i, (truth, pred) in enumerate(zip(x_true, x_pred)):
+    ranked_all = LeakLocalizationMetrics.ranked_indices(x_pred)
+
+    def graph_dist(pred_idx: int, true_idx: int) -> float:
+        return LeakLocalizationMetrics._graph_distance(graph, pred_idx, true_idx, node_ids=node_ids)
+
+    def geo_dist(pred_idx: int, true_idx: int) -> float:
+        if geographic_coordinates is not None:
+            return LeakLocalizationMetrics._haversine_distance_m(geographic_coordinates, pred_idx, true_idx)
+        return LeakLocalizationMetrics._coordinate_distance(coordinates, pred_idx, true_idx)
+
+    for i, (truth, pred, ranked_row) in enumerate(zip(x_true, x_pred, ranked_all)):
         true_nodes = np.where(truth > 1e-8)[0].astype(int).tolist()
-        ranked = np.argsort(-np.abs(pred))[:max_k].astype(int).tolist()
+        ranked = ranked_row[:max_k].astype(int).tolist()
         row = {
             "sample": int(i),
             "model": model_name,
@@ -316,6 +359,15 @@ def prediction_rows(model_name: str, x_true: np.ndarray, x_pred: np.ndarray, top
         }
         for k in top_ks:
             row[f"top_{int(k)}_success"] = int(set(true_nodes).issubset(set(ranked[: int(k)]))) if true_nodes else 0
+        if true_nodes and ranked:
+            row["graph_distance_top1"] = LeakLocalizationMetrics._nearest_distance(graph_dist, ranked[:1], true_nodes)
+            row["min_graph_distance_to_top3"] = LeakLocalizationMetrics._nearest_distance(graph_dist, ranked[:3], true_nodes)
+            row["min_graph_distance_to_top5"] = LeakLocalizationMetrics._nearest_distance(graph_dist, ranked[:5], true_nodes)
+            row["geographic_distance_top1_m"] = LeakLocalizationMetrics._nearest_distance(geo_dist, ranked[:1], true_nodes)
+            row["min_geographic_distance_to_top3_m"] = LeakLocalizationMetrics._nearest_distance(geo_dist, ranked[:3], true_nodes)
+            row["min_geographic_distance_to_top5_m"] = LeakLocalizationMetrics._nearest_distance(geo_dist, ranked[:5], true_nodes)
+            true_set = set(true_nodes)
+            row["inspection_nodes_until_hit"] = next((rank + 1 for rank, node in enumerate(ranked_row.astype(int).tolist()) if node in true_set), len(pred) + 1)
         for j, val in enumerate(pred):
             row[f"pred_{j}"] = float(val)
         rows.append(row)
@@ -361,6 +413,36 @@ def load_network_graph(network_path: str | Path) -> tuple[dict, nx.Graph, dict[i
             weight = 1.0
         graph.add_edge(src, tgt, weight=max(weight, 1e-9))
     return raw, graph, positions, node_ids
+
+
+def coordinate_arrays_from_network(raw: dict, node_ids: list[int]) -> tuple[np.ndarray | None, np.ndarray | None]:
+    """Return x/y and lon/lat coordinate arrays aligned to candidate node IDs."""
+    records = raw.get("nodes", [])
+    by_id: dict[int, dict] = {}
+    for rec in records:
+        if isinstance(rec, dict):
+            by_id[int(rec.get("id", len(by_id)))] = rec
+    if not by_id:
+        return None, None
+    xy = np.full((len(node_ids), 2), np.nan, dtype=float)
+    lonlat = np.full((len(node_ids), 2), np.nan, dtype=float)
+    has_xy = False
+    has_lonlat = False
+    for idx, node in enumerate(node_ids):
+        rec = by_id.get(int(node))
+        if rec is None:
+            continue
+        x = rec.get("x", rec.get("lon"))
+        y = rec.get("y", rec.get("lat"))
+        lon = rec.get("lon")
+        lat = rec.get("lat")
+        if x is not None and y is not None:
+            xy[idx] = (float(x), float(y))
+            has_xy = True
+        if lon is not None and lat is not None:
+            lonlat[idx] = (float(lon), float(lat))
+            has_lonlat = True
+    return (xy if has_xy else None), (lonlat if has_lonlat else None)
 
 
 def sensor_nodes_from_metadata_or_network(metadata: dict, network_raw: dict) -> list[int]:
