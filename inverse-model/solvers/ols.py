@@ -41,6 +41,12 @@ class OlsSolver(InverseSolver):
         self.pinv_ = np.linalg.pinv(A)
         self.is_fitted = True
         self.fit_info = {
+            "solver_name": self.name,
+            "objective": "least_squares",
+            "regularisation": "none",
+            "nonnegative_mode": "posthoc_clip" if self.non_negative else "none",
+            "post_hoc_clipping": bool(self.non_negative),
+            "true_nonnegative_constraint": False,
             "method": self.method,
             "rank": int(np.linalg.matrix_rank(A)),
             "condition_number": float(np.linalg.cond(A)),
@@ -69,16 +75,18 @@ class OlsSolver(InverseSolver):
     def solve_with_diagnostics(self, A: np.ndarray, y: np.ndarray) -> Tuple[np.ndarray, Dict[str, np.ndarray | float | int]]:
         """Return OLS predictions with residual/rank/conditioning diagnostics."""
         x_hat = self.solve(A, y)
-        y_batch = y.reshape(1, -1) if y.ndim == 1 else y
-        x_batch = x_hat.reshape(1, -1) if x_hat.ndim == 1 else x_hat
-
-        residuals = y_batch - x_batch @ A.T
-        residual_norm = np.linalg.norm(residuals, axis=1)
-
-        details: Dict[str, np.ndarray | float | int] = {
-            "residual_norm": residual_norm if y.ndim == 2 else float(residual_norm[0]),
-            "rank": int(np.linalg.matrix_rank(A)),
-            "condition_number": float(np.linalg.cond(A)),
-            "method": self.method,
-        }
+        details = self.solution_diagnostics(
+            A,
+            y,
+            x_hat,
+            solver_name=self.name,
+            objective="least_squares",
+            regularisation="none",
+            nonnegative_mode="posthoc_clip" if self.non_negative else "none",
+            extra={
+                "rank": int(np.linalg.matrix_rank(A)),
+                "condition_number": float(np.linalg.cond(A)),
+                "method": self.method,
+            },
+        )
         return x_hat, details

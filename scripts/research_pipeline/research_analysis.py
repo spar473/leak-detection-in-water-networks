@@ -33,6 +33,7 @@ add_project_paths(include_root=True)
 
 from .diagnostics import entropy_effective_rank  # noqa: E402
 from metrics import LeakLocalizationMetrics  # noqa: E402
+from metrics.ambiguity import ambiguity_metrics_for_sample  # noqa: E402
 
 
 def fail_missing(path: str | Path, label: str) -> Path:
@@ -188,6 +189,30 @@ def solve_ridge(A: np.ndarray, y: np.ndarray, alpha: float, non_negative: bool =
     return x[0] if single else x
 
 
+def solve_positive_ridge(A: np.ndarray, y: np.ndarray, alpha: float, tol: float = 1e-10) -> np.ndarray:
+    """True non-negative Ridge via bounded least squares on an augmented system."""
+    single = y.ndim == 1
+    y2 = y.reshape(1, -1) if single else y
+    alpha = float(alpha)
+    if alpha < 0:
+        raise ValueError("alpha must be non-negative")
+    if alpha == 0.0:
+        rows = [nnls(A, row)[0] for row in y2]
+        x = np.vstack(rows)
+        return x[0] if single else x
+    A_aug = np.vstack([A, np.sqrt(alpha) * np.eye(A.shape[1])])
+    zero_tail = np.zeros(A.shape[1], dtype=float)
+    rows = []
+    for row in y2:
+        y_aug = np.concatenate([row, zero_tail])
+        result = lsq_linear(A_aug, y_aug, bounds=(0.0, np.inf), method="trf", tol=tol, lsq_solver="exact")
+        if not result.success:
+            raise RuntimeError(f"Positive Ridge solve failed: {result.message}")
+        rows.append(np.clip(result.x, 0.0, None))
+    x = np.vstack(rows)
+    return x[0] if single else x
+
+
 def solve_lasso(A: np.ndarray, y: np.ndarray, alpha: float, non_negative: bool = True, max_iter: int = 50000) -> np.ndarray:
     single = y.ndim == 1
     y2 = y.reshape(1, -1) if single else y
@@ -301,6 +326,81 @@ def prediction_metrics(
     return rows
 
 
+def solver_metadata_from_name(model_name: str, alpha: float | None = None) -> dict[str, object]:
+    """Return additive solver metadata columns for research CSV rows."""
+    name = str(model_name).lower()
+    if name in {"nnls", "ols_nnls"}:
+        return {
+            "solver_name": model_name,
+            "objective": "least_squares_nonnegative",
+            "regularisation": "none",
+            "alpha": alpha,
+            "nonnegative_mode": "true_constraint",
+            "post_hoc_clipping": False,
+            "true_nonnegative_constraint": True,
+        }
+    if name in {"positive_ridge", "ridge_positive"} or name.startswith("positive_ridge"):
+        return {
+            "solver_name": model_name,
+            "objective": "ridge_nonnegative",
+            "regularisation": "l2",
+            "alpha": alpha,
+            "nonnegative_mode": "true_constraint",
+            "post_hoc_clipping": False,
+            "true_nonnegative_constraint": True,
+        }
+    if name == "ridge" or name.startswith("ridge_alpha_") or name.startswith("base_ridge") or name.startswith("refined_base_ridge"):
+        return {
+            "solver_name": model_name,
+            "objective": "ridge",
+            "regularisation": "l2",
+            "alpha": alpha,
+            "nonnegative_mode": "posthoc_clip",
+            "post_hoc_clipping": True,
+            "true_nonnegative_constraint": False,
+        }
+    if name == "lasso" or name.startswith("base_lasso") or name.startswith("refined_base_lasso"):
+        return {
+            "solver_name": model_name,
+            "objective": "lasso",
+            "regularisation": "l1",
+            "alpha": alpha,
+            "nonnegative_mode": "true_constraint",
+            "post_hoc_clipping": False,
+            "true_nonnegative_constraint": True,
+        }
+    if "clipped" in name:
+        objective = "truncated_svd" if "tsvd" in name else "least_squares"
+        return {
+            "solver_name": model_name,
+            "objective": objective,
+            "regularisation": "spectral_truncation" if "tsvd" in name else "none",
+            "alpha": alpha,
+            "nonnegative_mode": "posthoc_clip",
+            "post_hoc_clipping": True,
+            "true_nonnegative_constraint": False,
+        }
+    if "tsvd" in name:
+        return {
+            "solver_name": model_name,
+            "objective": "truncated_svd",
+            "regularisation": "spectral_truncation",
+            "alpha": alpha,
+            "nonnegative_mode": "none",
+            "post_hoc_clipping": False,
+            "true_nonnegative_constraint": False,
+        }
+    return {
+        "solver_name": model_name,
+        "objective": "least_squares",
+        "regularisation": "none",
+        "alpha": alpha,
+        "nonnegative_mode": "none",
+        "post_hoc_clipping": False,
+        "true_nonnegative_constraint": False,
+    }
+
+
 def topk_accuracy(x_true: np.ndarray, x_pred: np.ndarray, k: int, threshold: float = 1e-8) -> float:
     hits = []
     for truth, pred in zip(x_true, x_pred):
@@ -328,6 +428,7 @@ def prediction_rows(
     model_name: str,
     x_true: np.ndarray,
     x_pred: np.ndarray,
+    A: np.ndarray | None = None,
     top_ks: Iterable[int] = (1, 3, 5),
     graph: nx.Graph | None = None,
     coordinates: np.ndarray | None = None,
@@ -357,6 +458,15 @@ def prediction_rows(
             "pred_top_nodes": ";".join(map(str, ranked)),
             "pred_top_scores": ";".join(f"{float(pred[j]):.12g}" for j in ranked),
         }
+        if A is not None and true_nodes and ranked:
+            ambiguity = ambiguity_metrics_for_sample(true_nodes, ranked_row.astype(int).tolist(), A=A)
+            row["ambiguity_top1"] = int(ambiguity["ambiguity_top1"])
+            row["ambiguity_top3"] = int(ambiguity["ambiguity_top3"])
+            row["ambiguity_top5"] = int(ambiguity["ambiguity_top5"])
+            row["best_signature_corr"] = float(ambiguity["best_signature_corr"])
+            row["true_ambiguity_family_size"] = int(ambiguity["true_ambiguity_family_size"])
+            row["true_ambiguity_family_sizes"] = ";".join(map(str, ambiguity["true_family_sizes"]))
+            row["predicted_same_ambiguity_family"] = int(bool(ambiguity["predicted_same_ambiguity_family"]))
         for k in top_ks:
             row[f"top_{int(k)}_success"] = int(set(true_nodes).issubset(set(ranked[: int(k)]))) if true_nodes else 0
         if true_nodes and ranked:

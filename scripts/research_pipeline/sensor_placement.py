@@ -25,9 +25,12 @@ from research_pipeline.research_analysis import (
     solve_lasso,
     solve_nnls_batch,
     solve_pinv,
+    solve_positive_ridge,
     solve_ridge,
     solve_truncated_svd,
+    solver_metadata_from_name,
 )
+from metrics.ambiguity import ambiguity_metrics_for_predictions
 
 NODE56_AMBIGUITY_FAMILY = (43, 17, 10, 21, 19, 58, 8, 55, 35)
 FIXED_SOURCE_REFERENCE_NODE = 0
@@ -242,6 +245,8 @@ def solve_sensor_model(A: np.ndarray, y: np.ndarray, model: str, ridge_alpha: fl
     model = model.strip().lower()
     if model == "nnls":
         return solve_nnls_batch(A, y)
+    if model in {"positive_ridge", "ridge_positive"}:
+        return solve_positive_ridge(A, y, ridge_alpha)
     if model == "ridge":
         return solve_ridge(A, y, ridge_alpha, True)
     if model == "lasso":
@@ -408,10 +413,14 @@ def model_localisation_metrics(
             event_sensor_hops.append(sensor_hops.get(true_node, float("inf")))
             event_errors.append(nearest_graph_error(graph, [true_node], pred_topm))
     residuals = pred @ A.T - y
+    ambiguity = ambiguity_metrics_for_predictions(x_test, pred, A)
+    solver_alpha = ridge_alpha if "ridge" in model else lasso_alpha if "lasso" in model else None
+    solver_metadata = solver_metadata_from_name(model, solver_alpha)
     top1_counts = pd.Series(top1_nodes).value_counts() if top1_nodes else pd.Series(dtype=int)
     family_top1_counts = pd.Series(node56_family_top1_nodes).value_counts() if node56_family_top1_nodes else pd.Series(dtype=int)
     return {
         "model": model,
+        **solver_metadata,
         "mean_graph_localisation_error": float(np.nanmean(sample_errors)),
         "median_graph_localisation_error": float(np.nanmedian(sample_errors)),
         "top1_any_hit_rate": float(np.mean(top1_hits)) if top1_hits else 0.0,
@@ -421,6 +430,12 @@ def model_localisation_metrics(
         "mean_residual_norm": float(np.mean(np.linalg.norm(residuals, axis=1))),
         "median_residual_norm": float(np.median(np.linalg.norm(residuals, axis=1))),
         "mean_prediction_sparsity": float(np.mean(np.sum(np.abs(pred) > 1e-8, axis=1))),
+        "ambiguity_top1": float(ambiguity["ambiguity_top1"]),
+        "ambiguity_top3": float(ambiguity["ambiguity_top3"]),
+        "ambiguity_top5": float(ambiguity["ambiguity_top5"]),
+        "best_signature_corr": float(ambiguity["mean_best_signature_corr"]),
+        "true_ambiguity_family_size": float(ambiguity["mean_true_ambiguity_family_size"]),
+        "predicted_same_ambiguity_family": float(ambiguity["ambiguity_top1"]),
         "nearest_sensor_distance_error_pearson": safe_corr(sample_nearest_sensor, sample_errors, "pearson"),
         "nearest_sensor_distance_error_spearman": safe_corr(event_sensor_hops, event_errors, "spearman"),
         "node56_top1_count": int(node56_top1_count),
@@ -738,6 +753,9 @@ def run_sensor(
         "mean_abs_column_correlation",
         "node56_family_max_abs_corr",
         "node56_family_mean_abs_corr",
+        "alpha",
+        "post_hoc_clipping",
+        "true_nonnegative_constraint",
         "mean_graph_localisation_error",
         "median_graph_localisation_error",
         "top1_any_hit_rate",
@@ -746,6 +764,12 @@ def run_sensor(
         "top3_all_hit_rate",
         "mean_residual_norm",
         "mean_prediction_sparsity",
+        "ambiguity_top1",
+        "ambiguity_top3",
+        "ambiguity_top5",
+        "best_signature_corr",
+        "true_ambiguity_family_size",
+        "predicted_same_ambiguity_family",
         "nearest_sensor_distance_error_pearson",
         "nearest_sensor_distance_error_spearman",
         "node56_top1_count",
@@ -764,7 +788,16 @@ def run_sensor(
     ]
     present_agg_cols = [col for col in agg_cols if col in df.columns]
     aggregate = df.groupby(["sensor_count", "placement", "measurement_mode", "model"], as_index=False)[present_agg_cols].mean(numeric_only=True)
-    mode_cols = ["sensor_nodes", "placement_evidence_class", "top1_attractor_node", "node56_family_top1_attractor_node"]
+    mode_cols = [
+        "sensor_nodes",
+        "placement_evidence_class",
+        "solver_name",
+        "objective",
+        "regularisation",
+        "nonnegative_mode",
+        "top1_attractor_node",
+        "node56_family_top1_attractor_node",
+    ]
     for col in mode_cols:
         if col in df.columns:
             modes = (

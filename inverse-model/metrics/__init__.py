@@ -15,6 +15,15 @@ import networkx as nx
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
+from .ambiguity import (
+    ambiguity_families,
+    ambiguity_family_for_node,
+    ambiguity_hit,
+    ambiguity_metrics_for_predictions,
+    ambiguity_metrics_for_sample,
+    sensitivity_column_correlation,
+)
+
 
 class LeakLocalizationMetrics:
     """
@@ -519,6 +528,15 @@ class LeakLocalizationMetrics:
                 geographic_coordinates=geographic_coordinates,
                 node_ids=node_ids,
                 configurable_k=top_k,
+            )
+        )
+        metrics.update(
+            ambiguity_metrics_for_predictions(
+                x_true,
+                x_pred,
+                A,
+                threshold=0.98,
+                node_ids=node_ids,
             )
         )
         

@@ -40,8 +40,10 @@ from research_pipeline.research_analysis import (
     solve_lasso,
     solve_nnls_batch,
     solve_pinv,
+    solve_positive_ridge,
     solve_ridge,
     solve_truncated_svd,
+    solver_metadata_from_name,
     top_correlated_pairs,
     write_json,
 )
@@ -156,6 +158,7 @@ def run_ols(A: np.ndarray, test_csv: Path, metadata: dict, network_raw: dict, gr
     predictions = {
         "ols_pinv_raw": solve_pinv(A, y),
         "ols_nnls": solve_nnls_batch(A, y),
+        f"positive_ridge_alpha_{ridge_alpha:g}": solve_positive_ridge(A, y, ridge_alpha),
         f"ridge_alpha_{ridge_alpha:g}": solve_ridge(A, y, ridge_alpha, non_negative=True),
     }
     predictions["ols_pinv_clipped"] = np.clip(predictions["ols_pinv_raw"], 0.0, None)
@@ -167,8 +170,9 @@ def run_ols(A: np.ndarray, test_csv: Path, metadata: dict, network_raw: dict, gr
     rows = []
     node_rows = []
     for name, pred in predictions.items():
-        rows.append({"model": name, **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5), **context)})
-        node_rows.extend(prediction_rows(name, x_true, pred, top_ks=(1, 3, 5), **context))
+        alpha = ridge_alpha if "ridge" in name else None
+        rows.append({"model": name, **solver_metadata_from_name(name, alpha), **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5), **context)})
+        node_rows.extend(prediction_rows(name, x_true, pred, A=A, top_ks=(1, 3, 5), **context))
     pd.DataFrame(rows).sort_values(
         ["mean_graph_distance", "mean_geographic_error_m", "within_2_hop_accuracy", "top_5_accuracy", "residual_norm"],
         ascending=[True, True, False, False, True],
@@ -218,7 +222,7 @@ def run_lambda(A: np.ndarray, train_csv: Path, test_csv: Path, metadata: dict, n
             predictions[model][float(lam)] = pred
             metrics = prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)
             norm = float(np.mean(np.linalg.norm(pred, axis=1))) if model == "ridge" else float(np.mean(np.sum(np.abs(pred), axis=1)))
-            rows.append({"model": model, "lambda": float(lam), "solution_norm": norm, **metrics})
+            rows.append({"model": model, "lambda": float(lam), "solution_norm": norm, **solver_metadata_from_name(model, float(lam)), **metrics})
     df = pd.DataFrame(rows)
     df.to_csv(out / "lambda_sweep_summary.csv", index=False)
 
@@ -387,11 +391,12 @@ def run_refinement(A: np.ndarray, test_csv: Path, metadata: dict, network_raw: d
     rows = []
     trials_all = []
     for name, pred in base.items():
-        rows.append({"model": name, "k": 0, "leak_count": 0, **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5), **context)})
+        alpha = ridge_alpha if "ridge" in name else lasso_alpha
+        rows.append({"model": name, "k": 0, "leak_count": 0, **solver_metadata_from_name(name, alpha), **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5), **context)})
         for k in (3, 5, 10):
             for leak_count in (1, 2):
                 refined, trials = refine_candidates(A, y, pred, k=k, leak_count=leak_count, non_negative=True, source_model=name)
-                rows.append({"model": f"refined_{name}", "k": k, "leak_count": leak_count, **prediction_metrics(x_true, refined, A, y, top_ks=(1, 3, 5), **context)})
+                rows.append({"model": f"refined_{name}", "k": k, "leak_count": leak_count, **solver_metadata_from_name(f"refined_{name}", alpha), **prediction_metrics(x_true, refined, A, y, top_ks=(1, 3, 5), **context)})
                 trials_all.extend(candidate_trials_to_rows(trials))
     summary = pd.DataFrame(rows)
     summary.to_csv(out / "refinement_gain_summary.csv", index=False)
@@ -557,9 +562,12 @@ def run_demand(network: Path, scenario: Path, network_raw: dict, graph: nx.Graph
                     pred = solve_ridge(A, y_test, ridge_alpha, True)
                 elif model == "lasso":
                     pred = solve_lasso(A, y_test, lasso_alpha, True)
+                elif model in {"positive_ridge", "ridge_positive"}:
+                    pred = solve_positive_ridge(A, y_test, ridge_alpha)
                 else:
                     raise ValueError(f"Unsupported demand uncertainty model: {model}")
-                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "demand_converged": 1, "failure_reason": "", "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)})
+                alpha = ridge_alpha if "ridge" in model else lasso_alpha
+                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "demand_converged": 1, "failure_reason": "", "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **solver_metadata_from_name(model, alpha), **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)})
     df = pd.DataFrame(rows)
     df.to_csv(out / "demand_uncertainty_summary.csv", index=False)
     agg = df.groupby(["uncertainty_level", "model"], as_index=False).mean(numeric_only=True)

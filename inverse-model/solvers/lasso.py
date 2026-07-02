@@ -260,6 +260,14 @@ class LassoSolver(InverseSolver):
         self.max_iter_selected = self.max_iter
 
         self.fit_info = {
+            "solver_name": self.name,
+            "objective": "lasso",
+            "regularisation": "l1",
+            "alpha": self.lambda_,
+            "lambda": self.lambda_,
+            "nonnegative_mode": "posthoc_clip" if self.non_negative else "none",
+            "post_hoc_clipping": bool(self.non_negative),
+            "true_nonnegative_constraint": False,
             "lambda_selected": self.lambda_,
             "cv_folds": self.cv_folds,
             "lambda_range": self.lambda_range,
@@ -328,6 +336,25 @@ class LassoSolver(InverseSolver):
             return x_solutions[0]
         else:
             return x_solutions
+
+    def solve_with_diagnostics(self, A: np.ndarray, y: np.ndarray):
+        """Return LASSO predictions with additive solver metadata."""
+        x_hat = self.solve(A, y)
+        return x_hat, self.solution_diagnostics(
+            A,
+            y,
+            x_hat,
+            solver_name=self.name,
+            objective="lasso",
+            regularisation="l1",
+            alpha=float(self.lambda_) if self.lambda_ is not None else None,
+            lambda_value=float(self.lambda_) if self.lambda_ is not None else None,
+            nonnegative_mode="posthoc_clip" if self.non_negative else "none",
+            extra={
+                "normalize_columns": bool(self.normalize_columns),
+                "max_iter": int(self.max_iter),
+            },
+        )
     
     def solve_with_lambda(self, A: np.ndarray, y: np.ndarray, lambda_: float) -> np.ndarray:
         """

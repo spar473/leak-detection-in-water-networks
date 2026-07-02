@@ -9,6 +9,8 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import Lasso
 import warnings
 
+from research_pipeline.research_analysis import solver_metadata_from_name
+
 
 @dataclass
 class SolverResult:
@@ -19,6 +21,18 @@ class SolverResult:
     residual_norm: float
     sparsity: int
     lambda_value: float | None
+    solver_name: str | None = None
+    objective: str | None = None
+    regularisation: str | None = None
+    alpha: float | None = None
+    nonnegative_mode: str | None = None
+    solution_norm_l1: float | None = None
+    solution_norm_l2: float | None = None
+    nonzero_count: int | None = None
+    active_count: int | None = None
+    convergence_status: str | None = None
+    true_nonnegative_constraint: bool | None = None
+    post_hoc_clipping: bool | None = None
 
 
 def solve_ols(A: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -60,12 +74,26 @@ def solve_all_methods(
     results: dict[str, SolverResult] = {}
     for method, (x_hat, lam) in raw.items():
         residual = A @ x_hat - y
+        metadata = solver_metadata_from_name(method, lam)
+        nonzero_count = int(np.sum(np.abs(x_hat) > 1e-8))
         results[method] = SolverResult(
             method=method,
             x_hat=x_hat,
             residual_norm=float(np.linalg.norm(residual)),
-            sparsity=int(np.sum(np.abs(x_hat) > 1e-8)),
+            sparsity=nonzero_count,
             lambda_value=lam,
+            solver_name=str(metadata["solver_name"]),
+            objective=str(metadata["objective"]),
+            regularisation=str(metadata["regularisation"]),
+            alpha=float(lam) if lam is not None else None,
+            nonnegative_mode=str(metadata["nonnegative_mode"]),
+            solution_norm_l1=float(np.linalg.norm(x_hat, ord=1)),
+            solution_norm_l2=float(np.linalg.norm(x_hat, ord=2)),
+            nonzero_count=nonzero_count,
+            active_count=nonzero_count if metadata["nonnegative_mode"] == "true_constraint" else None,
+            convergence_status="converged",
+            true_nonnegative_constraint=bool(metadata["true_nonnegative_constraint"]),
+            post_hoc_clipping=bool(metadata["post_hoc_clipping"]),
         )
     return results
 
@@ -83,4 +111,3 @@ def ridge_l_curve(A: np.ndarray, y: np.ndarray, lambdas: np.ndarray) -> list[dic
             }
         )
     return rows
-
