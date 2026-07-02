@@ -22,6 +22,24 @@ Run tests:
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
+Print the dependency-ordered baseline command map without running the expensive
+or overwrite-prone jobs:
+
+```bash
+python scripts/reproduce_current_baseline.py
+```
+
+## Documentation Map
+
+Use these final-report-oriented docs before interpreting current results:
+
+- `docs/METHOD.md`: modelling method, sensitivity matrix, inverse formulation, and solver summary.
+- `docs/EXPERIMENT_DESIGN.md`: datasets, scenario types, measurement modes, evidence classes, metrics, and fairness rules.
+- `docs/RESULTS_SUMMARY.md`: cautious headline findings with pointers to result CSVs.
+- `docs/RESULT_SCHEMAS.md`: expected CSV/JSON schemas for important outputs.
+- `docs/LIMITATIONS.md`: explicit modelling, validation, metric, and packaging limitations.
+- `docs/SUPERVISOR_MEETING_READOUT.md`: concise supervisor-facing readout.
+
 ## Baseline Dataset Generation
 
 Generate a map-backed Titahi Bay / Gloaming Hill network:
@@ -109,6 +127,11 @@ python scripts/create_inverse_diagnostics_presentation_plots.py
 7. Generate visual summaries.
 8. Update documentation.
 
+The script `scripts/reproduce_current_baseline.py` keeps this same order in an
+executable command map. It is dry-run by default and refuses to run commands
+that write under `data/current/` or `results/current/` unless a single step is
+explicitly selected with `--run-step` and `--allow-current-overwrite`.
+
 ## Common Mistakes To Avoid
 
 - Comparing clean rows to noisy rows.
@@ -118,3 +141,7 @@ python scripts/create_inverse_diagnostics_presentation_plots.py
 - Overwriting current results.
 - Hiding evidence_class or measurement_mode labels when summarising benchmark rows.
 - Including source/reference node 0 in generated sensor placements or leak candidates.
+
+## Future Packaging Cleanup
+
+The current repo keeps historical folders such as `forward-model-refined/` and `inverse-model/` for backwards-compatible script paths. A future cleanup should move toward a canonical importable package only after the final-report baseline is frozen, with compatibility wrappers and no result-folder renames.
