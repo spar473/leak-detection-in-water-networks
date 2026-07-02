@@ -132,7 +132,11 @@ def choose_sensor_nodes(network: NetworkData, sensor_count: int, seed: int) -> l
 
 def compute_or_load_full_sensitivity(network_path: str | Path, cache_dir: Path, epsilon: float = 1e-4) -> np.ndarray:
     """Compute the all-node sensitivity matrix once and cache it by network file hash."""
-    from core.sensitivity import SensitivityAnalyzer
+    from core.sensitivity import (
+        SensitivityAnalyzer,
+        build_sensitivity_cache_metadata,
+        validate_sensitivity_cache_metadata,
+    )
     from core.solver import HydraulicSolver
     from utils.loaders import load_network_from_json
 
@@ -141,19 +145,61 @@ def compute_or_load_full_sensitivity(network_path: str | Path, cache_dir: Path, 
     digest = hashlib.sha1(network_path.read_bytes()).hexdigest()[:12]
     epsilon_label = f"{float(epsilon):.0e}".replace("+", "")
     cache_file = cache_dir / f"sensitivity_all_nodes_{network_path.stem}_{digest}_eps{epsilon_label}.npy"
-    if cache_file.exists():
-        return np.load(cache_file)
-
+    metadata_file = cache_file.with_name(cache_file.stem + ".metadata.json")
     water_network = load_network_from_json(str(network_path))
+    sensor_nodes = list(range(water_network.num_nodes))
+
+    if cache_file.exists():
+        A_all = np.load(cache_file)
+        if metadata_file.exists():
+            metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
+            valid, _ = validate_sensitivity_cache_metadata(
+                metadata,
+                expected_network_path=network_path,
+                expected_sensor_nodes=sensor_nodes,
+                expected_epsilon=epsilon,
+                expected_demands=water_network.demands,
+                expected_source_node=0,
+                expected_num_nodes=water_network.num_nodes,
+                expected_num_sensors=water_network.num_nodes,
+                expected_matrix_shape=A_all.shape,
+            )
+            if valid:
+                return A_all
+        elif A_all.shape == (water_network.num_nodes, water_network.num_nodes):
+            metadata = build_sensitivity_cache_metadata(
+                network_path=network_path,
+                sensor_nodes=sensor_nodes,
+                epsilon=epsilon,
+                demands=water_network.demands,
+                source_node=0,
+                num_nodes=water_network.num_nodes,
+                num_sensors=water_network.num_nodes,
+                matrix_shape=A_all.shape,
+            )
+            metadata_file.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+            return A_all
+
     solver = HydraulicSolver(water_network, tolerance=1e-3, relax=0.4)
     baseline = solver.solve(water_network.demands, leaks=None)
     if not baseline.get("converged", False):
         raise RuntimeError("Hydraulic baseline did not converge; sensitivity matrix cannot be computed.")
 
     analyzer = SensitivityAnalyzer(solver, epsilon=epsilon)
-    result = analyzer.compute_A(water_network.demands, sensor_nodes=list(range(water_network.num_nodes)))
+    result = analyzer.compute_A(water_network.demands, sensor_nodes=sensor_nodes)
     A_all = np.asarray(result["A"], dtype=float)
     np.save(cache_file, A_all)
+    metadata = build_sensitivity_cache_metadata(
+        network_path=network_path,
+        sensor_nodes=sensor_nodes,
+        epsilon=epsilon,
+        demands=water_network.demands,
+        source_node=0,
+        num_nodes=water_network.num_nodes,
+        num_sensors=water_network.num_nodes,
+        matrix_shape=A_all.shape,
+    )
+    metadata_file.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     return A_all
 
 

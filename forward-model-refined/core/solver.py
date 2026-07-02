@@ -54,10 +54,27 @@ class HydraulicSolver:
 
         Returns a dict with the same keys the rest of the project expects.
         """
-        leak_vector = leaks if leaks is not None else np.zeros(self.num_nodes)
+        base_demands = np.asarray(
+            self.network.demands if demands is None else demands,
+            dtype=float,
+        )
+        if len(base_demands) != self.num_nodes:
+            raise ValueError(
+                f"Demand vector length must match num_nodes ({self.num_nodes}); got {len(base_demands)}"
+            )
+
+        leak_vector = (
+            np.zeros(self.num_nodes, dtype=float)
+            if leaks is None
+            else np.asarray(leaks, dtype=float)
+        )
+        if len(leak_vector) != self.num_nodes:
+            raise ValueError(
+                f"Leak vector length must match num_nodes ({self.num_nodes}); got {len(leak_vector)}"
+            )
         self.network.set_leak_vector(leak_vector)
 
-        d = np.asarray(self.network.get_total_demands(), dtype=float).copy()
+        d = (base_demands + leak_vector).astype(float, copy=True)
         imbalance = float(np.sum(d))
         if abs(imbalance) > 1e-12:
             d[0] -= imbalance
@@ -70,6 +87,7 @@ class HydraulicSolver:
                 "iterations": 0,
                 "residual": 0.0,
                 "residuals": [0.0],
+                "balanced_demands": d.copy(),
             }
 
         def continuity_residual(h_unknown):
@@ -104,6 +122,7 @@ class HydraulicSolver:
             "iterations": int(getattr(result, "nfev", 0)),
             "residual": residual,
             "residuals": [residual],
+            "balanced_demands": d.copy(),
         }
 
     def _flows_from_heads(self, heads):

@@ -39,6 +39,16 @@ def load_demand_timeseries(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def average_demand_profile_m3s(demand_ts: pd.DataFrame, network_demands: np.ndarray, num_nodes: int):
+    """Return mean demand profile in m3/s from demand_timeseries.csv values stored in L/s."""
+    demand_cols = [f"N{i}" for i in range(num_nodes) if f"N{i}" in demand_ts.columns]
+    if demand_cols:
+        avg_profile_lps = np.asarray(demand_ts.loc[:, demand_cols].astype(float).mean(axis=0), dtype=float)
+        if len(avg_profile_lps) == num_nodes:
+            return avg_profile_lps / 1000.0, "demand_timeseries_mean_lps_converted_to_m3s"
+    return np.asarray(network_demands, dtype=float), "network_json_demands_m3s"
+
+
 def resolve_real_folder(path: Path) -> Path:
     """Resolve either a direct run folder or the newest generated run under a root folder."""
     path = Path(path)
@@ -224,16 +234,9 @@ def main():
         out_dir = real_folder / f"scenario_n{num_nodes}_{args.leak_count}leaks"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Use average daily demand profile as nodal demands for scenario generation
-    # demand_timeseries.csv columns are N0..N{n-1}
-    demand_cols = [f"N{i}" for i in range(num_nodes) if f"N{i}" in demand_ts.columns]
-    if demand_cols:
-        avg_profile = np.asarray(demand_ts.loc[:, demand_cols].astype(float).mean(axis=0), dtype=float)
-        # ensure ordering by node index
-        if len(avg_profile) != num_nodes:
-            avg_profile = np.array(network.demands, dtype=float)
-    else:
-        avg_profile = np.array(network.demands, dtype=float)
+    # demand_timeseries.csv columns are N0..N{n-1} and are generated in L/s.
+    # The hydraulic solver and sensitivity matrix use m3/s.
+    avg_profile, demand_source = average_demand_profile_m3s(demand_ts, network.demands, num_nodes)
 
     # Compute sensitivity matrix A for the selected sensor nodes only.
     A_res = analyzer.compute_A(avg_profile, baseline_leaks=None, sensor_nodes=sensor_nodes)
@@ -345,6 +348,8 @@ def main():
         "leak_count": args.leak_count,
         "noise_scale": args.noise_scale,
         "epsilon": args.epsilon,
+        "demand_source": demand_source,
+        "demand_units": "m3/s",
         "train_samples": args.train_samples,
         "test_samples": args.test_samples,
         "seed": args.seed,

@@ -43,6 +43,7 @@ class WaterNetwork:
         
         self.num_nodes = len(self.nodes)
         self.num_edges = len(self.edges)
+        self._node_to_index = {int(node_id): idx for idx, node_id in enumerate(self.nodes)}
         
         # Build incidence matrix B (num_nodes × num_edges)
         # B[i,j] = +1 if pipe j flows out of node i
@@ -57,9 +58,14 @@ class WaterNetwork:
         data = []
         
         for j, (src, tgt) in enumerate(self.edges):
-            # Ensure node IDs are valid indices
-            src_idx = np.where(self.nodes == src)[0][0]
-            tgt_idx = np.where(self.nodes == tgt)[0][0]
+            src = int(src)
+            tgt = int(tgt)
+            if src not in self._node_to_index or tgt not in self._node_to_index:
+                raise ValueError(
+                    f"Edge {j} references unknown node endpoint: {src} -> {tgt}"
+                )
+            src_idx = self._node_to_index[src]
+            tgt_idx = self._node_to_index[tgt]
             
             row.extend([src_idx, tgt_idx])
             col.extend([j, j])
@@ -69,6 +75,116 @@ class WaterNetwork:
             (data, (row, col)),
             shape=(self.num_nodes, self.num_edges)
         )
+
+    def validate(self, source_node=0, require_connected=True):
+        """
+        Validate core hydraulic-network assumptions.
+
+        Args:
+            source_node (int): Fixed source/reference node ID expected by the
+                current solver convention.
+            require_connected (bool): If True, require an undirected connected
+                graph.
+
+        Returns:
+            bool: True when validation succeeds.
+
+        Raises:
+            ValueError: If one or more validation checks fail.
+        """
+        errors = []
+
+        if self.num_nodes <= 0:
+            errors.append("node count must be > 0")
+        if self.num_edges <= 0:
+            errors.append("edge count must be > 0")
+
+        node_ids = {int(node_id) for node_id in self.nodes}
+        if len(node_ids) != self.num_nodes:
+            errors.append("node IDs must be unique")
+
+        if self.edges.ndim != 2 or (self.num_edges > 0 and self.edges.shape[1] != 2):
+            errors.append("edges must have shape (num_edges, 2)")
+        else:
+            for edge_idx, (src, tgt) in enumerate(self.edges):
+                if int(src) not in node_ids or int(tgt) not in node_ids:
+                    errors.append(
+                        f"edge {edge_idx} endpoint must reference existing nodes: {int(src)} -> {int(tgt)}"
+                    )
+
+        if len(self.demands) != self.num_nodes:
+            errors.append(
+                f"demand vector length must match num_nodes ({self.num_nodes}); got {len(self.demands)}"
+            )
+
+        for name, message in (
+            ("length", "all pipe lengths must be > 0"),
+            ("diameter", "all pipe diameters must be > 0"),
+            ("roughness", "all roughness values must be > 0"),
+        ):
+            values = self.params.get(name)
+            if values is None:
+                errors.append(f"missing pipe parameter array: {name}")
+                continue
+            if len(values) != self.num_edges:
+                errors.append(
+                    f"pipe parameter '{name}' length must match num_edges ({self.num_edges}); got {len(values)}"
+                )
+                continue
+            if not np.all(np.isfinite(values)):
+                errors.append(f"pipe parameter '{name}' contains NaN or infinite values")
+            if not np.all(values > 0):
+                errors.append(message)
+
+        core_arrays = {
+            "nodes": self.nodes,
+            "edges": self.edges,
+            "demands": self.demands,
+        }
+        for name, values in core_arrays.items():
+            try:
+                finite = np.all(np.isfinite(np.asarray(values, dtype=float)))
+            except (TypeError, ValueError):
+                finite = False
+            if not finite:
+                errors.append(f"{name} contains NaN or infinite values")
+
+        if source_node is not None and int(source_node) not in node_ids:
+            errors.append(f"source/reference node {int(source_node)} must exist")
+
+        if require_connected and self.num_nodes > 0 and self.edges.ndim == 2:
+            valid_edges = [
+                (int(src), int(tgt))
+                for src, tgt in self.edges
+                if int(src) in node_ids and int(tgt) in node_ids
+            ]
+            if not self._is_connected(node_ids, valid_edges):
+                errors.append("graph must be connected")
+
+        if errors:
+            raise ValueError("WaterNetwork validation failed: " + "; ".join(errors))
+        return True
+
+    @staticmethod
+    def _is_connected(node_ids, edges):
+        """Return True when the undirected graph is connected."""
+        if not node_ids:
+            return False
+        adjacency = {node_id: set() for node_id in node_ids}
+        for src, tgt in edges:
+            adjacency[src].add(tgt)
+            adjacency[tgt].add(src)
+
+        start = next(iter(node_ids))
+        visited = {start}
+        stack = [start]
+        while stack:
+            node = stack.pop()
+            for neighbor in adjacency[node]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    stack.append(neighbor)
+        return len(visited) == len(node_ids)
     
     def set_leak_vector(self, leak_vector):
         """
