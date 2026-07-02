@@ -2,8 +2,8 @@
 
 - **Project**: Physics-based water distribution network simulation and inverse leak localization
 - **Branch audited**: `kevin-test` tracking `origin/kevin-test`
-- **Documentation refreshed**: 2026-07-01
-- **Status**: Research/prototype grade. The core forward model, inverse solvers, map-backed scenario generation, research-analysis scripts, result artifacts, and unit tests are present and usable. The project is not yet production packaged, and the current hydraulic assumptions remain simplified.
+- **Documentation refreshed**: 2026-07-02
+- **Status**: Research/prototype grade. The core forward model, inverse solvers, map-backed scenario generation, inverse-diagnostics workflows, sensor-density benchmark scripts, visual-report scripts, result artifacts, and unit tests are present and usable. The project is not yet production packaged, and the current hydraulic assumptions remain simplified.
 
 ---
 
@@ -47,10 +47,11 @@ Where:
 The current branch includes:
 
 - Map-backed Titahi Bay / Gloaming Hill research network generation from public Wellington Water / Porirua City Council GIS layers, with OSM/road-proxy/offline fallbacks.
-- Current generated datasets under `data/current/` for 45-node/8-sensor, 45-node/12-sensor, and 60-node/12-sensor network variants.
-- Current result artifacts under `results/current/`, including model runs, full experiment outputs, research-analysis suites, plots, HTML maps, CSV summaries, and JSON summaries regenerated with engineering-aware localisation metrics.
-- OLS, Ridge, LASSO, NNLS, truncated-SVD, lambda-sweep, identifiability, topology, refinement, sensor-placement, demand-uncertainty, regional-search, effective-network, and maintenance-priority analyses.
-- A small formal `unittest` suite in `tests/` covering OLS, LASSO L-curve output, decision metrics, and measurement noise.
+- Current baseline datasets under `data/current/` for 45-node/8-sensor, 45-node/12-sensor, and 60-node/12-sensor network variants.
+- A current full scenario grid under `data/current/sensor_density_full_scenario_grid_v1/` with 16 generated node/sensor-count scenarios across 45, 60, 75, 100, and 150 nodes.
+- Current result artifacts under `results/current/`, including model runs, full experiment outputs, research-analysis suites, inverse diagnostics, sensor-placement sweeps, sensor-density grid summaries, engineering metric visual summaries, plots, HTML maps, CSV summaries, and JSON summaries regenerated with engineering-aware localisation metrics.
+- OLS, Ridge, LASSO, NNLS, truncated-SVD, lambda-sweep, identifiability, topology, refinement, sensor-placement, demand-uncertainty, regional-search, effective-network, maintenance-priority, regional-refinement-v2, stabilized sensor-placement, and sensor-density analyses.
+- A formal `unittest` suite in `tests/` covering solver behavior, LASSO L-curve output, decision metrics, engineering localisation metrics, measurement noise, inverse diagnostics, stabilized sensor-placement helpers, benchmark safety checks, full scenario-grid case expansion, NNLS fallback behavior, and regional-refinement helper logic.
 
 The project should be interpreted as a research system, not an operational utility model. Public GIS geometry is used for realistic context, but sensors and leaks are synthetic/hypothetical, and field verification would be required for real-world asset decisions.
 
@@ -80,10 +81,23 @@ Important note: older documentation referred to root-level scripts such as `run_
 | `data/real_life_like/generate_scenario_from_real.py` | Builds train/test scenario CSVs and sensor sensitivity matrices from a generated real-life-like network folder. |
 | `scripts/run_full_experiment.py` | Main full research pipeline: OLS/Ridge/LASSO comparison, diagnostics, effective-network refinement, regional search, node importance, maintenance recommendations, plots, HTML maps, summaries. |
 | `scripts/run_research_analysis_suite.py` | Scenario-file analysis suite for identifiability, OLS variants, lambda sweeps, topology, refinement, error maps, sensor sweeps, and demand uncertainty. |
+| `scripts/run_inverse_diagnostics.py` | Wrapper for current-dataset OLS-instability, topology/localisation, and effective-network inverse diagnostics. |
+| `scripts/analyze_ols_instability.py` | Standalone OLS/null-space/low-residual bad-localisation diagnostic workflow. |
+| `scripts/analyze_topology_vs_error.py` | Standalone topology/localisation error analysis entry point. |
+| `scripts/analyze_effective_network.py` | Standalone effective-network regional inverse analysis entry point. |
+| `scripts/analyze_regional_refinement_v2.py` | Regional-refinement-v2 evaluation with direct-vs-regional baselines and node-56-family diagnostics. |
 | `scripts/evaluate_generated_scenarios.py` | Legacy wrapper around `scripts/research_pipeline/legacy_scenario_evaluator.py`. |
+| `scripts/benchmarks/run_sensor_density_full_scenario_grid.py` | Generates and analyzes one full network/scenario per node/sensor-count pair for the current grid benchmark. |
+| `scripts/benchmarks/create_sensor_density_full_scenario_grid_visuals.py` | Builds scenario-grid visual summary artifacts from sensor-placement strategy tables. |
+| `scripts/benchmarks/run_expanded_sensor_density_benchmark.py` | Earlier expanded sensor-density benchmark runner; latest main outputs are archived rather than current. |
+| `scripts/visual_reports/create_engineering_metric_visual_summary.py` | Presentation-oriented visual summary over the three current full-experiment result folders. |
+| `scripts/visual_reports/create_sensor_density_engineering_metric_visuals.py` | Engineering-metric visual treatment for the full scenario grid. |
+| `scripts/create_inverse_diagnostics_presentation_plots.py` | Presentation-oriented inverse-diagnostics plot bundle generator. |
 | `misc/run_leak_detection_batch.py` | Legacy end-to-end batch inverse workflow. |
 | `inverse-model/experiments/exp_accuracy_sweep.py` | Decision-aware robustness sweep over sensors, noise, leak rates, and leak counts. |
 | `inverse-model/experiments/full_experiment.py` | Programmatic full-experiment helper using `ExperimentConfig`. |
+
+Working-tree note at refresh time: `results/current/sensor_density_meeting_readout_20260702/` exists as an untracked local artifact with meeting figures, a notebook, and CSV readouts. It is useful local presentation material but is not treated here as a committed benchmark baseline.
 
 ### 2.3 Dependencies
 
@@ -280,8 +294,15 @@ Inverse-model layer
 Research orchestration layer
   scripts/run_full_experiment.py
   scripts/run_research_analysis_suite.py
+  scripts/run_inverse_diagnostics.py
+  scripts/analyze_ols_instability.py
+  scripts/analyze_topology_vs_error.py
+  scripts/analyze_effective_network.py
+  scripts/analyze_regional_refinement_v2.py
   scripts/evaluate_generated_scenarios.py
   scripts/research_pipeline/*.py
+  scripts/benchmarks/*.py
+  scripts/visual_reports/*.py
   inverse-model/experiments/*.py
   misc/run_leak_detection_batch.py
 ```
@@ -306,6 +327,7 @@ Current branch datasets live under `data/current/`:
 | `data/current/titahi_bay_gloaming_hill_n45_sensors8` | 45 nodes, 61 pipes | 8 | `scenario_2leaks` |
 | `data/current/titahi_bay_gloaming_hill_n45_sensors12` | 45 nodes, 61 pipes | 12 | `scenario_2leaks` |
 | `data/current/titahi_bay_gloaming_hill_n60_sensors12` | 60 nodes, 81 pipes | 12 | `scenario_2leaks` |
+| `data/current/sensor_density_full_scenario_grid_v1/*` | 45, 60, 75, 100, and 150 node generated networks | 6-36 depending on scenario | one `scenario_2leaks` per node/sensor-count pair |
 
 Each network folder contains:
 
@@ -334,6 +356,18 @@ Each `scenario_2leaks/` folder contains:
 - `sensitivity_A.npy`
 - `sensitivity_A.csv`
 - `metadata.json`
+
+The full scenario grid contains these 16 generated datasets:
+
+| Node count | Sensor-count scenarios |
+|---:|---|
+| 45 | 6, 8, 12, 15 |
+| 60 | 8, 12, 16 |
+| 75 | 10, 15, 20 |
+| 100 | 12, 20, 25 |
+| 150 | 18, 30, 36 |
+
+The first four node families use seed `20260606`. The 150-node family uses seed `20260609` in the full-scenario grid because earlier 150-node seed attempts did not meet hydraulic convergence across every sensor-count scenario.
 
 ### 6.2 Map-Backed Network Metadata
 
@@ -552,6 +586,153 @@ Interpretation:
 - Top-1 remains low, but Ridge often achieves strong within-2-hop performance in the scenario-file lambda sweeps, especially with 12 sensors.
 - Top-k, within-hop, graph/geographic distance, and maintenance-priority analyses are more informative than only single-node Top-1 accuracy for this branch state.
 
+### 6.9 Current Engineering Metric Visual Summary
+
+`results/current/engineering_metric_visual_summary/` is a presentation-oriented layer over the regenerated full-experiment tables for the three current baseline datasets.
+
+Primary files:
+
+- `visual_summary_report.md`
+- `engineering_metric_bundle.csv`
+- `engineering_metric_per_case.csv`
+- `headline_engineering_scorecard.png`
+- `best_method_ranking_triptych.png`
+- `localisation_tradeoff_scatter.png`
+- `success_curves_by_dataset.png`
+- `residual_vs_graph_error_warning.png`
+- `best_method_table.png`
+
+Best method by the current engineering ranking:
+
+| Dataset | Best method | Mean graph distance | Mean geographic error | Within 2-hop | Top-5 exact |
+|---|---|---:|---:|---:|---:|
+| `n45_sensors8` | Ridge | `2.975` | `444.8 m` | `0.650` | `0.375` |
+| `n45_sensors12` | LASSO | `2.575` | `418.9 m` | `0.575` | `0.225` |
+| `n60_sensors12` | Ridge | `4.175` | `415.5 m` | `0.525` | `0.300` |
+
+Interpretation caveat: `n45_sensors12` selects LASSO by mean graph distance first, but Ridge has better geographic error, within-2-hop success, and Top-5 exact success. Treat this as a tradeoff, not a decisive model victory.
+
+### 6.10 Stabilized Sensor-Placement Summary
+
+`results/current/stabilized_sensor_placement_visual_summary/` summarizes the stabilized sensor-placement sweep after the fixed source/reference node exclusion was enforced.
+
+Primary files:
+
+- `visual_summary_report.md`
+- `visual_metric_bundle.csv`
+- `deployable_diagnostic_scorecard.csv`
+- `historical_vs_stabilized_node0_audit.csv`
+- `n60_clean_nnls_selected_rows.csv`
+- `node0_audit_historical_vs_stabilized.png`
+- `n60_clean_nnls_placement_comparison.png`
+- `cross_dataset_clean_nnls_graph_error_heatmap.png`
+- `current_clean_vs_scenario_noisy_gap.png`
+- `n60_residual_vs_graph_error_all_models.png`
+- `n60_node56_family_correlation_vs_error.png`
+- `n60_key_rows_topk_scorecard.png`
+
+Headline stabilized findings:
+
+- Stabilized raw rows containing node `0`: `0`.
+- Historical rows containing node `0`: `65` for `n60_sensors12`, `45` for `n45_sensors8`, and `70` for `n45_sensors12`.
+- `n60_sensors12` current clean NNLS: mean graph error `1.84`, Top-3 any-hit `0.48`.
+- `n60_sensors12` best deployable clean NNLS: `degree`, mean graph error `1.72`, Top-3 any-hit `0.52`.
+- `n60_sensors12` best diagnostic/oracle clean NNLS: `ambiguity_family_cover`, mean graph error `0.26`, Top-3 any-hit `1.00`.
+- `n60_sensors12` current scenario-noisy NNLS: mean graph error `5.08`, Top-3 any-hit `0.08`.
+
+Evidence-class rule:
+
+- `current_reference`: existing/current sensor layout rows.
+- `deployable_generated`: generated strategies such as `degree`, `spread`, `random`, `greedy_condition`, and `greedy_rank`.
+- `diagnostic_ambiguity_targeted`: ambiguity-specific probes such as `ambiguity_node56`.
+- `diagnostic_oracle`: oracle-style probes such as `ambiguity_family_cover`.
+
+Diagnostic/oracle rows are useful for understanding identifiability ceilings, but they are not deployable placement evidence.
+
+### 6.11 Full Scenario Grid Summary
+
+The current full scenario grid is the most complete sensor-density benchmark in the active workspace:
+
+- Data root: `data/current/sensor_density_full_scenario_grid_v1/`
+- Result root: `results/current/sensor_density_full_scenario_grid_v1/`
+- Manifest: `results/current/sensor_density_full_scenario_grid_v1/scenario_grid_manifest.csv`
+- Visual summary: `results/current/sensor_density_full_scenario_grid_v1_visual_summary/visual_summary_report.md`
+- Engineering visual summary: `results/current/sensor_density_full_scenario_grid_v1_engineering_metric_visual_summary/visual_summary_report.md`
+
+Grid scope:
+
+- Scenario datasets completed: `16`.
+- Node counts: `45, 60, 75, 100, 150`.
+- Sensor counts: `6, 8, 10, 12, 15, 16, 18, 20, 25, 30, 36`.
+- Raw placement rows containing node `0`: `0`.
+- Each node/sensor-count pair has its own generated network, current/reference sensor set, scenario files, and sensor-placement analysis outputs.
+
+Current/reference NNLS headline rows:
+
+| Scenario | Current clean mean graph error | Current scenario-noisy mean graph error | Current scenario-noisy Top-3 any-hit |
+|---|---:|---:|---:|
+| `n45_sensors12` | `0.00` | `1.64` | `0.80` |
+| `n60_sensors12` | `1.66` | `5.06` | `0.08` |
+| `n75_sensors15` | `0.40` | `1.58` | `0.44` |
+| `n100_sensors20` | `2.26` | `3.08` | `0.32` |
+| `n150_sensors18` | `3.98` | `8.96` | `0.08` |
+
+Full-grid deployment-oriented conclusions:
+
+- Hardest current/reference scenario-noisy NNLS row: `n150_sensors18`, mean graph error `8.96`, Top-3 any-hit `0.08`.
+- Best deployable clean NNLS reaches mean graph error `0.00` and Top-3 any-hit `1.00` in four scenarios: `n45_sensors12`, `n45_sensors15`, `n75_sensors15`, and `n75_sensors20`.
+- Best deployable clean NNLS row in the original visual summary: `n45_sensors12` with `spread`, mean graph error `0.00`, Top-3 any-hit `1.00`.
+- Largest current scenario-noisy NNLS error: `n150_sensors18`.
+- Diagnostic/oracle rows are included in tables but excluded from deployable evidence claims.
+- Residual norm is retained as a fit diagnostic only.
+
+Deployable strategy family aggregate from the meeting readout artifact:
+
+| Placement | Evidence class | Rows | Mean graph error | Mean Top-3 any-hit | Mean Top-3 all-hit |
+|---|---|---:|---:|---:|---:|
+| `current` | `current_reference` | 16 | `1.46` | `0.6475` | `0.4375` |
+| `degree` | `deployable_generated` | 16 | `1.27125` | `0.7675` | `0.5075` |
+| `random` | `deployable_generated` | 16 | `1.96105` | `0.5962` | `0.32795` |
+| `spread` | `deployable_generated` | 16 | `2.04625` | `0.575` | `0.33` |
+| `greedy_condition` | `deployable_generated` | 16 | `3.33375` | `0.415` | `0.175` |
+| `greedy_rank` | `deployable_generated` | 16 | `3.33375` | `0.415` | `0.175` |
+
+The aggregate favours `degree` on average in this readout, but the scenario-specific tables still show that placement benefit is not universal. Clean alternative-placement rows should not be directly compared with scenario-noisy current rows without preserving the measurement-mode label.
+
+### 6.12 Presentation and Meeting Artifacts
+
+`results/current/inverse_diagnostics_presentation/` contains presentation plots generated from inverse-diagnostics outputs:
+
+- `plot_index.md`
+- `task1_observability_rank_vs_unknowns.png`
+- `task1_low_residual_vs_localisation.png`
+- `task2_sensor_distance_vs_error_clean.png`
+- `task2_common_confusions_clean.png`
+- `task3_direct_vs_regional_clean.png`
+- `task3_accuracy_search_space_tradeoff.png`
+
+At refresh time, `results/current/sensor_density_meeting_readout_20260702/` is present but untracked by git. It contains a meeting notebook, figure guide, nine meeting figures, and CSV readouts derived from the full scenario grid. Treat it as local presentation material unless it is intentionally added to version control.
+
+### 6.13 Archived Expanded Sensor-Density Benchmark
+
+The earlier expanded sensor-density benchmark main run has been archived:
+
+- Data archive: `data/archive/expanded_sensor_density_benchmark_main_v1/`
+- Result archive: `results/archive/expanded_sensor_density_benchmark_main_v1/`
+- Visual archive: `results/archive/expanded_sensor_density_benchmark_main_v1_visual_summary/`
+
+Archived main-run headline clean NNLS rows:
+
+| Dataset | Current mean error / Top-3 | Best deployable mean error / Top-3 | Best diagnostic/oracle mean error / Top-3 |
+|---|---:|---:|---:|
+| `n45_sensors12` | `0.02 / 1.00` | `degree` s=12: `0.00 / 1.00` | `ambiguity_family_cover` s=15: `0.00 / 1.00` |
+| `n60_sensors12` | `1.84 / 0.48` | `degree` s=16: `1.40 / 0.64` | `ambiguity_family_cover` s=12: `0.26 / 1.00` |
+| `n75_sensors15` | `0.68 / 0.96` | `degree` s=20: `0.24 / 1.00` | `ambiguity_family_cover` s=20: `0.16 / 0.96` |
+| `n100_sensors20` | `1.92 / 0.32` | `random` s=25: `1.48 / 0.56` | `ambiguity_node56` s=25: `0.68 / 0.96` |
+| `n150_sensors30` | `1.72 / 0.76` | `spread` s=36: `0.92 / 0.92` | `ambiguity_family_cover` s=36: `0.88 / 0.84` |
+
+The archived run remains useful historical evidence, but the active current benchmark is `sensor_density_full_scenario_grid_v1`.
+
 ---
 
 ## 7. Core Modules
@@ -759,6 +940,58 @@ Interpretation:
 
 - Shared scenario-file analysis helpers for singular diagnostics, OLS variants, Ridge/LASSO/NNLS/TSVD solving, prediction metrics, and graph loading.
 
+`scripts/research_pipeline/sensor_placement.py`:
+
+- Placement candidate filtering with fixed source/reference node `0` excluded.
+- Strategy labelling via `placement_evidence_class(...)`.
+- Generated placement strategies: random, degree, greedy condition, greedy rank, spread, ambiguity-node targeting, and ambiguity-family cover.
+- Solver wrappers for NNLS, Ridge, clipped/raw pseudoinverse OLS, and truncated SVD in the sensor-placement sweep.
+- Per-placement metrics including graph localisation error, Top-k any/all hit rates, residual norm, prediction sparsity, nearest-sensor distances, and node-56-family ambiguity metrics.
+
+`scripts/research_pipeline/ols_instability_analysis.py`:
+
+- OLS/null-space diagnostics, singular-value tables, low-residual bad-localisation examples, and per-sample failure metrics.
+
+`scripts/research_pipeline/topology_localisation_analysis.py`:
+
+- Joins graph-topology metrics with localisation error and common confusion patterns.
+
+`scripts/research_pipeline/effective_network_deep_analysis.py`:
+
+- Region-level sensitivity construction, grouped inverse solving, direct-vs-regional comparisons, search-space reduction, and region assignment outputs.
+
+### 7.8 Benchmark and Visual-Report Modules
+
+`scripts/benchmarks/run_sensor_density_full_scenario_grid.py`:
+
+- Defines the full scenario grid plans for 45, 60, 75, 100, 150, 200, 300, and 770 nodes.
+- Current main phase covers 45, 60, 75, 100, and 150 nodes.
+- Builds network generation, scenario generation, and sensor-placement analysis commands for each node/sensor-count pair.
+- Writes a scenario-grid manifest with actual network seed and stage status.
+
+`scripts/benchmarks/create_sensor_density_full_scenario_grid_visuals.py`:
+
+- Loads `sensor_placement_strategy_summary.csv` and `sensor_sweep_summary.csv` from every grid scenario.
+- Builds scorecards separating current, deployable, and diagnostic/oracle rows.
+- Writes grid heatmaps, residual-vs-error diagnostics, node-0 audit, and CSV bundles.
+
+`scripts/benchmarks/run_expanded_sensor_density_benchmark.py` and `scripts/benchmarks/create_expanded_sensor_density_visuals.py`:
+
+- Earlier expanded benchmark workflow now represented by archived outputs.
+- Still useful for reproducing the archived `expanded_sensor_density_benchmark_main_v1` evidence.
+
+`scripts/visual_reports/create_engineering_metric_visual_summary.py`:
+
+- Loads the three current full-experiment folders and writes full-experiment engineering scorecards and ranking visuals.
+
+`scripts/visual_reports/create_sensor_density_engineering_metric_visuals.py`:
+
+- Applies the engineering-metric visual style to the full scenario grid.
+
+`scripts/create_inverse_diagnostics_presentation_plots.py`:
+
+- Builds simplified presentation plots from inverse-diagnostics outputs.
+
 ---
 
 ## 8. Algorithms and Workflows
@@ -857,8 +1090,58 @@ Input: solver, demand vector, optional baseline leaks, sensor nodes, epsilon
 - `topology`: graph centrality and observability/error overlays.
 - `refinement`: Ridge/LASSO candidate-set residual refinement for `k in {3,5,10}` and leak counts `{1,2}`.
 - `maps`: confusion heatmap, node error frequency, top-k success map, example true-vs-predicted map.
-- `sensor`: random, degree, greedy-condition, and greedy-rank placement comparisons.
+- `sensor`: current/reference, random, degree, greedy-condition, greedy-rank, spread, ambiguity-node, and ambiguity-family-cover placement comparisons, with evidence-class labels and fixed-source node exclusion.
 - `demand`: recomputes sensitivity under demand perturbation levels and compares model robustness. Non-converged hydraulic perturbations are retained as `demand_converged = 0` rows rather than aborting the suite.
+
+### 8.7 Inverse Diagnostics Wrapper
+
+`scripts/run_inverse_diagnostics.py` coordinates three current-dataset diagnostic stages:
+
+```text
+1. OLS instability:
+   - matrix rank/nullity
+   - singular-value decay
+   - low-residual poor-localisation examples
+   - raw/clipped OLS, TSVD, Ridge, and LASSO comparisons
+2. Topology/localisation:
+   - node topology metrics
+   - nearest-sensor distance
+   - repeated confusion patterns
+   - topology/error correlations
+3. Effective-network:
+   - region assignments
+   - reduced sensitivity matrices
+   - direct-vs-regional inverse comparisons
+   - search-space reduction metrics
+```
+
+The wrapper writes per-dataset outputs under `results/current/<dataset>/inverse_diagnostics/` and a cross-dataset summary at `results/current/inverse_diagnostics_summary.md`.
+
+### 8.8 Sensor-Density Full Scenario Grid
+
+`scripts/benchmarks/run_sensor_density_full_scenario_grid.py` creates one complete generated network and scenario per node/sensor-count pair:
+
+```text
+1. Select grid cases from the phase plan.
+2. Generate a map-backed network from the local GIS snapshot.
+3. Generate `scenario_2leaks` with network-defined sensors.
+4. Run the scenario analysis suite's `sensor` stage.
+5. Keep generated placements free of node 0.
+6. Label rows by evidence class: current, deployable, diagnostic-targeted, or diagnostic-oracle.
+7. Write per-scenario sensor placement tables and a grid manifest.
+8. Build visual summaries from the resulting strategy tables.
+```
+
+The current main grid covers 16 cases from `n45_sensors6` through `n150_sensors36`. It is better evidence for sensor-density trends than the earlier expanded benchmark because each sensor count has its own generated scenario rather than reusing a single reference scenario for multiple sensor counts.
+
+### 8.9 Visual Summary Generation
+
+Visual-report scripts do not change model results. They read CSV/JSON outputs and produce presentation-focused bundles:
+
+- `scripts/visual_reports/create_engineering_metric_visual_summary.py`: three baseline full-experiment scorecards and method-ranking figures.
+- `scripts/visual_reports/create_sensor_density_engineering_metric_visuals.py`: engineering-metric scorecards for the full scenario grid.
+- `scripts/benchmarks/create_sensor_density_full_scenario_grid_visuals.py`: node/sensor-grid heatmaps, scorecards, node-0 audit, and residual-vs-localisation diagnostics.
+- `scripts/create_inverse_diagnostics_presentation_plots.py`: simplified task-oriented inverse-diagnostics figures.
 
 ---
 
@@ -1003,6 +1286,99 @@ Check the script help before using it with a new folder layout:
 python3 inverse-model/experiments/exp_accuracy_sweep.py --help
 ```
 
+### 9.10 Run Inverse Diagnostics
+
+All current baseline datasets:
+
+```bash
+python3 scripts/run_inverse_diagnostics.py \
+  --make-plots \
+  --overwrite
+```
+
+Single OLS-instability run:
+
+```bash
+python3 scripts/analyze_ols_instability.py \
+  --network data/current/titahi_bay_gloaming_hill_n60_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n60_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n60_sensors12/inverse_diagnostics/ols_instability \
+  --models ols_pinv_raw,ols_pinv_clipped,tsvd,ridge,lasso \
+  --make-plots \
+  --overwrite
+```
+
+### 9.11 Run Stabilized Sensor-Placement Analysis
+
+Example for the n60 stress dataset:
+
+```bash
+python3 scripts/run_research_analysis_suite.py \
+  --network data/current/titahi_bay_gloaming_hill_n60_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n60_sensors12/scenario_2leaks \
+  --output-dir results/current/titahi_bay_gloaming_hill_n60_sensors12/inverse_diagnostics \
+  --only sensor \
+  --sensor-output-subdir stabilized_sensor_placement_sweep \
+  --sensor-counts current \
+  --placements current,random,degree,greedy_condition,greedy_rank,spread,ambiguity_node56,ambiguity_family_cover \
+  --random-repeats 50 \
+  --sensor-models nnls,ridge,tsvd_k8_clipped,ols_pinv_raw,ols_pinv_clipped \
+  --sensor-measurement-modes clean,scenario_noisy
+```
+
+Generated placement rows exclude node `0`; current-reference rows are retained for comparison and explicitly labelled.
+
+### 9.12 Run the Full Scenario Grid
+
+Dry run the current main grid command plan:
+
+```bash
+python3 scripts/benchmarks/run_sensor_density_full_scenario_grid.py \
+  --phase main \
+  --dry-run
+```
+
+Run one selected pair:
+
+```bash
+python3 scripts/benchmarks/run_sensor_density_full_scenario_grid.py \
+  --phase main \
+  --node-sensor-pairs 75:10 \
+  --version sensor_density_full_scenario_grid_v1
+```
+
+Regenerate the grid visual summaries from existing results:
+
+```bash
+python3 scripts/benchmarks/create_sensor_density_full_scenario_grid_visuals.py \
+  --results-root results/current/sensor_density_full_scenario_grid_v1 \
+  --output-dir results/current/sensor_density_full_scenario_grid_v1_visual_summary
+```
+
+### 9.13 Regenerate Presentation Visual Summaries
+
+Full-experiment engineering metric visuals:
+
+```bash
+python3 scripts/visual_reports/create_engineering_metric_visual_summary.py \
+  --results-root results/current \
+  --output-dir results/current/engineering_metric_visual_summary
+```
+
+Full scenario-grid engineering metric visuals:
+
+```bash
+python3 scripts/visual_reports/create_sensor_density_engineering_metric_visuals.py \
+  --results-root results/current/sensor_density_full_scenario_grid_v1 \
+  --output-dir results/current/sensor_density_full_scenario_grid_v1_engineering_metric_visual_summary
+```
+
+Inverse-diagnostics presentation plots:
+
+```bash
+python3 scripts/create_inverse_diagnostics_presentation_plots.py
+```
+
 ---
 
 ## 10. Validation and Testing
@@ -1017,6 +1393,9 @@ The current formal test files are:
 | `tests/test_lasso_l_curve.py` | `compute_l_curve(...)` row count and output fields. |
 | `tests/test_decision_metrics.py` | ROC, precision-recall, and risk curve threshold behavior. |
 | `tests/test_measurement_model.py` | Measurement noise reproducibility and deterministic per-sensor variability. |
+| `tests/test_engineering_localisation_metrics.py` | Exact, within-hop, geographic, inspection, multi-leak, disconnected-graph, and missing-coordinate engineering metrics. |
+| `tests/test_inverse_diagnostics.py` | Entropy effective rank, reduced sensitivity matrices, topology metric schema, and smoke tests for OLS-instability, topology/error, and effective-network diagnostics on tiny scenarios. |
+| `tests/test_research_stabilization.py` | Sensor-placement candidate exclusion, evidence-class labels, package import stabilization, expanded/full-grid benchmark safety, NNLS fallback behavior, and regional-refinement helper summaries. |
 
 Run:
 
@@ -1034,6 +1413,11 @@ The current map-backed generated datasets also have validation artifacts:
 - `results/current/*/research_analysis/identifiability/identifiability_summary.json`
 - `results/current/*/model_run/result_info.json`
 - `results/current/*/full_experiment/tables/research_pipeline_run_summary.json`
+- `results/current/*/inverse_diagnostics/*/*.csv`
+- `results/current/stabilized_sensor_placement_visual_summary/*.csv`
+- `results/current/sensor_density_full_scenario_grid_v1/scenario_grid_manifest.csv`
+- `results/current/sensor_density_full_scenario_grid_v1_visual_summary/*.csv`
+- `results/current/sensor_density_full_scenario_grid_v1_engineering_metric_visual_summary/*.csv`
 
 Healthy current-network signals:
 
@@ -1043,6 +1427,9 @@ Healthy current-network signals:
 - Strict hydraulic solve at tolerance `1e-6` converges.
 - Scenario `A` shape matches `(num_sensors, num_nodes)`.
 - Matrix rank equals sensor count for current scenario matrices, but effective rank remains low.
+- Generated sensor-placement rows exclude fixed source/reference node `0`.
+- Diagnostic/oracle rows remain separated from deployable-generated rows in scorecards.
+- Residual norm is kept as a diagnostic and not used as the headline localisation metric.
 
 ---
 
@@ -1176,6 +1563,46 @@ Important functions/classes:
 - `refine_prediction_dict(A, y, predictions, k, leak_count=1, non_negative=True)`
 - `candidate_trials_to_rows(trials)`
 
+### Sensor-Placement Helpers
+
+`scripts/research_pipeline/sensor_placement.py`:
+
+- `sensor_placement_candidates(full_count, fixed_reference_node=0)`
+- `placement_evidence_class(placement)`
+- `parse_sensor_counts_for_sweep(text, full_count, current_count)`
+- `choose_greedy(A_all, candidates, count, mode)`
+- `choose_spread(graph, candidates, count, seed)`
+- `choose_ambiguity_reduction(A_all, candidates, count, node56_family, target=56)`
+- `choose_ambiguity_family_cover(graph, candidates, count, node56_family, target=56, seed=42)`
+- `solve_sensor_model(A, y, model, ridge_alpha, lasso_alpha)`
+- `model_localisation_metrics(...)`
+- `run_sensor(...)`
+
+Important invariant: generated placement helpers must not reintroduce node `0`, the fixed source/reference node. Tests cover this policy.
+
+### Research Diagnostics Helpers
+
+`scripts/research_pipeline/research_analysis.py`:
+
+- `singular_diagnostics(A, tol=1e-10)`
+- `top_correlated_pairs(corr, node_ids, n=25)`
+- `solve_ridge(A, y, alpha, non_negative=True)`
+- `solve_lasso(A, y, alpha, non_negative=True, max_iter=50000)`
+- `solve_nnls_batch(A, y, maxiter=None)`
+- `solve_truncated_svd(A, y, rank)`
+- `prediction_metrics(...)`
+- `prediction_rows(...)`
+- `load_network_graph(network_path)`
+
+`scripts/research_pipeline/effective_network_deep_analysis.py`:
+
+- `build_reduced_sensitivity_matrix(A, network, node_to_cluster, aggregation)`
+
+`scripts/analyze_regional_refinement_v2.py`:
+
+- `_node56_family(node_ids, corr, threshold, explicit_nodes=None)`
+- `_summarise(per_sample, dataset, node56_family)`
+
 ---
 
 ## 12. Directory Structure
@@ -1191,11 +1618,12 @@ P4P/
 │   ├── research_pipeline.md
 │   └── water-leak-localization-research.md
 ├── data/
-│   ├── README.md
+│   ├── archive/
 │   ├── current/
 │   │   ├── titahi_bay_gloaming_hill_n45_sensors8/
 │   │   ├── titahi_bay_gloaming_hill_n45_sensors12/
-│   │   └── titahi_bay_gloaming_hill_n60_sensors12/
+│   │   ├── titahi_bay_gloaming_hill_n60_sensors12/
+│   │   └── sensor_density_full_scenario_grid_v1/
 │   ├── previous_generated/
 │   └── real_life_like/
 │       └── generate_scenario_from_real.py
@@ -1234,21 +1662,41 @@ P4P/
 ├── misc/
 │   └── run_leak_detection_batch.py
 ├── results/
-│   ├── README.md
+│   ├── archive/
 │   ├── current/
+│   │   ├── engineering_metric_visual_summary/
+│   │   ├── inverse_diagnostics_presentation/
+│   │   ├── sensor_density_full_scenario_grid_v1/
+│   │   ├── sensor_density_full_scenario_grid_v1_visual_summary/
+│   │   ├── sensor_density_full_scenario_grid_v1_engineering_metric_visual_summary/
+│   │   ├── stabilized_sensor_placement_visual_summary/
+│   │   ├── titahi_bay_gloaming_hill_n45_sensors8/
+│   │   ├── titahi_bay_gloaming_hill_n45_sensors12/
+│   │   └── titahi_bay_gloaming_hill_n60_sensors12/
 │   └── previous_generated/
 ├── scripts/
+│   ├── analyze_effective_network.py
+│   ├── analyze_ols_instability.py
+│   ├── analyze_regional_refinement_v2.py
+│   ├── analyze_topology_vs_error.py
+│   ├── benchmarks/
+│   ├── create_inverse_diagnostics_presentation_plots.py
 │   ├── generate_real_life_like_network.py
 │   ├── generate_realistic_map_network.py
 │   ├── evaluate_generated_scenarios.py
+│   ├── run_inverse_diagnostics.py
 │   ├── run_full_experiment.py
 │   ├── run_research_analysis_suite.py
-│   └── research_pipeline/
+│   ├── research_pipeline/
+│   └── visual_reports/
 ├── tests/
 │   ├── test_decision_metrics.py
+│   ├── test_engineering_localisation_metrics.py
+│   ├── test_inverse_diagnostics.py
 │   ├── test_lasso_l_curve.py
 │   ├── test_measurement_model.py
-│   └── test_ols_solver.py
+│   ├── test_ols_solver.py
+│   └── test_research_stabilization.py
 ├── network_generator.py
 ├── project_paths.py
 ├── pyrightconfig.json
@@ -1292,6 +1740,7 @@ P4P/
 - Inspection-count metrics assume crews inspect ranked candidate nodes in model order and that exact node IDs correspond to actionable field assets.
 - Multi-leak best matching evaluates coverage of true leak nodes by ranked predictions, but it does not prove that simultaneous leak rates are hydraulically identifiable.
 - Missing coordinates or disconnected graph components are handled gracefully, but resulting NaN or infinite distances should be interpreted as data/model limitations rather than model successes.
+- Residual norm can be near zero for poor localisation rows and must remain a fit diagnostic, not the headline success metric.
 
 ### 13.5 Data Realism
 
@@ -1301,7 +1750,16 @@ P4P/
 - Leak rates are bounded for research-scale local graphs.
 - Demand is synthetic residential baseline demand, not observed SCADA/customer-meter demand.
 
-### 13.6 Engineering
+### 13.6 Sensor-Placement and Benchmark Evidence
+
+- Clean alternative-placement rows are not equivalent to current/reference scenario-noisy rows; measurement mode must stay explicit.
+- `ambiguity_family_cover` is a diagnostic/oracle probe, not deployable evidence.
+- `ambiguity_node56` and node-56-family diagnostics are tied to specific node IDs unless the ambiguity family is re-derived for each generated graph.
+- Sensor-density trends are not perfectly monotonic because each node/sensor-count pair has its own generated network and scenario.
+- The 150-node full-scenario-grid family required a seed override for hydraulic convergence, so it is a useful stress case but not a complete scalability proof.
+- Archived expanded benchmark outputs remain useful historical context, but current claims should prioritize `sensor_density_full_scenario_grid_v1`.
+
+### 13.7 Engineering
 
 - The project is not packaged as an installable Python module.
 - Several scripts manipulate `sys.path`.
@@ -1309,6 +1767,7 @@ P4P/
 - Tests cover important utilities but not the full research pipeline end to end.
 - Result schemas are implicit CSV/JSON contracts rather than versioned schemas.
 - Network and result artifacts are large and branch-specific; documentation must be refreshed when regenerating them.
+- Some presentation artifacts, including `results/current/sensor_density_meeting_readout_20260702/` at refresh time, may exist locally without being tracked by git.
 
 ---
 
@@ -1320,9 +1779,13 @@ Recommended technical next steps:
 - Add pytest or unittest coverage for `HydraulicSolver`, `SensitivityAnalyzer`, and current research-pipeline scripts.
 - Add metadata-hash based sensitivity cache validation.
 - Add constrained non-negative solvers where feasible.
-- Add sensor-placement optimization based on rank, condition number, and top-k localization metrics.
+- Add noise-consistent evaluation for all deployable sensor-placement strategies so clean alternative rows are not compared against scenario-noisy current rows.
+- Add sensor-placement optimization based on rank, condition number, graph distance, within-hop success, Top-k any/all hit rates, and measurement-mode-labelled robustness.
+- Re-derive ambiguity families per generated graph instead of relying on fixed node-56-family diagnostics outside the original n60 stress case.
+- Run regional-refinement-v2 validation across the best deployable placements, not only current/reference layouts.
 - Add multi-source/fixed-head boundary support for more realistic pressure-zone modeling.
 - Add scenario/result schema versions.
 - Add CI for tests and type checks.
 - Separate public-GIS provenance from generated research artifacts in a documented data-governance structure.
-- Treat current results as a baseline benchmark, then regenerate after each major modeling change and update this document with new exact metrics.
+- Decide whether `results/current/sensor_density_meeting_readout_20260702/` should be tracked, archived, or left as local meeting material.
+- Treat current results as a baseline benchmark, then regenerate after each major modeling change and update this document with new exact metrics and artifact paths.
