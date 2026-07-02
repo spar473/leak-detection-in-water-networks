@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
@@ -45,6 +46,19 @@ def sensor_placement_candidates(full_count: int, fixed_reference_node: int = FIX
     return [node for node in range(max(0, int(full_count))) if node != int(fixed_reference_node)]
 
 
+def eligible_sensor_candidates(candidates: list[int], fixed_reference_node: int = FIXED_SOURCE_REFERENCE_NODE) -> list[int]:
+    """Normalize an explicit candidate list while preserving the node-0 exclusion policy."""
+    seen: set[int] = set()
+    out: list[int] = []
+    for node in candidates:
+        node = int(node)
+        if node == int(fixed_reference_node) or node in seen:
+            continue
+        seen.add(node)
+        out.append(node)
+    return out
+
+
 def placement_evidence_class(placement: str) -> str:
     """Classify placement rows so deployable and diagnostic evidence are not mixed."""
     name = str(placement).strip().lower()
@@ -52,11 +66,20 @@ def placement_evidence_class(placement: str) -> str:
         return "current_reference"
     if name in DEPLOYABLE_GENERATED_PLACEMENTS:
         return "deployable_generated"
-    if name in DIAGNOSTIC_AMBIGUITY_PLACEMENTS:
+    if name in DIAGNOSTIC_AMBIGUITY_PLACEMENTS or re.fullmatch(r"ambiguity_node\d+", name) or re.fullmatch(r"node\d+_ambiguity", name):
         return "diagnostic_ambiguity_targeted"
     if name in ORACLE_DIAGNOSTIC_PLACEMENTS:
         return "diagnostic_oracle"
     return "unknown"
+
+
+def placement_ambiguity_target(placement: str, default: int = 56) -> int:
+    """Extract a target node from diagnostic placement names such as ambiguity_node56."""
+    name = str(placement).strip().lower()
+    match = re.fullmatch(r"ambiguity_node(\d+)", name)
+    if not match:
+        match = re.fullmatch(r"node(\d+)_ambiguity", name)
+    return int(match.group(1)) if match else int(default)
 
 
 def condition_score(A: np.ndarray) -> tuple[int, float, float]:
@@ -75,7 +98,7 @@ def energy_rank(cumulative_energy: np.ndarray, threshold: float) -> int:
 
 def choose_greedy(A_all: np.ndarray, candidates: list[int], count: int, mode: str) -> list[int]:
     selected: list[int] = []
-    remaining = list(candidates)
+    remaining = eligible_sensor_candidates(candidates)
     count = max(0, min(int(count), len(remaining)))
     while len(selected) < count and remaining:
         best_node = None
@@ -96,7 +119,7 @@ def choose_greedy(A_all: np.ndarray, candidates: list[int], count: int, mode: st
 
 def choose_spread(graph: nx.Graph, candidates: list[int], count: int, seed: int) -> list[int]:
     """Farthest-first topology spread with degree as a tie-breaker."""
-    candidates = list(candidates)
+    candidates = eligible_sensor_candidates(candidates)
     count = max(0, min(int(count), len(candidates)))
     if count == 0 or not candidates:
         return []
@@ -125,6 +148,23 @@ def choose_spread(graph: nx.Graph, candidates: list[int], count: int, seed: int)
             break
         selected.append(int(best_node))
     return sorted(selected)
+
+
+def choose_random(candidates: list[int], count: int, rng: np.random.Generator) -> list[int]:
+    """Random generated placement that always excludes the fixed source/reference node."""
+    candidates = eligible_sensor_candidates(candidates)
+    count = max(0, min(int(count), len(candidates)))
+    if count == 0:
+        return []
+    return sorted(rng.choice(candidates, size=count, replace=False).astype(int).tolist())
+
+
+def choose_degree(graph: nx.Graph, candidates: list[int], count: int) -> list[int]:
+    """Highest-degree generated placement with the source/reference node excluded."""
+    candidates = set(eligible_sensor_candidates(candidates))
+    count = max(0, min(int(count), len(candidates)))
+    degree_sorted = [int(node) for node, _ in sorted(graph.degree(), key=lambda item: (item[1], -item[0]), reverse=True) if int(node) in candidates]
+    return sorted(degree_sorted[:count])
 
 
 def node56_family_from_text(text: str, available_nodes: list[int]) -> list[int]:
@@ -162,7 +202,7 @@ def ambiguity_score(A: np.ndarray, node56_family: list[int], target: int = 56) -
 
 def choose_ambiguity_reduction(A_all: np.ndarray, candidates: list[int], count: int, node56_family: list[int], target: int = 56) -> list[int]:
     """Greedily select sensors that separate node 56 from its high-correlation family."""
-    candidates = list(candidates)
+    candidates = eligible_sensor_candidates(candidates)
     count = max(0, min(int(count), len(candidates)))
     if count == 0:
         return []
@@ -203,7 +243,7 @@ def choose_ambiguity_reduction(A_all: np.ndarray, candidates: list[int], count: 
 
 def choose_ambiguity_family_cover(graph: nx.Graph, candidates: list[int], count: int, node56_family: list[int], target: int = 56, seed: int = 42) -> list[int]:
     """Place sensors directly on the known ambiguity family, then fill by topology spread."""
-    candidates = list(candidates)
+    candidates = eligible_sensor_candidates(candidates)
     count = max(0, min(int(count), len(candidates)))
     if count == 0:
         return []
@@ -637,6 +677,7 @@ def run_sensor(
     A_all = compute_or_load_full_sensitivity(network, out / "cache", epsilon=epsilon)
     _, x_test, y_scenario, node_ids, _, _ = load_scenario_arrays(scenario / "test.csv", scenario_A, metadata)
     rng = np.random.default_rng(seed)
+    dataset_name = network.parent.name
     current_sensors = sensor_nodes_from_metadata_or_network(metadata, network_raw)
     current_sensors = [int(node) for node in current_sensors if int(node) in graph.nodes]
     placements = [item.strip() for item in placements_text.split(",") if item.strip()]
@@ -649,7 +690,6 @@ def run_sensor(
     if not counts:
         raise ValueError("No sensor counts selected for the sweep.")
     node56_family = node56_family_from_text(node56_family_text, node_ids)
-    degree_sorted = [int(node) for node, _ in sorted(graph.degree(), key=lambda item: (item[1], -item[0]), reverse=True) if int(node) in candidates]
     rows = []
     singular_rows = []
     current_diff: float | None = None
@@ -663,19 +703,20 @@ def run_sensor(
             repeats = random_repeats if placement == "random" else 1
             for repeat in range(repeats):
                 if placement == "random":
-                    sensors = sorted(rng.choice(candidates, size=count, replace=False).astype(int).tolist())
+                    sensors = choose_random(candidates, count, rng)
                 elif placement == "current":
                     if len(current_sensors) != count:
                         continue
                     sensors = sorted(current_sensors)
                 elif placement == "degree":
-                    sensors = sorted(degree_sorted[:count])
+                    sensors = choose_degree(graph, candidates, count)
                 elif placement in {"spread", "topology_spread"}:
                     sensors = choose_spread(graph, candidates, count, seed + repeat)
                 elif placement in {"greedy_rank", "greedy_condition"}:
                     sensors = choose_greedy(A_all, candidates, count, placement)
-                elif placement in {"ambiguity", "ambiguity_node56", "node56_ambiguity"}:
-                    sensors = choose_ambiguity_reduction(A_all, candidates, count, node56_family, target=56)
+                elif placement in {"ambiguity", "ambiguity_node56", "node56_ambiguity"} or re.fullmatch(r"ambiguity_node\d+", placement.lower()) or re.fullmatch(r"node\d+_ambiguity", placement.lower()):
+                    target = placement_ambiguity_target(placement, default=56)
+                    sensors = choose_ambiguity_reduction(A_all, candidates, count, node56_family, target=target)
                 elif placement in {"ambiguity_family_cover", "node56_family_cover"}:
                     sensors = choose_ambiguity_family_cover(graph, candidates, count, node56_family, target=56, seed=seed + repeat)
                 else:
@@ -685,10 +726,13 @@ def run_sensor(
                 matrix_metrics = placement_matrix_metrics(A, node_ids, node56_family)
                 evidence_class = placement_evidence_class(placement)
                 base_row = {
+                    "dataset": dataset_name,
+                    "seed": int(seed),
                     "sensor_count": count,
                     "placement": placement,
                     "repeat": repeat,
                     "sensor_nodes": ";".join(map(str, sensors)),
+                    "evidence_class": evidence_class,
                     "placement_evidence_class": evidence_class,
                     "is_deployable_strategy": int(evidence_class == "deployable_generated"),
                     "is_diagnostic_strategy": int(evidence_class.startswith("diagnostic_")),
@@ -703,9 +747,12 @@ def run_sensor(
                 for i, value in enumerate(s, start=1):
                     singular_rows.append(
                         {
+                            "dataset": dataset_name,
+                            "seed": int(seed),
                             "sensor_count": count,
                             "placement": placement,
                             "repeat": repeat,
+                            "evidence_class": evidence_class,
                             "singular_index": i,
                             "singular_value": float(value),
                             "relative_singular_value": float(value / (s[0] + 1e-30)) if s.size else 0.0,
@@ -790,6 +837,9 @@ def run_sensor(
     aggregate = df.groupby(["sensor_count", "placement", "measurement_mode", "model"], as_index=False)[present_agg_cols].mean(numeric_only=True)
     mode_cols = [
         "sensor_nodes",
+        "dataset",
+        "seed",
+        "evidence_class",
         "placement_evidence_class",
         "solver_name",
         "objective",
