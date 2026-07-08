@@ -2,8 +2,12 @@
 
 **Project**: Physics-based water distribution network simulation and inverse leak localization  
 **Component**: Forward hydraulic model, sensitivity analysis, synthetic data generation, and inverse ML pipeline  
-**Date**: 2026-04-30  
-**Status**: In Progress - core workflows are implemented and testable, but the system remains research/prototype grade because validation is script-based, numerical assumptions are simplified, and production packaging is not yet present.
+**Updated**: 2026-06-29
+**Status**: Research prototype. Core workflows, automated tests, a locked Python 3.12 environment, CI configuration, and a multi-seed benchmark are present. The system is not field validated or operationally deployable.
+
+Current benchmark and engineering status are maintained in
+`docs/CURRENT_STATUS.md`. Older experiment figures in this document are retained
+for provenance and should not override the current canonical benchmark.
 
 ---
 
@@ -1254,18 +1258,18 @@ Healthy runs should show:
 
 ### 10.1 Forward Model
 
-- The solver uses node `0` as both reference head and imbalance compensator. This is convenient but embeds a single-source assumption.
+- The solver defaults to node `0` as both reference head and imbalance compensator, although `source_index` is now configurable. It remains a single-source formulation.
 - Absolute heads are relative to node `0 = 0`; there is no reservoir/tank pressure boundary condition model beyond this reference.
 - The current model does not include pumps, valves, tanks, time dynamics, pressure-dependent demands, or multiple fixed-head sources.
 - Network connectivity is checked in runners and experiments, but not inside `HydraulicSolver`.
 - The solver stores a dense incidence matrix internally, limiting scalability for large sparse networks.
-- `max_iterations` and `relax` are accepted by `HydraulicSolver`, but the current SciPy root path primarily uses `maxfev`; `relax` is retained for compatibility and is not part of the current nonlinear update.
+- `HydraulicSolver` now scales continuity equations, applies a strict root tolerance, accepts warm-start heads, and uses the supplied demand vector. `relax` remains a compatibility parameter and is not part of the SciPy root update.
 
 ### 10.2 Sensitivity and Linearization
 
 - `A` is local to the baseline operating point. Large leaks can violate the linear approximation.
 - Finite-difference epsilon is fixed by caller defaults, typically `1e-4`; poor epsilon choices can cause truncation or numerical noise.
-- `compute_A_cached()` does not implement actual cache reuse.
+- The older `compute_A_cached()` compatibility method does not reuse a stored matrix. Current research-pipeline caching hashes the network, epsilon, solver source, and sensitivity source before reusing `.npy` matrices.
 - The sensitivity matrix may be ill-conditioned, especially with few sensors or highly correlated network responses.
 
 ### 10.3 Inverse Solvers
@@ -1281,17 +1285,17 @@ Healthy runs should show:
 - Synthetic leaks are sampled independently of realistic pressure-dependent hydraulic constraints.
 - Scenario CSV generation can include scenarios with zero leaks, while batch inverse generation creates at least one leak.
 - Some outputs are plots and CSVs without a formal result schema version.
-- There is no package installation metadata or test runner configuration.
+- `pyproject.toml`, locked dependencies, and pytest configuration are present, but the legacy hyphenated source layout is not yet a fully installable package namespace.
 - The notebook is exploratory and not part of automated validation.
 - The controlled nodal dataset path now stores `sensitivity_A.npy` and `metadata.json` so the comparison harness can reuse the generation-time linearization.
 - The validation-based comparison path still depends on the linearized `A @ x` model, so large leaks can reduce refinement quality.
 
 ### 10.5 Code Quality / Production Readiness
 
-- Tests are executable scripts rather than a formal pytest suite.
+- Tests use pytest-compatible `unittest` cases and run in CI. Coverage remains narrow.
 - There is limited exception taxonomy; scripts often print and skip failures.
 - Plotting functions contain terminal text with encoding artifacts in some legacy strings.
-- There is no CI/CD, logging framework, configuration management layer, or model registry.
+- CI runs tests and compile checks. Structured logging, experiment configuration objects, and a model registry remain absent.
 
 ---
 
@@ -1965,14 +1969,14 @@ Folder purposes:
 - Implement true constrained non-negative LASSO/Ridge or use `positive=True` where appropriate.
 - Add nonlinear inverse refinement after the linearized estimate.
 - Add adaptive finite-difference epsilon selection.
-- Cache sensitivity matrices with metadata including network hash, sensors, demands, epsilon, and solver version.
-- Add sensor placement optimization.
-- Add confidence scores or uncertainty intervals for predicted leak locations.
+- Add a human-readable cache manifest alongside the current content-addressed sensitivity matrices.
+- Validate and improve the existing degree/random/greedy sensor-placement study against held-out noisy cases.
+- Add per-prediction confidence scores; benchmark-level bootstrap confidence intervals are now available.
 
 ### Data and Experimentation
 
-- Convert script-style tests to pytest with assertions and fixtures.
-- Add reproducible benchmark datasets and expected metric thresholds.
+- Expand the pytest suite with hydraulic, cache, schema, and end-to-end regression fixtures.
+- Add expected metric thresholds to the reproducible canonical benchmark.
 - Version scenario CSV schema and result summary schema.
 - Add train/validation/test split objects instead of ad hoc CSV slicing.
 - Expand experiments to larger and more realistic network topologies.
@@ -1983,9 +1987,9 @@ Folder purposes:
 - Replace `sys.path` manipulation with package imports.
 - Add structured logging.
 - Add configuration files for experiments.
-- Add CI checks for linting, formatting, tests, and documentation freshness.
+- Extend the current test/compile CI with linting, type checking, and documentation-freshness checks.
 - Add type checking with `mypy` or `pyright`.
-- Add API or CLI entry points for common workflows.
+- Convert the current script CLIs into installed package entry points.
 
 ### Visualization and UX
 

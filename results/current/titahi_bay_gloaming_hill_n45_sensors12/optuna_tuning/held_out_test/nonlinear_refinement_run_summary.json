@@ -1,0 +1,48 @@
+{
+  "network": "C:\\Users\\thash\\OneDrive\\Desktop\\P4P\\data\\current\\titahi_bay_gloaming_hill_n45_sensors12\\network.json",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "trials_per_condition_per_seed": 5,
+  "noise_levels": [
+    0.0,
+    0.01,
+    0.05
+  ],
+  "leak_counts": [
+    1,
+    2
+  ],
+  "candidate_k": 8,
+  "ridge_alpha": 1.458585293183413e-12,
+  "max_nfev": 45,
+  "fit_pressure_bias": true,
+  "truth_model_mismatch": {
+    "demand_cv": 0.1,
+    "roughness_cv": 0.05
+  },
+  "sensor_error_model": {
+    "absolute_noise_std": 0.0001,
+    "pressure_bias_std": 0.0001,
+    "relative_noise_levels": [
+      0.0,
+      0.01,
+      0.05
+    ],
+    "inference_uses_oracle_per_sensor_sigma": false
+  },
+  "oracle_leak_count": true,
+  "confidence_interval_resampling_unit": "seed",
+  "requested_cases": 150,
+  "total_cases": 150,
+  "truth_failed_cases": 0,
+  "nonlinear_failed_cases": 0,
+  "truth_max_attempts": 5,
+  "best_method": "Nonlinear refinement",
+  "best_exact_leak_set_hit_rate": 0.49333333333333335,
+  "best_mean_graph_distance": 0.72
+}

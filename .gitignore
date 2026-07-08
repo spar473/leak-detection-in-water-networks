@@ -156,10 +156,14 @@ results/**/*.html
 !results/current/**
 results/current/**/full_experiment/cache/
 results/current/**/full_experiment/cache/**
+results/current/**/cache/
+results/current/**/cache/**
 results/archive/
 results/archive/**
 results/**/_tmp*/
 results/**/_tmp*/**
+results/**/*.db
+results/**/*.db-journal
 **/archive/
 **/archive/**
 **/*archive*/

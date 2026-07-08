@@ -648,13 +648,26 @@ def run_demand(network: Path, scenario: Path, out: Path, ridge_alpha: float, las
     rows = []
     for level in levels:
         for repeat in range(repeats):
-            if level == 0:
-                A = A_base
-            else:
-                factors = np.clip(rng.normal(1.0, level, size=base_demands.shape), 0.05, None)
-                demands = base_demands * factors
-                demands[0] = -float(np.sum(demands[1:]))
-                A = recompute_A_for_demands(network, sensor_nodes, demands)
+            try:
+                if level == 0:
+                    A = A_base
+                else:
+                    factors = np.clip(rng.normal(1.0, level, size=base_demands.shape), 0.05, None)
+                    demands = base_demands * factors
+                    demands[0] = -float(np.sum(demands[1:]))
+                    A = recompute_A_for_demands(network, sensor_nodes, demands)
+            except RuntimeError as exc:
+                for model in models:
+                    rows.append(
+                        {
+                            "uncertainty_level": level,
+                            "repeat": repeat,
+                            "model": model,
+                            "hydraulic_converged": False,
+                            "failure_reason": str(exc),
+                        }
+                    )
+                continue
             diag = singular_diagnostics(A)
             for model in models:
                 if model == "ridge":
@@ -663,10 +676,19 @@ def run_demand(network: Path, scenario: Path, out: Path, ridge_alpha: float, las
                     pred = solve_lasso(A, y_test, lasso_alpha, True)
                 else:
                     raise ValueError(f"Unsupported demand uncertainty model: {model}")
-                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3))})
+                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "hydraulic_converged": True, "failure_reason": "", "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3))})
     df = pd.DataFrame(rows)
     df.to_csv(out / "demand_uncertainty_summary.csv", index=False)
-    agg = df.groupby(["uncertainty_level", "model"], as_index=False).mean(numeric_only=True)
+    convergence = (
+        df.groupby(["uncertainty_level", "model"], as_index=False)["hydraulic_converged"]
+        .mean()
+        .rename(columns={"hydraulic_converged": "hydraulic_convergence_rate"})
+    )
+    convergence.to_csv(out / "demand_uncertainty_convergence.csv", index=False)
+    successful = df.loc[np.asarray(df["hydraulic_converged"], dtype=bool), :].copy()
+    if successful.empty:
+        raise RuntimeError("No perturbed-demand hydraulic solves converged; metrics cannot be computed.")
+    agg = successful.groupby(["uncertainty_level", "model"], as_index=False).mean(numeric_only=True)
     for metric, fname, ylabel in [("top_1_accuracy", "accuracy_vs_demand_uncertainty.png", "Top-1 accuracy"), ("nrmse", "nrmse_vs_demand_uncertainty.png", "NRMSE"), ("condition_number", "condition_vs_demand_uncertainty.png", "Condition number")]:
         plt.figure(figsize=(7.2, 4.6))
         for model in agg["model"].unique():
@@ -769,7 +791,7 @@ def main() -> None:
         ("Refinement", dirs["refinement"], ["refinement_gain_summary.csv", "candidate_trials.csv", "refinement_gain_barplot.png"]),
         ("Error Maps", dirs["maps"], ["confusion_heatmap_true_vs_pred.png", "topk_success_map.png", "example_true_vs_pred_map.png"]),
         ("Sensor Sweep", dirs["sensor"], ["sensor_sweep_summary.csv", "rank_vs_sensor_count.png", "condition_vs_sensor_count.png"]),
-        ("Demand Uncertainty", dirs["demand"], ["demand_uncertainty_summary.csv", "accuracy_vs_demand_uncertainty.png", "nrmse_vs_demand_uncertainty.png"]),
+        ("Demand Uncertainty", dirs["demand"], ["demand_uncertainty_summary.csv", "demand_uncertainty_convergence.csv", "accuracy_vs_demand_uncertainty.png", "nrmse_vs_demand_uncertainty.png"]),
     ]
     write_index(out, root, sections)
 
