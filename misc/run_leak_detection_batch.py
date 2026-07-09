@@ -6,7 +6,7 @@ What this script does:
 1. Optionally generate more network JSON files.
 2. Run forward sensitivity analysis (A matrix) per network.
 3. Generate synthetic leak measurements.
-4. Fit inverse solvers (LASSO + Ridge) and evaluate metrics.
+4. Fit inverse solvers (LASSO + Ridge + OLS) and evaluate metrics.
 5. Save per-network visualizations and an overall summary CSV/plots.
 """
 
@@ -52,7 +52,7 @@ from metrics import (  # noqa: E402
     compute_roc_curve,
 )
 from experiments.full_experiment import ExperimentConfig, run_full_experiment  # noqa: E402
-from solvers import LassoSolver, RidgeSolver  # noqa: E402
+from solvers import LassoSolver, OlsSolver, RidgeSolver  # noqa: E402
 from solvers.lasso import compute_l_curve  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
 
@@ -178,7 +178,14 @@ def plot_sensitivity_heatmap(A: np.ndarray, out_file: Path, title: str):
     plt.close()
 
 
-def plot_metrics_comparison(metrics_lasso: Dict[str, float], metrics_ridge: Dict[str, float], out_file: Path):
+MODEL_COLORS = {
+    "lasso": "#2E86AB",
+    "ridge": "#F18F01",
+    "ols": "#6C757D",
+}
+
+
+def plot_metrics_comparison(metrics_by_model: Dict[str, Dict[str, float]], out_file: Path):
     keys = [
         "top_1_accuracy",
         "top_3_accuracy",
@@ -188,15 +195,21 @@ def plot_metrics_comparison(metrics_lasso: Dict[str, float], metrics_ridge: Dict
     ]
     labels = ["Top-1", "Top-3", "L2", "LocErr", "NRMSE"]
 
-    lasso_vals = [float(metrics_lasso[k]) for k in keys]
-    ridge_vals = [float(metrics_ridge[k]) for k in keys]
-
+    model_names = list(metrics_by_model.keys())
     x = np.arange(len(keys))
-    width = 0.36
+    width = min(0.8 / max(len(model_names), 1), 0.28)
+    offsets = (np.arange(len(model_names)) - (len(model_names) - 1) / 2.0) * width
 
     plt.figure(figsize=(8, 5))
-    plt.bar(x - width / 2, lasso_vals, width=width, label="LASSO", color="#2E86AB")
-    plt.bar(x + width / 2, ridge_vals, width=width, label="Ridge", color="#F18F01")
+    for offset, model_name in zip(offsets, model_names):
+        vals = [float(metrics_by_model[model_name][k]) for k in keys]
+        plt.bar(
+            x + offset,
+            vals,
+            width=width,
+            label=model_name.upper(),
+            color=MODEL_COLORS.get(model_name, "#6C757D"),
+        )
     plt.xticks(x, labels)
     plt.ylabel("Metric Value")
     plt.title("Inverse Model Metrics")
@@ -208,8 +221,7 @@ def plot_metrics_comparison(metrics_lasso: Dict[str, float], metrics_ridge: Dict
 
 def plot_example_reconstruction(
     x_true: np.ndarray,
-    x_lasso: np.ndarray,
-    x_ridge: np.ndarray,
+    predictions_by_model: Dict[str, np.ndarray],
     out_file: Path,
     sample_idx: int = 0,
 ):
@@ -219,8 +231,15 @@ def plot_example_reconstruction(
 
     plt.figure(figsize=(10, 5))
     plt.plot(node_idx, x_true[sample_idx], "-o", label="True", linewidth=2)
-    plt.plot(node_idx, x_lasso[sample_idx], "--s", label="LASSO", linewidth=1.6)
-    plt.plot(node_idx, x_ridge[sample_idx], "--^", label="Ridge", linewidth=1.6)
+    markers = {"lasso": "s", "ridge": "^", "ols": "D"}
+    for model_name, x_pred in predictions_by_model.items():
+        plt.plot(
+            node_idx,
+            x_pred[sample_idx],
+            "--" + markers.get(model_name, "o"),
+            label=model_name.upper(),
+            linewidth=1.6,
+        )
     plt.xlabel("Node Index")
     plt.ylabel("Leak Rate")
     plt.title(f"Leak Reconstruction (sample {sample_idx})")
@@ -349,8 +368,19 @@ def run_one_network(
     ridge.fit(A, y_train)
     x_ridge = ridge.solve(A, y_test)
 
-    metrics_lasso = LeakLocalizationMetrics.all_metrics(x_test, x_lasso, A, y_true=y_test_clean)
-    metrics_ridge = LeakLocalizationMetrics.all_metrics(x_test, x_ridge, A, y_true=y_test_clean)
+    ols = OlsSolver(method="lstsq")
+    ols.fit(A, y_train)
+    x_ols = ols.solve(A, y_test)
+
+    predictions_by_model = {
+        "lasso": x_lasso,
+        "ridge": x_ridge,
+        "ols": x_ols,
+    }
+    metrics_by_model = {
+        name: LeakLocalizationMetrics.all_metrics(x_test, x_pred, A, y_true=y_test_clean)
+        for name, x_pred in predictions_by_model.items()
+    }
 
     l_curve_rows = compute_l_curve(
         A,
@@ -369,11 +399,11 @@ def run_one_network(
     case_dir.mkdir(parents=True, exist_ok=True)
 
     plot_sensitivity_heatmap(A, case_dir / "sensitivity_heatmap.png", f"Sensitivity Matrix: {network_path.stem}")
-    plot_metrics_comparison(metrics_lasso, metrics_ridge, case_dir / "metrics_comparison.png")
-    plot_example_reconstruction(x_test, x_lasso, x_ridge, case_dir / "example_reconstruction.png")
+    plot_metrics_comparison(metrics_by_model, case_dir / "metrics_comparison.png")
+    plot_example_reconstruction(x_test, predictions_by_model, case_dir / "example_reconstruction.png")
 
     decision_summary: Dict[str, Dict[str, float]] = {}
-    for solver_name, x_pred in {"lasso": x_lasso, "ridge": x_ridge}.items():
+    for solver_name, x_pred in predictions_by_model.items():
         risk_curve = compute_risk_curve(x_test, x_pred, c_fp=cost_fp, c_fn=cost_fn)
         thresholds = risk_curve["thresholds"]
         roc_curve = compute_roc_curve(x_test, x_pred, thresholds=thresholds)
@@ -418,22 +448,21 @@ def run_one_network(
         "A_condition_number": float(np.linalg.cond(A)),
         "lasso_lambda": float(lasso.lambda_),
         "ridge_lambda": float(ridge.lambda_),
-        "lasso_opt_threshold": decision_summary["lasso"]["optimal_threshold"],
-        "ridge_opt_threshold": decision_summary["ridge"]["optimal_threshold"],
-        "lasso_f1": decision_summary["lasso"]["f1"],
-        "ridge_f1": decision_summary["ridge"]["f1"],
-        "lasso_fpr": decision_summary["lasso"]["fpr"],
-        "ridge_fpr": decision_summary["ridge"]["fpr"],
-        "lasso_fnr": decision_summary["lasso"]["fnr"],
-        "ridge_fnr": decision_summary["ridge"]["fnr"],
-        "lasso_risk": decision_summary["lasso"]["risk"],
-        "ridge_risk": decision_summary["ridge"]["risk"],
+        "ols_method": ols.method,
+        "ols_rank": int(ols.fit_info["rank"]),
+        "ols_condition_number": float(ols.fit_info["condition_number"]),
     }
 
-    for key, value in metrics_lasso.items():
-        row[f"lasso_{key}"] = float(value)
-    for key, value in metrics_ridge.items():
-        row[f"ridge_{key}"] = float(value)
+    for solver_name, summary in decision_summary.items():
+        row[f"{solver_name}_opt_threshold"] = summary["optimal_threshold"]
+        row[f"{solver_name}_f1"] = summary["f1"]
+        row[f"{solver_name}_fpr"] = summary["fpr"]
+        row[f"{solver_name}_fnr"] = summary["fnr"]
+        row[f"{solver_name}_risk"] = summary["risk"]
+
+    for solver_name, metrics in metrics_by_model.items():
+        for key, value in metrics.items():
+            row[f"{solver_name}_{key}"] = float(value)
 
     return row
 
@@ -445,11 +474,23 @@ def plot_overall_summary(summary_df: pd.DataFrame, out_dir: Path):
 
     x = np.arange(len(summary_df))
     labels = summary_df["network"].tolist()
+    model_names = [
+        model_name
+        for model_name in ("lasso", "ridge", "ols")
+        if f"{model_name}_top_1_accuracy" in summary_df.columns
+    ]
 
     # Top-1 comparison
     plt.figure(figsize=(12, 5))
-    plt.plot(x, summary_df["lasso_top_1_accuracy"], "-o", label="LASSO Top-1")
-    plt.plot(x, summary_df["ridge_top_1_accuracy"], "-s", label="Ridge Top-1")
+    markers = {"lasso": "o", "ridge": "s", "ols": "D"}
+    for model_name in model_names:
+        plt.plot(
+            x,
+            summary_df[f"{model_name}_top_1_accuracy"],
+            "-" + markers.get(model_name, "o"),
+            label=f"{model_name.upper()} Top-1",
+            color=MODEL_COLORS.get(model_name),
+        )
     plt.xticks(x, labels, rotation=25, ha="right")
     plt.ylabel("Top-1 Accuracy")
     plt.title("Top-1 Accuracy Across Networks")
@@ -461,8 +502,14 @@ def plot_overall_summary(summary_df: pd.DataFrame, out_dir: Path):
 
     # NRMSE comparison
     plt.figure(figsize=(12, 5))
-    plt.plot(x, summary_df["lasso_nrmse"], "-o", label="LASSO NRMSE")
-    plt.plot(x, summary_df["ridge_nrmse"], "-s", label="Ridge NRMSE")
+    for model_name in model_names:
+        plt.plot(
+            x,
+            summary_df[f"{model_name}_nrmse"],
+            "-" + markers.get(model_name, "o"),
+            label=f"{model_name.upper()} NRMSE",
+            color=MODEL_COLORS.get(model_name),
+        )
     plt.xticks(x, labels, rotation=25, ha="right")
     plt.ylabel("NRMSE")
     plt.title("Measurement NRMSE Across Networks")
@@ -661,10 +708,12 @@ def main():
 
     if not summary_df.empty:
         print("\nMean metrics:")
-        print(f"  LASSO top-1: {summary_df['lasso_top_1_accuracy'].mean():.3f}")
-        print(f"  Ridge top-1: {summary_df['ridge_top_1_accuracy'].mean():.3f}")
-        print(f"  LASSO nrmse: {summary_df['lasso_nrmse'].mean():.3f}")
-        print(f"  Ridge nrmse: {summary_df['ridge_nrmse'].mean():.3f}")
+        for model_name in ("lasso", "ridge", "ols"):
+            top1_col = f"{model_name}_top_1_accuracy"
+            nrmse_col = f"{model_name}_nrmse"
+            if top1_col in summary_df.columns and nrmse_col in summary_df.columns:
+                print(f"  {model_name.upper()} top-1: {summary_df[top1_col].mean():.3f}")
+                print(f"  {model_name.upper()} nrmse: {summary_df[nrmse_col].mean():.3f}")
 
 
 if __name__ == "__main__":

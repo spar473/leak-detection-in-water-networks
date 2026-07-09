@@ -1,0 +1,133 @@
+{
+  "timestamp_utc": "2026-07-02T02:14:29.085998+00:00",
+  "network": "/Users/kevinnn.park/Documents/P4P/data/current/titahi_bay_gloaming_hill_n60_sensors12/network.json",
+  "scenario_dir": "/Users/kevinnn.park/Documents/P4P/data/current/titahi_bay_gloaming_hill_n60_sensors12/scenario_2leaks",
+  "output_dir": "/Users/kevinnn.park/Documents/P4P/results/current/regional_refinement_validation/n60_sensors12_smoke_max5",
+  "dataset": "titahi_bay_gloaming_hill_n60_sensors12",
+  "seed": 20260606,
+  "models": [
+    "ridge",
+    "nnls",
+    "positive_ridge"
+  ],
+  "requested_models": [
+    "ridge",
+    "nnls",
+    "positive_ridge"
+  ],
+  "measurement_modes": [
+    "clean",
+    "scenario_noisy"
+  ],
+  "refinement_methods": [
+    "topk",
+    "effective_network",
+    "regional_v2"
+  ],
+  "requested_refinement_methods": [
+    "topk",
+    "effective_network",
+    "regional_v2"
+  ],
+  "top_k_values": [
+    3,
+    5,
+    10
+  ],
+  "max_samples": 5,
+  "selected_samples_by_mode": {
+    "clean": [
+      2,
+      8,
+      10,
+      14,
+      20
+    ],
+    "scenario_noisy": [
+      2,
+      8,
+      10,
+      14,
+      20
+    ]
+  },
+  "sensor_nodes_by_mode": {
+    "clean": [
+      1,
+      3,
+      6,
+      11,
+      16,
+      25,
+      26,
+      29,
+      31,
+      45,
+      47,
+      55
+    ],
+    "scenario_noisy": [
+      1,
+      3,
+      6,
+      11,
+      16,
+      25,
+      26,
+      29,
+      31,
+      45,
+      47,
+      55
+    ]
+  },
+  "measurement_columns_by_mode": {
+    "clean": [
+      "head_1",
+      "head_3",
+      "head_6",
+      "head_11",
+      "head_16",
+      "head_25",
+      "head_26",
+      "head_29",
+      "head_31",
+      "head_45",
+      "head_47",
+      "head_55"
+    ],
+    "scenario_noisy": [
+      "head_noisy_1",
+      "head_noisy_3",
+      "head_noisy_6",
+      "head_noisy_11",
+      "head_noisy_16",
+      "head_noisy_25",
+      "head_noisy_26",
+      "head_noisy_29",
+      "head_noisy_31",
+      "head_noisy_45",
+      "head_noisy_47",
+      "head_noisy_55"
+    ]
+  },
+  "ridge_alpha": 0.001,
+  "lasso_alpha": 1e-05,
+  "tsvd_rank": 8,
+  "effective_network": {
+    "grouping": "geographic",
+    "cluster_count": 8,
+    "aggregation": "mean"
+  },
+  "regional_v2": {
+    "grouping": "geographic",
+    "cluster_count": 8,
+    "aggregation": "mean",
+    "region_solver": "nnls"
+  },
+  "ambiguity_corr_threshold": 0.98,
+  "git": {
+    "branch": "kevin-test",
+    "commit": "1c1030501c85c507c6d4266a369f95997de7112d"
+  }
+}

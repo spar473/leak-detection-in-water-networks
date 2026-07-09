@@ -2,6 +2,11 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.DS_Store
+data/**/.tile_cache/
+data/current/**/network_topology.html
+data/current/**/raw_gis/
+results/current/**/full_experiment/cache/
 
 # C extensions
 *.so
@@ -133,6 +138,7 @@ dmypy.json
 Thumbs.db
 
 # Project-specific
+**/.tile_cache/
 data/networks_generated/*.json
 data/synthetic/**/*.csv
 plots/**/*.png
@@ -146,12 +152,18 @@ results/**/*.log
 results/**/*.png
 results/**/*.svg
 results/**/*.html
+!results/current/
+!results/current/**
+results/current/**/full_experiment/cache/
+results/current/**/full_experiment/cache/**
+results/current/**/cache/
+results/current/**/cache/**
 results/archive/
 results/archive/**
-!results/real_life_like_research/
-!results/real_life_like_research/**
 results/**/_tmp*/
 results/**/_tmp*/**
+results/**/*.db
+results/**/*.db-journal
 **/archive/
 **/archive/**
 **/*archive*/

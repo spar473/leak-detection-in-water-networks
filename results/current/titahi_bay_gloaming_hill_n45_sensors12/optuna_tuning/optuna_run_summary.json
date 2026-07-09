@@ -1,0 +1,35 @@
+{
+  "study_name": "nonlinear_pipeline_hardened_v1",
+  "storage": "sqlite:///C:/Users/thash/OneDrive/Desktop/P4P/results/current/titahi_bay_gloaming_hill_n45_sensors12/optuna_tuning/study.db",
+  "sampler_seed": 20260630,
+  "sampler_startup_trials": 5,
+  "validation_seeds": [
+    7001,
+    7002,
+    7003
+  ],
+  "test_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "successful_trials": 10,
+  "best_trial_number": 5,
+  "best_validation_score": 0.4930305181111111,
+  "best_params": {
+    "candidate_k": 8,
+    "ridge_alpha": 1.458585293183413e-12,
+    "max_nfev": 45,
+    "fit_pressure_bias": true
+  },
+  "objective": "exact_set_rate - 0.10 * graph_distance - 0.002 * runtime_seconds",
+  "oracle_leak_count": true,
+  "held_out_test": {
+    "total_cases": 150,
+    "exact_leak_set_hit_rate": 0.49333333333333335,
+    "mean_graph_distance": 0.72,
+    "mean_runtime_s": 1.4916297706667077
+  }
+}

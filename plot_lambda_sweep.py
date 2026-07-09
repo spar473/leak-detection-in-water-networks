@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Plot validation performance across lambda values."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+
+def summarize_lambda_selection(lambda_selection: pd.DataFrame) -> pd.DataFrame:
+    group_cols = ["model", "lambda"]
+    if "l1_ratio" in lambda_selection.columns and lambda_selection["l1_ratio"].notna().any():
+        group_cols.append("l1_ratio")
+
+    rows = []
+    for keys, group in lambda_selection.groupby(group_cols, dropna=False):
+        if not isinstance(keys, tuple):
+            keys = (keys,)
+        row = dict(zip(group_cols, keys))
+        best_f1 = group.sort_values(["f1", "recall", "precision"], ascending=[False, False, False]).iloc[0]
+        row.update(
+            {
+                "top_1_accuracy": float(group["top_1_accuracy"].iloc[0]),
+                "top_3_accuracy": float(group["top_3_accuracy"].iloc[0]),
+                "best_f1": float(best_f1["f1"]),
+                "best_f1_threshold": float(best_f1["threshold"]),
+                "best_f1_recall": float(best_f1["recall"]),
+                "best_f1_precision": float(best_f1["precision"]),
+            }
+        )
+        rows.append(row)
+    return pd.DataFrame(rows).sort_values(group_cols)
+
+
+def plot_metric(summary: pd.DataFrame, metric: str, output_path: Path) -> None:
+    fig, ax = plt.subplots(figsize=(9.5, 5.0))
+    for model, group in summary.groupby("model"):
+        ax.plot(group["lambda"], group[metric], marker="o", linewidth=1.7, markersize=3.5, label=model)
+    ax.set_xscale("log")
+    ax.set_xlabel("lambda")
+    ax.set_ylabel(metric.replace("_", " "))
+    ax.set_ylim(-0.02, 1.02)
+    ax.grid(True, alpha=0.28)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=220)
+    plt.close(fig)
+
+
+def run(args: argparse.Namespace) -> None:
+    input_path = Path(args.input)
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    lambda_selection = pd.read_csv(input_path)
+    summary = summarize_lambda_selection(lambda_selection)
+    summary.to_csv(output_dir / "lambda_sweep_summary.csv", index=False)
+
+    plot_metric(summary, "top_1_accuracy", output_dir / "lambda_sweep_top1.png")
+    plot_metric(summary, "top_3_accuracy", output_dir / "lambda_sweep_top3.png")
+    plot_metric(summary, "best_f1", output_dir / "lambda_sweep_best_f1.png")
+
+    best = summary.sort_values(["model", "top_1_accuracy", "top_3_accuracy"], ascending=[True, False, False])
+    print(best.groupby("model").head(5).to_string(index=False))
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Plot lambda sweep performance")
+    parser.add_argument("--input", required=True, help="Path to lambda_selection.csv")
+    parser.add_argument("--output-dir", required=True)
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    run(parse_args())

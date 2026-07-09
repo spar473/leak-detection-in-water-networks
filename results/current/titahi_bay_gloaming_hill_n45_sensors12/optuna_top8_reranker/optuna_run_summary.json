@@ -1,0 +1,38 @@
+{
+  "study_name": "top8_reranker_v1",
+  "storage": "sqlite:///C:/Users/thash/OneDrive/Desktop/P4P/results/current/titahi_bay_gloaming_hill_n45_sensors12/optuna_top8_reranker/study.db",
+  "sampler_seed": 20260630,
+  "sampler_startup_trials": 5,
+  "validation_seeds": [
+    9001,
+    9002,
+    9003
+  ],
+  "test_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "successful_trials": 5,
+  "best_trial_number": 3,
+  "best_validation_score": 0.4773215083555551,
+  "best_params": {
+    "candidate_k": 8,
+    "ridge_alpha": 3.0842152602662943e-07,
+    "max_nfev": 20,
+    "fit_pressure_bias": true,
+    "complexity_penalty": 0.39418752454287775,
+    "ridge_prior_strength": 0.5591851794982394
+  },
+  "objective": "exact_set_rate + 0.15 * leak_count_accuracy - 0.10 * graph_distance - 0.002 * runtime_seconds",
+  "oracle_leak_count": false,
+  "held_out_test": {
+    "total_cases": 30,
+    "exact_leak_set_hit_rate": 0.23333333333333334,
+    "leak_count_accuracy": 0.4666666666666667,
+    "mean_graph_distance": 1.2666666666666666,
+    "mean_runtime_s": 2.9105161733334777
+  }
+}

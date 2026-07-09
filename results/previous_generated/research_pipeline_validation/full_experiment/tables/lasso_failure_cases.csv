@@ -1,0 +1,2 @@
+case_id,trial,leak_count,sensor_count,noise_level,method,true_leak_node,true_leak_nodes,predicted_top_node,graph_distance_error,euclidean_distance_error,geographic_distance_error_m,true_magnitude,predicted_magnitude,magnitude_error,residual_norm,sparsity,rank_A,condition_number_A,lambda_value,failure_type
+1c3e048e86,0,1,6,0.01,LASSO,27,27,6,5.0,1953.0295230067568,1469.9959672946484,0.007277568001101748,0.0018150707306094764,0.005462497270492271,0.0053597202703588465,15,5,1.1286799992595203e+18,0.0001,wrong_region

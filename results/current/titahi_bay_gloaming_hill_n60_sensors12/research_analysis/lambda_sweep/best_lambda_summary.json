@@ -1,0 +1,22 @@
+{
+  "ridge": {
+    "l_curve_corner_lambda": 1.5941590374559964,
+    "best_engineering_lambda": 15.48365256585496,
+    "best_engineering_mean_graph_distance": 0.52,
+    "best_engineering_mean_geographic_error_m": 100.51175097666412,
+    "best_engineering_within_2_hop_accuracy": 0.96,
+    "best_engineering_top_5_accuracy": 0.28,
+    "best_accuracy_lambda": 15.48365256585496,
+    "best_accuracy_top_1": 0.0
+  },
+  "lasso": {
+    "l_curve_corner_lambda": 0.03605471154250499,
+    "best_engineering_lambda": 0.00017912844546220022,
+    "best_engineering_mean_graph_distance": 1.36,
+    "best_engineering_mean_geographic_error_m": 265.4148083279355,
+    "best_engineering_within_2_hop_accuracy": 0.8,
+    "best_engineering_top_5_accuracy": 0.08,
+    "best_accuracy_lambda": 0.00017912844546220022,
+    "best_accuracy_top_1": 0.0
+  }
+}

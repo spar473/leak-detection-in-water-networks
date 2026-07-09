@@ -25,6 +25,68 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+
+def explain_generation_plan(args: argparse.Namespace) -> None:
+    """Print the generation pipeline and key settings without writing files."""
+    print("Real-life-like network generation plan")
+    print("=" * 44)
+    print("Pipeline:")
+    print("  1. Build a connected spatial graph")
+    print("     - Poisson-spaced node coordinates")
+    print("     - Delaunay candidate edges")
+    print("     - Minimum-spanning-tree backbone")
+    print("     - Extra local edges until target meshedness")
+    print("  2. Choose source node 0 from the high north-west area")
+    print("  3. Assign node elevation, pressure zone, population, and base demand")
+    print("  4. Assign pipe material, diameter, age, roughness, soil, and leak-risk weight")
+    print("  5. Place synthetic isolation valves and hydrants")
+    print("  6. Generate hourly residential demand")
+    print("  7. Generate slow leaks and bursts, scaled to target leakage fraction")
+    print("  8. Write network.json, CSV asset tables, leak_events.csv, and metadata.json")
+    print()
+    print("Settings:")
+    print(f"  nodes: {args.nodes}")
+    print(f"  population: {args.population}")
+    print(f"  area_size_m: {args.area_size}")
+    print(f"  meshedness: {args.meshedness}")
+    print(f"  days: {args.days}")
+    print(f"  target_leakage_fraction: {args.target_leakage_fraction}")
+    print(f"  seed: {args.seed}")
+    print(f"  output: {args.output}")
+    print()
+    print("Outputs:")
+    for name in (
+        "network.json",
+        "nodes.csv",
+        "pipes.csv",
+        "valves_hydrants.csv",
+        "demand_timeseries.csv",
+        "leak_events.csv",
+        "metadata.json",
+    ):
+        print(f"  - {name}")
+
+
+def build_explain_parser() -> argparse.ArgumentParser:
+    """Small parser used before importing optional modelling dependencies."""
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--nodes", type=int, default=40)
+    parser.add_argument("--population", type=int, default=180)
+    parser.add_argument("--area-size", type=float, default=500.0)
+    parser.add_argument("--meshedness", type=float, default=0.28)
+    parser.add_argument("--days", type=int, default=14)
+    parser.add_argument("--target-leakage-fraction", type=float, default=0.22)
+    parser.add_argument("--seed", type=int, default=20260507)
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent / "data" / "real_life_like")
+    parser.add_argument("--explain", action="store_true")
+    return parser
+
+
+if "--explain" in sys.argv:
+    explain_args, _unknown = build_explain_parser().parse_known_args()
+    explain_generation_plan(explain_args)
+    raise SystemExit(0)
+
 import networkx as nx
 import numpy as np
 import pandas as pd
@@ -327,9 +389,9 @@ def generate_demand_timeseries(nodes_df: pd.DataFrame, days: int, rng: np.random
 
 def weighted_pipe_ids(pipes_df: pd.DataFrame, rng: np.random.Generator, size: int) -> np.ndarray:
     """Sample pipe IDs using leak risk weights."""
-    weights = pipes_df["leak_risk_weight"].to_numpy(dtype=float)
+    weights = np.asarray(pipes_df["leak_risk_weight"], dtype=float)
     weights = weights / weights.sum()
-    return rng.choice(pipes_df["pipe_id"].to_numpy(), size=size, replace=True, p=weights)
+    return rng.choice(np.asarray(pipes_df["pipe_id"]), size=size, replace=True, p=weights)
 
 
 def generate_leak_events(
@@ -537,11 +599,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--seed", type=int, default=20260507, help="Random seed")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory")
+    parser.add_argument(
+        "--explain",
+        action="store_true",
+        help="Print the generation pipeline and settings, then exit without writing files",
+    )
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.explain:
+        explain_generation_plan(args)
+        return
+
     if args.nodes < 8:
         raise ValueError("--nodes must be at least 8 for a meaningful distribution network")
     if not 0.0 <= args.meshedness <= 1.0:

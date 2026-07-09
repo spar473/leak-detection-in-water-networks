@@ -39,6 +39,16 @@ def load_demand_timeseries(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def average_demand_profile_m3s(demand_ts: pd.DataFrame, network_demands: np.ndarray, num_nodes: int):
+    """Return mean demand profile in m3/s from demand_timeseries.csv values stored in L/s."""
+    demand_cols = [f"N{i}" for i in range(num_nodes) if f"N{i}" in demand_ts.columns]
+    if demand_cols:
+        avg_profile_lps = np.asarray(demand_ts.loc[:, demand_cols].astype(float).mean(axis=0), dtype=float)
+        if len(avg_profile_lps) == num_nodes:
+            return avg_profile_lps / 1000.0, "demand_timeseries_mean_lps_converted_to_m3s"
+    return np.asarray(network_demands, dtype=float), "network_json_demands_m3s"
+
+
 def resolve_real_folder(path: Path) -> Path:
     """Resolve either a direct run folder or the newest generated run under a root folder."""
     path = Path(path)
@@ -76,17 +86,36 @@ def map_pipe_to_target_node(network_json: Path) -> dict[str, int]:
     return mapping
 
 
+def load_network_sensor_nodes(network_json: Path) -> list[int]:
+    with open(network_json, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    metadata_nodes = data.get("metadata", {}).get("sensor_nodes", [])
+    return [int(node) for node in metadata_nodes]
+
+
 def choose_sensor_nodes(
     num_nodes: int,
     sensor_count: int,
     placement: str,
     rng: np.random.Generator,
     exclude_nodes: set[int] | None = None,
+    network_sensor_nodes: list[int] | None = None,
 ) -> list[int]:
-    """Choose all, evenly spaced, or random sensor nodes."""
+    """Choose all, network-defined, evenly spaced, or random sensor nodes."""
     candidates = [node for node in range(num_nodes) if not exclude_nodes or node not in exclude_nodes]
     if not candidates:
         raise ValueError("No candidate sensor nodes are available")
+    if placement == "network":
+        selected = [
+            int(node)
+            for node in (network_sensor_nodes or [])
+            if int(node) in candidates
+        ]
+        if sensor_count > 0:
+            selected = selected[:sensor_count]
+        if selected:
+            return sorted(selected)
+        placement = "even"
     if sensor_count <= 0 or sensor_count >= len(candidates):
         return candidates
     if placement == "even":
@@ -136,14 +165,24 @@ def build_sample_row(
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--real-folder", type=str, default=str(ROOT / "data" / "real_life_like"))
+    parser.add_argument(
+        "--real-folder",
+        type=str,
+        default=str(ROOT / "data" / "current" / "titahi_bay_gloaming_hill_n45_sensors12"),
+    )
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--train-samples", type=int, default=150)
     parser.add_argument("--test-samples", type=int, default=25)
     parser.add_argument("--leak-count", type=int, default=2)
     parser.add_argument("--noise-scale", type=float, default=1e-3)
     parser.add_argument("--sensor-count", type=int, default=10, help="0 means use all nodes as sensors")
-    parser.add_argument("--sensor-placement", choices=["random", "even"], default="random")
+    parser.add_argument("--sensor-placement", choices=["network", "random", "even"], default="network")
+    parser.add_argument(
+        "--leak-source",
+        choices=["events", "candidates"],
+        default="candidates",
+        help="Use mapped true leak events or broader generated leak candidates as scenario locations.",
+    )
     parser.add_argument(
         "--exclude-source",
         action="store_true",
@@ -166,6 +205,8 @@ def main():
     network_json = real_folder / "network.json"
     demand_ts = load_demand_timeseries(real_folder / "demand_timeseries.csv")
     leaks = load_leak_events(real_folder / "leak_events.csv")
+    leak_candidates_path = real_folder / "leak_candidates.csv"
+    leak_candidates = pd.read_csv(leak_candidates_path) if leak_candidates_path.exists() else pd.DataFrame()
 
     # Build mapping from pipe_id -> target node
     pipe_to_target = map_pipe_to_target_node(network_json)
@@ -177,12 +218,14 @@ def main():
 
     num_nodes = int(network.num_nodes)
     excluded_nodes = {0} if args.exclude_source else set()
+    network_sensor_nodes = load_network_sensor_nodes(network_json)
     sensor_nodes = choose_sensor_nodes(
         num_nodes,
         args.sensor_count,
         args.sensor_placement,
         rng,
         exclude_nodes=excluded_nodes,
+        network_sensor_nodes=network_sensor_nodes,
     )
 
     if args.out_dir:
@@ -191,16 +234,9 @@ def main():
         out_dir = real_folder / f"scenario_n{num_nodes}_{args.leak_count}leaks"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Use average daily demand profile as nodal demands for scenario generation
-    # demand_timeseries.csv columns are N0..N{n-1}
-    demand_cols = [f"N{i}" for i in range(num_nodes) if f"N{i}" in demand_ts.columns]
-    if demand_cols:
-        avg_profile = demand_ts[demand_cols].astype(float).mean(axis=0).to_numpy(dtype=float)
-        # ensure ordering by node index
-        if len(avg_profile) != num_nodes:
-            avg_profile = np.array(network.demands, dtype=float)
-    else:
-        avg_profile = np.array(network.demands, dtype=float)
+    # demand_timeseries.csv columns are N0..N{n-1} and are generated in L/s.
+    # The hydraulic solver and sensitivity matrix use m3/s.
+    avg_profile, demand_source = average_demand_profile_m3s(demand_ts, network.demands, num_nodes)
 
     # Compute sensitivity matrix A for the selected sensor nodes only.
     A_res = analyzer.compute_A(avg_profile, baseline_leaks=None, sensor_nodes=sensor_nodes)
@@ -211,20 +247,37 @@ def main():
     rows = []
     total = args.train_samples + args.test_samples
 
-    # Prepare candidate leak nodes (map pipe ids to nodes)
+    # Prepare candidate leak nodes. The map-backed network generator writes both
+    # true leak events for visualization and a broader leak-candidate table from
+    # pipe age/material propensity. The latter is usually a better train/test
+    # distribution because it avoids learning only the few marked event rows.
     candidate_nodes = []
     candidate_rates = []
-    for _, r in leaks.iterrows():
-        pid = str(r.get("pipe_id"))
-        node = pipe_to_target.get(pid)
-        if node is None:
-            continue
-        if int(node) in excluded_nodes:
-            continue
-        candidate_nodes.append(int(node))
-        # leak_events.csv stores rates in L/s (liters per second).
-        # Convert to m^3/s for the hydraulic solver (1 L/s = 1e-3 m^3/s).
-        candidate_rates.append(float(r.get("flow_rate_lps", 0.0)) / 1000.0)
+    if args.leak_source == "candidates" and not leak_candidates.empty:
+        for _, r in leak_candidates.iterrows():
+            node = r.get("node_index")
+            if pd.isna(node):
+                pid = str(r.get("pipe_id"))
+                node = pipe_to_target.get(pid)
+            if node is None or int(node) in excluded_nodes:
+                continue
+            rate_m3s = r.get("nominal_leak_rate_m3s")
+            if pd.isna(rate_m3s):
+                rate_m3s = float(r.get("nominal_leak_rate_lps", 0.0)) / 1000.0
+            candidate_nodes.append(int(node))
+            candidate_rates.append(float(rate_m3s))
+    else:
+        for _, r in leaks.iterrows():
+            pid = str(r.get("pipe_id"))
+            node = pipe_to_target.get(pid)
+            if node is None:
+                node = r.get("node_index")
+            if node is None or int(node) in excluded_nodes:
+                continue
+            candidate_nodes.append(int(node))
+            # leak_events.csv stores rates in L/s (liters per second).
+            # Convert to m^3/s for the hydraulic solver (1 L/s = 1e-3 m^3/s).
+            candidate_rates.append(float(r.get("flow_rate_lps", 0.0)) / 1000.0)
 
     if len(candidate_nodes) == 0:
         raise RuntimeError("No leak events could be mapped to network edges (pipe_id mapping missing)")
@@ -284,10 +337,19 @@ def main():
         "sensor_nodes": sensor_nodes,
         "sensor_selection": "all" if len(sensor_nodes) == num_nodes else args.sensor_placement,
         "excluded_nodes": sorted(excluded_nodes),
-        "leak_model": "pipe_events_mapped_to_target_nodes",
+        "leak_model": (
+            "leak_candidates_mapped_to_target_nodes"
+            if args.leak_source == "candidates" and not leak_candidates.empty
+            else "pipe_events_mapped_to_target_nodes"
+        ),
+        "leak_source": args.leak_source,
+        "candidate_node_count": len(set(candidate_nodes)),
+        "candidate_sample_count": len(candidate_nodes),
         "leak_count": args.leak_count,
         "noise_scale": args.noise_scale,
         "epsilon": args.epsilon,
+        "demand_source": demand_source,
+        "demand_units": "m3/s",
         "train_samples": args.train_samples,
         "test_samples": args.test_samples,
         "seed": args.seed,

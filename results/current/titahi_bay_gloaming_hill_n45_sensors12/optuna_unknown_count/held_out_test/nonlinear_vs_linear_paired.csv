@@ -1,0 +1,8 @@
+noise_level,leak_count,n,exact_rate_difference,exact_rate_difference_ci95_low,exact_rate_difference_ci95_high,nonlinear_exact_wins,nonlinear_exact_losses,graph_error_reduction,graph_error_reduction_ci95_low,graph_error_reduction_ci95_high
+all,all,60,0.03333333333333333,0.0,0.06666666666666667,2,0,0.2,0.0,0.4
+0.0,1,10,0.1,0.0,0.3,1,0,0.8,0.0,2.0
+0.0,2,10,0.0,0.0,0.0,0,0,0.0,0.0,0.0
+0.01,1,10,0.0,0.0,0.0,0,0,0.0,0.0,0.0
+0.01,2,10,0.0,0.0,0.0,0,0,0.0,0.0,0.0
+0.05,1,10,0.1,0.0,0.3,1,0,0.4,0.0,1.2
+0.05,2,10,0.0,0.0,0.0,0,0,0.0,0.0,0.0

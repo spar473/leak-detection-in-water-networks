@@ -1,0 +1,73 @@
+{
+  "network_path": "data/research_pipeline_map_network/network.json",
+  "scenario_dir": "data/research_pipeline_map_network/scenario_1leak_sensors6",
+  "network": {
+    "name": "network",
+    "num_nodes": 35,
+    "num_pipes": 47,
+    "node_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "sensor_nodes": [
+      2,
+      3,
+      13,
+      19,
+      25,
+      34
+    ]
+  },
+  "data": {
+    "scenario": "scenario_1leak_sensors6",
+    "leak_count": 1,
+    "train_samples": 20,
+    "test_samples": 5
+  },
+  "solver": {
+    "lambda_min": 1e-08,
+    "lambda_max": 100.0,
+    "n_lambdas": 7,
+    "cv_folds": 2,
+    "lasso_lambda": 1e-08,
+    "ridge_lambda": 1e-08,
+    "A_condition_number": 168038813629016.6
+  },
+  "baseline": {
+    "converged": true,
+    "iterations": 175
+  }
+}

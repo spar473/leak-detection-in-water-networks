@@ -1,0 +1,129 @@
+{
+  "network": "/Users/kevinnn.park/Documents/P4P/data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json",
+  "num_nodes": 45,
+  "num_edges": 61,
+  "sensor_counts": [
+    12
+  ],
+  "noise_levels": [
+    0.0,
+    0.01
+  ],
+  "leak_counts": [
+    1,
+    2
+  ],
+  "n_trials": 10,
+  "best_performing_method": {
+    "method": "LASSO",
+    "mean_graph_distance": 2.575,
+    "median_graph_distance": 1.5,
+    "mean_geographic_error_m": 418.91081879108697,
+    "median_geographic_error_m": 315.1704222875956,
+    "within_1_hop_accuracy": 0.5,
+    "within_2_hop_accuracy": 0.575,
+    "within_3_hop_accuracy": 0.675,
+    "top_1_accuracy": 0.1,
+    "top_3_accuracy": 0.225,
+    "top_5_accuracy": 0.225,
+    "average_inspection_nodes_until_hit": 21.65,
+    "inspection_success_at_3_nodes": 0.225,
+    "inspection_success_at_5_nodes": 0.225,
+    "inspection_success_at_10_nodes": 0.35,
+    "mean_matched_graph_distance_top5": 1.225,
+    "mean_matched_geographic_distance_top5_m": 236.1027705921862,
+    "leak_level_recall_at_5": 0.3125,
+    "scenario_level_success_at_5": 0.225,
+    "mean_magnitude_error": 0.023795117306198217,
+    "mean_residual_norm": 0.21827307126320356,
+    "mean_sparsity": 11.975
+  },
+  "worst_failure_cases": [
+    {
+      "case_id": "4a73af6923",
+      "method": "LASSO",
+      "true_leak_node": 4,
+      "predicted_top_node": 17,
+      "mean_graph_distance": 16.0,
+      "mean_geographic_error_m": 1753.1813470611146,
+      "top_5_accuracy": 1.0,
+      "residual_norm": 0.16941468561685022
+    },
+    {
+      "case_id": "6af159e676",
+      "method": "OLS",
+      "true_leak_node": 17,
+      "predicted_top_node": 1,
+      "mean_graph_distance": 14.0,
+      "mean_geographic_error_m": 1207.89737014421,
+      "top_5_accuracy": 0.0,
+      "residual_norm": 1.6955481341763445e-14
+    },
+    {
+      "case_id": "6af159e676",
+      "method": "Ridge",
+      "true_leak_node": 17,
+      "predicted_top_node": 16,
+      "mean_graph_distance": 12.0,
+      "mean_geographic_error_m": 783.7027314916594,
+      "top_5_accuracy": 0.0,
+      "residual_norm": 29.25483907250119
+    },
+    {
+      "case_id": "c143b04e07",
+      "method": "OLS",
+      "true_leak_node": 2,
+      "predicted_top_node": 26,
+      "mean_graph_distance": 12.0,
+      "mean_geographic_error_m": 1394.7413555194998,
+      "top_5_accuracy": 0.0,
+      "residual_norm": 2.2213332914670923e-14
+    },
+    {
+      "case_id": "4978b8e8c0",
+      "method": "OLS",
+      "true_leak_node": 41,
+      "predicted_top_node": 1,
+      "mean_graph_distance": 11.0,
+      "mean_geographic_error_m": 1731.63368031944,
+      "top_5_accuracy": 0.0,
+      "residual_norm": 1.133136458959611e-14
+    }
+  ],
+  "most_important_nodes": [
+    28,
+    31,
+    19,
+    34,
+    24
+  ],
+  "ols_unstable": true,
+  "effective_network_mean_graph_error_improvement": 1.075,
+  "top_maintenance_nodes": [
+    {
+      "node_id": 26,
+      "recommended_action": "inspect manually",
+      "maintenance_score": 0.5177321998828379
+    },
+    {
+      "node_id": 28,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.4816166230616391
+    },
+    {
+      "node_id": 1,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.3888223944744439
+    },
+    {
+      "node_id": 15,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.34422827658544164
+    },
+    {
+      "node_id": 29,
+      "recommended_action": "monitor",
+      "maintenance_score": 0.31167497107744935
+    }
+  ]
+}

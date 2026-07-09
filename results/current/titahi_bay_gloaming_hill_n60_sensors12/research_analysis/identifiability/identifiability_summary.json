@@ -1,0 +1,479 @@
+{
+  "matrix_shape": [
+    12,
+    60
+  ],
+  "rank": 12,
+  "effective_rank": 1.113079801763259,
+  "condition_number": 143864.9415564375,
+  "singular_values": [
+    41531.156778131975,
+    321.0478796977908,
+    101.56918771870731,
+    79.69632196205039,
+    74.18109986204271,
+    35.101249093928054,
+    23.59166675207629,
+    19.193204520925146,
+    9.422006481624306,
+    4.030645362799858,
+    1.3985037751704772,
+    0.2886815670921432
+  ],
+  "most_correlated_leak_node_pairs": [
+    {
+      "node_i": 1,
+      "node_j": 4,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 2,
+      "node_j": 7,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 2,
+      "node_j": 13,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 2,
+      "node_j": 20,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 5,
+      "node_j": 11,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 7,
+      "node_j": 13,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 7,
+      "node_j": 20,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 13,
+      "node_j": 20,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 16,
+      "node_j": 22,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 25,
+      "node_j": 33,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 46,
+      "node_j": 49,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 46,
+      "node_j": 51,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 49,
+      "node_j": 51,
+      "correlation": 1.0,
+      "abs_correlation": 1.0
+    },
+    {
+      "node_i": 5,
+      "node_j": 9,
+      "correlation": 0.9999999999999999,
+      "abs_correlation": 0.9999999999999999
+    },
+    {
+      "node_i": 25,
+      "node_j": 38,
+      "correlation": 0.9999999999999999,
+      "abs_correlation": 0.9999999999999999
+    },
+    {
+      "node_i": 51,
+      "node_j": 59,
+      "correlation": 0.9999999999999999,
+      "abs_correlation": 0.9999999999999999
+    },
+    {
+      "node_i": 9,
+      "node_j": 11,
+      "correlation": 0.9999999999999998,
+      "abs_correlation": 0.9999999999999998
+    },
+    {
+      "node_i": 14,
+      "node_j": 21,
+      "correlation": 0.9999999999999998,
+      "abs_correlation": 0.9999999999999998
+    },
+    {
+      "node_i": 33,
+      "node_j": 38,
+      "correlation": 0.9999999999999998,
+      "abs_correlation": 0.9999999999999998
+    },
+    {
+      "node_i": 49,
+      "node_j": 59,
+      "correlation": 0.9999999999999997,
+      "abs_correlation": 0.9999999999999997
+    },
+    {
+      "node_i": 46,
+      "node_j": 59,
+      "correlation": 0.9999999999999996,
+      "abs_correlation": 0.9999999999999996
+    },
+    {
+      "node_i": 28,
+      "node_j": 33,
+      "correlation": 0.9999999999999989,
+      "abs_correlation": 0.9999999999999989
+    },
+    {
+      "node_i": 25,
+      "node_j": 28,
+      "correlation": 0.9999999999999988,
+      "abs_correlation": 0.9999999999999988
+    },
+    {
+      "node_i": 28,
+      "node_j": 38,
+      "correlation": 0.9999999999999988,
+      "abs_correlation": 0.9999999999999988
+    },
+    {
+      "node_i": 30,
+      "node_j": 36,
+      "correlation": 0.9999999981558317,
+      "abs_correlation": 0.9999999981558317
+    }
+  ],
+  "least_observable_nodes": [
+    {
+      "node": 0,
+      "column_norm": 0.0,
+      "max_abs_column_correlation": 0.0,
+      "mean_abs_column_correlation": 0.0
+    },
+    {
+      "node": 23,
+      "column_norm": 0.11747500006789273,
+      "max_abs_column_correlation": 0.9997094658231943,
+      "mean_abs_column_correlation": 0.7503237858096776
+    },
+    {
+      "node": 34,
+      "column_norm": 0.18512150084550852,
+      "max_abs_column_correlation": 0.9993081952177298,
+      "mean_abs_column_correlation": 0.7938321070170248
+    },
+    {
+      "node": 32,
+      "column_norm": 0.18765253672274315,
+      "max_abs_column_correlation": 0.9993081952177298,
+      "mean_abs_column_correlation": 0.7962728079627209
+    },
+    {
+      "node": 29,
+      "column_norm": 0.19453218075056203,
+      "max_abs_column_correlation": 0.9997094658231943,
+      "mean_abs_column_correlation": 0.7400218723661638
+    },
+    {
+      "node": 27,
+      "column_norm": 0.3476895846419119,
+      "max_abs_column_correlation": 0.9209613468035314,
+      "mean_abs_column_correlation": 0.3940068964411664
+    },
+    {
+      "node": 44,
+      "column_norm": 2.4832124304813794,
+      "max_abs_column_correlation": 0.999999018825497,
+      "mean_abs_column_correlation": 0.896707882612688
+    },
+    {
+      "node": 41,
+      "column_norm": 2.568791982157516,
+      "max_abs_column_correlation": 0.999999018825497,
+      "mean_abs_column_correlation": 0.8966143257873345
+    },
+    {
+      "node": 35,
+      "column_norm": 2.713758055989518,
+      "max_abs_column_correlation": 0.9999976295056383,
+      "mean_abs_column_correlation": 0.8964656539582917
+    },
+    {
+      "node": 5,
+      "column_norm": 39.69828234298569,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.07682192032023075
+    },
+    {
+      "node": 9,
+      "column_norm": 39.698282344577436,
+      "max_abs_column_correlation": 0.9999999999999999,
+      "mean_abs_column_correlation": 0.07682192611790536
+    },
+    {
+      "node": 11,
+      "column_norm": 39.69828234458816,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.0768219261648026
+    },
+    {
+      "node": 40,
+      "column_norm": 215.28757249606835,
+      "max_abs_column_correlation": 0.9999999799094162,
+      "mean_abs_column_correlation": 0.8948022950545876
+    },
+    {
+      "node": 47,
+      "column_norm": 747.061408401093,
+      "max_abs_column_correlation": 0.9999999799094162,
+      "mean_abs_column_correlation": 0.8947851454394993
+    },
+    {
+      "node": 46,
+      "column_norm": 1089.197060931997,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9039420244932409
+    },
+    {
+      "node": 51,
+      "column_norm": 1089.1970609599744,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9039420244933678
+    },
+    {
+      "node": 49,
+      "column_norm": 1089.197061143279,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9039420244989339
+    },
+    {
+      "node": 59,
+      "column_norm": 1089.1970625508297,
+      "max_abs_column_correlation": 0.9999999999999999,
+      "mean_abs_column_correlation": 0.903942024325005
+    },
+    {
+      "node": 53,
+      "column_norm": 1247.9332043599106,
+      "max_abs_column_correlation": 0.999729428565084,
+      "mean_abs_column_correlation": 0.9047438582280631
+    },
+    {
+      "node": 55,
+      "column_norm": 1419.5952391849723,
+      "max_abs_column_correlation": 0.999948415699494,
+      "mean_abs_column_correlation": 0.9048544222464161
+    },
+    {
+      "node": 57,
+      "column_norm": 1457.0145658481365,
+      "max_abs_column_correlation": 0.999948415699494,
+      "mean_abs_column_correlation": 0.905182566727188
+    },
+    {
+      "node": 50,
+      "column_norm": 1659.067793431742,
+      "max_abs_column_correlation": 0.9999803187371749,
+      "mean_abs_column_correlation": 0.9054707799883567
+    },
+    {
+      "node": 52,
+      "column_norm": 1691.0407793979477,
+      "max_abs_column_correlation": 0.9999999617375831,
+      "mean_abs_column_correlation": 0.9053571770393064
+    },
+    {
+      "node": 58,
+      "column_norm": 1692.4804641792628,
+      "max_abs_column_correlation": 0.9999999952337869,
+      "mean_abs_column_correlation": 0.9053513323762307
+    },
+    {
+      "node": 54,
+      "column_norm": 1692.9892025042388,
+      "max_abs_column_correlation": 0.9999999952337869,
+      "mean_abs_column_correlation": 0.905349252711576
+    }
+  ],
+  "most_observable_nodes": [
+    {
+      "node": 19,
+      "column_norm": 38861.76923964829,
+      "max_abs_column_correlation": 0.9999868980051487,
+      "mean_abs_column_correlation": 0.9056777680841672
+    },
+    {
+      "node": 18,
+      "column_norm": 8152.240102707215,
+      "max_abs_column_correlation": 0.9999868980051487,
+      "mean_abs_column_correlation": 0.9055833916366572
+    },
+    {
+      "node": 56,
+      "column_norm": 5207.854969678142,
+      "max_abs_column_correlation": 0.9999928211329278,
+      "mean_abs_column_correlation": 0.9052967079660901
+    },
+    {
+      "node": 6,
+      "column_norm": 1795.5381000993693,
+      "max_abs_column_correlation": 0.9997563545732927,
+      "mean_abs_column_correlation": 0.9040604640663875
+    },
+    {
+      "node": 15,
+      "column_norm": 1779.9749178516563,
+      "max_abs_column_correlation": 0.9999999529763567,
+      "mean_abs_column_correlation": 0.9047133372451177
+    },
+    {
+      "node": 12,
+      "column_norm": 1779.76670137983,
+      "max_abs_column_correlation": 0.9999999529763567,
+      "mean_abs_column_correlation": 0.9047192446052301
+    },
+    {
+      "node": 3,
+      "column_norm": 1776.6706028110482,
+      "max_abs_column_correlation": 0.9999974746859006,
+      "mean_abs_column_correlation": 0.904795534295505
+    },
+    {
+      "node": 8,
+      "column_norm": 1775.1749275711802,
+      "max_abs_column_correlation": 0.9999974746859006,
+      "mean_abs_column_correlation": 0.9048285449679808
+    },
+    {
+      "node": 1,
+      "column_norm": 1763.6666280108211,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9049853088767279
+    },
+    {
+      "node": 4,
+      "column_norm": 1763.6666278833252,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.904985308876516
+    },
+    {
+      "node": 20,
+      "column_norm": 1760.7081385401948,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050249483414107
+    },
+    {
+      "node": 2,
+      "column_norm": 1760.70813854019,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050249483414106
+    },
+    {
+      "node": 7,
+      "column_norm": 1760.7081385401834,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050249483414106
+    },
+    {
+      "node": 13,
+      "column_norm": 1760.7081385401618,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050249483414078
+    },
+    {
+      "node": 10,
+      "column_norm": 1760.2207343982868,
+      "max_abs_column_correlation": 0.999999873225201,
+      "mean_abs_column_correlation": 0.9050282029723576
+    },
+    {
+      "node": 16,
+      "column_norm": 1759.0008321289044,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050365725534332
+    },
+    {
+      "node": 22,
+      "column_norm": 1759.0008321288828,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050365725534331
+    },
+    {
+      "node": 17,
+      "column_norm": 1758.1100191073172,
+      "max_abs_column_correlation": 0.9999998508153525,
+      "mean_abs_column_correlation": 0.9050427208424106
+    },
+    {
+      "node": 28,
+      "column_norm": 1756.9454772819438,
+      "max_abs_column_correlation": 0.9999999999999989,
+      "mean_abs_column_correlation": 0.9050503564402631
+    },
+    {
+      "node": 33,
+      "column_norm": 1756.94546348358,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050503572643955
+    },
+    {
+      "node": 25,
+      "column_norm": 1756.945463398244,
+      "max_abs_column_correlation": 1.0,
+      "mean_abs_column_correlation": 0.9050503572640776
+    },
+    {
+      "node": 38,
+      "column_norm": 1756.9454633833277,
+      "max_abs_column_correlation": 0.9999999999999999,
+      "mean_abs_column_correlation": 0.9050503572648528
+    },
+    {
+      "node": 26,
+      "column_norm": 1754.7251674523957,
+      "max_abs_column_correlation": 0.9999948854867768,
+      "mean_abs_column_correlation": 0.9050438015781263
+    },
+    {
+      "node": 21,
+      "column_norm": 1752.681953013438,
+      "max_abs_column_correlation": 0.9999999999999998,
+      "mean_abs_column_correlation": 0.9050706363110214
+    },
+    {
+      "node": 14,
+      "column_norm": 1752.6819522810447,
+      "max_abs_column_correlation": 0.9999999999999998,
+      "mean_abs_column_correlation": 0.9050706363213317
+    }
+  ]
+}
