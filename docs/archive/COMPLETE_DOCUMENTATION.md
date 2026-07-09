@@ -82,10 +82,10 @@ Important note: older documentation referred to root-level scripts such as `run_
 | `scripts/run_full_experiment.py` | Main full research pipeline: OLS/Ridge/LASSO comparison, diagnostics, effective-network refinement, regional search, node importance, maintenance recommendations, plots, HTML maps, summaries. |
 | `scripts/run_research_analysis_suite.py` | Scenario-file analysis suite for identifiability, OLS variants, lambda sweeps, topology, refinement, error maps, sensor sweeps, and demand uncertainty. |
 | `scripts/run_inverse_diagnostics.py` | Wrapper for current-dataset OLS-instability, topology/localisation, and effective-network inverse diagnostics. |
-| `scripts/analyze_ols_instability.py` | Standalone OLS/null-space/low-residual bad-localisation diagnostic workflow. |
-| `scripts/analyze_topology_vs_error.py` | Standalone topology/localisation error analysis entry point. |
-| `scripts/analyze_effective_network.py` | Standalone effective-network regional inverse analysis entry point. |
-| `scripts/analyze_regional_refinement_v2.py` | Regional-refinement-v2 evaluation with direct-vs-regional baselines and node-56-family diagnostics. |
+| `scripts/diagnostics/analyze_ols_instability.py` | Standalone OLS/null-space/low-residual bad-localisation diagnostic workflow. |
+| `scripts/diagnostics/analyze_topology_vs_error.py` | Standalone topology/localisation error analysis entry point. |
+| `scripts/diagnostics/analyze_effective_network.py` | Standalone effective-network regional inverse analysis entry point. |
+| `scripts/diagnostics/analyze_regional_refinement_v2.py` | Regional-refinement-v2 evaluation with direct-vs-regional baselines and node-56-family diagnostics. |
 | `scripts/evaluate_generated_scenarios.py` | Legacy wrapper around `scripts/research_pipeline/legacy_scenario_evaluator.py`. |
 | `scripts/benchmarks/run_sensor_density_full_scenario_grid.py` | Generates and analyzes one full network/scenario per node/sensor-count pair for the current grid benchmark. |
 | `scripts/benchmarks/create_sensor_density_full_scenario_grid_visuals.py` | Builds scenario-grid visual summary artifacts from sensor-placement strategy tables. |
@@ -295,10 +295,10 @@ Research orchestration layer
   scripts/run_full_experiment.py
   scripts/run_research_analysis_suite.py
   scripts/run_inverse_diagnostics.py
-  scripts/analyze_ols_instability.py
-  scripts/analyze_topology_vs_error.py
-  scripts/analyze_effective_network.py
-  scripts/analyze_regional_refinement_v2.py
+  scripts/diagnostics/analyze_ols_instability.py
+  scripts/diagnostics/analyze_topology_vs_error.py
+  scripts/diagnostics/analyze_effective_network.py
+  scripts/diagnostics/analyze_regional_refinement_v2.py
   scripts/evaluate_generated_scenarios.py
   scripts/research_pipeline/*.py
   scripts/benchmarks/*.py
@@ -1299,7 +1299,7 @@ python3 scripts/run_inverse_diagnostics.py \
 Single OLS-instability run:
 
 ```bash
-python3 scripts/analyze_ols_instability.py \
+python3 scripts/diagnostics/analyze_ols_instability.py \
   --network data/current/titahi_bay_gloaming_hill_n60_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n60_sensors12/scenario_2leaks \
   --output-dir results/current/titahi_bay_gloaming_hill_n60_sensors12/inverse_diagnostics/ols_instability \
@@ -1598,7 +1598,7 @@ Important invariant: generated placement helpers must not reintroduce node `0`, 
 
 - `build_reduced_sensitivity_matrix(A, network, node_to_cluster, aggregation)`
 
-`scripts/analyze_regional_refinement_v2.py`:
+`scripts/diagnostics/analyze_regional_refinement_v2.py`:
 
 - `_node56_family(node_ids, corr, threshold, explicit_nodes=None)`
 - `_summarise(per_sample, dataset, node56_family)`

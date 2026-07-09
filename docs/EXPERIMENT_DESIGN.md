@@ -55,7 +55,7 @@ Current solver families include:
 - Positive Elastic Net where used;
 - candidate and regional refinement helpers.
 
-Use `docs/SOLVER_AUDIT.md` for the distinction between unconstrained, post-hoc clipped, and true constrained solvers.
+Use `docs/archive/SOLVER_AUDIT.md` for the distinction between unconstrained, post-hoc clipped, and true constrained solvers.
 
 ## Sensor-Placement Strategies
 

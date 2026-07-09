@@ -92,7 +92,7 @@ The task is to recover the nonzero support of `x`, not only to fit `y`.
 | Positive Elastic Net | Constrained sparse regularised solver | Uses positive coefficients with elastic-net penalty | Fixed hyperparameters are not yet fully tuned |
 | Candidate/refinement solvers | Local refinement diagnostics | Refit leak rates over ranked candidate subsets | Residual improvement alone can worsen localisation |
 
-The solver audit in `docs/SOLVER_AUDIT.md` distinguishes true optimisation constraints from post-hoc clipping.
+The solver audit in `docs/archive/SOLVER_AUDIT.md` distinguishes true optimisation constraints from post-hoc clipping.
 
 ## Why Regularisation Is Needed
 

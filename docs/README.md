@@ -1,0 +1,39 @@
+# Documentation
+
+This folder keeps the active project docs small. Historical notes, audits, and
+older long-form reports live in `docs/archive/` so they remain available without
+crowding the main documentation surface.
+
+## Read First
+
+| Document | Purpose |
+| --- | --- |
+| `METHOD.md` | Inverse formulation, sensitivity matrix, solver framing, and metric rationale. |
+| `EXPERIMENT_DESIGN.md` | Dataset roles, scenario types, evidence classes, measurement modes, and fairness rules. |
+| `RESULTS_SUMMARY.md` | Cautious headline findings and pointers to current result tables. |
+| `LIMITATIONS.md` | Scope, modelling, validation, metric, and packaging limitations. |
+| `RUNBOOK.md` | Reproducible workflow commands and safe execution order. |
+| `RESULT_SCHEMAS.md` | Expected schemas for important CSV/JSON result artifacts. |
+| `SUPERVISOR_MEETING_READOUT.md` | Short supervisor-facing status, uncertainties, decisions, and next steps. |
+
+## Archive
+
+`docs/archive/` contains supporting material that is useful for provenance or
+final-report drafting, but is not the primary place to update current claims:
+
+| Document | Reason kept |
+| --- | --- |
+| `BASELINE_2026_07_02.md` | Frozen July 2026 baseline snapshot. |
+| `NEXT_PHASE_IMPLEMENTATION_READOUT.md` | Implementation readout for final-report consolidation outputs. |
+| `REGIONAL_REFINEMENT_AUDIT.md` | Background audit for regional/effective-network refinement. |
+| `SENSOR_PLACEMENT_AUDIT.md` | Sensor-placement evidence-class and node-0 policy audit. |
+| `SOLVER_AUDIT.md` | Solver naming and constrained/unconstrained caveats. |
+| `ENGSCI721_METHODOLOGY_ALIGNMENT.md` | Course-methodology alignment notes. |
+| `TITAHI_BAY_PUBLIC_SOURCE_REVIEW.md` | Public-source and GIS context. |
+| `research_pipeline.md` | Older pipeline-oriented implementation notes. |
+| `water-leak-localization-research.md` | Broader research notes. |
+| `deep-research-report.md` | Extended research narrative. |
+| `COMPLETE_DOCUMENTATION.md` | Older consolidated documentation bundle. |
+
+When current behaviour changes, update the active docs first and only update
+archived notes when preserving provenance requires it.

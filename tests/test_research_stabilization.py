@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "inverse-model"))
 
-from analyze_regional_refinement_v2 import _node56_family, _summarise  # noqa: E402
+from diagnostics.analyze_regional_refinement_v2 import _node56_family, _summarise  # noqa: E402
 from benchmarks.create_expanded_sensor_density_visuals import parse_dataset_label, scorecard_rows  # noqa: E402
 from benchmarks.run_sensor_density_full_scenario_grid import iter_cases as iter_full_grid_cases  # noqa: E402
 from research_pipeline import research_analysis  # noqa: E402

@@ -19,6 +19,7 @@ python -m unittest discover -s tests -p "test_*.py"
 Read the main workflow guide:
 
 - `docs/RUNBOOK.md`
+- `docs/README.md`
 
 ## Key Commands
 
@@ -59,9 +60,14 @@ python scripts/benchmarks/run_sensor_density_full_scenario_grid.py --version sen
 | `data/current/` | Current generated datasets and scenario folders |
 | `forward-model-refined/` | Graph, hydraulic, sensitivity, and measurement utilities |
 | `inverse-model/` | Inverse solvers, metrics, refinement, and experiment code |
-| `scripts/` | Orchestration, diagnostics, benchmarks, and visual-report scripts |
+| `scripts/` | Main orchestration scripts |
+| `scripts/diagnostics/` | Standalone diagnostic analysis entry points |
+| `scripts/benchmarks/` | Benchmark and scenario-grid runners |
+| `scripts/visual_reports/` | Figure/report bundle generators |
+| `scripts/research_pipeline/` | Shared implementation modules used by scripts |
 | `tests/` | Unit and smoke tests |
-| `docs/` | Runbook, method notes, audits, limitations, schemas, and final-report support docs |
+| `docs/` | Active method, experiment, result, limitation, schema, and runbook docs |
+| `docs/archive/` | Historical notes, audits, and long-form reports kept for provenance |
 | `results/current/` | Current benchmark outputs, visual summaries, manifests, and readouts |
 
 ## Main Datasets
@@ -85,6 +91,7 @@ python scripts/benchmarks/run_sensor_density_full_scenario_grid.py --version sen
 
 ## Documentation Map
 
+- `docs/README.md`: short documentation index.
 - `docs/METHOD.md`: modelling method and inverse formulation.
 - `docs/EXPERIMENT_DESIGN.md`: datasets, scenarios, solvers, metrics, fairness rules.
 - `docs/RESULTS_SUMMARY.md`: cautious final-report-oriented result summary.

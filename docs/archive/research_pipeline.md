@@ -174,7 +174,7 @@ Task 1 of the inverse diagnostics workflow is implemented as a standalone analys
 Single dataset:
 
 ```bash
-python scripts/analyze_ols_instability.py \
+python scripts/diagnostics/analyze_ols_instability.py \
   --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/inverse_diagnostics/ols_instability \
@@ -260,7 +260,7 @@ The notebook loads the generated CSVs and focuses the discussion on:
 Single dataset:
 
 ```bash
-python scripts/analyze_topology_vs_error.py \
+python scripts/diagnostics/analyze_topology_vs_error.py \
   --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/inverse_diagnostics/topology_analysis \
@@ -290,7 +290,7 @@ Use this stage to answer whether high-error nodes are topologically special, whe
 Single dataset:
 
 ```bash
-python scripts/analyze_effective_network.py \
+python scripts/diagnostics/analyze_effective_network.py \
   --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
   --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
   --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/inverse_diagnostics/effective_network \

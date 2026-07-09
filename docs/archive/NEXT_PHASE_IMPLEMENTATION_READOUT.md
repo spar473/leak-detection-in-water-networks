@@ -6,8 +6,8 @@ Implemented a consolidation layer for final-report evidence. The new script buil
 
 ## 2. Files Created
 
-- `docs/DOCUMENTATION_INDEX.md`
-- `docs/NEXT_PHASE_IMPLEMENTATION_READOUT.md`
+- `docs/README.md`
+- `docs/archive/NEXT_PHASE_IMPLEMENTATION_READOUT.md`
 - `scripts/build_next_phase_research_outputs.py`
 - `tests/test_next_phase_research_outputs.py`
 - `results/current/final_benchmark_scorecard.csv`

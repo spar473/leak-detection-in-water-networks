@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -26,6 +27,13 @@ os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
 
 import numpy as np
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+INVERSE_MODEL = ROOT / "inverse-model"
+SCRIPTS = ROOT / "scripts"
+for _path in (ROOT, INVERSE_MODEL, SCRIPTS):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
 
 from research_pipeline.common import NetworkData, load_network_data
 from research_pipeline.effective_network_deep_analysis import (

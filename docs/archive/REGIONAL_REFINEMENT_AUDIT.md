@@ -22,7 +22,7 @@ where `A` is the sensor sensitivity matrix, `x` is a sparse non-negative nodal l
 ### Effective-network clustering
 
 - Implementation: `scripts/research_pipeline/effective_network.py` and `scripts/research_pipeline/effective_network_deep_analysis.py`.
-- CLI entry: `scripts/analyze_effective_network.py`.
+- CLI entry: `scripts/diagnostics/analyze_effective_network.py`.
 - Method type: cluster-level/effective-network prediction with optional local refinement inside selected regions.
 - Required inputs: parsed `NetworkData`, sensitivity matrix `A`, measurements `y`, truth `x_true`, node ids, sensor nodes, grouping method, cluster count, aggregation mode, solver, and selected top-region count.
 - Operation: build node-to-region groupings, reduce `A` into region columns using mean or sum aggregation, solve the reduced inverse problem, select top regions, solve locally within the selected node set, and compare against direct full-network baselines.
@@ -42,7 +42,7 @@ where `A` is the sensor sensitivity matrix, `x` is a sparse non-negative nodal l
 
 ### Regional refinement v2
 
-- Implementation: `scripts/analyze_regional_refinement_v2.py`.
+- Implementation: `scripts/diagnostics/analyze_regional_refinement_v2.py`.
 - Method type: cluster-level regional refinement plus local candidate reporting.
 - Required inputs: network JSON, scenario directory with `sensitivity_A.npy` and `test.csv`, region configs, local solvers, reporting modes, top-region counts, ambiguity correlation thresholds, and optional reference effective-network summary.
 - Operation: recompute two geographic NNLS region configs, evaluate direct baselines, vary selected top-region count and local solver, and optionally expand reported candidates using sensitivity-column correlation.

@@ -160,7 +160,7 @@ Use:
 - `results/current/validation_confidence_intervals.csv`;
 - `results/current/regional_refinement_validation/n60_sensors12_smoke_max5/regional_refinement_summary.csv`;
 - `results/current/regional_refinement_validation/n60_sensors12_smoke_max5/regional_refinement_rows.csv`;
-- `docs/REGIONAL_REFINEMENT_AUDIT.md`.
+- `docs/archive/REGIONAL_REFINEMENT_AUDIT.md`.
 
 Regional refinement should only be claimed as successful for a specific dataset/model/measurement-mode/configuration when graph/geographic errors and percent-improved statistics support it. Residual improvement alone is insufficient.
 

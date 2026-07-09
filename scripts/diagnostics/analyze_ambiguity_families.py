@@ -19,7 +19,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 INVERSE_MODEL = ROOT / "inverse-model"
 SCRIPTS = ROOT / "scripts"
 for _path in (ROOT, INVERSE_MODEL, SCRIPTS):

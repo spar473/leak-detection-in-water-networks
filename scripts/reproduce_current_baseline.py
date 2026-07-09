@@ -127,7 +127,7 @@ STEPS: tuple[Step, ...] = (
         name="run-sensitivity-stability",
         purpose="Validate finite-difference sensitivity stability across epsilon values.",
         command=(
-            "python scripts/analyze_sensitivity_epsilon_stability.py "
+            "python scripts/diagnostics/analyze_sensitivity_epsilon_stability.py "
             "--datasets "
             "data/current/titahi_bay_gloaming_hill_n45_sensors12 "
             "data/current/titahi_bay_gloaming_hill_n60_sensors12 "
