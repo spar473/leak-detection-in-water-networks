@@ -31,6 +31,7 @@ This is the source-of-truth map for current project documentation. It explains w
 | Document | Role | Status | Update when |
 | --- | --- | --- | --- |
 | `docs/REGIONAL_REFINEMENT_AUDIT.md` | Background audit for regional/effective-network refinement | Supporting evidence | Regional validation methods materially change |
+| `docs/ENGSCI721_METHODOLOGY_ALIGNMENT.md` | Course-material alignment note for inverse-problem, uncertainty, regularisation, and physics-informed methodology | Supporting evidence | Course-alignment assumptions or methodology gaps change |
 | `docs/TITAHI_BAY_PUBLIC_SOURCE_REVIEW.md` | Public-source and GIS context | Supporting evidence | Map/source assumptions or citations change |
 | `docs/research_pipeline.md` | Pipeline-oriented implementation notes | Supporting evidence | Pipeline structure changes materially |
 | `docs/water-leak-localization-research.md` | Broader research notes | Supporting evidence | Only if used in final-report drafting |

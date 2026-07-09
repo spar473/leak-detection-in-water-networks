@@ -34,8 +34,12 @@ The current results are not field validated. Public GIS geometry gives realistic
 - Many node sensitivity signatures are correlated, making exact node identification ambiguous.
 - OLS can fit residuals very well while producing poor localisation.
 - Regularisation and non-negativity improve stability but do not eliminate ambiguity.
+- The finite-difference sensitivity matrix is a local linearisation around one baseline hydraulic state; large leaks or changed demand/boundary states may require recomputing `A` or iterative relinearisation.
+- No discrepancy-principle parameter-choice policy is implemented because the current project does not have a field-calibrated sensor-noise model.
+- Current regularisation choices are validation and engineering-metric conventions, not field-calibrated optimum choices.
 - No full Bayesian inference is currently implemented.
 - Hyperparameter selection is still a research convention rather than a fully validated calibration procedure.
+- No neural, PINN, or learned surrogate model is currently validated against field data; physics-informed ML remains future work.
 
 ## Source/Reference Node
 
@@ -53,6 +57,7 @@ The current results are not field validated. Public GIS geometry gives realistic
 - Inspection-cost metrics assume ranked-node inspection and do not model crew logistics.
 - Ambiguity-aware metrics depend on the chosen sensitivity-correlation threshold.
 - Residual norm is a fit diagnostic only.
+- Bootstrap confidence intervals in current result tables summarise variability across synthetic experiment rows; they are not field-validation intervals, posterior credible intervals, or calibrated confidence sets for real leak parameters.
 
 ## Clean/Noisy Comparison Caveats
 
