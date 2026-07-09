@@ -82,6 +82,7 @@ Evidence class must be kept explicit:
 | `deployable_generated` | Generated placement that may support deployable comparison under fair grouping |
 | `diagnostic_ambiguity_targeted` | Diagnostic placement aimed at a specific ambiguity target |
 | `diagnostic_oracle` | Oracle-style diagnostic upper-bound row, not deployable evidence |
+| `legacy_unclear` | Older or unclassified row that should not be used for deployment claims without manual review |
 
 Diagnostic and oracle rows must stay separate from deployable evidence.
 
@@ -95,6 +96,7 @@ Measurement mode must be kept explicit:
 | `scenario_noisy` | Scenario noisy measurement columns |
 | `demand_perturbed` | Reduced demand/model-mismatch perturbation where available |
 | `demand_perturbed_plus_noise` | Demand perturbation plus noise in robustness diagnostics |
+| `synthetic_noise` | Legacy placement-sweep noise mode; keep separate from `scenario_noisy` |
 
 Do not compare clean alternative-placement rows directly against noisy current-reference rows.
 
@@ -125,12 +127,14 @@ Current baseline generation and benchmark scripts use deterministic seeds. Commo
 
 ## Fairness Rules
 
-- Compare rows only within the same dataset, model, measurement mode, evidence class, and compatible sensor count unless the report explicitly says it is a cross-network comparison.
+- Compare rows only within the same dataset, dataset role, node count, sensor count, model, measurement mode, and evidence class unless the report explicitly says it is a cross-network trend.
 - Do not mix clean generated-placement rows with scenario-noisy current-reference rows.
 - Keep `diagnostic_ambiguity_targeted` and `diagnostic_oracle` rows out of deployable rankings.
 - Keep node `0` out of generated sensor placements and generated leak candidates.
 - Report missing metrics as missing rather than filling them with misleading values.
 - Write new outputs to a new named folder when an experiment changes assumptions or invalidates old outputs.
+- Distinguish `fixed-baseline n45_sensors12` from `grid n45_sensors12`; the same short dataset label can appear in both roles.
+- Treat full-experiment rows that combine noise levels as explicit mixed-mode summaries, not as clean or scenario-noisy rows.
 
 ## Controlled Fixed-Network Comparisons
 
@@ -152,3 +156,20 @@ Cross-network comparisons use the sensor-density scenario grid under:
 - `results/current/sensor_density_full_scenario_grid_v1_engineering_metric_visual_summary/`.
 
 These comparisons are useful for trends with network size and sensor density. They should be described as scenario-grid trends rather than strict controlled comparisons, because each node/sensor-count pair has its own generated network and scenario.
+
+## Current Consolidation Outputs
+
+The next-phase consolidation outputs are produced by:
+
+```bash
+python scripts/build_next_phase_research_outputs.py
+```
+
+Expected outputs:
+
+- `results/current/final_benchmark_scorecard.csv`;
+- `results/current/regional_refinement_validation.csv`;
+- `results/current/ambiguity_threshold_sweep.csv`;
+- `results/current/sensor_placement_fairness_audit.csv`.
+
+These tables are designed for final-report evidence selection. They preserve `dataset_role`, `measurement_mode`, `evidence_class`, and source-file pointers so comparisons remain auditable.

@@ -273,3 +273,209 @@ Expected fields:
 - `missing_information`.
 
 The manifest is an inventory and interpretation aid. It is not a substitute for result CSVs.
+
+## `final_benchmark_scorecard.csv`
+
+Status: present at `results/current/final_benchmark_scorecard.csv`.
+
+Expected columns:
+
+- `dataset`;
+- `dataset_role`;
+- `baseline_family`;
+- `model`;
+- `method_family`;
+- `measurement_mode`;
+- `evidence_class`;
+- `sensor_count`;
+- `node_count`;
+- `sample_count`;
+- `mean_graph_error`;
+- `median_graph_error`;
+- `within_1_hop`;
+- `within_2_hop`;
+- `within_3_hop`;
+- `top1_hit_rate`;
+- `top3_any_hit`;
+- `top5_any_hit`;
+- `mean_geographic_error_m`;
+- `median_geographic_error_m`;
+- `mean_residual_norm`;
+- `median_residual_norm`;
+- `candidate_count_mean`;
+- `candidate_count_median`;
+- `ambiguity_threshold`;
+- `source_file`;
+- `notes`.
+
+`dataset_role` must distinguish fixed-baseline rows from sensor-density-grid rows.
+
+## `regional_refinement_validation.csv`
+
+Status: present at `results/current/regional_refinement_validation.csv`.
+
+Expected columns:
+
+- `dataset`;
+- `node_count`;
+- `sensor_count`;
+- `measurement_mode`;
+- `direct_model`;
+- `regional_model`;
+- `sample_count`;
+- `mean_graph_error_direct`;
+- `mean_graph_error_regional`;
+- `median_graph_error_direct`;
+- `median_graph_error_regional`;
+- `within_2_hop_direct`;
+- `within_2_hop_regional`;
+- `top3_any_hit_direct`;
+- `top3_any_hit_regional`;
+- `top5_any_hit_direct`;
+- `top5_any_hit_regional`;
+- `mean_candidate_count_regional`;
+- `true_node_retained_rate`;
+- `mean_graph_error_delta`;
+- `mean_residual_norm_direct`;
+- `mean_residual_norm_regional`;
+- `failure_mode_notes`;
+- `source_file`.
+
+Missing within-hop columns should remain empty/NaN if they cannot be reconstructed exactly from source rows.
+
+## `ambiguity_threshold_sweep.csv`
+
+Status: present at `results/current/ambiguity_threshold_sweep.csv`.
+
+Expected columns:
+
+- `dataset`;
+- `model`;
+- `measurement_mode`;
+- `threshold`;
+- `sample_count`;
+- `coverage_rate`;
+- `any_hit_rate`;
+- `all_hit_rate`;
+- `mean_candidate_count`;
+- `median_candidate_count`;
+- `p90_candidate_count`;
+- `mean_graph_error_of_top_candidate`;
+- `within_2_hop_of_top_candidate`;
+- `notes`.
+
+The current controlled threshold is cumulative absolute model-score mass. Candidate-count metrics must be non-negative.
+
+## `sensor_placement_fairness_audit.csv`
+
+Status: present at `results/current/sensor_placement_fairness_audit.csv`.
+
+Expected columns:
+
+- `dataset`;
+- `dataset_dir`;
+- `node_count`;
+- `sensor_count`;
+- `measurement_mode`;
+- `model`;
+- `placement`;
+- `evidence_class`;
+- `sensor_nodes`;
+- `includes_node0_sensor`;
+- `uses_clean_measurements`;
+- `uses_scenario_noisy_measurements`;
+- `uses_legacy_synthetic_noise`;
+- `is_diagnostic_oracle`;
+- `is_diagnostic_ambiguity_targeted`;
+- `is_deployable_generated`;
+- `is_current_reference`;
+- `fair_comparison_group_size`;
+- `invalid_if_compared_without_measurement_mode`;
+- `invalid_if_compared_without_evidence_class`;
+- `comparison_warning`;
+- `source_file`.
+
+Allowed `evidence_class` values are `current_reference`, `deployable_generated`, `diagnostic_ambiguity_targeted`, `diagnostic_oracle`, and `legacy_unclear`.
+
+## `controlled_regional_refinement_validation.csv`
+
+Status: present at `results/current/controlled_regional_refinement_validation.csv`.
+
+Expected columns:
+
+- `dataset`;
+- `node_count`;
+- `sensor_count`;
+- `measurement_mode`;
+- `model`;
+- `refinement_method`;
+- `top_k`;
+- `sample_count`;
+- `mean_graph_error_direct`;
+- `mean_graph_error_refined`;
+- `median_graph_error_direct`;
+- `median_graph_error_refined`;
+- `mean_delta_graph_error`;
+- `mean_delta_graph_error_ci_low`;
+- `mean_delta_graph_error_ci_high`;
+- `percent_improved`;
+- `percent_worsened`;
+- `direct_top3`;
+- `refined_top3`;
+- `top3_delta`;
+- `direct_top5`;
+- `refined_top5`;
+- `top5_delta`;
+- `mean_inspection_count_direct`;
+- `mean_inspection_count_refined`;
+- `mean_delta_inspection_count`;
+- `mean_delta_inspection_count_ci_low`;
+- `mean_delta_inspection_count_ci_high`;
+- `mean_residual_norm_direct`;
+- `mean_residual_norm_refined`;
+- `source_file`;
+- `notes`.
+
+Negative `mean_delta_graph_error` means regional refinement improved mean graph localisation error.
+
+## `validation_confidence_intervals.csv`
+
+Status: present at `results/current/validation_confidence_intervals.csv`.
+
+Expected columns:
+
+- `evidence_table`;
+- `dataset`;
+- `dataset_role`;
+- `model`;
+- `measurement_mode`;
+- `metric`;
+- `estimate`;
+- `ci_low`;
+- `ci_high`;
+- `sample_count`;
+- `method`;
+- `source_file`;
+- `notes`.
+
+Current intervals are non-parametric bootstrap 95% intervals over available synthetic per-case rows.
+
+## `ambiguity_threshold_policy.csv`
+
+Status: present at `results/current/ambiguity_threshold_policy.csv`.
+
+Expected columns:
+
+- `policy_name`;
+- `coverage_floor`;
+- `candidate_count_cap`;
+- `dataset`;
+- `model`;
+- `selected_threshold`;
+- `coverage_rate`;
+- `mean_candidate_count`;
+- `p90_candidate_count`;
+- `status`;
+- `notes`.
+
+Status values include `dataset_model_threshold_available`, `no_dataset_model_threshold`, `global_policy_available`, and `no_global_policy`.

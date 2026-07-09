@@ -116,6 +116,59 @@ Create inverse-diagnostics presentation plots:
 python scripts/create_inverse_diagnostics_presentation_plots.py
 ```
 
+## Next-Phase Consolidation Outputs
+
+Build the final-report consolidation tables:
+
+```bash
+python scripts/build_next_phase_research_outputs.py
+```
+
+Expected CSV outputs:
+
+- `results/current/final_benchmark_scorecard.csv`;
+- `results/current/regional_refinement_validation.csv`;
+- `results/current/ambiguity_threshold_sweep.csv`;
+- `results/current/sensor_placement_fairness_audit.csv`.
+
+Expected Markdown outputs:
+
+- `results/current/final_benchmark_scorecard.md`;
+- `results/current/regional_refinement_validation.md`;
+- `results/current/ambiguity_threshold_sweep.md`;
+- `results/current/sensor_placement_fairness_audit.md`.
+
+The command reads existing fixed-baseline, regional-refinement, sensor-density-grid, and placement-summary outputs. It also runs lightweight direct inverse solves for the ambiguity threshold sweep. It does not regenerate networks, hydraulic scenarios, or sensitivity matrices.
+
+Run the controlled all-fixed-dataset regional-validation harness:
+
+```bash
+python scripts/validate_regional_refinement.py --network data/current/titahi_bay_gloaming_hill_n45_sensors8/network.json --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors8/scenario_2leaks --output-dir results/current/regional_refinement_validation/controlled_all_fixed/n45_sensors8 --models ridge nnls positive_ridge --measurement-modes scenario_noisy --refinement-methods effective_network regional_v2 --top-k-values 3 5 --seed 42 --overwrite
+```
+
+```bash
+python scripts/validate_regional_refinement.py --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks --output-dir results/current/regional_refinement_validation/controlled_all_fixed/n45_sensors12 --models ridge nnls positive_ridge --measurement-modes scenario_noisy --refinement-methods effective_network regional_v2 --top-k-values 3 5 --seed 42 --overwrite
+```
+
+```bash
+python scripts/validate_regional_refinement.py --network data/current/titahi_bay_gloaming_hill_n60_sensors12/network.json --scenario-dir data/current/titahi_bay_gloaming_hill_n60_sensors12/scenario_2leaks --output-dir results/current/regional_refinement_validation/controlled_all_fixed/n60_sensors12 --models ridge nnls positive_ridge --measurement-modes scenario_noisy --refinement-methods effective_network regional_v2 --top-k-values 3 5 --seed 42 --overwrite
+```
+
+Build the controlled validation, confidence-interval, and ambiguity-policy summaries:
+
+```bash
+python scripts/build_validation_improvements.py
+```
+
+Expected additional outputs:
+
+- `results/current/controlled_regional_refinement_validation.csv`;
+- `results/current/controlled_regional_refinement_validation.md`;
+- `results/current/validation_confidence_intervals.csv`;
+- `results/current/validation_confidence_intervals.md`;
+- `results/current/ambiguity_threshold_policy.csv`;
+- `results/current/ambiguity_threshold_policy.md`.
+
 ## Safe Workflow Order
 
 1. Generate network.

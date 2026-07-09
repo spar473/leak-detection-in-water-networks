@@ -14,6 +14,7 @@ The current results are not field validated. Public GIS geometry gives realistic
 - Hazen-Williams parameters and generated network attributes are not calibrated against field measurements.
 - Current demand is synthetic or generated for scenario testing.
 - Demand perturbation experiments are reduced model-mismatch tests, not full hydraulic reruns.
+- Robustness remains a reduced diagnostic unless the hydraulic model and sensitivity matrix are rerun under perturbed demands.
 - Leaks are represented as non-negative extra nodal withdrawal.
 - The model uses a local linear sensitivity approximation around the baseline state.
 
@@ -23,6 +24,7 @@ The current results are not field validated. Public GIS geometry gives realistic
 - Leaks are synthetic and generated for benchmark scenarios.
 - Public GIS geometry has not been field validated.
 - There is no operational deployment, live monitoring data, or utility-confirmed leak archive.
+- Field deployment is out of scope for the current project.
 - There is no proof that generated source, demand, pipe, and asset assumptions match the real network.
 
 ## Inverse Problem
@@ -63,6 +65,7 @@ The current results are not field validated. Public GIS geometry gives realistic
 
 - `diagnostic_ambiguity_targeted` rows are probes, not deployable evidence.
 - `diagnostic_oracle` rows are upper-bound diagnostics, not deployment recommendations.
+- Diagnostic/oracle placements must not be used as deployment evidence in scorecards or final-report claims.
 - Node-56-family diagnostics are graph-specific and should be re-derived for each graph before making graph-specific claims.
 - Deployable generated placements must be ranked separately from diagnostic/oracle placements.
 

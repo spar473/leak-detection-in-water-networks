@@ -12,6 +12,22 @@ The current repository is a research baseline for synthetic leak-localisation ex
 - Sensor density and placement matter, but current deployable placement gains are modest compared with diagnostic/oracle upper bounds.
 - Regional refinement suggests a promising direction, but it remains a validation target rather than a settled method.
 
+## Next-Phase Consolidated Outputs
+
+The July 2026 consolidation adds four final-report-oriented evidence tables:
+
+| Output | What it consolidates |
+| --- | --- |
+| `results/current/final_benchmark_scorecard.csv` | Fixed-baseline solver rows plus sensor-density-grid scorecard rows with explicit `dataset_role`, `measurement_mode`, and `evidence_class` |
+| `results/current/regional_refinement_validation.csv` | All saved effective-network regional-refinement configurations across the three fixed datasets |
+| `results/current/controlled_regional_refinement_validation.csv` | Same-harness controlled direct-vs-regional validation across all three fixed datasets |
+| `results/current/validation_confidence_intervals.csv` | Bootstrap confidence intervals for fixed-baseline metrics and controlled regional deltas |
+| `results/current/ambiguity_threshold_sweep.csv` | Controlled candidate-set threshold sweep at 0.95, 0.98, 0.995, and 0.999 |
+| `results/current/ambiguity_threshold_policy.csv` | Explicit threshold policy screens for coverage and candidate-count limits |
+| `results/current/sensor_placement_fairness_audit.csv` | Sensor-placement evidence-class and measurement-mode fairness audit |
+
+The human-readable companions are the `.md` files with the same basenames. These outputs should be cited before older planning notes when making final-report claims.
+
 ## Best Current Solver Conclusions
 
 The engineering metric visual summary reports the following best method rows by mean graph distance first:
@@ -56,6 +72,15 @@ Cross-network trends should be reported as generated scenario-grid evidence, not
 
 The stabilized sensor-placement outputs suggest that deployable generated placements can modestly improve some clean NNLS rows, but diagnostic/oracle rows can be much stronger because they are allowed to target known ambiguity structure.
 
+The new fairness audit classifies 1360 placement rows:
+
+- `deployable_generated`: 800 rows;
+- `current_reference`: 240 rows;
+- `diagnostic_oracle`: 160 rows;
+- `diagnostic_ambiguity_targeted`: 160 rows.
+
+It found no rows with node `0` included as a sensor. It also confirms that clean, scenario-noisy, and legacy synthetic-noise rows coexist in broader placement groups, so comparisons must keep `measurement_mode` and `evidence_class` in the grouping key.
+
 For the `n60` stress test:
 
 - current clean NNLS mean graph error: 1.84, Top-3 any-hit 0.48;
@@ -64,6 +89,8 @@ For the `n60` stress test:
 - current scenario-noisy NNLS mean graph error: 5.08, Top-3 any-hit 0.08.
 
 Use `results/current/stabilized_sensor_placement_visual_summary/visual_metric_bundle.csv` and `results/current/stabilized_sensor_placement_visual_summary/deployable_diagnostic_scorecard.csv` for detailed rows.
+
+Use `results/current/sensor_placement_fairness_audit.csv` for the final deployability and fairness classification.
 
 ## Robustness Findings
 
@@ -81,9 +108,24 @@ The demand perturbation mode is a reduced model-mismatch stress test, not a full
 
 The current diagnostics suggest localisation errors are often structured by sensor distance and sensitivity-signature correlation. The `n60_sensors12` node-56 family is a useful case study: diagnostic/oracle placement can localise that family much better, but those rows are not deployable evidence.
 
+The controlled ambiguity threshold sweep reports the expected inspection-burden tradeoff under the cumulative absolute score-mass policy:
+
+| Threshold | Mean coverage rate | Mean candidate count |
+| ---: | ---: | ---: |
+| 0.950 | 0.493 | 15.56 |
+| 0.980 | 0.533 | 18.76 |
+| 0.995 | 0.587 | 22.08 |
+| 0.999 | 0.591 | 24.60 |
+
+Higher thresholds increased candidate-set size and modestly improved coverage on average, but the result is model- and dataset-dependent. No universal threshold should be claimed without supervisor/design approval.
+
+The threshold-policy screen confirms this. Under the tested policy screens, only 4 dataset/model-specific thresholds qualify and no policy produces qualifying thresholds for every dataset/model pair. For example, `n45_sensors12` with Ridge qualifies at threshold 0.95 under a coverage >= 0.80 and mean candidate-count <= 15 policy, but this does not transfer globally.
+
 Use:
 
 - `inverse-model/metrics/ambiguity.py` for ambiguity-aware metric definitions;
+- `results/current/ambiguity_threshold_sweep.csv`;
+- `results/current/ambiguity_threshold_policy.csv`;
 - `results/current/stabilized_sensor_placement_visual_summary/n60_node56_family_correlation_vs_error.png`;
 - `results/current/stabilized_sensor_placement_visual_summary/n60_key_rows_topk_scorecard.png`;
 - `results/current/inverse_diagnostics_summary.md`.
@@ -92,10 +134,30 @@ Ambiguity-aware results should be reported separately from strict forced-node To
 
 ## Regional-Refinement Finding
 
-Regional and effective-network methods suggest a promising research direction: they can reduce the candidate search space and improve some same-sample graph errors. The smoke validation on `n60_sensors12` includes both improved and worsened cases, so the fair conclusion is mixed but promising.
+Regional and effective-network methods suggest a promising research direction: they can reduce the candidate search space and improve some same-sample graph errors. The all-dataset consolidation includes 340 saved regional configuration rows across the three fixed datasets. Of these, 160 rows lower mean graph error relative to the same direct baseline, while 180 are equal or worse by mean graph error. The selected top-3 regions do not always retain all true leak regions, so refinement can hide the true leak outside the selected region.
+
+The stricter controlled harness rerun uses the same policy across all three fixed datasets: `scenario_noisy`, models `ridge`, `nnls`, and `positive_ridge`, methods `effective_network` and `regional_v2`, top-k values `3` and `5`, seed `42`, and all 25 test samples. In that controlled table, 22 of 36 rows improve mean graph error, 13 worsen, and 1 is unchanged.
+
+The strongest controlled result is `n60_sensors12` with NNLS: both `effective_network` and `regional_v2` at top-k 3 reduce mean graph error by -3.48 hops, with bootstrap 95% intervals roughly [-4.7, -2.24]. In contrast, `n45_sensors12` positive ridge often worsens and reduces Top-k success, so regional refinement should remain configuration-dependent rather than universal.
+
+Best regional rows by dataset/direct model are:
+
+| Dataset | Direct model | Direct mean graph error | Best regional mean graph error | Mean regional candidate count | True-region retained rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `n45_sensors8` | `nnls` | 1.42 | 1.14 | 20.00 | 0.60 |
+| `n45_sensors8` | `ridge` | 2.94 | 2.36 | 11.44 | 0.52 |
+| `n45_sensors12` | `nnls` | 0.90 | 0.70 | 18.92 | 0.88 |
+| `n45_sensors12` | `ridge` | 1.76 | 0.76 | 11.04 | 0.80 |
+| `n60_sensors12` | `nnls` | 5.06 | 1.58 | 22.16 | 0.48 |
+| `n60_sensors12` | `ridge` | 5.60 | 4.28 | 15.96 | 0.24 |
 
 Use:
 
+- `results/current/regional_refinement_validation.csv`;
+- `results/current/regional_refinement_validation.md`;
+- `results/current/controlled_regional_refinement_validation.csv`;
+- `results/current/controlled_regional_refinement_validation.md`;
+- `results/current/validation_confidence_intervals.csv`;
 - `results/current/regional_refinement_validation/n60_sensors12_smoke_max5/regional_refinement_summary.csv`;
 - `results/current/regional_refinement_validation/n60_sensors12_smoke_max5/regional_refinement_rows.csv`;
 - `docs/REGIONAL_REFINEMENT_AUDIT.md`.
@@ -112,6 +174,12 @@ Regional refinement should only be claimed as successful for a specific dataset/
 | Sensor-density coverage | `results/current/sensor_density_full_scenario_grid_v1/scenario_grid_manifest.csv` |
 | Sensor-density metrics | `results/current/sensor_density_full_scenario_grid_v1_visual_summary/scenario_grid_metric_bundle.csv` |
 | Sensor placement | `results/current/stabilized_sensor_placement_visual_summary/visual_metric_bundle.csv` |
+| Sensor placement fairness | `results/current/sensor_placement_fairness_audit.csv` |
 | Robustness | `results/current/robustness/n45_sensors12/robustness_summary.csv` |
-| Regional refinement | `results/current/regional_refinement_validation/n60_sensors12_smoke_max5/regional_refinement_summary.csv` |
+| Regional refinement | `results/current/regional_refinement_validation.csv` |
+| Controlled regional validation | `results/current/controlled_regional_refinement_validation.csv` |
+| Validation uncertainty | `results/current/validation_confidence_intervals.csv` |
+| Ambiguity threshold policy | `results/current/ambiguity_threshold_sweep.csv` |
+| Ambiguity policy screens | `results/current/ambiguity_threshold_policy.csv` |
+| Final benchmark scorecard | `results/current/final_benchmark_scorecard.csv` |
 | Baseline inventory | `results/current/baseline_manifest.json` |
