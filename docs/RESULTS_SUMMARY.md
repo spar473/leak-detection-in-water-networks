@@ -11,6 +11,38 @@ The current repository is a research baseline for synthetic leak-localisation ex
 - Graph-distance, within-hop, geographic, Top-k, inspection-cost, and ambiguity-aware metrics are better headline metrics than residual norm or exact Top-1 alone.
 - Sensor density and placement matter, but current deployable placement gains are modest compared with diagnostic/oracle upper bounds.
 - Regional refinement suggests a promising direction, but it remains a validation target rather than a settled method.
+- Nonlinear hydraulic refinement, unknown leak-count selection, and stacked reranking add a second benchmark track beyond the linear sensitivity model.
+
+## Nonlinear and ML Benchmark Findings
+
+The nonlinear benchmark generates measurements with full hydraulic solves,
+shortlists candidate nodes with Ridge, and then reranks/refines those candidates
+with hydraulic consistency checks. In the reported held-out benchmark,
+nonlinear hydraulic refinement improved exact leak-set recovery from 39.7% to
+66.1%. This is a strong result for the historical same-model benchmark, but the
+hardened protocol with demand/roughness mismatch and common pressure drift
+requires a fresh full run before making a broader claim.
+
+Unknown leak-count selection removes the assumption that the solver knows
+whether there is one or two leaks. The tuned unknown-count run achieved 35.0%
+exact support recovery and 65.0% count accuracy on 60 held-out cases. This
+improved exact support and count accuracy relative to the untuned baseline, but
+introduced a graph-error tradeoff.
+
+The stacked reranker combines Ridge rankings, linear residuals, and nonlinear
+hydraulic candidate features. On a 30-case held-out test it improved exact
+support recovery from 30.0% to 50.0%, while count accuracy improved only
+slightly and graph-error change was inconclusive. This should be reported as a
+promising preliminary ML result that needs a larger calibration/test run.
+
+Use:
+
+- `docs/CURRENT_STATUS.md`;
+- `results/current/titahi_bay_gloaming_hill_n45_sensors12/nonlinear_refinement_benchmark/`;
+- `results/current/titahi_bay_gloaming_hill_n45_sensors12/optuna_unknown_count/`;
+- `results/current/titahi_bay_gloaming_hill_n45_sensors12/stacked_reranker/`;
+- `scripts/research_pipeline/nonlinear_refinement.py`;
+- `scripts/research_pipeline/stacked_reranker.py`.
 
 ## Next-Phase Consolidated Outputs
 

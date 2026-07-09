@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import lsq_linear, nnls
 from sklearn.exceptions import ConvergenceWarning
-from sklearn.linear_model import Lasso
+from sklearn.linear_model import ElasticNet, Lasso
 import warnings
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -129,6 +129,7 @@ def load_scenario_arrays(csv_path: str | Path, A: np.ndarray, metadata: dict | N
 
 
 def singular_diagnostics(A: np.ndarray, tol: float = 1e-10) -> dict:
+    m, n = A.shape
     s = np.linalg.svd(A, compute_uv=False)
     if s.size == 0:
         rank = 0
@@ -142,11 +143,15 @@ def singular_diagnostics(A: np.ndarray, tol: float = 1e-10) -> dict:
         energy = np.cumsum(s**2) / (np.sum(s**2) + 1e-30)
     return {
         "shape": list(A.shape),
+        "num_sensors": int(m),
+        "num_candidate_nodes": int(n),
         "rank": rank,
+        "null_space_dimension": int(max(n - rank, 0)),
         "effective_rank": eff_rank,
         "singular_values": s,
         "condition_number": cond,
         "cumulative_energy": energy,
+        "problem_type": "underdetermined" if m < n else "overdetermined" if m > n else "square",
     }
 
 
@@ -227,6 +232,42 @@ def solve_lasso(A: np.ndarray, y: np.ndarray, alpha: float, non_negative: bool =
             model.fit(A_scaled, row)
         out[i] = model.coef_ / scales
     return out[0] if single else out
+
+
+def solve_elastic_net(
+    A: np.ndarray,
+    y: np.ndarray,
+    alpha: float,
+    l1_ratio: float = 0.5,
+    non_negative: bool = True,
+    max_iter: int = 50000,
+) -> np.ndarray:
+    single = y.ndim == 1
+    y2 = y.reshape(1, -1) if single else y
+    scales = np.linalg.norm(A, axis=0)
+    scales = np.where(scales > 1e-15, scales, 1.0)
+    A_scaled = A / scales
+    out = np.zeros((y2.shape[0], A.shape[1]), dtype=float)
+    for i, row in enumerate(y2):
+        model = ElasticNet(
+            alpha=float(alpha),
+            l1_ratio=float(l1_ratio),
+            fit_intercept=False,
+            max_iter=max_iter,
+            positive=bool(non_negative),
+        )
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", category=ConvergenceWarning)
+            model.fit(A_scaled, row)
+        out[i] = model.coef_ / scales
+    return out[0] if single else out
+
+
+def solve_lstsq_batch(A: np.ndarray, y: np.ndarray) -> np.ndarray:
+    single = y.ndim == 1
+    y2 = y.reshape(1, -1) if single else y
+    x = np.vstack([np.linalg.lstsq(A, row, rcond=None)[0] for row in y2])
+    return x[0] if single else x
 
 
 def solve_pinv(A: np.ndarray, y: np.ndarray) -> np.ndarray:

@@ -5,6 +5,12 @@
 - **Documentation refreshed**: 2026-07-02
 - **Status**: Research/prototype grade. The core forward model, inverse solvers, map-backed scenario generation, inverse-diagnostics workflows, sensor-density benchmark scripts, visual-report scripts, result artifacts, and unit tests are present and usable. The project is not yet production packaged, and the current hydraulic assumptions remain simplified.
 
+> Integration note: this archived bundle preserves the `kevin-test` long-form
+> documentation. Current integrated claims for the `Cleaned` nonlinear hydraulic
+> refinement, Optuna tuning, unknown leak-count selection, PCA signature
+> analysis, and stacked reranker work are maintained in `docs/CURRENT_STATUS.md`,
+> `docs/METHOD.md`, and `docs/RESULTS_SUMMARY.md`.
+
 ---
 
 ## Table of Contents

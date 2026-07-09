@@ -8,6 +8,7 @@ crowding the main documentation surface.
 
 | Document | Purpose |
 | --- | --- |
+| `CURRENT_STATUS.md` | Current benchmark status, nonlinear refinement, unknown-count, and stacked-reranker results. |
 | `METHOD.md` | Inverse formulation, sensitivity matrix, solver framing, and metric rationale. |
 | `EXPERIMENT_DESIGN.md` | Dataset roles, scenario types, evidence classes, measurement modes, and fairness rules. |
 | `RESULTS_SUMMARY.md` | Cautious headline findings and pointers to current result tables. |
@@ -37,3 +38,14 @@ final-report drafting, but is not the primary place to update current claims:
 
 When current behaviour changes, update the active docs first and only update
 archived notes when preserving provenance requires it.
+
+## Current Integrated Direction
+
+The active documentation should reflect both current research tracks:
+
+- Linear inverse diagnostics: OLS instability, sensitivity ambiguity,
+  topology-vs-error, sensor placement, regional/effective-network refinement,
+  NNLS, positive Ridge, Elastic Net, and graph/top-k/within-hop metrics.
+- Nonlinear and ML benchmarks: nonlinear hydraulic shortlist refinement,
+  Optuna tuning, unknown leak-count selection, PCA signature analysis,
+  within-cluster search, maintenance-priority outputs, and stacked reranking.

@@ -33,6 +33,7 @@ add_project_paths(include_root=False)
 
 from metrics import LeakLocalizationMetrics  # noqa: E402
 from research_pipeline.diagnostics import matrix_diagnostics, plot_l_curve, plot_singular_values
+from research_pipeline.benchmark import evaluate_localisation, mean_confidence_interval
 from research_pipeline.effective_network import (
     geographic_clusters,
     plot_clusters,
@@ -48,11 +49,12 @@ from research_pipeline.common import (
     build_measurements,
     choose_sensor_nodes,
     compute_or_load_full_sensitivity,
+    documented_leak_range,
     ensure_dirs,
     euclidean_distance,
     graph_distance,
-    haversine_m,
     load_network_data,
+    leak_candidate_indices,
     simulate_leaks,
     stable_case_hash,
 )
@@ -109,8 +111,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--top_k_regions", type=int, default=2)
     parser.add_argument("--max_recursion_depth", type=int, default=2)
     parser.add_argument("--min_region_size", type=int, default=4)
+    parser.add_argument("--within_cluster_max_leaks", type=int, default=2)
+    parser.add_argument("--within_cluster_shortlist_size", type=int, default=12)
+    parser.add_argument("--within_cluster_resamples", type=int, default=50)
+    parser.add_argument("--within_cluster_noise_fraction", type=float, default=0.01)
     parser.add_argument("--ridge_alpha", type=float, default=1e-3)
     parser.add_argument("--lasso_alpha", type=float, default=1e-4)
+    parser.add_argument("--leak_min", type=float, default=None, help="Minimum leak rate in m^3/s; defaults to network metadata")
+    parser.add_argument("--leak_max", type=float, default=None, help="Maximum leak rate in m^3/s; defaults to network metadata")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--results_dir", default="results/current/manual_full_experiment/tables")
     parser.add_argument("--figures_dir", default="results/current/manual_full_experiment/figures")
@@ -140,10 +148,10 @@ def evaluate_solution(
     pred_idx = int(ranked_indices[0]) if ranked_indices else int(np.argmax(np.abs(x_hat)))
     true_node = int(network.nodes[true_idx])
     pred_node = int(network.nodes[pred_idx])
-    true_nodes = [int(network.nodes[i]) for i in true_indices]
     predicted_top_nodes = [int(network.nodes[i]) for i in ranked_indices[:10]]
     true_magnitude = float(x_true[true_idx])
     predicted_magnitude = float(x_hat[pred_idx])
+    localisation = evaluate_localisation(network, x_true, x_hat, eligible_indices=range(len(x_hat)))
     metric_values = LeakLocalizationMetrics.engineering_metrics(
         x_true,
         x_hat,
@@ -162,8 +170,7 @@ def evaluate_solution(
         "noise_level": float(noise_level),
         "method": method,
         "true_leak_node": true_node,
-        "true_leak_nodes": ";".join(map(str, true_nodes)),
-        "predicted_top_node": pred_node,
+        **localisation,
         "predicted_top_nodes": ";".join(map(str, predicted_top_nodes)),
         "graph_distance_error": metric_values["graph_distance_top1"],
         "euclidean_distance_error": euclidean_distance(network, true_node, pred_node),
@@ -183,6 +190,36 @@ def evaluate_solution(
 
 def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
     """Save aggregate JSON summary and return the payload."""
+    results_df = results_df.copy()
+    fallback_columns = {
+        "mean_graph_distance": "graph_distance_error",
+        "median_graph_distance": "graph_distance_error",
+        "mean_geographic_error_m": "geographic_distance_error_m",
+        "median_geographic_error_m": "geographic_distance_error_m",
+        "top_1_accuracy": "top_1_hit",
+        "top_3_accuracy": "top_3_hit",
+        "top_5_accuracy": "top_5_hit",
+    }
+    for target, source in fallback_columns.items():
+        if target not in results_df.columns and source in results_df.columns:
+            results_df[target] = results_df[source]
+    optional_metric_columns = [
+        "within_1_hop_accuracy",
+        "within_2_hop_accuracy",
+        "within_3_hop_accuracy",
+        "average_inspection_nodes_until_hit",
+        "inspection_success_at_3_nodes",
+        "inspection_success_at_5_nodes",
+        "inspection_success_at_10_nodes",
+        "mean_matched_graph_distance_top5",
+        "mean_matched_geographic_distance_top5_m",
+        "leak_level_recall_at_5",
+        "scenario_level_success_at_5",
+    ]
+    for column in optional_metric_columns:
+        if column not in results_df.columns:
+            results_df[column] = np.nan
+
     grouped = (
         results_df.groupby("method")
         .agg(
@@ -204,6 +241,10 @@ def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
             mean_matched_geographic_distance_top5_m=("mean_matched_geographic_distance_top5_m", "mean"),
             leak_level_recall_at_5=("leak_level_recall_at_5", "mean"),
             scenario_level_success_at_5=("scenario_level_success_at_5", "mean"),
+            top_1_hit_rate=("top_1_hit", "mean"),
+            top_3_hit_rate=("top_3_hit", "mean"),
+            top_5_hit_rate=("top_5_hit", "mean"),
+            exact_leak_set_hit_rate=("exact_leak_set_hit", "mean"),
             mean_magnitude_error=("magnitude_error", "mean"),
             mean_residual_norm=("residual_norm", "mean"),
             mean_sparsity=("sparsity", "mean"),
@@ -214,6 +255,25 @@ def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
             ascending=[True, True, False, False, True],
         )
     )
+    ci_metrics = {
+        "mean_graph_distance": "mean_graph_distance",
+        "mean_geographic_error_m": "mean_geographic_error_m",
+        "top_1_hit": "top_1_hit_rate",
+        "top_3_hit": "top_3_hit_rate",
+        "exact_leak_set_hit": "exact_leak_set_hit_rate",
+    }
+    for row_index, row in grouped.iterrows():
+        method_rows = rows_matching(results_df, "method", str(row["method"]))
+        for source, target in ci_metrics.items():
+            if source not in method_rows.columns:
+                continue
+            _, low, high = mean_confidence_interval(
+                method_rows[source].to_numpy(dtype=float),
+                n_resamples=2_000,
+                seed=42 + int(row_index) * 101 + len(target),
+            )
+            grouped.loc[row_index, f"{target}_ci95_low"] = low
+            grouped.loc[row_index, f"{target}_ci95_high"] = high
     best = grouped.iloc[0].to_dict() if not grouped.empty else {}
     worst_cases = dataframe_records(
         select_columns(
@@ -284,6 +344,10 @@ def main() -> None:
     network = load_network_data(args.network)
     A_all = compute_or_load_full_sensitivity(args.network, cache_dir)
     rng = np.random.default_rng(args.seed)
+    candidate_indices = leak_candidate_indices(network)
+    documented_min, documented_max = documented_leak_range(network)
+    leak_min = documented_min if args.leak_min is None else args.leak_min
+    leak_max = documented_max if args.leak_max is None else args.leak_max
 
     node_importance_df = compute_node_importance(network, A_all=A_all)
     save_node_importance_outputs(node_importance_df, network, results_dir, figures_dir)
@@ -299,6 +363,7 @@ def main() -> None:
     diagnostic_rows: list[dict[str, object]] = []
     effective_rows: list[dict[str, object]] = []
     regional_rows: list[dict[str, object]] = []
+    within_cluster_rows: list[dict[str, object]] = []
     case_payloads: dict[str, CasePayload] = {}
     first_case_id: str | None = None
     first_sensors: list[int] | None = None
@@ -319,13 +384,29 @@ def main() -> None:
             )
 
             l_curve_lambdas = np.logspace(-8, 1, 32)
-            sample_x = simulate_leaks(1, network.num_nodes, 1, rng)[0]
+            sample_x = simulate_leaks(
+                1,
+                network.num_nodes,
+                1,
+                rng,
+                leak_min,
+                leak_max,
+                candidate_indices,
+            )[0]
             sample_y, _ = build_measurements(sample_x.reshape(1, -1), A, noise_level, rng)
             l_curve_df = pd.DataFrame(ridge_l_curve(A, sample_y[0], l_curve_lambdas))
             plot_l_curve(l_curve_df, figures_dir / f"l_curve_{diag_case_id}.png", f"Ridge L-curve ({diag_case_id})")
 
             for leak_count in args.leak_counts:
-                x_cases = simulate_leaks(args.n_trials, network.num_nodes, leak_count, rng)
+                x_cases = simulate_leaks(
+                    args.n_trials,
+                    network.num_nodes,
+                    leak_count,
+                    rng,
+                    leak_min,
+                    leak_max,
+                    candidate_indices,
+                )
                 y_cases, _ = build_measurements(x_cases, A, noise_level, rng)
 
                 for trial in range(args.n_trials):
@@ -429,10 +510,18 @@ def main() -> None:
                             max_depth=args.max_recursion_depth,
                             min_region_size=args.min_region_size,
                             solver_type="Ridge",
+                            within_cluster_max_leaks=args.within_cluster_max_leaks,
+                            within_cluster_shortlist_size=args.within_cluster_shortlist_size,
+                            resample_repeats=args.within_cluster_resamples,
+                            resample_noise_fraction=args.within_cluster_noise_fraction,
                             seed=args.seed,
                         )
                         true_node = int(network.nodes[int(np.argmax(x_cases[trial]))])
                         pred_node = as_int(regional["pred_node"])
+                        within_cluster = cast(dict[str, object], regional["within_cluster"])
+                        local_pred_node = as_int(within_cluster["local_pred_node"])
+                        combo_pred_node = as_int(within_cluster["combo_pred_node"])
+                        resample_pred_node = as_int(within_cluster["resample_pred_node"])
                         regional_rows.append(
                             {
                                 "case_id": case_id,
@@ -441,11 +530,32 @@ def main() -> None:
                                 "leak_count": leak_count,
                                 "true_node": true_node,
                                 "pred_node": pred_node,
+                                "local_pred_node": local_pred_node,
+                                "combo_pred_node": combo_pred_node,
+                                "resample_pred_node": resample_pred_node,
+                                "resample_confidence": float(cast(float, within_cluster["resample_confidence"])),
+                                "candidate_count": len(cast(list[int], within_cluster["candidate_nodes"])),
+                                "shortlist_nodes": ";".join(map(str, cast(list[int], within_cluster["shortlist_nodes"]))),
                                 "graph_distance_error": graph_distance(network, true_node, pred_node),
+                                "local_graph_distance_error": graph_distance(network, true_node, local_pred_node),
+                                "combo_graph_distance_error": graph_distance(network, true_node, combo_pred_node),
+                                "resample_graph_distance_error": graph_distance(network, true_node, resample_pred_node),
                                 "euclidean_distance_error": euclidean_distance(network, true_node, pred_node),
                                 "steps_json": json.dumps(regional["steps"]),
                             }
                         )
+                        for row in cast(list[dict[str, object]], within_cluster["trial_rows"]):
+                            within_cluster_rows.append(
+                                {
+                                    "case_id": case_id,
+                                    "sensor_count": sensor_count,
+                                    "noise_level": noise_level,
+                                    "leak_count": leak_count,
+                                    "true_node": true_node,
+                                    "regional_pred_node": pred_node,
+                                    **row,
+                                }
+                            )
                         if trial == 0:
                             plot_regional_search(
                                 network,
@@ -476,6 +586,8 @@ def main() -> None:
     effective_df.to_csv(results_dir / "effective_network_results.csv", index=False)
     regional_df = pd.DataFrame(regional_rows)
     regional_df.to_csv(results_dir / "regional_search_results.csv", index=False)
+    within_cluster_df = pd.DataFrame(within_cluster_rows)
+    within_cluster_df.to_csv(results_dir / "within_cluster_search_trials.csv", index=False)
 
     lasso_failures = identify_lasso_failures(results_df, cluster_maps["geographic"], results_dir / "lasso_failure_cases.csv")
     for idx, row in enumerate(dataframe_records(lasso_failures.head(5))):
@@ -529,8 +641,8 @@ def main() -> None:
         first_sensors or choose_sensor_nodes(network, args.sensor_counts[0], args.seed),
         figures_dir,
         results_dir,
+        regional_df=regional_df,
     )
-
     effective_improvement = None
     if not effective_df.empty:
         effective_improvement = float((effective_df["full_graph_error"] - effective_df["refined_graph_error"]).mean())
@@ -546,13 +658,17 @@ def main() -> None:
         "noise_levels": args.noise_levels,
         "leak_counts": args.leak_counts,
         "n_trials": args.n_trials,
+        "candidate_nodes": [int(network.nodes[index]) for index in candidate_indices],
+        "leak_rate_range_m3s": [leak_min, leak_max],
         "best_performing_method": summary.get("best_performing_method", {}),
         "worst_failure_cases": worst_failure_cases[:5],
         "most_important_nodes": node_importance_df.head(5)["node_id"].astype(int).tolist(),
         "ols_unstable": summary.get("ols_unstable"),
         "effective_network_mean_graph_error_improvement": effective_improvement,
+        "within_cluster_mean_graph_error": float(regional_df["graph_distance_error"].mean()) if not regional_df.empty else None,
+        "within_cluster_mean_resample_confidence": float(regional_df["resample_confidence"].mean()) if not regional_df.empty else None,
         "top_maintenance_nodes": dataframe_records(
-            select_columns(maintenance_df.head(5), ["node_id", "recommended_action", "maintenance_score"])
+            select_columns(maintenance_df.head(5), ["node_id", "recommended_action", "maintenance_score", "recommendation_reason"])
         ),
     }
     (results_dir / "research_pipeline_run_summary.json").write_text(json.dumps(run_summary, indent=2), encoding="utf-8")

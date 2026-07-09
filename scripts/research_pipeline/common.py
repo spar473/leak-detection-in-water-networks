@@ -131,7 +131,7 @@ def choose_sensor_nodes(network: NetworkData, sensor_count: int, seed: int) -> l
 
 
 def compute_or_load_full_sensitivity(network_path: str | Path, cache_dir: Path, epsilon: float = 1e-4) -> np.ndarray:
-    """Compute the all-node sensitivity matrix once and cache it by network file hash."""
+    """Cache all-node sensitivity by network, epsilon, solver code, and metadata."""
     from core.sensitivity import (
         SensitivityAnalyzer,
         build_sensitivity_cache_metadata,
@@ -142,9 +142,11 @@ def compute_or_load_full_sensitivity(network_path: str | Path, cache_dir: Path, 
 
     network_path = Path(network_path)
     cache_dir.mkdir(parents=True, exist_ok=True)
-    digest = hashlib.sha1(network_path.read_bytes()).hexdigest()[:12]
-    epsilon_label = f"{float(epsilon):.0e}".replace("+", "")
-    cache_file = cache_dir / f"sensitivity_all_nodes_{network_path.stem}_{digest}_eps{epsilon_label}.npy"
+    solver_source = (FORWARD_MODEL / "core" / "solver.py").read_bytes()
+    sensitivity_source = (FORWARD_MODEL / "core" / "sensitivity.py").read_bytes()
+    digest_input = network_path.read_bytes() + solver_source + sensitivity_source + repr(float(epsilon)).encode("ascii")
+    digest = hashlib.sha1(digest_input).hexdigest()[:12]
+    cache_file = cache_dir / f"sensitivity_all_nodes_{network_path.stem}_{digest}.npy"
     metadata_file = cache_file.with_name(cache_file.stem + ".metadata.json")
     water_network = load_network_from_json(str(network_path))
     sensor_nodes = list(range(water_network.num_nodes))
@@ -218,14 +220,58 @@ def simulate_leaks(
     rng: np.random.Generator,
     min_magnitude: float = 0.001,
     max_magnitude: float = 0.05,
+    candidate_indices: Iterable[int] | None = None,
 ) -> np.ndarray:
     """Simulate sparse leak vectors with a fixed leak count."""
     x = np.zeros((num_trials, num_nodes), dtype=float)
-    leak_count = min(max(int(leak_count), 1), num_nodes)
+    candidates = np.asarray(
+        sorted(set(map(int, candidate_indices))) if candidate_indices is not None else list(range(1, num_nodes)),
+        dtype=int,
+    )
+    if candidates.size == 0 or np.any(candidates < 0) or np.any(candidates >= num_nodes):
+        raise ValueError("candidate_indices must contain valid non-source node indices")
+    leak_count = min(max(int(leak_count), 1), candidates.size)
     for i in range(num_trials):
-        nodes = rng.choice(num_nodes, size=leak_count, replace=False)
+        nodes = rng.choice(candidates, size=leak_count, replace=False)
         x[i, nodes] = rng.uniform(min_magnitude, max_magnitude, size=leak_count)
     return x
+
+
+def leak_candidate_indices(network: NetworkData) -> list[int]:
+    """Load candidate node indices beside a network, excluding its source node."""
+    source_node = int(network.raw.get("metadata", {}).get("source_node", network.nodes[0]))
+    source_index = network.id_to_index[source_node]
+    candidate_file = network.path.parent / "leak_candidates.csv"
+    if candidate_file.exists():
+        frame = pd.read_csv(candidate_file)
+        if "node_index" in frame:
+            candidates = sorted(set(frame["node_index"].dropna().astype(int)))
+        elif "node_id" in frame:
+            node_ids = frame["node_id"].astype(str).str.extract(r"(\d+)$", expand=False).dropna().astype(int)
+            candidates = sorted({network.id_to_index[node] for node in node_ids if node in network.id_to_index})
+        else:
+            candidates = []
+        candidates = [index for index in candidates if index != source_index]
+        if candidates:
+            return candidates
+    return [index for index in range(network.num_nodes) if index != source_index]
+
+
+def documented_leak_range(network: NetworkData) -> tuple[float, float]:
+    """Return the documented candidate leak-rate range in cubic metres/second."""
+    metadata = network.raw.get("metadata", {})
+    minimum_lps = metadata.get("candidate_leak_rate_min_lps")
+    maximum_lps = metadata.get("candidate_leak_rate_max_lps")
+    if minimum_lps is not None and maximum_lps is not None:
+        return float(minimum_lps) / 1_000.0, float(maximum_lps) / 1_000.0
+    candidate_file = network.path.parent / "leak_candidates.csv"
+    if candidate_file.exists():
+        frame = pd.read_csv(candidate_file)
+        if "nominal_leak_rate_m3s" in frame and not frame.empty:
+            values = frame["nominal_leak_rate_m3s"].dropna().astype(float)
+            if not values.empty:
+                return float(values.min()), float(values.max())
+    return 0.001, 0.05
 
 
 def graph_distance(network: NetworkData, source_id: int, target_id: int) -> float:

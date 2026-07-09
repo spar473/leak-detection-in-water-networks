@@ -16,6 +16,10 @@ Each current network folder contains:
   maps.
 - `full_experiment/`: bounded simulation run from `scripts/run_full_experiment.py`
   with tables, figures, optional HTML, and ignored local sensitivity caches.
+- `canonical_benchmark/` (canonical 45-node/12-sensor dataset): multi-seed trial,
+  condition-summary, overall-summary, and provenance outputs with bootstrap CIs.
+- `nonlinear_refinement_benchmark/`: nonlinear hydraulic measurements and paired
+  Ridge/linear-refinement/nonlinear-refinement comparisons.
 
 Current result folders:
 

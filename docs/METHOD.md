@@ -94,6 +94,28 @@ The task is to recover the nonzero support of `x`, not only to fit `y`.
 
 The solver audit in `docs/archive/SOLVER_AUDIT.md` distinguishes true optimisation constraints from post-hoc clipping.
 
+## Nonlinear Refinement And Reranking
+
+The nonlinear benchmark track uses the linear inverse model as a candidate
+generator rather than the final decision rule. Ridge or related solvers shortlist
+candidate leak nodes from the sensitivity matrix, then the full hydraulic model
+is used to compare candidate leak sets by nonlinear residual consistency.
+
+The current nonlinear and ML additions include:
+
+- bounded nonlinear hydraulic refinement over shortlisted candidates;
+- Optuna tuning of shortlist size, Ridge regularisation, nonlinear solve budget,
+  pressure-bias fitting, leak-count complexity, and reranking terms;
+- unknown leak-count selection, where one- and two-leak hypotheses are compared
+  without giving the model the true count;
+- PCA/signature-overlap analysis for sensitivity ambiguity;
+- a stacked reranker that combines Ridge rankings, linear residuals, and
+  nonlinear hydraulic candidate features.
+
+These methods still depend on synthetic scenarios and the current hydraulic
+model family. Their results should be reported as benchmark evidence, not field
+validation.
+
 ## Why Regularisation Is Needed
 
 The systems are usually underdetermined: there are fewer sensor equations than leak-node unknowns. Sensitivity matrices also have low effective rank and highly correlated columns. Without regularisation, least-squares solvers can fit the measured residual while assigning leak mass to many physically different nodes.

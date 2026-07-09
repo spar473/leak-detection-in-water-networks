@@ -37,7 +37,9 @@ from research_pipeline.research_analysis import (
     read_json_optional,
     sensor_nodes_from_metadata_or_network,
     singular_diagnostics,
+    solve_elastic_net,
     solve_lasso,
+    solve_lstsq_batch,
     solve_nnls_batch,
     solve_pinv,
     solve_positive_ridge,
@@ -73,6 +75,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n-lambdas", type=int, default=80)
     parser.add_argument("--ridge-alpha", type=float, default=1e-3)
     parser.add_argument("--lasso-alpha", type=float, default=1e-5)
+    parser.add_argument("--elastic-net-l1-ratio", type=float, default=0.5)
     parser.add_argument("--sensor-counts", default="4,8,12,15,20,all")
     parser.add_argument("--placements", default="random,degree,greedy_condition,greedy_rank")
     parser.add_argument("--random-repeats", type=int, default=50)
@@ -121,9 +124,13 @@ def run_identifiability(A: np.ndarray, metadata: dict, network_raw: dict, out: P
         out / "identifiability_summary.json",
         {
             "matrix_shape": diag["shape"],
+            "num_sensors": diag["num_sensors"],
+            "num_candidate_nodes": diag["num_candidate_nodes"],
             "rank": diag["rank"],
+            "null_space_dimension": diag["null_space_dimension"],
             "effective_rank": diag["effective_rank"],
             "condition_number": diag["condition_number"],
+            "problem_type": diag["problem_type"],
             "singular_values": diag["singular_values"],
             "most_correlated_leak_node_pairs": top_correlated_pairs(corr, node_ids),
             "least_observable_nodes": summary.sort_values("column_norm").head(25).to_dict(orient="records"),
@@ -156,11 +163,15 @@ def run_ols(A: np.ndarray, test_csv: Path, metadata: dict, network_raw: dict, gr
     _, x_true, y, node_ids, _, _ = load_scenario_arrays(test_csv, A, metadata)
     context = metric_context(network_raw, graph, node_ids)
     predictions = {
+        "ols_lstsq_raw": solve_lstsq_batch(A, y),
+        "ols_min_norm_pinv_raw": solve_pinv(A, y),
         "ols_pinv_raw": solve_pinv(A, y),
         "ols_nnls": solve_nnls_batch(A, y),
         f"positive_ridge_alpha_{ridge_alpha:g}": solve_positive_ridge(A, y, ridge_alpha),
         f"ridge_alpha_{ridge_alpha:g}": solve_ridge(A, y, ridge_alpha, non_negative=True),
     }
+    predictions["ols_lstsq_clipped"] = np.clip(predictions["ols_lstsq_raw"], 0.0, None)
+    predictions["ols_min_norm_pinv_clipped"] = np.clip(predictions["ols_min_norm_pinv_raw"], 0.0, None)
     predictions["ols_pinv_clipped"] = np.clip(predictions["ols_pinv_raw"], 0.0, None)
     for rank in (3, 5, 10, 15, 20):
         x = solve_truncated_svd(A, y, rank)
@@ -208,26 +219,46 @@ def lcurve_corner(df: pd.DataFrame) -> float:
     return float(df.iloc[int(np.argmax(dist))]["lambda"])
 
 
-def run_lambda(A: np.ndarray, train_csv: Path, test_csv: Path, metadata: dict, network_raw: dict, graph: nx.Graph, out: Path, lam_min: float, lam_max: float, n_lambdas: int) -> None:
+def run_lambda(
+    A: np.ndarray,
+    train_csv: Path,
+    test_csv: Path,
+    metadata: dict,
+    network_raw: dict,
+    graph: nx.Graph,
+    out: Path,
+    lam_min: float,
+    lam_max: float,
+    n_lambdas: int,
+    elastic_net_l1_ratio: float,
+) -> None:
     out = ensure_output_dir(out)
     _, _, _, _, _, _ = load_scenario_arrays(train_csv, A, metadata)
     _, x_test, y_test, node_ids, _, _ = load_scenario_arrays(test_csv, A, metadata)
     context = metric_context(network_raw, graph, node_ids)
     lambdas = np.logspace(np.log10(lam_min), np.log10(lam_max), n_lambdas)
     rows = []
-    predictions: dict[str, dict[float, np.ndarray]] = {"ridge": {}, "lasso": {}}
-    for model in ("ridge", "lasso"):
+    predictions: dict[str, dict[float, np.ndarray]] = {"ridge": {}, "lasso": {}, "elastic_net": {}}
+    for model in ("ridge", "lasso", "elastic_net"):
         for lam in lambdas:
-            pred = solve_ridge(A, y_test, lam, True) if model == "ridge" else solve_lasso(A, y_test, lam, True)
+            if model == "ridge":
+                pred = solve_ridge(A, y_test, lam, True)
+            elif model == "lasso":
+                pred = solve_lasso(A, y_test, lam, True)
+            else:
+                pred = solve_elastic_net(A, y_test, lam, elastic_net_l1_ratio, True)
             predictions[model][float(lam)] = pred
             metrics = prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)
-            norm = float(np.mean(np.linalg.norm(pred, axis=1))) if model == "ridge" else float(np.mean(np.sum(np.abs(pred), axis=1)))
+            if model == "ridge":
+                norm = float(np.mean(np.linalg.norm(pred, axis=1)))
+            else:
+                norm = float(np.mean(np.sum(np.abs(pred), axis=1)))
             rows.append({"model": model, "lambda": float(lam), "solution_norm": norm, **solver_metadata_from_name(model, float(lam)), **metrics})
     df = pd.DataFrame(rows)
     df.to_csv(out / "lambda_sweep_summary.csv", index=False)
 
     best = {}
-    for model in ("ridge", "lasso"):
+    for model in ("ridge", "lasso", "elastic_net"):
         sub = rows_matching(df, "model", model)
         corner = lcurve_corner(sub)
         best_row = (
@@ -270,7 +301,7 @@ def run_lambda(A: np.ndarray, train_csv: Path, test_csv: Path, metadata: dict, n
         ("nrmse", "nrmse_vs_lambda.png", "NRMSE"),
     ]:
         plt.figure(figsize=(7.2, 4.6))
-        for model in ("ridge", "lasso"):
+        for model in ("ridge", "lasso", "elastic_net"):
             sub = rows_matching(df, "model", model)
             plt.plot(sub["lambda"], sub[metric], marker="o", label=model)
         plt.xscale("log")
@@ -286,7 +317,7 @@ def run_lambda(A: np.ndarray, train_csv: Path, test_csv: Path, metadata: dict, n
     sample = 0
     plt.figure(figsize=(10, 5))
     plt.plot(x_test[sample], color="black", marker="o", label="true")
-    for model in ("ridge", "lasso"):
+    for model in ("ridge", "lasso", "elastic_net"):
         lam = float(lambdas[np.argmin(np.abs(lambdas - best[model]["best_engineering_lambda"]))])
         plt.plot(predictions[model][lam][sample], label=f"{model} {lam:.1e}")
     plt.title("Prediction Path Across Selected Lambdas")
@@ -302,13 +333,32 @@ def run_lambda(A: np.ndarray, train_csv: Path, test_csv: Path, metadata: dict, n
 
 def run_topology(A: np.ndarray, network: Path, predictions: Path | None, out: Path) -> None:
     out = ensure_output_dir(out)
-    _, graph, pos, node_ids = load_network_graph(network)
+    network_raw, graph, pos, node_ids = load_network_graph(network)
     if len(node_ids) != A.shape[1]:
         graph = nx.convert_node_labels_to_integers(graph)
         node_ids = list(range(A.shape[1]))
         pos = {i: (float(i), 0.0) for i in node_ids}
+        network_raw = {}
     norms, corr = column_metrics(A)
     max_corr = np.max(np.where(np.eye(corr.shape[0], dtype=bool), 0.0, np.abs(corr)), axis=1)
+    demand_by_node = {}
+    for rec in network_raw.get("nodes", []):
+        if isinstance(rec, dict):
+            demand_by_node[int(rec.get("id", len(demand_by_node)))] = float(rec.get("demand", 0.0))
+    positive_demand = {node: max(0.0, demand_by_node.get(node, 0.0)) for node in node_ids}
+    downstream_demand = {node: 0.0 for node in node_ids}
+    source = 0 if 0 in graph else node_ids[0] if node_ids else None
+    if source is not None and source in graph:
+        tree = nx.bfs_tree(graph, source)
+        descendants = nx.descendants(tree, source)
+        for node in node_ids:
+            if node == source:
+                served = descendants | {source}
+            elif node in tree:
+                served = nx.descendants(tree, node) | {node}
+            else:
+                served = {node}
+            downstream_demand[node] = float(sum(positive_demand.get(child, 0.0) for child in served))
     true_counts = np.zeros(A.shape[1], dtype=int)
     miss_counts = np.zeros(A.shape[1], dtype=int)
     if predictions and predictions.exists():
@@ -328,6 +378,7 @@ def run_topology(A: np.ndarray, network: Path, predictions: Path | None, out: Pa
     except Exception:
         eigen = {node: np.nan for node in graph.nodes}
     articulation = set(nx.articulation_points(graph))
+    bridge_adjacent = {node for edge in nx.bridges(graph) for node in edge}
     clustering = cast(dict[int, float], nx.clustering(graph))
     dist0 = nx.single_source_shortest_path_length(graph, 0) if 0 in graph else {}
     rows = []
@@ -336,10 +387,14 @@ def run_topology(A: np.ndarray, network: Path, predictions: Path | None, out: Pa
             {
                 "node": node,
                 "degree": degree.get(node, 0),
+                "degree_centrality": degree.get(node, 0) / max(graph.number_of_nodes() - 1, 1),
                 "betweenness_centrality": bet.get(node, 0.0),
                 "closeness_centrality": close.get(node, 0.0),
                 "eigenvector_centrality": eigen.get(node, np.nan),
                 "articulation_point": int(node in articulation),
+                "bridge_adjacent": int(node in bridge_adjacent),
+                "demand": demand_by_node.get(node, 0.0),
+                "downstream_demand_estimate": downstream_demand.get(node, 0.0),
                 "shortest_distance_to_source_0": dist0.get(node, np.inf),
                 "clustering_coefficient": clustering.get(node, 0.0),
                 "column_norm": norms[idx],
@@ -533,29 +588,30 @@ def run_demand(network: Path, scenario: Path, network_raw: dict, graph: nx.Graph
     rows = []
     for level in levels:
         for repeat in range(repeats):
-            if level == 0:
-                A = A_base
-            else:
-                factors = np.clip(rng.normal(1.0, level, size=base_demands.shape), 0.05, None)
-                demands = base_demands * factors
-                demands[0] = -float(np.sum(demands[1:]))
-                try:
+            try:
+                if level == 0:
+                    A = A_base
+                else:
+                    factors = np.clip(rng.normal(1.0, level, size=base_demands.shape), 0.05, None)
+                    demands = base_demands * factors
+                    demands[0] = -float(np.sum(demands[1:]))
                     A = recompute_A_for_demands(network, sensor_nodes, demands)
-                except RuntimeError as exc:
-                    for model in models:
-                        rows.append(
-                            {
-                                "uncertainty_level": level,
-                                "repeat": repeat,
-                                "model": model,
-                                "demand_converged": 0,
-                                "failure_reason": str(exc),
-                                "rank": np.nan,
-                                "effective_rank": np.nan,
-                                "condition_number": np.nan,
-                            }
-                        )
-                    continue
+            except RuntimeError as exc:
+                for model in models:
+                    rows.append(
+                        {
+                            "uncertainty_level": level,
+                            "repeat": repeat,
+                            "model": model,
+                            "demand_converged": 0,
+                            "hydraulic_converged": False,
+                            "failure_reason": str(exc),
+                            "rank": np.nan,
+                            "effective_rank": np.nan,
+                            "condition_number": np.nan,
+                        }
+                    )
+                continue
             diag = singular_diagnostics(A)
             for model in models:
                 if model == "ridge":
@@ -567,10 +623,19 @@ def run_demand(network: Path, scenario: Path, network_raw: dict, graph: nx.Graph
                 else:
                     raise ValueError(f"Unsupported demand uncertainty model: {model}")
                 alpha = ridge_alpha if "ridge" in model else lasso_alpha
-                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "demand_converged": 1, "failure_reason": "", "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **solver_metadata_from_name(model, alpha), **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)})
+                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "demand_converged": 1, "hydraulic_converged": True, "failure_reason": "", "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **solver_metadata_from_name(model, alpha), **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)})
     df = pd.DataFrame(rows)
     df.to_csv(out / "demand_uncertainty_summary.csv", index=False)
-    agg = df.groupby(["uncertainty_level", "model"], as_index=False).mean(numeric_only=True)
+    convergence = (
+        df.groupby(["uncertainty_level", "model"], as_index=False)["hydraulic_converged"]
+        .mean()
+        .rename(columns={"hydraulic_converged": "hydraulic_convergence_rate"})
+    )
+    convergence.to_csv(out / "demand_uncertainty_convergence.csv", index=False)
+    successful = df.loc[np.asarray(df["hydraulic_converged"], dtype=bool), :].copy()
+    if successful.empty:
+        raise RuntimeError("No perturbed-demand hydraulic solves converged; metrics cannot be computed.")
+    agg = successful.groupby(["uncertainty_level", "model"], as_index=False).mean(numeric_only=True)
     for metric, fname, ylabel in [
         ("mean_graph_distance", "graph_distance_vs_demand_uncertainty.png", "Mean graph distance"),
         ("within_2_hop_accuracy", "within_2_hop_vs_demand_uncertainty.png", "Within 2-hop accuracy"),
@@ -660,7 +725,7 @@ def main() -> None:
         if not predictions.exists() or "ols" in chosen:
             predictions = run_ols(A, test, metadata, network_raw, metric_graph, dirs["ols"], args.ridge_alpha)
     if "lambda" in chosen:
-        run_lambda(A, train, test, metadata, network_raw, metric_graph, dirs["lambda"], args.lambda_min, args.lambda_max, args.n_lambdas)
+        run_lambda(A, train, test, metadata, network_raw, metric_graph, dirs["lambda"], args.lambda_min, args.lambda_max, args.n_lambdas, args.elastic_net_l1_ratio)
     if "topology" in chosen:
         run_topology(A, network, predictions, dirs["topology"])
     if "refinement" in chosen:
@@ -688,12 +753,12 @@ def main() -> None:
     sections = [
         ("Identifiability", dirs["identifiability"], ["identifiability_summary.csv", "identifiability_summary.json", "singular_value_spectrum.png"]),
         ("OLS Variants", dirs["ols"], ["ols_variant_summary.csv", "node_predictions.csv", "example_reconstruction.png"]),
-        ("Lambda Sweep", dirs["lambda"], ["lambda_sweep_summary.csv", "best_lambda_summary.json", "ridge_l_curve.png", "lasso_l_curve.png"]),
+        ("Lambda Sweep", dirs["lambda"], ["lambda_sweep_summary.csv", "best_lambda_summary.json", "ridge_l_curve.png", "lasso_l_curve.png", "elastic_net_l_curve.png"]),
         ("Topology", dirs["topology"], ["topology_identifiability_nodes.csv", "topology_vs_observability.png", "network_metric_overlay.png"]),
         ("Refinement", dirs["refinement"], ["refinement_gain_summary.csv", "candidate_trials.csv", "refinement_gain_barplot.png"]),
         ("Error Maps", dirs["maps"], ["confusion_heatmap_true_vs_pred.png", "topk_success_map.png", "example_true_vs_pred_map.png"]),
-        ("Sensor Sweep", dirs["sensor"], ["sensor_sweep_summary.csv", "sensor_placement_strategy_summary.csv", "sensor_placement_report.md"]),
-        ("Demand Uncertainty", dirs["demand"], ["demand_uncertainty_summary.csv", "accuracy_vs_demand_uncertainty.png", "nrmse_vs_demand_uncertainty.png"]),
+        ("Sensor Sweep", dirs["sensor"], ["sensor_sweep_summary.csv", "sensor_placement_strategy_summary.csv", "sensor_placement_report.md", "rank_vs_sensor_count.png", "condition_vs_sensor_count.png"]),
+        ("Demand Uncertainty", dirs["demand"], ["demand_uncertainty_summary.csv", "demand_uncertainty_convergence.csv", "accuracy_vs_demand_uncertainty.png", "nrmse_vs_demand_uncertainty.png"]),
     ]
     write_index(out, root, sections)
 

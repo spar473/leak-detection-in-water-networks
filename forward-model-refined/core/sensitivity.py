@@ -221,6 +221,8 @@ class SensitivityAnalyzer:
         
         # Compute baseline solution (no leaks)
         baseline_sol = self.solver.solve(demands, leaks=baseline_leaks)
+        if not baseline_sol.get('converged', False):
+            raise RuntimeError("Baseline hydraulic solve did not converge during sensitivity analysis")
         baseline_heads = baseline_sol['heads']
         self.baseline_solution = baseline_sol
         
@@ -251,8 +253,10 @@ class SensitivityAnalyzer:
                 fd_method_local = "forward"
 
             if fd_method_local == "central":
-                plus_sol = self.solver.solve(demands, leaks=leak_plus)
-                minus_sol = self.solver.solve(demands, leaks=leak_minus)
+                plus_sol = self.solver.solve(demands, leaks=leak_plus, initial_heads=baseline_heads)
+                minus_sol = self.solver.solve(demands, leaks=leak_minus, initial_heads=baseline_heads)
+                if not plus_sol.get('converged', False) or not minus_sol.get('converged', False):
+                    raise RuntimeError(f"Hydraulic solve did not converge for sensitivity column {j}")
                 head_change = (plus_sol['heads'] - minus_sol['heads']) / (2.0 * self.epsilon)
                 converged = bool(plus_sol.get('converged', False) and minus_sol.get('converged', False))
                 residual = max(
@@ -266,7 +270,9 @@ class SensitivityAnalyzer:
             else:
                 leak_pert = baseline_leaks.copy()
                 leak_pert[j] += self.epsilon
-                pert_sol = self.solver.solve(demands, leaks=leak_pert)
+                pert_sol = self.solver.solve(demands, leaks=leak_pert, initial_heads=baseline_heads)
+                if not pert_sol.get('converged', False):
+                    raise RuntimeError(f"Hydraulic solve did not converge for sensitivity column {j}")
                 head_change = (pert_sol['heads'] - baseline_heads) / self.epsilon
                 converged = bool(pert_sol.get('converged', False))
                 residual = float(pert_sol.get('residual', np.nan))
