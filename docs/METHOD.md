@@ -122,6 +122,14 @@ The systems are usually underdetermined: there are fewer sensor equations than l
 
 Regularisation suppresses unstable directions, reduces variance under noise, and makes solver outputs more interpretable. It does not remove the need for localisation metrics, because a well-regularised residual fit can still choose the wrong correlated node.
 
+Packaged Ridge and LASSO solvers expose internal lambda-selection metadata. Ridge's package-level automatic selection uses row-wise sensor cross-validation and held-out sensor-space mean-squared error; LASSO's package-level automatic selection uses scenario-level validation and either measurement MSE or leak-vector MSE when truth is supplied. These are useful numerical defaults, but they are not the same as selecting lambdas by engineering localisation metrics. Benchmark and final-report claims should prefer explicit validation tables that record graph distance, within-hop success, Top-k support, geographic error, and the selection split used.
+
+The sensor-density deep dive quantifies this distinction. Residual-min lambda
+selection is worse than the retrospective best-graph lambda in 83.3% of 48
+dataset/model comparisons. The best-graph, best-within-hop, and best-Top-k rows
+use leak truth and are therefore oracle upper bounds. A deployable rule must be
+selected on a calibration split and evaluated on an untouched test split.
+
 ## ENGSCI 721 Methodology Alignment
 
 The current inverse problem should be described using the standard well-posedness audit:
@@ -130,11 +138,17 @@ The current inverse problem should be described using the standard well-posednes
 - uniqueness: many leak vectors can produce similar sensor residuals because there are fewer sensors than candidate leak nodes;
 - stability: small measurement, demand, or modelling changes can move leak mass between highly correlated candidate nodes.
 
-The finite-difference sensitivity matrix is a local Jacobian around the baseline hydraulic state. It is appropriate for small leak perturbations around that operating point, but large leaks, demand shifts, or changed boundary conditions should be treated as nonlinear/model-mismatch cases unless `A` is recomputed or an iterative relinearisation policy is introduced.
+The finite-difference sensitivity matrix is a local Jacobian around the baseline hydraulic state. It is appropriate for small leak perturbations around that operating point, but large leaks, demand shifts, or changed boundary conditions should be treated as nonlinear/model-mismatch cases unless `A` is recomputed or an iterative relinearisation policy is introduced. In the deep dive, the fully converged `n45`/`n75` controls have 4.2% median mismatch at the 1x leak rate, but only 46% of all attempted large-and-small comparison conditions are accepted. The absence of accepted `n100` comparisons prevents a general large-network validity claim.
 
 Regularisation-parameter choices should be recorded as modelling decisions. Current P4P evidence is strongest when lambdas, TSVD ranks, ambiguity thresholds, and candidate-set sizes are selected by engineering validation metrics such as graph distance, within-hop success, Top-k shortlist success, and geographic error. A discrepancy-principle choice is only defensible when the sensor-noise model is explicit enough to define an acceptable residual level. Residual norm by itself remains a diagnostic, not a selection objective.
 
-Current uncertainty summaries are synthetic-experiment uncertainty summaries, mainly bootstrap intervals over generated scenario rows. They should not be described as field-validation intervals, Bayesian posteriors, or calibrated confidence regions for a real utility network.
+Current uncertainty summaries include bootstrap intervals over generated rows,
+empirical 5th-95th percentile robustness bands, and synthetic candidate-set
+coverage-versus-burden curves. The candidate operating points are selected and
+measured on the current synthetic grid; they are descriptive calibration, not
+independent field validation. They should not be described as Bayesian
+posteriors, posterior credible sets, field-confidence intervals, or calibrated
+confidence regions for a real utility network.
 
 ## Why Non-Negativity Matters
 

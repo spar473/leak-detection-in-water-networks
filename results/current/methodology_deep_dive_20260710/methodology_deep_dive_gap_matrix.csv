@@ -1,0 +1,8 @@
+area,status,evidence_added
+Regularisation parameter choice,Improved; protocol choice remains,Grid lambda sweeps separate label-free diagnostics from retrospective localisation oracles.
+Synthetic noise model,Completed planned synthetic repeats,"Representative repeats separate clean, Gaussian-noise, leak-magnitude-proxy, and combined modes with repeat intervals."
+Calibrated uncertainty,Improved; synthetic only,Candidate-set coverage/burden curves and descriptive operating points cover all 16 grid cases.
+Local-linear validity,Partially improved; large-case convergence limited,A @ x is compared with full hydraulic residuals across five leak multipliers; n100 had no accepted nonlinear comparisons.
+Structured/regional methods,Evaluated; formal objective remains,Controlled regional validation is separated from grid-wide trends and labelled as candidate refinement.
+Iterative refinement interpretation,Improved,Candidate-budget sweeps report residual/localisation conflict and semi-convergence-like behaviour.
+Field-calibrated uncertainty,Still missing,No field sensor noise or leak archive is available; all intervals remain synthetic.

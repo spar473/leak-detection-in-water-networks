@@ -10,12 +10,29 @@ crowding the main documentation surface.
 | --- | --- |
 | `CURRENT_STATUS.md` | Current benchmark status, nonlinear refinement, unknown-count, and stacked-reranker results. |
 | `METHOD.md` | Inverse formulation, sensitivity matrix, solver framing, and metric rationale. |
+| `METHODOLOGY_REVIEW.md` | Current ENGSCI 721-style gap matrix for the forward/inverse pipeline. |
 | `EXPERIMENT_DESIGN.md` | Dataset roles, scenario types, evidence classes, measurement modes, and fairness rules. |
 | `RESULTS_SUMMARY.md` | Cautious headline findings and pointers to current result tables. |
 | `LIMITATIONS.md` | Scope, modelling, validation, metric, and packaging limitations. |
 | `RUNBOOK.md` | Reproducible workflow commands and safe execution order. |
 | `RESULT_SCHEMAS.md` | Expected schemas for important CSV/JSON result artifacts. |
 | `SUPERVISOR_MEETING_READOUT.md` | Short supervisor-facing status, uncertainties, decisions, and next steps. |
+
+## Current Methodology Deep Dive
+
+The completed July 2026 sensor-density methodology evidence is under
+`results/current/methodology_deep_dive_20260710/`.
+
+| Artifact | Purpose |
+| --- | --- |
+| `methodology_deep_dive_report.md` | Full scope, evidence snapshot, and claim boundaries. |
+| `methodology_key_findings.csv` | Machine-readable headline measures with evidence scope and interpretation. |
+| `supervisor_methodology_readout.md` | One-page recent-results summary and suggested slide order. |
+| `figures/FIGURE_GUIDE.md` | Research, supervisor-meeting, presentation, and paper use of the seven figures. |
+| `methodology_deep_dive_manifest.json` | Completion record, row counts, datasets, repeat counts, and figure inventory. |
+
+Use `METHODOLOGY_REVIEW.md` for the current positive/negative interpretation,
+supervisor questions, and prioritised next research steps.
 
 ## Archive
 

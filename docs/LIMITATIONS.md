@@ -35,8 +35,11 @@ The current results are not field validated. Public GIS geometry gives realistic
 - OLS can fit residuals very well while producing poor localisation.
 - Regularisation and non-negativity improve stability but do not eliminate ambiguity.
 - The finite-difference sensitivity matrix is a local linearisation around one baseline hydraulic state; large leaks or changed demand/boundary states may require recomputing `A` or iterative relinearisation.
+- The methodology deep dive obtains accepted nonlinear local-linearity comparisons for only 46% of attempted representative-case conditions. `n100_sensors20` has no accepted comparison and the `n150` cases have sparse convergence, so large-network local-linear validity remains unresolved.
+- Local-linearity reports exclude failed hydraulic solves from mismatch curves but retain them in convergence-rate tables. A small residual from a stagnated nonlinear optimiser is not accepted without a scale-aware residual check.
 - No discrepancy-principle parameter-choice policy is implemented because the current project does not have a field-calibrated sensor-noise model.
 - Current regularisation choices are validation and engineering-metric conventions, not field-calibrated optimum choices.
+- Deep-dive best-graph, best-within-hop, and best-Top-k lambda rows use leak truth and are retrospective oracle benchmarks. They must not be presented as deployable parameter-selection rules.
 - No full Bayesian inference is currently implemented.
 - Hyperparameter selection is still a research convention rather than a fully validated calibration procedure.
 - No neural, PINN, or learned surrogate model is currently validated against field data; physics-informed ML remains future work.
@@ -58,6 +61,9 @@ The current results are not field validated. Public GIS geometry gives realistic
 - Ambiguity-aware metrics depend on the chosen sensitivity-correlation threshold.
 - Residual norm is a fit diagnostic only.
 - Bootstrap confidence intervals in current result tables summarise variability across synthetic experiment rows; they are not field-validation intervals, posterior credible intervals, or calibrated confidence sets for real leak parameters.
+- Deep-dive robustness bands are empirical 5th-95th percentiles over synthetic perturbation repeats. Deep-dive candidate-set operating points are same-grid descriptive calibration, not independent confidence-set validation.
+- Only 13.0% of valid scenario-noisy dataset/model groups reach 90% complete-support coverage under the tested candidate rules, and successful operating points can require large inspection sets.
+- A small robustness delta is not sufficient evidence of a robust solver. Deep-dive LASSO has a poor clean baseline, so its negative maximum-stress graph-error delta does not imply useful absolute performance.
 
 ## Clean/Noisy Comparison Caveats
 

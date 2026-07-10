@@ -100,6 +100,54 @@ Use these tables for the detailed rows:
 
 Cross-network trends should be reported as generated scenario-grid evidence, not as fixed-network controlled comparisons.
 
+## Methodology Deep-Dive Findings
+
+The completed sensor-density methodology deep dive uses all 16 grid cases for
+parameter choice, identifiability, and synthetic candidate-set calibration,
+with five representative cases for heavier robustness, local-linearity,
+regional, and iterative-refinement analysis.
+
+Headline results are:
+
+- residual-minimising lambda selection is localisation-inferior to the
+  retrospective best-graph lambda in 83.3% of 48 dataset/model comparisons;
+- the maximum combined Gaussian-noise and leak-magnitude-proxy stress increases
+  mean graph error by 3.58 hops relative to each dataset/model clean baseline;
+- only 13.0% of scenario-noisy dataset/model groups have a tested candidate-set
+  rule reaching 90% complete-support coverage, and successful operating points
+  can require large inspection sets;
+- accepted nonlinear hydraulic comparisons are available for 46.0% of the 250
+  attempted local-linearity scenario/multiplier conditions; `n100_sensors20`
+  has no accepted comparison and the `n150` cases have sparse convergence;
+- the fully converged `n45_sensors12` and `n75_sensors15` controls have about
+  4.2% median hydraulic-versus-linear residual mismatch at the 1x leak rate;
+- semi-convergence-like candidate-budget behaviour appears in 70.0% of the 10
+  tested dataset/leak-count refinement configurations.
+
+These results support the inverse-problem narrative but remain synthetic. The
+best-localisation lambda is an oracle benchmark, candidate-set calibration is
+same-grid and descriptive, and the demand axis is a leak-magnitude proxy rather
+than a hydraulic demand rerun.
+
+### Positive And Negative Interpretation
+
+| Area | Positive result | Negative result / caveat |
+| --- | --- | --- |
+| Parameter choice | All three regularised models show a measurable localisation opportunity relative to residual-min tuning. | The retrospective localisation optimum uses leak labels and cannot be presented as a deployable rule. |
+| Robustness | NNLS and constrained/Ridge methods are strong clean baselines, and repeat uncertainty is now quantified. | At maximum combined stress, NNLS, Positive Ridge, and Ridge lose 4.68, 5.07, and 5.63 graph hops. |
+| LASSO | Its graph-error delta is small or negative under severe stress. | Its clean baseline is already poor at 8.15 graph hops with about 1.6% Top-5 accuracy, so the apparent robustness is not useful absolute performance. |
+| Candidate uncertainty | Coverage can now be compared directly with mean and p90 inspection burden. | Only 13.0% of valid noisy groups reach 90% complete-support coverage; successful operating points have high burden. |
+| Local linearity | `n45_sensors12` and `n75_sensors15` converge fully and have 4.2% median mismatch at the 1x rate. | `n100_sensors20` has no accepted comparisons and the two `n150` cases have only 20% and 10% acceptance. |
+| Structured refinement | Top-k, `regional_v2`, and `effective_network` improve mean graph error by 1.76, 0.72, and 0.64 hops respectively. | Improvements are configuration dependent and current methods are not formal graph-regularised inverse objectives. |
+| Candidate-budget iteration | Semi-convergence-like behaviour and residual/localisation conflict are now measured. | No independently validated early-stopping rule has been selected. |
+
+Use:
+
+- `results/current/methodology_deep_dive_20260710/methodology_deep_dive_report.md`;
+- `results/current/methodology_deep_dive_20260710/methodology_key_findings.csv`;
+- `results/current/methodology_deep_dive_20260710/supervisor_methodology_readout.md`;
+- `results/current/methodology_deep_dive_20260710/figures/FIGURE_GUIDE.md`.
+
 ## Sensor-Placement Findings
 
 The stabilized sensor-placement outputs suggest that deployable generated placements can modestly improve some clean NNLS rows, but diagnostic/oracle rows can be much stronger because they are allowed to target known ambiguity structure.
@@ -135,6 +183,11 @@ Use:
 - `results/current/robustness/n45_sensors12/robustness_summary.md`.
 
 The demand perturbation mode is a reduced model-mismatch stress test, not a full hydraulic demand uncertainty rerun.
+
+The newer five-case deep-dive robustness matrix supersedes the single-case run
+for broad methodology claims. It contains the complete planned 25/10 repeats,
+all 10,560 rows, and empirical 5th-95th percentile repeat intervals. The older
+single-case result remains useful as a historical fixed-case control.
 
 ## Ambiguity Findings
 

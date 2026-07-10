@@ -1,57 +1,106 @@
 # Supervisor Meeting Readout
 
-## What Is Done
+## 60-Second Status
 
-The project now has a reproducible physics-based inverse-modelling baseline for synthetic leak localisation. It includes map-backed Titahi Bay / Gloaming Hill network generation, finite-difference sensitivity matrices, synthetic leak scenarios, OLS/Ridge/LASSO/NNLS/TSVD/constrained solvers, engineering metrics, robustness checks, sensor-placement diagnostics, regional-refinement validation, visual summaries, and current result manifests.
+The project now has a complete synthetic inverse-problem methodology study over
+the 16-case sensor-density grid. The recent deep dive adds regularisation
+parameter sweeps, a complete 10,560-row repeated robustness experiment,
+candidate-set coverage/burden calibration, local-linearity checks, regional
+validation, candidate-budget interpretation, and seven publication-ready
+figures.
 
-We now have a consolidated scorecard, all-dataset regional validation, controlled regional validation, bootstrap confidence intervals, ambiguity threshold sweep, ambiguity policy screen, and sensor-placement fairness audit.
+The strongest overall narrative remains that measurement residual and leak
+localisation are different objectives. The newest evidence shows that this
+affects parameter choice, uncertainty reporting, and iterative stopping, not
+only raw OLS.
 
-## Strongest Result
+## Recent Evidence
 
-The strongest result is the OLS instability finding: raw OLS can fit the sensor residual almost exactly while localising poorly. This supports using graph/geographic/Top-k/inspection/ambiguity-aware metrics as primary engineering metrics instead of residual norm.
+| Question | Result | Interpretation |
+| --- | --- | --- |
+| Does residual-min tuning select the best locator? | No. It is worse than the retrospective best-graph lambda in 83.3% of 48 comparisons, with a typical 0.4-0.5 hop penalty. | Parameter selection must be treated as a modelling decision. The best-graph row is an oracle upper bound. |
+| Are the clean inverse solvers robust to severe synthetic mismatch? | NNLS, Positive Ridge, and Ridge lose 4.68, 5.07, and 5.63 graph hops at maximum combined stress. | Strong clean performance does not imply robustness. The current mismatch axis is still a leak-magnitude proxy. |
+| Is LASSO robust? | Its maximum-stress graph error improves by 1.05 hops, but its clean baseline is already 8.15 hops and Top-5 is about 1.6%. | The delta alone is misleading; absolute baseline performance must be shown. |
+| Can candidate sets provide 90% complete-support coverage? | Only 7 of 54 valid noisy dataset/model groups reach 90%; successful operating points require a median 82.1 candidates overall. | Synthetic uncertainty is now measurable, but no practical universal operating point exists. |
+| Is the local sensitivity matrix valid? | Accepted hydraulic comparisons are available for 46% of 250 attempts. The converged `n45`/`n75` controls have 4.2% median mismatch at 1x. | Small-control evidence is useful, but `n100` has no accepted comparison and `n150` is sparse. |
+| Do structured refinements help? | Top-k improves graph error by 1.76 hops on average; `regional_v2` and `effective_network` improve by 0.72 and 0.64. | Promising but configuration dependent; these are refinements rather than formal structured regularisation. |
+| Is there semi-convergence-like behaviour? | Yes in 70% of dataset/leak-count configurations, with 27 settings where residual improves while graph error worsens. | Candidate budget behaves like a regularisation/stopping choice. |
 
-The final benchmark scorecard preserves this result: fixed-baseline OLS has extremely small residual norms but does not dominate graph-distance, within-hop, or Top-k localisation metrics.
+## Positives
 
-## Biggest Issue
+- The full forward-to-inverse chain is reproducible and documented.
+- The inverse-problem narrative is supported by spectral diagnostics and
+  localisation metrics, not only qualitative argument.
+- The repeated robustness matrix is complete and reports empirical variation.
+- Oracle, proxy, diagnostic, and deployable evidence are now labelled.
+- Failed nonlinear solves remain visible in convergence rates.
+- The results can support a coherent paper sequence: identifiability,
+  parameter-choice mismatch, robustness, uncertainty burden, validity, then
+  refinement.
 
-The biggest issue is validation. Current sensors, leaks, and demands are synthetic, and the hydraulic model is simplified and steady-state. Sensor-placement and regional-refinement findings are promising under these synthetic scenarios, but they are not field validated.
+## Negatives And Risks
 
-The all-dataset regional validation is mixed: 160 of 340 saved broad regional configurations reduce mean graph error, but 180 are equal or worse, and many configurations do not always retain all true leak regions in the selected region set.
+- Parameter tuning still lacks a final preregistered calibration/test protocol.
+- Candidate uncertainty is synthetic, same-grid, and expensive at high
+  coverage; it is not a posterior or field confidence set.
+- The demand-perturbation label represents a leak-magnitude proxy, not a full
+  demand/roughness hydraulic rerun.
+- Large-case nonlinear hydraulic convergence is too weak for broad
+  local-linearity claims.
+- Regional and iterative gains are not universal, and residual improvement can
+  worsen localisation.
+- Cross-network sensor-density trends are confounded by graph and placement
+  differences.
 
-The stricter controlled harness improves 22 of 36 rows, worsens 13 rows, and leaves 1 unchanged. The strongest result is `n60_sensors12` with NNLS, where top-k 3 regional refinement reduces mean graph error by -3.48 hops with a bootstrap interval that stays below zero. This is strong evidence for one configuration, not a universal method claim.
+## Decisions Needed From The Supervisor
 
-## What Is Strong
+1. Confirm whether the paper should be framed primarily as an inverse-problem
+   methodology study rather than a competition to identify one best solver.
+2. Approve the primary metric hierarchy: mean/median graph distance,
+   within-2-hop success, Top-5 coverage, geographic error, and inspection
+   burden.
+3. Choose a deployable parameter-selection protocol: calibration graph/Top-k
+   metrics, label-free L-curve selection, or both as separate evidence classes.
+4. Choose an uncertainty operating target and acceptable candidate burden.
+5. Decide whether independent synthetic calibration/test evaluation is required
+   before the final submission.
+6. Decide whether to invest next in large-network hydraulic convergence or
+   explicitly limit local-validity claims to converged controls.
+7. Approve realistic ranges for demand, roughness, source-head, and pressure
+   drift perturbations.
+8. Decide whether one EPANET/WNTR cross-check has higher value than adding
+   another inverse solver.
+9. Decide whether a formal graph-Laplacian/graph-TV method is necessary, or
+   whether regional refinement should remain a case study.
+10. Confirm whether the residual-versus-localisation stopping conflict should
+    be a headline result.
 
-- The baseline is reproducible and has explicit result schemas.
-- The residual-versus-localisation finding is robust enough for the central narrative.
-- The consolidated scorecard distinguishes fixed-baseline rows from sensor-density-grid rows.
-- The sensor-placement audit prevents diagnostic/oracle rows from being used as deployable evidence.
-- Confidence intervals now identify which apparent improvements are strong versus weak/mixed.
+## Recommended Next Work
 
-## What Remains Uncertain
+1. Lock training, calibration, and untouched test roles, then preregister
+   parameter and uncertainty selection rules.
+2. Audit the failed `n100`/`n150` nonlinear hydraulic cases and decide whether
+   they are numerical, topological, or model-generation failures.
+3. Replace the leak-magnitude proxy with one controlled full-hydraulic mismatch
+   experiment using supervisor-approved perturbation ranges.
+4. Re-evaluate candidate-set operating points on an untouched test split with
+   confidence intervals for coverage and burden.
+5. Add at most one formal graph-structured regulariser and compare it under the
+   same evidence harness.
+6. Define an early-stopping rule using calibration localisation metrics and test
+   it without retuning.
 
-- The default ambiguity threshold is not settled; higher thresholds improve coverage but increase inspection burden.
-- Regional refinement is promising on selected configurations but is not universally better.
-- The ambiguity policy screen does not produce a global threshold that works across all dataset/model pairs.
-- Demand robustness remains a reduced diagnostic rather than full hydraulic reruns under perturbed demand.
-- Sensor placement gains for deployable generated placements remain modest or dataset-dependent.
+Do not prioritise PINNs, full Bayesian inference, optional `n200+` cases, or
+general UI work until the validation protocol and hydraulic scope are settled.
 
-## Supervisor Decision Needed
+## Meeting Figures
 
-The main decision is how to set the final-report operating point: a conservative ambiguity threshold and metric hierarchy that balances coverage against candidate inspection burden.
+Use `results/current/methodology_deep_dive_20260710/figures/FIGURE_GUIDE.md`.
+Recommended order:
 
-## Next Proposed Technical Steps
-
-1. Decide the final-report metric hierarchy: mean/median graph distance, within-hop, geographic error, Top-k, candidate-set coverage, and inspection burden.
-2. Decide whether the ambiguity threshold should be chosen for high coverage or a tighter inspection shortlist.
-3. Select one or two regional-refinement configurations for narrative case studies, while reporting the mixed all-configuration result.
-4. Keep WNTR/EPANET comparison and full demand uncertainty as optional future validation, not required scope.
-5. Convert the strongest ambiguity and OLS-instability cases into final-report figures/tables.
-
-## Questions For Supervisors
-
-- Are graph-distance and within-hop metrics acceptable as primary engineering metrics?
-- Should we prioritise EPANET/WNTR comparison or constrained solvers next?
-- How much demand uncertainty is realistic for the final experiments?
-- Should sensor placement be treated as a main result or an extension?
-- Is a simple user interface still worth doing, or should validation take priority?
+1. `fig06_observability_landscape`;
+2. `fig01_regularisation_parameter_choice`;
+3. `fig02_noise_and_proxy_robustness`;
+4. `fig03_uncertainty_coverage_burden`;
+5. `fig04_local_linear_validity`;
+6. `fig05_structured_and_iterative_refinement`.

@@ -1,0 +1,96 @@
+{
+  "output_dir": "results/current/methodology_deep_dive_20260710",
+  "case_count": 16,
+  "datasets": [
+    "n45_sensors6",
+    "n45_sensors8",
+    "n45_sensors12",
+    "n45_sensors15",
+    "n60_sensors8",
+    "n60_sensors12",
+    "n60_sensors16",
+    "n75_sensors10",
+    "n75_sensors15",
+    "n75_sensors20",
+    "n100_sensors12",
+    "n100_sensors20",
+    "n100_sensors25",
+    "n150_sensors18",
+    "n150_sensors30",
+    "n150_sensors36"
+  ],
+  "representative_datasets": [
+    "n100_sensors20",
+    "n150_sensors18",
+    "n150_sensors36",
+    "n45_sensors12",
+    "n75_sensors15"
+  ],
+  "n_lambdas": 80,
+  "local_samples": 10,
+  "regional_max_samples": 10,
+  "robustness_repeats_cap": null,
+  "robustness_resume": true,
+  "robustness_jobs": 1,
+  "robustness_completion_by_dataset": {
+    "n100_sensors20": {
+      "planned_repeats": 25,
+      "executed_repeats": 25,
+      "expected_rows": 2400,
+      "actual_rows": 2400,
+      "complete": true
+    },
+    "n150_sensors18": {
+      "planned_repeats": 25,
+      "executed_repeats": 25,
+      "expected_rows": 2400,
+      "actual_rows": 2400,
+      "complete": true
+    },
+    "n150_sensors36": {
+      "planned_repeats": 25,
+      "executed_repeats": 25,
+      "expected_rows": 2400,
+      "actual_rows": 2400,
+      "complete": true
+    },
+    "n45_sensors12": {
+      "planned_repeats": 25,
+      "executed_repeats": 25,
+      "expected_rows": 2400,
+      "actual_rows": 2400,
+      "complete": true
+    },
+    "n75_sensors15": {
+      "planned_repeats": 10,
+      "executed_repeats": 10,
+      "expected_rows": 960,
+      "actual_rows": 960,
+      "complete": true
+    }
+  },
+  "robustness_complete": true,
+  "rows": {
+    "inventory": 16,
+    "parameter_sweep": 3840,
+    "parameter_summary": 240,
+    "uncertainty": 1280,
+    "robustness": 10560,
+    "identifiability": 16,
+    "local_linearity": 825,
+    "iterative_refinement": 75,
+    "regional_refinement": 180,
+    "gap_matrix": 7,
+    "key_findings": 8
+  },
+  "figures": [
+    "fig01_regularisation_parameter_choice.png",
+    "fig02_noise_and_proxy_robustness.png",
+    "fig02b_noise_repeat_intervals.png",
+    "fig03_uncertainty_coverage_burden.png",
+    "fig04_local_linear_validity.png",
+    "fig05_structured_and_iterative_refinement.png",
+    "fig06_observability_landscape.png"
+  ],
+  "interpretation": "synthetic research evidence only; not field-calibrated uncertainty"
+}

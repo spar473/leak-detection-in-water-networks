@@ -42,6 +42,28 @@ Common current modes are:
 
 The robustness summary currently documents noise levels and demand perturbation levels in `results/current/robustness/n45_sensors12/robustness_summary.csv`. The demand perturbation mode is a reduced model-mismatch stress test and does not recompute the hydraulic baseline or `A`.
 
+The completed sensor-density methodology deep dive is under
+`results/current/methodology_deep_dive_20260710/`. Its robustness design uses
+five representative grid cases, six Gaussian noise levels, four
+leak-magnitude-proxy levels, and NNLS/Ridge/Positive Ridge/LASSO. Four cases
+use 25 repeats and `n75_sensors15` uses 10, for 10,560 repeat-condition-model
+rows. The noise scale is the per-scenario standard deviation of the clean
+linear sensor residual. Per-dataset checkpoints and condition seeds make the
+run resumable and auditable.
+
+The `demand_perturbation_level` label in these deep-dive outputs is retained
+for schema compatibility, but
+`demand_perturbation_implementation=leak_magnitude_proxy` is the precise
+implementation. It must not be described as a hydraulic demand rerun.
+
+## Methodology Deep-Dive Evidence Classes
+
+- Residual-minimum and L-curve lambda rows are label-free measurement-space diagnostics.
+- Best-graph, best-within-hop, and best-Top-k lambda rows are retrospective oracle benchmarks because they use leak labels.
+- Uncertainty operating points are same-grid descriptive synthetic calibration, not independent field calibration.
+- Local-linearity summaries include accepted hydraulic comparisons only; failed nonlinear solves are retained as failures.
+- Candidate/regional refinement remains a structured shortlist diagnostic, not a graph-penalised inverse objective.
+
 ## Solver List
 
 Current solver families include:
@@ -135,6 +157,9 @@ Current baseline generation and benchmark scripts use deterministic seeds. Commo
 - Write new outputs to a new named folder when an experiment changes assumptions or invalidates old outputs.
 - Distinguish `fixed-baseline n45_sensors12` from `grid n45_sensors12`; the same short dataset label can appear in both roles.
 - Treat full-experiment rows that combine noise levels as explicit mixed-mode summaries, not as clean or scenario-noisy rows.
+- Do not select a lambda, candidate threshold, shortlist size, or stopping rule on the same labelled rows used for the final performance claim unless the result is explicitly classified as retrospective/oracle evidence.
+- For final-report calibration claims, define training, calibration, and untouched test roles and record the selection metric and tie-breaking rule.
+- Treat current deep-dive candidate operating points as same-grid descriptive calibration until they are evaluated on an untouched split.
 
 ## Controlled Fixed-Network Comparisons
 

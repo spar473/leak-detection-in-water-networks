@@ -30,6 +30,24 @@ Canonical values are:
 
 Some legacy placement tables use `placement_evidence_class`; consolidated scorecards should expose canonical `evidence_class`.
 
+### Regularisation-selection metadata
+
+When a table or JSON file reports selected lambdas, TSVD ranks, ambiguity
+thresholds, shortlist sizes, or score thresholds, prefer explicit fields such
+as:
+
+- `parameter_selection_method`;
+- `parameter_selection_metric`;
+- `parameter_selection_unit`;
+- `parameter_selection_source`;
+- `parameter_selection_uses_localisation_metrics`;
+- `parameter_selection_noise_model`.
+
+These fields separate residual-space tuning from localisation-validation tuning.
+They also make clear that discrepancy-principle choices require an explicit
+noise model, while most current P4P choices are validation or engineering-metric
+conventions.
+
 ## `metric_summary.csv`
 
 Status: expected for future consolidated experiment outputs; not present in every current result folder.
@@ -53,6 +71,9 @@ Expected columns:
 - `average_inspection_nodes_until_hit`;
 - `mean_residual_norm`;
 - `mean_sparsity`;
+- `parameter_selection_method` where a selected regularisation or threshold is reported;
+- `parameter_selection_metric` where a selected regularisation or threshold is reported;
+- `parameter_selection_uses_localisation_metrics` where a selected regularisation or threshold is reported;
 - `sample_count`;
 - `seed`.
 
@@ -165,7 +186,9 @@ Expected columns:
 
 ## `robustness_summary.csv`
 
-Status: present under `results/current/robustness/n45_sensors12/`.
+Status: present under `results/current/robustness/n45_sensors12/` and as the
+expanded sensor-density-grid table
+`results/current/methodology_deep_dive_20260710/noise_robustness_summary.csv`.
 
 Expected columns:
 
@@ -188,6 +211,43 @@ Expected columns:
 - `ambiguity_top1`;
 - `ambiguity_top3`;
 - `ambiguity_top5`.
+
+The expanded deep-dive summary keeps the metric mean under the base metric
+name and adds repeat-distribution fields such as:
+
+- `repeat_count`, `planned_repeats`, and `executed_repeats`;
+- `<metric>_repeat_sd`;
+- `<metric>_q05` and `<metric>_q95`;
+- `noise_distribution` and `noise_scale_basis`;
+- `demand_perturbation_implementation`;
+- `model_mismatch_scope`.
+
+## Methodology Deep-Dive Tables
+
+Status: present under `results/current/methodology_deep_dive_20260710/`.
+
+Primary tables are:
+
+- `parameter_choice_grid_summary.csv`, including `selection_evidence_class`,
+  `deployable_without_leak_labels`, and `selection_interpretation`;
+- `uncertainty_calibration_grid.csv`, including candidate-set coverage and
+  mean/p90 inspection burden;
+- `uncertainty_calibrated_operating_points.csv`, including target coverage,
+  target achievement, coverage shortfall, and calibration evidence class;
+- `noise_robustness_representative_cases.csv`, including repeat-level seeds,
+  solver status, and exact noise/proxy implementation labels;
+- `local_linearity_summary.csv`, including accepted/attempted sample counts,
+  hydraulic success rate, residual mismatch, Top-1 changes, and linear versus
+  hydraulic graph error;
+- `regional_refinement_method_summary.csv` and
+  `iterative_refinement_interpretation.csv`;
+- `methodology_key_findings.csv`, whose rows always include an evidence scope
+  and interpretation caveat.
+
+The synthetic uncertainty tables must not be interpreted as Bayesian posterior
+or field-confidence outputs. Local-linearity rows with `hydraulic_failed` are
+part of the evidence and must not be silently dropped from convergence-rate
+reporting.
 
 ## `ambiguity_families.csv`
 
