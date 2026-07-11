@@ -38,12 +38,90 @@ on calibration and 6 met the target on test; mean test coverage and candidate
 count were 0.792 and 64.3. These are synthetic candidate sets, not field
 confidence regions.
 
+### Declared-environment reproduction audit
+
+The exact baseline commit was independently tested under CPython 3.12.13 with
+the declared lock: all 144 tests passed. The generated parameter and candidate
+policy results were not environment equivalent, however. Selected parameters
+changed in 179/864 rows, graph-primary better/tied/worse changed from 30/34/32
+to 42/25/29, and the candidate-policy feasibility counts also increased. The
+original Python 3.11 result package remains the frozen authority; the six-file
+Python 3.12 audit is retained at
+`results/next_phase/evaluation_protocol_20260711_py312_audit/`. These shifts
+make environment sensitivity an explicit limitation of fine-grained selection
+claims.
+
 The 250-row hydraulic audit classifies all 135 saved failures as optimizer
 stagnation. All audited graphs are connected and source-reachable and all
 source/demand balances close exactly. Success rates remain 100% for n45/n75,
 0% for n100, 20% for n150 with 18 sensors, and 10% for n150 with 36 sensors.
 Final heads were not persisted in the source evidence, so head extrema remain
 missing rather than inferred.
+
+## External Hydraulic Equivalence Pilot (2026-07-11)
+
+A hand-checkable two-junction network first verified the network translation,
+units, source boundary, local head/flow sign mapping, and the small documented
+difference between the local and EPANET Hazen-Williams constants. The first
+attempt retained a result-table demand-quantisation diagnostic; the corrected
+configured-demand inventory definition passed without changing its frozen
+tolerance.
+
+The gated canonical baseline then compared the 45-node/61-pipe network against
+EPANET 2.2 through WNTR 1.5.0. Both engines converged. Transformed-head
+normalised MAE was 0.001455, transformed-head normalised maximum error was
+0.002008, flow normalised L1 error was 0.0000450, and flow directions agreed for
+all 61 active pipes. See
+`results/next_phase/external_hydraulic_validation_v1/`.
+
+The pilot deliberately sets junction elevations and reservoir head to zero and
+compares source-referenced total head. It supports equation-level agreement,
+not real-pressure, field, or operational hydraulic validity.
+
+### Leak and sensitivity extension
+
+The preregistered extension tested fixed `1e-5 m^3/s` leaks at nodes 23, 41,
+and 4, spanning 1, 5, and 16 source hops. All representative head, flow, and
+sensor-sensitivity comparisons passed. The full 12-by-44 non-source-node
+sensitivity comparison also passed every external-engine physics criterion:
+relative Frobenius error was 0.002006, normalised maximum-entry error was
+0.002165, minimum column cosine similarity was 0.999999998, maximum column
+normalised MAE was 0.001845, and singular-value relative L2 error was 0.002006.
+All local and EPANET perturbations converged.
+
+The historical-cache branch of the gate is closed because the freshly computed local matrix
+differs from the saved inverse-pipeline matrix by `1.363e-7` in relative
+Frobenius norm, exceeding the frozen `1e-8` cache-reproduction limit. The
+saved artifact predates later solver and warm-start changes. This is a cache
+provenance failure, not an external-physics disagreement. The legacy artifact
+was preserved and was not used for the separate Phase 1E experiment. See
+`results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/`.
+
+### External-truth inverse extension
+
+Phase 1E used EPANET-generated single-leak responses for every non-source node,
+with no noise or parameter tuning. Across all 44 nodes, NNLS Top-1 was 43.2%
+with the current local matrix and 68.2% with the EPANET matrix; mean Top-1 graph
+distance was 0.818 and 0.386 hops. On the ten-node candidate scope, the same
+comparison was 90% versus 100% Top-1. Positive Ridge reached 90% Top-1 and 100%
+Top-3 in the candidate scope with either matrix.
+
+The exact EPANET matrix still achieved only 68.2% all-node NNLS Top-1 despite a
+maximum relative residual of `1.56e-14`. Hydraulic model-form mismatch therefore
+matters for NNLS, but it is not the only limitation: underdetermination and
+correlated signatures remain visible with external truth. See
+`results/next_phase/external_hydraulic_validation_v1_inverse/`.
+
+### Pairwise ambiguity-structure diagnostic
+
+A post-hoc comparison of all 946 off-diagonal sensitivity-column pairs found a
+mean absolute local-versus-EPANET cosine difference of `6.06e-6`, maximum
+difference `8.25e-5`, and correlation `0.9999999997`. Nearest ambiguity
+neighbours match for 42/44 nodes, and the pair sets above 0.95, 0.98, 0.995,
+and 0.999 are identical between engines. This diagnostic supports the claim
+that ambiguity is structural rather than an artefact of one hydraulic engine;
+it was not preregistered and is not a pass/fail gate. See
+`results/next_phase/external_hydraulic_validation_v1_ambiguity/`.
 
 ## Nonlinear and ML Benchmark Findings
 

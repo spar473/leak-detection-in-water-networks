@@ -609,3 +609,90 @@ status, initial/final and scaled residuals, iterations, finite-state and
 topology checks, source/demand balance, head extrema, condition number,
 warm-start status, failure category, optional retry/result, source file, and
 notes. Missing source diagnostics remain missing rather than being imputed.
+
+## Phase 0 Python 3.12 reproduction-audit package
+
+`results/next_phase/evaluation_protocol_20260711_py312_audit/` contains exactly
+six artifacts and does not replace the frozen baseline package:
+
+- `reproduction_config.yaml`: baseline commit, original and reproduced
+  environments, comparison rules, and decision policy;
+- `file_comparison.csv`: byte, parsed, shape, and normalised-path comparisons
+  for the six baseline outputs;
+- `parameter_selection_changes.csv`: the 179 rows whose selected parameters
+  differ, with original and reproduced values;
+- `candidate_policy_changes.csv`: original and reproduced feasibility and
+  test-target counts for the two coverage levels;
+- `reproduction_summary.json`: test status, environment-equivalence status,
+  aggregate differences, and baseline-retention decision;
+- `REPRODUCTION_READOUT.md`: bounded human-readable interpretation.
+
+The valid terminal status is
+`tests_passed_outputs_not_environment_equivalent`: it records a successful
+test reproduction and a negative numerical-equivalence result separately.
+
+## External leak and sensitivity validation package
+
+`results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/`
+contains exactly 14 preregistered artifacts. The machine-readable core is:
+
+- `validation_config.yaml`: frozen nodes, leak epsilon, thresholds, engine
+  translation, expected shapes, and output inventory;
+- `representative_cases.csv`: one row per representative leak with convergence,
+  continuity, source-supply, head-response, flow-response, and pass fields;
+- `representative_sensor_columns.csv`: one row per sensor and representative
+  leak with local/EPANET response and sensitivity values;
+- `full_sensitivity_local.npy`, `full_sensitivity_epanet.npy`, and
+  `full_sensitivity_difference.npy`: aligned finite `12 x 44` arrays;
+- `full_column_metrics.csv`: one row per non-source node with normalised MAE,
+  normalised maximum error, and cosine similarity;
+- `singular_values.csv`: aligned singular values and differences;
+- `validation_summary.json`: attempt history, representative checks, full
+  metrics, threshold checks, gate state, failure classification, and cache
+  provenance;
+- `VALIDATION_READOUT.md`: human-readable gate result and decision boundary.
+
+The four files under `figures/` are derived visual checks. A failed
+`saved_local_cache_matches_current_solver` check keeps the overall full gate
+closed even when every external-engine physics check passes.
+
+## External-truth inverse validation package
+
+`results/next_phase/external_hydraulic_validation_v1_inverse/` contains exactly
+12 preregistered artifacts:
+
+- `validation_config.yaml`: frozen cases, scopes, solvers, Ridge alpha, ranking
+  rule, row count, and claim boundary;
+- `current_solver_sensitivity_A.npy` and `epanet_sensitivity_A.npy`: byte copies
+  of the aligned Phase 1D matrices, not replacements for the historical cache;
+- `external_measurements.npy`: 44 noiseless EPANET single-leak response columns;
+- `matrix_provenance.json`: source and copy hashes, source paths, node/sensor
+  alignment, legacy-cache policy, and solver-source hashes;
+- `per_case_localisation.csv`: 216 rows covering scope, truth, matrix, method,
+  Top-k results, graph error, residual, rate error, and ordered predictions;
+- `aggregate_localisation.csv`: eight scope/matrix/method summaries;
+- `comparison_summary.json`: completion checks, aggregates, paired local-minus-
+  EPANET comparisons, and the claim boundary;
+- `PHASE1E_READOUT.md`: human-readable result;
+- three figures comparing Top-1 accuracy, graph error, and paired outcomes.
+
+## Phase 1 pairwise ambiguity supplement
+
+`results/next_phase/external_hydraulic_validation_v1_ambiguity/` contains
+exactly 11 derived artifacts:
+
+- `analysis_config.yaml`: input package, node alignment, thresholds, evidence
+  class, and output inventory;
+- `local_pairwise_cosine.npy`, `epanet_pairwise_cosine.npy`, and
+  `pairwise_cosine_difference.npy`: aligned `44 x 44` pairwise structures;
+- `pairwise_ambiguity_pairs.csv`: one row for each of 946 unique node pairs;
+- `nearest_neighbour_comparison.csv`: nearest ambiguity neighbour and cosine
+  for each non-source node in both engines;
+- `threshold_set_comparison.csv`: pair counts and set overlap at 0.95, 0.98,
+  0.995, and 0.999;
+- `ambiguity_summary.json`: aggregate differences and diagnostic status;
+- `AMBIGUITY_READOUT.md`: human-readable interpretation;
+- two figures for heatmaps and difference/threshold summaries.
+
+Its evidence class is `post_hoc_diagnostic`. Thresholds are comparison levels,
+not preregistered Phase 1 gates.

@@ -130,6 +130,97 @@ the configured YAML, split manifest, three consolidated result CSVs, and one
 readout to the named `results/next_phase/` directory. It does not enable
 hydraulic retries by default.
 
+To audit an independently generated Python 3.12 copy against the frozen
+baseline without modifying either input package, run:
+
+```bash
+python scripts/audit_phase0_py312_reproduction.py \
+  --original-dir results/next_phase/evaluation_protocol_20260711 \
+  --reproduced-dir <independent-python312-output> \
+  --output-dir <new-reproduction-audit-output>
+```
+
+The retained audit reports passing tests and non-equivalent numerical outputs.
+Do not overwrite the original baseline with the Python 3.12 reproduction.
+
+## External Hydraulic Equivalence Gates
+
+Create the isolated Python 3.12 environment and install the Phase 1 lock:
+
+```bash
+conda create --yes --name p4p-epanet-validation --channel conda-forge \
+  --strict-channel-priority python=3.12 pip
+conda activate p4p-epanet-validation
+python -m pip install -r requirements-external-validation.lock.txt
+```
+
+Run the hand-checkable micro-network gate first:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-mpl python scripts/validate_external_hydraulics.py \
+  --stage micro \
+  --output-dir results/next_phase/external_hydraulic_validation_v1
+```
+
+Only when `validation_summary.json` records `micro_gate_passed: true`, run the
+canonical no-leak baseline:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-mpl python scripts/validate_external_hydraulics.py \
+  --stage canonical \
+  --output-dir results/next_phase/external_hydraulic_validation_v1
+```
+
+The runner enforces this dependency and confines permanent output to the 11
+files preregistered in `docs/EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md`.
+
+After both baseline gates pass, run the three preregistered representative leak
+cases:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-mpl python scripts/validate_external_leak_sensitivity.py \
+  --stage representative \
+  --output-dir results/next_phase/external_hydraulic_validation_v1_leak_sensitivity
+```
+
+Only when `validation_summary.json` records `representative_gate_passed: true`,
+run the full 12-sensor by 44-non-source-node sensitivity comparison:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-mpl python scripts/validate_external_leak_sensitivity.py \
+  --stage full \
+  --output-dir results/next_phase/external_hydraulic_validation_v1_leak_sensitivity
+```
+
+The current full-stage command exits nonzero by design: all external-engine
+physics checks pass, but the saved inverse-pipeline sensitivity cache misses the
+frozen reproduction threshold. Treat the historical-cache branch as closed and
+do not overwrite the cache. The extension is confined to the 14 files
+preregistered in the protocol.
+
+Phase 1E resolves the provenance boundary by copying the validated fresh matrix
+to a separate versioned package. Run the frozen external-truth comparison with:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-mpl python scripts/validate_external_inverse_localisation.py \
+  --output-dir results/next_phase/external_hydraulic_validation_v1_inverse
+```
+
+This command must see the exact cache-only Phase 1D failure classification and
+all non-cache physics checks passing. It writes exactly 12 files and does not
+modify either earlier package, `data/current/`, or `results/current/`.
+
+Build the derived pairwise ambiguity supplement after Phase 1D and Phase 1E:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-mpl python \
+  scripts/build_phase1_ambiguity_supplement.py \
+  --output-dir results/next_phase/external_hydraulic_validation_v1_ambiguity
+```
+
+This reads the validated Phase 1D matrices and writes 11 diagnostic files. It
+does not alter the preregistered gates or any historical sensitivity cache.
+
 Build the final-report consolidation tables:
 
 ```bash

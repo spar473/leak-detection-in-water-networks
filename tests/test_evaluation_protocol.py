@@ -16,9 +16,33 @@ from scripts.build_evaluation_protocol import (
     select_candidate_rule,
     validate_split_manifest,
 )
+from scripts.build_methodology_deep_dive import discover_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results/next_phase/evaluation_protocol_20260711"
+
+
+def test_manifest_paths_rebase_to_the_current_project_copy(tmp_path: Path) -> None:
+    data_root = tmp_path / "data"
+    results_root = tmp_path / "results"
+    dataset = "titahi_bay_gloaming_hill_n45_sensors6"
+    local_data = data_root / dataset
+    local_results = results_root / dataset
+    local_data.mkdir(parents=True)
+    local_results.mkdir(parents=True)
+    pd.DataFrame(
+        [
+            {
+                "dataset": dataset,
+                "data_dir": "/different/machine/data/current/case",
+                "results_dir": "/different/machine/results/current/case",
+            }
+        ]
+    ).to_csv(results_root / "scenario_grid_manifest.csv", index=False)
+    cases = discover_cases(data_root, results_root)
+    assert len(cases) == 1
+    assert cases[0].data_dir == local_data
+    assert cases[0].results_dir == local_results
 
 
 def _parameter_rows() -> pd.DataFrame:

@@ -160,14 +160,16 @@ def discover_cases(data_root: Path, results_root: Path) -> list[GridCase]:
         for row in df.itertuples(index=False):
             dataset_dir = str(row.dataset)
             label, node_count, sensor_count = parse_dataset_label(dataset_dir)
+            local_data_dir = data_root / dataset_dir
+            local_results_dir = results_root / dataset_dir
             cases.append(
                 GridCase(
                     dataset_dir=dataset_dir,
                     dataset=label,
                     node_count=node_count,
                     sensor_count=sensor_count,
-                    data_dir=Path(str(row.data_dir)),
-                    results_dir=Path(str(row.results_dir)),
+                    data_dir=local_data_dir if local_data_dir.exists() else Path(str(row.data_dir)),
+                    results_dir=local_results_dir if local_results_dir.exists() else Path(str(row.results_dir)),
                 )
             )
         return sorted(cases, key=lambda case: (case.node_count, case.sensor_count))

@@ -24,10 +24,65 @@ and its median oracle gap was 0.25 hops. Scenario-noisy candidate rules that met
 coverage on calibration often missed on test and required roughly 58--64
 candidates on average among calibration-feasible groups.
 
+An independent CPython 3.12.13 reproduction of the exact Phase 0 baseline
+commit passed all 144 tests but did not reproduce the selection outputs
+equivalently: 179/864 selected-parameter rows changed, and the candidate-policy
+feasibility counts also shifted. The original Python 3.11 package therefore
+remains the frozen authority; the Python 3.12 package is retained as an
+environment-sensitivity audit rather than substituted into the baseline.
+
 The 250-case hydraulic audit attributes all 135 saved failures to optimizer
 stagnation on connected, source-reachable, balanced graphs. Final head states
 were not persisted, so the audit is complete for saved status/topology/balance
 evidence but partial for state-level diagnostics.
+
+## External hydraulic equivalence status
+
+The preregistered micro-network and canonical `n45_sensors12` baseline both pass
+against EPANET 2.2 through WNTR 1.5.0 under matched demand-driven,
+zero-elevation, Hazen-Williams assumptions. The comparison applies the audited
+local sign convention: EPANET source-referenced total head and oriented flow
+equal the negatives of the raw local outputs.
+
+For the canonical 45-node/61-pipe network, transformed-head normalised MAE is
+0.146%, normalised maximum head error is 0.201%, flow normalised L1 error is
+0.0045%, and all 61 active pipe directions agree. Local and EPANET maximum
+continuity residuals are `2.42e-11` and `3.07e-11 m^3/s`. These results establish
+close equation-level agreement for the simplified baseline.
+
+The next frozen gate also passed for representative leaks at 1, 5, and 16
+source hops. Across the full 12-sensor by 44-non-source-node sensitivity
+matrix, local-versus-EPANET relative Frobenius error is 0.201%, normalised
+maximum-entry error is 0.217%, minimum column cosine similarity is
+0.999999998, maximum column normalised MAE is 0.185%, and singular-value
+relative L2 error is 0.201%. Every local and EPANET perturbation converged and
+all external-engine physics criteria passed.
+
+The historical-cache branch of the full sensitivity gate remains closed: the freshly computed
+local matrix differs from the saved inverse-pipeline `sensitivity_A.npy` by
+`1.36e-7` in relative Frobenius norm, above the preregistered `1e-8` cache
+reproduction threshold. Repository history shows that the saved matrix
+predates later solver-tolerance, residual-scaling, and warm-start changes. The
+legacy matrix remains untouched; a separate hashed copy of the validated
+current-solver matrix was used for Phase 1E.
+
+The preregistered external-truth inverse comparison completed 216 noiseless
+single-leak rows. For all 44 non-source nodes, NNLS Top-1 was 43.2% with the
+current local matrix versus 68.2% with the EPANET matrix, and mean Top-1 graph
+error was 0.818 versus 0.386 hops. On the ten-node candidate set, NNLS Top-1
+was 90% versus 100%; Positive Ridge was 90% with either matrix. The fact that
+EPANET-matrix all-node NNLS reaches only 68.2% despite an essentially exact
+residual confirms that structural ambiguity remains even without model-form
+mismatch. Phase 1 is complete within its controlled scope. These results do not validate
+absolute pressure, real elevations, operational boundaries, field
+measurements, or SCADA data.
+
+A post-hoc pairwise ambiguity diagnostic confirms that the two engines preserve
+essentially the same sensitivity-column geometry: off-diagonal cosine
+structures correlate at 0.9999999997, all ambiguity sets match at thresholds
+0.95, 0.98, 0.995, and 0.999, and 42/44 nodes retain the same nearest ambiguity
+neighbour. This strengthens the structural-ambiguity interpretation without
+altering any preregistered gate.
 
 ## What is complete
 
@@ -200,14 +255,20 @@ advantage degrades sharply under measurement noise and model mismatch.
   global selection objective should still be tested in a preregistered protocol.
 - The hydraulic model lacks pumps, valves, tanks, pressure-dependent demands,
   multiple fixed-head boundaries, and time dynamics.
-- No EPANET cross-validation or field/SCADA pressure validation has been done.
+- Phase 1 external validation is complete for the zero-elevation, noiseless,
+  single-leak scope. The legacy sensitivity cache remains frozen and separate
+  from the versioned current-solver matrix used in Phase 1E. Absolute pressure,
+  real elevations, multiple leaks, pressure-dependent leakage, noise, and
+  field/SCADA data remain unvalidated.
 - The source tree still uses legacy hyphenated directories and path manipulation;
   packaging metadata exists, but a proper installable namespace remains future work.
 
 ## Next decisions
 
-1. Expand and cross-fit the stacked leak-count model on substantially more two-leak cases.
-2. Cross-check the reduced network and sensitivity responses against EPANET.
+1. Begin Phase 2 by persisting richer solver diagnostics and locating the
+   controlled n75-to-n100 convergence breakpoint before testing fixes.
+2. Expand and cross-fit the stacked leak-count model only when the phased
+   validation roadmap reaches that work.
 3. Obtain field pressure/leak data if operational claims are required.
 4. Treat a dashboard or deployment API as out of scope until those validation
    steps are complete.

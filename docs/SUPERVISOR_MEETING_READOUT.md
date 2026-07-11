@@ -8,6 +8,11 @@ result is cautionary. Calibration graph-primary selection did not reliably beat
 residual-minimum on test, and candidate rules frequently lost their calibration
 coverage while retaining high inspection burden.
 
+The exact baseline also passed all 144 tests in the declared Python 3.12 lock,
+but its parameter and candidate-policy outputs were not environment equivalent
+to the recorded Python 3.11 baseline. The original package remains frozen, and
+the Python 3.12 run is reported separately as an environment-sensitivity audit.
+
 The strongest overall narrative remains that measurement residual and leak
 localisation are different objectives. The newest evidence shows that this
 affects parameter choice, uncertainty reporting, and iterative stopping, not
@@ -16,6 +21,21 @@ only raw OLS.
 The hydraulic audit also narrows all 135 saved n100/n150 failures to optimiser
 stagnation on connected, source-reachable, balanced networks. This supports a
 targeted numerical diagnostic next, not a change to the hydraulic equations.
+
+External hydraulic validation has now completed all frozen Phase 1 stages. A
+hand-checkable micro-network and the canonical zero-elevation n45 baseline agree
+closely with EPANET 2.2; the canonical head normalised MAE is 0.146%, flow
+normalised L1 error is 0.0045%, and all active pipe directions agree.
+Representative leaks and the fresh full sensitivity matrix also agree: matrix
+relative Frobenius error is 0.201% and minimum column cosine similarity exceeds
+0.999999997. The legacy cache was preserved rather than overwritten, and a
+separate versioned current-solver matrix completed the external-truth inverse
+test. All-node NNLS Top-1 was 43.2% with the local matrix versus 68.2% with the
+EPANET matrix; candidate-constrained Top-1 was 90% versus 100%. Phase 1 is now
+complete within its frozen zero-elevation, noiseless, single-leak scope.
+The post-hoc pairwise comparison gives an off-diagonal cosine-structure
+correlation of 0.9999999997 and identical threshold ambiguity sets, reinforcing
+the structural-ambiguity interpretation without changing the frozen gates.
 
 ## Recent Evidence
 
@@ -26,6 +46,10 @@ targeted numerical diagnostic next, not a change to the hydraulic equations.
 | Is LASSO robust? | Its maximum-stress graph error improves by 1.05 hops, but its clean baseline is already 8.15 hops and Top-5 is about 1.6%. | The delta alone is misleading; absolute baseline performance must be shown. |
 | Can candidate sets provide 90% complete-support coverage? | Only 7 of 54 valid noisy dataset/model groups reach 90%; successful operating points require a median 82.1 candidates overall. | Synthetic uncertainty is now measurable, but no practical universal operating point exists. |
 | Is the local sensitivity matrix valid? | Accepted hydraulic comparisons are available for 46% of 250 attempts. The converged `n45`/`n75` controls have 4.2% median mismatch at 1x. | Small-control evidence is useful, but `n100` has no accepted comparison and `n150` is sparse. |
+| Does the local baseline agree with an independent hydraulic engine? | Yes under the preregistered zero-elevation equivalence contract: n45 head normalised MAE is 0.146%, flow L1 error is 0.0045%, and 61/61 active directions agree. | The simplified baseline equations are externally corroborated; absolute pressure, real elevations, and field pressure remain untested. |
+| Do external leak responses and sensitivity columns agree? | Yes for three representative leaks and the fresh 12-by-44 matrix: relative Frobenius error is 0.201%, maximum column normalised MAE is 0.185%, and minimum cosine similarity is 0.999999998. | External physics agrees. The historical cache remains a separate legacy artifact rather than being silently refreshed. |
+| What happens with EPANET-generated inverse observations? | All-node NNLS Top-1 is 43.2% with the current local matrix and 68.2% with the EPANET matrix; candidate-constrained Top-1 is 90% and 100%. | Model-form mismatch matters, but exact EPANET-matrix NNLS still misses 31.8% of all-node Top-1 cases, exposing structural ambiguity. |
+| Is the ambiguity structure engine dependent? | Pairwise cosine structures correlate at 0.9999999997; all threshold sets match at 0.95, 0.98, 0.995, and 0.999, and nearest neighbours match for 42/44 nodes. | The ambiguity geometry is effectively preserved across engines; this is a post-hoc diagnostic, not a retroactive gate. |
 | Do structured refinements help? | Top-k improves graph error by 1.76 hops on average; `regional_v2` and `effective_network` improve by 0.72 and 0.64. | Promising but configuration dependent; these are refinements rather than formal structured regularisation. |
 | Is there semi-convergence-like behaviour? | Yes in 70% of dataset/leak-count configurations, with 27 settings where residual improves while graph error worsens. | Candidate budget behaves like a regularisation/stopping choice. |
 
@@ -37,6 +61,10 @@ targeted numerical diagnostic next, not a change to the hydraulic equations.
 - The repeated robustness matrix is complete and reports empirical variation.
 - Oracle, proxy, diagnostic, and deployable evidence are now labelled.
 - Failed nonlinear solves remain visible in convergence rates.
+- The micro-network, canonical baseline, representative leaks, and fresh full
+  sensitivity matrix pass their EPANET 2.2 physics criteria.
+- The preregistered external-truth inverse comparison completed all 216 rows
+  without overwriting historical artifacts.
 - The results can support a coherent paper sequence: identifiability,
   parameter-choice mismatch, robustness, uncertainty burden, validity, then
   refinement.
@@ -51,6 +79,13 @@ targeted numerical diagnostic next, not a change to the hydraulic equations.
   demand/roughness hydraulic rerun.
 - Large-case nonlinear hydraulic convergence is too weak for broad
   local-linearity claims.
+- The saved inverse-pipeline sensitivity cache predates current solver changes
+  and failed the strict reproduction criterion (`1.36e-7` versus `1e-8`). It
+  must remain clearly separated from the Phase 1 current-solver artifact.
+- All-node localisation remains ambiguous even with exact external sensitivities
+  and noiseless measurements.
+- External agreement is still zero-elevation equation equivalence, not
+  absolute-pressure or field-pressure validation.
 - Regional and iterative gains are not universal, and residual improvement can
   worsen localisation.
 - Cross-network sensor-density trends are confounded by graph and placement
@@ -72,8 +107,8 @@ targeted numerical diagnostic next, not a change to the hydraulic equations.
    explicitly limit local-validity claims to converged controls.
 7. Approve realistic ranges for demand, roughness, source-head, and pressure
    drift perturbations.
-8. Decide whether one EPANET/WNTR cross-check has higher value than adding
-   another inverse solver.
+8. Confirm that Phase 1 should be reported as controlled equation and model-form
+   validation, not absolute-pressure, field, or operational validation.
 9. Decide whether a formal graph-Laplacian/graph-TV method is necessary, or
    whether regional refinement should remain a case study.
 10. Confirm whether the residual-versus-localisation stopping conflict should
@@ -83,15 +118,17 @@ targeted numerical diagnostic next, not a change to the hydraulic equations.
 
 1. Ratify the frozen selection hierarchy and choose an operational candidate
    coverage/burden target without using the new test rows to retune it.
-2. Persist final hydraulic states and test explicit numerical retry flags for
-   the n100/n150 optimizer-stagnation cases.
-3. Replace the leak-magnitude proxy with one controlled full-hydraulic mismatch
+2. Begin Phase 2 by persisting final hydraulic states and richer numerical
+   diagnostics for controlled n45-to-n150 cases.
+3. Locate the solver convergence breakpoint before testing retry or solver
+   improvements.
+4. Replace the leak-magnitude proxy with one controlled full-hydraulic mismatch
    experiment using supervisor-approved perturbation ranges.
-4. Repeat the frozen candidate-set policy on new generation seeds; do not tune
+5. Repeat the frozen candidate-set policy on new generation seeds; do not tune
    the rule grid from the current test rows.
-5. Add at most one formal graph-structured regulariser and compare it under the
+6. Add at most one formal graph-structured regulariser and compare it under the
    same evidence harness.
-6. Define an early-stopping rule using calibration localisation metrics and test
+7. Define an early-stopping rule using calibration localisation metrics and test
    it without retuning.
 
 Do not prioritise PINNs, full Bayesian inference, optional `n200+` cases, or

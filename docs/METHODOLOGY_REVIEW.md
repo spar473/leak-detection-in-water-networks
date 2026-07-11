@@ -100,7 +100,18 @@ Primary evidence is under
   localisation, so residual-only stopping or ranking is unsafe.
 - Sensor-density trends are cross-network associations, not controlled causal
   estimates of sensor value.
-- EPANET/WNTR and field-pressure validation remain absent.
+- EPANET equation-equivalence now covers the baseline, representative leaks,
+  and a freshly computed full sensitivity matrix. A separate versioned matrix
+  also completed a preregistered external-truth inverse test without rewriting
+  the failed legacy-cache provenance check. A post-hoc pairwise comparison
+  shows an off-diagonal cosine-structure correlation of 0.9999999997 and
+  identical ambiguity sets at four established thresholds. Absolute-pressure,
+  real-elevation, multiple-leak, noisy-external, and field validation remain
+  absent.
+- The declared Python 3.12 lock passes the exact Phase 0 baseline test suite but
+  changes fine-grained parameter and candidate-policy selections relative to
+  the frozen Python 3.11 environment. Environment sensitivity is therefore a
+  documented reproducibility limitation.
 
 ## Revised ENGSCI 721 Gap Matrix
 
@@ -116,7 +127,7 @@ Primary evidence is under
 | Partially covered | Local-linear validity | Five leak multipliers and full-hydraulic comparisons are attempted. | Diagnose large-case convergence before making general local-validity claims. |
 | Partially covered | Structured regularisation | Top-k, effective-network, regional, and ambiguity-family refinements are controlled and measured. | Compare one formal graph-structured objective under the same harness. |
 | Partially covered | Iterative regularisation | Candidate-budget sweeps expose semi-convergence-like behaviour and residual/localisation conflict. | Define and validate an early-stopping rule using held-out localisation metrics. |
-| Missing but useful | External hydraulic validation | No EPANET/WNTR or field-pressure cross-check is active. | Cross-check one small representative case before operational hydraulic claims. |
+| Covered within simplified scope | External hydraulic validation | A preregistered micro-network, canonical n45 baseline, representative leaks, fresh 12-by-44 matrix, and external-truth inverse test are complete against EPANET 2.2. | Preserve the zero-elevation/single-leak claim boundary; absolute pressure and field validation remain absent. |
 | Out of scope now | Full Bayesian inference, PINNs, operational twin | No field data or validated scaffolding supports these systems. | Do not prioritise them over validation and protocol quality. |
 
 ## Questions For The Supervisor
@@ -146,8 +157,9 @@ Primary evidence is under
 7. Which mismatch factors and ranges are defensible for a final robustness
    experiment: nodal demand, pipe roughness, source head, pressure drift, or a
    smaller agreed subset?
-8. Is a small EPANET/WNTR cross-check worth prioritising over another inverse
-   solver comparison?
+8. Is the Phase 1 claim boundary acceptable as controlled equation and
+   model-form validation, with absolute-pressure and field validation explicitly
+   excluded?
 
 ### Structured And Iterative Methods
 

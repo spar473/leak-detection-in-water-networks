@@ -1,0 +1,16 @@
+protocol_id: external_hydraulic_validation_v1_phase1e
+python_version: 3.12.13
+leak_rate_m3s: 1e-05
+observation_source: epanet_2_2_toolkit_double_phase1d
+noise_added: false
+source_column_excluded: true
+matrix_shape: [12, 44]
+sensor_nodes: [2, 4, 8, 9, 19, 20, 26, 28, 35, 36, 37, 43]
+all_node_cases: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+candidate_cases: [4, 7, 23, 25, 26, 27, 28, 33, 35, 41]
+methods: [nnls, positive_ridge]
+positive_ridge_alpha: 1e-12
+parameter_selection: frozen_canonical_benchmark
+ranking_tie_break: descending_score_then_ascending_node_id
+expected_inverse_rows: 216
+localisation_accuracy_threshold: null

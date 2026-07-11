@@ -10,6 +10,9 @@ crowding the main documentation surface.
 | --- | --- |
 | `CURRENT_STATUS.md` | Current benchmark status, nonlinear refinement, unknown-count, and stacked-reranker results. |
 | `EVALUATION_PROTOCOL.md` | Authoritative grouped split, calibration/test selection, oracle, and hydraulic-audit rules. |
+| `EVALUATION_BASELINE_FREEZE.md` | Commit, environment, hashes, and bounded reproducibility record for the July evaluation baseline. |
+| `EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md` | Preregistered local-versus-EPANET equation, translation, metric, tolerance, and stage gates. |
+| `PHASE1_CLOSEOUT.md` | Completed Phase 1 checklist, evidence map, cache decision, reproduction commands, and Phase 2 handoff. |
 | `METHOD.md` | Inverse formulation, sensitivity matrix, solver framing, and metric rationale. |
 | `METHODOLOGY_REVIEW.md` | Current ENGSCI 721-style gap matrix for the forward/inverse pipeline. |
 | `EXPERIMENT_DESIGN.md` | Dataset roles, scenario types, evidence classes, measurement modes, and fairness rules. |
@@ -40,6 +43,34 @@ supervisor questions, and prioritised next research steps.
 - Protocol: `docs/EVALUATION_PROTOCOL.md`.
 - Consolidated outputs and readout:
   `results/next_phase/evaluation_protocol_20260711/`.
+- Declared-Python reproduction audit:
+  `results/next_phase/evaluation_protocol_20260711_py312_audit/`. All baseline
+  tests pass under the lock, but parameter and candidate-policy outputs are
+  environment sensitive; the original package remains authoritative.
+
+## External Hydraulic Equivalence Pilot
+
+- Protocol: `docs/EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md`.
+- Runner: `scripts/validate_external_hydraulics.py`.
+- Micro-network and canonical n45 evidence:
+  `results/next_phase/external_hydraulic_validation_v1/`.
+- Leak/sensitivity runner: `scripts/validate_external_leak_sensitivity.py`.
+- Representative and full-matrix evidence:
+  `results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/`.
+- External-truth inverse runner:
+  `scripts/validate_external_inverse_localisation.py`.
+- External-truth inverse evidence:
+  `results/next_phase/external_hydraulic_validation_v1_inverse/`.
+- Post-hoc pairwise ambiguity diagnostic:
+  `results/next_phase/external_hydraulic_validation_v1_ambiguity/`.
+- Publication and presentation figure suite:
+  `results/next_phase/phase1_publication_figures/`.
+
+This is a zero-elevation equation-equivalence result using source-referenced
+total head. Representative leaks and the freshly computed 12-by-44 sensitivity
+matrix agree with EPANET. The historical cache remains frozen, while a separate
+versioned current-solver matrix supports the completed external-truth inverse
+test. It is not absolute-pressure, elevation-model, field, or SCADA validation.
 
 ## Archive
 

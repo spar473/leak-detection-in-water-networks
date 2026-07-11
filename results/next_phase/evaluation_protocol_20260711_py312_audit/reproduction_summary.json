@@ -1,0 +1,144 @@
+{
+  "audit_id": "evaluation_protocol_20260711_py312_reproduction",
+  "baseline_commit": "1975b05b356bdb0a885c2aa9fdf661d109b0cb99",
+  "baseline_replaced": false,
+  "calibration_selection_rows_changed": 66,
+  "candidate_rows_changed": 186,
+  "file_comparison": [
+    {
+      "byte_identical": 1,
+      "file": "evaluation_config.yaml",
+      "interpretation": "text_or_configuration_file",
+      "maximum_numeric_absolute_difference": null,
+      "maximum_numeric_relative_difference": null,
+      "nonnumeric_difference_count_after_path_normalisation": null,
+      "numeric_difference_count": null,
+      "original_rows": null,
+      "original_sha256": "a2a673fd38f73aed7177adb338f9adcb31943e1647620b8338ec62b0215303ca",
+      "py312_rows": null,
+      "py312_sha256": "a2a673fd38f73aed7177adb338f9adcb31943e1647620b8338ec62b0215303ca",
+      "schema_equal": null
+    },
+    {
+      "byte_identical": 0,
+      "file": "split_manifest.csv",
+      "interpretation": "parsed_csv_comparison",
+      "maximum_numeric_absolute_difference": 0.0,
+      "maximum_numeric_relative_difference": 0.0,
+      "nonnumeric_difference_count_after_path_normalisation": 0,
+      "numeric_difference_count": 0,
+      "original_rows": 2800,
+      "original_sha256": "3d446cd549374524a206b9270e637cf76f5b61c6467c46483c0aafe1a74e9713",
+      "py312_rows": 2800,
+      "py312_sha256": "a33b2d4e85c96f1618754ec2c6062a1a3290c62e724d157ac23dd5339efad358",
+      "schema_equal": 1
+    },
+    {
+      "byte_identical": 0,
+      "file": "parameter_selection_results.csv",
+      "interpretation": "parsed_csv_comparison",
+      "maximum_numeric_absolute_difference": 648.6031804418807,
+      "maximum_numeric_relative_difference": 1.0,
+      "nonnumeric_difference_count_after_path_normalisation": 0,
+      "numeric_difference_count": 4305,
+      "original_rows": 864,
+      "original_sha256": "ff394d1d7ffe7330adcb692f91363fc1ed9fb0e1503cc31682dac5ccdc334b47",
+      "py312_rows": 864,
+      "py312_sha256": "2d64041ae50ac305db152c324e314a74825a3fecb21dc6f5c864d6c2e1b7812a",
+      "schema_equal": 1
+    },
+    {
+      "byte_identical": 0,
+      "file": "candidate_uncertainty_results.csv",
+      "interpretation": "parsed_csv_comparison",
+      "maximum_numeric_absolute_difference": 76.66666666666666,
+      "maximum_numeric_relative_difference": 1.0,
+      "nonnumeric_difference_count_after_path_normalisation": 277,
+      "numeric_difference_count": 2369,
+      "original_rows": 576,
+      "original_sha256": "2103863ae2cd9ff633c169ae014c5c58c5ec0792ffa6a4cb6c522053e438f998",
+      "py312_rows": 576,
+      "py312_sha256": "98dd943912564c007b2647edf3aee8ef9fb1c1537ab107b8e742602cf8035af3",
+      "schema_equal": 1
+    },
+    {
+      "byte_identical": 0,
+      "file": "hydraulic_failure_audit.csv",
+      "interpretation": "parsed_csv_comparison",
+      "maximum_numeric_absolute_difference": 1.2197274440461925e-19,
+      "maximum_numeric_relative_difference": 1.6192158511763388e-14,
+      "nonnumeric_difference_count_after_path_normalisation": 0,
+      "numeric_difference_count": 80,
+      "original_rows": 250,
+      "original_sha256": "90afc1d1966b54f6ad47f59a7ce2ba4c4edb4ac5edccd689bc029ce22ee25b36",
+      "py312_rows": 250,
+      "py312_sha256": "30af50df58ece3db96db817e9eea4b7ab3cbdd5d31ce293c2eef85a93c7a829b",
+      "schema_equal": 1
+    },
+    {
+      "byte_identical": 0,
+      "file": "NEXT_PHASE_READOUT.md",
+      "interpretation": "curated_readout_not_command_byte_reproducible",
+      "maximum_numeric_absolute_difference": null,
+      "maximum_numeric_relative_difference": null,
+      "nonnumeric_difference_count_after_path_normalisation": null,
+      "numeric_difference_count": null,
+      "original_rows": null,
+      "original_sha256": "e335e03d40c492c41a0b185d5ad26cdda7741e52a6fecb89b91e6e0cb655d78f",
+      "py312_rows": null,
+      "py312_sha256": "54d943eb25b2609e34c0de4c5f44279f49aa63fd22e3c3c599a174275a431fa8",
+      "schema_equal": null
+    }
+  ],
+  "headline_comparison": {
+    "original": {
+      "coverage_0_80": {
+        "calibration_feasible_groups": 25,
+        "mean_test_candidate_count_among_calibration_feasible": 58.040000000000006,
+        "mean_test_coverage_among_calibration_feasible": 0.7666666666666666,
+        "test_target_achieved_groups": 11
+      },
+      "coverage_0_90": {
+        "calibration_feasible_groups": 18,
+        "mean_test_candidate_count_among_calibration_feasible": 64.30092592592592,
+        "mean_test_coverage_among_calibration_feasible": 0.7916666666666666,
+        "test_target_achieved_groups": 6
+      },
+      "graph_primary": {
+        "graph_primary_better": 30,
+        "graph_primary_tied": 34,
+        "graph_primary_worse": 32,
+        "median_test_to_oracle_gap": 0.25
+      }
+    },
+    "py312": {
+      "coverage_0_80": {
+        "calibration_feasible_groups": 30,
+        "mean_test_candidate_count_among_calibration_feasible": 57.972222222222214,
+        "mean_test_coverage_among_calibration_feasible": 0.7833333333333334,
+        "test_target_achieved_groups": 15
+      },
+      "coverage_0_90": {
+        "calibration_feasible_groups": 24,
+        "mean_test_candidate_count_among_calibration_feasible": 63.177083333333336,
+        "mean_test_coverage_among_calibration_feasible": 0.8263888888888888,
+        "test_target_achieved_groups": 10
+      },
+      "graph_primary": {
+        "graph_primary_better": 42,
+        "graph_primary_tied": 25,
+        "graph_primary_worse": 29,
+        "median_test_to_oracle_gap": 0.25
+      }
+    }
+  },
+  "interpretation": "The baseline code is test-compatible with Python 3.12, but selection-dependent results are sensitive to the numerical-library environment. The original baseline remains authoritative for its recorded environment.",
+  "overall_status": "tests_passed_outputs_not_environment_equivalent",
+  "selected_parameter_rows_changed": 179,
+  "test_result": {
+    "failed": 0,
+    "lock": "requirements-lock.txt",
+    "passed": 144,
+    "python": "3.12.13"
+  }
+}
