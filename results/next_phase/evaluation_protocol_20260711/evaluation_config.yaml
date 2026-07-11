@@ -1,0 +1,53 @@
+protocol_id: evaluation_protocol_20260711
+split_generation_seed: 20260711
+bootstrap_seed_basis: split_seed_plus_group_key_sha256
+bootstrap_resamples: 2000
+grouping_unit: dataset_plus_original_scenario_row
+calibration_fraction: 0.52
+source_partition_roles:
+  train: training
+  test: grouped_calibration_or_test
+dataset_roles:
+  sensor_density_grid: cross_network_methodology_evidence
+  fixed_network: controlled_reference_only
+  canonical_nonlinear: separate_benchmark_track_not_universally_ranked
+measurement_modes:
+  - clean
+  - scenario_noisy
+models:
+  - ridge
+  - lasso
+  - elastic_net
+lambda_grid:
+  scale: log10
+  minimum: 1.0e-10
+  maximum: 1.0e3
+  count: 80
+parameter_coverage_target: 0.8
+candidate_coverage_targets:
+  - 0.80
+  - 0.90
+ambiguity_correlation_threshold: 0.98
+parameter_order_tie_break: ascending_lambda_grid_order
+candidate_order_tie_break: topk_then_score_mass_then_ambiguity_family
+selection_policies:
+  graph_primary:
+    - minimise_mean_graph_distance
+    - maximise_within_2_hop_success
+    - maximise_complete_support_top_5
+    - minimise_mean_candidate_burden
+    - deterministic_parameter_order
+  coverage_burden_primary:
+    - satisfy_complete_support_coverage_target
+    - minimise_p90_candidate_burden
+    - minimise_mean_candidate_burden
+    - minimise_mean_graph_distance
+    - deterministic_parameter_order
+test_label_selection_prohibited: true
+node_zero_excluded: true
+optional_hydraulic_retries_enabled: false
+hydraulic_retry_options:
+  - warm_start
+  - continuation_over_leak_multiplier
+  - scaled_convergence_tolerances
+  - increased_iteration_budget

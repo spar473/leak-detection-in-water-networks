@@ -9,6 +9,7 @@ crowding the main documentation surface.
 | Document | Purpose |
 | --- | --- |
 | `CURRENT_STATUS.md` | Current benchmark status, nonlinear refinement, unknown-count, and stacked-reranker results. |
+| `EVALUATION_PROTOCOL.md` | Authoritative grouped split, calibration/test selection, oracle, and hydraulic-audit rules. |
 | `METHOD.md` | Inverse formulation, sensitivity matrix, solver framing, and metric rationale. |
 | `METHODOLOGY_REVIEW.md` | Current ENGSCI 721-style gap matrix for the forward/inverse pipeline. |
 | `EXPERIMENT_DESIGN.md` | Dataset roles, scenario types, evidence classes, measurement modes, and fairness rules. |
@@ -29,10 +30,16 @@ The completed July 2026 sensor-density methodology evidence is under
 | `methodology_key_findings.csv` | Machine-readable headline measures with evidence scope and interpretation. |
 | `supervisor_methodology_readout.md` | One-page recent-results summary and suggested slide order. |
 | `figures/FIGURE_GUIDE.md` | Research, supervisor-meeting, presentation, and paper use of the seven figures. |
-| `methodology_deep_dive_manifest.json` | Completion record, row counts, datasets, repeat counts, and figure inventory. |
+| `methodology_deep_dive_manifest.json` | Historical completion record; see the grouped next-phase readout for the local-linearity row-count discrepancy. |
 
 Use `METHODOLOGY_REVIEW.md` for the current positive/negative interpretation,
 supervisor questions, and prioritised next research steps.
+
+## Grouped Next-Phase Evaluation
+
+- Protocol: `docs/EVALUATION_PROTOCOL.md`.
+- Consolidated outputs and readout:
+  `results/next_phase/evaluation_protocol_20260711/`.
 
 ## Archive
 

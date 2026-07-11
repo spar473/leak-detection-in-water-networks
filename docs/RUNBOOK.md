@@ -118,6 +118,18 @@ python scripts/create_inverse_diagnostics_presentation_plots.py
 
 ## Next-Phase Consolidation Outputs
 
+Run the grouped calibration/test parameter, candidate-set, and hydraulic-failure
+evaluation without changing current baselines:
+
+```bash
+python scripts/build_evaluation_protocol.py --output-dir results/next_phase/evaluation_protocol_20260711
+```
+
+This command is governed by `docs/EVALUATION_PROTOCOL.md` and writes exactly
+the configured YAML, split manifest, three consolidated result CSVs, and one
+readout to the named `results/next_phase/` directory. It does not enable
+hydraulic retries by default.
+
 Build the final-report consolidation tables:
 
 ```bash

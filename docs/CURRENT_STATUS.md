@@ -1,8 +1,33 @@
 # Current Project Status
 
-**Updated:** 2026-06-30
+**Updated:** 2026-07-11
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
 **Maturity:** reproducible research prototype; not field validated or operational
+
+## Evidence hierarchy
+
+1. Frozen test results under `docs/EVALUATION_PROTOCOL.md` and
+   `results/next_phase/evaluation_protocol_20260711/` for linear-grid parameter
+   and candidate-policy claims.
+2. Canonical nonlinear, unknown-count, and stacked-reranker held-out results as
+   a separate fixed-network benchmark track.
+3. Retrospective best-parameter, best-rule, and oracle-count rows as
+   non-deployable diagnostics.
+4. Historical same-grid summaries for provenance, not independent validation.
+
+## Grouped evaluation status
+
+The 16-case linear grid now uses 13 calibration and 12 untouched test scenarios
+per dataset. Graph-primary lambda selection did not consistently beat
+residual-minimum on test (30 better, 34 tied, 32 worse across 96 comparisons),
+and its median oracle gap was 0.25 hops. Scenario-noisy candidate rules that met
+coverage on calibration often missed on test and required roughly 58--64
+candidates on average among calibration-feasible groups.
+
+The 250-case hydraulic audit attributes all 135 saved failures to optimizer
+stagnation on connected, source-reachable, balanced graphs. Final head states
+were not persisted, so the audit is complete for saved status/topology/balance
+evidence but partial for state-level diagnostics.
 
 ## What is complete
 

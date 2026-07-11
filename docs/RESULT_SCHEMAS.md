@@ -539,3 +539,73 @@ Expected columns:
 - `notes`.
 
 Status values include `dataset_model_threshold_available`, `no_dataset_model_threshold`, `global_policy_available`, and `no_global_policy`.
+
+## Grouped Evaluation Protocol Outputs
+
+Status: present under
+`results/next_phase/evaluation_protocol_20260711/`. The authoritative split and
+selection rules are in `docs/EVALUATION_PROTOCOL.md`.
+
+### `evaluation_config.yaml`
+
+Records the protocol ID, split and bootstrap seeds, grouping unit, dataset and
+measurement roles, lambda grid, selection policies, candidate targets,
+tie-break rules, node-0 exclusion, and hydraulic-retry flag.
+
+### `split_manifest.csv`
+
+Required columns:
+
+- `dataset`, `dataset_role`, `sample_id`, `scenario_id`, and `seed`;
+- `measurement_mode` and `assigned_role`;
+- `leak_count` and `true_leak_nodes`;
+- `grouping_unit` and `split_generation_seed`;
+- `source_partition` and `source_file`.
+
+`assigned_role` is `training`, `calibration`, or `test`. Clean/noisy and solver
+variants inherit the role of the underlying scenario grouping unit.
+
+### `parameter_selection_results.csv`
+
+Required column groups:
+
+- identity: `dataset`, `dataset_role`, `model`, `measurement_mode`;
+- selection: `parameter_selection_method`, `selection_policy`,
+  `selected_parameter`, `selected_lambda`, `evaluation_role`,
+  `calibration_metric`, `split_seed`, and `grouping_unit`;
+- evidence: `leak_labels_used_for_selection`, `deployable_or_oracle`,
+  `is_deployable`, and `source_file`;
+- performance: sample count, mean/median graph distance, within-1/2/3-hop
+  success, Top-1/3/5 complete support, geographic error, mean/p90 candidate
+  burden, and residual norm;
+- uncertainty and interpretation: graph/coverage confidence bounds,
+  `confidence_interval_method`, `oracle_gap`, `calibration_target_status`,
+  `target_status`, and `notes`.
+
+`evaluation_role` is `calibration_selection`, `test_evaluation`, or
+`oracle_diagnostic`. Oracle rows must have `is_deployable=false`.
+
+### `candidate_uncertainty_results.csv`
+
+Required column groups:
+
+- identity and frozen model parameter;
+- `target_coverage`, `rule_type`, `rule_parameter`, `evaluation_role`, and
+  selection metadata;
+- complete-support and any-hit coverage, coverage shortfall, target status,
+  calibration target status, mean/median/p90 candidate count, Top-1 graph
+  error, and within-2-hop success;
+- deterministic coverage and burden confidence bounds;
+- `policy_transferred_across_datasets`, `source_file`, and `notes`.
+
+When calibration does not reach a target, `target_status` is
+`target_not_achieved`; rule and test metric values remain missing.
+
+### `hydraulic_failure_audit.csv`
+
+Contains one row per saved representative hydraulic attempt. Required columns
+cover dataset/network identity, scenario and leak support, multiplier, original
+status, initial/final and scaled residuals, iterations, finite-state and
+topology checks, source/demand balance, head extrema, condition number,
+warm-start status, failure category, optional retry/result, source file, and
+notes. Missing source diagnostics remain missing rather than being imputed.

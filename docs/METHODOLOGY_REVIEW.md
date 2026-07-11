@@ -12,12 +12,32 @@ It demonstrates ill-posedness, separates measurement fit from localisation
 performance, evaluates regularisation and constrained solvers, quantifies
 candidate-set uncertainty, and reports graph-based engineering outcomes.
 
-The main weakness is no longer missing analysis. It is the gap between
-synthetic evidence and a deployable validation protocol. Parameter choices
-still need a preregistered calibration/test policy, uncertainty operating points
-are not independently or field calibrated, the robustness demand axis is a
-leak-magnitude proxy, and large-network nonlinear hydraulic convergence is
-incomplete.
+The main weakness is no longer a missing calibration/test protocol. The July
+11 grouped evaluation now freezes calibration-selected parameters and candidate
+rules before test evaluation. Its results show substantial calibration-to-test
+variation, high candidate burden, one generator seed per dataset, and unresolved
+large-network hydraulic stagnation. Field calibration remains absent, and the
+robustness demand axis is still a leak-magnitude proxy.
+
+## Grouped Evaluation Interpretation
+
+- Calibration graph-primary selection did not dominate residual-minimum on the
+  untouched test split: it improved 30 of 96 comparisons, tied 34, and worsened
+  32. The appropriate conclusion is selection instability at the available
+  calibration size, not that residual norm has become a localisation metric.
+- L-curve selection was materially weaker on this grid (5.984 pooled mean test
+  graph hops), so it is a label-free comparator rather than a preferred policy.
+- The 0.80 coverage/burden parameter policy was feasible for only 1 of 96
+  calibration groups and missed its target on test. A fixed Top-5 support target
+  is therefore too strict for most current solver/dataset combinations.
+- Scenario-noisy candidate rules frequently lost their calibration guarantee:
+  11 of 25 calibration-feasible 0.80 rules and 6 of 18 feasible 0.90 rules met
+  the corresponding test target. The successful policies still carried large
+  candidate sets.
+- All 135 representative hydraulic failures have saved optimiser-stagnation
+  messages on connected, source-reachable, exactly balanced graphs. This narrows
+  the mechanism to the numerical solve/model scaling path, while missing final
+  heads prevents a complete retrospective state audit.
 
 ## Deep-Dive Scope
 
@@ -67,8 +87,9 @@ Primary evidence is under
 
 ## What Is Weak Or Unresolved
 
-- There is no deployable, preregistered regularisation-selection protocol with
-  a clean calibration/test split.
+- The grouped protocol is implemented, but its 13 calibration and 12 test
+  scenarios per dataset share one generator seed, so new-seed generalisation is
+  untested and selection variance is high.
 - The project has no field-calibrated pressure-noise model, leak archive, or
   independently validated candidate-set coverage.
 - The reduced leak-magnitude proxy does not test hydraulic demand, roughness,
@@ -109,15 +130,13 @@ Primary evidence is under
 
 ### Parameter Choice And Uncertainty
 
-3. Should the final deployable parameter protocol use a fixed calibration/test
-   split with graph/Top-k validation, while retaining L-curve selection as a
-   label-free comparator?
+3. Should graph-primary and residual-minimum remain parallel evidence classes,
+   with L-curve retained only as a label-free comparator?
 4. What candidate-set coverage target and inspection burden are operationally
    meaningful: for example, 80% coverage with a short list, or 90% coverage
    with a potentially much larger list?
-5. Is same-grid synthetic calibration sufficient for the project scope if it
-   is clearly labelled, or is an independent synthetic calibration/test split
-   required before submission?
+5. Is the new single-seed grouped calibration/test result sufficient for the
+   project scope, or must the frozen protocol be repeated on new generator seeds?
 
 ### Physics And Validation
 
@@ -139,23 +158,24 @@ Primary evidence is under
 
 ## What To Look At Next
 
-### Priority 1: Lock The Evaluation Protocol
+### Priority 1: Ratify And Stress-Test The Evaluation Protocol
 
-1. Define training, calibration, and untouched test roles for every result used
-   in the final report.
-2. Preregister the parameter-selection metric and tie-breaking rule.
-3. Keep retrospective best-graph rows as labelled oracle upper bounds only.
-4. Fix the final metric hierarchy and uncertainty coverage/burden target with
-   the supervisor.
+1. Ratify graph-primary versus residual-minimum as separate evidence classes;
+   do not choose between them from the new test results.
+2. Keep retrospective best-graph rows as labelled oracle upper bounds only.
+3. Choose an operational coverage/burden target with the supervisor.
+4. Repeat the frozen protocol on new scenario-generation seeds before claiming
+   stable parameter or candidate-policy transfer.
 
 This is the highest-value next step because it prevents optimistic test-label
 selection and makes every later experiment easier to defend.
 
 ### Priority 2: Resolve Or Bound Hydraulic Validity
 
-1. Audit failed `n100`/`n150` cases by topology, source connectivity, demand
-   balance, initial state, continuation path, and scaled continuity residual.
-2. Decide a numerical acceptance policy before rerunning.
+1. Persist final heads/flows and scaled continuity/head-loss components in the
+   next new hydraulic result directory.
+2. Evaluate warm-start, continuation, scaled-tolerance, and iteration-budget
+   retries behind explicit flags, without changing the hydraulic equations.
 3. If convergence cannot be made reliable without changing the model, restrict
    local-linearity claims to converged controls and report failure rates as a
    prototype limitation.
@@ -167,13 +187,12 @@ selection and makes every later experiment easier to defend.
    nominal `A` to measure model mismatch.
 3. Compare fixed `A`, recomputed `A`, and one controlled relinearisation step.
 
-### Priority 4: Make Synthetic Uncertainty Independently Testable
+### Priority 4: Stress-Test Synthetic Uncertainty Transfer
 
-1. Select candidate-set rules on a calibration split.
-2. Report coverage and mean/p90 burden on an untouched test split with
-   confidence intervals.
-3. Compare Top-k, score-mass, and ambiguity-family policies at supervisor-agreed
-   operating targets.
+1. Repeat the frozen candidate rules on new scenario-generation seeds.
+2. Retain coverage and mean/p90 burden with deterministic confidence intervals.
+3. Revisit Top-k, score-mass, and ambiguity-family grids only after the
+   supervisor chooses an operational target.
 
 ### Priority 5: One Formal Structured Method And One Stopping Rule
 

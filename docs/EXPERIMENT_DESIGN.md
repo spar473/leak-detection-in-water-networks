@@ -19,6 +19,21 @@ All current results are synthetic research evidence. The public map geometry giv
 
 Observed network sizes in the current baseline are 45, 60, 75, 100, and 150 nodes. Current fixed-network sensor counts are 8 and 12. The scenario grid includes sensor counts 6, 8, 10, 12, 15, 16, 18, 20, 25, 30, and 36 depending on network size.
 
+## Evaluation Roles
+
+The authoritative role and selection rules are in
+`docs/EVALUATION_PROTOCOL.md`. Active roles are `development`, `training`,
+`calibration`, `test`, and `oracle_diagnostic`. Calibration labels may select a
+parameter or policy. Test labels may only measure a frozen choice or create an
+explicitly non-deployable oracle diagnostic.
+
+For the July 2026 sensor-density re-evaluation, each dataset's 150 existing
+training rows remain training data. Its 25 evaluation scenarios are grouped by
+original scenario row and split into 13 calibration and 12 test scenarios.
+Clean/noisy views and all solver/parameter variants of one scenario inherit the
+same role. Fixed-network and canonical nonlinear datasets retain separate roles
+and are not pooled into a universal solver ranking.
+
 ## Scenario Types
 
 | Scenario type | Current implementation | Interpretation |
@@ -160,6 +175,8 @@ Current baseline generation and benchmark scripts use deterministic seeds. Commo
 - Do not select a lambda, candidate threshold, shortlist size, or stopping rule on the same labelled rows used for the final performance claim unless the result is explicitly classified as retrospective/oracle evidence.
 - For final-report calibration claims, define training, calibration, and untouched test roles and record the selection metric and tie-breaking rule.
 - Treat current deep-dive candidate operating points as same-grid descriptive calibration until they are evaluated on an untouched split.
+- Apply deterministic scenario grouping before selection; never split clean/noisy views or solver/parameter variants of one underlying scenario across calibration and test.
+- If a candidate-set coverage target is not achieved on calibration data, report `target_not_achieved` and leave the frozen test metrics missing rather than selecting the nearest rule.
 
 ## Controlled Fixed-Network Comparisons
 

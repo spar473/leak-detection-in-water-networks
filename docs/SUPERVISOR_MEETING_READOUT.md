@@ -2,17 +2,20 @@
 
 ## 60-Second Status
 
-The project now has a complete synthetic inverse-problem methodology study over
-the 16-case sensor-density grid. The recent deep dive adds regularisation
-parameter sweeps, a complete 10,560-row repeated robustness experiment,
-candidate-set coverage/burden calibration, local-linearity checks, regional
-validation, candidate-budget interpretation, and seven publication-ready
-figures.
+The 16-case sensor-density study now has a reproducible grouped calibration/test
+protocol: 13 calibration and 12 untouched test scenarios per dataset. The
+result is cautionary. Calibration graph-primary selection did not reliably beat
+residual-minimum on test, and candidate rules frequently lost their calibration
+coverage while retaining high inspection burden.
 
 The strongest overall narrative remains that measurement residual and leak
 localisation are different objectives. The newest evidence shows that this
 affects parameter choice, uncertainty reporting, and iterative stopping, not
 only raw OLS.
+
+The hydraulic audit also narrows all 135 saved n100/n150 failures to optimiser
+stagnation on connected, source-reachable, balanced networks. This supports a
+targeted numerical diagnostic next, not a change to the hydraulic equations.
 
 ## Recent Evidence
 
@@ -40,7 +43,8 @@ only raw OLS.
 
 ## Negatives And Risks
 
-- Parameter tuning still lacks a final preregistered calibration/test protocol.
+- The grouped protocol is in place, but only 13 calibration and 12 test
+  scenarios are available per dataset and they share one generator seed.
 - Candidate uncertainty is synthetic, same-grid, and expensive at high
   coverage; it is not a posterior or field confidence set.
 - The demand-perturbation label represents a leak-magnitude proxy, not a full
@@ -59,10 +63,10 @@ only raw OLS.
 2. Approve the primary metric hierarchy: mean/median graph distance,
    within-2-hop success, Top-5 coverage, geographic error, and inspection
    burden.
-3. Choose a deployable parameter-selection protocol: calibration graph/Top-k
-   metrics, label-free L-curve selection, or both as separate evidence classes.
+3. Ratify graph-primary and residual-minimum as separate evidence classes;
+   L-curve is currently a weak label-free comparator.
 4. Choose an uncertainty operating target and acceptable candidate burden.
-5. Decide whether independent synthetic calibration/test evaluation is required
+5. Decide whether the frozen protocol must be repeated on new scenario seeds
    before the final submission.
 6. Decide whether to invest next in large-network hydraulic convergence or
    explicitly limit local-validity claims to converged controls.
@@ -77,14 +81,14 @@ only raw OLS.
 
 ## Recommended Next Work
 
-1. Lock training, calibration, and untouched test roles, then preregister
-   parameter and uncertainty selection rules.
-2. Audit the failed `n100`/`n150` nonlinear hydraulic cases and decide whether
-   they are numerical, topological, or model-generation failures.
+1. Ratify the frozen selection hierarchy and choose an operational candidate
+   coverage/burden target without using the new test rows to retune it.
+2. Persist final hydraulic states and test explicit numerical retry flags for
+   the n100/n150 optimizer-stagnation cases.
 3. Replace the leak-magnitude proxy with one controlled full-hydraulic mismatch
    experiment using supervisor-approved perturbation ranges.
-4. Re-evaluate candidate-set operating points on an untouched test split with
-   confidence intervals for coverage and burden.
+4. Repeat the frozen candidate-set policy on new generation seeds; do not tune
+   the rule grid from the current test rows.
 5. Add at most one formal graph-structured regulariser and compare it under the
    same evidence harness.
 6. Define an early-stopping rule using calibration localisation metrics and test

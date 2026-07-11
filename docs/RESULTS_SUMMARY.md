@@ -13,6 +13,38 @@ The current repository is a research baseline for synthetic leak-localisation ex
 - Regional refinement suggests a promising direction, but it remains a validation target rather than a settled method.
 - Nonlinear hydraulic refinement, unknown leak-count selection, and stacked reranking add a second benchmark track beyond the linear sensitivity model.
 
+## Independent Grouped Evaluation (2026-07-11)
+
+The 16-case linear methodology grid now has an explicit grouped split: 2,400
+existing training rows retain the training role, while each dataset contributes
+13 calibration and 12 untouched test scenarios (208 calibration and 192 test
+scenarios overall). Clean/noisy measurements and all solver/parameter variants
+of one scenario stay together. See `docs/EVALUATION_PROTOCOL.md` and
+`results/next_phase/evaluation_protocol_20260711/`.
+
+Across the 96 Ridge/LASSO/Elastic-Net dataset/model/measurement-mode test
+comparisons, calibration graph-primary selection beat residual-minimum on 30,
+tied on 34, and lost on 32. The pooled mean of dataset-level test graph errors
+was 2.737 hops for graph-primary, 2.632 for residual-minimum, and 5.984 for the
+L-curve. Graph-primary's median test-to-oracle gap was 0.25 hops. This does not
+establish one universal selector; it shows that a 13-scenario calibration set
+does not reliably realise the retrospective localisation opportunity.
+
+Candidate coverage also transferred imperfectly. Under scenario-noisy
+measurements, 25 of 48 dataset/model groups found a calibration rule meeting
+the 0.80 target, but only 11 still met it on test; their mean test coverage and
+candidate count were 0.767 and 58.0. At the 0.90 target, 18 groups were feasible
+on calibration and 6 met the target on test; mean test coverage and candidate
+count were 0.792 and 64.3. These are synthetic candidate sets, not field
+confidence regions.
+
+The 250-row hydraulic audit classifies all 135 saved failures as optimizer
+stagnation. All audited graphs are connected and source-reachable and all
+source/demand balances close exactly. Success rates remain 100% for n45/n75,
+0% for n100, 20% for n150 with 18 sensors, and 10% for n150 with 36 sensors.
+Final heads were not persisted in the source evidence, so head extrema remain
+missing rather than inferred.
+
 ## Nonlinear and ML Benchmark Findings
 
 The nonlinear benchmark generates measurements with full hydraulic solves,
