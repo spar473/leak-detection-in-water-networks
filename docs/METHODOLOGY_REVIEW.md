@@ -1,6 +1,6 @@
 # Methodology Review
 
-Current as of the completed July 2026 sensor-density methodology deep dive on
+Current through the completed Phase 2 hydraulic numerical-stability study on
 branch `kevin-test`. This is the active ENGSCI 721-style audit companion to
 `METHOD.md`, `LIMITATIONS.md`, `EXPERIMENT_DESIGN.md`, `RESULTS_SUMMARY.md`,
 and `RESULT_SCHEMAS.md`.
@@ -15,9 +15,11 @@ candidate-set uncertainty, and reports graph-based engineering outcomes.
 The main weakness is no longer a missing calibration/test protocol. The July
 11 grouped evaluation now freezes calibration-selected parameters and candidate
 rules before test evaluation. Its results show substantial calibration-to-test
-variation, high candidate burden, one generator seed per dataset, and unresolved
-large-network hydraulic stagnation. Field calibration remains absent, and the
-robustness demand axis is still a leak-magnitude proxy.
+variation, high candidate burden, and one generator seed per dataset. Phase 2
+now resolves the controlled large-network stagnation mechanism as local
+numerical failure interacting with topology and zero-head initialization.
+Field calibration remains absent, and the robustness demand axis is still a
+leak-magnitude proxy.
 
 ## Grouped Evaluation Interpretation
 
@@ -38,6 +40,12 @@ robustness demand axis is still a leak-magnitude proxy.
   messages on connected, source-reachable, exactly balanced graphs. This narrows
   the mechanism to the numerical solve/model scaling path, while missing final
   heads prevents a complete retrospective state audit.
+- The subsequent preregistered Phase 2 study supplies the missing states and
+  histories: convergence first degrades at n90, EPANET converges on all 77
+  controlled cases after a separately preregistered completeness supplement,
+  and flow-derived initialization recovers all 18 controlled
+  local failures. These new results supersede the unresolved-mechanism wording
+  without rewriting the historical 250-case audit.
 
 ## Deep-Dive Scope
 
@@ -124,7 +132,8 @@ Primary evidence is under
 | Partially covered | Regularisation parameter choice | Residual, L-curve, and retrospective localisation rules are compared across the grid. | Choose a deployable calibration/test protocol without test-label leakage. |
 | Partially covered | Synthetic noise model | Repeated Gaussian sensor noise is explicit and reproducible. | Replace or supplement the proxy with hydraulic demand/roughness/source mismatch based on a defensible range. |
 | Partially covered | Calibrated uncertainty | Synthetic coverage-versus-burden curves and descriptive operating points are available. | Calibrate on one split and evaluate on an untouched split; field calibration remains future work. |
-| Partially covered | Local-linear validity | Five leak multipliers and full-hydraulic comparisons are attempted. | Diagnose large-case convergence before making general local-validity claims. |
+| Partially covered | Local-linear validity | Five leak multipliers and full-hydraulic comparisons are attempted; Phase 2 separates local numerical failures from shared hydraulic difficulty. | Repeat the successful initialization across independent seeds before broad local-validity claims. |
+| Covered within controlled scope | Hydraulic numerical stability | A preregistered seven-size study retains 77 baseline and 231 intervention attempts, persists solver diagnostics, preserves the original 33-case EPANET subset, and supplements it to all 77 cases. | Preserve zero-start as the historical comparator and test initialization transfer across seeds. |
 | Partially covered | Structured regularisation | Top-k, effective-network, regional, and ambiguity-family refinements are controlled and measured. | Compare one formal graph-structured objective under the same harness. |
 | Partially covered | Iterative regularisation | Candidate-budget sweeps expose semi-convergence-like behaviour and residual/localisation conflict. | Define and validate an early-stopping rule using held-out localisation metrics. |
 | Covered within simplified scope | External hydraulic validation | A preregistered micro-network, canonical n45 baseline, representative leaks, fresh 12-by-44 matrix, and external-truth inverse test are complete against EPANET 2.2. | Preserve the zero-elevation/single-leak claim boundary; absolute pressure and field validation remain absent. |
@@ -151,9 +160,9 @@ Primary evidence is under
 
 ### Physics And Validation
 
-6. Should the next technical priority be diagnosing `n100`/`n150` hydraulic
-   convergence, or should local-linearity claims be deliberately restricted to
-   the converged `n45`/`n75` controls?
+6. Is the Phase 2 numerical-stability closeout sufficient to carry
+   flow-derived initialization into Phase 3 as a separately labelled
+   intervention, without yet making it the default solver policy?
 7. Which mismatch factors and ranges are defensible for a final robustness
    experiment: nodal demand, pipe roughness, source head, pressure drift, or a
    smaller agreed subset?
@@ -182,15 +191,14 @@ Primary evidence is under
 This is the highest-value next step because it prevents optimistic test-label
 selection and makes every later experiment easier to defend.
 
-### Priority 2: Resolve Or Bound Hydraulic Validity
+### Priority 2: Validate Numerical-Stability Transfer
 
-1. Persist final heads/flows and scaled continuity/head-loss components in the
-   next new hydraulic result directory.
-2. Evaluate warm-start, continuation, scaled-tolerance, and iteration-budget
-   retries behind explicit flags, without changing the hydraulic equations.
-3. If convergence cannot be made reliable without changing the model, restrict
-   local-linearity claims to converged controls and report failure rates as a
-   prototype limitation.
+1. Preserve the Phase 2 zero-start baseline and flow-derived intervention as
+   separate evidence classes.
+2. Repeat both across independent generation seeds under the frozen Phase 3
+   policy.
+3. Audit the legacy tree head-propagation initialization on cyclic graphs before
+   treating it as a production solver default.
 
 ### Priority 3: Replace The Proxy With A Physics-Mismatch Experiment
 

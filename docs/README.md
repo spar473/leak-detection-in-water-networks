@@ -13,6 +13,8 @@ crowding the main documentation surface.
 | `EVALUATION_BASELINE_FREEZE.md` | Commit, environment, hashes, and bounded reproducibility record for the July evaluation baseline. |
 | `EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md` | Preregistered local-versus-EPANET equation, translation, metric, tolerance, and stage gates. |
 | `PHASE1_CLOSEOUT.md` | Completed Phase 1 checklist, evidence map, cache decision, reproduction commands, and Phase 2 handoff. |
+| `HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md` | Frozen Phase 2 network generation, solver diagnostics, convergence, intervention, and EPANET rules. |
+| `PHASE2_CLOSEOUT.md` | Completed numerical-stability result, intervention comparison, reproduction status, and Phase 3 handoff. |
 | `METHOD.md` | Inverse formulation, sensitivity matrix, solver framing, and metric rationale. |
 | `METHODOLOGY_REVIEW.md` | Current ENGSCI 721-style gap matrix for the forward/inverse pipeline. |
 | `EXPERIMENT_DESIGN.md` | Dataset roles, scenario types, evidence classes, measurement modes, and fairness rules. |
@@ -71,6 +73,24 @@ total head. Representative leaks and the freshly computed 12-by-44 sensitivity
 matrix agree with EPANET. The historical cache remains frozen, while a separate
 versioned current-solver matrix supports the completed external-truth inverse
 test. It is not absolute-pressure, elevation-model, field, or SCADA validation.
+
+## Hydraulic Numerical Stability
+
+- Protocol: `docs/HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md`.
+- Runner: `scripts/run_phase2_numerical_stability.py`.
+- Reproduction audit: `scripts/audit_phase2_reproduction.py`.
+- Evidence and diagnostic figures:
+  `results/next_phase/hydraulic_numerical_stability_v1/`.
+- Publication/presentation suite (five figures, PNG/PDF/SVG):
+  `results/next_phase/phase2_publication_figures/`.
+
+The retry-disabled controlled solver is stable through n75, first degrades at
+n90, and reaches only 1/11 convergence at n150. The original Phase 2E subset
+contains 33 cases; the separately preregistered completeness supplement shows
+EPANET convergence on all 77 controlled cases, including all 18 local failures. Flow-derived
+initial heads recover all 18 controlled local failures without changing the
+hydraulic equations. This is numerical-method evidence within the synthetic
+zero-reference-head scope, not field or operational validation.
 
 ## Archive
 

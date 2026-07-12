@@ -37,6 +37,16 @@ The post-hoc pairwise comparison gives an off-diagonal cosine-structure
 correlation of 0.9999999997 and identical threshold ambiguity sets, reinforcing
 the structural-ambiguity interpretation without changing the frozen gates.
 
+Phase 2 is also complete and reviewed. In the retry-disabled seven-size
+study, convergence is 100% through n75, first degrades at n90, and falls to
+9.1% at n150. The original EPANET diagnostic contains 33 fixed cases; the
+separately preregistered all-size supplement converges on all 77 cases,
+including all 18 local failures. Flow-derived initial heads recover all 18
+controlled failures and reach 77/77 convergence; explicit scaling is
+inconsistent and zero-start least squares fails all 77 at high cost. The
+supported diagnosis is local numerical stagnation interacting with topology and
+initialization, not shared hydraulic infeasibility.
+
 ## Recent Evidence
 
 | Question | Result | Interpretation |
@@ -46,6 +56,8 @@ the structural-ambiguity interpretation without changing the frozen gates.
 | Is LASSO robust? | Its maximum-stress graph error improves by 1.05 hops, but its clean baseline is already 8.15 hops and Top-5 is about 1.6%. | The delta alone is misleading; absolute baseline performance must be shown. |
 | Can candidate sets provide 90% complete-support coverage? | Only 7 of 54 valid noisy dataset/model groups reach 90%; successful operating points require a median 82.1 candidates overall. | Synthetic uncertainty is now measurable, but no practical universal operating point exists. |
 | Is the local sensitivity matrix valid? | Accepted hydraulic comparisons are available for 46% of 250 attempts. The converged `n45`/`n75` controls have 4.2% median mismatch at 1x. | Small-control evidence is useful, but `n100` has no accepted comparison and `n150` is sparse. |
+| Why do large local hydraulic solves fail? | In the controlled Phase 2 baseline, convergence first degrades at n90 and falls to 1/11 at n150; all failures are finite stagnations. EPANET converges on every fixed diagnostic case. | The failure is local numerical/topological, led by zero-head initialization rather than disconnected or infeasible hydraulics. |
+| Does a targeted numerical intervention work? | Flow-derived initial heads recover 18/18 failures with no lost success; explicit scaling reaches 55/77 and least squares 0/77. | Initialization is supported as a bounded intervention, but remains separate from the historical zero-start baseline until cross-seed transfer. |
 | Does the local baseline agree with an independent hydraulic engine? | Yes under the preregistered zero-elevation equivalence contract: n45 head normalised MAE is 0.146%, flow L1 error is 0.0045%, and 61/61 active directions agree. | The simplified baseline equations are externally corroborated; absolute pressure, real elevations, and field pressure remain untested. |
 | Do external leak responses and sensitivity columns agree? | Yes for three representative leaks and the fresh 12-by-44 matrix: relative Frobenius error is 0.201%, maximum column normalised MAE is 0.185%, and minimum cosine similarity is 0.999999998. | External physics agrees. The historical cache remains a separate legacy artifact rather than being silently refreshed. |
 | What happens with EPANET-generated inverse observations? | All-node NNLS Top-1 is 43.2% with the current local matrix and 68.2% with the EPANET matrix; candidate-constrained Top-1 is 90% and 100%. | Model-form mismatch matters, but exact EPANET-matrix NNLS still misses 31.8% of all-node Top-1 cases, exposing structural ambiguity. |
@@ -65,6 +77,8 @@ the structural-ambiguity interpretation without changing the frozen gates.
   sensitivity matrix pass their EPANET 2.2 physics criteria.
 - The preregistered external-truth inverse comparison completed all 216 rows
   without overwriting historical artifacts.
+- Phase 2 retains all 77 baseline and 231 intervention attempts, independently
+  diagnoses failures with EPANET, and reproduces every scientific output.
 - The results can support a coherent paper sequence: identifiability,
   parameter-choice mismatch, robustness, uncertainty burden, validity, then
   refinement.
@@ -103,8 +117,8 @@ the structural-ambiguity interpretation without changing the frozen gates.
 4. Choose an uncertainty operating target and acceptable candidate burden.
 5. Decide whether the frozen protocol must be repeated on new scenario seeds
    before the final submission.
-6. Decide whether to invest next in large-network hydraulic convergence or
-   explicitly limit local-validity claims to converged controls.
+6. Carry flow-derived initialization into Phase 3 as a separately labelled
+   intervention while retaining zero-start as the historical comparator.
 7. Approve realistic ranges for demand, roughness, source-head, and pressure
    drift perturbations.
 8. Confirm that Phase 1 should be reported as controlled equation and model-form
@@ -118,10 +132,10 @@ the structural-ambiguity interpretation without changing the frozen gates.
 
 1. Ratify the frozen selection hierarchy and choose an operational candidate
    coverage/burden target without using the new test rows to retune it.
-2. Begin Phase 2 by persisting final hydraulic states and richer numerical
-   diagnostics for controlled n45-to-n150 cases.
-3. Locate the solver convergence breakpoint before testing retry or solver
-   improvements.
+2. Begin Phase 3 by repeating the frozen evaluation and the Phase 2
+   initialization comparison across independent generation seeds.
+3. Keep zero-start and flow-derived initialization as separate evidence classes;
+   do not rewrite the historical solver baseline.
 4. Replace the leak-magnitude proxy with one controlled full-hydraulic mismatch
    experiment using supervisor-approved perturbation ranges.
 5. Repeat the frozen candidate-set policy on new generation seeds; do not tune

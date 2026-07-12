@@ -696,3 +696,81 @@ exactly 11 derived artifacts:
 
 Its evidence class is `post_hoc_diagnostic`. Thresholds are comparison levels,
 not preregistered Phase 1 gates.
+
+## Phase 2 hydraulic numerical-stability package
+
+Status: present under
+`results/next_phase/hydraulic_numerical_stability_v1/`. The authoritative
+contract is `docs/HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md`.
+
+### `network_manifest.csv`
+
+Contains five frozen GIS-snapshot rows and seven generated-network rows. Network
+rows include hashes, seed, node/edge/cycle/bridge counts, source-distance and
+demand summaries, structural validity, generator baseline status, and bounded
+artifact count.
+
+### `case_manifest.csv`
+
+Contains exactly 77 rows: eleven ordered cases for each of seven sizes. Required
+fields include `attempt_id`, `network_size`, `case_order`, `case_id`,
+`case_type`, support nodes, rates, total rate, source distances, selection rule,
+and evidence class.
+
+### `attempt_diagnostics.csv`
+
+Contains one row per frozen baseline attempt. Required field groups cover:
+
+- identity, support, evidence class, and network hash;
+- backend success, integer status, message, and function-evaluation count;
+- primary convergence and failure taxonomy;
+- initial/final raw and scaled continuity residuals;
+- energy and source-balance checks;
+- finite state, head/flow extrema, and near-zero-flow counts;
+- MINPACK R-factor availability, rank, condition, and singular values;
+- `qtf` diagnostics;
+- elapsed time, warnings, and explicit warm-start/continuation/retry status.
+
+`exact_iteration_count` and `exact_trust_region_step_norm` remain missing because
+SciPy MINPACK `hybr` does not expose them.
+
+### Evaluation and state tables
+
+- `function_evaluation_history.csv` retains every residual-function evaluation,
+  including trial heads and evaluation-to-evaluation step norms. It must not be
+  labelled an iteration history.
+- `node_states.csv` retains initial/final heads, demands, continuity residuals,
+  support membership, and source distance.
+- `pipe_states.csv` retains endpoints, bridge status, resistance, initial/final
+  flow and head difference, and finite status.
+
+### Summaries and comparisons
+
+- `convergence_by_size.csv`: exact denominators, convergence rates, nfev,
+  residual, condition, runtime, and frozen degradation classification;
+- `failure_taxonomy.csv`: size-by-category attempt counts;
+- `intervention_attempts.csv`: all 231 one-factor intervention attempts;
+- `intervention_comparison.csv`: paired convergence, recovered/lost cases,
+  residual, nfev, and runtime summaries;
+- `epanet_diagnostic_comparison.csv`: 33 fixed cases with local/EPANET status,
+  continuity, classification, agreement, and runtime;
+- `epanet_full_size_supplement_protocol.yaml`: frozen post-closeout
+  completeness contract, parent hashes, all-size case policy, metrics,
+  thresholds, and claim boundary;
+- `epanet_full_size_diagnostic_comparison.csv`: 77 all-size cases under the
+  unchanged EPANET translation and classification contract;
+- `epanet_full_size_summary.json`: all-size counts, classifications, maximum
+  continuity residual, and original-table preservation flag;
+- `phase2_summary.json`: final decision, best bounded intervention, EPANET
+  classification counts, claim boundary, and preservation checks;
+- `reproduction_audit.json`: scientific equality, exact-file, hydraulic-network,
+  figure, and nonhydraulic material-label comparisons.
+
+### Phase 2 publication figure package
+
+`results/next_phase/phase2_publication_figures/` contains five figure stems in
+450-dpi PNG and vector PDF/SVG formats, plus `FIGURE_GUIDE.md` and
+`figure_manifest.json`. The manifest records source hashes, controlled
+denominators, full-size independent-engine coverage, output formats, and the
+claim boundary. The suite is generated only by
+`scripts/build_phase2_publication_figures.py`.

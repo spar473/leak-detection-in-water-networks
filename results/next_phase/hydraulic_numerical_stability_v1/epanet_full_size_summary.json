@@ -1,0 +1,22 @@
+{
+  "cases": 77,
+  "classification_counts": {
+    "both_converged": 59,
+    "local_numerical_failure_epanet_converged": 18
+  },
+  "epanet_converged": 77,
+  "local_failures_compared": 18,
+  "maximum_epanet_continuity_linf_m3s": 5.5583792776814356e-15,
+  "network_sizes": [
+    45,
+    60,
+    75,
+    90,
+    100,
+    125,
+    150
+  ],
+  "original_33_case_table_replaced": false,
+  "protocol_id": "hydraulic_numerical_stability_v1_phase2e_full_size_supplement",
+  "status": "complete"
+}

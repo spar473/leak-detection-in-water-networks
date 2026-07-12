@@ -1,0 +1,48 @@
+{
+  "connected": true,
+  "num_nodes": 125,
+  "num_edges": 169,
+  "source_node": 0,
+  "sensor_nodes": [
+    1,
+    9,
+    15,
+    19,
+    54,
+    56,
+    60,
+    61,
+    92,
+    94,
+    121,
+    124
+  ],
+  "positive_lengths": true,
+  "positive_diameters": true,
+  "total_demand_m3s": 0.000701839,
+  "demand_balance_m3s": 4.9999999999559064e-09,
+  "hydraulic_solver": {
+    "strict_tolerance_1e-6": {
+      "attempted": true,
+      "tolerance": 1e-06,
+      "converged": true,
+      "residual": 9.93350449402105e-13,
+      "iterations": 435
+    },
+    "project_tolerance_1e-3": {
+      "attempted": true,
+      "tolerance": 0.001,
+      "converged": true,
+      "residual": 9.93350449402105e-13,
+      "iterations": 435
+    }
+  },
+  "warnings": [
+    "Using local public-GIS snapshot from ${REPOSITORY_ROOT}/data/previous_generated/map_backed_titahi_bay_20260613/raw_gis; no live ArcGIS query was made."
+  ],
+  "basemap": {
+    "osm_tiles": false,
+    "status": "road_lines_only"
+  },
+  "html_written": false
+}

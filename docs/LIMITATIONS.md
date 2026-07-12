@@ -35,8 +35,18 @@ The current results are not field validated. Public GIS geometry gives realistic
 - OLS can fit residuals very well while producing poor localisation.
 - Regularisation and non-negativity improve stability but do not eliminate ambiguity.
 - The finite-difference sensitivity matrix is a local linearisation around one baseline hydraulic state; large leaks or changed demand/boundary states may require recomputing `A` or iterative relinearisation.
-- The methodology deep dive obtains accepted nonlinear local-linearity comparisons for only 46% of attempted representative-case conditions. `n100_sensors20` has no accepted comparison and the `n150` cases have sparse convergence, so large-network local-linear validity remains unresolved.
+- The methodology deep dive obtains accepted nonlinear local-linearity comparisons for only 46% of attempted representative-case conditions. Phase 2 classifies the missing large-case solves as local numerical stagnation and demonstrates a successful initialization intervention, but it does not retroactively rerun or replace those local-linearity rows. Large-network local-linear validity therefore still requires a new controlled evaluation.
 - Local-linearity reports exclude failed hydraulic solves from mismatch curves but retain them in convergence-rate tables. A small residual from a stagnated nonlinear optimiser is not accepted without a scale-aware residual check.
+- Phase 2 uses one controlled generator seed. Network size, topology, bridge
+  count, and source distance change together, so the observed size trend is not
+  a causal node-count effect.
+- Flow-derived initial heads reach 77/77 convergence in Phase 2, but the helper
+  propagates heads over a legacy tree traversal on cyclic graphs. It remains a
+  tested intervention rather than the default solver policy pending cross-seed
+  and implementation audit.
+- Clean Phase 2 generation changes 18 nonhydraulic pipe-material labels while
+  preserving every hydraulic field and result. Scientific outputs reproduce,
+  but full generated packages are not byte-identical.
 - No discrepancy-principle parameter-choice policy is implemented because the current project does not have a field-calibrated sensor-noise model.
 - Current regularisation choices are validation and engineering-metric conventions, not field-calibrated optimum choices.
 - Deep-dive best-graph, best-within-hop, and best-Top-k lambda rows use leak truth and are retrospective oracle benchmarks. They must not be presented as deployable parameter-selection rules.

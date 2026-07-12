@@ -12,6 +12,32 @@ The current repository is a research baseline for synthetic leak-localisation ex
 - Sensor density and placement matter, but current deployable placement gains are modest compared with diagnostic/oracle upper bounds.
 - Regional refinement suggests a promising direction, but it remains a validation target rather than a settled method.
 - Nonlinear hydraulic refinement, unknown leak-count selection, and stacked reranking add a second benchmark track beyond the linear sensitivity model.
+- Controlled hydraulic convergence first degrades at n90 under zero-head
+  initialization; a flow-derived initial state recovers all controlled failures.
+
+## Hydraulic Numerical Stability (2026-07-12)
+
+The Phase 2 controlled family contains seven freshly generated network sizes
+and 77 retry-disabled baseline cases. Convergence is 11/11 through n75, 9/11 at
+n90 and n100, 7/11 at n125, and 1/11 at n150. All 18 failures are finite
+MINPACK stagnations on connected, source-reachable, balanced graphs.
+
+Approximate final R factors remain full rank in every case, and their condition
+number does not separate failure from success. Ten failures remain within
+`1e-3` of the zero-head initial state. Flow-derived initial heads achieve 77/77
+convergence, recovering all 18 failures without losing a baseline success.
+Explicit MINPACK scaling is inconsistent at 55/77, while zero-start
+least-squares reaches 0/77 and costs 865 seconds.
+
+The preserved original EPANET diagnostic covers 33 fixed n75/n100/n150 cases.
+A separately preregistered completeness supplement covers all 77 controlled
+cases: EPANET converges on 77/77, including all 18 local failures. The failures
+are therefore local numerical stagnations rather than shared hydraulic
+difficulties. The clean reproduction matches every scientific field outside
+runtime and nonhydraulic material-label/hash fields; all publication-suite
+files are byte-identical. See `docs/PHASE2_CLOSEOUT.md`,
+`results/next_phase/hydraulic_numerical_stability_v1/`, and
+`results/next_phase/phase2_publication_figures/`.
 
 ## Independent Grouped Evaluation (2026-07-11)
 
@@ -378,3 +404,8 @@ Regional refinement should only be claimed as successful for a specific dataset/
 | Ambiguity policy screens | `results/current/ambiguity_threshold_policy.csv` |
 | Final benchmark scorecard | `results/current/final_benchmark_scorecard.csv` |
 | Baseline inventory | `results/current/baseline_manifest.json` |
+| Phase 2 numerical stability | `results/next_phase/hydraulic_numerical_stability_v1/convergence_by_size.csv` |
+| Phase 2 interventions | `results/next_phase/hydraulic_numerical_stability_v1/intervention_comparison.csv` |
+| Phase 2 independent engine | `results/next_phase/hydraulic_numerical_stability_v1/epanet_diagnostic_comparison.csv` |
+| Phase 2 all-size EPANET supplement | `results/next_phase/hydraulic_numerical_stability_v1/epanet_full_size_diagnostic_comparison.csv` |
+| Phase 2 publication figures | `results/next_phase/phase2_publication_figures/` |

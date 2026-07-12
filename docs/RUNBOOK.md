@@ -221,6 +221,80 @@ MPLCONFIGDIR=/tmp/p4p-mpl python \
 This reads the validated Phase 1D matrices and writes 11 diagnostic files. It
 does not alter the preregistered gates or any historical sensitivity cache.
 
+## Phase 2 Hydraulic Numerical Stability
+
+The authoritative protocol is
+`docs/HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md`. Use the isolated Python 3.12
+environment from Phase 1 with the project-locked `requests==2.32.3` dependency.
+
+Generate the frozen seven-size family and run the 77 retry-disabled baseline
+attempts into a new output directory:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-phase2-mpl \
+XDG_CACHE_HOME=/tmp/p4p-phase2-cache \
+python scripts/run_phase2_numerical_stability.py \
+  --stage all \
+  --output-dir results/next_phase/hydraulic_numerical_stability_v1
+```
+
+Only after `baseline_summary.json` records all 77 attempts and the intervention
+protocol is frozen, run:
+
+```bash
+python scripts/run_phase2_numerical_stability.py \
+  --stage interventions \
+  --output-dir results/next_phase/hydraulic_numerical_stability_v1
+```
+
+Then run the fixed 33-case EPANET comparison and finalize the package:
+
+```bash
+python scripts/run_phase2_numerical_stability.py \
+  --stage epanet \
+  --output-dir results/next_phase/hydraulic_numerical_stability_v1
+```
+
+After freezing `epanet_full_size_supplement_protocol.yaml`, run the separately
+classified all-size completeness supplement without replacing the original
+33-case table:
+
+```bash
+python scripts/run_phase2_numerical_stability.py \
+  --stage epanet-full \
+  --output-dir results/next_phase/hydraulic_numerical_stability_v1
+```
+
+```bash
+python scripts/run_phase2_numerical_stability.py \
+  --stage finalize \
+  --output-dir results/next_phase/hydraulic_numerical_stability_v1
+```
+
+For a clean reproduction, repeat the full sequence in a fresh `/tmp` directory,
+copy the frozen `intervention_protocol.yaml` after its baseline stage, then run:
+
+```bash
+python scripts/audit_phase2_reproduction.py \
+  --authority results/next_phase/hydraulic_numerical_stability_v1 \
+  --reproduction /tmp/p4p-phase2-reproduction \
+  --output results/next_phase/hydraulic_numerical_stability_v1/reproduction_audit.json
+```
+
+The retained status permits nonhydraulic material-label differences only when
+all hydraulic projections, scientific result fields, and figures reproduce as
+declared. Never substitute the flow-derived initialization result for the frozen
+zero-start baseline rows.
+
+Build the publication/presentation figures into a new empty directory:
+
+```bash
+MPLCONFIGDIR=/tmp/p4p-phase2-publication-mpl \
+XDG_CACHE_HOME=/tmp/p4p-phase2-publication-cache \
+python scripts/build_phase2_publication_figures.py \
+  --output-dir results/next_phase/phase2_publication_figures
+```
+
 Build the final-report consolidation tables:
 
 ```bash

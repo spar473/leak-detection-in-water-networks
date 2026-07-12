@@ -1,6 +1,6 @@
 # Current Project Status
 
-**Updated:** 2026-07-11
+**Updated:** 2026-07-12
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
 **Maturity:** reproducible research prototype; not field validated or operational
 
@@ -83,6 +83,36 @@ structures correlate at 0.9999999997, all ambiguity sets match at thresholds
 0.95, 0.98, 0.995, and 0.999, and 42/44 nodes retain the same nearest ambiguity
 neighbour. This strengthens the structural-ambiguity interpretation without
 altering any preregistered gate.
+
+## Hydraulic numerical-stability status
+
+Phase 2 is complete and reviewed. A preregistered seven-size family used the
+same seed, generator, local GIS snapshot, case-selection rule, solver settings,
+and zero-head initialization for 77 retry-disabled attempts. Convergence is
+100% through n75, 81.8% at n90 and n100, 63.6% at n125, and 9.1% at n150. The
+first frozen degradation gate is therefore n90 rather than n100.
+
+All 18 failures are finite MINPACK stagnations on connected, source-reachable,
+balanced graphs. Every final approximate R factor is numerically full rank, and
+condition number alone does not separate successes from failures. Ten failures
+remain close to the zero-head initial state. The supported mechanism is local
+numerical stagnation interacting with topology and initialization, not a
+disconnected or unbalanced network.
+
+Flow-derived initial heads recover all 18 failures and reach 77/77 convergence
+without losing a baseline success. Explicit MINPACK diagonal scaling reaches
+55/77, recovering four failures but losing eight prior successes. Zero-start
+trust-region least squares reaches 0/77 and costs 865 seconds, compared with
+1.52 seconds for flow-derived initialization.
+
+The preserved Phase 2E subset contains 33 n75/n100/n150 cases. A separately
+preregistered completeness supplement applies the same contract to all 77
+controlled cases. EPANET converges on 77/77, including all 18 local failures;
+maximum continuity residual is `5.56e-15 m^3/s`. This closes every controlled
+failure as local numerical rather than shared hydraulic difficulty. The
+complete evidence is under `results/next_phase/hydraulic_numerical_stability_v1/`,
+with five publication figures under
+`results/next_phase/phase2_publication_figures/`.
 
 ## What is complete
 
@@ -255,6 +285,10 @@ advantage degrades sharply under measurement noise and model mismatch.
   global selection objective should still be tested in a preregistered protocol.
 - The hydraulic model lacks pumps, valves, tanks, pressure-dependent demands,
   multiple fixed-head boundaries, and time dynamics.
+- Phase 2 resolves the controlled n75-to-large-network stagnation mechanism and
+  identifies a successful initialization intervention, but it uses one generated
+  seed family. Size and topology remain confounded, and the intervention is not
+  yet the default solver policy.
 - Phase 1 external validation is complete for the zero-elevation, noiseless,
   single-leak scope. The legacy sensitivity cache remains frozen and separate
   from the versioned current-solver matrix used in Phase 1E. Absolute pressure,
@@ -265,10 +299,11 @@ advantage degrades sharply under measurement noise and model mismatch.
 
 ## Next decisions
 
-1. Begin Phase 2 by persisting richer solver diagnostics and locating the
-   controlled n75-to-n100 convergence breakpoint before testing fixes.
-2. Expand and cross-fit the stacked leak-count model only when the phased
+1. Begin the frozen Phase 3 cross-seed generalisation orientation and protocol.
+2. In Phase 3, keep flow-derived initialization as a separately labelled tested
+   intervention until it transfers across independent generation seeds.
+3. Expand and cross-fit the stacked leak-count model only when the phased
    validation roadmap reaches that work.
-3. Obtain field pressure/leak data if operational claims are required.
-4. Treat a dashboard or deployment API as out of scope until those validation
+4. Obtain field pressure/leak data if operational claims are required.
+5. Treat a dashboard or deployment API as out of scope until those validation
    steps are complete.
