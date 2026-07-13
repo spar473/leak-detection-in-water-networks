@@ -1,5 +1,17 @@
 # Limitations
 
+## Phase 3 generation boundary
+
+Cross-seed inverse evidence is conditional on 12 successfully generated n45–n75
+networks. Frozen sensitivity generation failed for 13/25 expected networks,
+including every n100 and n150 case. Those failures prohibit a cross-seed inverse
+generalisation claim at larger sizes. Five seeds also provide limited precision
+for between-seed uncertainty, even with complete-seed bootstrap intervals.
+
+Candidate-policy results are conditional on calibration feasibility: only
+56/240 groups at target 0.80 and 44/240 at target 0.90 were deployable. Oracle
+rows diagnose selection opportunity and are not operational performance.
+
 ## Research Status
 
 This repository is a research prototype. It provides a controlled synthetic baseline for leak-localisation methods, not an operational leak-detection or field-deployment system.

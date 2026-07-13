@@ -1,0 +1,17 @@
+{
+  "candidate_test_rows": 480,
+  "candidate_test_rows_evaluated": 100,
+  "claim_boundary": "Partial cross-seed evidence conditional on successful n45-n75 hydraulic generation; no n100/n150 cross-seed inverse generalisation claim and no field or operational validity.",
+  "completion_status": "phase3_complete_partial_scope_reviewed",
+  "expected_datasets": 80,
+  "expected_networks": 25,
+  "failed_networks": 13,
+  "generated_datasets": 40,
+  "generated_networks": 12,
+  "graph_favouring_seed_count": 2,
+  "parameter_test_rows": 960,
+  "parameter_test_rows_evaluated": 720,
+  "protocol_id": "cross_seed_generalisation_v1",
+  "residual_vs_graph_transfer_classification": "not_consistent",
+  "test_to_oracle_gap_positive_all_seeds": true
+}

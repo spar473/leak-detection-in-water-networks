@@ -1,6 +1,6 @@
 # Current Project Status
 
-**Updated:** 2026-07-12
+**Updated:** 2026-07-13
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
 **Maturity:** reproducible research prototype; not field validated or operational
 
@@ -127,6 +127,23 @@ with five publication figures under
 - Locked Python 3.12 environment, pytest configuration, and GitHub Actions CI.
 - Automated unit and integration tests for hydraulic inputs, benchmark metrics,
   nonlinear refinement, and stacked reranking.
+
+## Cross-seed generalisation status
+
+Phase 3 is complete within a restricted generated scope. The preregistered five-
+seed design retained all 25 expected network attempts, but frozen sensitivity
+generation succeeded for 12 networks and failed for 13: n45 4/5, n60 5/5,
+n75 3/5, n100 0/5, and n150 0/5. Thus, the full-family cross-seed inverse claim
+is a no-go; inverse results apply only to successful n45–n75 cases.
+
+Among those cases, residual-minimum minus graph-primary mean graph distance is
+`-0.047` hops with a seed-clustered 95% interval of `[-0.241, 0.167]`; only 2/5
+seeds favour graph-primary. The test-to-oracle gap is positive in every seed,
+pooled at `0.423` hops. Candidate coverage targets transfer incompletely and
+require roughly 18–20 inspected nodes when feasible. Complete evidence and five
+publication figures are under
+`results/next_phase/cross_seed_generalisation_v1/`; the full interpretation is
+in `docs/PHASE3_CLOSEOUT.md`.
 
 ## Canonical benchmark
 

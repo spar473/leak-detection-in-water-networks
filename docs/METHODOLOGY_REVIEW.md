@@ -1,5 +1,14 @@
 # Methodology Review
 
+## Phase 3 methodological disposition
+
+Phase 3 preserves scenario groups across every solver and parameter variant,
+hashes calibration selections before test access, reports oracle rows separately,
+retains hydraulic and calibration failures, and clusters uncertainty by the five
+independent network seeds. Equal-seed pooled estimates are secondary to seed-
+level displays. The evidence therefore supports conditional transfer statements
+for successful n45–n75 networks, not the planned n45–n150 family.
+
 Current through the completed Phase 2 hydraulic numerical-stability study on
 branch `kevin-test`. This is the active ENGSCI 721-style audit companion to
 `METHOD.md`, `LIMITATIONS.md`, `EXPERIMENT_DESIGN.md`, `RESULTS_SUMMARY.md`,

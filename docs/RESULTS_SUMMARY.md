@@ -1,5 +1,16 @@
 # Results Summary
 
+## Phase 3 cross-seed result
+
+The preregistered five-seed study completed 12/25 network generations and
+40/80 sensor configurations. All n100/n150 sensitivity generations failed and
+remain in the denominator, so full-family inverse generalisation is a no-go.
+On successful n45–n75 cases, residual-minimum did not differ consistently from
+graph-primary selection: the pooled residual-minus-graph distance contrast is
+`-0.047` hops (seed-clustered 95% interval `[-0.241, 0.167]`). The deployable
+test-to-oracle gap is positive in all five seeds. See `docs/PHASE3_CLOSEOUT.md`
+and `results/next_phase/cross_seed_generalisation_v1/`.
+
 ## Status
 
 The current repository is a research baseline for synthetic leak-localisation experiments. The results suggest useful solver, sensor-density, placement, ambiguity, and refinement patterns under these synthetic scenarios, but they are not field validated and should not be treated as operational deployment evidence.

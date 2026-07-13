@@ -143,6 +143,36 @@ python scripts/audit_phase0_py312_reproduction.py \
 The retained audit reports passing tests and non-equivalent numerical outputs.
 Do not overwrite the original baseline with the Python 3.12 reproduction.
 
+## Phase 3 Cross-Seed Generalisation
+
+The stages are deliberately separate so calibration selections are written and
+hashed before any test file is read:
+
+```bash
+python scripts/run_phase3_cross_seed_validation.py --stage generate --output-dir <new-output>
+python scripts/run_phase3_cross_seed_validation.py --stage audit-failures --output-dir <new-output>
+python scripts/run_phase3_cross_seed_validation.py --stage calibrate --output-dir <new-output>
+python scripts/run_phase3_cross_seed_validation.py --stage test --output-dir <new-output>
+python scripts/run_phase3_cross_seed_validation.py --stage candidate-calibrate --output-dir <new-output>
+python scripts/run_phase3_cross_seed_validation.py --stage candidate-test --output-dir <new-output>
+python scripts/run_phase3_cross_seed_validation.py --stage ambiguity --output-dir <new-output>
+python scripts/run_phase3_cross_seed_validation.py --stage synthesize --output-dir <new-output>
+python scripts/build_phase3_publication_figures.py --evidence-dir <new-output> --output-dir <new-output>/figures
+```
+
+Audit a clean run against the frozen authority:
+
+```bash
+python scripts/audit_phase3_reproduction.py \
+  --authority results/next_phase/cross_seed_generalisation_v1 \
+  --reproduced <clean-output> \
+  --output <audit-json>
+```
+
+Do not substitute failed n100/n150 seed families or relax the frozen sensitivity
+gate. See `docs/CROSS_SEED_GENERALISATION_PROTOCOL.md` and
+`docs/PHASE3_CLOSEOUT.md`.
+
 ## External Hydraulic Equivalence Gates
 
 Create the isolated Python 3.12 environment and install the Phase 1 lock:
