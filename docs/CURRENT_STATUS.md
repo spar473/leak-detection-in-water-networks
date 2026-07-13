@@ -114,6 +114,16 @@ complete evidence is under `results/next_phase/hydraulic_numerical_stability_v1/
 with five publication figures under
 `results/next_phase/phase2_publication_figures/`.
 
+## Graph-structured inverse status
+
+Phase 4 is complete within the successful Phase 3 n45–n75 scope. Graph Positive
+Ridge improves all-node one-leak mean distance by 0.269 hops under clean data
+and 0.123 hops under scenario noise, with seed-clustered intervals below zero.
+All primary two-leak intervals cross zero; candidate-clean performance is worse
+on average by 0.115 hops. Across 5,760 paired comparisons there are 469 wins,
+4,925 ties, 366 losses, and 183 oversmoothing-pattern cases. Unconstrained Ridge
+remains the strongest localisation comparator. See `docs/PHASE4_CLOSEOUT.md`.
+
 ## What is complete
 
 - Public-GIS-backed reduced topology: 45 nodes and 61 pipes.
