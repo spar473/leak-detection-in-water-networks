@@ -84,7 +84,10 @@ def verify_frozen_sources() -> None:
         actual = sha256_file(ROOT / relative)
         if actual != expected:
             mismatches.append(f"{relative}: expected {expected}, found {actual}")
-    listing = "".join(f"{sha256_file(path)}  {path.relative_to(ROOT)}\n" for path in sorted(GIS_SNAPSHOT.glob("*")))
+    listing = "".join(
+        f"{sha256_file(path)}  {path.relative_to(ROOT).as_posix()}\n"
+        for path in sorted(GIS_SNAPSHOT.glob("*"))
+    )
     actual_listing_hash = hashlib.sha256(listing.encode("utf-8")).hexdigest()
     if actual_listing_hash != SNAPSHOT_LISTING_HASH:
         mismatches.append(
@@ -268,7 +271,7 @@ def write_manifests(output: Path) -> pd.DataFrame:
         snapshot_rows.append(
             {
                 "record_type": "snapshot_file",
-                "source_file": str(path.relative_to(ROOT)),
+                "source_file": path.relative_to(ROOT).as_posix(),
                 "sha256": sha256_file(path),
             }
         )

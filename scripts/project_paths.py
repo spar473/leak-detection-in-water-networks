@@ -1,11 +1,11 @@
-"""Shared project paths and import helpers for local scripts/tests."""
+"""Shared repository paths and import helpers for maintained scripts/tests."""
 
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FORWARD_MODEL_DIR = ROOT / "forward-model-refined"
 INVERSE_MODEL_DIR = ROOT / "inverse-model"
 DATA_DIR = ROOT / "data"

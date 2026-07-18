@@ -1,12 +1,6 @@
-import sys
-from pathlib import Path
 import unittest
 
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "forward-model-refined"))
-
 from simulation.measurement import MeasurementModel  # noqa: E402
 
 
@@ -23,7 +17,6 @@ class MeasurementModelTests(unittest.TestCase):
         self.assertTrue(np.allclose(measured, expected))
 
     def test_sensor_variability_is_deterministic(self):
-        heads = np.array([1.0, 2.0])
         model_a = MeasurementModel(sensor_nodes=[0, 1], sigma_abs=0.0, sigma_rel=0.1, sensor_noise_std=0.2, seed=7)
         model_b = MeasurementModel(sensor_nodes=[0, 1], sigma_abs=0.0, sigma_rel=0.1, sensor_noise_std=0.2, seed=7)
         self.assertTrue(np.allclose(model_a.sensor_scales, model_b.sensor_scales))

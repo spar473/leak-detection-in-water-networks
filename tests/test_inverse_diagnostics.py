@@ -1,30 +1,19 @@
 import inspect
 import json
-import os
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
-os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
-
 import numpy as np
 import pandas as pd
-import matplotlib
-
-matplotlib.use("Agg")
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(ROOT / "inverse-model"))
-
 from research_pipeline.common import load_network_data  # noqa: E402
 from research_pipeline.diagnostics import entropy_effective_rank  # noqa: E402
 from research_pipeline.effective_network import reduced_matrix  # noqa: E402
-from research_pipeline.effective_network_deep_analysis import build_reduced_sensitivity_matrix, main as run_effective_network  # noqa: E402
+from research_pipeline.effective_network_deep_analysis import build_reduced_sensitivity_matrix  # noqa: E402
+from research_pipeline.effective_network_deep_analysis import main as run_effective_network
 from research_pipeline.ols_instability_analysis import main as run_ols_instability  # noqa: E402
-from research_pipeline.topology_localisation_analysis import compute_topology_metric_table, main as run_topology_error  # noqa: E402
+from research_pipeline.topology_localisation_analysis import compute_topology_metric_table  # noqa: E402
+from research_pipeline.topology_localisation_analysis import main as run_topology_error
 
 
 def load_tests(loader, tests, pattern):

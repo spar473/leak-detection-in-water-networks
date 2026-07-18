@@ -1,14 +1,11 @@
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import networkx as nx
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "forward-model-refined"))
-
 from core.network import WaterNetwork  # noqa: E402
 from core.solver import HydraulicSolver  # noqa: E402
 

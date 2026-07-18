@@ -1,0 +1,504 @@
+# Research Log
+
+This log is the chronological research and maintenance record. It captures the
+purpose of each phase, work performed, important numerical outcomes, failed or
+infeasible approaches, decisions made, and the retained evidence location.
+Frozen protocols and generated result reports remain the numerical authority;
+this document explains how those artifacts relate and why the repository is in
+its current state.
+
+## 2026-04-30 — Initial forward/inverse prototype
+
+**Purpose and implementation boundary**
+
+- Implemented graph-based water networks, Hazen-Williams steady-state solving,
+  finite-difference sensitivity matrices, synthetic leak scenarios, and LASSO
+  and Ridge inverse baselines.
+- Added controlled nodal dataset generation, sensor-space demeaning, validation-
+  based lambda/threshold selection, candidate refinement, and sensor-count
+  sweeps.
+- Early experiments showed the central identifiability problem: a very small
+  measurement residual did not imply correct leak localisation.
+- Single-node least-squares and sensitivity-correlation diagnostics confirmed
+  that multiple nodes could have nearly indistinguishable sensor signatures.
+- Two-leak candidate refinement improved some cases but did not resolve
+  shortlist misses or correlated-node ambiguity.
+- The exact contemporary narrative, diagnostic values, and commands are kept
+  in the ignored local file `archive/EXPERIMENT_LOG.md`; its durable findings
+  are consolidated here and in `COMPLETE_DOCUMENTATION.md`.
+- The restored `COMPLETE_DOCUMENTATION.md` preserves the long-form API,
+  architecture, and early-workflow narrative from this period.
+
+**Workflow details**
+
+- Synthetic connected networks were generated with balanced nodal demands,
+  node `0` acting as source/reference, and per-pipe length, diameter, and
+  Hazen-Williams roughness.
+- The forward solver fixed the source head, solved non-reference continuity
+  equations, recovered flows from head differences, and checked continuity and
+  energy residuals.
+- Sensitivities were computed by perturbing each candidate leak node and
+  recording the finite-difference head response at selected sensors.
+- Training/test leak vectors were generated sparsely and mapped to sensor
+  residuals through `A`. LASSO and Ridge used regularisation grids; early
+  selection logic emphasised measurement fit before later work established a
+  localisation-first metric hierarchy.
+- The controlled-nodal workflow wrote network JSON, train/test CSVs, sensor
+  lists, baseline heads, sensitivity matrices, selection tables, prediction
+  tables, and sensor-count summaries under `data/core_nodal/` and related
+  result folders.
+
+**Decision retained from the prototype**
+
+- Treat sensitivity correlation and non-uniqueness as central scientific
+  findings, not implementation defects to hide. A low sensor residual can be
+  achieved by a spatially wrong solution when columns of `A` are nearly
+  interchangeable.
+- The April controlled-nodal scripts are now local archives, not maintained
+  entry points. Their algorithms and historical commands remain documented in
+  `COMPLETE_DOCUMENTATION.md`; current research uses the map-backed and frozen
+  benchmark workflows.
+
+## 2026-06 to 2026-07-02 — Map-backed baseline and inverse diagnostics
+
+**Purpose**
+
+- Added public-GIS-backed Titahi Bay / Gloaming Hill network generation and the
+  three fixed current datasets.
+- Added OLS/NNLS/TSVD/Positive Ridge diagnostics, graph/geographic/within-hop
+  metrics, regional/effective-network refinement, sensor-placement studies,
+  robustness experiments, and engineering visual summaries.
+- Built the 16-case sensor-density grid across n45, n60, n75, n100, and n150.
+- Classified sensor-placement rows by measurement mode and evidence class so
+  clean or oracle rows could not be mixed into deployable comparisons.
+- Historical audits and the July 2 long-form snapshot remain under
+  `docs/archive/`; active evidence is indexed in `PROJECT_GUIDE.md`.
+
+**Implementation and evidence details**
+
+- `scripts/generate_realistic_map_network.py` introduced the maintained
+  Titahi Bay / Gloaming Hill generator using public water-asset geometry where
+  available, with explicit fallback behaviour and synthetic hydraulic
+  attributes. The geometry is contextual rather than an operational asset
+  model.
+- Three fixed datasets became the stable comparison set: n45/8 sensors,
+  n45/12 sensors, and n60/12 sensors. The n45/12 dataset became the canonical
+  network for benchmark and nonlinear/ML work.
+- The full sensor-density grid expanded coverage across n45, n60, n75, n100,
+  and n150 and multiple sensor counts. Dataset cards and metadata captured
+  generator assumptions, sensor lists, candidates, demands, and sensitivity
+  provenance.
+- Diagnostics expanded beyond reconstruction error to graph distance,
+  geographic distance, within-hop success, Top-k coverage, candidate burden,
+  ambiguity families, singular values, rank/effective rank, and condition
+  measures.
+- OLS was retained as an identifiability diagnostic; constrained and
+  non-negative methods were separated from post-hoc clipping so their physical
+  interpretation was not overstated.
+
+**Decisions**
+
+- Keep fixed current datasets separate from `previous_generated/` and archive
+  trees. Historical folders remain evidence but may not silently replace the
+  current reference set.
+- Keep placement and measurement labels explicit so oracle or clean rows cannot
+  be presented as deployment-like evidence.
+
+## 2026-07-10 — Methodology deep dive
+
+- Completed regularisation-choice, robustness, candidate-uncertainty,
+  local-linearity, identifiability, regional-refinement, and iterative-budget
+  studies across the sensor-density grid.
+- Residual-minimum lambda choice was worse than the retrospective best-graph
+  lambda in 83.3% of 48 comparisons. The best-graph row was explicitly labelled
+  as an oracle rather than a deployable rule.
+- Only 46% of attempted local-linearity comparisons were accepted because
+  larger hydraulic cases often failed to converge.
+- Retained the full evidence and figure guide under
+  `results/current/methodology_deep_dive_20260710/`.
+
+**Study design and interpretation**
+
+- Regularisation choice compared deployable residual-based rules with
+  retrospective graph-error optima. The retrospective optimum was retained only
+  as a diagnostic ceiling because it uses leak-location truth unavailable at
+  deployment.
+- Robustness work varied measurement conditions and tracked localisation as
+  well as residual fit. Candidate-uncertainty work measured how large a
+  shortlist was required to cover the true leak family rather than reporting a
+  single confident node without support.
+- Local-linearity studies compared finite perturbations against the local
+  Jacobian only when both hydraulic solves met the acceptance gate. Rejected
+  larger-network cases remained in the attempt counts.
+- Regional/effective-network and iterative-budget studies showed that topology
+  can reduce search burden in some cases but can also exclude the correct
+  family. They were retained as bounded strategies, not universal solutions.
+
+**Decision**
+
+- Move from residual-first reporting to a hierarchy led by graph/geographic
+  localisation, within-hop and Top-k coverage, support/count correctness, and
+  inspection burden. Residual, rank, condition number, sparsity, and runtime
+  remain supporting diagnostics.
+
+## 2026-07-11 — Grouped Phase 0 evaluation
+
+- Froze scenario-level grouped calibration/test roles: 13 calibration and 12
+  untouched test scenarios per grid dataset.
+- Graph-primary selection did not consistently beat residual-minimum on test
+  (30 better, 34 tied, 32 worse across 96 comparisons).
+- Candidate policies frequently lost calibration coverage on test and retained
+  high inspection burden.
+- An independent CPython 3.12.13 audit passed 144 tests but changed 179/864
+  selected-parameter rows relative to the Python 3.11 authority. The audit was
+  retained rather than substituted.
+- Evidence: `results/next_phase/evaluation_protocol_20260711/` and the separate
+  `_py312_audit/` package.
+
+**Protocol details**
+
+- All views of one underlying scenario were assigned to the same group so
+  parameter selection could not see an alternate representation of a test
+  case. Calibration selections were persisted before untouched test labels were
+  read.
+- Dataset, measurement mode, placement class, candidate rule, parameter grid,
+  and selection objective were kept explicit in the row schema. Oracle and
+  ambiguity-targeted placements remained diagnostic.
+- The calibration target could be declared infeasible; the workflow was not
+  allowed to choose a test-performing fallback after looking at test outcomes.
+- Candidate-rule results demonstrated that nominal coverage alone was
+  insufficient: several feasible calibration rules required roughly 58-64
+  inspected candidates and lost coverage on test.
+
+**Reproduction decision**
+
+- The Python 3.11 package remains the frozen authority. The Python 3.12 package
+  is an environment-sensitivity audit because 179 of 864 selected rows changed
+  even though all 144 audit tests passed. Neither package silently replaces the
+  other.
+
+## 2026-07-11 — Phase 1 external hydraulic validation
+
+- The micro-network and canonical n45 baseline passed the preregistered EPANET
+  2.2 equivalence gates under zero-elevation, source-referenced assumptions.
+- Representative leak responses and the fresh 12-by-44 sensitivity matrix also
+  passed the external-physics gates.
+- The legacy sensitivity cache missed its strict reproduction threshold by
+  `1.36e-7` versus `1e-8`. Decision: preserve it, classify the issue as cache
+  provenance, and use a separate versioned current-solver matrix.
+- External-truth inverse evaluation completed 216 rows. Exact EPANET
+  sensitivities improved all-node NNLS Top-1 but did not remove ambiguity.
+- A post-hoc pairwise ambiguity supplement confirmed that local and EPANET
+  sensitivity geometry is effectively the same; it did not alter any frozen
+  gate.
+- Evidence: `results/next_phase/external_hydraulic_validation_v1*/` and
+  `PHASE1_CLOSEOUT.md`.
+
+**Gate sequence and outcomes**
+
+- The micro-network gate checked equation/sign conventions before the canonical
+  network was attempted. The canonical gate compared transformed source-
+  referenced heads, pipe flows, and directions under matched demand-driven,
+  zero-elevation Hazen-Williams assumptions.
+- Canonical transformed-head normalised MAE was 0.146%, flow normalised L1
+  error was 0.0045%, and all 61 active pipe directions agreed.
+- Fresh local and EPANET 12-by-44 sensitivity matrices differed by 0.201% in
+  relative Frobenius norm, with minimum column cosine similarity
+  0.999999998.
+- With EPANET-generated noiseless single-leak observations, all-node NNLS Top-1
+  rose from 43.2% with the local matrix to 68.2% with the EPANET matrix. The
+  remaining errors supported the structural-ambiguity conclusion.
+
+**Failure and provenance handling**
+
+- The historical saved matrix exceeded the strict cache-reproduction tolerance
+  by `1.36e-7` against a `1e-8` gate. The cache was not overwritten and the gate
+  was not relaxed; a separately versioned current-solver matrix carried the
+  external-physics analysis.
+
+## 2026-07-12 — Phase 2 hydraulic numerical stability
+
+- Ran 77 retry-disabled baseline cases across n45-n150 and retained all
+  failures. Convergence first degraded at n90 and fell to 1/11 at n150.
+- Diagnosed all 18 failures as finite local stagnation on connected, balanced,
+  source-reachable graphs. EPANET converged on all 77 cases.
+- Flow-derived initial heads recovered all failures without losing successes.
+  Explicit scaling was inconsistent; zero-start trust-region least squares
+  failed all cases and cost about 865 seconds.
+- Failed generation attempt 1 was caused by a missing `requests` dependency.
+  Failed EPANET attempt 1 was caused by a standalone import path. Both were
+  retained and fixed without changing scientific settings.
+- Decision: keep flow-derived initialization as a separately labelled
+  intervention pending cross-seed transfer and implementation audit.
+- Evidence: `results/next_phase/hydraulic_numerical_stability_v1/` and
+  `PHASE2_CLOSEOUT.md`.
+
+**Controlled comparison details**
+
+- The frozen family covered seven network sizes with 11 cases each. Topology,
+  balancing, source reachability, solver status, residuals, and intervention
+  results were recorded for every attempt.
+- Zero-start convergence remained complete through n75, first degraded at n90,
+  and reached only 1/11 at n150. All 18 failures returned finite iterates and
+  were classified as local optimizer stagnation rather than disconnected or
+  unbalanced input failures.
+- EPANET converged on all 77 matched cases. Flow-derived initial heads recovered
+  all 18 local failures and preserved every previous success.
+- Explicit MINPACK scaling recovered four failures but lost eight former
+  successes. Zero-start trust-region least squares recovered none of 77 and
+  required approximately 865 seconds, so neither became the default.
+
+**Decision boundary**
+
+- Flow-derived initialisation remains a named intervention. It must transfer
+  across independent generator families and pass a cyclic-tree propagation
+  audit before replacing the historical zero-start comparator.
+
+## 2026-07-13 — Phase 3 cross-seed generalisation
+
+- Froze five independent generator seeds and retained all 25 planned network
+  attempts in the denominator.
+- Sensitivity generation succeeded for 12 networks and failed for 13,
+  including every n100 and n150 network. Full-family inverse generalisation was
+  therefore a no-go.
+- On the successful n45-n75 scope, residual-minimum versus graph-primary
+  differences were mixed and the deployable-to-oracle gap remained positive in
+  every seed.
+- An initial candidate-test attempt exposed a path inconsistency and was
+  retained as failed evidence rather than overwritten.
+- Decision: do not replace seeds, relax hydraulic gates, or infer large-family
+  inverse performance from successful small networks.
+- Evidence: `results/next_phase/cross_seed_generalisation_v1/` and
+  `PHASE3_CLOSEOUT.md`.
+
+**Stage and scope details**
+
+- Generation, failure audit, calibration, untouched test, candidate
+  calibration/test, ambiguity analysis, and synthesis were separate stages.
+  Protocol and selection hashes protected the order.
+- Twelve of 25 planned networks and 40 of 80 sensor configurations completed.
+  Every n100 and n150 sensitivity generation failed, so the preregistered
+  full-family inverse analysis stopped at its no-go boundary.
+- On successful n45-n75 cases, the pooled residual-minimum minus graph-primary
+  mean-distance contrast was `-0.047` hops with seed-clustered 95% interval
+  `[-0.241, 0.167]`. The deployable test-to-oracle gap was positive in every
+  seed.
+- The failed candidate-test attempt with inconsistent paths was retained as an
+  attempt artifact. Correcting the path did not authorise seed replacement,
+  threshold relaxation, or substitution of failed large families.
+
+**Decision boundary**
+
+- Phase 3 supports only successful generated n45-n75 families. It provides no
+  evidence that the inverse conclusions transfer to n100/n150 networks.
+
+## 2026-07-13 — Phase 4 graph-structured inverse method
+
+- Preregistered one formal graph-Laplacian Positive Ridge objective and compared
+  it with controlled Ridge, NNLS, and Positive Ridge baselines on the frozen
+  Phase 3 successful subset.
+- Graph regularisation improved all-node derived one-leak mean distance under
+  clean and scenario-noisy measurements, but no primary two-leak interval
+  excluded zero and candidate-clean performance was worse on average.
+- Recorded 469 wins, 4,925 ties, 366 losses, and 183 oversmoothing-pattern cases
+  across 5,760 paired comparisons.
+- Calibration attempt 1 had a restricted-space metric embedding error. Test
+  attempt 1 had a zero Ridge-runtime placeholder. Both attempts were preserved;
+  corrections did not change cases, parameters, predictions, or denominators.
+- Evidence: `results/next_phase/graph_structured_inverse_v1/` and
+  `PHASE4_CLOSEOUT.md`.
+
+**Method and result details**
+
+- The graph method added a Laplacian smoothness term to Positive Ridge and used
+  the same frozen successful Phase 3 cases, splits, measurement modes, and
+  primary metrics as the controlled baselines.
+- Calibration selections were written before the corresponding test stage.
+  Separate stages covered two-leak and derived one-leak analyses.
+- All-node one-leak mean graph distance improved by 0.269 hops under clean data
+  and 0.123 hops under scenario noise; both seed-clustered intervals excluded
+  zero. All primary two-leak intervals crossed zero, and candidate-clean mean
+  distance was 0.115 hops worse.
+- The paired ledger contained 5,760 cases: 469 wins, 4,925 ties, 366 losses,
+  and 183 oversmoothing-pattern cases.
+
+**Corrections and final claim**
+
+- Calibration attempt 1 embedded restricted predictions in the wrong metric
+  space. Test attempt 1 stored a zero Ridge-runtime placeholder. Corrected
+  packages preserved cases, parameters, predictions, and denominators while
+  fixing only the affected calculations/metadata.
+- Final claim: graph regularisation can help the derived one-leak all-node
+  problem, but it is not a universal two-leak or candidate-space improvement.
+
+## Parallel canonical nonlinear and ML track
+
+**Purpose and separation from Phase 0-4**
+
+- The historical same-model nonlinear benchmark improved exact support from
+  39.7% for Ridge to 66.1% after nonlinear refinement.
+- The hardened benchmark added independent demand/roughness perturbation,
+  absolute sensor-noise floor, common pressure drift, and seed-clustered
+  uncertainty. Its preliminary Optuna configuration improved spatial error but
+  did not establish an exact-support gain.
+- Unknown-count tuning reached 35.0% exact support and 65.0% count accuracy on
+  60 held-out cases, with a graph-error trade-off.
+- The preliminary stacked reranker improved exact support from 30.0% to 50.0%
+  on 30 held-out cases but continued to under-detect second leaks.
+- Evidence remains under the canonical n45/12 result folder and is separate from
+  the frozen Phase 0-4 linear track.
+
+**Implementation details and claim boundary**
+
+- Nonlinear refinement used a linear inverse shortlist followed by direct
+  hydraulic consistency checks. The hardened benchmark added independent
+  demand/roughness mismatch, an absolute sensor-noise floor, common pressure
+  drift, runtime accounting, and seed-clustered intervals.
+- The historical same-model benchmark improved exact leak-set recovery from
+  39.7% for Ridge to 66.1% after refinement. Under the hardened 150-case setup,
+  exact-set change was small and inconclusive, while spatial error improved by
+  about 0.21 hops at roughly 4.5 times the runtime.
+- Optuna tuning and the unknown-count model were evaluated with held-out cases;
+  the 35.0% exact-support and 65.0% count-accuracy result carried an explicit
+  graph-error trade-off.
+- The 30-case stacked-reranker result was treated as preliminary because the
+  sample was small and second leaks remained systematically under-detected.
+- None of these synthetic results override Phase 3's failed-large-family scope
+  boundary or establish field performance.
+
+## 2026-07-18 — Repository consolidation
+
+**Objective**
+
+- Reduce navigation cost and duplicate prose while preserving scientific
+  provenance, executable current commands, frozen protocol paths, canonical
+  data/results, failed attempts, and the comprehensive documentation requested
+  by the user.
+
+**Documentation consolidation**
+
+- Established `README.md`, `PROJECT_GUIDE.md`, `REPRODUCTION.md`, and this file
+  as the normal reading path. `README.md` now provides a detailed orientation,
+  method summary, evidence boundary, commands, directory policy, verification,
+  and limitations.
+- Kept `COMPLETE_DOCUMENTATION.md` as the intentionally comprehensive reference
+  even where it duplicates the concise guides. Added the final root-file
+  disposition, historical-to-current path mapping, supported-versus-local
+  command status, and current directory tree.
+- Reduced root `AGENTS.md` to a small automatic-discovery shim and moved its
+  detailed maintenance, evidence-preservation, Git-safety, cleanup, verification,
+  and reporting rules to `docs/REPOSITORY_MAINTENANCE.md`. The root shim remains
+  because coding agents discover repository instructions there.
+- Removed superseded active prose after its unique content was captured:
+  `docs/README.md`, `CURRENT_STATUS.md`, `METHOD.md`, `RESULTS_SUMMARY.md`,
+  `RUNBOOK.md`, `LIMITATIONS.md`, `EXPERIMENT_DESIGN.md`,
+  `METHODOLOGY_REVIEW.md`, and `SUPERVISOR_MEETING_READOUT.md`.
+- Moved the original April `EXPERIMENT_LOG.md` to the ignored local
+  `docs/archive/EXPERIMENT_LOG.md`. Its durable scientific findings are now
+  represented in this log and `COMPLETE_DOCUMENTATION.md`.
+- Retained `EVALUATION_PROTOCOL.md`, `EVALUATION_BASELINE_FREEZE.md`, the Phase
+  1-4 protocol documents, `PHASE1_CLOSEOUT.md` through `PHASE4_CLOSEOUT.md`, and
+  `RESULT_SCHEMAS.md`. These are frozen research contracts/evidence rather than
+  duplicate user guides; phase runners and result packages reference their
+  exact paths and several runners verify their hashes.
+
+**Root-file audit and final disposition**
+
+- The root now contains no Python source files. Repository-standard files remain
+  there only when tools or evidence contracts require the location: README, the
+  small `AGENTS.md` discovery shim, Git rules, `pyproject.toml`, and the five
+  dependency files.
+- Moved maintained `project_paths.py` and `network_generator.py` into `scripts/`.
+  Updated the helper's repository-root calculation, the notebook import, and
+  setuptools' module directory while preserving the import names used by
+  maintained scripts.
+- Moved the superseded controlled-nodal entry points
+  `generate_core_dataset.py`, `compare_lasso_ridge_classification.py`, and
+  `run_sensor_count_sweep.py` into ignored local root `archive/`. Their April
+  algorithms, outputs, and commands remain described in the comprehensive
+  documentation.
+- Moved unreferenced or superseded root utilities
+  `analyze_sensitivity_correlation.py`, `plot_lambda_sweep.py`, and
+  `export_network_topology_svg.py` into the same local archive. Maintained
+  ambiguity, research-analysis, map-generation, and report tools cover their
+  active responsibilities.
+- Archived the broken `run_real_life_ridge_pipeline.py`, which invoked a
+  generator at a removed root path. Current map/scenario generation and
+  canonical benchmarks replace that wrapper.
+- Archived duplicate `pyrightconfig.json`; `[tool.pyright]` in
+  `pyproject.toml` is authoritative. Archived the unreferenced minimal
+  `requirements-external-validation.txt`; the frozen lock remains authoritative.
+- Moved the explicitly legacy `misc/run_leak_detection_batch.py` to ignored
+  local `misc/archive/`.
+- Kept dependency locks at root because CI, `README.md`, `REPRODUCTION.md`,
+  Phase 0/2 protocols, reproduction summaries, baseline manifests, and source
+  hashes address those exact filenames.
+
+**Code, test, and CI consolidation**
+
+- Added `tests/conftest.py` as the single pytest import-path and headless-cache
+  setup, removing repeated boilerplate from 27 test modules without merging
+  tests that protect different equations, solvers, schemas, phases, failure
+  modes, or scientific claims.
+- Kept the full maintained test inventory because file count is not a valid
+  cleanup target when tests guard distinct research boundaries.
+- Consolidated two overlapping GitHub Actions workflows into one CPython 3.12
+  workflow with the external-validation numerical environment, full pytest,
+  compilation, and a focused clean Ruff/Pyright surface.
+- Normalised repository text handling and fixed small cleanup regressions in the
+  Phase 2 path hashing and legacy scenario evaluator without changing retained
+  numerical outputs.
+- A Windows-friendly Matplotlib cache-path edit was attempted in the map
+  generator after its `--help` command emitted a harmless cache warning. The
+  full suite immediately rejected the change because Phase 2 and Phase 3 freeze
+  that source file at SHA-256
+  `925ddcfb943a753d5d5af7bceb7f238f89816444396ce68eb4fe3959147558e0`.
+  The edit was reverted and both frozen-source tests passed. This confirmed that
+  cleanup convenience does not override preregistered source authority.
+
+**Data, results, and archive decisions**
+
+- Made no changes to active or frozen data/result artifacts. `data/current/`,
+  `results/current/`, and `results/next_phase/` remain the evidence authorities.
+- Retained `previous_generated/` and existing tracked archive trees because
+  they contain historical datasets, reports, failed attempts, or provenance
+  that cannot be discarded merely for a smaller file count.
+- Files newly retired by this cleanup are local-only and ignored. Existing
+  tracked archive evidence remains versioned; the cleanup does not rewrite
+  history or remove frozen artifacts.
+
+**Environment and verification record**
+
+- Installed CPython 3.12.10 in the new VS Code environment, created the root
+  `.venv`, installed the external-validation lock plus development requirements,
+  and confirmed `pip check` reported no broken requirements.
+- Confirmed the VS Code Python, Pylance, debugger, Python environments, Ruff,
+  and Jupyter extensions are installed.
+- Full pytest result after consolidation: 187 passed.
+- Maintained CI Ruff surface passed; focused Pyright reported zero errors;
+  compilation passed; `git diff --check` passed. No dataset or result artifact
+  changed; only `data/README.md` and `results/README.md` were updated to index
+  the final archive and command policy.
+- Direct import verification confirmed that `scripts/project_paths.py` resolves
+  the repository root correctly and that `scripts/network_generator.py` still
+  exposes `NetworkTopologyGenerator` under the preserved import name.
+- The repository-wide Ruff run reported 421 inherited style findings (275
+  `E501`, 68 `I001`, 49 `E402`, 17 `F401`, 9 `F841`, and 3 `F541`). It is a
+  separately approved future option rather than grounds for a wholesale rewrite
+  during evidence-preserving cleanup.
+
+**Git decision**
+
+- All work remains on `kevin-test`. No cleanup commit or push is made until the
+  user reviews this final structure and explicitly authorises publication.
+
+## Open decisions
+
+- Final report framing and primary metric hierarchy.
+- Acceptable candidate coverage versus inspection burden.
+- Additional independent seeds beyond the completed Phase 3 scope.
+- Whether flow-derived initialization should become the default after transfer
+  and cyclic-graph audits.
+- Defensible full-hydraulic mismatch ranges.
+- Larger cross-fitted leak-count calibration and test sets.
+- Access to field pressure and confirmed-leak data for any operational claim.

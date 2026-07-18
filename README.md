@@ -1,130 +1,222 @@
 # P4P Water Leak Localisation
 
-This repository is a research prototype for physics-based leak localisation in
-water distribution networks. It combines map-backed synthetic network scenarios,
-a simplified steady-state hydraulic model, finite-difference sensitivity
-matrices, linear inverse solvers, nonlinear hydraulic refinement, and benchmark
-analysis scripts.
+P4P is a final-year research project for physics-based leak localisation in
+water distribution networks. It combines a simplified steady-state hydraulic
+model, finite-difference sensitivity matrices, regularised inverse solvers,
+nonlinear hydraulic refinement, and controlled benchmark studies.
 
-The outputs are synthetic research evidence only. Demands, sensors, leaks,
-boundary behaviour, and several pipe attributes are modelled assumptions, so the
-results must not be treated as field-validated operational predictions.
+The repository contains synthetic research evidence, not an operational water
+network model. Its demands, sensors, leaks, boundaries, and several pipe
+attributes are modelled assumptions. Do not treat the outputs as field-validated
+predictions.
 
-## Setup
+## Research question and claim boundary
 
-Use CPython 3.12 for the current locked benchmark environment.
+The project asks whether sparse pressure/head residuals can localise one or
+more synthetic leaks on a water-network graph. It is best understood as an
+inverse-problem methodology study with bounded algorithm case studies.
+
+The current evidence supports comparisons between hydraulic solvers,
+sensitivity constructions, inverse methods, sensor configurations, candidate
+policies, and regularisation choices under controlled synthetic conditions. It
+does not establish field accuracy, calibrated leak probabilities, operational
+alarm thresholds, SCADA integration, or a deployable exact-node detector.
+
+## How the system works
+
+```text
+network and demand assumptions
+-> steady-state Hazen-Williams hydraulic solve
+-> finite-difference leak-to-sensor sensitivity matrix A
+-> synthetic leak vector x and sensor residual y
+-> regularised or constrained inverse solver
+-> optional graph/nonlinear refinement
+-> localisation, coverage, burden, fit, and uncertainty metrics
+```
+
+The linearised inverse relation is `y = A @ x + noise`. The problem is usually
+underdetermined because there are fewer sensors than candidate leak nodes, and
+many columns of `A` are strongly correlated. A small residual therefore does
+not by itself mean that the correct leak node was found.
+
+Maintained methods include OLS diagnostics, Ridge, LASSO, Elastic Net, NNLS,
+TSVD, Positive Ridge, regional/effective-network refinement, nonlinear
+hydraulic reranking, stacked reranking, and Graph Positive Ridge. Primary
+evidence uses graph/geographic distance, within-hop success, Top-k support,
+exact support/count recovery, ambiguity-family coverage, and inspection
+burden. Residual norm and condition diagnostics are supporting measures.
+
+## Quick start
+
+Use CPython 3.12. Install the full test/development environment, then run the
+test and lint checks:
 
 ```bash
 python -m pip install --upgrade pip
+python -m pip install -r requirements-external-validation.lock.txt
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest
+python -m ruff check .
 ```
 
 `requirements.txt` records supported runtime minimums.
-`requirements-lock.txt` records the environment used for the current benchmark.
+`requirements-lock.txt` is the separate CPython 3.12 benchmark-reproduction
+lock; do not layer the external-validation lock over it before reproducing
+benchmark selections.
+`requirements.lock.txt` is a historical environment snapshot retained because
+older baseline manifests cite it.
 
-## Recommended Commands
+## Primary commands
 
-Run the current unit/regression tests:
-
-```bash
-python -m pytest -q
-```
-
-Run the canonical linear benchmark:
-
-```bash
-python scripts/run_canonical_benchmark.py
-```
-
-Run the nonlinear hydraulic refinement benchmark:
-
-```bash
-python scripts/run_nonlinear_refinement_benchmark.py
-```
-
-Run Optuna tuning with held-out testing:
-
-```bash
-python scripts/run_optuna_tuning.py
-```
-
-Run the stacked reranker benchmark:
-
-```bash
-python scripts/run_stacked_reranker_benchmark.py
-```
-
-Run the focused inverse diagnostics and research-analysis suite:
-
-```bash
-python scripts/run_research_analysis_suite.py \
-  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
-  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
-  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis
-```
-
-Print the baseline reproduction command map:
+Print the dependency-ordered baseline command map without writing outputs:
 
 ```bash
 python scripts/reproduce_current_baseline.py
 ```
 
-## Current Research Tracks
+Run the canonical linear and nonlinear benchmarks:
 
-The linear inverse-model track evaluates OLS instability, NNLS, positive Ridge,
-Elastic Net, topology-vs-error relationships, ambiguity metrics, sensor
-placement, graph/top-k/within-hop metrics, regional/effective-network
-refinement, robustness, and final-report scorecards.
+```bash
+python scripts/run_canonical_benchmark.py
+python scripts/run_nonlinear_refinement_benchmark.py
+```
 
-The nonlinear and ML track adds a canonical benchmark, nonlinear hydraulic
-shortlist refinement, Optuna tuning, unknown leak-count selection, PCA signature
-analysis, within-cluster search, maintenance-priority outputs, and a stacked
-reranker trained from linear and nonlinear candidate features.
+Run the current tuning and stacked-reranker studies:
 
-Important current findings:
+```bash
+python scripts/run_optuna_tuning.py
+python scripts/run_stacked_reranker_benchmark.py
+```
 
-- OLS can achieve near-zero residuals while localising poorly because the
-  inverse problem is underdetermined and sensitivity signatures are correlated.
-- Distance to the nearest sensor is a strong predictor of localisation error.
-- Regional/effective-network modelling can reduce the search space and improve
-  difficult cases, but success is configuration-dependent.
-- Residual norm is not a sufficient headline metric; graph error, top-k hit
-  rates, exact support recovery, and within-hop metrics are more meaningful.
-- Nonlinear hydraulic refinement improved exact leak-set recovery from 39.7% to
-  66.1% in the held-out benchmark.
-- Unknown leak-count selection reached 35.0% exact support recovery and 65.0%
-  count accuracy.
-- The stacked reranker improved exact support recovery from 30.0% to 50.0% on a
-  30-case test.
+These commands write to existing default result locations. For a fresh research
+run, use the output options documented in `docs/REPRODUCTION.md` and choose a new
+named directory rather than overwriting retained evidence.
 
-## Repository Structure
+Additional maintained commands include:
+
+```bash
+# Map-backed network generation
+python scripts/generate_realistic_map_network.py --help
+
+# Cross-network inverse diagnostics
+python scripts/run_inverse_diagnostics.py --help
+
+# Focused ambiguity, regularisation, and topology analysis
+python scripts/run_research_analysis_suite.py --help
+
+# Frozen Phase 2-4 runners
+python scripts/run_phase2_numerical_stability.py --help
+python scripts/run_phase3_cross_seed_validation.py --help
+python scripts/run_phase4_graph_structured_inverse.py --help
+```
+
+The exact safe command order, output-directory rules, expected nonzero phase
+gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
+
+## Current evidence in brief
+
+- Phase 0 showed that calibration-selected graph-primary settings did not
+  consistently beat residual-minimum selection on untouched test scenarios.
+- Phase 1 found close agreement with EPANET 2.2 under matched simplified
+  assumptions, while external sensitivities improved but did not solve
+  structural localisation ambiguity.
+- Phase 2 found 18 zero-start failures in the frozen large-network family;
+  flow-derived initial heads recovered all 18 without losing a prior success.
+- Phase 3 could not support full n45-n150 generalisation because every n100 and
+  n150 sensitivity generation failed. Claims are restricted to successful
+  n45-n75 families.
+- Phase 4 found a conditional one-leak benefit for Graph Positive Ridge, but no
+  universal two-leak improvement and evidence of oversmoothing.
+- The parallel nonlinear/ML track contains promising synthetic case studies,
+  but it remains separate from the frozen Phase 0-4 linear evidence chain.
+
+Exact values, intervals, denominators, and caveats are recorded in
+`docs/PROJECT_GUIDE.md` and the phase closeouts.
+
+## Repository map
 
 | Path | Purpose |
 | --- | --- |
-| `data/current/` | Active generated datasets and scenario folders |
-| `forward-model-refined/` | Graph, hydraulic, sensitivity, and measurement utilities |
-| `inverse-model/` | Inverse solvers, metrics, refinement, and experiment code |
-| `scripts/` | Main orchestration scripts |
-| `scripts/diagnostics/` | Standalone diagnostic analysis entry points |
-| `scripts/benchmarks/` | Benchmark and scenario-grid runners |
-| `scripts/visual_reports/` | Figure/report bundle generators |
-| `scripts/research_pipeline/` | Shared benchmark, nonlinear, reranker, and reporting modules |
-| `tests/` | Unit and regression tests |
-| `docs/` | Active method, status, result, limitation, schema, and runbook docs |
-| `docs/archive/` | Historical notes, audits, and long-form reports kept for provenance |
-| `results/current/` | Current benchmark outputs, visual summaries, manifests, and readouts |
+| `forward-model-refined/` | Network, hydraulic, sensitivity, and measurement code |
+| `inverse-model/` | Inverse solvers, metrics, refinement, experiments, and notebooks |
+| `scripts/` | Maintained entry points plus shared script support such as `network_generator.py` and `project_paths.py` |
+| `tests/` | Unit, integration, schema, and scientific regression tests |
+| `data/current/` | Active canonical datasets and sensor-density grid |
+| `results/current/` | Current benchmark and analysis outputs |
+| `results/next_phase/` | Frozen Phase 0-4 protocols, evidence, and reproduction records |
+| `data/archive/`, `results/archive/` | Historical evidence not used for new claims |
+
+The repository root intentionally contains no Python source files. Only files
+that conventionally or contractually belong at the root remain: this README,
+the small agent-discovery file `AGENTS.md`, Git attributes/ignore rules,
+`pyproject.toml`, and dependency files whose exact paths are used by CI, frozen
+protocols, hashes, or retained result manifests. Detailed maintenance
+instructions live in `docs/REPOSITORY_MAINTENANCE.md`.
+
+Retired working files are kept only in ignored `archive/` folders beside
+their former locations. They remain available in this local checkout but are
+not part of future commits; frozen research evidence already tracked in older
+archive trees is retained for provenance.
+
+The root dependency files are intentionally not moved. CI and frozen research
+records refer to their exact paths, and several phase packages record their
+hashes. Likewise, detailed phase protocols and closeouts remain directly under
+`docs/` because runners and evidence packages depend on those paths.
+
+## Data and evidence policy
+
+- `data/current/` and `results/current/` are the active working references.
+- `results/next_phase/` contains frozen Phase 0-4 packages, including failed
+  attempts and reproduction records.
+- `previous_generated/` and tracked archive trees are historical evidence, not
+  substitutes for current inputs.
+- New experiments should write to a new named output directory. Do not
+  overwrite current datasets, current results, or a frozen phase package.
+- Keep calibration, untouched test, diagnostic/oracle, and deployment-like
+  roles explicit. Failed hydraulic cases stay in the denominator.
+
+## Verification and development environment
+
+The maintained interpreter is CPython 3.12. `pyproject.toml` defines pytest,
+Ruff, Pyright, and packaging/tool settings. The full maintained test command is:
+
+```bash
+python -m pytest
+```
+
+CI additionally compiles the maintained source trees and runs a focused clean
+Ruff/Pyright regression surface. `python -m ruff check .` is the broader
+repository check; legacy style debt outside the focused surface is tracked as
+a separate cleanup decision and must not be confused with scientific test
+failure.
 
 ## Documentation
 
-Start with:
+- `docs/PROJECT_GUIDE.md` — aim, method, evidence-backed conclusions,
+  limitations, and next research decisions.
+- `docs/REPRODUCTION.md` — environments, canonical inputs, safe commands, and
+  artifact locations.
+- `docs/RESEARCH_LOG.md` — dated decisions, completed phases, and failed
+  approaches.
+- `docs/COMPLETE_DOCUMENTATION.md` — intentionally comprehensive long-form
+  reference retained alongside the concise guides.
+- `docs/REPOSITORY_MAINTENANCE.md` — detailed cleanup, Git safety, evidence,
+  verification, and future-agent instructions loaded through root `AGENTS.md`.
 
-- `docs/README.md`
-- `docs/CURRENT_STATUS.md`
-- `docs/METHOD.md`
-- `docs/EXPERIMENT_DESIGN.md`
-- `docs/RESULTS_SUMMARY.md`
-- `docs/LIMITATIONS.md`
-- `docs/RUNBOOK.md`
+Detailed preregistration protocols and phase closeouts remain in `docs/`; result
+reports stay beside their corresponding evidence packages.
 
-Archived long-form reports remain in `docs/archive/`.
+## Main limitations
+
+- All pressure measurements, demands, sensors, and leak labels are synthetic or
+  hypothetical.
+- Public GIS geometry provides context but is not an operationally calibrated
+  water model.
+- The hydraulic model omits pumps, valves, tanks, transients, pressure-dependent
+  demand/leaks, controls, and multiple fixed-head sources.
+- Sensitivity matrices are local linear approximations and may not transfer to
+  larger leaks or changed operating states.
+- Sensor scarcity and correlated sensitivity columns create unavoidable
+  ambiguity; exact-node accuracy should not be treated as the sole result.
+- Field pressure and confirmed-leak data are required before operational claims
+  are defensible.

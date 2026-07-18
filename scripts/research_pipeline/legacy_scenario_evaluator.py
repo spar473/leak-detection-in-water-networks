@@ -26,14 +26,14 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(gettempdir()) / "p4p-matplotlib-c
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import matplotlib
+import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt
-import networkx as nx
-import numpy as np
-import pandas as pd
+import matplotlib.pyplot as plt  # noqa: E402
+import networkx as nx  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
 from project_paths import add_project_paths  # noqa: E402
 
@@ -110,10 +110,6 @@ def metric_context_from_network(network_path: Path, candidate_node_ids: list[int
         "geographic_coordinates": lonlat if has_lonlat else None,
         "node_ids": candidate_node_ids,
     }
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return float("nan")
 
 
 def refined_prediction_name(model: str, k: int, leak_count: int) -> str:
@@ -1535,7 +1531,18 @@ def run_case(
         plot_context,
         max_k=max(8, leak_count),
     )
-    plot_regularization_fit(A, y_train, y_test, y_test_clean, x_test, sensor_nodes, out_dir, args, plot_context, metric_context=metric_context)
+    plot_regularization_fit(
+        A,
+        y_train,
+        y_test,
+        y_test_clean,
+        x_test,
+        sensor_nodes,
+        out_dir,
+        args,
+        plot_context,
+        metric_context=metric_context,
+    )
 
     if refined_metrics:
         plot_refinement_comparison(

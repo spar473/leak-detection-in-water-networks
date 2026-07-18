@@ -1,12 +1,6 @@
-import sys
 import unittest
-from pathlib import Path
 
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
 from research_pipeline.pca_signature_analysis import (  # pyright: ignore[reportMissingImports]  # noqa: E402
     build_equal_rate_configurations,
     pairwise_ambiguity_table,

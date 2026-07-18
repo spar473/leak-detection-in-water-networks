@@ -1,13 +1,8 @@
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 import pandas as pd
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
 from run_full_experiment import save_summary  # noqa: E402
 
 

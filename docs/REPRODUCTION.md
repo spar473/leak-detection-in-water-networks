@@ -1,0 +1,362 @@
+# Reproduction Guide
+
+This guide defines the supported environment, canonical inputs, safe command
+order, and exact entry points for retained P4P evidence. Commands that write
+outputs should use a new named directory unless a task explicitly authorises
+refreshing a current or frozen package.
+
+## Supported environments
+
+The maintained interpreter series is CPython 3.12. The full test/development
+environment uses the external-validation numerical lock so the Phase 1 NNLS
+integration test runs under its declared NumPy/SciPy authority:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements-external-validation.lock.txt
+python -m pip install -r requirements-dev.txt
+```
+
+Create a separate environment for benchmark reproduction:
+
+```bash
+python -m venv <benchmark-environment>
+<benchmark-python> -m pip install -r requirements-lock.txt
+```
+
+Do not upgrade that benchmark environment with the external-validation lock.
+The project has retained evidence that parameter selections can change across
+these dependency sets.
+
+Dependency files have distinct roles:
+
+| File | Role |
+| --- | --- |
+| `requirements.txt` | Supported runtime minimum versions |
+| `requirements-lock.txt` | Current CPython 3.12 benchmark-reproduction lock; keep isolated from the full-test environment |
+| `requirements-dev.txt` | Pytest, Ruff, and Pyright on top of runtime dependencies |
+| `requirements-external-validation.lock.txt` | WNTR/EPANET authority and numerical base for the full test/development environment |
+| `requirements.lock.txt` | Historical broad environment snapshot cited by older baseline artifacts; do not refresh in place |
+
+These dependency files intentionally remain at repository root. CI, protocol
+snapshots, source hashes, and retained manifests refer to the exact root paths;
+moving them into another folder would change the reproduction contract.
+
+The original grouped Phase 0 result package was generated under Python 3.11.
+Its independent Python 3.12 audit passes tests but does not reproduce every
+parameter-selection result. Keep both packages and their environment labels.
+
+## Verification
+
+Run the complete maintained checks from the repository root:
+
+```bash
+python -m pytest
+python -m ruff check .
+git diff --check
+```
+
+The test configuration is declared in `pyproject.toml`; `pytest` is the primary
+test runner because the suite includes both unittest classes and pytest-style
+functions. CI uses CPython 3.12 with the full-test environment for pytest,
+compilation, and its focused Ruff/Pyright regression surface. Run the broader
+Ruff command locally before a cleanup commit as required by root `AGENTS.md`
+and its authoritative `docs/REPOSITORY_MAINTENANCE.md` guide.
+
+## Canonical inputs
+
+The active fixed-network datasets are:
+
+- `data/current/titahi_bay_gloaming_hill_n45_sensors8/`;
+- `data/current/titahi_bay_gloaming_hill_n45_sensors12/`;
+- `data/current/titahi_bay_gloaming_hill_n60_sensors12/`.
+
+The active cross-network grid is:
+
+- `data/current/sensor_density_full_scenario_grid_v1/`.
+
+The canonical network is the 45-node, 12-sensor Titahi Bay / Gloaming Hill
+folder. Its normal scenario input is `scenario_2leaks/`. Dataset cards and
+metadata inside each folder define the generated assumptions.
+
+Do not use `data/previous_generated/` or `data/archive/` as a silent replacement
+for a current dataset. Do not overwrite a historical sensitivity matrix when a
+fresh computation differs; write a versioned artifact and retain both hashes.
+
+## Safe workflow order
+
+1. Select or generate the network into a new directory.
+2. Generate scenarios and record the seed, sensor policy, leak policy, and
+   measurement mode.
+3. Compute or validate the sensitivity matrix and its metadata hash.
+4. Freeze training/calibration/test roles before selection.
+5. Run inverse experiments and retain failures in the denominator.
+6. Generate diagnostic and presentation outputs beside the result package.
+7. Update `PROJECT_GUIDE.md`, `RESEARCH_LOG.md`, and the comprehensive reference
+   only after checking the machine-readable artifacts.
+
+## Baseline command map
+
+Print the dependency-ordered current workflow without running write-prone jobs:
+
+```bash
+python scripts/reproduce_current_baseline.py
+```
+
+The script is dry-run by default. It refuses to write under `data/current/` or
+`results/current/` unless one step and `--allow-current-overwrite` are supplied
+explicitly.
+
+## Script locations and historical migrations
+
+All active Python files now live in a named source or script directory. The
+shared synthetic topology generator and path helper moved without changing
+their import names:
+
+| Previous path | Current path | Status |
+| --- | --- | --- |
+| `network_generator.py` | `scripts/network_generator.py` | Maintained support module and optional CLI |
+| `project_paths.py` | `scripts/project_paths.py` | Maintained repository-path helper |
+
+The former root commands `generate_core_dataset.py`,
+`compare_lasso_ridge_classification.py`, and `run_sensor_count_sweep.py` belong
+to the superseded April controlled-nodal workflow. They are preserved only in
+the ignored local `archive/` directory and are not supported reproduction entry
+points. Use the current map generator, scenario generator, canonical benchmark,
+research analysis suite, and sensor-density benchmark documented below. Frozen
+artifacts may still name the historical paths; those strings are provenance and
+must not be rewritten in place.
+
+The optional synthetic topology CLI is now:
+
+```bash
+python scripts/network_generator.py --type random --nodes 15 --sources 2 --demand-nodes 10 --edges 24 --seed 42
+```
+
+## Generate a fresh map-backed dataset
+
+Use a new output directory for any changed assumptions:
+
+```bash
+python scripts/generate_realistic_map_network.py \
+  --target-nodes 45 \
+  --sensor-count 12 \
+  --seed 20260606 \
+  --population 270 \
+  --output-dir <new-data-output> \
+  --make-html
+```
+
+Generate a two-leak residual scenario:
+
+```bash
+python data/real_life_like/generate_scenario_from_real.py \
+  --real-folder <new-data-output> \
+  --out-dir <new-data-output>/scenario_2leaks \
+  --train-samples 150 \
+  --test-samples 25 \
+  --leak-count 2 \
+  --noise-scale 0.001 \
+  --sensor-placement network \
+  --leak-source candidates \
+  --exclude-source \
+  --measurement-type residual \
+  --epsilon 1e-5 \
+  --seed 20260606
+```
+
+## Current benchmark commands
+
+Canonical linear benchmark:
+
+```bash
+python scripts/run_canonical_benchmark.py
+```
+
+Nonlinear hydraulic refinement benchmark:
+
+```bash
+python scripts/run_nonlinear_refinement_benchmark.py
+```
+
+Optuna tuning and unknown-count evaluation:
+
+```bash
+python scripts/run_optuna_tuning.py
+```
+
+Stacked reranker:
+
+```bash
+python scripts/run_stacked_reranker_benchmark.py
+```
+
+Focused research analysis on the canonical scenario:
+
+```bash
+python scripts/run_research_analysis_suite.py \
+  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json \
+  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks \
+  --output-dir <new-research-analysis-output> \
+  --seed 42
+```
+
+Inverse diagnostics across the three fixed networks:
+
+```bash
+python scripts/run_inverse_diagnostics.py \
+  --data-root data/current \
+  --results-root <new-results-root> \
+  --datasets titahi_bay_gloaming_hill_n45_sensors8,titahi_bay_gloaming_hill_n45_sensors12,titahi_bay_gloaming_hill_n60_sensors12 \
+  --seed 42 \
+  --make-plots
+```
+
+Sensor-density grid:
+
+```bash
+python scripts/benchmarks/run_sensor_density_full_scenario_grid.py \
+  --version <new-grid-version> \
+  --seed 20260606
+```
+
+## Grouped Phase 0 evaluation
+
+Build the frozen grouped calibration/test evaluation into a new package:
+
+```bash
+python scripts/build_evaluation_protocol.py \
+  --output-dir <new-evaluation-output>
+```
+
+Audit an independent Python 3.12 package without modifying either input:
+
+```bash
+python scripts/audit_phase0_py312_reproduction.py \
+  --original-dir results/next_phase/evaluation_protocol_20260711 \
+  --reproduced-dir <independent-python312-output> \
+  --output-dir <new-audit-output>
+```
+
+The rules, hashes, split contract, and expected inventory are in
+`EVALUATION_PROTOCOL.md` and `EVALUATION_BASELINE_FREEZE.md`.
+
+## Phase 1 external hydraulic validation
+
+Create an isolated environment using
+`requirements-external-validation.lock.txt`. Run each gate in order:
+
+```bash
+python scripts/validate_external_hydraulics.py \
+  --stage micro \
+  --output-dir <new-phase1-baseline-output>
+python scripts/validate_external_hydraulics.py \
+  --stage canonical \
+  --output-dir <new-phase1-baseline-output>
+python scripts/validate_external_leak_sensitivity.py \
+  --stage representative \
+  --output-dir <new-phase1-sensitivity-output>
+python scripts/validate_external_leak_sensitivity.py \
+  --stage full \
+  --output-dir <new-phase1-sensitivity-output>
+python scripts/validate_external_inverse_localisation.py \
+  --output-dir <new-phase1-inverse-output>
+python scripts/build_phase1_ambiguity_supplement.py \
+  --output-dir <new-phase1-ambiguity-output>
+```
+
+The Phase 1D full command is expected to exit nonzero at the retained legacy
+cache check while its external-physics checks pass. Do not weaken the threshold
+or overwrite the historical cache. See
+`EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md` and `PHASE1_CLOSEOUT.md`.
+
+## Phase 2 numerical stability
+
+Use the isolated external-validation environment plus the project-locked
+`requests==2.32.3`. Run into a fresh directory:
+
+```bash
+python scripts/run_phase2_numerical_stability.py --stage all --output-dir <new-phase2-output>
+python scripts/run_phase2_numerical_stability.py --stage interventions --output-dir <new-phase2-output>
+python scripts/run_phase2_numerical_stability.py --stage epanet --output-dir <new-phase2-output>
+python scripts/run_phase2_numerical_stability.py --stage epanet-full --output-dir <new-phase2-output>
+python scripts/run_phase2_numerical_stability.py --stage finalize --output-dir <new-phase2-output>
+```
+
+Audit against the retained authority:
+
+```bash
+python scripts/audit_phase2_reproduction.py \
+  --authority results/next_phase/hydraulic_numerical_stability_v1 \
+  --reproduction <new-phase2-output> \
+  --output <new-phase2-audit-json>
+```
+
+Preserve zero-start rows as the historical comparator. The exact intervention
+contract is in `HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md` and
+`PHASE2_CLOSEOUT.md`.
+
+## Phase 3 cross-seed generalisation
+
+The stages are separate so selections are written and hashed before test data
+are read:
+
+```bash
+python scripts/run_phase3_cross_seed_validation.py --stage generate --output-dir <new-phase3-output>
+python scripts/run_phase3_cross_seed_validation.py --stage audit-failures --output-dir <new-phase3-output>
+python scripts/run_phase3_cross_seed_validation.py --stage calibrate --output-dir <new-phase3-output>
+python scripts/run_phase3_cross_seed_validation.py --stage test --output-dir <new-phase3-output>
+python scripts/run_phase3_cross_seed_validation.py --stage candidate-calibrate --output-dir <new-phase3-output>
+python scripts/run_phase3_cross_seed_validation.py --stage candidate-test --output-dir <new-phase3-output>
+python scripts/run_phase3_cross_seed_validation.py --stage ambiguity --output-dir <new-phase3-output>
+python scripts/run_phase3_cross_seed_validation.py --stage synthesize --output-dir <new-phase3-output>
+python scripts/build_phase3_publication_figures.py --evidence-dir <new-phase3-output> --output-dir <new-phase3-output>/figures
+```
+
+Do not substitute failed n100/n150 families, change the epsilon/tolerance, or
+relax the generation gate. See `CROSS_SEED_GENERALISATION_PROTOCOL.md` and
+`PHASE3_CLOSEOUT.md`.
+
+## Phase 4 graph-structured inverse method
+
+Phase 4 reads the frozen successful Phase 3 subset. Run the stages in order so
+each calibration selection is persisted before its corresponding test:
+
+```bash
+python scripts/run_phase4_graph_structured_inverse.py --stage prepare --output-dir <new-phase4-output>
+python scripts/run_phase4_graph_structured_inverse.py --stage calibrate --output-dir <new-phase4-output>
+python scripts/run_phase4_graph_structured_inverse.py --stage test --output-dir <new-phase4-output>
+python scripts/run_phase4_graph_structured_inverse.py --stage one-leak-calibrate --output-dir <new-phase4-output>
+python scripts/run_phase4_graph_structured_inverse.py --stage one-leak-test --output-dir <new-phase4-output>
+python scripts/build_phase4_evidence.py --evidence-dir <new-phase4-output>
+```
+
+Do not rerun or substitute missing Phase 3 hydraulic families. The exact
+contract is frozen in `GRAPH_STRUCTURED_INVERSE_PROTOCOL.md`; the retained
+result and reproduction status are in
+`PHASE4_CLOSEOUT.md` and
+`results/next_phase/graph_structured_inverse_v1/`.
+
+## Artifact and schema rules
+
+- Every new result package should record dataset, model, measurement mode,
+  evidence class, seed, role, selection method, and source pointers where they
+  apply.
+- Keep oracle/diagnostic rows visibly non-deployable.
+- Persist failed cases and convergence denominators.
+- Record network, sensitivity, protocol, and selection hashes when a phase
+  contract requires them.
+- Keep result reports and figure guides beside the corresponding machine-
+  readable artifacts.
+- Use `RESULT_SCHEMAS.md` for detailed CSV/JSON field expectations.
+
+## Common mistakes
+
+- Comparing clean rows with scenario-noisy rows.
+- Selecting a parameter using test leak labels.
+- Reporting residual norm as localisation success.
+- Treating diagnostic/oracle placement as deployable evidence.
+- Omitting failed hydraulic cases from denominators.
+- Including source node `0` in generated sensors or leak candidates.
+- Overwriting `data/current/`, `results/current/`, or a frozen phase package.
+- Treating synthetic bootstrap intervals as field confidence intervals.

@@ -1,5 +1,0 @@
-# Phase 1 external hydraulic validation environment.
-# Use with CPython 3.12; WNTR 1.5.0 requires NumPy >=2.2.6 and therefore this
-# environment is intentionally separate from the Phase 0 research lock.
-wntr==1.5.0
-pytest==8.0.2

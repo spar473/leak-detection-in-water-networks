@@ -1,13 +1,7 @@
-import sys
 import unittest
-from pathlib import Path
 
 import networkx as nx
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "inverse-model"))
-
 from metrics import LeakLocalizationMetrics  # noqa: E402
 
 

@@ -1,12 +1,6 @@
-import sys
 import unittest
-from pathlib import Path
 
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "inverse-model"))
-
 from metrics.ambiguity import (  # noqa: E402
     ambiguity_families,
     ambiguity_hit,

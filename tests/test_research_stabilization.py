@@ -1,36 +1,29 @@
 import importlib.util
-import os
 import sys
 import unittest
 import warnings
 from pathlib import Path
 from types import SimpleNamespace
 
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
-os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
-
 import networkx as nx
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(ROOT / "inverse-model"))
-
-from diagnostics.analyze_regional_refinement_v2 import _node56_family, _summarise  # noqa: E402
 from benchmarks.create_expanded_sensor_density_visuals import parse_dataset_label, scorecard_rows  # noqa: E402
-from benchmarks.run_sensor_density_full_scenario_grid import iter_cases as iter_full_grid_cases  # noqa: E402
-from research_pipeline import research_analysis  # noqa: E402
 from benchmarks.run_expanded_sensor_density_benchmark import BenchmarkCase, validate_reused_baseline_stages  # noqa: E402
+from benchmarks.run_sensor_density_full_scenario_grid import iter_cases as iter_full_grid_cases  # noqa: E402
+from diagnostics.analyze_regional_refinement_v2 import _node56_family, _summarise  # noqa: E402
+from research_pipeline import research_analysis  # noqa: E402
 from research_pipeline.sensor_placement import (  # noqa: E402
     FIXED_SOURCE_REFERENCE_NODE,
-    choose_ambiguity_reduction,
     choose_ambiguity_family_cover,
+    choose_ambiguity_reduction,
     choose_greedy,
     choose_spread,
     node56_family_from_text,
-    placement_evidence_class,
     parse_sensor_counts_for_sweep,
+    placement_evidence_class,
     sensor_placement_candidates,
 )
 

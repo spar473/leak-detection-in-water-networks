@@ -1,18 +1,8 @@
-import os
-import sys
 import unittest
-from pathlib import Path
-
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
-os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
 
 import networkx as nx
 import numpy as np
 import pandas as pd
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
 from research_pipeline.fair_sensor_placement import normalize_sensor_placement_rows, rank_sensor_placements  # noqa: E402
 from research_pipeline.sensor_placement import (  # noqa: E402
     FIXED_SOURCE_REFERENCE_NODE,

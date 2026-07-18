@@ -1,0 +1,284 @@
+# Project Guide
+
+**Project:** P4P Water Leak Localisation
+
+**Current maturity:** reproducible research prototype; not field validated or
+operational
+
+**Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
+
+**Evidence current through:** Phase 4, 2026-07-13
+
+**Repository structure current through:** 2026-07-18 cleanup
+
+## Aim and claim boundary
+
+The project asks whether pressure/head residuals from a limited sensor set can
+localise synthetic leaks in a water distribution network. It builds a
+map-backed network, solves a simplified steady-state hydraulic model, constructs
+a finite-difference sensitivity matrix, and evaluates inverse methods using
+localisation-aware metrics.
+
+The evidence supports conclusions about controlled synthetic inverse-problem
+behaviour. It does not establish field accuracy, calibrated leak probability,
+absolute-pressure validity, SCADA readiness, or operational deployment.
+
+## Method in one page
+
+The maintained modelling chain is:
+
+```text
+network JSON and GIS-derived tables
+-> WaterNetwork graph
+-> HydraulicSolver baseline and perturbed solves
+-> finite-difference sensitivity matrix A
+-> synthetic leak vector x and sensor residual y
+-> inverse solver or hydraulic reranker
+-> graph, geographic, Top-k, support, fit, and uncertainty metrics
+```
+
+The linear inverse problem is
+
+```text
+y = A @ x + noise
+```
+
+where `x` is sparse and non-negative, `A` maps candidate-node withdrawals to
+sensor responses, and `y` is a clean or perturbed sensor residual. The number of
+sensors is usually smaller than the number of candidate nodes, and many columns
+of `A` are highly correlated. Existence, uniqueness, and stability are therefore
+all limited.
+
+### Hydraulic model
+
+- The model is demand-driven and steady-state.
+- Pipe loss uses a Hazen-Williams relationship.
+- Node `0` is the fixed source/reference and demand-compensation node.
+- Pumps, valves, tanks, pressure-dependent demands/leaks, multiple fixed-head
+  sources, transients, and operational controls are absent.
+- The sensitivity matrix is a local Jacobian around one baseline state; it is
+  not automatically valid for large leaks or changed operating conditions.
+
+The implementation authority is the code under
+`forward-model-refined/core/`. Exact equations, signs, and tolerances should be
+reported from the implementation and the frozen phase protocols, not inferred
+from older prose.
+
+### Inverse methods
+
+The repository includes OLS/pseudoinverse, Ridge, LASSO, Elastic Net, NNLS,
+TSVD, Positive Ridge, Positive Elastic Net, regional/effective-network
+refinement, nonlinear hydraulic shortlist refinement, and Graph Positive Ridge.
+
+OLS is a diagnostic baseline: an underdetermined system can have a nearly zero
+sensor residual and still localise poorly. Non-negativity is physically
+important because a leak is represented as additional withdrawal; true
+constrained methods are distinct from clipping an unconstrained solution after
+fitting.
+
+### Metric hierarchy
+
+Use localisation and burden metrics as the primary evidence:
+
+- mean and median graph distance;
+- within-one/two/three-hop success;
+- Top-3 and Top-5 support coverage;
+- exact support recovery with leak-count correctness;
+- geographic error where coordinate quality permits it;
+- inspection burden and ambiguity-family coverage.
+
+Residual norm, rank, condition number, effective rank, sparsity, and runtime are
+supporting diagnostics. Residual norm is never a sufficient localisation claim.
+
+## Canonical data and evidence
+
+| Role | Location | Use |
+| --- | --- | --- |
+| Fixed-network baselines | `data/current/titahi_bay_gloaming_hill_n45_sensors8/`, `n45_sensors12/`, `n60_sensors12/` | Controlled solver and diagnostic comparisons |
+| Sensor-density grid | `data/current/sensor_density_full_scenario_grid_v1/` | Cross-network and sensor-density stress testing |
+| Current summaries | `results/current/` | Active benchmark tables, figures, and final-report scorecards |
+| Grouped Phase 0 evaluation | `results/next_phase/evaluation_protocol_20260711/` | Frozen calibration/test selection claims |
+| External validation | `results/next_phase/external_hydraulic_validation_v1*/` | EPANET equation, sensitivity, and external-truth checks |
+| Numerical stability | `results/next_phase/hydraulic_numerical_stability_v1/` | Controlled convergence and intervention evidence |
+| Cross-seed Phase 3 | `results/next_phase/cross_seed_generalisation_v1/` | Transfer across generated seed families |
+| Graph method Phase 4 | `results/next_phase/graph_structured_inverse_v1/` | Formal graph-regularised comparison |
+
+`data/previous_generated/`, `results/previous_generated/`, and the archive trees
+are historical evidence. They must not silently replace current inputs or be
+used for new headline claims.
+
+## Repository organisation
+
+The active repository root has no Python source files. Maintained executable
+and support code is under `scripts/`, hydraulic implementation is under
+`forward-model-refined/`, inverse implementation is under `inverse-model/`, and
+tests are under `tests/`. Root-level Git, project, README, agent, and dependency
+files stay at root because tools and frozen evidence address them there.
+
+Root `AGENTS.md` is intentionally a small discovery shim because coding agents
+look for that filename at repository boundaries. The complete instruction set
+is maintained in `REPOSITORY_MAINTENANCE.md`; moving the discovery file entirely
+under `docs/` would make automatic future prompting unreliable.
+
+The April controlled-nodal entry points and superseded diagnostics are retained
+only in ignored local `archive/` folders. Their concepts, commands, outputs, and
+replacement paths are recorded in `COMPLETE_DOCUMENTATION.md` and
+`RESEARCH_LOG.md`. Existing tracked archive trees that contain unique research
+evidence remain versioned; the local-only rule applies to files retired by this
+cleanup.
+
+## Evidence rules
+
+- Keep training, calibration, untouched test, and oracle-diagnostic roles
+  explicit.
+- Keep all views of one underlying scenario in the same grouped split.
+- Select parameters and candidate policies on calibration data only.
+- If a calibration coverage target is infeasible, record it as infeasible; do
+  not select the nearest test-performing rule.
+- Compare placements only within the same dataset and measurement mode.
+- Keep `current_reference`, `deployable_generated`,
+  `diagnostic_ambiguity_targeted`, and `diagnostic_oracle` separate.
+- Exclude node `0` from generated sensors and leak candidates unless a named
+  diagnostic explicitly studies it.
+- Retain failed hydraulic and solver attempts in their denominators.
+
+The exact grouped contract is frozen in `EVALUATION_PROTOCOL.md`. Important
+machine-readable schemas remain in `RESULT_SCHEMAS.md`.
+
+## Current evidence-backed conclusions
+
+### Grouped parameter and candidate selection
+
+The 16-case linear grid uses 13 calibration and 12 untouched test scenarios per
+dataset. Calibration graph-primary selection did not consistently outperform
+residual-minimum on test: 30 comparisons were better, 34 tied, and 32 were
+worse. Scenario-noisy candidate rules often lost their calibration coverage on
+test and commonly required roughly 58-64 inspected candidates among feasible
+groups.
+
+The exact Phase 0 baseline passed 144 tests under CPython 3.12.13, but 179 of
+864 selected-parameter rows changed relative to the original Python 3.11
+package. The original package remains the frozen authority; the Python 3.12
+package is an environment-sensitivity audit.
+
+### External hydraulic validation (Phase 1)
+
+Under matched demand-driven, zero-elevation, Hazen-Williams assumptions, the
+micro-network and canonical 45-node network agree closely with EPANET 2.2 via
+WNTR 1.5.0. Canonical transformed-head normalised MAE is 0.146%, flow
+normalised L1 error is 0.0045%, and all 61 active pipe directions agree.
+
+The fresh 12-by-44 sensitivity matrices have 0.201% relative Frobenius error
+and minimum column cosine similarity 0.999999998. The historical saved matrix
+misses the strict reproduction threshold by `1.36e-7` versus `1e-8`, so it was
+preserved and a separate versioned current-solver matrix was used.
+
+With EPANET-generated noiseless single-leak observations, all-node NNLS Top-1
+is 43.2% using the local matrix and 68.2% using the EPANET matrix. Exact
+external sensitivities therefore reduce model-form error but do not remove
+structural ambiguity.
+
+### Hydraulic numerical stability (Phase 2)
+
+In the frozen 77-case, seven-size family, zero-start convergence is 100%
+through n75, first degrades at n90, and falls to 1/11 at n150. All 18 failures
+are finite optimizer stagnations on connected, source-reachable, balanced
+graphs. EPANET converges on all 77 cases.
+
+Flow-derived initial heads recover all 18 failures without losing a prior
+success. Explicit MINPACK scaling recovers only four failures and loses eight
+successes; zero-start trust-region least squares converges on none of the 77
+cases and is much slower. Flow-derived initialization remains a tested
+intervention rather than a silent replacement for historical zero-start rows.
+
+### Cross-seed generalisation (Phase 3)
+
+The frozen generator completed 12 of 25 planned networks and 40 of 80 sensor
+configurations. Every n100/n150 sensitivity generation failed, so full-family
+inverse generalisation is a no-go. On successful n45-n75 cases, the pooled
+residual-minimum minus graph-primary distance contrast is `-0.047` hops with a
+seed-clustered 95% interval `[-0.241, 0.167]`. The deployable test-to-oracle gap
+is positive in every seed.
+
+These results apply only to the successful generated n45-n75 family. Failed
+large networks remain in the denominator and may not be substituted.
+
+### Graph-structured inverse method (Phase 4)
+
+Graph Positive Ridge improves all-node one-leak mean graph distance by 0.269
+hops under clean data and 0.123 hops under scenario noise; both seed-clustered
+intervals exclude zero. All primary two-leak intervals cross zero, and the
+candidate-clean mean is 0.115 hops worse. Across 5,760 paired cases there are
+469 wins, 4,925 ties, 366 losses, and 183 oversmoothing-pattern cases.
+
+The supported conclusion is conditional: graph regularisation can help the
+derived one-leak all-node problem, but it is not a universal improvement and
+does not establish performance on failed n100/n150 families.
+
+### Canonical nonlinear and ML track
+
+The historical same-model nonlinear benchmark improved exact leak-set recovery
+from 39.7% for Ridge to 66.1% after nonlinear refinement. A hardened
+150-case benchmark with model mismatch found a small, inconclusive exact-set
+change but a credible 0.21-hop spatial-error improvement at about 4.5 times the
+runtime.
+
+Unknown-count tuning reached 35.0% exact support and 65.0% count accuracy on 60
+held-out cases, with a graph-error trade-off. A preliminary stacked reranker
+improved exact support from 30.0% to 50.0% on 30 held-out cases but still
+under-detected second leaks. These results are separate from the frozen Phase
+0-4 linear track and remain synthetic.
+
+## Limitations that must accompany results
+
+- All measurements, leaks, demands, and sensors are synthetic or hypothetical.
+- Public GIS geometry is contextual, not an operationally calibrated model.
+- The hydraulic model omits important physical and control components.
+- The inverse problem is underdetermined and sensitivity columns are highly
+  correlated.
+- The local sensitivity approximation has incomplete accepted comparisons on
+  larger networks.
+- Phase 2 uses one controlled generated family; size and topology are
+  confounded.
+- Phase 3 inverse claims exclude failed n100/n150 networks.
+- Bootstrap intervals quantify synthetic experiment variation, not field
+  confidence or Bayesian posterior uncertainty.
+- Candidate-constrained results assume an asset-informed shortlist is already
+  available.
+- The source layout is not yet a conventional import package and several
+  maintained scripts still use a shared path helper for the two hyphenated
+  implementation directories.
+
+## Next research decisions
+
+1. Decide whether the final narrative is primarily an inverse-problem
+   methodology study, with algorithmic gains as bounded case studies.
+2. Ratify the primary metric hierarchy and an acceptable coverage-versus-
+   inspection-burden target.
+3. Decide whether the grouped protocol needs new independent scenario/network
+   seeds beyond the completed Phase 3 boundary.
+4. Test flow-derived initialization across additional independent families and
+   audit its legacy tree head propagation on cyclic graphs before making it the
+   default solver policy.
+5. Replace the leak-magnitude proxy with a controlled full-hydraulic mismatch
+   experiment using agreed demand, roughness, source-head, and pressure-drift
+   ranges.
+6. Expand the leak-count model only with larger, cross-fitted calibration and
+   untouched test sets.
+7. Obtain field pressure and confirmed-leak data before making operational
+   claims.
+
+## Detailed records
+
+- Environment and commands: `REPRODUCTION.md`.
+- Dated decisions and failed attempts: `RESEARCH_LOG.md`.
+- Comprehensive long-form reference: `COMPLETE_DOCUMENTATION.md`.
+- Protocols and closeouts: the named `*_PROTOCOL.md`,
+  `EVALUATION_BASELINE_FREEZE.md`, and `PHASE*_CLOSEOUT.md` files in this
+  directory.
+- Historical audits and narrative sources: `archive/`.
+- Generated readouts and figure guides: beside their evidence under `results/`.
+
+Archived and generated readouts are frozen records and may name active documents
+that were later consolidated. Resolve those historical pointers through this
+guide rather than editing evidence packages in place.

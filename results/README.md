@@ -8,8 +8,10 @@ Use `results/current/` for active Titahi Bay / Gloaming Hill outputs.
 
 Each current network folder contains:
 
-- `model_run/`: scenario-backed LASSO/Ridge comparison outputs from
-  `scripts/archive/visualize_single_leak_results.py`.
+- `model_run/`: retained historical scenario-backed LASSO/Ridge comparison
+  outputs. Their original runner is preserved at
+  `scripts/archive/visualize_single_leak_results.py`; use current benchmark
+  entry points for new runs.
 - `research_analysis/`: scenario-file analyses from
   `scripts/run_research_analysis_suite.py`, including identifiability, OLS
   variants, lambda sweeps, topology diagnostics, refinement analysis, and error
@@ -36,3 +38,9 @@ comparison or provenance.
 
 Use `results/archive/` for obsolete outputs that should not drive new reporting
 or experiments.
+
+Frozen and tracked archive results remain part of the research record. Newly
+retired working files may be local-only, but result tables, reports, figures,
+failed attempts, and provenance packages are not removed simply because they
+are numerous. See `docs/PROJECT_GUIDE.md` for current conclusions and
+`docs/REPRODUCTION.md` for safe new output locations.

@@ -8,8 +8,9 @@
 > Integration note: this archived bundle preserves the `kevin-test` long-form
 > documentation. Current integrated claims for the `Cleaned` nonlinear hydraulic
 > refinement, Optuna tuning, unknown leak-count selection, PCA signature
-> analysis, and stacked reranker work are maintained in `docs/CURRENT_STATUS.md`,
-> `docs/METHOD.md`, and `docs/RESULTS_SUMMARY.md`.
+> analysis, and stacked reranker work are maintained in
+> `docs/PROJECT_GUIDE.md`, with commands in `docs/REPRODUCTION.md` and dated
+> decisions in `docs/RESEARCH_LOG.md`.
 
 ---
 

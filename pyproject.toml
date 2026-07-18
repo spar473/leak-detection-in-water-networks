@@ -35,6 +35,7 @@ notebooks = [
 ]
 
 [tool.setuptools]
+package-dir = {"" = "scripts"}
 packages = []
 py-modules = ["project_paths", "network_generator"]
 

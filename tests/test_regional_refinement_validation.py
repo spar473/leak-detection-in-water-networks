@@ -1,16 +1,10 @@
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(ROOT / "inverse-model"))
-
 from validate_regional_refinement import (  # noqa: E402
     add_case_status_columns,
     load_measurements_for_mode,
