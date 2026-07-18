@@ -4,6 +4,7 @@
     "sha256": "f74269492fe7d488b871b85409076805cddfa480c4c1abbcf022154b321e3242"
   },
   "authoritative_outputs": {
+    "completion_supplement": "completion_supplement_v3/",
     "gate_1": "solver_validity_final_v4/",
     "replication": "replication_final_v3/",
     "result_index": "RESULT_INDEX.json",
@@ -44,6 +45,81 @@
     "phase3_failure_manifest.csv": "4e0f21ca51eb141eddd6fe9b332f53d7dddf51f253623ddaf5c06d117d78d228",
     "phase3_network_manifest.csv": "ef0693bdefcd9a96277c7de8fc7fbb5e8788c04ab2fc40babe131d49d77ae4f4",
     "scenario_manifest.csv": "c63749ab87c4898fe2efdf495d596c6bf08e6f91e6ed69f45d67c2cd473d4144"
+  },
+  "frozen_contract": {
+    "calibration_test_assignments": {
+      "calibration_rows_per_dataset": 13,
+      "test_rows_per_dataset": 12,
+      "test_used_for_selection_or_retuning": false
+    },
+    "candidate_spaces": [
+      "all_node",
+      "candidate"
+    ],
+    "configuration_hashes": {
+      "one_leak_selection_snapshot": "4b2ea226bdb7c35fb270690a48989e0344ee8c4e7d159314295bd03062545802",
+      "replication_manifest": "9870a7b3999a5efc3a9fa320372f2b006e6774eb2c1acd6be7e18b1da5efc56a",
+      "two_leak_selection_snapshot": "ab6c7505bee09857e66888b562cfa310162c9dada37f5f600c10ecd1e304a551"
+    },
+    "measurement_modes": [
+      "clean",
+      "scenario_noisy"
+    ],
+    "networks": {
+      "failed_upstream_networks_retained": 13,
+      "successful_networks": 12,
+      "successful_sensor_configurations": 40
+    },
+    "output_hashes": {
+      "analysis_summary": "c80b49b0c5682cb8c248652b4ec5d00bd418a7682262413891786d5c033b7983",
+      "completion_supplement_manifest": "e5f6fc3ab30adaaa675799476e056c9ff557fb6c1877f72f925dfa5c9a489444",
+      "gate_decisions": "946d1264092a2e1c1f827e608760ab2549bfe7ac79108543a205c96d6a5fc367",
+      "invalidated_corrected_audit": "fd7d629a9ecd9fd1ce83d9c09131dc9a343fbfae816e930546f2b4d9e273be69",
+      "one_leak_test_completion": "daf8deb931252e8110a1d69538bd8c8c6afc2887cb1c3794b02a070fbf1a5713",
+      "sensitivity_robustness_summary": "4549dd3cbe31e9a24a75b3f7b66a8eb91280a16aeddacbf4697e6cf4421648f9",
+      "solver_validity_summary": "e6f73a1c8befa2c8f24550681164918ff79c7a5babe7f39a66c8b61801775424",
+      "two_leak_test_completion": "56a84fee1fa79bdce80e3595fee32bc5ba2905a99f27c01ed5348ca1451080fc"
+    },
+    "parameter_grids": {
+      "gamma": [
+        0.0,
+        1e-12,
+        3.1622776602e-11,
+        1e-9,
+        3.1622776602e-8,
+        1e-6,
+        3.1622776602e-5,
+        0.001,
+        0.031622776602,
+        1.0
+      ],
+      "lambda": [
+        0.0,
+        1e-12,
+        3.1622776602e-11,
+        1e-9,
+        3.1622776602e-8,
+        1e-6,
+        3.1622776602e-5,
+        0.001,
+        0.031622776602,
+        1.0
+      ]
+    },
+    "seeds": [
+      20260721,
+      20260722,
+      20260723,
+      20260724,
+      20260725
+    ],
+    "solver_settings": {
+      "bounded_production": "scipy.optimize.nnls; maxiter=max(10000,50*p)",
+      "bounded_reference": "scipy.optimize.lsq_linear; method=bvls; tol=1e-14; max_iter=10000",
+      "common_scale": "max(||b||_2, float64 tiny)",
+      "unrestricted_production": "scipy.linalg.lstsq; gelsy; cond=1e-10",
+      "unrestricted_reference": "scipy.linalg.lstsq; gelsd; cond=1e-10"
+    }
   },
   "invalidated_implementation_commit": "27ce09c028bbace14d2264b4b4467f042617e5ea",
   "phase4_frozen_parent": "c9320bd6a15d17dca6d21f505f8db74ae90aa6a6",
@@ -86,6 +162,7 @@
     "scripts/audit_invalidated_vs_corrected_topology_prior.py": "bc5dd0913e3bcaeea83205f48ef65f57270a0e96dbcae99230e065dfd0985fa9",
     "scripts/audit_topology_prior_freeze.py": "2ae2c60e526b988b3f1f031902ac902a1b7b494309a50a9c1fcc9a77c48a0fe1",
     "scripts/build_topology_prior_replication_reports.py": "7a21d830ab3295dde520f5189dc629827423768af6136b51ca3b7e2796bc40e5",
+    "scripts/build_topology_prior_completion_supplement.py": "59731940abd0f12d3980ac1e045bc33b0716b4ab2d71f757a90258849eb26c1d",
     "scripts/research_pipeline/verified_topology_metrics.py": "d57bf1dc4cdd92507818266ac2cb3a8159867bdc261c355d4ac62fb24f5b85e1",
     "scripts/research_pipeline/verified_topology_prior.py": "5e16afdd4e898f3143c52b623745ac3135992718b2d4e9ce5c647c8ca34b36e6",
     "scripts/run_phase3_cross_seed_validation.py": "b85669956413f05c49e83d0c5b524cede2fa9edc2315c26aa40010cf8aaa5f62",
@@ -99,9 +176,27 @@
       "path": "post_run_static_typing_amendment.json",
       "sha256": "89e3880f7396f07f4cd562d9579db86282d2bc437961e7ea6fbd903ff2e3517d",
       "experiment_outputs_rerun": false
+    },
+    {
+      "path": "completion_supplement_v1/SUPPLEMENT_MANIFEST.json",
+      "sha256": "b5e713d482cc00d0c5fb51a72260808ded766fedbaef16f0d6711e9ad3673a53",
+      "experiment_outputs_rerun": false,
+      "status": "superseded_missing_main_figure_facets"
+    },
+    {
+      "path": "completion_supplement_v2/SUPPLEMENT_MANIFEST.json",
+      "sha256": "4e24c8afc03b10a2013380ff7fe55bc8ede2d1aa4f511ca4d3eff2550e5fa93a",
+      "experiment_outputs_rerun": false,
+      "status": "superseded_solver_plot_display"
+    },
+    {
+      "path": "completion_supplement_v3/SUPPLEMENT_MANIFEST.json",
+      "sha256": "e5f6fc3ab30adaaa675799476e056c9ff557fb6c1877f72f925dfa5c9a489444",
+      "experiment_outputs_rerun": false,
+      "status": "authoritative"
     }
   ],
-  "status": "complete",
+  "status": "complete_scientific_contract_publication_pending",
   "test": {
     "one_leak": {
       "attempted_solves": 15360,

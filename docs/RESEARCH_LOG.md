@@ -402,6 +402,27 @@ what Phase 4 reported, not current scientific evidence.
   replaced.
 - Evidence: `results/workstreams/numerically_verified_topology_prior_replication_v1/RESULT_INDEX.md`.
 
+**Completion-contract audit**
+
+- A requirement-by-requirement audit found that the frozen science was
+  complete, but the interpretation report did not use the protocol's exact
+  25-section structure, five supplementary figure families were absent, and
+  the existing main figures omitted explicitly required facets.
+- Preserved `completion_supplement_v1/` and `completion_supplement_v2/` as
+  superseded reporting attempts with explanatory readouts. Added authoritative
+  `completion_supplement_v3/` from frozen outputs only: the exact final report,
+  five complete main figures, five missing supplementary figures, a formal
+  completion audit, and a source/output hash manifest. The separate
+  sensitivity-step convergence figure completes the sixth supplementary family.
+- No calibration, test, hydraulic, solver, selection, statistic, gate, or
+  scientific conclusion was changed or rerun. External branch publication
+  remains pending explicit authorization because it includes large LFS evidence.
+- Final local verification collected 212 passing tests. The complete 14-file
+  workstream surface passed Ruff and Pyright with zero findings. Repository-wide
+  Ruff still reports 421 historical findings and repository-wide Pyright reports
+  2,641 historical errors across 162 files; neither backlog was introduced by
+  this workstream or altered to make the research record appear cleaner.
+
 ## Parallel canonical nonlinear and ML track
 
 **Purpose and separation from Phase 0-4**

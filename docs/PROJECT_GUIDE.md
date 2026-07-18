@@ -230,7 +230,11 @@ threshold and positive in three of five seeds; its `+7.24` percentage-point
 Top-5 effect is isolated and does not satisfy the joint contract. Gate 2 passes,
 Gate 3 fails, and the authoritative outcome is **No Defensible Graph-Prior
 Benefit**. The historical Phase 4 closeout remains provenance, not current
-scientific evidence.
+scientific evidence. The authoritative `completion_supplement_v3/` provides the
+protocol's exact 25-section final-report structure and complete main and
+supplementary figure inventories; it reads frozen outputs only and records that
+no corrected test was rerun. Earlier completion supplements are explicitly
+preserved as superseded readouts.
 
 ### Canonical nonlinear and ML track
 

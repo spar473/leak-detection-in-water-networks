@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "COMPLETION_AUDIT.csv": {
+      "bytes": 1598,
+      "sha256": "d44090e1d7ae0fd87dae2e57f78bc343af2de5f14df442a18475ca1c4594f7c1"
+    },
+    "COMPLETION_AUDIT.json": {
+      "bytes": 334,
+      "sha256": "a84def1faba86698e07a933879c4632a621584ac907ada1df87b9d78c3335e4c"
+    },
+    "FINAL_WORKSTREAM_REPORT.md": {
+      "bytes": 10031,
+      "sha256": "bc051d8781af186d8462537487f78c63a01377ad2010589f7f7eb301ea9620d1"
+    },
+    "figures/invalidated_corrected_coefficients.png": {
+      "bytes": 107571,
+      "sha256": "99377c70043ea8516cb83134831a27c648792e84a45af16e3f1ba61125ce0269"
+    },
+    "figures/invalidated_corrected_coefficients.svg": {
+      "bytes": 72722,
+      "sha256": "8036381963c8711fce01345a690e8e9f8e01ed54bbaecb4320373ce128d57ba9"
+    },
+    "figures/parameter_selection_surfaces.png": {
+      "bytes": 204191,
+      "sha256": "36300fd4a9e293911c19d02562ba8bf420b4a3842463022952dc510dc5af31de"
+    },
+    "figures/parameter_selection_surfaces.svg": {
+      "bytes": 125451,
+      "sha256": "85990e94efb8dfc1e2e185db8f6c2a98af2dea036b5a239713d98e27d5d0af11"
+    },
+    "figures/representative_topology_overlay.png": {
+      "bytes": 156703,
+      "sha256": "dbf4d8d7da9099af90a4e937a5625d454b5b66af8b91b59eeb0516eadd3c502e"
+    },
+    "figures/representative_topology_overlay.svg": {
+      "bytes": 156363,
+      "sha256": "c126940b7732bf20d09b6299ff521046ae6772842a57fe5caf0774db32938976"
+    },
+    "figures/size_stratified_effects.png": {
+      "bytes": 157505,
+      "sha256": "0aab0c8cc7ca0ab7d470c0940e9658946a3e4778fabd07e433015464b1a01fb6"
+    },
+    "figures/size_stratified_effects.svg": {
+      "bytes": 62202,
+      "sha256": "88bbd1d8e4894fe5713105d739f9f0a76b8ed7feb941c2de0549538a6d5307c9"
+    },
+    "figures/test_failure_diagnostics.png": {
+      "bytes": 43055,
+      "sha256": "ff4588d52e84b75bd603cf82f76c8e523962b10a305fed8697627551532a3b11"
+    },
+    "figures/test_failure_diagnostics.svg": {
+      "bytes": 34637,
+      "sha256": "fec0609614eb54009327d705bd0c63093473593ca17d0d35da361fc77f240f91"
+    }
+  },
+  "corrected_test_rerun": false,
+  "frozen_experiment_outputs_modified": false,
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "source_sha256": "b4916e2575bcaec79042e90a4baf9ac5cc94f57ac0c680aed210a384e0a532f7",
+  "status": "complete_scientific_contract_publication_pending"
+}

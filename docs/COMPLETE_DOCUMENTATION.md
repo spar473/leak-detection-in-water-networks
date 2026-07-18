@@ -105,7 +105,12 @@ hops, below the frozen 0.25 threshold and in three of five seeds. Gate 2 passed,
 Gate 3 failed, and the authoritative outcome is **No Defensible Graph-Prior
 Benefit**. A separate finite-difference robustness study also found four
 hydraulic generation failures, up to 29.9% local-linearity mismatch, and
-size/step/operating-condition effect reversals.
+size/step/operating-condition effect reversals. The authoritative versioned
+completion supplement adds the required 25-section final report, completion
+audit, all five complete main figures, and the five missing supplementary
+families using only frozen outputs; the separate sensitivity study supplies the
+sixth supplementary family. It explicitly records that neither corrected test
+nor any experiment output was rerun.
 
 ### Current nonlinear and ML evidence summary
 

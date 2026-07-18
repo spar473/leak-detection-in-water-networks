@@ -1,8 +1,88 @@
 {
   "artifacts": {
     "results/workstreams/numerically_verified_topology_prior_replication_v1/FINAL_REPLICATION_MANIFEST.json": {
-      "bytes": 6806,
-      "sha256": "366b9790a053d15773d37c3f98cd0348477499d6c44e11a659a1815a8561cd1b"
+      "bytes": 10414,
+      "sha256": "acde87f7028096eae27966135f2836bde3c4e83c443bcd948a9705d9ef6ed4f3"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/COMPLETION_AUDIT.csv": {
+      "bytes": 1598,
+      "sha256": "d44090e1d7ae0fd87dae2e57f78bc343af2de5f14df442a18475ca1c4594f7c1"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/COMPLETION_AUDIT.json": {
+      "bytes": 334,
+      "sha256": "a84def1faba86698e07a933879c4632a621584ac907ada1df87b9d78c3335e4c"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/FINAL_WORKSTREAM_REPORT.md": {
+      "bytes": 10031,
+      "sha256": "bc051d8781af186d8462537487f78c63a01377ad2010589f7f7eb301ea9620d1"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/SUPPLEMENT_MANIFEST.json": {
+      "bytes": 2382,
+      "sha256": "b5e713d482cc00d0c5fb51a72260808ded766fedbaef16f0d6711e9ad3673a53"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/SUPERSEDED_READOUT.md": {
+      "bytes": 800,
+      "sha256": "209f3059a055638d474b43c83d77c6bee3346e43c28f8b93dc11459044fb7978"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v2/SUPPLEMENT_MANIFEST.json": {
+      "bytes": 4072,
+      "sha256": "4e24c8afc03b10a2013380ff7fe55bc8ede2d1aa4f511ca4d3eff2550e5fa93a"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v2/SUPERSEDED_READOUT.md": {
+      "bytes": 657,
+      "sha256": "83173c84f497613fb7a0ee18d6cd8e035d8e53adb6435bbbdb2334486b90259f"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v3/COMPLETION_AUDIT.json": {
+      "bytes": 334,
+      "sha256": "a84def1faba86698e07a933879c4632a621584ac907ada1df87b9d78c3335e4c"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md": {
+      "bytes": 10248,
+      "sha256": "a20999a804d484eab755f362fb9265374e402e96ddbd1333dd70674bf4c896d8"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v3/SUPPLEMENT_MANIFEST.json": {
+      "bytes": 4072,
+      "sha256": "e5f6fc3ab30adaaa675799476e056c9ff557fb6c1877f72f925dfa5c9a489444"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/invalidated_corrected_coefficients.png": {
+      "bytes": 107571,
+      "sha256": "99377c70043ea8516cb83134831a27c648792e84a45af16e3f1ba61125ce0269"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/invalidated_corrected_coefficients.svg": {
+      "bytes": 72722,
+      "sha256": "8036381963c8711fce01345a690e8e9f8e01ed54bbaecb4320373ce128d57ba9"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/parameter_selection_surfaces.png": {
+      "bytes": 204191,
+      "sha256": "36300fd4a9e293911c19d02562ba8bf420b4a3842463022952dc510dc5af31de"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/parameter_selection_surfaces.svg": {
+      "bytes": 125451,
+      "sha256": "85990e94efb8dfc1e2e185db8f6c2a98af2dea036b5a239713d98e27d5d0af11"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/representative_topology_overlay.png": {
+      "bytes": 156703,
+      "sha256": "dbf4d8d7da9099af90a4e937a5625d454b5b66af8b91b59eeb0516eadd3c502e"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/representative_topology_overlay.svg": {
+      "bytes": 156363,
+      "sha256": "c126940b7732bf20d09b6299ff521046ae6772842a57fe5caf0774db32938976"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/size_stratified_effects.png": {
+      "bytes": 157505,
+      "sha256": "0aab0c8cc7ca0ab7d470c0940e9658946a3e4778fabd07e433015464b1a01fb6"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/size_stratified_effects.svg": {
+      "bytes": 62202,
+      "sha256": "88bbd1d8e4894fe5713105d739f9f0a76b8ed7feb941c2de0549538a6d5307c9"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/test_failure_diagnostics.png": {
+      "bytes": 43055,
+      "sha256": "ff4588d52e84b75bd603cf82f76c8e523962b10a305fed8697627551532a3b11"
+    },
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/figures/test_failure_diagnostics.svg": {
+      "bytes": 34637,
+      "sha256": "fec0609614eb54009327d705bd0c63093473593ca17d0d35da361fc77f240f91"
     },
     "results/workstreams/numerically_verified_topology_prior_replication_v1/FREEZE_AUDIT.md": {
       "bytes": 6155,
@@ -117,7 +197,7 @@
   "authoritative_replication": "results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v3",
   "outcome": "No Defensible Graph-Prior Benefit",
   "protocol_id": "numerically_verified_topology_prior_replication_v1",
-  "status": "complete",
+  "status": "complete_scientific_contract_publication_pending",
   "superseded_or_invalidated": [
     "results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity/",
     "results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final/",
@@ -128,6 +208,8 @@
     "results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v2/",
     "results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v3/analysis/",
     "results/workstreams/numerically_verified_topology_prior_replication_v1/invalidated_reconstruction/",
-    "results/workstreams/numerically_verified_topology_prior_replication_v1/sensitivity_matrix_robustness/"
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/sensitivity_matrix_robustness/",
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v1/",
+    "results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v2/"
   ]
 }

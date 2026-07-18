@@ -382,11 +382,15 @@ python scripts/run_phase4_graph_structured_inverse.py --stage one-leak-test --ou
 python scripts/audit_invalidated_vs_corrected_topology_prior.py --invalidated-dir <new-invalidated-reconstruction> --corrected-dir <new-replication-output> --output-dir <new-audit-output>
 python scripts/run_topology_prior_sensitivity_robustness.py --output-dir <new-sensitivity-output>
 python scripts/build_topology_prior_replication_reports.py --output-dir <new-report-output>
+python scripts/build_topology_prior_completion_supplement.py --output-dir <new-completion-output>
 ```
 
 The report builder defaults to the authoritative package when verifying hashes;
 use its default only for repository reconciliation. Alternative sensitivity
-matrices remain separate and never replace the primary frozen matrices.
+matrices remain separate and never replace the primary frozen matrices. The
+completion-supplement builder consumes only existing frozen outputs, refuses to
+overwrite a prior supplement, and does not rerun calibration, test, hydraulics,
+or any solver.
 
 ## Artifact and schema rules
 

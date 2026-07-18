@@ -1,22 +1,31 @@
 # Numerically verified topology-prior replication result index
 
-**Status:** complete  
-**Outcome:** No Defensible Graph-Prior Benefit  
-**Authoritative replication:** `replication_final_v3/`  
-**Authoritative Gate 1:** `solver_validity_final_v4/`  
-**Authoritative environment:** `environment.json`  
-**Final frozen manifest:** `FINAL_REPLICATION_MANIFEST.json`  
+**Status:** scientific contract complete; external publication pending
+
+**Outcome:** No Defensible Graph-Prior Benefit
+
+**Authoritative replication:** `replication_final_v3/`
+
+**Authoritative Gate 1:** `solver_validity_final_v4/`
+
+**Authoritative environment:** `environment.json`
+
+**Final frozen manifest:** `FINAL_REPLICATION_MANIFEST.json`
 
 ## Read first
 
-1. `reports/SCIENTIFIC_INTERPRETATION_REPORT.md`
-2. `reports/GATE_DECISIONS.json`
-3. `solver_validity_final_v4/SOLVER_VALIDITY_REPORT.md`
-4. `reports/INVALIDATED_VS_CORRECTED_AUDIT.md`
-5. `reports/SENSITIVITY_MATRIX_ROBUSTNESS_REPORT.md`
-6. `reports/REPRODUCTION_AUDIT.json`
+1. `completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md`
+2. `reports/SCIENTIFIC_INTERPRETATION_REPORT.md`
+3. `reports/GATE_DECISIONS.json`
+4. `solver_validity_final_v4/SOLVER_VALIDITY_REPORT.md`
+5. `reports/INVALIDATED_VS_CORRECTED_AUDIT.md`
+6. `reports/SENSITIVITY_MATRIX_ROBUSTNESS_REPORT.md`
+7. `completion_supplement_v3/COMPLETION_AUDIT.json`
+8. `reports/REPRODUCTION_AUDIT.json`
 
-The complete hash index is `RESULT_INDEX.json`. Historical attempts are
+The curated top-level hash index is `RESULT_INDEX.json`; each supplement's
+manifest hashes every file within that package. Historical attempts are
 retained and labelled by local `ATTEMPT_READOUT.md` or
-`SUPERSEDED_READOUT.md` files. The reconstructed Phase 4 package is diagnostic
-and invalidated; it is not the authoritative result.
+`SUPERSEDED_READOUT.md` files. Completion supplements v1 and v2 are superseded.
+The reconstructed Phase 4 package is diagnostic and invalidated; it is not the
+authoritative result.

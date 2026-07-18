@@ -131,7 +131,9 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
 - The numerically verified topology-prior replication passed its 79,450-case
   pre-test validity gate but found two primary test KKT failures and no
   reproducible, practically meaningful graph-prior benefit. The authoritative
-  result is under `results/workstreams/numerically_verified_topology_prior_replication_v1/`.
+  result is under `results/workstreams/numerically_verified_topology_prior_replication_v1/`;
+  its required 25-section final report is
+  `completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md`.
 - The parallel nonlinear/ML track contains promising synthetic case studies,
   but it remains separate from the frozen Phase 0-4 linear evidence chain.
 

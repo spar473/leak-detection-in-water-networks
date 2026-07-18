@@ -841,3 +841,23 @@ matrix norm and correlation changes; hydraulic generation attempts/failures;
 independently simulated local-linearity mismatches; and frozen-selection inverse
 metrics. Unavailable inversions caused by failed hydraulic columns are explicit
 invalid rows and are not mixed into the primary fixed-matrix estimand.
+
+### Completion supplement
+
+`completion_supplement_v3/` is the authoritative non-retuning package derived
+only from frozen outputs. `FINAL_WORKSTREAM_REPORT.md` follows the required
+25-section report contract exactly. `COMPLETION_AUDIT.csv` maps protocol sections to evidence and
+separates scientific completion from pending external publication;
+`COMPLETION_AUDIT.json` records counts and no-rerun flags. The `figures/`
+directory contains PNG/SVG pairs for all five required main figures and the five
+supplementary families absent from the original build. The separate sensitivity
+study retains the sixth required supplementary figure.
+
+`SUPPLEMENT_MANIFEST.json` records the builder source hash and each supplement
+artifact's byte count and SHA-256. It must declare
+`frozen_experiment_outputs_modified: false` and `corrected_test_rerun: false`.
+
+`completion_supplement_v1/` and `completion_supplement_v2/` are preserved,
+explicitly superseded reporting attempts. Their `SUPERSEDED_READOUT.md` files
+identify the missing main-figure facets and solver-plot display limitation,
+respectively; neither directory is an authoritative completion claim.
