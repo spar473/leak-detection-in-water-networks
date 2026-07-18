@@ -1,0 +1,104 @@
+{
+  "status": "fresh_holdout_confirmation",
+  "policy_selection_data": "10001-10008 train and 11001-11006 calibration seeds only",
+  "holdout_seeds": [
+    17001,
+    17002,
+    17003,
+    17004,
+    17005,
+    17006,
+    17007,
+    17008,
+    17009,
+    17010
+  ],
+  "base_k": 8,
+  "expanded_k": 10,
+  "expansion_threshold": 0.37,
+  "review_threshold": 0.75,
+  "shortlist_recall_target": 0.95,
+  "shortlist_recall_target_met": true,
+  "adaptive_test": {
+    "cases": 600,
+    "shortlist_recall": 0.9633333333333334,
+    "expansion_rate": 0.5166666666666667,
+    "review_rate": 0.15,
+    "mean_candidate_fits": 42.09166666666667,
+    "exact_support_rate": 0.435,
+    "leak_count_accuracy": 0.7366666666666667,
+    "one_leak_recall": 0.9633333333333334,
+    "two_leak_recall": 0.51,
+    "mean_graph_distance": 0.7616666666666667
+  },
+  "fixed_base_test": {
+    "cases": 600,
+    "shortlist_recall": 0.865,
+    "expansion_rate": 0.0,
+    "review_rate": 0.0,
+    "mean_candidate_fits": 33.26833333333333,
+    "exact_support_rate": 0.44166666666666665,
+    "leak_count_accuracy": 0.7283333333333334,
+    "one_leak_recall": 0.9666666666666667,
+    "two_leak_recall": 0.49,
+    "mean_graph_distance": 0.7783333333333333
+  },
+  "fixed_expanded_test": {
+    "cases": 600,
+    "shortlist_recall": 1.0,
+    "expansion_rate": 1.0,
+    "review_rate": 0.0,
+    "mean_candidate_fits": 50.78333333333333,
+    "exact_support_rate": 0.43833333333333335,
+    "leak_count_accuracy": 0.7383333333333333,
+    "one_leak_recall": 0.9533333333333334,
+    "two_leak_recall": 0.5233333333333333,
+    "mean_graph_distance": 0.7583333333333333
+  },
+  "paired_adaptive_minus_fixed_expanded": {
+    "cases": 600,
+    "exact_support_difference": {
+      "mean": -0.0033333333333333335,
+      "ci95_low": -0.016666666666666666,
+      "ci95_high": 0.011666666666666667
+    },
+    "leak_count_accuracy_difference": {
+      "mean": -0.0016666666666666668,
+      "ci95_low": -0.01,
+      "ci95_high": 0.006666666666666667
+    },
+    "graph_error_reduction": {
+      "mean": -0.0033333333333333335,
+      "ci95_low": -0.021666666666666667,
+      "ci95_high": 0.015
+    },
+    "candidate_fit_reduction": {
+      "mean": 8.691666666666666,
+      "ci95_low": 8.266666666666667,
+      "ci95_high": 9.156749999999999
+    }
+  },
+  "paired_adaptive_minus_bic": {
+    "cases": 600,
+    "exact_support_difference": {
+      "mean": 0.07666666666666666,
+      "ci95_low": 0.03662500000000004,
+      "ci95_high": 0.11333333333333333
+    },
+    "leak_count_accuracy_difference": {
+      "mean": 0.06,
+      "ci95_low": 0.033291666666666705,
+      "ci95_high": 0.09166666666666666
+    },
+    "graph_error_reduction": {
+      "mean": 0.275,
+      "ci95_low": 0.18162500000000004,
+      "ci95_high": 0.36666666666666664
+    },
+    "exact_wins": 89,
+    "exact_losses": 43
+  },
+  "adaptive_reranking_runtime_s": 48.44035660000009,
+  "adaptive_reranking_mean_runtime_s": 0.08073392766666682,
+  "candidate_fit_cost_note": "Candidate-fit counts simulate staged inference. The confirmation generator fits k=10 for every case so that missed expansions remain auditable. True incremental fitting is implemented separately in research_pipeline.staged_reranker but has not yet received a full runtime benchmark."
+}

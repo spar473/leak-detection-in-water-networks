@@ -1,0 +1,81 @@
+{
+  "status": "development_selection_only",
+  "warning": "The 15001-15010 and 16001-16010 holdouts were not used because they have been inspected.",
+  "next_confirmation_seeds": [
+    17001,
+    17002,
+    17003,
+    17004,
+    17005,
+    17006,
+    17007,
+    17008,
+    17009,
+    17010
+  ],
+  "train_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008
+  ],
+  "calibration_seeds": [
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006
+  ],
+  "base_k": 8,
+  "expanded_k": 10,
+  "recall_target": 0.95,
+  "selection_rule": "seed-bootstrap 95% lower recall bound must meet target",
+  "selected_expansion_threshold": 0.37,
+  "selected_review_threshold": 0.75,
+  "selected_recall_ci_low": 0.9555555555555556,
+  "base_count_model": "logistic",
+  "expanded_count_model": "logistic",
+  "base_count_threshold": 0.75,
+  "expanded_count_threshold": 0.7000000000000001,
+  "fixed_base_calibration": {
+    "cases": 360,
+    "shortlist_recall": 0.8361111111111111,
+    "expansion_rate": 0.0,
+    "review_rate": 0.0,
+    "mean_candidate_fits": 33.16388888888889,
+    "exact_support_rate": 0.42777777777777776,
+    "leak_count_accuracy": 0.7444444444444445,
+    "one_leak_recall": 0.9777777777777777,
+    "two_leak_recall": 0.5111111111111111,
+    "mean_graph_distance": 0.8527777777777777
+  },
+  "adaptive_calibration": {
+    "cases": 360,
+    "shortlist_recall": 0.9638888888888889,
+    "expansion_rate": 0.5555555555555556,
+    "review_rate": 0.16111111111111112,
+    "mean_candidate_fits": 42.46944444444444,
+    "exact_support_rate": 0.4583333333333333,
+    "leak_count_accuracy": 0.7722222222222223,
+    "one_leak_recall": 0.9888888888888889,
+    "two_leak_recall": 0.5555555555555556,
+    "mean_graph_distance": 0.75
+  },
+  "fixed_expanded_calibration": {
+    "cases": 360,
+    "shortlist_recall": 1.0,
+    "expansion_rate": 1.0,
+    "review_rate": 0.0,
+    "mean_candidate_fits": 50.48888888888889,
+    "exact_support_rate": 0.4666666666666667,
+    "leak_count_accuracy": 0.775,
+    "one_leak_recall": 0.9833333333333333,
+    "two_leak_recall": 0.5666666666666667,
+    "mean_graph_distance": 0.7361111111111112
+  }
+}

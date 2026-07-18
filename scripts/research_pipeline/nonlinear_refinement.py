@@ -118,21 +118,65 @@ class NonlinearHydraulicRefiner:
         if sigma.shape != observed.shape or np.any(sigma <= 0.0):
             raise ValueError("sensor_sigma must be positive with one value per sensor")
 
-        candidate_fits: list[NonlinearCandidateFit] = []
+        candidate_sets: list[tuple[int, ...]] = []
         for candidate_leak_count in leak_counts:
-            for nodes in itertools.combinations(shortlist, candidate_leak_count):
-                candidate_fits.append(
-                    self._fit_candidate(
-                        nodes,
-                        observed,
-                        source,
-                        shortlist,
-                        sigma,
-                        sensitivity_A,
-                        complexity_penalty,
-                        ridge_prior_strength,
-                    )
-                )
+            candidate_sets.extend(itertools.combinations(shortlist, candidate_leak_count))
+        return self.refine_candidate_sets(
+            observed,
+            source,
+            shortlist=shortlist,
+            candidate_sets=candidate_sets,
+            complexity_penalty=complexity_penalty,
+            ridge_prior_strength=ridge_prior_strength,
+            sensitivity_A=sensitivity_A,
+            sensor_sigma=sigma,
+        )
+
+    def refine_candidate_sets(
+        self,
+        observed_residual: np.ndarray,
+        source_prediction: np.ndarray,
+        *,
+        shortlist: tuple[int, ...],
+        candidate_sets: list[tuple[int, ...]],
+        complexity_penalty: float = 1.0,
+        ridge_prior_strength: float = 0.0,
+        sensitivity_A: np.ndarray | None = None,
+        sensor_sigma: np.ndarray | None = None,
+    ) -> NonlinearRefinementResult:
+        """Fit an explicit candidate subset, enabling incremental shortlist expansion."""
+        observed = np.asarray(observed_residual, dtype=float)
+        source = np.asarray(source_prediction, dtype=float)
+        if observed.shape != (len(self.sensor_indices),):
+            raise ValueError("observed_residual must contain one value per sensor")
+        if source.shape != (self.solver.num_nodes,):
+            raise ValueError("source_prediction must contain one value per node")
+        if not shortlist or not candidate_sets:
+            raise ValueError("shortlist and candidate_sets must not be empty")
+        shortlist_set = set(shortlist)
+        if any(not nodes or not set(nodes).issubset(shortlist_set) for nodes in candidate_sets):
+            raise ValueError("Every explicit candidate set must be a non-empty subset of shortlist")
+        if sensor_sigma is None:
+            residual_scale = max(float(np.linalg.norm(observed)) / np.sqrt(observed.size), 1e-8)
+            sigma = np.full_like(observed, residual_scale)
+        else:
+            sigma = np.asarray(sensor_sigma, dtype=float)
+        if sigma.shape != observed.shape or np.any(sigma <= 0.0):
+            raise ValueError("sensor_sigma must be positive with one value per sensor")
+
+        candidate_fits = [
+            self._fit_candidate(
+                nodes,
+                observed,
+                source,
+                shortlist,
+                sigma,
+                sensitivity_A,
+                complexity_penalty,
+                ridge_prior_strength,
+            )
+            for nodes in candidate_sets
+        ]
 
         viable = [fit for fit in candidate_fits if fit.converged]
         if not viable:
