@@ -125,8 +125,13 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
 - Phase 3 could not support full n45-n150 generalisation because every n100 and
   n150 sensitivity generation failed. Claims are restricted to successful
   n45-n75 families.
-- Phase 4 found a conditional one-leak benefit for Graph Positive Ridge, but no
-  universal two-leak improvement and evidence of oversmoothing.
+- A later numerical audit invalidated the Phase 4 bounded-solver evidence:
+  15,081 of 23,040 reconstructed selected test solves fail the frozen numerical
+  contract despite backend-success flags.
+- The numerically verified topology-prior replication passed its 79,450-case
+  pre-test validity gate but found two primary test KKT failures and no
+  reproducible, practically meaningful graph-prior benefit. The authoritative
+  result is under `results/workstreams/numerically_verified_topology_prior_replication_v1/`.
 - The parallel nonlinear/ML track contains promising synthetic case studies,
   but it remains separate from the frozen Phase 0-4 linear evidence chain.
 

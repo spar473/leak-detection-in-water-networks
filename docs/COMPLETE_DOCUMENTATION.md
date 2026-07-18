@@ -4,7 +4,8 @@
 > comprehensive reference retained at the user's request. Its detailed body
 > records the early April 2026 implementation and public script surface, so
 > some paths and maturity statements are historical rather than current. For
-> the evidence current through Phase 4, start with `PROJECT_GUIDE.md`; for
+> the evidence current through the numerically verified topology-prior
+> replication, start with `PROJECT_GUIDE.md`; for
 > supported commands use `REPRODUCTION.md`; for dated decisions and failed
 > approaches use `RESEARCH_LOG.md`. The shorter guides may duplicate this file
 > by design. The July 2 long-form branch snapshot remains separately preserved
@@ -16,8 +17,10 @@
 Since the implementation snapshot below, the repository has added a grouped
 calibration/test protocol, independent EPANET equation and sensitivity checks,
 a controlled hydraulic numerical-stability study, cross-seed generalisation,
-and a preregistered Graph Positive Ridge comparison. Phase 4 was complete and
-reviewed on 2026-07-13. The supported headline conclusion remains bounded:
+and a preregistered Graph Positive Ridge comparison followed by a formal
+numerical audit and frozen replication. Phase 4's bounded-solver conclusions
+were numerically invalidated on 2026-07-18. The supported headline conclusion
+remains bounded:
 regularisation, non-negativity, nonlinear refinement, and topology can improve
 specific synthetic localisation tasks, but structural ambiguity, noise,
 hydraulic convergence, seed transfer, and the absence of field data prevent an
@@ -30,6 +33,7 @@ Canonical evidence locations are:
 - `results/next_phase/hydraulic_numerical_stability_v1/`;
 - `results/next_phase/cross_seed_generalisation_v1/`;
 - `results/next_phase/graph_structured_inverse_v1/`;
+- `results/workstreams/numerically_verified_topology_prior_replication_v1/`;
 - `results/current/titahi_bay_gloaming_hill_n45_sensors12/` for the canonical
   nonlinear and ML benchmark track.
 
@@ -80,16 +84,28 @@ test attempt with inconsistent paths was retained. Claims are restricted to
 successful generated n45-n75 families and may not be extrapolated to the failed
 large networks.
 
-**Phase 4 graph-structured inverse method.** One preregistered Graph Positive
-Ridge objective was compared with controlled Ridge, NNLS, and Positive Ridge on
-the frozen successful Phase 3 subset. All-node derived one-leak mean graph
-distance improved by 0.269 hops under clean measurements and 0.123 hops under
-scenario noise; both seed-clustered intervals excluded zero. Every primary
-two-leak interval crossed zero and candidate-clean mean distance was 0.115 hops
-worse. Across 5,760 paired cases there were 469 wins, 4,925 ties, 366 losses,
-and 183 oversmoothing patterns. The supported conclusion is conditional:
-graph regularisation can help the derived one-leak all-node problem but is not
-a universal two-leak or candidate-space improvement.
+**Phase 4 graph-structured inverse method and numerical invalidation.** Phase 4
+reported conditional derived one-leak improvements from a preregistered Graph
+Positive Ridge comparison. A later audit showed that its bounded TRF solver
+could report success while returning materially inaccurate solutions. In the
+formal replay, all 23,040 selected solves reported backend success but 15,081
+failed the frozen numerical contract; 19,248 coefficient vectors and 13,312
+Top-1 rankings materially changed. The Phase 4 figures and closeout remain
+historical provenance and are not current scientific evidence.
+
+**Numerically verified topology-prior replication.** Dedicated NNLS,
+independent common-scaled BVLS, and common-scaled QR/SVD unrestricted Ridge were
+validated on 79,450 pre-test cases. Both calibration views passed with zero
+invalid solves and froze 640 selections before test. Two primary noisy all-node
+baseline test solves later failed the frozen KKT criterion and were retained
+without retuning or rerun; the derived test was fully valid. Against matched
+Positive Ridge, Graph Positive Ridge was worse in both clean spaces and noisy
+all-node inversion. Noisy candidate-space matched distance improved only 0.203
+hops, below the frozen 0.25 threshold and in three of five seeds. Gate 2 passed,
+Gate 3 failed, and the authoritative outcome is **No Defensible Graph-Prior
+Benefit**. A separate finite-difference robustness study also found four
+hydraulic generation failures, up to 29.9% local-linearity mismatch, and
+size/step/operating-condition effect reversals.
 
 ### Current nonlinear and ML evidence summary
 

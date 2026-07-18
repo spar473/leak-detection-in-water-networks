@@ -7,7 +7,8 @@ operational
 
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
 
-**Evidence current through:** Phase 4, 2026-07-13
+**Evidence current through:** numerically verified topology-prior replication,
+2026-07-18
 
 **Repository structure current through:** 2026-07-18 cleanup
 
@@ -101,7 +102,8 @@ supporting diagnostics. Residual norm is never a sufficient localisation claim.
 | External validation | `results/next_phase/external_hydraulic_validation_v1*/` | EPANET equation, sensitivity, and external-truth checks |
 | Numerical stability | `results/next_phase/hydraulic_numerical_stability_v1/` | Controlled convergence and intervention evidence |
 | Cross-seed Phase 3 | `results/next_phase/cross_seed_generalisation_v1/` | Transfer across generated seed families |
-| Graph method Phase 4 | `results/next_phase/graph_structured_inverse_v1/` | Formal graph-regularised comparison |
+| Graph method Phase 4 | `results/next_phase/graph_structured_inverse_v1/` | Historical graph comparison; numerically invalidated |
+| Verified graph-prior workstream | `results/workstreams/numerically_verified_topology_prior_replication_v1/` | Authoritative numerical audit, frozen replication, robustness study, and decision |
 
 `data/previous_generated/`, `results/previous_generated/`, and the archive trees
 are historical evidence. They must not silently replace current inputs or be
@@ -203,17 +205,32 @@ is positive in every seed.
 These results apply only to the successful generated n45-n75 family. Failed
 large networks remain in the denominator and may not be substituted.
 
-### Graph-structured inverse method (Phase 4)
+### Numerically verified topology-prior replication
 
-Graph Positive Ridge improves all-node one-leak mean graph distance by 0.269
-hops under clean data and 0.123 hops under scenario noise; both seed-clustered
-intervals exclude zero. All primary two-leak intervals cross zero, and the
-candidate-clean mean is 0.115 hops worse. Across 5,760 paired cases there are
-469 wins, 4,925 ties, 366 losses, and 183 oversmoothing-pattern cases.
+The original Phase 4 bounded TRF implementation is numerically invalidated.
+On a calibration-only freeze audit, its median relative residual was 0.485 and
+1,039 of 1,040 clean exact-fit cases exceeded `1e-3`, even though every backend
+call reported success. In the formal legacy replay, 15,081 of 23,040 selected
+test solves fail the frozen objective/KKT contract; 19,248 coefficient vectors,
+13,312 Top-1 rankings, and 736 of 1,280 selections materially changed after
+correction.
 
-The supported conclusion is conditional: graph regularisation can help the
-derived one-leak all-node problem, but it is not a universal improvement and
-does not establish performance on failed n100/n150 families.
+The corrected research workstream uses dedicated NNLS with independent BVLS
+checks and common-scaled QR/SVD unrestricted Ridge. Gate 1 passed all 79,450
+predeclared calibration/adversarial validation cases. Calibration and test were
+kept separate and both 640-row selection tables were hash-frozen. The primary
+test then exposed two noisy all-node NNLS-family KKT failures (`1.94e-7` against
+the frozen `1e-8` limit); they were retained and no test-informed correction or
+rerun occurred. The derived test passed all 15,360 solves.
+
+Against matched Positive Ridge, primary clean matched-distance effects are
+negative in both spaces (`-2.240` all-node and `-0.639` candidate hops). Noisy
+candidate inversion improves by only `0.203` hops, below the frozen `0.25`
+threshold and positive in three of five seeds; its `+7.24` percentage-point
+Top-5 effect is isolated and does not satisfy the joint contract. Gate 2 passes,
+Gate 3 fails, and the authoritative outcome is **No Defensible Graph-Prior
+Benefit**. The historical Phase 4 closeout remains provenance, not current
+scientific evidence.
 
 ### Canonical nonlinear and ML track
 

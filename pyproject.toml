@@ -57,5 +57,5 @@ venvPath = "."
 venv = ".venv"
 include = ["scripts", "tests", "inverse-model", "forward-model-refined"]
 exclude = ["data", "results", "inverse-model/notebooks"]
-extraPaths = ["forward-model-refined", "inverse-model"]
+extraPaths = ["scripts", "forward-model-refined", "inverse-model"]
 reportMissingTypeStubs = false

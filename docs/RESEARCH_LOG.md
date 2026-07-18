@@ -331,6 +331,77 @@ its current state.
 - Final claim: graph regularisation can help the derived one-leak all-node
   problem, but it is not a universal two-leak or candidate-space improvement.
 
+**Later validity status:** numerically invalidated by the 2026-07-18 verified
+topology-prior workstream below. This entry remains the historical record of
+what Phase 4 reported, not current scientific evidence.
+
+## 2026-07-18 — Numerically verified topology-prior replication
+
+**Freeze audit and formal contract**
+
+- Froze Phase 4 parent `c9320bd6a15d17dca6d21f505f8db74ae90aa6a6`,
+  invalidated implementation `27ce09c028bbace14d2264b4b4467f042617e5ea`,
+  committed Phase 3 inputs, environment, solver equations, diagnostics,
+  parameter grids, selection order, and practical thresholds before corrected
+  test access.
+- Recorded that the Phase 4 closeout's named CSV/JSON outputs were absent and
+  that its expected Phase 3 dataset/scenario hashes did not match the committed
+  bytes. Preserved both expected and actual provenance rather than rewriting
+  frozen inputs.
+- The old bounded TRF backend reported success on all 1,040 clean calibration
+  cases but had median relative residual 0.485, p95 93.14, and 1,039 cases above
+  `1e-3`. Dedicated NNLS fit the same exact cases to at most `4.03e-14` relative
+  residual.
+
+**Pre-test numerical amendments**
+
+- Added a common positive scale to the independent BVLS reference after its
+  absolute stopping rule was shown to be scale-sensitive. The bounded objective
+  and production solver did not change.
+- Two calibration-only unrestricted Ridge audits exposed numerical-rank
+  sensitivity at zero penalty. Before test, froze common-scaled pivoted QR and
+  divide-and-conquer SVD with `cond=1e-10`, expanded Gate 1 across both leak
+  views, and added a hard guard preventing selection snapshots when any
+  calibration solve is invalid.
+- Preserved every failed/superseded validation and calibration attempt in a new
+  versioned directory with an attempt readout. No corrected test file was read
+  during amendments.
+
+**Frozen replication and gates**
+
+- Gate 1 passed 79,450/79,450 bounded, unrestricted, exact-fit, retained-grid,
+  and adversarial cases. Both final calibrations passed exactly:
+  230,880/230,880 two-leak and 461,760/461,760 derived one-leak solves, with
+  640 hash-frozen selections per view.
+- The primary corrected test retained 7,678 valid and two invalid solves. Both
+  failures were one noisy n45/s15 all-node scenario under NNLS and zero-penalty
+  Positive Ridge (`1.94e-7` KKT stationarity versus the frozen `1e-8` limit).
+  The test was not tuned or rerun. The derived test passed 15,360/15,360.
+- Against Positive Ridge, primary matched-distance effects were `-2.240` hops
+  (all-node clean), `-0.428` (all-node noisy), `-0.639` (candidate clean), and
+  `+0.203` (candidate noisy). The only positive effect missed the frozen
+  `+0.25` threshold, was positive in three of five seeds, and its descriptive
+  interval included zero. The noisy candidate Top-5 effect was +7.24 percentage
+  points but did not satisfy the joint contract.
+- Gate 2 passed because role separation, evidence retention, hashes, failures,
+  and output contracts were complete with no test-informed retuning. Gate 3
+  failed. Outcome: **No Defensible Graph-Prior Benefit**.
+
+**Invalidated replay and sensitivity robustness**
+
+- Reconstructed missing Phase 4 machine outputs for diagnosis only. Although
+  all 23,040 selected replays reported backend success, 15,081 failed the frozen
+  numerical contract; 19,248 coefficient vectors, 13,312 Top-1 rankings, and
+  736/1,280 selections materially changed; 28 aggregate effect directions
+  reversed.
+- The separate finite-difference study retained 45 alternative matrices across
+  n45/n60/n75, five steps (0.001--0.1 L/s), and demand multipliers 0.8/1.0/1.2.
+  Four hydraulic column generations failed, median independent-response
+  mismatch was 2.51%, maximum mismatch was 29.93%, and frozen-selection effects
+  changed direction in multiple size/space groups. Primary matrices were not
+  replaced.
+- Evidence: `results/workstreams/numerically_verified_topology_prior_replication_v1/RESULT_INDEX.md`.
+
 ## Parallel canonical nonlinear and ML track
 
 **Purpose and separation from Phase 0-4**

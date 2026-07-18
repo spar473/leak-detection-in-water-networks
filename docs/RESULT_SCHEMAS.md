@@ -774,3 +774,70 @@ SciPy MINPACK `hybr` does not expose them.
 denominators, full-size independent-engine coverage, output formats, and the
 claim boundary. The suite is generated only by
 `scripts/build_phase2_publication_figures.py`.
+
+## Numerically verified topology-prior workstream
+
+Status: authoritative index under
+`results/workstreams/numerically_verified_topology_prior_replication_v1/RESULT_INDEX.json`.
+Historical Phase 4 machine outputs are not substituted for these schemas.
+
+### Solver validity cases
+
+`solver_validity_final_v4/solver_validation_cases.csv` contains one row per
+retained exact-fit, bounded-grid, unrestricted-grid, or adversarial case.
+Required groups are identity and leak view; objective parameters and scaling;
+backend/reference status; data and augmented residuals; objective components;
+normalised KKT or unrestricted stationarity; projected gradients; coefficient,
+prediction, ranking, support, and objective gaps; exact-fit requirement; and
+`validity_pass` plus a semicolon-delimited failure reason. The paired NPZ stores
+production/reference coefficients, gradients, and truth vectors with explicit
+lengths.
+
+### Calibration package
+
+Each view under `replication_final_v3/<view>/calibration/` contains:
+
+- `calibration_grid_summary.csv`: dataset, seed, size, sensor count, inverse
+  space, measurement mode, method, lambda/gamma, attempted/valid solve counts,
+  and every selection metric;
+- `calibration_selections.csv`: exactly one selected configuration for each
+  dataset/space/mode/method cell, chosen by the frozen ordering;
+- `calibration_validity.json`: attempted, valid, and failed solve totals; a
+  nonzero failure count blocks selection freezing;
+- `calibration_selection_snapshot.json`: grid, selection, validity, and
+  per-dataset artifact hashes with `test_files_read: false`;
+- `per_solve/*.csv.gz` and `*.npz`: scalar diagnostics/metrics and aligned
+  production/reference coefficient, gradient, and truth vectors.
+
+### Corrected test package
+
+Each view under `replication_final_v3/<view>/test/` contains an authorization
+record, compressed per-solve diagnostics/vectors, `test_results.csv.gz`, and a
+completion record. Test rows include full identity and selected parameters;
+backend/reference status; objective, residual, KKT/stationarity, and comparison
+diagnostics; localisation, matched multi-leak, support, reconstruction,
+mass-distribution, roughness/entropy, and inspection-burden metrics; and an
+explicit validity state. Failed rows remain in attempted denominators.
+
+### Analysis and audit tables
+
+`analysis_final/` contains pooled, dataset, seed, size, and common-support method
+summaries; case-, dataset-, seed-, size-, and common-support paired effects;
+5,000-replicate seed-cluster descriptive intervals; failure counts;
+calibration-transfer and selection-distribution tables; and predeclared
+oversmoothing/mechanism cases. Positive paired effects always mean Graph
+Positive Ridge is better than the named comparator.
+
+`invalidated_vs_corrected_audit/` retains reconstructed invalidated
+coefficients, recomputed validity, coefficient/prediction/ranking/support
+differences, selection changes, effect-direction changes, and claim
+consequences. These rows have diagnostic evidence status only.
+
+### Separate sensitivity-matrix robustness package
+
+`sensitivity_matrix_robustness_v2/` stores alternative matrix packages keyed by
+network, demand multiplier, and finite-difference step; column stability,
+matrix norm and correlation changes; hydraulic generation attempts/failures;
+independently simulated local-linearity mismatches; and frozen-selection inverse
+metrics. Unavailable inversions caused by failed hydraulic columns are explicit
+invalid rows and are not mixed into the primary fixed-matrix estimand.

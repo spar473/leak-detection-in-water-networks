@@ -164,11 +164,33 @@ results/**/_tmp*/
 results/**/_tmp*/**
 results/**/*.db
 results/**/*.db-journal
+!results/workstreams/
+!results/workstreams/numerically_verified_topology_prior_replication_v1/
+!results/workstreams/numerically_verified_topology_prior_replication_v1/**
+results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity/ATTEMPT_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final/SUPERSEDED_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final_v2/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final_v2/SUPERSEDED_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final_v3/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final_v3/SUPERSEDED_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/replication/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/replication/ATTEMPT_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final/ATTEMPT_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v2/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v2/ATTEMPT_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v3/analysis/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v3/analysis/ATTEMPT_READOUT.md
+results/workstreams/numerically_verified_topology_prior_replication_v1/sensitivity_matrix_robustness/**
+!results/workstreams/numerically_verified_topology_prior_replication_v1/sensitivity_matrix_robustness/ATTEMPT_READOUT.md
 **/archive/
 **/archive/**
 **/*archive*/
 **/*archive*/**
 *.log
+.mplconfig/
 
 # Generated data (keep structure, ignore contents)
 data/networks_generated_batch/

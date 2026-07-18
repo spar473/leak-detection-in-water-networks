@@ -319,8 +319,10 @@ relax the generation gate. See `CROSS_SEED_GENERALISATION_PROTOCOL.md` and
 
 ## Phase 4 graph-structured inverse method
 
-Phase 4 reads the frozen successful Phase 3 subset. Run the stages in order so
-each calibration selection is persisted before its corresponding test:
+Phase 4 is retained for historical reconstruction only. Its bounded TRF solver
+is numerically invalidated, so these commands do not reproduce authoritative
+scientific evidence. They are used only under a new output directory for the
+formal invalidated-versus-corrected audit:
 
 ```bash
 python scripts/run_phase4_graph_structured_inverse.py --stage prepare --output-dir <new-phase4-output>
@@ -332,10 +334,59 @@ python scripts/build_phase4_evidence.py --evidence-dir <new-phase4-output>
 ```
 
 Do not rerun or substitute missing Phase 3 hydraulic families. The exact
-contract is frozen in `GRAPH_STRUCTURED_INVERSE_PROTOCOL.md`; the retained
-result and reproduction status are in
-`PHASE4_CLOSEOUT.md` and
+historical contract is frozen in `GRAPH_STRUCTURED_INVERSE_PROTOCOL.md`; the
+historical closeout and package remain in `PHASE4_CLOSEOUT.md` and
 `results/next_phase/graph_structured_inverse_v1/`.
+
+## Numerically verified topology-prior research workstream
+
+The authoritative result index is
+`results/workstreams/numerically_verified_topology_prior_replication_v1/RESULT_INDEX.md`.
+Never rerun into an existing evidence directory. The maintained CPython 3.12
+environment and `requirements-external-validation.lock.txt` are authoritative.
+
+Run the frozen numerical gate before calibration:
+
+```bash
+python scripts/audit_topology_prior_freeze.py --output-dir <new-freeze-audit-output>
+python scripts/run_topology_prior_solver_validation.py --output-dir <new-gate1-output>
+```
+
+For a replication copy, the maintained runner reads the authoritative Gate 1
+summary and writes to a fresh directory. Keep this order exactly:
+
+```bash
+python scripts/run_verified_topology_prior_replication.py --stage prepare --output-dir <new-replication-output>
+python scripts/run_verified_topology_prior_replication.py --stage calibrate-two --output-dir <new-replication-output>
+python scripts/run_verified_topology_prior_replication.py --stage calibrate-one --output-dir <new-replication-output>
+python scripts/run_verified_topology_prior_replication.py --stage test-two --output-dir <new-replication-output>
+python scripts/run_verified_topology_prior_replication.py --stage test-one --output-dir <new-replication-output>
+```
+
+The frozen primary `test-two` stage writes complete outputs and then exits
+nonzero because two of 7,680 solves fail the numerical contract. This is the
+expected reproduced finding, not permission to change the solver or rerun the
+test. Verify both calibration-validity records and selection hashes before test
+access.
+
+Build summaries and the separate robustness/audit packages only after the
+frozen tests are complete:
+
+```bash
+python scripts/analyse_verified_topology_prior_replication.py --replication-dir <new-replication-output> --output-dir <new-analysis-output>
+python scripts/run_phase4_graph_structured_inverse.py --stage prepare --output-dir <new-invalidated-reconstruction>
+python scripts/run_phase4_graph_structured_inverse.py --stage calibrate --output-dir <new-invalidated-reconstruction>
+python scripts/run_phase4_graph_structured_inverse.py --stage one-leak-calibrate --output-dir <new-invalidated-reconstruction>
+python scripts/run_phase4_graph_structured_inverse.py --stage test --output-dir <new-invalidated-reconstruction>
+python scripts/run_phase4_graph_structured_inverse.py --stage one-leak-test --output-dir <new-invalidated-reconstruction>
+python scripts/audit_invalidated_vs_corrected_topology_prior.py --invalidated-dir <new-invalidated-reconstruction> --corrected-dir <new-replication-output> --output-dir <new-audit-output>
+python scripts/run_topology_prior_sensitivity_robustness.py --output-dir <new-sensitivity-output>
+python scripts/build_topology_prior_replication_reports.py --output-dir <new-report-output>
+```
+
+The report builder defaults to the authoritative package when verifying hashes;
+use its default only for repository reconciliation. Alternative sensitivity
+matrices remain separate and never replace the primary frozen matrices.
 
 ## Artifact and schema rules
 
