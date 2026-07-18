@@ -1,0 +1,51 @@
+{
+  "amendment_id": "post_run_static_typing_amendment_1",
+  "date": "2026-07-18",
+  "experiment_outputs_rerun": false,
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "reason": "After all frozen experiment outputs and reports were written, research-critical Pyright checks identified pandas and NumPy boundary ambiguities plus two inaccurate annotations. The source was amended with explicit runtime-equivalent array conversions, typing casts, and corrected annotations. No solver thresholds, objectives, grids, selections, data, metrics, statistics, gate decisions, or scientific output bytes changed.",
+  "verification": {
+    "pyright_files": 12,
+    "pyright_errors": 0,
+    "pyright_warnings": 0,
+    "ruff_status": "passed"
+  },
+  "verification_configuration": {
+    "path": "pyproject.toml",
+    "sha256": "4da791201f899cc5f28bd96d92bf50a0a7e0331caa54ca590830360dffb92ea7"
+  },
+  "source_changes": {
+    "scripts/analyse_verified_topology_prior_replication.py": {
+      "executed_sha256": "30ac1b4b70b055b184dc7b99a98b931625093c0e1276e0fc7ea70b74fc4ed8d9",
+      "current_sha256": "05229d8d4d9c7268140ffbca692ef4866394ec9d47736dbafee68f2e1cf4fcaa"
+    },
+    "scripts/audit_invalidated_vs_corrected_topology_prior.py": {
+      "executed_sha256": "32d1870b34212f4f02108b9ed96a969a7807b867dda7544ca6a9d0f1c4fccf4e",
+      "current_sha256": "bc5dd0913e3bcaeea83205f48ef65f57270a0e96dbcae99230e065dfd0985fa9"
+    },
+    "scripts/build_topology_prior_replication_reports.py": {
+      "executed_sha256": "545f47ebc36e6836939029438525094baa4e76b3664f6d4a7fc80702cd9f5bb9",
+      "current_sha256": "7a21d830ab3295dde520f5189dc629827423768af6136b51ca3b7e2796bc40e5"
+    },
+    "scripts/research_pipeline/verified_topology_metrics.py": {
+      "executed_sha256": "f0732ea29c128085c7d26761549a9342f7c19ab84ae22bb280138bfd9a679ab0",
+      "current_sha256": "d57bf1dc4cdd92507818266ac2cb3a8159867bdc261c355d4ac62fb24f5b85e1"
+    },
+    "scripts/research_pipeline/verified_topology_prior.py": {
+      "executed_sha256": "6bc4a25eee9c34aac0385b819a5091a2e604f23416e66326a84790479f7fcc1f",
+      "current_sha256": "5e16afdd4e898f3143c52b623745ac3135992718b2d4e9ce5c647c8ca34b36e6"
+    },
+    "scripts/run_topology_prior_sensitivity_robustness.py": {
+      "executed_sha256": "3f1934bddfa094774591f11568c1847ddd7cb5365697eba801d4df0281a170b0",
+      "current_sha256": "989c93d56095dc62dbc0e133a9b19d88f31c0d0a61ae9abebd12f361ee4ebf21"
+    },
+    "scripts/run_topology_prior_solver_validation.py": {
+      "executed_sha256": "cf16e6ad204fcaccd9937b5a88e01b8d2d15af5a44d59b0fb2d71343008a0785",
+      "current_sha256": "cee90ad13c134b0df999563526f0c88712781af1ac1a57d3b5db8c43511986e4"
+    },
+    "scripts/run_verified_topology_prior_replication.py": {
+      "executed_sha256": "4f6467f0c53de69f7bffcb4c0d6dffe9df19269421a0bfb0a67b7611c0808f0f",
+      "current_sha256": "00b364f417f540f82781b2e6167e575458e37563ff3b20a1f243ca22b461c51d"
+    }
+  }
+}

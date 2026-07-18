@@ -1,0 +1,25 @@
+{
+  "case_counts": {
+    "adversarial_synthetic": 10,
+    "retained_clean_exact_fit": 1040,
+    "retained_regularised_grid": 16000,
+    "retained_unrestricted_grid": 62400
+  },
+  "corrected_test_files_read": false,
+  "failed_cases": 0,
+  "failure_reasons": {},
+  "gate": "gate_1_numerical_validity",
+  "independent_reference": "scipy.optimize.lsq_linear(method='bvls')",
+  "max_exact_fit_relative_data_residual": 4.026736022856201e-14,
+  "max_problem_scaled_objective_gap": 8.563040791488278e-09,
+  "max_production_normalised_kkt": 2.69610228097347e-16,
+  "max_production_relative_data_residual": 0.999877692624665,
+  "max_protocol_objective_gap": 1.1213947156409382e-23,
+  "max_reference_normalised_kkt": 7.814586268754676e-14,
+  "max_unrestricted_reference_stationarity": 1.5227180468514306e-09,
+  "max_unrestricted_stationarity": 3.9132777217634206e-09,
+  "production_backend": "scipy.optimize.nnls",
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "status": "passed",
+  "total_cases": 79450
+}

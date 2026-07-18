@@ -1,0 +1,30 @@
+{
+  "amendment": 3,
+  "bounded_objectives_or_settings_changed": false,
+  "corrected_test_files_read": false,
+  "expanded_gate_1": {
+    "failed_cases": 0,
+    "retained_bounded_and_adversarial_cases": 17050,
+    "retained_unrestricted_cases": 62400,
+    "status": "passed",
+    "summary_sha256": "e6f73a1c8befa2c8f24550681164918ff79c7a5babe7f39a66c8b61801775424",
+    "total_cases": 79450
+  },
+  "rejected_derived_calibration": {
+    "attempted_solves": 461760,
+    "failed_unrestricted_solves": 43,
+    "selection_snapshot_sha256": "a1577d79fd4f9c96035c0d3b2a02456d3a042743187b6f57e229b148454449d3",
+    "status": "superseded",
+    "test_directories_exist": false,
+    "test_files_read": false
+  },
+  "frozen_unrestricted_solver": {
+    "common_scale": "max(||b||_2, float64 tiny)",
+    "production": "scipy.linalg.lstsq(lapack_driver='gelsy', cond=1e-10)",
+    "reference": "scipy.linalg.lstsq(lapack_driver='gelsd', cond=1e-10)"
+  },
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "protocol_sha256": "7130ade900957bd4aef68eefe6020907c7a33e12d0fe2a93ae2329413e9ee92c",
+  "solver_source_sha256": "6bc4a25eee9c34aac0385b819a5091a2e604f23416e66326a84790479f7fcc1f",
+  "source_commit_before_workstream": "fa90f9267c59e2102f3f0011ab5e27d6f82afd5a"
+}

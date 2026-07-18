@@ -1,0 +1,23 @@
+{
+  "final_language": "The corrected frozen replication did not establish a reproducible and practically meaningful benefit from graph-Laplacian regularisation under the tested assumptions.",
+  "gate_1": {
+    "cases": 79450,
+    "failures": 0,
+    "status": "passed"
+  },
+  "gate_2": {
+    "reason": "Frozen inputs, role separation, deviations, coefficients, diagnostics, hashes, selections, metrics, failures, and outputs are complete; no test-informed retuning occurred.",
+    "status": "passed"
+  },
+  "gate_3": {
+    "reasons": [
+      "two primary corrected-test baseline solves fail the numerical contract",
+      "the matched-baseline 0.25-hop threshold is not met across conditions",
+      "direction is not consistent across four of five seeds, spaces, and sizes",
+      "the joint support, burden, and sensitivity contract is not met"
+    ],
+    "status": "failed"
+  },
+  "outcome": "No Defensible Graph-Prior Benefit",
+  "protocol_id": "numerically_verified_topology_prior_replication_v1"
+}

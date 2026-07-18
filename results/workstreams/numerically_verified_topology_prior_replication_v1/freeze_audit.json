@@ -1,0 +1,52 @@
+{
+  "actual_committed_input_hashes": {
+    "results/next_phase/cross_seed_generalisation_v1/dataset_manifest.csv": "03331666748a2df0d7f49ab3165eb38cd3da26e010de722c54a5ff1b2b9acbd9",
+    "results/next_phase/cross_seed_generalisation_v1/scenario_manifest.csv": "c63749ab87c4898fe2efdf495d596c6bf08e6f91e6ed69f45d67c2cd473d4144"
+  },
+  "audit_source_commit": "fa90f9267c59e2102f3f0011ab5e27d6f82afd5a",
+  "branch": "kevin-test",
+  "corrected_test_files_read": false,
+  "frozen_counts": {
+    "calibration_two_leak_rows": 520,
+    "failed_networks_retained": 13,
+    "seed_count": 5,
+    "successful_networks": 12,
+    "successful_sensor_configurations": 40,
+    "test_two_leak_rows": 480
+  },
+  "invalidated_implementation_commit": "27ce09c028bbace14d2264b4b4467f042617e5ea",
+  "inventory_rows": 547,
+  "inventory_sha256": "505b5bd9572593cdeeb45c4e8ea9fc0421c085a6301e513c726772c67ae58337",
+  "legacy_expected_hashes": {
+    "results/next_phase/cross_seed_generalisation_v1/dataset_manifest.csv": "7cc0edc8d7c2d1061d248eefa651636a577bae3a4954777d1bc9738d13ea6cd1",
+    "results/next_phase/cross_seed_generalisation_v1/scenario_manifest.csv": "81dbb19ccff7a3f3e63d777cb15ade99a7d14ba89143e7d2d5c8d9df8780f2d3"
+  },
+  "legacy_hash_mismatches": [
+    "results/next_phase/cross_seed_generalisation_v1/dataset_manifest.csv",
+    "results/next_phase/cross_seed_generalisation_v1/scenario_manifest.csv"
+  ],
+  "missing_invalidated_phase4_machine_outputs": [
+    "protocol_snapshot.json",
+    "dataset_manifest.csv",
+    "scenario_manifest.csv",
+    "phase3_network_manifest.csv",
+    "laplacian_manifest.csv",
+    "calibration_grid_summary.csv",
+    "calibration_selections.csv",
+    "calibration_selection_snapshot.json",
+    "test_results.csv",
+    "one_leak_calibration_grid_summary.csv",
+    "one_leak_calibration_selections.csv",
+    "one_leak_calibration_selection_snapshot.json",
+    "one_leak_test_results.csv",
+    "controlled_comparison_summary.csv",
+    "paired_graph_comparison.csv",
+    "seed_level_graph_comparison.csv",
+    "pooled_graph_comparison.csv",
+    "phase4_summary.json",
+    "reproduction_audit.json"
+  ],
+  "phase4_frozen_parent": "c9320bd6a15d17dca6d21f505f8db74ae90aa6a6",
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "status": "frozen_before_solver_change_and_corrected_test_access"
+}
