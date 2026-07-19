@@ -1,0 +1,80 @@
+{
+  "status": "fresh_holdout_graph_aware_zone_evaluation",
+  "interpretation": "The zone layer groups physically near shortlist nodes with similar sensor signatures. It is an inspection aid, not a deterministic guarantee of exact leak location.",
+  "selection_rule": "Preserve every node in the adaptive shortlist, then choose a grouping threshold whose mean zone size is closest to two nodes. Zones are prioritised but not pruned.",
+  "zone_calibration_seeds": [
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006
+  ],
+  "holdout_seeds": [
+    17001,
+    17002,
+    17003,
+    17004,
+    17005,
+    17006,
+    17007,
+    17008,
+    17009,
+    17010
+  ],
+  "coverage_target": 0.95,
+  "policy": {
+    "affinity_threshold": 0.7,
+    "max_zones": 10,
+    "max_graph_hops": 2,
+    "hydraulic_weight": 0.6,
+    "topology_weight": 0.25,
+    "geographic_weight": 0.15
+  },
+  "selected_calibration": {
+    "affinity_threshold": 0.7,
+    "max_zones": 10,
+    "cases": 360,
+    "zone_coverage": 0.9638888888888889,
+    "zone_coverage_ci_low": 0.9555555555555556,
+    "zone_coverage_ci_high": 0.9722222222222222,
+    "any_truth_coverage": 0.9861111111111112,
+    "full_shortlist_coverage": 0.9638888888888889,
+    "mean_selected_zones": 5.011111111111111,
+    "mean_selected_nodes": 9.108333333333333,
+    "mean_zone_size": 1.8176274944567627
+  },
+  "calibration": {
+    "cases": 360,
+    "zone_coverage": 0.9638888888888889,
+    "any_truth_coverage": 0.9861111111111112,
+    "full_shortlist_coverage": 0.9638888888888889,
+    "mean_selected_zones": 5.011111111111111,
+    "mean_selected_nodes": 9.108333333333333,
+    "median_selected_nodes": 10.0,
+    "mean_nodes_inspected_to_truth_when_covered": 4.138328530259366,
+    "median_nodes_inspected_to_truth_when_covered": 4.0,
+    "p90_nodes_inspected_to_truth_when_covered": 7.0,
+    "all_truth_in_first_zone": 0.5083333333333333,
+    "all_truth_within_first_two_zones": 0.8416666666666667,
+    "all_truth_within_first_three_zones": 0.9
+  },
+  "fresh_holdout": {
+    "cases": 600,
+    "zone_coverage": 0.9633333333333334,
+    "any_truth_coverage": 0.9866666666666667,
+    "full_shortlist_coverage": 0.9633333333333334,
+    "mean_selected_zones": 5.041666666666667,
+    "mean_selected_nodes": 9.03,
+    "median_selected_nodes": 10.0,
+    "mean_nodes_inspected_to_truth_when_covered": 4.179930795847751,
+    "median_nodes_inspected_to_truth_when_covered": 4.0,
+    "p90_nodes_inspected_to_truth_when_covered": 8.0,
+    "all_truth_in_first_zone": 0.5,
+    "all_truth_within_first_two_zones": 0.8033333333333333,
+    "all_truth_within_first_three_zones": 0.8783333333333333
+  },
+  "holdout_target_met": true,
+  "exact_node_accuracy_retained_for_reference": 0.435,
+  "leak_count_accuracy_retained_for_reference": 0.7366666666666667
+}

@@ -1,0 +1,7 @@
+noise_level,true_leak_count,cases,zone_coverage,any_truth_coverage,full_shortlist_coverage,mean_selected_zones,mean_selected_nodes,exact_support_rate,leak_count_accuracy
+0.0,1,100,0.98,0.98,0.98,5.01,8.74,0.74,1.0
+0.0,2,100,0.99,1.0,0.99,5.02,8.76,0.31,0.5
+0.01,1,100,0.97,0.97,0.97,5.07,8.94,0.63,0.98
+0.01,2,100,0.92,1.0,0.92,5.06,8.92,0.3,0.55
+0.05,1,100,0.97,0.97,0.97,5.05,9.22,0.47,0.91
+0.05,2,100,0.95,1.0,0.95,5.04,9.6,0.16,0.48
