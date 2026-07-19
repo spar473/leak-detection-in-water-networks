@@ -25,7 +25,8 @@
 
 The curated top-level hash index is `RESULT_INDEX.json`; each supplement's
 manifest hashes every file within that package. Historical attempts are
-retained and labelled by local `ATTEMPT_READOUT.md` or
-`SUPERSEDED_READOUT.md` files. Completion supplements v1 and v2 are superseded.
-The reconstructed Phase 4 package is diagnostic and invalidated; it is not the
-authoritative result.
+retained under `archive/` and labelled by local `ATTEMPT_READOUT.md` or
+`SUPERSEDED_READOUT.md` files. Completion supplements v1 and v2 are fully
+versioned there as superseded reporting evidence. The reconstructed Phase 4
+package remains active diagnostic evidence because the corrected comparison
+uses it, but it is not the authoritative result.

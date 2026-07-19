@@ -1,8 +1,0 @@
-priority,next_step,reason,expected_output,supervisor_decision_needed
-1,Confirm final metric hierarchy,The report needs a defensible headline metric set,Approved metric order for tables and figures,Yes
-2,Generate noise-consistent placement comparisons,Clean alternative placements should not be compared with noisy current rows,Fair noisy placement benchmark in a new output folder,Yes
-3,Expand regional-refinement validation,Smoke validation is too small for final claims,Full validation summary with improved unchanged and worsened cases,Yes
-4,Stabilise constrained solver comparison,Non-negativity is physically important and solver claims need same-row comparison,Constrained solver table across fixed networks,No
-5,Prepare ambiguity case study,Correlated sensitivity signatures explain failure modes better than Top-1 alone,One concise figure and table for final report,No
-6,Decide WNTR or EPANET scope,External hydraulic comparison could strengthen validation but may cost time,Small feasibility result or documented deferral,Yes
-7,Defer UI unless requested,Validation is currently more important than interface polish,Clear decision to prioritise validation over UI,Yes

@@ -29,6 +29,30 @@ Current result folders:
 - `titahi_bay_gloaming_hill_n45_sensors8/`: conservative sensor-density result set.
 - `titahi_bay_gloaming_hill_n60_sensors12/`: higher-detail topology result set.
 
+Cross-network grids, validation packages, and maintained visual summaries also
+remain directly under `results/current/` because current scorecards, scripts, or
+schema tests use them. Historical notes, dated meeting material, duplicate
+readouts, and the unreferenced maintenance demo are indexed under
+`results/current/archive/`.
+
+## Frozen Phase 0-4 evidence
+
+`results/next_phase/` contains the retained grouped evaluation, external
+hydraulic validation, numerical-stability, cross-seed, historical graph-method,
+and publication-figure packages. Despite the directory name, these are frozen
+evidence authorities and remain directly in place.
+
+Only explicitly failed or superseded attempts are under
+`results/next_phase/archive/`. Its `README.md` maps each archived package to its
+original role and explains how to resolve pre-migration paths in frozen records.
+
+## Research workstreams
+
+The authoritative verified topology-prior workstream is
+`results/workstreams/numerically_verified_topology_prior_replication_v1/`.
+Superseded solver, replication, robustness, and reporting attempts are retained
+under its local `archive/`; `RESULT_INDEX.md` is the current reading path.
+
 ## Previous Generated
 
 Use `results/previous_generated/` for older results that are still useful for
