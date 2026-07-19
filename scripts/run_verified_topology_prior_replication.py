@@ -51,7 +51,13 @@ WORKSTREAM = (
     / "numerically_verified_topology_prior_replication_v1"
 )
 DEFAULT_OUTPUT = WORKSTREAM / "replication_final_v3"
-PROTOCOL = ROOT / "docs" / "NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md"
+PROTOCOL = (
+    ROOT
+    / "docs"
+    / "archive"
+    / "frozen_validation"
+    / "NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md"
+)
 GATE1 = WORKSTREAM / "solver_validity_final_v4" / "solver_validity_summary.json"
 FREEZE_AUDIT = WORKSTREAM / "freeze_audit.json"
 MODES = ("clean", "scenario_noisy")

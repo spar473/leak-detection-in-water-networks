@@ -7,8 +7,9 @@
 > the evidence current through the numerically verified topology-prior
 > replication, start with `PROJECT_GUIDE.md`; for
 > supported commands use `REPRODUCTION.md`; for dated decisions and failed
-> approaches use `RESEARCH_LOG.md`. The shorter guides may duplicate this file
-> by design. The July 2 long-form branch snapshot remains separately preserved
+> approaches use `RESEARCH_LOG.md`; for the combined validation map use
+> `VALIDATION_CONTRACTS.md`. The shorter guides may duplicate this file by
+> design. The July 2 long-form branch snapshot remains separately preserved
 > at `archive/COMPLETE_DOCUMENTATION.md` because it contains a different audit
 > of the later map-backed pipeline.
 
@@ -155,14 +156,31 @@ root readable without losing reliable future-agent instruction loading.
 | `EXPERIMENT_LOG.md` | ignored local `docs/archive/EXPERIMENT_LOG.md` | Original April narrative retained locally; durable findings are consolidated into this document and `RESEARCH_LOG.md` |
 
 The dependency files remain at root intentionally. Their exact paths are read
-by CI and cited or hashed by frozen protocols and result manifests. Similarly,
-the Phase 0-4 protocols and closeouts remain directly under `docs/` because
-phase runners and evidence packages refer to their exact paths and, for several
-protocols, validate their content hashes.
+by CI and cited or hashed by frozen protocols and result manifests. The Phase
+0-4 protocols, closeouts, freeze note, and schema were subsequently consolidated
+under `docs/archive/frozen_validation/` on 2026-07-19 without content changes.
+Maintained runners now resolve the archived authorities, while historical
+manifests retain their pre-migration path strings.
 
 Existing tracked archive trees containing unique research evidence remain in
-Git. Files newly retired during this cleanup are stored locally under ignored
-`archive/` directories and will not be added to future commits.
+Git. Files newly retired during this cleanup may remain local-only under ignored
+`archive/` directories; excluding those local moves from publication leaves the
+previously tracked result evidence at its established paths.
+
+### Documentation validation-contract consolidation (2026-07-19)
+
+The normal reader-facing path is now exactly `README.md`, `PROJECT_GUIDE.md`,
+`REPRODUCTION.md`, `RESEARCH_LOG.md`, and this comprehensive document.
+`VALIDATION_CONTRACTS.md` is the one optional active validation guide. It
+combines the shared evidence rules, phase sequence, gate meanings, outcomes, and
+an exact map to the archived authorities.
+
+The source protocols and closeouts were moved rather than deleted. Their names
+and contents remain unchanged under `docs/archive/frozen_validation/`, and that
+tracked directory also preserves the baseline freeze and detailed result schema.
+`REPOSITORY_MAINTENANCE.md` remains active only because root `AGENTS.md` uses it
+as repository-maintenance infrastructure. No frozen result package or generated
+report was rewritten to disguise its original path references.
 
 The historical detail below is kept rather than silently rewritten because it
 documents earlier APIs, assumptions, and commands. Confirm any command against
@@ -2007,9 +2025,11 @@ P4P/
 |   |-- REPRODUCTION.md
 |   |-- RESEARCH_LOG.md
 |   |-- COMPLETE_DOCUMENTATION.md
+|   |-- VALIDATION_CONTRACTS.md
 |   |-- REPOSITORY_MAINTENANCE.md
-|   |-- frozen protocols and closeouts
-|   `-- archive/ (tracked historical evidence plus ignored local additions)
+|   `-- archive/
+|       |-- frozen_validation/ (tracked protocols, closeouts, freeze, schemas)
+|       `-- other tracked historical evidence plus ignored local additions
 |-- data/
 |   |-- current/
 |   |-- previous_generated/
@@ -2026,9 +2046,10 @@ The only root files are repository control/orientation files and dependency
 contracts that must stay at fixed paths. There are no active root-level Python
 files. `scripts/` holds maintained commands and their shared support modules;
 `forward-model-refined/` and `inverse-model/` hold implementation code;
-`tests/` holds the maintained regression suite; `docs/` holds canonical guides
-and frozen research contracts; `data/` and `results/` separate active,
-previously generated, and archival evidence.
+`tests/` holds the maintained regression suite; `docs/` holds the canonical
+guides, the combined validation map, maintenance instructions, and archived
+research contracts; `data/` and `results/` separate active, previously
+generated, and archival evidence.
 
 The following tree is retained as the historical April implementation snapshot
 described by the original body of this document. Its root paths are not the

@@ -1,0 +1,111 @@
+# Validation Contracts
+
+This is the single active guide to the project's frozen evaluation protocols,
+phase closeouts, numerical gates, and result schemas. It is written for normal
+reading; the exact preregistered source documents are preserved byte-for-byte
+under `archive/frozen_validation/` and remain the authority when an exact
+threshold, hash, denominator, or historical decision is required.
+
+The canonical reading path remains:
+
+1. `../README.md`
+2. `PROJECT_GUIDE.md`
+3. `REPRODUCTION.md`
+4. `RESEARCH_LOG.md`
+5. `COMPLETE_DOCUMENTATION.md`
+
+Read this document only when checking why a validation gate passed or failed,
+which evidence can support a claim, or where an exact frozen contract is kept.
+
+## Rules shared by every validation
+
+- Freeze calibration and untouched-test roles before parameter selection.
+- Keep alternate views of the same scenario in the same split.
+- Never select a method, candidate rule, or regularisation value using test
+  labels.
+- Keep clean, scenario-noisy, oracle-diagnostic, and deployable-style evidence
+  visibly separate.
+- Retain failed hydraulic and inverse solves in the declared denominator.
+- Do not replace failed large networks with easier networks or new seeds.
+- Report localisation, support coverage, and inspection burden before using
+  residual norm as supporting evidence.
+- Preserve frozen inputs and outputs. Reproductions write to a new named
+  directory and never overwrite an evidence package.
+
+## Combined validation sequence
+
+| Validation | Question | Frozen decision rule | Current outcome |
+| --- | --- | --- | --- |
+| Grouped Phase 0 evaluation | Do calibration-selected parameter and candidate policies transfer to untouched scenarios? | Use 13 calibration and 12 test scenarios per dataset, group all views of one scenario, and persist selections before test access. | Graph-primary selection did not consistently beat residual-minimum selection; the independent Python 3.12 audit changed 179 of 864 selections, so it remains a separate environment audit. |
+| Phase 1 external hydraulics | Does the simplified local solver agree with EPANET 2.2 under matched assumptions, and do external sensitivities change localisation? | Pass equation/sign checks before canonical and sensitivity checks; retain the expected legacy-cache mismatch rather than weakening its threshold. | Matched hydraulic and fresh-sensitivity checks passed. EPANET sensitivities improved all-node NNLS Top-1 but did not remove structural ambiguity. |
+| Phase 2 numerical stability | Where does zero-start hydraulic convergence fail, and which declared intervention recovers failures? | Run all 77 cases without retries, retain every failure, and compare named interventions without silently replacing the historical comparator. | Zero-start failed 18 cases; flow-derived initial heads recovered all 18 without losing a prior success. It remains a labelled intervention. |
+| Phase 3 cross-seed generalisation | Do conclusions transfer across independent generated networks and sizes? | Freeze five seeds and all 25 planned networks; failed sensitivity generations remain in the denominator and block full-family claims. | All n100 and n150 sensitivity generations failed. Evidence is restricted to successful n45-n75 families and does not support full-family generalisation. |
+| Historical Phase 4 graph comparison | Does Graph Positive Ridge improve on matched baselines? | Compare on the frozen successful Phase 3 subset with calibration/test separation. | The original bounded-solver result is numerically invalidated and is retained only as historical provenance. |
+| Numerically verified topology-prior replication | Does the graph prior provide a reproducible and practically meaningful improvement after independent numerical validation? | Gate 1 validates solvers before calibration/test; Gate 2 checks experimental integrity; Gate 3 requires the preregistered practical benefit across spaces, modes, and seeds. | Gate 1 passed 79,450 pre-test cases. Two primary test KKT failures were retained. Gate 2 passed, Gate 3 failed: **No Defensible Graph-Prior Benefit**. |
+
+## How the three topology-prior gates fit together
+
+```text
+Gate 1: Are the numerical solvers independently valid?
+  -> yes: 79,450 / 79,450 pre-test cases passed
+
+Gate 2: Was the frozen experiment conducted without test-informed repair?
+  -> yes: selections and hashes were frozen; two test failures were retained
+
+Gate 3: Did Graph Positive Ridge meet the practical benefit contract?
+  -> no: the only positive matched-distance effect was below the threshold
+
+Final decision
+  -> No Defensible Graph-Prior Benefit
+```
+
+Gate 1 does not mean every later test solve must pass. It means the declared
+solver implementation passed the pre-test validation surface. The two failures
+seen only after opening the primary test partition were therefore kept as test
+findings rather than used to tune or rerun the experiment.
+
+## Exact archived authorities
+
+These files were moved on 2026-07-19 without changing their contents:
+
+| Archived file | Exact role |
+| --- | --- |
+| `archive/frozen_validation/EVALUATION_PROTOCOL.md` | Grouped calibration/test, selection, candidate-policy, and evidence-role contract |
+| `archive/frozen_validation/EVALUATION_BASELINE_FREEZE.md` | Phase 0 environment, test, artifact, and source freeze |
+| `archive/frozen_validation/EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md` | Phase 1 EPANET translation, equation, sensitivity, inverse, and tolerance contract |
+| `archive/frozen_validation/HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md` | Phase 2 case family, solver, intervention, and acceptance contract |
+| `archive/frozen_validation/CROSS_SEED_GENERALISATION_PROTOCOL.md` | Phase 3 seeds, sizes, split order, failure gate, and transfer contract |
+| `archive/frozen_validation/GRAPH_STRUCTURED_INVERSE_PROTOCOL.md` | Historical Phase 4 objective, grid, comparison, and reporting contract |
+| `archive/frozen_validation/NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md` | Corrected solver-validation, replication, sensitivity, and decision-gate contract |
+| `archive/frozen_validation/PHASE1_CLOSEOUT.md` | Exact Phase 1 outcomes and artifact map |
+| `archive/frozen_validation/PHASE2_CLOSEOUT.md` | Exact Phase 2 outcomes, failures, interventions, and artifact map |
+| `archive/frozen_validation/PHASE3_CLOSEOUT.md` | Exact Phase 3 denominators, scope boundary, and artifact map |
+| `archive/frozen_validation/PHASE4_CLOSEOUT.md` | Historical Phase 4 claim and correction history; now numerically invalidated |
+| `archive/frozen_validation/RESULT_SCHEMAS.md` | Detailed CSV/JSON field definitions and machine-readable output contracts |
+
+## Path migration and historical references
+
+Maintained phase runners now read the exact protocol bytes from
+`docs/archive/frozen_validation/`. Historical result manifests and generated
+reports are frozen evidence and may still name the former paths directly under
+`docs/`. Those recorded strings describe the repository layout at the time of
+the run and must not be rewritten in place.
+
+Resolve a historical reference such as
+`docs/CROSS_SEED_GENERALISATION_PROTOCOL.md` by inserting
+`archive/frozen_validation/` after `docs/`. The filename itself is unchanged.
+
+Previously tracked result evidence remains at its established versioned paths.
+Local result-archive moves are not part of this publication and must not be
+represented as remote evidence locations. If a scientific protocol is amended
+in future, create a new versioned protocol and record the relationship in
+`RESEARCH_LOG.md` rather than changing an archived authority.
+
+## Where to read next
+
+- Current results and interpretation: `PROJECT_GUIDE.md`.
+- Exact supported commands and expected nonzero exits: `REPRODUCTION.md`.
+- Chronology, failed attempts, and decisions: `RESEARCH_LOG.md`.
+- Long-form implementation history: `COMPLETE_DOCUMENTATION.md`.
+- Generated numerical reports: beside the corresponding package under
+  `results/`.

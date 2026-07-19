@@ -137,8 +137,9 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
 - The parallel nonlinear/ML track contains promising synthetic case studies,
   but it remains separate from the frozen Phase 0-4 linear evidence chain.
 
-Exact values, intervals, denominators, and caveats are recorded in
-`docs/PROJECT_GUIDE.md` and the phase closeouts.
+Exact values, intervals, denominators, and caveats are summarised in
+`docs/PROJECT_GUIDE.md`. `docs/VALIDATION_CONTRACTS.md` maps each validation to
+its byte-preserved protocol and closeout in the documentation archive.
 
 ## Repository map
 
@@ -150,7 +151,7 @@ Exact values, intervals, denominators, and caveats are recorded in
 | `tests/` | Unit, integration, schema, and scientific regression tests |
 | `data/current/` | Active canonical datasets and sensor-density grid |
 | `results/current/` | Current benchmark and analysis outputs |
-| `results/next_phase/` | Frozen Phase 0-4 protocols, evidence, and reproduction records |
+| `results/next_phase/` | Frozen Phase 0-4 evidence packages and retained attempts |
 | `data/archive/`, `results/archive/` | Historical evidence not used for new claims |
 
 The repository root intentionally contains no Python source files. Only files
@@ -160,21 +161,23 @@ the small agent-discovery file `AGENTS.md`, Git attributes/ignore rules,
 protocols, hashes, or retained result manifests. Detailed maintenance
 instructions live in `docs/REPOSITORY_MAINTENANCE.md`.
 
-Retired working files are kept only in ignored `archive/` folders beside
-their former locations. They remain available in this local checkout but are
-not part of future commits; frozen research evidence already tracked in older
-archive trees is retained for provenance.
+Retired working files may be kept in ignored local `archive/` folders beside
+their former locations. Previously tracked result evidence remains versioned at
+its established paths when those local archive moves are excluded from a
+publication.
 
 The root dependency files are intentionally not moved. CI and frozen research
 records refer to their exact paths, and several phase packages record their
-hashes. Likewise, detailed phase protocols and closeouts remain directly under
-`docs/` because runners and evidence packages depend on those paths.
+hashes. Detailed phase protocols, closeouts, freeze notes, and result schemas
+are versioned under `docs/archive/frozen_validation/`. Maintained runners
+resolve those archived authorities directly; frozen result manifests may retain
+their original pre-migration path strings as historical provenance.
 
 ## Data and evidence policy
 
 - `data/current/` and `results/current/` are the active working references.
-- `results/next_phase/` contains frozen Phase 0-4 packages, including failed
-  attempts and reproduction records.
+- `results/next_phase/` contains frozen Phase 0-4 packages, failed or superseded
+  attempts, and reproduction records.
 - `previous_generated/` and tracked archive trees are historical evidence, not
   substitutes for current inputs.
 - New experiments should write to a new named output directory. Do not
@@ -207,11 +210,15 @@ failure.
   approaches.
 - `docs/COMPLETE_DOCUMENTATION.md` — intentionally comprehensive long-form
   reference retained alongside the concise guides.
+- `docs/VALIDATION_CONTRACTS.md` — single combined validation overview and map
+  to exact archived protocols, closeouts, freezes, and schemas.
 - `docs/REPOSITORY_MAINTENANCE.md` — detailed cleanup, Git safety, evidence,
   verification, and future-agent instructions loaded through root `AGENTS.md`.
 
-Detailed preregistration protocols and phase closeouts remain in `docs/`; result
-reports stay beside their corresponding evidence packages.
+The five canonical documents remain the normal reading path. Exact
+preregistration sources are archival authorities rather than additional active
+guides; generated result reports stay beside their corresponding evidence
+packages.
 
 ## Main limitations
 

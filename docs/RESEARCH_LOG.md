@@ -3,9 +3,10 @@
 This log is the chronological research and maintenance record. It captures the
 purpose of each phase, work performed, important numerical outcomes, failed or
 infeasible approaches, decisions made, and the retained evidence location.
-Frozen protocols and generated result reports remain the numerical authority;
-this document explains how those artifacts relate and why the repository is in
-its current state.
+Frozen protocols under `archive/frozen_validation/` and generated result reports
+remain the numerical authority; `VALIDATION_CONTRACTS.md` is their combined
+active guide. This document explains how those artifacts relate and why the
+repository is in its current state.
 
 ## 2026-04-30 — Initial forward/inverse prototype
 
@@ -192,7 +193,7 @@ its current state.
   sensitivity geometry is effectively the same; it did not alter any frozen
   gate.
 - Evidence: `results/next_phase/external_hydraulic_validation_v1*/` and
-  `PHASE1_CLOSEOUT.md`.
+  `archive/frozen_validation/PHASE1_CLOSEOUT.md`.
 
 **Gate sequence and outcomes**
 
@@ -231,7 +232,7 @@ its current state.
 - Decision: keep flow-derived initialization as a separately labelled
   intervention pending cross-seed transfer and implementation audit.
 - Evidence: `results/next_phase/hydraulic_numerical_stability_v1/` and
-  `PHASE2_CLOSEOUT.md`.
+  `archive/frozen_validation/PHASE2_CLOSEOUT.md`.
 
 **Controlled comparison details**
 
@@ -269,7 +270,7 @@ its current state.
 - Decision: do not replace seeds, relax hydraulic gates, or infer large-family
   inverse performance from successful small networks.
 - Evidence: `results/next_phase/cross_seed_generalisation_v1/` and
-  `PHASE3_CLOSEOUT.md`.
+  `archive/frozen_validation/PHASE3_CLOSEOUT.md`.
 
 **Stage and scope details**
 
@@ -306,7 +307,7 @@ its current state.
   attempt 1 had a zero Ridge-runtime placeholder. Both attempts were preserved;
   corrections did not change cases, parameters, predictions, or denominators.
 - Evidence: `results/next_phase/graph_structured_inverse_v1/` and
-  `PHASE4_CLOSEOUT.md`.
+  `archive/frozen_validation/PHASE4_CLOSEOUT.md`.
 
 **Method and result details**
 
@@ -408,8 +409,9 @@ what Phase 4 reported, not current scientific evidence.
   complete, but the interpretation report did not use the protocol's exact
   25-section structure, five supplementary figure families were absent, and
   the existing main figures omitted explicitly required facets.
-- Preserved `completion_supplement_v1/` and `completion_supplement_v2/` as
-  superseded reporting attempts with explanatory readouts. Added authoritative
+- Preserved `archive/completion_supplement_v1/` and
+  `archive/completion_supplement_v2/` as superseded reporting attempts with
+  explanatory readouts. Added authoritative
   `completion_supplement_v3/` from frozen outputs only: the exact final report,
   five complete main figures, five missing supplementary figures, a formal
   completion audit, and a source/output hash manifest. The separate
@@ -493,6 +495,8 @@ what Phase 4 reported, not current scientific evidence.
   `RESULT_SCHEMAS.md`. These are frozen research contracts/evidence rather than
   duplicate user guides; phase runners and result packages reference their
   exact paths and several runners verify their hashes.
+- These files were consolidated into `archive/frozen_validation/` on
+  2026-07-19; see the later migration entry for the preserved-path policy.
 
 **Root-file audit and final disposition**
 
@@ -583,6 +587,39 @@ what Phase 4 reported, not current scientific evidence.
 
 - All work remains on `kevin-test`. No cleanup commit or push is made until the
   user reviews this final structure and explicitly authorises publication.
+
+## 2026-07-19 - Documentation validation-contract consolidation
+
+**Objective**
+
+- Keep the normal reading path to `README.md`, `PROJECT_GUIDE.md`,
+  `REPRODUCTION.md`, `RESEARCH_LOG.md`, and `COMPLETE_DOCUMENTATION.md` while
+  preserving every unique protocol, closeout, freeze record, and schema.
+
+**Migration**
+
+- Added `VALIDATION_CONTRACTS.md` as the single active explanation of the Phase
+  0-4 validation sequence, the corrected topology-prior gates, shared evidence
+  rules, and exact archive mapping.
+- Moved the seven protocol/freeze files, four phase closeouts, and
+  `RESULT_SCHEMAS.md` into the tracked
+  `docs/archive/frozen_validation/` directory without changing their contents.
+- Updated maintained Phase 2, Phase 3, historical Phase 4, and verified
+  topology-prior runners to resolve the archived protocol copies directly.
+- Kept `REPOSITORY_MAINTENANCE.md` active because root `AGENTS.md` loads that
+  exact file for repository safety and evidence-preservation instructions. It is
+  infrastructure rather than an additional reader-facing research document.
+
+**Research-preservation boundary**
+
+- Historical result manifests, generated reports, and archived protocols were
+  not rewritten. They may still record the former `docs/<filename>` paths,
+  which remain provenance for the layout used when those artifacts were frozen.
+- The combined guide explains the deterministic path mapping. The archived
+  filenames and bytes remain unchanged, so their scientific content and hash
+  identity are preserved.
+- No dataset, experiment output, metric, gate, or scientific conclusion changed
+  as part of the documentation migration.
 
 ## Open decisions
 

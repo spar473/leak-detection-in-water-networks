@@ -10,7 +10,7 @@ operational
 **Evidence current through:** numerically verified topology-prior replication,
 2026-07-18
 
-**Repository structure current through:** 2026-07-18 cleanup
+**Repository structure current through:** 2026-07-19 documentation consolidation
 
 ## Aim and claim boundary
 
@@ -62,8 +62,8 @@ all limited.
 
 The implementation authority is the code under
 `forward-model-refined/core/`. Exact equations, signs, and tolerances should be
-reported from the implementation and the frozen phase protocols, not inferred
-from older prose.
+reported from the implementation and the frozen phase protocols indexed by
+`VALIDATION_CONTRACTS.md`, not inferred from older prose.
 
 ### Inverse methods
 
@@ -144,8 +144,9 @@ cleanup.
   diagnostic explicitly studies it.
 - Retain failed hydraulic and solver attempts in their denominators.
 
-The exact grouped contract is frozen in `EVALUATION_PROTOCOL.md`. Important
-machine-readable schemas remain in `RESULT_SCHEMAS.md`.
+The combined validation map is `VALIDATION_CONTRACTS.md`. The exact grouped
+contract and machine-readable schemas remain byte-preserved under
+`archive/frozen_validation/`.
 
 ## Current evidence-backed conclusions
 
@@ -294,12 +295,11 @@ under-detected second leaks. These results are separate from the frozen Phase
 - Environment and commands: `REPRODUCTION.md`.
 - Dated decisions and failed attempts: `RESEARCH_LOG.md`.
 - Comprehensive long-form reference: `COMPLETE_DOCUMENTATION.md`.
-- Protocols and closeouts: the named `*_PROTOCOL.md`,
-  `EVALUATION_BASELINE_FREEZE.md`, and `PHASE*_CLOSEOUT.md` files in this
-  directory.
+- Combined validation overview: `VALIDATION_CONTRACTS.md`.
+- Exact protocols, closeouts, baseline freeze, and schemas:
+  `archive/frozen_validation/`.
 - Historical audits and narrative sources: `archive/`.
 - Generated readouts and figure guides: beside their evidence under `results/`.
-
-Archived and generated readouts are frozen records and may name active documents
-that were later consolidated. Resolve those historical pointers through this
-guide rather than editing evidence packages in place.
+Archived and generated readouts are frozen records and may name documents or
+result folders at their historical paths. Resolve document pointers through
+`VALIDATION_CONTRACTS.md` rather than editing evidence packages in place.

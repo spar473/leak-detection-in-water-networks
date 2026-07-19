@@ -5,6 +5,11 @@ order, and exact entry points for retained P4P evidence. Commands that write
 outputs should use a new named directory unless a task explicitly authorises
 refreshing a current or frozen package.
 
+`VALIDATION_CONTRACTS.md` is the single active overview of validation rules and
+gates. Exact preregistered protocols, closeouts, freeze notes, and result schemas
+are preserved under `archive/frozen_validation/`; maintained runners read those
+archived files directly.
+
 ## Supported environments
 
 The maintained interpreter series is CPython 3.12. The full test/development
@@ -238,8 +243,10 @@ python scripts/audit_phase0_py312_reproduction.py \
   --output-dir <new-audit-output>
 ```
 
-The rules, hashes, split contract, and expected inventory are in
-`EVALUATION_PROTOCOL.md` and `EVALUATION_BASELINE_FREEZE.md`.
+The combined explanation is in `VALIDATION_CONTRACTS.md`. Exact rules, hashes,
+split contract, and expected inventory are in
+`archive/frozen_validation/EVALUATION_PROTOCOL.md` and
+`archive/frozen_validation/EVALUATION_BASELINE_FREEZE.md`.
 
 ## Phase 1 external hydraulic validation
 
@@ -267,8 +274,9 @@ python scripts/build_phase1_ambiguity_supplement.py \
 
 The Phase 1D full command is expected to exit nonzero at the retained legacy
 cache check while its external-physics checks pass. Do not weaken the threshold
-or overwrite the historical cache. See
-`EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md` and `PHASE1_CLOSEOUT.md`.
+or overwrite the historical cache. See `VALIDATION_CONTRACTS.md`; exact details
+remain in `archive/frozen_validation/EXTERNAL_HYDRAULIC_VALIDATION_PROTOCOL.md`
+and `archive/frozen_validation/PHASE1_CLOSEOUT.md`.
 
 ## Phase 2 numerical stability
 
@@ -292,9 +300,10 @@ python scripts/audit_phase2_reproduction.py \
   --output <new-phase2-audit-json>
 ```
 
-Preserve zero-start rows as the historical comparator. The exact intervention
-contract is in `HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md` and
-`PHASE2_CLOSEOUT.md`.
+Preserve zero-start rows as the historical comparator. The combined explanation
+is in `VALIDATION_CONTRACTS.md`; the exact intervention contract and closeout are
+`archive/frozen_validation/HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md` and
+`archive/frozen_validation/PHASE2_CLOSEOUT.md`.
 
 ## Phase 3 cross-seed generalisation
 
@@ -314,8 +323,9 @@ python scripts/build_phase3_publication_figures.py --evidence-dir <new-phase3-ou
 ```
 
 Do not substitute failed n100/n150 families, change the epsilon/tolerance, or
-relax the generation gate. See `CROSS_SEED_GENERALISATION_PROTOCOL.md` and
-`PHASE3_CLOSEOUT.md`.
+relax the generation gate. See `VALIDATION_CONTRACTS.md`; exact details remain
+in `archive/frozen_validation/CROSS_SEED_GENERALISATION_PROTOCOL.md` and
+`archive/frozen_validation/PHASE3_CLOSEOUT.md`.
 
 ## Phase 4 graph-structured inverse method
 
@@ -333,9 +343,11 @@ python scripts/run_phase4_graph_structured_inverse.py --stage one-leak-test --ou
 python scripts/build_phase4_evidence.py --evidence-dir <new-phase4-output>
 ```
 
-Do not rerun or substitute missing Phase 3 hydraulic families. The exact
-historical contract is frozen in `GRAPH_STRUCTURED_INVERSE_PROTOCOL.md`; the
-historical closeout and package remain in `PHASE4_CLOSEOUT.md` and
+Do not rerun or substitute missing Phase 3 hydraulic families. The combined
+status is in `VALIDATION_CONTRACTS.md`. The exact historical contract and
+closeout remain in
+`archive/frozen_validation/GRAPH_STRUCTURED_INVERSE_PROTOCOL.md` and
+`archive/frozen_validation/PHASE4_CLOSEOUT.md`; the evidence package is
 `results/next_phase/graph_structured_inverse_v1/`.
 
 ## Numerically verified topology-prior research workstream
@@ -367,7 +379,9 @@ The frozen primary `test-two` stage writes complete outputs and then exits
 nonzero because two of 7,680 solves fail the numerical contract. This is the
 expected reproduced finding, not permission to change the solver or rerun the
 test. Verify both calibration-validity records and selection hashes before test
-access.
+access. The combined gate explanation is in `VALIDATION_CONTRACTS.md`; the exact
+contract is
+`archive/frozen_validation/NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md`.
 
 Build summaries and the separate robustness/audit packages only after the
 frozen tests are complete:
@@ -403,7 +417,8 @@ or any solver.
   contract requires them.
 - Keep result reports and figure guides beside the corresponding machine-
   readable artifacts.
-- Use `RESULT_SCHEMAS.md` for detailed CSV/JSON field expectations.
+- Use `VALIDATION_CONTRACTS.md` for the schema overview and
+  `archive/frozen_validation/RESULT_SCHEMAS.md` for exact CSV/JSON fields.
 
 ## Common mistakes
 

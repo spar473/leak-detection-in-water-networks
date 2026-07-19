@@ -66,18 +66,23 @@ documentation, tests, CI, or reproducibility instructions.
 The normal working documentation should be small and purposeful:
 
 - `README.md`: one-page project orientation, installation, the primary test
-  command, and links to the three documents below.
+  command, and links to the canonical documents below.
 - `docs/PROJECT_GUIDE.md`: project aim, method, current evidence-backed
   conclusion, limitations, and the next research decisions.
 - `docs/REPRODUCTION.md`: supported environments, dependencies, canonical
   datasets, and the exact commands for the baseline and current benchmark.
 - `docs/RESEARCH_LOG.md`: a dated, detailed record of major completed phases,
   procedures, decisions, failed approaches, outcomes, and supporting artifacts.
+- `docs/COMPLETE_DOCUMENTATION.md`: the intentionally comprehensive
+  long-form reference. It may duplicate the concise guides and should be updated
+  or clearly dated when implementation history is added; do not archive or
+  delete it merely because its information appears elsewhere.
 
-Keep `docs/COMPLETE_DOCUMENTATION.md` as the intentionally comprehensive
-long-form reference. It may duplicate the concise guides and should be updated
-or clearly dated when implementation history is added; do not archive or delete
-it merely because its information appears elsewhere.
+`docs/VALIDATION_CONTRACTS.md` is the one optional active validation guide. It
+maps the combined validation sequence to exact source protocols, closeouts,
+freeze notes, and schemas under `docs/archive/frozen_validation/`. Keep those
+archived authorities versioned and byte-preserved. Historical result artifacts
+may retain pre-migration paths and must not be rewritten merely to update links.
 
 Consolidate overlapping active documents into these canonical files. Remove
 superseded duplicate prose only after its useful content has been captured.

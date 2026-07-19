@@ -23,13 +23,13 @@ DEFAULT_OUTPUT = (
 )
 
 CONTRACT_FILES = (
-    "docs/CROSS_SEED_GENERALISATION_PROTOCOL.md",
-    "docs/PHASE3_CLOSEOUT.md",
-    "docs/GRAPH_STRUCTURED_INVERSE_PROTOCOL.md",
-    "docs/PHASE4_CLOSEOUT.md",
-    "docs/RESULT_SCHEMAS.md",
+    "docs/archive/frozen_validation/CROSS_SEED_GENERALISATION_PROTOCOL.md",
+    "docs/archive/frozen_validation/PHASE3_CLOSEOUT.md",
+    "docs/archive/frozen_validation/GRAPH_STRUCTURED_INVERSE_PROTOCOL.md",
+    "docs/archive/frozen_validation/PHASE4_CLOSEOUT.md",
+    "docs/archive/frozen_validation/RESULT_SCHEMAS.md",
     "docs/REPRODUCTION.md",
-    "docs/NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md",
+    "docs/archive/frozen_validation/NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md",
     "scripts/run_phase3_cross_seed_validation.py",
     "scripts/run_phase4_graph_structured_inverse.py",
     "scripts/research_pipeline/graph_structured_inverse.py",

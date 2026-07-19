@@ -41,7 +41,13 @@ DEFAULT_OUTPUT = (
     / "numerically_verified_topology_prior_replication_v1"
     / "solver_validity_final_v4"
 )
-PROTOCOL = ROOT / "docs" / "NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md"
+PROTOCOL = (
+    ROOT
+    / "docs"
+    / "archive"
+    / "frozen_validation"
+    / "NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md"
+)
 SOLVER_SOURCE = ROOT / "scripts" / "research_pipeline" / "verified_topology_prior.py"
 
 

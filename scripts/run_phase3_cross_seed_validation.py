@@ -39,7 +39,13 @@ from scripts.build_evaluation_protocol import (  # noqa: E402
 from scripts.build_methodology_deep_dive import column_metrics, l_curve_corner  # noqa: E402
 
 PROTOCOL_ID = "cross_seed_generalisation_v1"
-PROTOCOL_PATH = ROOT / "docs/CROSS_SEED_GENERALISATION_PROTOCOL.md"
+PROTOCOL_PATH = (
+    ROOT
+    / "docs"
+    / "archive"
+    / "frozen_validation"
+    / "CROSS_SEED_GENERALISATION_PROTOCOL.md"
+)
 PROTOCOL_SHA256 = "df009238a49f28e6ccb14b26b7572b8306610adddbdc063c18bd57cbd4cfe0e3"
 DEFAULT_OUTPUT = ROOT / "results/next_phase/cross_seed_generalisation_v1"
 GIS_SNAPSHOT = ROOT / "data/previous_generated/map_backed_titahi_bay_20260613/raw_gis"

@@ -34,7 +34,13 @@ from scripts.build_evaluation_protocol import (  # noqa: E402
 from scripts.run_phase3_cross_seed_validation import distance_context, load_partition  # noqa: E402
 
 PROTOCOL_ID = "graph_structured_inverse_v1"
-PROTOCOL = ROOT / "docs/GRAPH_STRUCTURED_INVERSE_PROTOCOL.md"
+PROTOCOL = (
+    ROOT
+    / "docs"
+    / "archive"
+    / "frozen_validation"
+    / "GRAPH_STRUCTURED_INVERSE_PROTOCOL.md"
+)
 SOURCE = ROOT / "results/next_phase/cross_seed_generalisation_v1"
 DEFAULT_OUTPUT = ROOT / "results/next_phase/graph_structured_inverse_v1"
 GRID = np.array([0.0, 1e-12, 3.1622776602e-11, 1e-9, 3.1622776602e-8, 1e-6, 3.1622776602e-5, 1e-3, 3.1622776602e-2, 1.0])

@@ -33,7 +33,13 @@ from core.solver import HydraulicSolver  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
 
 PROTOCOL_ID = "hydraulic_numerical_stability_v1"
-PROTOCOL_DOCUMENT = ROOT / "docs" / "HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md"
+PROTOCOL_DOCUMENT = (
+    ROOT
+    / "docs"
+    / "archive"
+    / "frozen_validation"
+    / "HYDRAULIC_NUMERICAL_STABILITY_PROTOCOL.md"
+)
 DEFAULT_OUTPUT = ROOT / "results" / "next_phase" / PROTOCOL_ID
 GIS_SNAPSHOT = ROOT / "data" / "previous_generated" / "map_backed_titahi_bay_20260613" / "raw_gis"
 NETWORK_SIZES = (45, 60, 75, 90, 100, 125, 150)
