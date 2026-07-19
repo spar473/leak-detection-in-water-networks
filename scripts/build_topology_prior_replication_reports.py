@@ -706,16 +706,16 @@ def main() -> None:
             for path in authoritative
         },
         "superseded_or_invalidated": [
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final_v2/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/solver_validity_final_v3/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/replication/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v2/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/replication_final_v3/analysis/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/solver_validity/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/solver_validity_final/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/solver_validity_final_v2/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/solver_validity_final_v3/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/replication/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/replication_final/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/replication_final_v2/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/replication_final_v3/analysis/",
             "results/workstreams/numerically_verified_topology_prior_replication_v1/invalidated_reconstruction/",
-            "results/workstreams/numerically_verified_topology_prior_replication_v1/sensitivity_matrix_robustness/",
+            "results/workstreams/numerically_verified_topology_prior_replication_v1/archive/sensitivity_matrix_robustness/",
         ],
     }
     index_path = WORKSTREAM / "RESULT_INDEX.json"
@@ -737,10 +737,11 @@ def main() -> None:
 5. `reports/SENSITIVITY_MATRIX_ROBUSTNESS_REPORT.md`
 6. `reports/REPRODUCTION_AUDIT.json`
 
-The complete hash index is `RESULT_INDEX.json`. Historical attempts are
-retained and labelled by local `ATTEMPT_READOUT.md` or
-`SUPERSEDED_READOUT.md` files. The reconstructed Phase 4 package is diagnostic
-and invalidated; it is not the authoritative result.
+The complete hash index is `RESULT_INDEX.json`. Historical attempts are under
+`archive/` and labelled by local `ATTEMPT_READOUT.md` or
+`SUPERSEDED_READOUT.md` files. The reconstructed Phase 4 package remains in the
+active workstream as a diagnostic dependency of the corrected comparison, but
+it is invalidated and is not the authoritative result.
 """
     (WORKSTREAM / "RESULT_INDEX.md").write_text(index_markdown)
     print(json.dumps(gate_decisions, sort_keys=True))

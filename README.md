@@ -125,6 +125,14 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
 - Phase 3 could not support full n45-n150 generalisation because every n100 and
   n150 sensitivity generation failed. Claims are restricted to successful
   n45-n75 families.
+- A separate EPANET closure follow-up completed matched matrices for all 25
+  frozen Phase 3 networks. Its unusually strong n150 clean NNLS result is
+  reproducible only as an exact-matrix noiseless ceiling and collapses under
+  the preregistered fixed linear noise/drift stress. All EPANET solves also
+  retained warning code 6 (negative pressures), so completion is only under the
+  frozen finite-state/continuity gate. This does not revise the frozen Phase 3
+  result; see
+  `results/workstreams/epanet_large_network_closure_v2/RESULT_INDEX.md`.
 - A later numerical audit invalidated the Phase 4 bounded-solver evidence:
   15,081 of 23,040 reconstructed selected test solves fail the frozen numerical
   contract despite backend-success flags.

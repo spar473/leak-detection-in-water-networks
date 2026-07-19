@@ -206,6 +206,28 @@ is positive in every seed.
 These results apply only to the successful generated n45-n75 family. Failed
 large networks remain in the denominator and may not be substituted.
 
+### EPANET large-network closure follow-up
+
+The separate `epanet_large_network_closure_v2` workstream completed matched
+EPANET all-junction sensitivity matrices for all 25 frozen Phase 3 networks
+(five seeds at n45, n60, n75, n100, and n150; 2,125/2,125 perturbation
+columns). This closes the hydraulic-completion gap for a new diagnostic, but
+does not correct or overwrite the historical Phase 3 local-solver outcome. All
+2,150 EPANET solves retained warning code 6, meaning negative pressure occurred
+at one or more positive-demand junctions. The states were finite and passed the
+frozen continuity gate (worst residual `7.37e-14 m3/s`), but completion must not
+be read as pressure-feasible or operational hydraulic validation.
+
+At each network's highest frozen sensor count, exact-matrix noiseless NNLS
+Top-1 means across five seeds were 0.745, 0.790, 0.751, 0.857, and 0.981 from
+n45 through n150. The n150 ceiling is therefore reproducible across seeds, but
+is not robust: under the frozen 0.1 mm independent sensor-noise stress its mean
+Top-1 was 0.078, and under combined noise plus common drift it was 0.060. These
+are linear matched-matrix stress results, not independent nonlinear truth.
+Fair sensor-fraction bands, seed-level rows, ambiguity diagnostics, and full
+denominators are indexed in
+`results/workstreams/epanet_large_network_closure_v2/RESULT_INDEX.md`.
+
 ### Numerically verified topology-prior replication
 
 The original Phase 4 bounded TRF implementation is numerically invalidated.
@@ -262,7 +284,8 @@ under-detected second leaks. These results are separate from the frozen Phase
   larger networks.
 - Phase 2 uses one controlled generated family; size and topology are
   confounded.
-- Phase 3 inverse claims exclude failed n100/n150 networks.
+- Frozen Phase 3 inverse claims exclude failed n100/n150 networks; the later
+  EPANET-only closure is a separate exact-matrix diagnostic.
 - Bootstrap intervals quantify synthetic experiment variation, not field
   confidence or Bayesian posterior uncertainty.
 - Candidate-constrained results assume an asset-informed shortlist is already

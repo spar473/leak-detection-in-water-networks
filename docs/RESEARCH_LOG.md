@@ -621,6 +621,30 @@ what Phase 4 reported, not current scientific evidence.
 - No dataset, experiment output, metric, gate, or scientific conclusion changed
   as part of the documentation migration.
 
+## 2026-07-20 - EPANET full-family closure and fixed-noise stress
+
+- Preserved the three-network `epanet_large_network_closure_v1` pilot and
+  created a separate v2 evidence root for the full frozen Phase 3 family.
+- Matched EPANET generation completed 25/25 baselines and 2,125/2,125
+  perturbation columns across five seeds and sizes n45, n60, n75, n100, and
+  n150. All 80 frozen sensor slices passed row/column/node alignment checks.
+- All 2,150 solve rows retained EPANET warning code 6 (negative pressure at one
+  or more positive-demand junctions). They were finite and passed the frozen
+  continuity gate, but this is a material physical-feasibility limitation and
+  rules out operational interpretation of the completion result.
+- Highest-count exact-matrix noiseless NNLS reproduced the pilot's strong n150
+  result across seeds (mean Top-1 0.981; seed range 0.940-1.000; 745 candidate
+  cases over five networks). This is an identifiability ceiling because the
+  EPANET matrix generates and inverts each observation.
+- The preregistered 0.1 mm fixed linear perturbations showed severe fragility:
+  n150 mean Top-1 was 0.078 under independent sensor noise and 0.060 under
+  combined noise and common drift at highest sensor count. This is not
+  independent nonlinear leak truth and does not revise frozen Phase 3.
+- Retained deterministic sensor-fraction bands, seed-paired summaries, column
+  magnitude/margin and ambiguity diagnostics, negative alignment controls,
+  10 evidence-backed figures, and 11 executed tables. The targeted local
+  warm-start/continuation intervention remains design-only and unexecuted.
+
 ## Open decisions
 
 - Final report framing and primary metric hierarchy.
