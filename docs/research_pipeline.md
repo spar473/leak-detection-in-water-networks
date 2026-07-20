@@ -86,15 +86,90 @@ node-pair hypothesis into a feature row. Features include Ridge support/rank,
 linear and nonlinear residuals, residual improvement, fitted rates, boundary
 proximity, topology distance, and solver diagnostics.
 
-Two standardised, class-weighted logistic models are fitted:
+The candidate-set ranker is a standardised, class-weighted logistic model. Four
+prespecified leak-count models are compared:
 
-- a one-versus-two leak-count classifier;
-- an exact candidate-set classifier used to rank candidates of the selected count.
+- regularised logistic regression;
+- shrinkage linear discriminant analysis;
+- distance-weighted k-nearest neighbours;
+- a class-balanced random forest.
 
 Model fitting, count-threshold calibration, and testing use mutually disjoint
-seed sets. The runner writes candidate features, calibration curves, held-out
-predictions, the serialized stacker, BIC baseline outputs, and paired bootstrap
-comparisons under `stacked_reranker/`.
+seed sets. Within the training split, cross-fitting keeps
+each simulation seed wholly in one validation fold and averages the fitted fold
+models at inference. Count method and threshold are selected on calibration data
+only; the test split evaluates only that selected model. The expanded protocol
+uses 384 training, 360 calibration, and 600 test cases from 24 disjoint seeds.
+The runner writes candidate features, out-of-fold training probabilities,
+calibration curves, held-out predictions, the serialized stacker, BIC baseline
+outputs, and paired bootstrap comparisons under
+`stacked_reranker_expanded_fresh_holdout/`.
+The runner now writes the protocol-clean default under
+`stacked_reranker_expanded_fresh_holdout/`; the earlier expanded directory is
+retained as a development audit because five of its test seeds had appeared in
+the preliminary experiment.
+
+The expanded run generates fits for all ten asset-informed candidates. Use
+`scripts/run_shortlist_recall_analysis.py` to select the smallest of `k=5/8/10`
+that reaches the calibration recall target and then audit the frozen choice on
+the held-out split. Here `k=10` is an all-candidate control, not a scalable
+shortlisting claim. The rationale and literature review are in
+`docs/ML_PIPELINE_RESEARCH_PLAN.md`.
+
+`scripts/run_adaptive_shortlist_benchmark.py` fits separate `k=8` and `k=10`
+rerankers, then trains a class-balanced logistic model to predict whether the
+`k=8` shortlist is incomplete. The expansion threshold is selected on
+seed-disjoint calibration cases to meet 95% shortlist recall with the fewest
+candidate fits. The selected development policy expands 45.6% of cases and
+uses 40.76 expected fits, 19.3% fewer than fixed `k=10`. Use
+`scripts/run_adaptive_shortlist_holdout.py` only after freezing the policy and
+generating a new maximum-`k` holdout. Reported fit savings are simulated staged
+costs because the audit dataset deliberately contains all `k=10` fits.
+On the new 600-case `16001`--`16010` confirmation, the frozen policy used 40.36
+expected fits versus 50.60 for fixed `k=10`, but shortlist recall was 93.0% and
+missed the 95% target. The holdout is retained as a negative confirmation and
+must not be used to retune the expansion threshold.
+
+The conservative v2 policy selects its threshold only when the seed-bootstrap
+95% lower recall bound reaches 95%. It adds Ridge shortlist-boundary features,
+pair sensitivity correlation, second-leak stability features, and three
+uncertainty states. On a new 600-case `17001`--`17010` confirmation it reached
+96.3% recall with 42.09 expected fits, 17.1% below fixed `k=10`, without an
+established loss in exact support, count accuracy, or graph error.
+
+`research_pipeline/staged_reranker.py` implements actual incremental fitting:
+run the 36 k=8 hypotheses first, then fit only the 19 new hypotheses involving
+ranks 9 or 10 when expansion is required. This path is unit-tested but still
+needs a dedicated wall-clock benchmark.
+
+## Linearisation and Robustness Limits
+
+Use `scripts/run_linear_limitations_benchmark.py` to distinguish three failure
+sources that ordinary localisation scores combine:
+
+- fixed-`A` model error, which includes operating-regime and topology mismatch;
+- regime-specific tangent error, which isolates finite-amplitude nonlinearity;
+- oracle-support residual and rate error, for which the true nodes and leak
+  count are supplied and shortlist/count mistakes are impossible.
+
+For two-leak cases, the benchmark records the nonlinear interaction
+`y(i+j) - y(i) - y(j)` and its norm relative to the joint response. The
+robustness section tunes Ridge, Huber-Ridge, and graph-fused LASSO on clean
+calibration seeds, then freezes their settings for disjoint tests covering
+sensor dropout, an isolated sensor outlier, common calibration drift, demand
+and roughness shift, removal of a non-bridge pipe, and a combined stress case.
+The fused solver minimises
+`0.5||Ax-y||^2 + alpha||x||_1 + gamma||Dx||_1` under non-negativity, where `D`
+is the network edge-difference matrix.
+
+Ranking margin, relative residual, and leading score are used to fit a
+calibration-only logistic correctness model. Held-out Brier score, expected
+calibration error, and ROC AUC show whether confidence remains meaningful under
+distribution shift. The generated CSV files retain trial-level evidence rather
+than only aggregate plots. Hydraulic cases that do not meet the solver's
+convergence flag and `1e-8` experiment tolerance are written to
+`controlled_hydraulic_failures.csv` or `robustness_hydraulic_failures.csv` and
+are included in the run-summary failure counts; they are never silently dropped.
 
 This pipeline runs a structured set of experiments for physics-based leak localisation in a water distribution network. It is centred on the map-backed Titahi Bay-style `network.json`, but any generated network JSON in the same project format should work.
 

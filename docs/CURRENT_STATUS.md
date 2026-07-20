@@ -1,6 +1,6 @@
 # Current Project Status
 
-**Updated:** 2026-06-30
+**Updated:** 2026-07-18
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
 **Maturity:** reproducible research prototype; not field validated or operational
 
@@ -139,6 +139,72 @@ candidate-set selection when the count is correct, but still under-detects secon
 leaks: it predicted one leak for 12 of 15 two-leak test cases. This remains a
 small preliminary result and requires a larger calibration/test run.
 
+### Expanded cross-fitted count-model result
+
+The planned larger run is now complete: 384 training, 360 calibration, and 600
+fresh test cases from 24 mutually disjoint simulation seeds. It compared
+regularised logistic regression, shrinkage LDA, distance-weighted k-NN, and a
+random forest using seed-grouped cross-fitting. Method and count threshold were
+selected on calibration data only. All planned cases were retained; the test run
+reported zero truth-generation and nonlinear-refinement failures.
+
+Calibration selected logistic regression with a two-leak threshold of 0.70.
+The four calibration scores were close, so there is no established advantage
+for a more complex count model.
+
+| Method | Exact support | Count accuracy | Mean graph error |
+|---|---:|---:|---:|
+| Selected stacked model | 40.5% | 71.7% | 0.65 edges |
+| Nonlinear BIC-style baseline | 36.5% | 68.7% | 0.89 edges |
+
+The paired exact-support improvement was +4.0 percentage points with a
+seed-clustered 95% interval of +1.2 to +7.3 points. Mean graph error improved by
+0.23 edges (interval 0.09 to 0.37). The +3.0-point count-accuracy change had an
+interval of -2.2 to +7.8 points and is not established.
+
+One-leak count recall was 90.3%, while two-leak recall was 53.0%. Exact two-leak
+support was 33% at 0% relative noise, 28% at 1%, and 7% at 5%. Increasing the
+calibration data improved the extreme 80% under-detection seen in the preliminary
+run but did not make noisy two-leak inference reliable.
+
+The maximum-recall `k=10` control included all ten asset-informed candidates.
+Post-run calibration selected `k=10` to meet a 95% recall target: test true-node
+recall was 63.5%, 85.5%, and 100% for `k=5`, `k=8`, and `k=10`, respectively.
+Mean candidate fits were 14.1, 33.4, and 50.7. Adaptive `k=8` to `k=10`
+escalation was therefore calibrated on the development seeds. It expands 45.6%
+of calibration cases, reaches 95.6% shortlist recall, and uses 40.76 expected
+candidate fits versus 50.49 for fixed `k=10`, a 19.3% reduction. Exact support
+was the same as fixed `k=10` (45.6%). These are selection-split results only; a
+frozen-policy evaluation on new `16001`--`16010` seeds is the confirmation step.
+
+That confirmation is complete. On 600 new cases the frozen policy expanded
+42.2% of cases and reduced expected candidate fits from 50.60 to 40.36 (20.2%),
+but reached only 93.0% shortlist recall and therefore missed the 95% target.
+Exact support was 37.8%, close to fixed `k=10` at 38.3%; count accuracy was
+70.5% versus 70.7%, and graph error was 0.75 versus 0.72 edges. Two-leak count
+recall remained 47.0%. The result supports adaptive cost control but not the
+current miss-risk classifier as a validated 95%-recall policy.
+
+A conservative v2 policy now adds Ridge boundary, pair-correlation, second-leak
+stability, and uncertainty-state features. Its threshold was selected only when
+the seed-bootstrap 95% lower calibration-recall bound reached 95%. On 600 new
+`17001`--`17010` cases, v2 achieved 96.3% shortlist recall while expanding 51.7%
+of cases and using 42.09 expected fits versus 50.78 for fixed `k=10`, a 17.1%
+reduction. Exact support was 43.5% versus 43.8%, count accuracy 73.7% versus
+73.8%, and graph error 0.76 for both; paired intervals showed no established
+downstream degradation. Fifteen percent of cases were marked highly uncertain.
+
+The overall target is now confirmed, but two-leak count recall remains 51.0%
+and two-leak shortlist recall at 1% noise was only 92%. True incremental fitting
+has been implemented so expanded cases add only the 19 rank-9/10 hypotheses,
+but the full confirmation used exhaustive k=10 fits for auditability; a staged
+wall-clock benchmark is still required.
+
+An earlier 600-case expanded run reused five preliminary test seeds. It is
+retained under `stacked_reranker_expanded/` as a development audit only. The
+figures above come from `stacked_reranker_expanded_fresh_holdout/`, whose ten
+test seeds (`15001`--`15010`) had not appeared in prior experiments.
+
 ### Hardened preliminary result
 
 A ten-trial Optuna study used three validation seeds and selected an eight-node
@@ -157,6 +223,38 @@ established. Mean graph error improved by 0.21 edges, with a paired 95% interval
 of 0.01 to 0.37 edges. Optuna therefore found a credible spatial-error improvement,
 mostly by increasing shortlist recall, but runtime increased roughly 4.5 times.
 This is a preliminary 150-case result, not a replacement for a larger canonical run.
+
+### Linearisation-limit and robust-linear preliminary result
+
+A controlled benchmark now supplies the true leak support and count while
+sweeping leak magnitude, demand/roughness regimes, and connected pipe removal.
+Across 112 converged controlled cases, median fixed-`A` response error was 8.8%,
+versus 2.1% after recomputing the tangent in the truth regime. At the largest
+tested leak magnitude (0.08 L/s per node), median regime-tangent error reached
+11.3% for one leak and 12.5% for two leaks. Two-leak superposition error rose
+monotonically from 0.15% at 0.002 L/s per node to 4.94% at 0.08 L/s.
+
+Supplying the true support did not remove the linear magnitude error. Median
+rate error was 12.9% for the fixed-`A` oracle fit and 3.0% for a tangent recomputed
+in the truth regime; matched nonlinear oracle fitting reduced median rate error
+to numerical precision. This directly separates model-form error from shortlist
+and leak-count mistakes.
+
+The seed-disjoint robustness study tuned models on two clean calibration seeds
+and evaluated 180 converged cases from three held-out seeds. Graph-fused LASSO
+improved clean top-1 accuracy from Ridge's 50.0% to 66.7%. Under one isolated
+sensor outlier, Huber-Ridge achieved 45.8% versus Ridge's 12.5%. In the combined
+OOD condition, graph-fused LASSO and Huber-Ridge each achieved 25.0% top-1,
+versus 12.5% for Ridge; all methods remained weak. The graph-fused correctness
+calibrator had the best mean Brier score (0.169) and ROC AUC (0.758), but
+calibration remains preliminary.
+
+One 16-case controlled regime was excluded because its regime sensitivity did
+not converge. Twelve of 192 attempted robustness truth cases also failed: four
+under 20% demand shift and eight under combined OOD. These failures are retained
+in dedicated CSVs. The sample is deliberately modest and has no bootstrap
+intervals, so these results motivate a larger preregistered run rather than a
+final superiority claim.
 
 ## Interpretation
 
@@ -181,8 +279,11 @@ advantage degrades sharply under measurement noise and model mismatch.
 
 ## Next decisions
 
-1. Expand and cross-fit the stacked leak-count model on substantially more two-leak cases.
-2. Cross-check the reduced network and sensitivity responses against EPANET.
-3. Obtain field pressure/leak data if operational claims are required.
-4. Treat a dashboard or deployment API as out of scope until those validation
+1. Benchmark the implemented incremental `k=8` to `k=10` fitting path end to
+   end, including measured wall-clock savings.
+2. Improve noisy two-leak count evidence; the expanded classifier comparison did
+   not establish superiority over regularised logistic regression.
+3. Cross-check the reduced network and sensitivity responses against EPANET.
+4. Obtain field pressure/leak data if operational claims are required.
+5. Treat a dashboard or deployment API as out of scope until those validation
    steps are complete.

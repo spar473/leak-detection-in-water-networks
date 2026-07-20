@@ -92,9 +92,64 @@ to SQLite so interrupted studies can resume.
 python scripts/run_stacked_reranker_benchmark.py
 ```
 
-This trains a regularised leak-count classifier and candidate-set classifier
-from Ridge rankings, linear residuals, and nonlinear hydraulic fits. Training,
-count-threshold calibration, and final testing use disjoint simulation seeds.
+This compares regularised logistic, shrinkage-LDA, distance-weighted k-NN, and
+random-forest leak-count classifiers, selecting the method and threshold on
+calibration seeds before evaluating the selected model on untouched test seeds.
+Candidate ranking uses Ridge rankings, linear residuals, and nonlinear hydraulic
+fits. The expanded default uses eight training, six calibration, and ten test
+seeds, with seed-grouped cross-fitting and auditable out-of-fold probabilities.
+It generates maximum-recall top-ten candidate fits for subsequent `k=5/8/10`
+shortlist analysis without overwriting the historical `stacked_reranker/` run.
+The current default test seeds (`15001`--`15010`) are disjoint from all earlier
+exploratory test seeds.
+
+Exploratory method and shortlist analyses can be run with:
+
+```powershell
+python scripts/run_leak_count_model_comparison.py
+python scripts/run_shortlist_recall_analysis.py
+```
+
+Calibrate the adaptive `k=8` to `k=10` expansion policy on development seeds,
+then evaluate that frozen policy after generating a new maximum-`k` holdout:
+
+```powershell
+python scripts/run_adaptive_shortlist_benchmark.py
+python scripts/run_adaptive_shortlist_holdout.py
+```
+
+The development policy reaches 95.6% shortlist recall with 40.76 expected
+candidate fits, compared with 50.49 for fixed `k=10`. This is a simulated staged
+cost from complete candidate tables, not a measured end-to-end runtime saving.
+On a frozen 600-case confirmation, it used 40.36 expected fits but achieved
+93.0% recall, below the 95% target; the current adaptive rule is therefore a
+promising cost-control result rather than a validated operating policy.
+
+The conservative v2 policy uses a seed-bootstrap lower confidence bound for
+threshold selection plus Ridge-boundary, pair-correlation, and second-leak
+stability features. On 600 new `17001`--`17010` cases it achieved 96.3% recall
+with 42.09 expected fits, meeting the 95% target while saving 17.1% relative to
+fixed `k=10`. The incremental fitting path is implemented, but its end-to-end
+wall-clock saving has not yet been benchmarked.
+
+## Linear-model limitations benchmark
+
+```powershell
+python scripts/run_linear_limitations_benchmark.py
+```
+
+This benchmark directly tests when the finite-difference linearisation stops
+matching full hydraulic responses. It sweeps leak magnitude, demand and pipe
+roughness uncertainty, and a connected pipe-removal topology change; measures
+two-leak superposition error; and compares linear and nonlinear fits while
+supplying the true leak support and count. A separate seed-disjoint study tests
+sensor dropout, isolated outliers, common calibration drift, and out-of-
+distribution operating regimes. Ridge is compared with Huber-Ridge and a
+non-negative graph-fused LASSO fitted by ADMM. Correctness probabilities are
+calibrated on separate clean seeds and evaluated under every test condition.
+
+Outputs are written under
+`results/current/titahi_bay_gloaming_hill_n45_sensors12/linear_limitations/`.
 
 ## Repository layout
 

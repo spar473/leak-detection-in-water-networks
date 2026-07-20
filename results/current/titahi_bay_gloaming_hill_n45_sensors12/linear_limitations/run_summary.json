@@ -1,0 +1,41 @@
+{
+  "network": "data\\current\\titahi_bay_gloaming_hill_n45_sensors12\\network.json",
+  "sensor_count": 12,
+  "candidate_count": 10,
+  "leak_bounds_m3s": [
+    2e-06,
+    8e-05
+  ],
+  "calibration_seeds": [
+    1101,
+    1102
+  ],
+  "test_seeds": [
+    2101,
+    2102,
+    2103
+  ],
+  "selected_hyperparameters": {
+    "Ridge": {
+      "alpha": 1e-08
+    },
+    "Huber-Ridge": {
+      "alpha": 1e-10,
+      "delta": 2.0
+    },
+    "Graph-fused LASSO": {
+      "alpha": 0.001,
+      "gamma": 0.001
+    }
+  },
+  "controlled_cases": 112,
+  "controlled_hydraulic_failures": 1,
+  "robustness_test_cases": 180,
+  "robustness_hydraulic_failures": 12,
+  "notes": {
+    "fixed_A_error": "Includes local linearisation and operating-regime/topology mismatch.",
+    "regime_A_error": "Uses a tangent recomputed in the truth regime and isolates finite-amplitude linearisation error.",
+    "oracle_support": "True support and leak count are supplied; no shortlist or count error is possible.",
+    "calibration": "Correctness calibrators are fitted only on disjoint clean calibration seeds."
+  }
+}
