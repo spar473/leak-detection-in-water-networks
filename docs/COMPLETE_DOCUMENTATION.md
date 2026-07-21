@@ -130,6 +130,19 @@ or no-field-data boundaries.
 
 ## Repository consolidation and path migration (2026-07-18)
 
+### EPANET matched-equation closeout (2026-07-22)
+
+The completed v1 pilot, v2 full-family, and datum/fragility workstreams preserve
+the frozen Phase 3 inputs but use a matched steady-state DD, zero-elevation,
+Hazen-Williams EPANET contract. V2 completed 25/25 networks and 2,125/2,125
+columns. The datum validation retained all 2,150 code-6 states and demonstrated
+that a constant source-head increment clears the warning while preserving flows
+and source-referenced sensitivities. Clean inverse rows are an
+`exact_matrix_noiseless_identifiability_ceiling`; the
+`numerical_observation_perturbation_stress` materially degrades Top-1 at
+`1e-8 m`. This is not calibrated-pressure, nonlinear-truth, field, or
+operational evidence. See `reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md`.
+
 The active repository root is now deliberately free of Python source files.
 Only repository control, orientation, build/tool configuration, and dependency
 contract files remain there. This is the final disposition of the former loose

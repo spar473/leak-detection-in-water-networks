@@ -1,0 +1,47 @@
+{
+  "analytic_margin_criterion": "non-negative single-column residual ranking at highest sensor count",
+  "fragility_thresholds_predeclared": {
+    "material_top1_decline_absolute": 0.1,
+    "median_ranking_flip_rate": 0.5,
+    "plateau_absolute_distance_from_1e-2_top1": 0.02
+  },
+  "full_family_perturbation_rule": "first_lower_middle_last non-source node in frozen node order",
+  "invariance_tolerances": {
+    "flow_direction_agreement": 1.0,
+    "flow_normalised_l1_difference": 0.01,
+    "maximum_head_shift_error_m": 1e-06,
+    "minimum_matched_column_cosine": 0.999,
+    "sensitivity_relative_frobenius_difference": 0.01
+  },
+  "nonzero_repeat_count": 3,
+  "perturbation_grid_m": [
+    0.0,
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "pressure_clearing_safety_margin_m": 1e-06,
+  "ranking_flip_definition": "the deterministic top-ranked NNLS candidate differs from the clean top-ranked candidate",
+  "representative_perturbation_rule": "first_lower_middle_last non-source node in frozen node order",
+  "representative_seed": 20260721,
+  "representative_sizes": [
+    45,
+    60,
+    75,
+    100,
+    150
+  ],
+  "scientific_label": "numerical_observation_perturbation_stress",
+  "source_head_offsets_m": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+  ],
+  "workstream_id": "epanet_datum_and_fragility_validation_v1"
+}

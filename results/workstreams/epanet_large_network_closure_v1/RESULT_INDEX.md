@@ -35,3 +35,15 @@ Executed networks: `seed_20260721:n100`, `seed_20260721:n150`, `seed_20260721:n4
 | seed_20260721:n150 | `local_zero_start` | True | 96/149 | partial_matrix |
 
 All ten declared figures are pilot/preliminary until the remaining frozen seeds are run.
+
+## Final status
+
+`closed_as_pilot_evidence`
+
+This preserved pilot established the first selected n45/n100/n150 EPANET
+large-network completion result and motivated the frozen full-family v2 study.
+Closure applies only to matched-equation algebraic and numerical sensitivity
+evidence; it does not establish calibrated absolute pressures, operational
+hydraulic validity, field performance, or independent nonlinear leak
+generalisation. See the v2 and datum/fragility closeouts for the completed
+family and reference-datum result.

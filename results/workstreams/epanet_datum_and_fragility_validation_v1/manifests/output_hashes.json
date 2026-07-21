@@ -1,0 +1,350 @@
+{
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/PROTOCOL.md": {
+    "bytes": 705,
+    "sha256": "e847bf32bcbe61a529a52068af4eb1d9c5a3efe5bfb1e7dca4f84843f40fda53"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/README.md": {
+    "bytes": 197,
+    "sha256": "af9ec9d02edb7e354e3f3fe3100c049143893da7327ca3fcb30e0496186361fe"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/RESULT_INDEX.md": {
+    "bytes": 833,
+    "sha256": "e5339ee7fda039b8d2def10f2b24d1a20780f0d1662346da1133fb331239a1b1"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/config/validation_config.json": {
+    "bytes": 1418,
+    "sha256": "931584dd11c0e31ab24d45cd543ef2ff3a3055208da0d9d1e08d852889b77d35"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/datum_shift/full_family_sensitivity_invariance.csv": {
+    "bytes": 2089,
+    "sha256": "3ab1b7b0d4537f914c629228ccb6a1460607c0520707db320a289985d1e6f66a"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/datum_shift/full_family_warning_audit.csv": {
+    "bytes": 4722,
+    "sha256": "27773277c0536b14040057ca80d005dfb6d44d37f473b10b1af5e84a6ffc3ed4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/datum_shift/representative_offset_states.csv": {
+    "bytes": 6193,
+    "sha256": "0db2ba105b1f0084a9b2579195d4f33c517470421b6b1be2f726d684fe580a61"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/datum_shift/representative_sensitivity_invariance.csv": {
+    "bytes": 2447,
+    "sha256": "115023ff365f583f4124ed62143020c60d641a94edbd1768974a60d14148350f"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/datum_shift/representative_state_manifest.json": {
+    "bytes": 550,
+    "sha256": "b138839e3f6b103ae18ed8ad2b3c33a7b9d6ae3c2e3f41ee1a93ffed13df6896"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/datum_shift/representative_state_vectors.csv": {
+    "bytes": 283943,
+    "sha256": "0067752175a2b2469565b35b8419c46738c64d04d7d65d3ceece64336b2091af"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/datum_shift/v2_retained_baseline_pressure_range.csv": {
+    "bytes": 1490,
+    "sha256": "c614dafb46e2ce80e00294fe0c254cfa8ab93b1fff82efd24c4fe6eaf3697e19"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_01_warning_status_by_source_head_offset_source_data.csv": {
+    "bytes": 6096,
+    "sha256": "7b6de16b202983938bab72d2f7232d3cad349583dcb8f1392e4f1503d4454dd4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_02_minimum_pressure_by_source_head_offset_source_data.csv": {
+    "bytes": 6096,
+    "sha256": "7b6de16b202983938bab72d2f7232d3cad349583dcb8f1392e4f1503d4454dd4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_03_flow_invariance_under_datum_shift_source_data.csv": {
+    "bytes": 6096,
+    "sha256": "7b6de16b202983938bab72d2f7232d3cad349583dcb8f1392e4f1503d4454dd4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_04_sensitivity_invariance_under_datum_shift_source_data.csv": {
+    "bytes": 2348,
+    "sha256": "557c0596a200b6d8d3fad83f667d615c8599bd823717bf412c01c3d06bb7b9b6"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_05_required_offset_by_network_size_source_data.csv": {
+    "bytes": 4635,
+    "sha256": "c1cf043b2e1cdbfc3763a02c53b107f810c90c53a918179922094746ac41eaf4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_06_top1_fragility_curve_source_data.csv": {
+    "bytes": 6921,
+    "sha256": "c2ad69af351d3603a37aca87d7251bc22f3fa41e5ab9c7451a23ee9f852cb9eb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_07_within_hop_fragility_curve_source_data.csv": {
+    "bytes": 6921,
+    "sha256": "c2ad69af351d3603a37aca87d7251bc22f3fa41e5ab9c7451a23ee9f852cb9eb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_08_ranking_flip_rate_by_perturbation_source_data.csv": {
+    "bytes": 6921,
+    "sha256": "c2ad69af351d3603a37aca87d7251bc22f3fa41e5ab9c7451a23ee9f852cb9eb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_09_sensor_vs_non_sensor_fragility_source_data.csv": {
+    "bytes": 77157,
+    "sha256": "4d32dc29771b40412dba5b566359274101540341a69698d6513883c5bc15a927"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_10_empirical_vs_analytic_stability_margin_source_data.csv": {
+    "bytes": 319064,
+    "sha256": "ddc834c76045715f6638b128db6e73bfba0056aa8dcf6bd339d3f1e1ccd17b22"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/figure_manifest.json": {
+    "bytes": 9470,
+    "sha256": "da2ed28dccb1e9072fd1eb5d52998bda8295ffeb0f64bbb6e23f5f5302cd71fb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_01_warning_status_by_source_head_offset.pdf": {
+    "bytes": 18089,
+    "sha256": "10e3d184b4746053759d0f683b5907f1813d0e0691410b4cf210cd83a71d8b95"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_01_warning_status_by_source_head_offset.png": {
+    "bytes": 95110,
+    "sha256": "a9f5e0389c5d4f7bead2968de307fe2eb3424f7f5bf4182b605cd6497ac1464c"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_01_warning_status_by_source_head_offset.svg": {
+    "bytes": 42898,
+    "sha256": "66199de59a16efdd3eb241da30a8a2620862fa99b56d28a3ba8ceeed1bbd76f9"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_02_minimum_pressure_by_source_head_offset.pdf": {
+    "bytes": 17185,
+    "sha256": "72fca08bafc17c2362948255c266eec933636b36ce62cff27e102fd17a6262c9"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_02_minimum_pressure_by_source_head_offset.png": {
+    "bytes": 124615,
+    "sha256": "9dd52ede5e61e41aef98883f2ca1d97f1a321df850557fee8a66bfd990381e0b"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_02_minimum_pressure_by_source_head_offset.svg": {
+    "bytes": 42441,
+    "sha256": "a35e7de5e0f39211913e755e43639ed6ffb71d2a94a8d0fc5e1c5be530ca4ce4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_03_flow_invariance_under_datum_shift.pdf": {
+    "bytes": 17586,
+    "sha256": "e5e585a8ed52aa22d3502681de49b2ae6d54c665b6460be9630945e2d9bf06e0"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_03_flow_invariance_under_datum_shift.png": {
+    "bytes": 190257,
+    "sha256": "4af7bd1f470b51bcb60d257899e383803350266183240e1effb835ddc8ee7bb9"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_03_flow_invariance_under_datum_shift.svg": {
+    "bytes": 43726,
+    "sha256": "12fd7b50d4f0b48d34774f019c7a6ac77a50868b6dca32dc137436b48cda8af9"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_04_sensitivity_invariance_under_datum_shift.pdf": {
+    "bytes": 17685,
+    "sha256": "f116f284496d54a0b8d57c1a8e0d6bcc48cc6c056aa548d463516829aab3fa9c"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_04_sensitivity_invariance_under_datum_shift.png": {
+    "bytes": 197909,
+    "sha256": "a5411780d5022a236493d44bb24b36ecdf9d6b78b924971fe1a87f6b418602bd"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_04_sensitivity_invariance_under_datum_shift.svg": {
+    "bytes": 43848,
+    "sha256": "c94de59d54fadcf2ed77659f0f48cf703689a6dfe616a1f7006e30cd87bd588e"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_05_required_offset_by_network_size.pdf": {
+    "bytes": 17812,
+    "sha256": "02942f8ccbfd3ac170e9465346e56fb181a3a274894f4442f59618bc0c84c7f4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_05_required_offset_by_network_size.png": {
+    "bytes": 271467,
+    "sha256": "e5da830da382056549f203bf40a9cfece7ee41da9a7bbac5ddebc3c82a4a7b54"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_05_required_offset_by_network_size.svg": {
+    "bytes": 44839,
+    "sha256": "64af62ce1ae17e8afa8cc31c41f5ce1883debf258f9c3e640ac0f1f35e346859"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_06_top1_fragility_curve.pdf": {
+    "bytes": 18738,
+    "sha256": "300c76391c1c673f0123a2bbeb5a8aa9cfd33bb8f8faa706203064e610ed8eee"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_06_top1_fragility_curve.png": {
+    "bytes": 209851,
+    "sha256": "92983678dfeb7c682e3702cca568355c409863e98b3cec4bfe8a892c09760ede"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_06_top1_fragility_curve.svg": {
+    "bytes": 46876,
+    "sha256": "9f63f4e40af8f91deb2f0a80db650f2975d2279be29823f2a6fe1c9100ef2df2"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_07_within_hop_fragility_curve.pdf": {
+    "bytes": 18294,
+    "sha256": "befe972fe8a73bdad6ba14d109394b4caaef220ec20930de57574c9635fabead"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_07_within_hop_fragility_curve.png": {
+    "bytes": 208911,
+    "sha256": "aa508d0ed23d13f9201c2d6e0138008a03928f17b38966543462bda1b3bdcefd"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_07_within_hop_fragility_curve.svg": {
+    "bytes": 46861,
+    "sha256": "e35ee1375eb66edbcf476ed8d35710166934950e31c830e4253da9c50dc6555e"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_08_ranking_flip_rate_by_perturbation.pdf": {
+    "bytes": 18476,
+    "sha256": "3de83b8c4fd25693aee072a531acd25f44f5d8c5f03ea6af80bb86a512878013"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_08_ranking_flip_rate_by_perturbation.png": {
+    "bytes": 208835,
+    "sha256": "83579f3bc0dedf101e8fba28846c92d23a792216c94bb82563676698b1d6eedb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_08_ranking_flip_rate_by_perturbation.svg": {
+    "bytes": 48478,
+    "sha256": "3fb847aedf1bde0231f322c7a37cce65687ae14299715445512e2d75034c2a9d"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_09_sensor_vs_non_sensor_fragility.pdf": {
+    "bytes": 21655,
+    "sha256": "16f0d7d142554d72f2e9895addb60570d8ac87cc72aa57a9f66b154fee0af559"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_09_sensor_vs_non_sensor_fragility.png": {
+    "bytes": 536196,
+    "sha256": "6e12118c071b85de337815c7652d24522345244c49febaacf17328ff157d406f"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_09_sensor_vs_non_sensor_fragility.svg": {
+    "bytes": 92438,
+    "sha256": "9527539d3f645b928625b31ad8933838104df70e5646c766ea69edb2441dbe7e"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_10_empirical_vs_analytic_stability_margin.pdf": {
+    "bytes": 42421,
+    "sha256": "8e1b1cc466b204be8c8cf04452091b74f8d5ed2d76c8c10fe0d4437025015637"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_10_empirical_vs_analytic_stability_margin.png": {
+    "bytes": 303741,
+    "sha256": "1ce840d33069bad63789e8aad40e699687145f44e68d676b600a7338e8be43d4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/paper/figure_10_empirical_vs_analytic_stability_margin.svg": {
+    "bytes": 310207,
+    "sha256": "9456850c1f8235c4572ee546431e8fe092608f4e82f91d9de8e20413439698f1"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_01_warning_status_by_source_head_offset.png": {
+    "bytes": 95110,
+    "sha256": "a9f5e0389c5d4f7bead2968de307fe2eb3424f7f5bf4182b605cd6497ac1464c"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_02_minimum_pressure_by_source_head_offset.png": {
+    "bytes": 124615,
+    "sha256": "9dd52ede5e61e41aef98883f2ca1d97f1a321df850557fee8a66bfd990381e0b"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_03_flow_invariance_under_datum_shift.png": {
+    "bytes": 190257,
+    "sha256": "4af7bd1f470b51bcb60d257899e383803350266183240e1effb835ddc8ee7bb9"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_04_sensitivity_invariance_under_datum_shift.png": {
+    "bytes": 197909,
+    "sha256": "a5411780d5022a236493d44bb24b36ecdf9d6b78b924971fe1a87f6b418602bd"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_05_required_offset_by_network_size.png": {
+    "bytes": 271467,
+    "sha256": "e5da830da382056549f203bf40a9cfece7ee41da9a7bbac5ddebc3c82a4a7b54"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_06_top1_fragility_curve.png": {
+    "bytes": 209851,
+    "sha256": "92983678dfeb7c682e3702cca568355c409863e98b3cec4bfe8a892c09760ede"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_07_within_hop_fragility_curve.png": {
+    "bytes": 208911,
+    "sha256": "aa508d0ed23d13f9201c2d6e0138008a03928f17b38966543462bda1b3bdcefd"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_08_ranking_flip_rate_by_perturbation.png": {
+    "bytes": 208835,
+    "sha256": "83579f3bc0dedf101e8fba28846c92d23a792216c94bb82563676698b1d6eedb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_09_sensor_vs_non_sensor_fragility.png": {
+    "bytes": 536196,
+    "sha256": "6e12118c071b85de337815c7652d24522345244c49febaacf17328ff157d406f"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/presentation/figure_10_empirical_vs_analytic_stability_margin.png": {
+    "bytes": 303741,
+    "sha256": "1ce840d33069bad63789e8aad40e699687145f44e68d676b600a7338e8be43d4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_01_warning_status_by_source_head_offset.png": {
+    "bytes": 95110,
+    "sha256": "a9f5e0389c5d4f7bead2968de307fe2eb3424f7f5bf4182b605cd6497ac1464c"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_02_minimum_pressure_by_source_head_offset.png": {
+    "bytes": 124615,
+    "sha256": "9dd52ede5e61e41aef98883f2ca1d97f1a321df850557fee8a66bfd990381e0b"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_03_flow_invariance_under_datum_shift.png": {
+    "bytes": 190257,
+    "sha256": "4af7bd1f470b51bcb60d257899e383803350266183240e1effb835ddc8ee7bb9"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_04_sensitivity_invariance_under_datum_shift.png": {
+    "bytes": 197909,
+    "sha256": "a5411780d5022a236493d44bb24b36ecdf9d6b78b924971fe1a87f6b418602bd"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_05_required_offset_by_network_size.png": {
+    "bytes": 271467,
+    "sha256": "e5da830da382056549f203bf40a9cfece7ee41da9a7bbac5ddebc3c82a4a7b54"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_06_top1_fragility_curve.png": {
+    "bytes": 209851,
+    "sha256": "92983678dfeb7c682e3702cca568355c409863e98b3cec4bfe8a892c09760ede"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_07_within_hop_fragility_curve.png": {
+    "bytes": 208911,
+    "sha256": "aa508d0ed23d13f9201c2d6e0138008a03928f17b38966543462bda1b3bdcefd"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_08_ranking_flip_rate_by_perturbation.png": {
+    "bytes": 208835,
+    "sha256": "83579f3bc0dedf101e8fba28846c92d23a792216c94bb82563676698b1d6eedb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_09_sensor_vs_non_sensor_fragility.png": {
+    "bytes": 536196,
+    "sha256": "6e12118c071b85de337815c7652d24522345244c49febaacf17328ff157d406f"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/figures/report/figure_10_empirical_vs_analytic_stability_margin.png": {
+    "bytes": 303741,
+    "sha256": "1ce840d33069bad63789e8aad40e699687145f44e68d676b600a7338e8be43d4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/fragility/analytic_stability_margin.csv": {
+    "bytes": 307670,
+    "sha256": "c6994811b37090400b2fc6999f0fd7e6e6aa43250fe4c5b71e065f246d6abc14"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/fragility/empirical_vs_analytic_stability_margin.csv": {
+    "bytes": 320671,
+    "sha256": "8ff5469db4f2b6284dac0eb3604b2be82bbb58fb25626e43f2af0c4673f1a6a6"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/fragility/fragility_threshold_findings.csv": {
+    "bytes": 419,
+    "sha256": "f2331814aef1ab0a96e7a420858154ffa4898026943cda228caea990183b6340"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/fragility/seed_level_case_results.csv": {
+    "bytes": 7517396,
+    "sha256": "776e67cdfdd5bb92391484c7c54441ca9822af607dac5699537767e25e68f6f5"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/fragility/seed_level_summary.csv": {
+    "bytes": 78397,
+    "sha256": "2b91d66c30870576eec0c067e61b236e31d14f696833ae3c33a577a9b5284b4a"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/fragility/size_summary.csv": {
+    "bytes": 7044,
+    "sha256": "0a5a0d5a35d66789aeda003d8c6bdd913808ce6d0310378d75f44eb6ccd3fcd6"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/manifests/frozen_workstream_preservation.json": {
+    "bytes": 259958,
+    "sha256": "2aa5a1e2fd78a21e861f490f96a04efadb3e3066cb115789570bb986d5d79447"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/summaries/artifact_validation.json": {
+    "bytes": 197,
+    "sha256": "6c5f95dcc65d110619491e66ccf557a78f8da2bb6379d82897c9024bf29e53dd"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/summaries/closeout_status.json": {
+    "bytes": 251,
+    "sha256": "7103fc70f60ce41352ebb78a17b64ae415e31f8fa05b44f84c5a689d31689c3d"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/summaries/closure_decision.json": {
+    "bytes": 485,
+    "sha256": "9918d58c6e33010ed21e8b81a87e7ca4b8aa63ee46bc031dd6a63a8fe99b6790"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/summaries/existing_evidence_verification.json": {
+    "bytes": 2480,
+    "sha256": "a0edb35dcbff98cc4a801298aa5a0e5274a52b47b03e34f60fa378b5ae17f160"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/tables/analytic_stability_margin.csv": {
+    "bytes": 319064,
+    "sha256": "ddc834c76045715f6638b128db6e73bfba0056aa8dcf6bd339d3f1e1ccd17b22"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/tables/datum_shift_summary.csv": {
+    "bytes": 6096,
+    "sha256": "7b6de16b202983938bab72d2f7232d3cad349583dcb8f1392e4f1503d4454dd4"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/tables/fragility_by_size.csv": {
+    "bytes": 6921,
+    "sha256": "c2ad69af351d3603a37aca87d7251bc22f3fa41e5ab9c7451a23ee9f852cb9eb"
+  },
+  "results/workstreams/epanet_datum_and_fragility_validation_v1/tables/full_family_warning_audit.csv": {
+    "bytes": 4635,
+    "sha256": "c1cf043b2e1cdbfc3763a02c53b107f810c90c53a918179922094746ac41eaf4"
+  }
+}

@@ -230,6 +230,12 @@ packages.
 
 ## Main limitations
 
+The completed EPANET follow-up is reported in
+[EPANET matched-equation validation](docs/reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md):
+under the matched demand-driven contract, code 6 is an artificial zero-head
+datum warning, while exact-matrix clean localisation is numerically fragile from
+`1e-8 m` observation perturbations.
+
 - All pressure measurements, demands, sensors, and leak labels are synthetic or
   hypothetical.
 - Public GIS geometry provides context but is not an operationally calibrated

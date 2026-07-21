@@ -655,3 +655,18 @@ what Phase 4 reported, not current scientific evidence.
 - Defensible full-hydraulic mismatch ranges.
 - Larger cross-fitted leak-count calibration and test sets.
 - Access to field pressure and confirmed-leak data for any operational claim.
+
+## 2026-07-22 - EPANET matched-equation closeout
+
+- Formally closed the v1 pilot, v2 full-family, and datum/fragility workstreams.
+  V2 retained 25/25 matrices and 2,125/2,125 perturbation columns across five
+  sizes and seeds; the original 2,150 code-6 rows remain preserved.
+- Deterministic positive source-head shifts cleared code 6 in all 25 baselines
+  without material flow or selected sensitivity changes. This is a zero-datum
+  result under the matched DD/zero-elevation contract, not pressure calibration.
+- The `numerical_observation_perturbation_stress` materially degraded NNLS
+  Top-1 at `1e-8 m` for every size. The clean n150 result is therefore an
+  identifiability ceiling, not robust operational performance.
+- See `reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md`. The next work,
+  if authorised, is separate stored-elevation and nonlinear held-out EPANET
+  modelling; it was not begun here.

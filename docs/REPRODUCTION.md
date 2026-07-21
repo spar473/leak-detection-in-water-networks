@@ -430,3 +430,16 @@ or any solver.
 - Including source node `0` in generated sensors or leak candidates.
 - Overwriting `data/current/`, `results/current/`, or a frozen phase package.
 - Treating synthetic bootstrap intervals as field confidence intervals.
+
+## Closed EPANET matched-equation evidence
+
+Read and verify the completed evidence without rerunning hydraulics:
+
+```bash
+python -m pytest tests/test_epanet_large_network_closure.py tests/test_epanet_large_network_closure_v2.py tests/test_epanet_datum_and_fragility_validation.py
+python -m scripts.epanet_datum_and_fragility_validation --postprocess
+```
+
+The second command validates and refreshes retained datum/fragility exports;
+it is not a new scientific experiment. The concise closeout is
+`docs/reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md`.

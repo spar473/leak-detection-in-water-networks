@@ -296,6 +296,12 @@ under-detected second leaks. These results are separate from the frozen Phase
 
 ## Next research decisions
 
+The closed EPANET matched-equation workstream completed all 25 frozen networks
+and 2,125 columns. Its datum result applies only to the artificial DD,
+zero-elevation reference contract, and its exact-matrix clean localisation is
+materially fragile at `1e-8 m`. See
+`reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md`.
+
 1. Decide whether the final narrative is primarily an inverse-problem
    methodology study, with algorithmic gains as bounded case studies.
 2. Ratify the primary metric hierarchy and an acceptable coverage-versus-
