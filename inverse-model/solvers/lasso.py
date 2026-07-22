@@ -195,6 +195,8 @@ class LassoSolver(InverseSolver):
 
         cv_y = y_val if y_val is not None else y_train
         cv_x = x_val if x_val is not None else x_train
+        selection_metric = "leak_vector_mse" if cv_x is not None else "measurement_mse"
+        selection_source = "explicit_validation_data" if y_val is not None else "training_scenario_kfold"
 
         num_nodes = A.shape[1]
         num_scenarios = y_train.shape[0]
@@ -260,7 +262,21 @@ class LassoSolver(InverseSolver):
         self.max_iter_selected = self.max_iter
 
         self.fit_info = {
+            "solver_name": self.name,
+            "objective": "lasso",
+            "regularisation": "l1",
+            "alpha": self.lambda_,
+            "lambda": self.lambda_,
+            "nonnegative_mode": "posthoc_clip" if self.non_negative else "none",
+            "post_hoc_clipping": bool(self.non_negative),
+            "true_nonnegative_constraint": False,
             "lambda_selected": self.lambda_,
+            "parameter_selection_method": "scenario_level_cv",
+            "parameter_selection_metric": selection_metric,
+            "parameter_selection_unit": "scenario",
+            "parameter_selection_source": selection_source,
+            "parameter_selection_uses_localisation_metrics": False,
+            "parameter_selection_noise_model": "not_used",
             "cv_folds": self.cv_folds,
             "lambda_range": self.lambda_range,
             "n_lambdas": self.n_lambdas,
@@ -328,6 +344,30 @@ class LassoSolver(InverseSolver):
             return x_solutions[0]
         else:
             return x_solutions
+
+    def solve_with_diagnostics(self, A: np.ndarray, y: np.ndarray):
+        """Return LASSO predictions with additive solver metadata."""
+        x_hat = self.solve(A, y)
+        return x_hat, self.solution_diagnostics(
+            A,
+            y,
+            x_hat,
+            solver_name=self.name,
+            objective="lasso",
+            regularisation="l1",
+            alpha=float(self.lambda_) if self.lambda_ is not None else None,
+            lambda_value=float(self.lambda_) if self.lambda_ is not None else None,
+            nonnegative_mode="posthoc_clip" if self.non_negative else "none",
+            extra={
+                "normalize_columns": bool(self.normalize_columns),
+                "max_iter": int(self.max_iter),
+                "parameter_selection_method": self.fit_info.get("parameter_selection_method"),
+                "parameter_selection_metric": self.fit_info.get("parameter_selection_metric"),
+                "parameter_selection_uses_localisation_metrics": self.fit_info.get(
+                    "parameter_selection_uses_localisation_metrics"
+                ),
+            },
+        )
     
     def solve_with_lambda(self, A: np.ndarray, y: np.ndarray, lambda_: float) -> np.ndarray:
         """

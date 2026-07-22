@@ -164,11 +164,21 @@ results/**/_tmp*/
 results/**/_tmp*/**
 results/**/*.db
 results/**/*.db-journal
+!results/workstreams/
+!results/workstreams/numerically_verified_topology_prior_replication_v1/
+!results/workstreams/numerically_verified_topology_prior_replication_v1/**
 **/archive/
 **/archive/**
 **/*archive*/
 **/*archive*/**
+
+# Frozen documentation contracts are the sole archive exception: repository
+# maintenance requires these protocol authorities to stay versioned.
+!docs/archive/
+!docs/archive/frozen_validation/
+!docs/archive/frozen_validation/**
 *.log
+.mplconfig/
 
 # Generated data (keep structure, ignore contents)
 data/networks_generated_batch/

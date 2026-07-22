@@ -1,0 +1,22 @@
+2026-07-19T09:16:44.628814+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage inventory
+2026-07-19T09:17:10.284458+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage epanet --resume --network-id seed_20260721:n45 --network-id seed_20260721:n100
+2026-07-19T09:17:43.473208+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage local_zero --resume --network-id seed_20260721:n45 --network-id seed_20260721:n100
+2026-07-19T09:17:45.498967+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage local_flow_init --resume --network-id seed_20260721:n45 --network-id seed_20260721:n100
+2026-07-19T09:18:14.168105+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage epanet --resume --network-id seed_20260721:n150
+2026-07-19T09:18:18.158182+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage local_zero --resume --network-id seed_20260721:n150
+2026-07-19T09:18:21.502135+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage local_flow_init --resume --network-id seed_20260721:n150
+2026-07-19T09:18:54.296392+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage identifiability --resume
+2026-07-19T09:18:56.600723+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage inverse --resume
+2026-07-19T09:18:58.175532+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage synthesize --resume
+2026-07-19T09:21:17.963375+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage identifiability --resume
+2026-07-19T09:21:19.523576+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage synthesize --resume
+2026-07-19T09:21:26.687941+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage figures --resume
+2026-07-19T09:21:28.529825+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage tables --resume
+2026-07-19T09:24:43.010405+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage inventory --resume
+2026-07-19T09:24:44.646347+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage synthesize --resume
+2026-07-19T09:24:51.726399+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage figures --resume
+2026-07-19T09:24:53.566388+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage tables --resume
+2026-07-19T09:26:03.968671+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage identifiability --resume
+2026-07-19T09:26:10.939681+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage figures --resume
+2026-07-19T09:26:12.769324+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage tables --resume
+2026-07-19T09:30:32.216505+00:00	C:\Users\User\Documents\P4P\.venv\Scripts\python.exe C:\Users\User\Documents\P4P\scripts\run_epanet_large_network_closure.py --stage synthesize --resume

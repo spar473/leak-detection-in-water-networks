@@ -1,0 +1,653 @@
+{
+  "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+  "matrix_diagnostics": {
+    "num_measurements": 8,
+    "num_unknowns": 45,
+    "shape": [
+      8,
+      45
+    ],
+    "rank": 8,
+    "nullity": 37,
+    "condition_number": 1722.732959876252,
+    "effective_rank_entropy": 1.5312928736796698,
+    "numerical_ranks": {
+      "rank_tol_1e-12": 8,
+      "rank_tol_1e-10": 8,
+      "rank_tol_1e-08": 8,
+      "rank_tol_1e-06": 8,
+      "rank_tol_0.0001": 8,
+      "rank_tol_0.01": 5
+    },
+    "singular_value_max": 4979.066596057187,
+    "singular_value_min": 2.8902138126009067,
+    "energy_rank_90": 1,
+    "energy_rank_95": 1,
+    "energy_rank_99": 1,
+    "column_norm_min": 0.0,
+    "column_norm_median": 839.0505603824593,
+    "column_norm_max": 972.9098926131572,
+    "max_abs_column_correlation": 1.0,
+    "mean_abs_column_correlation": 0.8230333886287767,
+    "node_observability": [
+      {
+        "node_id": 0,
+        "column_norm": 0.0,
+        "max_abs_column_correlation": 0.0,
+        "mean_abs_column_correlation": 0.0
+      },
+      {
+        "node_id": 23,
+        "column_norm": 0.06837873857748678,
+        "max_abs_column_correlation": 0.9970702332307011,
+        "mean_abs_column_correlation": 0.8586353819589309
+      },
+      {
+        "node_id": 17,
+        "column_norm": 0.14037005967049923,
+        "max_abs_column_correlation": 0.9970702332307011,
+        "mean_abs_column_correlation": 0.8780708922265958
+      },
+      {
+        "node_id": 21,
+        "column_norm": 2.614799569794134,
+        "max_abs_column_correlation": 0.9273147577890549,
+        "mean_abs_column_correlation": 0.6868387285522611
+      },
+      {
+        "node_id": 26,
+        "column_norm": 3.3662930936683075,
+        "max_abs_column_correlation": 0.9879516733812763,
+        "mean_abs_column_correlation": 0.9012030677605374
+      },
+      {
+        "node_id": 14,
+        "column_norm": 18.17718006514187,
+        "max_abs_column_correlation": 0.998599441858736,
+        "mean_abs_column_correlation": 0.17489817558206014
+      },
+      {
+        "node_id": 7,
+        "column_norm": 39.10711379225686,
+        "max_abs_column_correlation": 0.9999999999999973,
+        "mean_abs_column_correlation": 0.12669441017378544
+      },
+      {
+        "node_id": 9,
+        "column_norm": 39.10711411628929,
+        "max_abs_column_correlation": 0.9999999999999973,
+        "mean_abs_column_correlation": 0.1266944282998944
+      },
+      {
+        "node_id": 32,
+        "column_norm": 201.26758124526125,
+        "max_abs_column_correlation": 0.9999999987683221,
+        "mean_abs_column_correlation": 0.8985700362488245
+      },
+      {
+        "node_id": 30,
+        "column_norm": 204.3236060573523,
+        "max_abs_column_correlation": 0.9999999987683221,
+        "mean_abs_column_correlation": 0.8985648740381064
+      },
+      {
+        "node_id": 29,
+        "column_norm": 225.7724354957834,
+        "max_abs_column_correlation": 0.9999999517854365,
+        "mean_abs_column_correlation": 0.8985324269140649
+      },
+      {
+        "node_id": 35,
+        "column_norm": 666.9416181240205,
+        "max_abs_column_correlation": 0.9999980855883605,
+        "mean_abs_column_correlation": 0.89832602260874
+      },
+      {
+        "node_id": 39,
+        "column_norm": 737.1714031438858,
+        "max_abs_column_correlation": 0.9999991954019566,
+        "mean_abs_column_correlation": 0.9001381446997627
+      },
+      {
+        "node_id": 41,
+        "column_norm": 739.7507802171137,
+        "max_abs_column_correlation": 0.9999991954019566,
+        "mean_abs_column_correlation": 0.9001743747117433
+      },
+      {
+        "node_id": 34,
+        "column_norm": 743.5598320423006,
+        "max_abs_column_correlation": 0.999998277352031,
+        "mean_abs_column_correlation": 0.9002247107062928
+      },
+      {
+        "node_id": 37,
+        "column_norm": 769.428726298853,
+        "max_abs_column_correlation": 0.9999288743087646,
+        "mean_abs_column_correlation": 0.9004747511269448
+      },
+      {
+        "node_id": 31,
+        "column_norm": 796.8944400385878,
+        "max_abs_column_correlation": 0.9999288743087646,
+        "mean_abs_column_correlation": 0.9005892068992402
+      },
+      {
+        "node_id": 33,
+        "column_norm": 836.0680456668999,
+        "max_abs_column_correlation": 0.9999992101246066,
+        "mean_abs_column_correlation": 0.9005165291734877
+      },
+      {
+        "node_id": 36,
+        "column_norm": 836.5155669229483,
+        "max_abs_column_correlation": 0.9999992101246066,
+        "mean_abs_column_correlation": 0.9004983644473306
+      },
+      {
+        "node_id": 42,
+        "column_norm": 837.1425390332073,
+        "max_abs_column_correlation": 0.9999999999568001,
+        "mean_abs_column_correlation": 0.9004706042741446
+      },
+      {
+        "node_id": 40,
+        "column_norm": 837.1458738957912,
+        "max_abs_column_correlation": 0.9999999999568001,
+        "mean_abs_column_correlation": 0.9004704494146676
+      },
+      {
+        "node_id": 38,
+        "column_norm": 837.3254267156475,
+        "max_abs_column_correlation": 0.9999998749772752,
+        "mean_abs_column_correlation": 0.9004620038521967
+      },
+      {
+        "node_id": 28,
+        "column_norm": 839.0505603824593,
+        "max_abs_column_correlation": 0.9999972890942097,
+        "mean_abs_column_correlation": 0.9005493609136291
+      },
+      {
+        "node_id": 25,
+        "column_norm": 839.8805666287318,
+        "max_abs_column_correlation": 0.9999989912018677,
+        "mean_abs_column_correlation": 0.9005185670208417
+      },
+      {
+        "node_id": 18,
+        "column_norm": 840.3899333544238,
+        "max_abs_column_correlation": 0.9999993577202648,
+        "mean_abs_column_correlation": 0.9004973239251974
+      },
+      {
+        "node_id": 15,
+        "column_norm": 840.7980289081768,
+        "max_abs_column_correlation": 0.9999993577202648,
+        "mean_abs_column_correlation": 0.9004790375015704
+      },
+      {
+        "node_id": 24,
+        "column_norm": 841.0216967012756,
+        "max_abs_column_correlation": 0.999996729596814,
+        "mean_abs_column_correlation": 0.9005942091813233
+      },
+      {
+        "node_id": 44,
+        "column_norm": 841.0911427541803,
+        "max_abs_column_correlation": 0.9999999999999999,
+        "mean_abs_column_correlation": 0.9002364735534024
+      },
+      {
+        "node_id": 43,
+        "column_norm": 841.0911462910076,
+        "max_abs_column_correlation": 0.9999999999999999,
+        "mean_abs_column_correlation": 0.9002364736609093
+      },
+      {
+        "node_id": 20,
+        "column_norm": 843.7667099385422,
+        "max_abs_column_correlation": 0.9999669996185019,
+        "mean_abs_column_correlation": 0.9003132451709349
+      },
+      {
+        "node_id": 27,
+        "column_norm": 896.1373687189358,
+        "max_abs_column_correlation": 0.9999999999999621,
+        "mean_abs_column_correlation": 0.8997224938127587
+      },
+      {
+        "node_id": 19,
+        "column_norm": 896.1374576635715,
+        "max_abs_column_correlation": 0.9999999999999993,
+        "mean_abs_column_correlation": 0.8997224887832099
+      },
+      {
+        "node_id": 22,
+        "column_norm": 896.1374788927452,
+        "max_abs_column_correlation": 0.9999999999999993,
+        "mean_abs_column_correlation": 0.8997224894916815
+      },
+      {
+        "node_id": 13,
+        "column_norm": 896.8767556899945,
+        "max_abs_column_correlation": 0.9999996363053046,
+        "mean_abs_column_correlation": 0.8996897114478511
+      },
+      {
+        "node_id": 16,
+        "column_norm": 897.4383296950226,
+        "max_abs_column_correlation": 1.0,
+        "mean_abs_column_correlation": 0.8996641032353078
+      },
+      {
+        "node_id": 12,
+        "column_norm": 897.4383298930379,
+        "max_abs_column_correlation": 1.0,
+        "mean_abs_column_correlation": 0.8996641032292264
+      },
+      {
+        "node_id": 8,
+        "column_norm": 898.4382376423493,
+        "max_abs_column_correlation": 0.9999999999999998,
+        "mean_abs_column_correlation": 0.8996170075847392
+      },
+      {
+        "node_id": 3,
+        "column_norm": 898.4382403721913,
+        "max_abs_column_correlation": 0.9999999999999998,
+        "mean_abs_column_correlation": 0.8996170076355999
+      },
+      {
+        "node_id": 1,
+        "column_norm": 898.7979873739338,
+        "max_abs_column_correlation": 0.9999999999999998,
+        "mean_abs_column_correlation": 0.8996014461681007
+      },
+      {
+        "node_id": 5,
+        "column_norm": 898.7979927180226,
+        "max_abs_column_correlation": 0.9999999999999998,
+        "mean_abs_column_correlation": 0.8996014459777727
+      },
+      {
+        "node_id": 2,
+        "column_norm": 899.1961265900201,
+        "max_abs_column_correlation": 0.9999999462115041,
+        "mean_abs_column_correlation": 0.8995834704202018
+      },
+      {
+        "node_id": 11,
+        "column_norm": 899.3331348950717,
+        "max_abs_column_correlation": 0.9999999462115041,
+        "mean_abs_column_correlation": 0.8995771027132741
+      },
+      {
+        "node_id": 6,
+        "column_norm": 900.2477212232874,
+        "max_abs_column_correlation": 0.9999976216439875,
+        "mean_abs_column_correlation": 0.8995322367591352
+      },
+      {
+        "node_id": 10,
+        "column_norm": 906.2861553121026,
+        "max_abs_column_correlation": 0.9999013660602984,
+        "mean_abs_column_correlation": 0.89913822291139
+      },
+      {
+        "node_id": 4,
+        "column_norm": 972.9098926131572,
+        "max_abs_column_correlation": 0.9921442735193834,
+        "mean_abs_column_correlation": 0.8875768835272834
+      }
+    ]
+  },
+  "method_summary": [
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "lasso_alpha_1e-05",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.00011047548444235928,
+      "mean_sensor_residual_norm": 0.00011727943299198616,
+      "median_graph_localisation_error": 2.5,
+      "mean_graph_localisation_error": 2.76,
+      "median_euclidean_localisation_error": 597.673094435602,
+      "mean_leak_magnitude_l2_error": 0.0006413699346463516,
+      "median_prediction_sparsity": 9.0,
+      "mean_prediction_sparsity": 8.76,
+      "top1_any_hit_rate": 0.08,
+      "top3_any_hit_rate": 0.36,
+      "top5_any_hit_rate": 0.52,
+      "top3_all_hit_rate": 0.08,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "ols_pinv_clipped",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.002296675799769751,
+      "mean_sensor_residual_norm": 0.005131471145459249,
+      "median_graph_localisation_error": 3.0,
+      "mean_graph_localisation_error": 2.94,
+      "median_euclidean_localisation_error": 544.4223690465427,
+      "mean_leak_magnitude_l2_error": 3.222471146601868e-05,
+      "median_prediction_sparsity": 21.0,
+      "mean_prediction_sparsity": 20.96,
+      "top1_any_hit_rate": 0.36,
+      "top3_any_hit_rate": 0.88,
+      "top5_any_hit_rate": 0.88,
+      "top3_all_hit_rate": 0.12,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "ols_pinv_raw",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 7.808611920169174e-17,
+      "mean_sensor_residual_norm": 1.0710168904030945e-16,
+      "median_graph_localisation_error": 3.0,
+      "mean_graph_localisation_error": 2.94,
+      "median_euclidean_localisation_error": 544.4223690465427,
+      "mean_leak_magnitude_l2_error": 3.24143739444351e-05,
+      "median_prediction_sparsity": 40.0,
+      "mean_prediction_sparsity": 34.2,
+      "top1_any_hit_rate": 0.36,
+      "top3_any_hit_rate": 0.88,
+      "top5_any_hit_rate": 0.88,
+      "top3_all_hit_rate": 0.12,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "ridge_alpha_0.001",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.002296713298049302,
+      "mean_sensor_residual_norm": 0.005131124716053135,
+      "median_graph_localisation_error": 3.0,
+      "mean_graph_localisation_error": 2.94,
+      "median_euclidean_localisation_error": 544.4223690465427,
+      "mean_leak_magnitude_l2_error": 3.222472090880552e-05,
+      "median_prediction_sparsity": 21.0,
+      "mean_prediction_sparsity": 20.96,
+      "top1_any_hit_rate": 0.32,
+      "top3_any_hit_rate": 0.88,
+      "top5_any_hit_rate": 0.88,
+      "top3_all_hit_rate": 0.12,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k1_clipped",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0010721309109821791,
+      "mean_sensor_residual_norm": 0.0014419974086341389,
+      "median_graph_localisation_error": 11.5,
+      "mean_graph_localisation_error": 11.56,
+      "median_euclidean_localisation_error": 1700.4307435309215,
+      "mean_leak_magnitude_l2_error": 3.709609245580851e-05,
+      "median_prediction_sparsity": 37.0,
+      "mean_prediction_sparsity": 26.68,
+      "top1_any_hit_rate": 0.16,
+      "top3_any_hit_rate": 0.16,
+      "top5_any_hit_rate": 0.16,
+      "top3_all_hit_rate": 0.0,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k1_raw",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0010721309109821791,
+      "mean_sensor_residual_norm": 0.0014419974086341389,
+      "median_graph_localisation_error": 11.5,
+      "mean_graph_localisation_error": 11.56,
+      "median_euclidean_localisation_error": 1700.4307435309215,
+      "mean_leak_magnitude_l2_error": 3.709609245580851e-05,
+      "median_prediction_sparsity": 37.0,
+      "mean_prediction_sparsity": 26.68,
+      "top1_any_hit_rate": 0.16,
+      "top3_any_hit_rate": 0.16,
+      "top5_any_hit_rate": 0.16,
+      "top3_all_hit_rate": 0.0,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k2_clipped",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0010104921671635716,
+      "mean_sensor_residual_norm": 0.004070961306128394,
+      "median_graph_localisation_error": 4.0,
+      "mean_graph_localisation_error": 5.06,
+      "median_euclidean_localisation_error": 1090.996629419522,
+      "mean_leak_magnitude_l2_error": 3.6300202503901975e-05,
+      "median_prediction_sparsity": 34.0,
+      "mean_prediction_sparsity": 23.6,
+      "top1_any_hit_rate": 0.2,
+      "top3_any_hit_rate": 0.2,
+      "top5_any_hit_rate": 0.2,
+      "top3_all_hit_rate": 0.0,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k2_raw",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0006141310371559641,
+      "mean_sensor_residual_norm": 0.0007642885670018438,
+      "median_graph_localisation_error": 4.0,
+      "mean_graph_localisation_error": 6.1,
+      "median_euclidean_localisation_error": 1113.4241392639617,
+      "mean_leak_magnitude_l2_error": 3.641324093237915e-05,
+      "median_prediction_sparsity": 37.0,
+      "mean_prediction_sparsity": 28.04,
+      "top1_any_hit_rate": 0.16,
+      "top3_any_hit_rate": 0.2,
+      "top5_any_hit_rate": 0.2,
+      "top3_all_hit_rate": 0.0,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k3_clipped",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0010433608513209117,
+      "mean_sensor_residual_norm": 0.0019069806867959831,
+      "median_graph_localisation_error": 4.0,
+      "mean_graph_localisation_error": 4.88,
+      "median_euclidean_localisation_error": 975.4546475341701,
+      "mean_leak_magnitude_l2_error": 3.526931611426872e-05,
+      "median_prediction_sparsity": 28.0,
+      "mean_prediction_sparsity": 25.2,
+      "top1_any_hit_rate": 0.2,
+      "top3_any_hit_rate": 0.2,
+      "top5_any_hit_rate": 0.2,
+      "top3_all_hit_rate": 0.0,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k3_raw",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0005324702080965067,
+      "mean_sensor_residual_norm": 0.0005281764758447944,
+      "median_graph_localisation_error": 4.0,
+      "mean_graph_localisation_error": 4.88,
+      "median_euclidean_localisation_error": 975.4546475341701,
+      "mean_leak_magnitude_l2_error": 3.52929179516405e-05,
+      "median_prediction_sparsity": 38.0,
+      "mean_prediction_sparsity": 30.8,
+      "top1_any_hit_rate": 0.2,
+      "top3_any_hit_rate": 0.2,
+      "top5_any_hit_rate": 0.2,
+      "top3_all_hit_rate": 0.0,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k5_clipped",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0010728076525940086,
+      "mean_sensor_residual_norm": 0.0009899477012045718,
+      "median_graph_localisation_error": 5.0,
+      "mean_graph_localisation_error": 4.08,
+      "median_euclidean_localisation_error": 866.6247731867581,
+      "mean_leak_magnitude_l2_error": 3.3293765149417216e-05,
+      "median_prediction_sparsity": 27.0,
+      "mean_prediction_sparsity": 23.52,
+      "top1_any_hit_rate": 0.2,
+      "top3_any_hit_rate": 0.44,
+      "top5_any_hit_rate": 0.44,
+      "top3_all_hit_rate": 0.08,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k5_raw",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 1.0819360876407234e-05,
+      "mean_sensor_residual_norm": 7.7715815841226e-05,
+      "median_graph_localisation_error": 5.0,
+      "mean_graph_localisation_error": 4.08,
+      "median_euclidean_localisation_error": 866.6247731867581,
+      "mean_leak_magnitude_l2_error": 3.3308872381261604e-05,
+      "median_prediction_sparsity": 39.0,
+      "mean_prediction_sparsity": 30.88,
+      "top1_any_hit_rate": 0.2,
+      "top3_any_hit_rate": 0.44,
+      "top5_any_hit_rate": 0.44,
+      "top3_all_hit_rate": 0.08,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k8_clipped",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 0.0022966757997695355,
+      "mean_sensor_residual_norm": 0.005131471145459077,
+      "median_graph_localisation_error": 3.0,
+      "mean_graph_localisation_error": 2.94,
+      "median_euclidean_localisation_error": 544.4223690465427,
+      "mean_leak_magnitude_l2_error": 3.222471146601867e-05,
+      "median_prediction_sparsity": 21.0,
+      "mean_prediction_sparsity": 20.96,
+      "top1_any_hit_rate": 0.36,
+      "top3_any_hit_rate": 0.88,
+      "top5_any_hit_rate": 0.88,
+      "top3_all_hit_rate": 0.12,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    },
+    {
+      "dataset": "titahi_bay_gloaming_hill_n45_sensors8",
+      "method": "tsvd_k8_raw",
+      "num_samples": 25,
+      "median_sensor_residual_norm": 9.27063255128137e-17,
+      "mean_sensor_residual_norm": 1.2768056704345016e-16,
+      "median_graph_localisation_error": 3.0,
+      "mean_graph_localisation_error": 2.94,
+      "median_euclidean_localisation_error": 544.4223690465427,
+      "mean_leak_magnitude_l2_error": 3.241437394443509e-05,
+      "median_prediction_sparsity": 40.0,
+      "mean_prediction_sparsity": 34.2,
+      "top1_any_hit_rate": 0.36,
+      "top3_any_hit_rate": 0.88,
+      "top5_any_hit_rate": 0.88,
+      "top3_all_hit_rate": 0.12,
+      "num_measurements": 8,
+      "num_unknowns": 45,
+      "rank": 8,
+      "nullity": 37,
+      "condition_number": 1722.732959876252,
+      "effective_rank_entropy": 1.5312928736796698,
+      "energy_rank_95": 1
+    }
+  ],
+  "failure_case_counts": {
+    "regularised_worse_residual_better_localisation": 13,
+    "truncated_svd_improves_localisation": 13,
+    "ols_low_residual_bad_localisation": 3
+  },
+  "interpretation": {
+    "low_residual_warning": "OLS can fit sensor residuals in the low-rank measured subspace while placing leak mass on indistinguishable or physically wrong columns.",
+    "observable_directions": "The effective rank and cumulative singular energy estimate how many independent leak-pattern directions the sensors observe.",
+    "similar_nodes": "Highly correlated sensitivity columns are candidate nodes with near-identical sensor signatures."
+  }
+}

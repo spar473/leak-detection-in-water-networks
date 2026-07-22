@@ -1,0 +1,35 @@
+{
+  "generator": "data/real_life_like/generate_scenario_from_real.py",
+  "measurement_type": "residual",
+  "measurement_equation": "head_noisy ~= A @ leak + noise",
+  "num_nodes": 75,
+  "num_sensors": 10,
+  "sensor_nodes": [
+    7,
+    12,
+    21,
+    35,
+    36,
+    45,
+    50,
+    61,
+    73,
+    74
+  ],
+  "sensor_selection": "network",
+  "excluded_nodes": [
+    0
+  ],
+  "leak_model": "leak_candidates_mapped_to_target_nodes",
+  "leak_source": "candidates",
+  "candidate_node_count": 17,
+  "candidate_sample_count": 20,
+  "leak_count": 2,
+  "noise_scale": 0.001,
+  "epsilon": 1e-05,
+  "train_samples": 150,
+  "test_samples": 25,
+  "seed": 20260606,
+  "real_folder": "/Users/kevinnn.park/Documents/P4P/data/current/sensor_density_full_scenario_grid_v1/titahi_bay_gloaming_hill_n75_sensors10",
+  "network_path": "/Users/kevinnn.park/Documents/P4P/data/current/sensor_density_full_scenario_grid_v1/titahi_bay_gloaming_hill_n75_sensors10/network.json"
+}

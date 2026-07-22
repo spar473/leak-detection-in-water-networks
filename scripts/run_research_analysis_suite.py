@@ -13,21 +13,25 @@ from pathlib import Path
 from typing import cast
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
+os.environ.setdefault("XDG_CACHE_HOME", "/tmp/p4p-cache")
+
+import matplotlib
+
+matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
 
-from research_pipeline.common import compute_or_load_full_sensitivity
 from research_pipeline.research_analysis import (
     column_metrics,
+    coordinate_arrays_from_network,
     ensure_output_dir,
     fail_missing,
     load_network_graph,
     load_scenario_arrays,
     parse_float_list,
-    parse_int_list,
     prediction_metrics,
     prediction_rows,
     read_json_optional,
@@ -38,11 +42,14 @@ from research_pipeline.research_analysis import (
     solve_lstsq_batch,
     solve_nnls_batch,
     solve_pinv,
+    solve_positive_ridge,
     solve_ridge,
     solve_truncated_svd,
+    solver_metadata_from_name,
     top_correlated_pairs,
     write_json,
 )
+from research_pipeline.sensor_placement import NODE56_AMBIGUITY_FAMILY, run_sensor
 from refinement import candidate_trials_to_rows, refine_candidates
 
 
@@ -72,6 +79,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sensor-counts", default="4,8,12,15,20,all")
     parser.add_argument("--placements", default="random,degree,greedy_condition,greedy_rank")
     parser.add_argument("--random-repeats", type=int, default=50)
+    parser.add_argument("--sensor-models", default="nnls,ridge,tsvd_k8_clipped,ols_pinv_raw,ols_pinv_clipped")
+    parser.add_argument("--sensor-measurement-modes", default="clean")
+    parser.add_argument("--sensor-output-subdir", default="sensor_identifiability_sweep")
+    parser.add_argument("--node56-family", default=",".join(map(str, NODE56_AMBIGUITY_FAMILY)))
     parser.add_argument("--uncertainty-levels", default="0,0.05,0.1,0.2")
     parser.add_argument("--demand-repeats", type=int, default=20)
     parser.add_argument("--models", default="ridge,lasso")
@@ -142,14 +153,21 @@ def run_identifiability(A: np.ndarray, metadata: dict, network_raw: dict, out: P
     print(f"Saved identifiability outputs to {out}")
 
 
-def run_ols(A: np.ndarray, test_csv: Path, metadata: dict, out: Path, ridge_alpha: float) -> Path:
+def metric_context(network_raw: dict, graph: nx.Graph, node_ids: list[int]) -> dict:
+    xy, lonlat = coordinate_arrays_from_network(network_raw, node_ids)
+    return {"graph": graph, "coordinates": xy, "geographic_coordinates": lonlat, "node_ids": node_ids}
+
+
+def run_ols(A: np.ndarray, test_csv: Path, metadata: dict, network_raw: dict, graph: nx.Graph, out: Path, ridge_alpha: float) -> Path:
     out = ensure_output_dir(out)
-    _, x_true, y, _, _, _ = load_scenario_arrays(test_csv, A, metadata)
+    _, x_true, y, node_ids, _, _ = load_scenario_arrays(test_csv, A, metadata)
+    context = metric_context(network_raw, graph, node_ids)
     predictions = {
         "ols_lstsq_raw": solve_lstsq_batch(A, y),
         "ols_min_norm_pinv_raw": solve_pinv(A, y),
         "ols_pinv_raw": solve_pinv(A, y),
         "ols_nnls": solve_nnls_batch(A, y),
+        f"positive_ridge_alpha_{ridge_alpha:g}": solve_positive_ridge(A, y, ridge_alpha),
         f"ridge_alpha_{ridge_alpha:g}": solve_ridge(A, y, ridge_alpha, non_negative=True),
     }
     predictions["ols_lstsq_clipped"] = np.clip(predictions["ols_lstsq_raw"], 0.0, None)
@@ -163,9 +181,13 @@ def run_ols(A: np.ndarray, test_csv: Path, metadata: dict, out: Path, ridge_alph
     rows = []
     node_rows = []
     for name, pred in predictions.items():
-        rows.append({"model": name, **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5))})
-        node_rows.extend(prediction_rows(name, x_true, pred, top_ks=(1, 3, 5)))
-    pd.DataFrame(rows).sort_values(["top_1_accuracy", "nrmse"], ascending=[False, True]).to_csv(out / "ols_variant_summary.csv", index=False)
+        alpha = ridge_alpha if "ridge" in name else None
+        rows.append({"model": name, **solver_metadata_from_name(name, alpha), **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5), **context)})
+        node_rows.extend(prediction_rows(name, x_true, pred, A=A, top_ks=(1, 3, 5), **context))
+    pd.DataFrame(rows).sort_values(
+        ["mean_graph_distance", "mean_geographic_error_m", "within_2_hop_accuracy", "top_5_accuracy", "residual_norm"],
+        ascending=[True, True, False, False, True],
+    ).to_csv(out / "ols_variant_summary.csv", index=False)
     pd.DataFrame(node_rows).to_csv(out / "node_predictions.csv", index=False)
 
     s = np.linalg.svd(A, compute_uv=False)
@@ -202,6 +224,8 @@ def run_lambda(
     train_csv: Path,
     test_csv: Path,
     metadata: dict,
+    network_raw: dict,
+    graph: nx.Graph,
     out: Path,
     lam_min: float,
     lam_max: float,
@@ -210,7 +234,8 @@ def run_lambda(
 ) -> None:
     out = ensure_output_dir(out)
     _, _, _, _, _, _ = load_scenario_arrays(train_csv, A, metadata)
-    _, x_test, y_test, _, _, _ = load_scenario_arrays(test_csv, A, metadata)
+    _, x_test, y_test, node_ids, _, _ = load_scenario_arrays(test_csv, A, metadata)
+    context = metric_context(network_raw, graph, node_ids)
     lambdas = np.logspace(np.log10(lam_min), np.log10(lam_max), n_lambdas)
     rows = []
     predictions: dict[str, dict[float, np.ndarray]] = {"ridge": {}, "lasso": {}, "elastic_net": {}}
@@ -223,12 +248,12 @@ def run_lambda(
             else:
                 pred = solve_elastic_net(A, y_test, lam, elastic_net_l1_ratio, True)
             predictions[model][float(lam)] = pred
-            metrics = prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3))
+            metrics = prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)
             if model == "ridge":
                 norm = float(np.mean(np.linalg.norm(pred, axis=1)))
             else:
                 norm = float(np.mean(np.sum(np.abs(pred), axis=1)))
-            rows.append({"model": model, "lambda": float(lam), "solution_norm": norm, **metrics})
+            rows.append({"model": model, "lambda": float(lam), "solution_norm": norm, **solver_metadata_from_name(model, float(lam)), **metrics})
     df = pd.DataFrame(rows)
     df.to_csv(out / "lambda_sweep_summary.csv", index=False)
 
@@ -237,12 +262,23 @@ def run_lambda(
         sub = rows_matching(df, "model", model)
         corner = lcurve_corner(sub)
         best_row = (
-            sub.sort_values("nrmse", ascending=True)
-            .sort_values("top_3_accuracy", ascending=False)
-            .sort_values("top_1_accuracy", ascending=False)
+            sub.sort_values("residual_norm", ascending=True)
+            .sort_values("top_5_accuracy", ascending=False)
+            .sort_values("within_2_hop_accuracy", ascending=False)
+            .sort_values("mean_geographic_error_m", ascending=True)
+            .sort_values("mean_graph_distance", ascending=True)
             .iloc[0]
         )
-        best[model] = {"l_curve_corner_lambda": corner, "best_accuracy_lambda": float(best_row["lambda"]), "best_accuracy_top_1": float(best_row["top_1_accuracy"])}
+        best[model] = {
+            "l_curve_corner_lambda": corner,
+            "best_engineering_lambda": float(best_row["lambda"]),
+            "best_engineering_mean_graph_distance": float(best_row["mean_graph_distance"]),
+            "best_engineering_mean_geographic_error_m": float(best_row["mean_geographic_error_m"]),
+            "best_engineering_within_2_hop_accuracy": float(best_row["within_2_hop_accuracy"]),
+            "best_engineering_top_5_accuracy": float(best_row["top_5_accuracy"]),
+            "best_accuracy_lambda": float(best_row["lambda"]),
+            "best_accuracy_top_1": float(best_row["top_1_accuracy"]),
+        }
         plt.figure(figsize=(6.6, 5.0))
         plt.plot(sub["solution_norm"], sub["residual_norm"], marker="o")
         plt.xscale("log")
@@ -256,7 +292,14 @@ def run_lambda(
         plt.close()
     write_json(out / "best_lambda_summary.json", best)
 
-    for metric, fname, ylabel in [("top_1_accuracy", "accuracy_vs_lambda.png", "Top-1 accuracy"), ("sparsity_pred", "sparsity_vs_lambda.png", "Sparsity"), ("nrmse", "nrmse_vs_lambda.png", "NRMSE")]:
+    for metric, fname, ylabel in [
+        ("mean_graph_distance", "graph_distance_vs_lambda.png", "Mean graph distance"),
+        ("mean_geographic_error_m", "geographic_error_vs_lambda.png", "Mean geographic error (m)"),
+        ("top_5_accuracy", "top5_accuracy_vs_lambda.png", "Top-5 accuracy"),
+        ("top_1_accuracy", "accuracy_vs_lambda.png", "Top-1 accuracy"),
+        ("sparsity_pred", "sparsity_vs_lambda.png", "Sparsity"),
+        ("nrmse", "nrmse_vs_lambda.png", "NRMSE"),
+    ]:
         plt.figure(figsize=(7.2, 4.6))
         for model in ("ridge", "lasso", "elastic_net"):
             sub = rows_matching(df, "model", model)
@@ -275,7 +318,7 @@ def run_lambda(
     plt.figure(figsize=(10, 5))
     plt.plot(x_test[sample], color="black", marker="o", label="true")
     for model in ("ridge", "lasso", "elastic_net"):
-        lam = float(lambdas[np.argmin(np.abs(lambdas - best[model]["best_accuracy_lambda"]))])
+        lam = float(lambdas[np.argmin(np.abs(lambdas - best[model]["best_engineering_lambda"]))])
         plt.plot(predictions[model][lam][sample], label=f"{model} {lam:.1e}")
     plt.title("Prediction Path Across Selected Lambdas")
     plt.xlabel("Candidate node index")
@@ -395,27 +438,29 @@ def run_topology(A: np.ndarray, network: Path, predictions: Path | None, out: Pa
     print(f"Saved topology outputs to {out}")
 
 
-def run_refinement(A: np.ndarray, test_csv: Path, metadata: dict, out: Path, ridge_alpha: float, lasso_alpha: float) -> None:
+def run_refinement(A: np.ndarray, test_csv: Path, metadata: dict, network_raw: dict, graph: nx.Graph, out: Path, ridge_alpha: float, lasso_alpha: float) -> None:
     out = ensure_output_dir(out)
-    _, x_true, y, _, _, _ = load_scenario_arrays(test_csv, A, metadata)
+    _, x_true, y, node_ids, _, _ = load_scenario_arrays(test_csv, A, metadata)
+    context = metric_context(network_raw, graph, node_ids)
     base = {"base_ridge": solve_ridge(A, y, ridge_alpha, True), "base_lasso": solve_lasso(A, y, lasso_alpha, True)}
     rows = []
     trials_all = []
     for name, pred in base.items():
-        rows.append({"model": name, "k": 0, "leak_count": 0, **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5))})
+        alpha = ridge_alpha if "ridge" in name else lasso_alpha
+        rows.append({"model": name, "k": 0, "leak_count": 0, **solver_metadata_from_name(name, alpha), **prediction_metrics(x_true, pred, A, y, top_ks=(1, 3, 5), **context)})
         for k in (3, 5, 10):
             for leak_count in (1, 2):
                 refined, trials = refine_candidates(A, y, pred, k=k, leak_count=leak_count, non_negative=True, source_model=name)
-                rows.append({"model": f"refined_{name}", "k": k, "leak_count": leak_count, **prediction_metrics(x_true, refined, A, y, top_ks=(1, 3, 5))})
+                rows.append({"model": f"refined_{name}", "k": k, "leak_count": leak_count, **solver_metadata_from_name(f"refined_{name}", alpha), **prediction_metrics(x_true, refined, A, y, top_ks=(1, 3, 5), **context)})
                 trials_all.extend(candidate_trials_to_rows(trials))
     summary = pd.DataFrame(rows)
     summary.to_csv(out / "refinement_gain_summary.csv", index=False)
     pd.DataFrame(trials_all).to_csv(out / "candidate_trials.csv", index=False)
     plt.figure(figsize=(10.5, 5))
     labels = [r["model"] if r["k"] == 0 else f"{r['model']} k={r['k']} m={r['leak_count']}" for r in rows]
-    plt.bar(labels, summary["top_3_accuracy"])
+    plt.bar(labels, summary["within_2_hop_accuracy"])
     plt.xticks(rotation=45, ha="right")
-    plt.ylabel("Top-3 accuracy")
+    plt.ylabel("Within 2-hop accuracy")
     plt.title("Refinement Gain")
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
@@ -511,112 +556,6 @@ def run_maps(network: Path, predictions: Path, out: Path) -> None:
     print(f"Saved map outputs to {out}")
 
 
-def condition_score(A: np.ndarray) -> tuple[int, float, float]:
-    s = np.linalg.svd(A, compute_uv=False)
-    rank = int(np.linalg.matrix_rank(A))
-    smallest = float(s[-1]) if s.size else 0.0
-    cond = float(s[0] / s[-1]) if s.size and s[-1] > 1e-15 else float("inf")
-    return rank, smallest, cond
-
-
-def choose_greedy(A_all: np.ndarray, candidates: list[int], count: int, mode: str) -> list[int]:
-    selected: list[int] = []
-    remaining = list(candidates)
-    while len(selected) < count and remaining:
-        best_node = None
-        best_key = None
-        for node in remaining:
-            trial = selected + [node]
-            rank, smallest, cond = condition_score(A_all[trial, :])
-            key = (rank, smallest, -cond, -node) if mode == "greedy_rank" else (smallest, rank, -cond, -node)
-            if best_key is None or key > best_key:
-                best_key = key
-                best_node = node
-        if best_node is None:
-            break
-        selected.append(int(best_node))
-        remaining.remove(int(best_node))
-    return sorted(selected)
-
-
-def run_sensor(network: Path, scenario: Path, out: Path, seed: int, ridge_alpha: float, lasso_alpha: float, sensor_counts: str, placements_text: str, random_repeats: int) -> None:
-    out = ensure_output_dir(out)
-    _, graph, _, _ = load_network_graph(network)
-    A_all = compute_or_load_full_sensitivity(network, out / "cache")
-    scenario_A = np.load(scenario / "sensitivity_A.npy")
-    metadata = read_json_optional(scenario / "metadata.json")
-    _, x_test, _, _, _, _ = load_scenario_arrays(scenario / "test.csv", scenario_A, metadata)
-    rng = np.random.default_rng(seed)
-    counts = [A_all.shape[0] if v == "all" else int(v) for v in parse_int_list(sensor_counts, allow_all=True)]
-    counts = sorted(set(min(max(1, count), A_all.shape[0]) for count in counts))
-    placements = [item.strip() for item in placements_text.split(",") if item.strip()]
-    candidates = list(range(A_all.shape[0]))
-    degree_sorted = [int(node) for node, _ in sorted(graph.degree(), key=lambda item: (item[1], -item[0]), reverse=True) if int(node) in candidates]
-    rows = []
-    for count in counts:
-        for placement in placements:
-            repeats = random_repeats if placement == "random" else 1
-            for repeat in range(repeats):
-                if placement == "random":
-                    sensors = sorted(rng.choice(candidates, size=count, replace=False).astype(int).tolist())
-                elif placement == "degree":
-                    sensors = sorted(degree_sorted[:count])
-                elif placement in {"greedy_rank", "greedy_condition"}:
-                    sensors = choose_greedy(A_all, candidates, count, placement)
-                else:
-                    raise ValueError(f"Unknown placement: {placement}")
-                A = A_all[sensors, :]
-                y = x_test @ A.T
-                diag = singular_diagnostics(A)
-                row = {
-                    "sensor_count": count,
-                    "placement": placement,
-                    "repeat": repeat,
-                    "sensor_nodes": ";".join(map(str, sensors)),
-                    "rank": diag["rank"],
-                    "effective_rank": diag["effective_rank"],
-                    "condition_number": diag["condition_number"],
-                }
-                for model, pred in {"ridge": solve_ridge(A, y, ridge_alpha, True), "lasso": solve_lasso(A, y, lasso_alpha, True)}.items():
-                    metrics = prediction_metrics(x_test, pred, A, y, top_ks=(1, 3))
-                    row[f"{model}_top_1_accuracy"] = metrics["top_1_accuracy"]
-                    row[f"{model}_top_3_accuracy"] = metrics["top_3_accuracy"]
-                    row[f"{model}_nrmse"] = metrics["nrmse"]
-                rows.append(row)
-    df = pd.DataFrame(rows)
-    df.to_csv(out / "sensor_sweep_summary.csv", index=False)
-    agg = df.groupby(["sensor_count", "placement"], as_index=False).mean(numeric_only=True)
-    for metric, fname, ylabel, yscale in [("rank", "rank_vs_sensor_count.png", "Rank", None), ("condition_number", "condition_vs_sensor_count.png", "Condition number", "log"), ("ridge_top_1_accuracy", "accuracy_vs_sensor_count.png", "Ridge top-1 accuracy", None)]:
-        plt.figure(figsize=(7.2, 4.6))
-        for placement in agg["placement"].unique():
-            sub = agg[agg["placement"] == placement]
-            plt.plot(sub["sensor_count"], sub[metric], marker="o", label=placement)
-        if yscale:
-            plt.yscale(yscale)
-        plt.title(ylabel + " vs sensor count")
-        plt.xlabel("Sensor count")
-        plt.ylabel(ylabel)
-        plt.legend()
-        plt.grid(alpha=0.3, which="both")
-        plt.tight_layout()
-        plt.savefig(out / fname, dpi=220)
-        plt.close()
-    plt.figure(figsize=(8, 5))
-    for placement in agg["placement"].unique():
-        sub = agg[agg["placement"] == placement]
-        plt.plot(sub["rank"], sub["condition_number"], marker="o", label=placement)
-    plt.yscale("log")
-    plt.title("Placement Comparison: Rank vs Conditioning")
-    plt.xlabel("Rank")
-    plt.ylabel("Condition number")
-    plt.legend()
-    plt.grid(alpha=0.3, which="both")
-    plt.tight_layout()
-    plt.savefig(out / "placement_comparison.png", dpi=220)
-    plt.close()
-    print(f"Saved sensor outputs to {out}")
-
-
 def recompute_A_for_demands(network: Path, sensor_nodes: list[int], demands: np.ndarray) -> np.ndarray:
     from core.sensitivity import SensitivityAnalyzer
     from core.solver import HydraulicSolver
@@ -632,12 +571,13 @@ def recompute_A_for_demands(network: Path, sensor_nodes: list[int], demands: np.
     return np.asarray(analyzer.compute_A(water_network.demands, sensor_nodes=sensor_nodes)["A"], dtype=float)
 
 
-def run_demand(network: Path, scenario: Path, out: Path, ridge_alpha: float, lasso_alpha: float, uncertainty_levels: str, repeats: int, models_text: str, seed: int) -> None:
+def run_demand(network: Path, scenario: Path, network_raw: dict, graph: nx.Graph, out: Path, ridge_alpha: float, lasso_alpha: float, uncertainty_levels: str, repeats: int, models_text: str, seed: int) -> None:
     out = ensure_output_dir(out)
     A_base = np.load(scenario / "sensitivity_A.npy")
     metadata = read_json_optional(scenario / "metadata.json")
     sensor_nodes = [int(v) for v in metadata.get("sensor_nodes", list(range(A_base.shape[0])))]
-    _, x_test, y_test, _, _, _ = load_scenario_arrays(scenario / "test.csv", A_base, metadata)
+    _, x_test, y_test, node_ids, _, _ = load_scenario_arrays(scenario / "test.csv", A_base, metadata)
+    context = metric_context(network_raw, graph, node_ids)
     from utils.loaders import load_network_from_json
 
     base_network = load_network_from_json(str(network))
@@ -663,8 +603,12 @@ def run_demand(network: Path, scenario: Path, out: Path, ridge_alpha: float, las
                             "uncertainty_level": level,
                             "repeat": repeat,
                             "model": model,
+                            "demand_converged": 0,
                             "hydraulic_converged": False,
                             "failure_reason": str(exc),
+                            "rank": np.nan,
+                            "effective_rank": np.nan,
+                            "condition_number": np.nan,
                         }
                     )
                 continue
@@ -674,9 +618,12 @@ def run_demand(network: Path, scenario: Path, out: Path, ridge_alpha: float, las
                     pred = solve_ridge(A, y_test, ridge_alpha, True)
                 elif model == "lasso":
                     pred = solve_lasso(A, y_test, lasso_alpha, True)
+                elif model in {"positive_ridge", "ridge_positive"}:
+                    pred = solve_positive_ridge(A, y_test, ridge_alpha)
                 else:
                     raise ValueError(f"Unsupported demand uncertainty model: {model}")
-                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "hydraulic_converged": True, "failure_reason": "", "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3))})
+                alpha = ridge_alpha if "ridge" in model else lasso_alpha
+                rows.append({"uncertainty_level": level, "repeat": repeat, "model": model, "demand_converged": 1, "hydraulic_converged": True, "failure_reason": "", "rank": diag["rank"], "effective_rank": diag["effective_rank"], "condition_number": diag["condition_number"], **solver_metadata_from_name(model, alpha), **prediction_metrics(x_test, pred, A, y_test, top_ks=(1, 3, 5), **context)})
     df = pd.DataFrame(rows)
     df.to_csv(out / "demand_uncertainty_summary.csv", index=False)
     convergence = (
@@ -689,7 +636,13 @@ def run_demand(network: Path, scenario: Path, out: Path, ridge_alpha: float, las
     if successful.empty:
         raise RuntimeError("No perturbed-demand hydraulic solves converged; metrics cannot be computed.")
     agg = successful.groupby(["uncertainty_level", "model"], as_index=False).mean(numeric_only=True)
-    for metric, fname, ylabel in [("top_1_accuracy", "accuracy_vs_demand_uncertainty.png", "Top-1 accuracy"), ("nrmse", "nrmse_vs_demand_uncertainty.png", "NRMSE"), ("condition_number", "condition_vs_demand_uncertainty.png", "Condition number")]:
+    for metric, fname, ylabel in [
+        ("mean_graph_distance", "graph_distance_vs_demand_uncertainty.png", "Mean graph distance"),
+        ("within_2_hop_accuracy", "within_2_hop_vs_demand_uncertainty.png", "Within 2-hop accuracy"),
+        ("top_1_accuracy", "accuracy_vs_demand_uncertainty.png", "Top-1 accuracy"),
+        ("nrmse", "nrmse_vs_demand_uncertainty.png", "NRMSE"),
+        ("condition_number", "condition_vs_demand_uncertainty.png", "Condition number"),
+    ]:
         plt.figure(figsize=(7.2, 4.6))
         for model in agg["model"].unique():
             sub = agg[agg["model"] == model]
@@ -751,6 +704,7 @@ def main() -> None:
     test = fail_missing(scenario / "test.csv", "Scenario test.csv")
     metadata = read_json_optional(scenario / "metadata.json")
     network_raw = read_json_optional(network)
+    _, metric_graph, _, _ = load_network_graph(network)
     chosen = selected_analyses(args)
 
     dirs = {
@@ -760,7 +714,7 @@ def main() -> None:
         "topology": out / "topology_identifiability",
         "refinement": out / "refinement_gain",
         "maps": out / "error_maps",
-        "sensor": out / "sensor_identifiability_sweep",
+        "sensor": out / args.sensor_output_subdir,
         "demand": out / "demand_uncertainty",
     }
     predictions = dirs["ols"] / "node_predictions.csv"
@@ -769,19 +723,32 @@ def main() -> None:
         run_identifiability(A, metadata, network_raw, dirs["identifiability"])
     if "ols" in chosen or "topology" in chosen or "maps" in chosen:
         if not predictions.exists() or "ols" in chosen:
-            predictions = run_ols(A, test, metadata, dirs["ols"], args.ridge_alpha)
+            predictions = run_ols(A, test, metadata, network_raw, metric_graph, dirs["ols"], args.ridge_alpha)
     if "lambda" in chosen:
-        run_lambda(A, train, test, metadata, dirs["lambda"], args.lambda_min, args.lambda_max, args.n_lambdas, args.elastic_net_l1_ratio)
+        run_lambda(A, train, test, metadata, network_raw, metric_graph, dirs["lambda"], args.lambda_min, args.lambda_max, args.n_lambdas, args.elastic_net_l1_ratio)
     if "topology" in chosen:
         run_topology(A, network, predictions, dirs["topology"])
     if "refinement" in chosen:
-        run_refinement(A, test, metadata, dirs["refinement"], args.ridge_alpha, args.lasso_alpha)
+        run_refinement(A, test, metadata, network_raw, metric_graph, dirs["refinement"], args.ridge_alpha, args.lasso_alpha)
     if "maps" in chosen:
         run_maps(network, predictions, dirs["maps"])
     if "sensor" in chosen:
-        run_sensor(network, scenario, dirs["sensor"], args.seed, args.ridge_alpha, args.lasso_alpha, args.sensor_counts, args.placements, args.random_repeats)
+        run_sensor(
+            network,
+            scenario,
+            dirs["sensor"],
+            args.seed,
+            args.ridge_alpha,
+            args.lasso_alpha,
+            args.sensor_counts,
+            args.placements,
+            args.random_repeats,
+            args.sensor_models,
+            args.sensor_measurement_modes,
+            args.node56_family,
+        )
     if "demand" in chosen:
-        run_demand(network, scenario, dirs["demand"], args.ridge_alpha, args.lasso_alpha, args.uncertainty_levels, args.demand_repeats, args.models, args.seed)
+        run_demand(network, scenario, network_raw, metric_graph, dirs["demand"], args.ridge_alpha, args.lasso_alpha, args.uncertainty_levels, args.demand_repeats, args.models, args.seed)
 
     sections = [
         ("Identifiability", dirs["identifiability"], ["identifiability_summary.csv", "identifiability_summary.json", "singular_value_spectrum.png"]),
@@ -790,7 +757,7 @@ def main() -> None:
         ("Topology", dirs["topology"], ["topology_identifiability_nodes.csv", "topology_vs_observability.png", "network_metric_overlay.png"]),
         ("Refinement", dirs["refinement"], ["refinement_gain_summary.csv", "candidate_trials.csv", "refinement_gain_barplot.png"]),
         ("Error Maps", dirs["maps"], ["confusion_heatmap_true_vs_pred.png", "topk_success_map.png", "example_true_vs_pred_map.png"]),
-        ("Sensor Sweep", dirs["sensor"], ["sensor_sweep_summary.csv", "rank_vs_sensor_count.png", "condition_vs_sensor_count.png"]),
+        ("Sensor Sweep", dirs["sensor"], ["sensor_sweep_summary.csv", "sensor_placement_strategy_summary.csv", "sensor_placement_report.md", "rank_vs_sensor_count.png", "condition_vs_sensor_count.png"]),
         ("Demand Uncertainty", dirs["demand"], ["demand_uncertainty_summary.csv", "demand_uncertainty_convergence.csv", "accuracy_vs_demand_uncertainty.png", "nrmse_vs_demand_uncertainty.png"]),
     ]
     write_index(out, root, sections)

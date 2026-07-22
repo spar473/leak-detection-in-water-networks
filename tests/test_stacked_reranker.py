@@ -1,12 +1,6 @@
-import sys
 import unittest
-from pathlib import Path
 
 import pandas as pd
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
 from research_pipeline.stacked_reranker import (  # noqa: E402
     RANK_FEATURES,
     calibrate_count_threshold,

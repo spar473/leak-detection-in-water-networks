@@ -1,0 +1,213 @@
+{
+  "authoritative_environment": {
+    "path": "environment.json",
+    "sha256": "f74269492fe7d488b871b85409076805cddfa480c4c1abbcf022154b321e3242"
+  },
+  "authoritative_outputs": {
+    "completion_supplement": "completion_supplement_v3/",
+    "gate_1": "solver_validity_final_v4/",
+    "replication": "replication_final_v3/",
+    "result_index": "RESULT_INDEX.json",
+    "reports": "reports/",
+    "sensitivity_robustness": "sensitivity_matrix_robustness_v2/"
+  },
+  "calibration": {
+    "one_leak": {
+      "attempted_solves": 461760,
+      "failed_solves": 0,
+      "selection_rows": 640,
+      "selection_snapshot_sha256": "4b2ea226bdb7c35fb270690a48989e0344ee8c4e7d159314295bd03062545802"
+    },
+    "two_leak": {
+      "attempted_solves": 230880,
+      "failed_solves": 0,
+      "selection_rows": 640,
+      "selection_snapshot_sha256": "ab6c7505bee09857e66888b562cfa310162c9dada37f5f600c10ecd1e304a551"
+    }
+  },
+  "declared_deviations": [
+    "bounded TRF replaced by dedicated NNLS on the unchanged objective",
+    "full coefficients and numerical diagnostics retained",
+    "missing invalidated Phase 4 machine outputs reconstructed separately",
+    "actual committed Phase 3 manifest hashes retained beside legacy expected hashes",
+    "maintained CPython 3.12 external-validation lock is authoritative"
+  ],
+  "gate_decisions": {
+    "gate_1": "passed",
+    "gate_1_cases": 79450,
+    "gate_2": "passed",
+    "gate_3": "failed",
+    "outcome": "No Defensible Graph-Prior Benefit",
+    "sha256": "946d1264092a2e1c1f827e608760ab2549bfe7ac79108543a205c96d6a5fc367"
+  },
+  "input_manifest_hashes": {
+    "dataset_manifest.csv": "03331666748a2df0d7f49ab3165eb38cd3da26e010de722c54a5ff1b2b9acbd9",
+    "phase3_failure_manifest.csv": "4e0f21ca51eb141eddd6fe9b332f53d7dddf51f253623ddaf5c06d117d78d228",
+    "phase3_network_manifest.csv": "ef0693bdefcd9a96277c7de8fc7fbb5e8788c04ab2fc40babe131d49d77ae4f4",
+    "scenario_manifest.csv": "c63749ab87c4898fe2efdf495d596c6bf08e6f91e6ed69f45d67c2cd473d4144"
+  },
+  "frozen_contract": {
+    "calibration_test_assignments": {
+      "calibration_rows_per_dataset": 13,
+      "test_rows_per_dataset": 12,
+      "test_used_for_selection_or_retuning": false
+    },
+    "candidate_spaces": [
+      "all_node",
+      "candidate"
+    ],
+    "configuration_hashes": {
+      "one_leak_selection_snapshot": "4b2ea226bdb7c35fb270690a48989e0344ee8c4e7d159314295bd03062545802",
+      "replication_manifest": "9870a7b3999a5efc3a9fa320372f2b006e6774eb2c1acd6be7e18b1da5efc56a",
+      "two_leak_selection_snapshot": "ab6c7505bee09857e66888b562cfa310162c9dada37f5f600c10ecd1e304a551"
+    },
+    "measurement_modes": [
+      "clean",
+      "scenario_noisy"
+    ],
+    "networks": {
+      "failed_upstream_networks_retained": 13,
+      "successful_networks": 12,
+      "successful_sensor_configurations": 40
+    },
+    "output_hashes": {
+      "analysis_summary": "c80b49b0c5682cb8c248652b4ec5d00bd418a7682262413891786d5c033b7983",
+      "completion_supplement_manifest": "e5f6fc3ab30adaaa675799476e056c9ff557fb6c1877f72f925dfa5c9a489444",
+      "gate_decisions": "946d1264092a2e1c1f827e608760ab2549bfe7ac79108543a205c96d6a5fc367",
+      "invalidated_corrected_audit": "fd7d629a9ecd9fd1ce83d9c09131dc9a343fbfae816e930546f2b4d9e273be69",
+      "one_leak_test_completion": "daf8deb931252e8110a1d69538bd8c8c6afc2887cb1c3794b02a070fbf1a5713",
+      "sensitivity_robustness_summary": "4549dd3cbe31e9a24a75b3f7b66a8eb91280a16aeddacbf4697e6cf4421648f9",
+      "solver_validity_summary": "e6f73a1c8befa2c8f24550681164918ff79c7a5babe7f39a66c8b61801775424",
+      "two_leak_test_completion": "56a84fee1fa79bdce80e3595fee32bc5ba2905a99f27c01ed5348ca1451080fc"
+    },
+    "parameter_grids": {
+      "gamma": [
+        0.0,
+        1e-12,
+        3.1622776602e-11,
+        1e-9,
+        3.1622776602e-8,
+        1e-6,
+        3.1622776602e-5,
+        0.001,
+        0.031622776602,
+        1.0
+      ],
+      "lambda": [
+        0.0,
+        1e-12,
+        3.1622776602e-11,
+        1e-9,
+        3.1622776602e-8,
+        1e-6,
+        3.1622776602e-5,
+        0.001,
+        0.031622776602,
+        1.0
+      ]
+    },
+    "seeds": [
+      20260721,
+      20260722,
+      20260723,
+      20260724,
+      20260725
+    ],
+    "solver_settings": {
+      "bounded_production": "scipy.optimize.nnls; maxiter=max(10000,50*p)",
+      "bounded_reference": "scipy.optimize.lsq_linear; method=bvls; tol=1e-14; max_iter=10000",
+      "common_scale": "max(||b||_2, float64 tiny)",
+      "unrestricted_production": "scipy.linalg.lstsq; gelsy; cond=1e-10",
+      "unrestricted_reference": "scipy.linalg.lstsq; gelsd; cond=1e-10"
+    }
+  },
+  "invalidated_implementation_commit": "27ce09c028bbace14d2264b4b4467f042617e5ea",
+  "phase4_frozen_parent": "c9320bd6a15d17dca6d21f505f8db74ae90aa6a6",
+  "practical_significance_contract": {
+    "maximum_effective_support_increase_fraction": 0.1,
+    "maximum_inspection_burden_increase_fraction": 0.05,
+    "maximum_inspection_burden_increase_nodes": 1,
+    "maximum_outside_two_hop_mass_increase_fraction": 0.1,
+    "maximum_oversmoothing_rate": 0.05,
+    "minimum_complete_support_top5_improvement": 0.05,
+    "minimum_consistent_seeds": 4,
+    "minimum_equal_seed_graph_distance_improvement_hops": 0.25
+  },
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "protocol_sha256": "7130ade900957bd4aef68eefe6020907c7a33e12d0fe2a93ae2329413e9ee92c",
+  "replication_manifest_sha256": "9870a7b3999a5efc3a9fa320372f2b006e6774eb2c1acd6be7e18b1da5efc56a",
+  "roles": {
+    "calibration_rows_per_dataset": 13,
+    "test_rows_per_dataset": 12,
+    "test_used_for_retuning": false
+  },
+  "source_commit_before_workstream": "fa90f9267c59e2102f3f0011ab5e27d6f82afd5a",
+  "executed_source_hashes": {
+    "docs/NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md": "7130ade900957bd4aef68eefe6020907c7a33e12d0fe2a93ae2329413e9ee92c",
+    "scripts/analyse_verified_topology_prior_replication.py": "30ac1b4b70b055b184dc7b99a98b931625093c0e1276e0fc7ea70b74fc4ed8d9",
+    "scripts/audit_invalidated_vs_corrected_topology_prior.py": "32d1870b34212f4f02108b9ed96a969a7807b867dda7544ca6a9d0f1c4fccf4e",
+    "scripts/audit_topology_prior_freeze.py": "2ae2c60e526b988b3f1f031902ac902a1b7b494309a50a9c1fcc9a77c48a0fe1",
+    "scripts/build_topology_prior_replication_reports.py": "545f47ebc36e6836939029438525094baa4e76b3664f6d4a7fc80702cd9f5bb9",
+    "scripts/research_pipeline/verified_topology_metrics.py": "f0732ea29c128085c7d26761549a9342f7c19ab84ae22bb280138bfd9a679ab0",
+    "scripts/research_pipeline/verified_topology_prior.py": "6bc4a25eee9c34aac0385b819a5091a2e604f23416e66326a84790479f7fcc1f",
+    "scripts/run_phase3_cross_seed_validation.py": "b85669956413f05c49e83d0c5b524cede2fa9edc2315c26aa40010cf8aaa5f62",
+    "scripts/run_phase4_graph_structured_inverse.py": "9ad6070f1c8d17fa38a9f112b1da108cf325b9ba57db2931dbd78abdbec9128c",
+    "scripts/run_topology_prior_sensitivity_robustness.py": "3f1934bddfa094774591f11568c1847ddd7cb5365697eba801d4df0281a170b0",
+    "scripts/run_topology_prior_solver_validation.py": "cf16e6ad204fcaccd9937b5a88e01b8d2d15af5a44d59b0fb2d71343008a0785",
+    "scripts/run_verified_topology_prior_replication.py": "4f6467f0c53de69f7bffcb4c0d6dffe9df19269421a0bfb0a67b7611c0808f0f"
+  },
+  "current_source_hashes": {
+    "docs/NUMERICALLY_VERIFIED_TOPOLOGY_PRIOR_REPLICATION_PROTOCOL.md": "7130ade900957bd4aef68eefe6020907c7a33e12d0fe2a93ae2329413e9ee92c",
+    "scripts/analyse_verified_topology_prior_replication.py": "05229d8d4d9c7268140ffbca692ef4866394ec9d47736dbafee68f2e1cf4fcaa",
+    "scripts/audit_invalidated_vs_corrected_topology_prior.py": "bc5dd0913e3bcaeea83205f48ef65f57270a0e96dbcae99230e065dfd0985fa9",
+    "scripts/audit_topology_prior_freeze.py": "2ae2c60e526b988b3f1f031902ac902a1b7b494309a50a9c1fcc9a77c48a0fe1",
+    "scripts/build_topology_prior_replication_reports.py": "7a21d830ab3295dde520f5189dc629827423768af6136b51ca3b7e2796bc40e5",
+    "scripts/build_topology_prior_completion_supplement.py": "59731940abd0f12d3980ac1e045bc33b0716b4ab2d71f757a90258849eb26c1d",
+    "scripts/research_pipeline/verified_topology_metrics.py": "d57bf1dc4cdd92507818266ac2cb3a8159867bdc261c355d4ac62fb24f5b85e1",
+    "scripts/research_pipeline/verified_topology_prior.py": "5e16afdd4e898f3143c52b623745ac3135992718b2d4e9ce5c647c8ca34b36e6",
+    "scripts/run_phase3_cross_seed_validation.py": "b85669956413f05c49e83d0c5b524cede2fa9edc2315c26aa40010cf8aaa5f62",
+    "scripts/run_phase4_graph_structured_inverse.py": "9ad6070f1c8d17fa38a9f112b1da108cf325b9ba57db2931dbd78abdbec9128c",
+    "scripts/run_topology_prior_sensitivity_robustness.py": "989c93d56095dc62dbc0e133a9b19d88f31c0d0a61ae9abebd12f361ee4ebf21",
+    "scripts/run_topology_prior_solver_validation.py": "cee90ad13c134b0df999563526f0c88712781af1ac1a57d3b5db8c43511986e4",
+    "scripts/run_verified_topology_prior_replication.py": "00b364f417f540f82781b2e6167e575458e37563ff3b20a1f243ca22b461c51d"
+  },
+  "post_run_amendments": [
+    {
+      "path": "post_run_static_typing_amendment.json",
+      "sha256": "89e3880f7396f07f4cd562d9579db86282d2bc437961e7ea6fbd903ff2e3517d",
+      "experiment_outputs_rerun": false
+    },
+    {
+      "path": "completion_supplement_v1/SUPPLEMENT_MANIFEST.json",
+      "sha256": "b5e713d482cc00d0c5fb51a72260808ded766fedbaef16f0d6711e9ad3673a53",
+      "experiment_outputs_rerun": false,
+      "status": "superseded_missing_main_figure_facets"
+    },
+    {
+      "path": "completion_supplement_v2/SUPPLEMENT_MANIFEST.json",
+      "sha256": "4e24c8afc03b10a2013380ff7fe55bc8ede2d1aa4f511ca4d3eff2550e5fa93a",
+      "experiment_outputs_rerun": false,
+      "status": "superseded_solver_plot_display"
+    },
+    {
+      "path": "completion_supplement_v3/SUPPLEMENT_MANIFEST.json",
+      "sha256": "e5f6fc3ab30adaaa675799476e056c9ff557fb6c1877f72f925dfa5c9a489444",
+      "experiment_outputs_rerun": false,
+      "status": "authoritative"
+    }
+  ],
+  "status": "complete_scientific_contract_publication_pending",
+  "test": {
+    "one_leak": {
+      "attempted_solves": 15360,
+      "failed_solves": 0,
+      "test_completion_sha256": "daf8deb931252e8110a1d69538bd8c8c6afc2887cb1c3794b02a070fbf1a5713"
+    },
+    "two_leak": {
+      "attempted_solves": 7680,
+      "failed_solves": 2,
+      "rerun_after_failure": false,
+      "test_completion_sha256": "56a84fee1fa79bdce80e3595fee32bc5ba2905a99f27c01ed5348ca1451080fc"
+    }
+  }
+}

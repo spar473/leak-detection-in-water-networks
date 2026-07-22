@@ -43,8 +43,16 @@ Use `data/archive/` for obsolete data that should not drive new experiments.
 Archived data is retained to avoid losing provenance, but current code and docs
 should not point to it.
 
+Existing tracked archive datasets remain versioned research evidence. New
+working files retired during maintenance may be stored locally in ignored
+archive locations, but a canonical or irreplaceable dataset must not be made
+local-only without a documented reproduction or preservation decision.
+
 ## Scenario Generation
 
 The scenario generator remains at `data/real_life_like/generate_scenario_from_real.py`
 for compatibility. Its default `--real-folder` points at the canonical current
 dataset.
+
+Use `docs/REPRODUCTION.md` for the maintained generation command, split rules,
+safe output-directory policy, and the exact role of each dependency environment.

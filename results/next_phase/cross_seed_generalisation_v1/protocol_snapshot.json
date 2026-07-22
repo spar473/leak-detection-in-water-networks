@@ -1,0 +1,69 @@
+{
+  "calibration_scenarios_per_configuration": 13,
+  "finite_difference_epsilon_m3s": 1e-05,
+  "gis_hashes": {
+    "water_fittings_nodes.geojson": "8fcf500853257f9221840fb0e784425cd37f6aa4f16e138078de702765a3e35e",
+    "water_hydrants.geojson": "c3f959b9c8b6cde48d5a42382934f445ff5179f543094051192eb5c00b5a39a0",
+    "water_pipes.geojson": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+    "water_reservoirs_tanks.geojson": "56e089f65c72394fdad5da1a5514b4167a4ee72c09b01dcf2fed938065d25e25",
+    "water_valves.geojson": "9556e4014197e6042f3999b91c087f7f9ab1404702b3f8825fbd092aaea76160"
+  },
+  "network_sizes": [
+    45,
+    60,
+    75,
+    100,
+    150
+  ],
+  "noise_scale": 0.001,
+  "parent_commit": "4dcb9acf52f769b55a61ffd2b5972b4ed7fa753c",
+  "protocol_id": "cross_seed_generalisation_v1",
+  "protocol_sha256": "df009238a49f28e6ccb14b26b7572b8306610adddbdc063c18bd57cbd4cfe0e3",
+  "seeds": [
+    20260721,
+    20260722,
+    20260723,
+    20260724,
+    20260725
+  ],
+  "sensor_counts": {
+    "100": [
+      12,
+      20,
+      25
+    ],
+    "150": [
+      18,
+      30,
+      36
+    ],
+    "45": [
+      6,
+      8,
+      12,
+      15
+    ],
+    "60": [
+      8,
+      12,
+      16
+    ],
+    "75": [
+      10,
+      15,
+      20
+    ]
+  },
+  "source_hashes": {
+    "data/real_life_like/generate_scenario_from_real.py": "5d2046bd9ec6ff3c954af0e6ba304d9a9ce8f2f83ae477e245f2a074e0cd45f5",
+    "forward-model-refined/core/hydraulics.py": "55caaebfbab6f0b61d31e0e02a4b070dd90632995c6e8c3921fa623d28b9931d",
+    "forward-model-refined/core/sensitivity.py": "e464561b6edb95dbb6c2504fc0008d785f75ba04a4d92cfadd10d085e2b24837",
+    "forward-model-refined/core/solver.py": "bb863322df76d3c4e4b829c72608e61aa048ce5e863f2bca2a4b79525cb1a73f",
+    "scripts/build_evaluation_protocol.py": "c4c1943cc4f2aa635530631d851253dd88777fcbbe89ea6c7cbca803136ca8d4",
+    "scripts/build_methodology_deep_dive.py": "73e2f79584b34f4f872c2f471d025a2b68cbac26e3e35737ff30597e62c805ee",
+    "scripts/generate_realistic_map_network.py": "925ddcfb943a753d5d5af7bceb7f238f89816444396ce68eb4fe3959147558e0",
+    "scripts/research_pipeline/research_analysis.py": "ec3d6927e7f37a928681f54d02307574e2ad73a8be894d463d67a07c8294b5b9"
+  },
+  "status": "frozen_before_generation",
+  "test_scenarios_per_configuration": 12
+}

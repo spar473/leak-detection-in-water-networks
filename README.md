@@ -1,111 +1,260 @@
 # P4P Water Leak Localisation
 
-P4P is a research prototype for locating leaks in a reduced water-distribution
-network. It combines a Hazen-Williams hydraulic model, a finite-difference
-sensitivity matrix, and regularised inverse solvers.
+P4P is a final-year research project for physics-based leak localisation in
+water distribution networks. It combines a simplified steady-state hydraulic
+model, finite-difference sensitivity matrices, regularised inverse solvers,
+nonlinear hydraulic refinement, and controlled benchmark studies.
 
-The current network topology is backed by public Porirua/Wellington Water GIS
-assets. Demands, pressure sensors, leak events, boundary behaviour, and several
-pipe attributes remain modelled assumptions. Results must not be represented as
-field-validated or operational predictions.
+The repository contains synthetic research evidence, not an operational water
+network model. Its demands, sensors, leaks, boundaries, and several pipe
+attributes are modelled assumptions. Do not treat the outputs as field-validated
+predictions.
 
-## Current research question
+## Research question and claim boundary
 
-Given a fixed set of hypothetical pressure sensors, how accurately can OLS,
-Ridge, LASSO, and regional refinement identify the node or local region affected
-by one or two simulated leaks under measurement and demand uncertainty?
+The project asks whether sparse pressure/head residuals can localise one or
+more synthetic leaks on a water-network graph. It is best understood as an
+inverse-problem methodology study with bounded algorithm case studies.
 
-The canonical dataset is:
+The current evidence supports comparisons between hydraulic solvers,
+sensitivity constructions, inverse methods, sensor configurations, candidate
+policies, and regularisation choices under controlled synthetic conditions. It
+does not establish field accuracy, calibrated leak probabilities, operational
+alarm thresholds, SCADA integration, or a deployable exact-node detector.
 
-`data/current/titahi_bay_gloaming_hill_n45_sensors12/`
+## How the system works
 
-Primary outcomes are top-k hit rate, nearest-leak graph distance, geographic
-distance, and uncertainty intervals. Exact-node accuracy is secondary because
-the current sensitivity matrices are strongly underdetermined and correlated.
+```text
+network and demand assumptions
+-> steady-state Hazen-Williams hydraulic solve
+-> finite-difference leak-to-sensor sensitivity matrix A
+-> synthetic leak vector x and sensor residual y
+-> regularised or constrained inverse solver
+-> optional graph/nonlinear refinement
+-> localisation, coverage, burden, fit, and uncertainty metrics
+```
 
-## Setup
+The linearised inverse relation is `y = A @ x + noise`. The problem is usually
+underdetermined because there are fewer sensors than candidate leak nodes, and
+many columns of `A` are strongly correlated. A small residual therefore does
+not by itself mean that the correct leak node was found.
 
-Use CPython 3.12.
+Maintained methods include OLS diagnostics, Ridge, LASSO, Elastic Net, NNLS,
+TSVD, Positive Ridge, regional/effective-network refinement, nonlinear
+hydraulic reranking, stacked reranking, and Graph Positive Ridge. Primary
+evidence uses graph/geographic distance, within-hop success, Top-k support,
+exact support/count recovery, ambiguity-family coverage, and inspection
+burden. Residual norm and condition diagnostics are supporting measures.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+## Quick start
+
+Use CPython 3.12. Install the full test/development environment, then run the
+test and lint checks:
+
+```bash
 python -m pip install --upgrade pip
+python -m pip install -r requirements-external-validation.lock.txt
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest
+python -m ruff check .
 ```
 
-`requirements.txt` defines supported minimum versions.
-`requirements-lock.txt` records the environment used for the current benchmark.
+`requirements.txt` records supported runtime minimums.
+`requirements-lock.txt` is the separate CPython 3.12 benchmark-reproduction
+lock; do not layer the external-validation lock over it before reproducing
+benchmark selections.
+`requirements.lock.txt` is a historical environment snapshot retained because
+older baseline manifests cite it.
 
-## Canonical benchmark
+## Primary commands
 
-```powershell
+Print the dependency-ordered baseline command map without writing outputs:
+
+```bash
+python scripts/reproduce_current_baseline.py
+```
+
+Run the canonical linear and nonlinear benchmarks:
+
+```bash
 python scripts/run_canonical_benchmark.py
-```
-
-The default run selects regularisation on a disjoint validation seed, then uses
-three test seeds and 100 trials for each combination of one/two leaks and 0%,
-1%, and 5% relative measurement noise. Outputs are written to
-`results/current/titahi_bay_gloaming_hill_n45_sensors12/canonical_benchmark/`.
-
-## Focused research analyses
-
-```powershell
-python scripts/run_research_analysis_suite.py `
-  --network data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json `
-  --scenario-dir data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks `
-  --output-dir results/current/titahi_bay_gloaming_hill_n45_sensors12/research_analysis
-```
-
-This includes identifiability, solver, regularisation, topology, refinement,
-sensor-placement, demand-uncertainty, and error-map analyses.
-
-## Nonlinear refinement benchmark
-
-```powershell
 python scripts/run_nonlinear_refinement_benchmark.py
 ```
 
-This generates measurements with full nonlinear hydraulic solves, uses Ridge to
-shortlist five candidate nodes, and compares linear residual refinement with
-bounded nonlinear hydraulic optimisation. The truth model now perturbs demands
-and pipe roughness independently of the inference model, includes an absolute
-sensor-noise floor and common pressure drift, and bootstraps whole random seeds.
+Run the current tuning and stacked-reranker studies:
 
-## Optuna tuning with held-out testing
-
-```powershell
+```bash
 python scripts/run_optuna_tuning.py
-```
-
-The default study holds the shortlist at eight nodes and tunes Ridge
-regularisation, nonlinear solve budget, pressure-bias fitting, leak-count
-complexity, and Ridge-informed reranking. It fits both one- and two-leak
-hypotheses without receiving the true count, then evaluates the selected
-configuration once on five disjoint held-out seeds. Study history is persisted
-to SQLite so interrupted studies can resume.
-
-## Stacked reranker
-
-```powershell
 python scripts/run_stacked_reranker_benchmark.py
 ```
 
-This trains a regularised leak-count classifier and candidate-set classifier
-from Ridge rankings, linear residuals, and nonlinear hydraulic fits. Training,
-count-threshold calibration, and final testing use disjoint simulation seeds.
+Run the controlled regression and identifiability workflows:
 
-## Repository layout
+```bash
+python scripts/run_defensible_inverse_workflow.py --help
+python scripts/benchmarks/run_rank_sweep_40node_networks.py --help
+```
 
-- `forward-model-refined/`: hydraulic network, solver, and sensitivity model.
-- `inverse-model/`: inverse solvers, metrics, and candidate refinement.
-- `scripts/research_pipeline/`: reusable experiment and reporting code.
-- `data/current/`: active GIS-backed research datasets.
-- `results/current/`: active generated evidence and figures.
-- `docs/`: methodology, provenance, assumptions, and limitations.
-- `tests/`: fast unit/regression tests.
+These commands write to existing default result locations. For a fresh research
+run, use the output options documented in `docs/REPRODUCTION.md` and choose a new
+named directory rather than overwriting retained evidence.
 
-See [docs/research_pipeline.md](docs/research_pipeline.md) for the detailed
-analysis workflow and [docs/COMPLETE_DOCUMENTATION.md](docs/COMPLETE_DOCUMENTATION.md)
-for model assumptions and limitations.
+Additional maintained commands include:
+
+```bash
+# Map-backed network generation
+python scripts/generate_realistic_map_network.py --help
+
+# Cross-network inverse diagnostics
+python scripts/run_inverse_diagnostics.py --help
+
+# Focused ambiguity, regularisation, and topology analysis
+python scripts/run_research_analysis_suite.py --help
+
+# Scenario-level OLS/LASSO/Ridge regression comparison
+python scripts/compare_lasso_ridge_classification.py --help
+
+# Frozen Phase 2-4 runners
+python scripts/run_phase2_numerical_stability.py --help
+python scripts/run_phase3_cross_seed_validation.py --help
+python scripts/run_phase4_graph_structured_inverse.py --help
+```
+
+The exact safe command order, output-directory rules, expected nonzero phase
+gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
+
+## Current evidence in brief
+
+- Phase 0 showed that calibration-selected graph-primary settings did not
+  consistently beat residual-minimum selection on untouched test scenarios.
+- Phase 1 found close agreement with EPANET 2.2 under matched simplified
+  assumptions, while external sensitivities improved but did not solve
+  structural localisation ambiguity.
+- Phase 2 found 18 zero-start failures in the frozen large-network family;
+  flow-derived initial heads recovered all 18 without losing a prior success.
+- Phase 3 could not support full n45-n150 generalisation because every n100 and
+  n150 sensitivity generation failed. Claims are restricted to successful
+  n45-n75 families.
+- A separate EPANET closure follow-up completed matched matrices for all 25
+  frozen Phase 3 networks. Its unusually strong n150 clean NNLS result is
+  reproducible only as an exact-matrix noiseless ceiling and collapses under
+  the preregistered fixed linear noise/drift stress. All EPANET solves also
+  retained warning code 6 (negative pressures), so completion is only under the
+  frozen finite-state/continuity gate. This does not revise the frozen Phase 3
+  result; see
+  `results/workstreams/epanet_large_network_closure_v2/RESULT_INDEX.md`.
+- A later numerical audit invalidated the Phase 4 bounded-solver evidence:
+  15,081 of 23,040 reconstructed selected test solves fail the frozen numerical
+  contract despite backend-success flags.
+- The numerically verified topology-prior replication passed its 79,450-case
+  pre-test validity gate but found two primary test KKT failures and no
+  reproducible, practically meaningful graph-prior benefit. The authoritative
+  result is under `results/workstreams/numerically_verified_topology_prior_replication_v1/`;
+  its required 25-section final report is
+  `completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md`.
+- The parallel nonlinear/ML track contains promising synthetic case studies,
+  but it remains separate from the frozen Phase 0-4 linear evidence chain.
+
+Exact values, intervals, denominators, and caveats are summarised in
+`docs/PROJECT_GUIDE.md`. `docs/VALIDATION_CONTRACTS.md` maps each validation to
+its byte-preserved protocol and closeout in the documentation archive.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `forward-model-refined/` | Network, hydraulic, sensitivity, and measurement code |
+| `inverse-model/` | Inverse solvers, metrics, refinement, experiments, and notebooks |
+| `scripts/` | Maintained entry points plus shared script support such as `network_generator.py` and `project_paths.py` |
+| `tests/` | Unit, integration, schema, and scientific regression tests |
+| `data/current/` | Active canonical datasets and sensor-density grid |
+| `results/current/` | Current benchmark and analysis outputs |
+| `results/next_phase/` | Frozen Phase 0-4 evidence packages and retained attempts |
+| `data/archive/`, `results/archive/` | Historical evidence not used for new claims |
+
+The repository root intentionally contains no Python source files. Only files
+that conventionally or contractually belong at the root remain: this README,
+the small agent-discovery file `AGENTS.md`, Git attributes/ignore rules,
+`pyproject.toml`, and dependency files whose exact paths are used by CI, frozen
+protocols, hashes, or retained result manifests. Detailed maintenance
+instructions live in `docs/REPOSITORY_MAINTENANCE.md`.
+
+Retired working files may be kept in ignored local `archive/` folders beside
+their former locations. Previously tracked result evidence remains versioned at
+its established paths when those local archive moves are excluded from a
+publication.
+
+The root dependency files are intentionally not moved. CI and frozen research
+records refer to their exact paths, and several phase packages record their
+hashes. Detailed phase protocols, closeouts, freeze notes, and result schemas
+are versioned under `docs/archive/frozen_validation/`. Maintained runners
+resolve those archived authorities directly; frozen result manifests may retain
+their original pre-migration path strings as historical provenance.
+
+## Data and evidence policy
+
+- `data/current/` and `results/current/` are the active working references.
+- `results/next_phase/` contains frozen Phase 0-4 packages, failed or superseded
+  attempts, and reproduction records.
+- `previous_generated/` and tracked archive trees are historical evidence, not
+  substitutes for current inputs.
+- New experiments should write to a new named output directory. Do not
+  overwrite current datasets, current results, or a frozen phase package.
+- Keep calibration, untouched test, diagnostic/oracle, and deployment-like
+  roles explicit. Failed hydraulic cases stay in the denominator.
+
+## Verification and development environment
+
+The maintained interpreter is CPython 3.12. `pyproject.toml` defines pytest,
+Ruff, Pyright, and packaging/tool settings. The full maintained test command is:
+
+```bash
+python -m pytest
+```
+
+CI additionally compiles the maintained source trees and runs a focused clean
+Ruff/Pyright regression surface. `python -m ruff check .` is the broader
+repository check; legacy style debt outside the focused surface is tracked as
+a separate cleanup decision and must not be confused with scientific test
+failure.
+
+## Documentation
+
+- `docs/PROJECT_GUIDE.md` — aim, method, evidence-backed conclusions,
+  limitations, and next research decisions.
+- `docs/REPRODUCTION.md` — environments, canonical inputs, safe commands, and
+  artifact locations.
+- `docs/RESEARCH_LOG.md` — dated decisions, completed phases, and failed
+  approaches.
+- `docs/COMPLETE_DOCUMENTATION.md` — intentionally comprehensive long-form
+  reference retained alongside the concise guides.
+- `docs/VALIDATION_CONTRACTS.md` — single combined validation overview and map
+  to exact archived protocols, closeouts, freezes, and schemas.
+- `docs/REPOSITORY_MAINTENANCE.md` — detailed cleanup, Git safety, evidence,
+  verification, and future-agent instructions loaded through root `AGENTS.md`.
+
+The five canonical documents remain the normal reading path. Exact
+preregistration sources are archival authorities rather than additional active
+guides; generated result reports stay beside their corresponding evidence
+packages.
+
+## Main limitations
+
+The completed EPANET follow-up is reported in
+[EPANET matched-equation validation](docs/reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md):
+under the matched demand-driven contract, code 6 is an artificial zero-head
+datum warning, while exact-matrix clean localisation is numerically fragile from
+`1e-8 m` observation perturbations.
+
+- All pressure measurements, demands, sensors, and leak labels are synthetic or
+  hypothetical.
+- Public GIS geometry provides context but is not an operationally calibrated
+  water model.
+- The hydraulic model omits pumps, valves, tanks, transients, pressure-dependent
+  demand/leaks, controls, and multiple fixed-head sources.
+- Sensitivity matrices are local linear approximations and may not transfer to
+  larger leaks or changed operating states.
+- Sensor scarcity and correlated sensitivity columns create unavoidable
+  ambiguity; exact-node accuracy should not be treated as the sole result.
+- Field pressure and confirmed-leak data are required before operational claims
+  are defensible.

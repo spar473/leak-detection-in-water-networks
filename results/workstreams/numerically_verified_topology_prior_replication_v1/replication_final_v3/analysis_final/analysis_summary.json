@@ -1,0 +1,14 @@
+{
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20260718,
+  "failed_test_rows": 2,
+  "gate_3_solver_validity_requirement": "failed",
+  "independent_seed_count": 5,
+  "one_leak_failed_test_rows": 0,
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "reason": "Two primary corrected-test NNLS-family solves failed the frozen KKT/projected-gradient contract; no positive graph-prior claim is permitted.",
+  "status": "analysis_complete_with_explicit_numerical_failures",
+  "test_rows": 23040,
+  "two_leak_failed_test_rows": 2,
+  "valid_test_rows": 23038
+}

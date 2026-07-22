@@ -1,0 +1,51 @@
+policy_name,coverage_floor,candidate_count_cap,dataset,model,selected_threshold,coverage_rate,mean_candidate_count,p90_candidate_count,status,notes
+compact_min80,0.8,10.0,n45_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n45_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n45_sensors12,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n45_sensors8,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n45_sensors8,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n45_sensors8,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n60_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n60_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,n60_sensors12,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+compact_min80,0.8,10.0,all_fixed,all_models,,,,,no_global_policy,No single policy produced qualifying thresholds for every dataset/model pair.
+moderate_min80,0.8,15.0,n45_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,n45_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,n45_sensors12,ridge,0.95,0.88,12.6,18.0,dataset_model_threshold_available,Dataset/model-specific threshold only; not a global default.
+moderate_min80,0.8,15.0,n45_sensors8,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,n45_sensors8,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,n45_sensors8,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,n60_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,n60_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,n60_sensors12,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min80,0.8,15.0,all_fixed,all_models,,,,,no_global_policy,No single policy produced qualifying thresholds for every dataset/model pair.
+wide_min80,0.8,25.0,n45_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min80,0.8,25.0,n45_sensors12,ols_pinv_raw,0.95,0.88,22.88,29.6,dataset_model_threshold_available,Dataset/model-specific threshold only; not a global default.
+wide_min80,0.8,25.0,n45_sensors12,ridge,0.95,0.88,12.6,18.0,dataset_model_threshold_available,Dataset/model-specific threshold only; not a global default.
+wide_min80,0.8,25.0,n45_sensors8,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min80,0.8,25.0,n45_sensors8,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min80,0.8,25.0,n45_sensors8,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min80,0.8,25.0,n60_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min80,0.8,25.0,n60_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min80,0.8,25.0,n60_sensors12,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min80,0.8,25.0,all_fixed,all_models,,,,,no_global_policy,No single policy produced qualifying thresholds for every dataset/model pair.
+moderate_min90,0.9,15.0,n45_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n45_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n45_sensors12,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n45_sensors8,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n45_sensors8,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n45_sensors8,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n60_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n60_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,n60_sensors12,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+moderate_min90,0.9,15.0,all_fixed,all_models,,,,,no_global_policy,No single policy produced qualifying thresholds for every dataset/model pair.
+wide_min90,0.9,25.0,n45_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,n45_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,n45_sensors12,ridge,0.995,0.96,19.2,24.0,dataset_model_threshold_available,Dataset/model-specific threshold only; not a global default.
+wide_min90,0.9,25.0,n45_sensors8,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,n45_sensors8,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,n45_sensors8,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,n60_sensors12,nnls,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,n60_sensors12,ols_pinv_raw,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,n60_sensors12,ridge,,,,,no_dataset_model_threshold,No threshold meets this coverage/count policy for this dataset/model.
+wide_min90,0.9,25.0,all_fixed,all_models,,,,,no_global_policy,No single policy produced qualifying thresholds for every dataset/model pair.

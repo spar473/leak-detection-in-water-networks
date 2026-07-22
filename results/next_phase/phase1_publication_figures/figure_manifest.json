@@ -1,0 +1,46 @@
+{
+  "claim_boundary": "Zero-elevation, steady-state, noiseless single-leak validation; not absolute-pressure, field, SCADA, multiple-leak external, or pressure-dependent leak validation.",
+  "figure_suite": "phase1_publication_figures_v1",
+  "figures": {
+    "fig01_hydraulic_equivalence": [
+      "fig01_hydraulic_equivalence.png",
+      "fig01_hydraulic_equivalence.pdf",
+      "fig01_hydraulic_equivalence.svg"
+    ],
+    "fig02_network_discrepancy": [
+      "fig02_network_discrepancy.png",
+      "fig02_network_discrepancy.pdf",
+      "fig02_network_discrepancy.svg"
+    ],
+    "fig03_sensitivity_agreement": [
+      "fig03_sensitivity_agreement.png",
+      "fig03_sensitivity_agreement.pdf",
+      "fig03_sensitivity_agreement.svg"
+    ],
+    "fig04_leak_and_column_validation": [
+      "fig04_leak_and_column_validation.png",
+      "fig04_leak_and_column_validation.pdf",
+      "fig04_leak_and_column_validation.svg"
+    ],
+    "fig05_external_inverse_performance": [
+      "fig05_external_inverse_performance.png",
+      "fig05_external_inverse_performance.pdf",
+      "fig05_external_inverse_performance.svg"
+    ],
+    "fig06_casewise_ambiguity": [
+      "fig06_casewise_ambiguity.png",
+      "fig06_casewise_ambiguity.pdf",
+      "fig06_casewise_ambiguity.svg"
+    ]
+  },
+  "formats": {
+    "pdf": "vector",
+    "png": "450 dpi",
+    "svg": "vector with editable text"
+  },
+  "source_packages": [
+    "results/next_phase/external_hydraulic_validation_v1",
+    "results/next_phase/external_hydraulic_validation_v1_leak_sensitivity",
+    "results/next_phase/external_hydraulic_validation_v1_inverse"
+  ]
+}

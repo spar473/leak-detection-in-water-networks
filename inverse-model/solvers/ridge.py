@@ -138,7 +138,20 @@ class RidgeSolver(InverseSolver):
         self.is_fitted = True
         
         self.fit_info = {
+            "solver_name": self.name,
+            "objective": "ridge",
+            "regularisation": "l2",
+            "alpha": self.lambda_,
+            "lambda": self.lambda_,
+            "nonnegative_mode": "posthoc_clip" if self.non_negative else "none",
+            "post_hoc_clipping": bool(self.non_negative),
+            "true_nonnegative_constraint": False,
             "lambda_selected": self.lambda_,
+            "parameter_selection_method": "row_wise_sensor_cv",
+            "parameter_selection_metric": "heldout_sensor_mse",
+            "parameter_selection_unit": "sensor_equation",
+            "parameter_selection_uses_localisation_metrics": False,
+            "parameter_selection_noise_model": "not_used",
             "cv_folds": self.cv_folds,
             "lambda_range": self.lambda_range,
             "n_lambdas": self.n_lambdas,
@@ -205,6 +218,31 @@ class RidgeSolver(InverseSolver):
             return x_solutions[0]
         else:
             return x_solutions
+
+    def solve_with_diagnostics(self, A: np.ndarray, y: np.ndarray):
+        """Return Ridge predictions with additive solver metadata."""
+        x_hat = self.solve(A, y)
+        return x_hat, self.solution_diagnostics(
+            A,
+            y,
+            x_hat,
+            solver_name=self.name,
+            objective="ridge",
+            regularisation="l2",
+            alpha=float(self.lambda_) if self.lambda_ is not None else None,
+            lambda_value=float(self.lambda_) if self.lambda_ is not None else None,
+            nonnegative_mode="posthoc_clip" if self.non_negative else "none",
+            extra={
+                "rank": int(np.linalg.matrix_rank(A)),
+                "condition_number": float(np.linalg.cond(A)),
+                "use_closed_form": bool(self.use_closed_form),
+                "parameter_selection_method": self.fit_info.get("parameter_selection_method"),
+                "parameter_selection_metric": self.fit_info.get("parameter_selection_metric"),
+                "parameter_selection_uses_localisation_metrics": self.fit_info.get(
+                    "parameter_selection_uses_localisation_metrics"
+                ),
+            },
+        )
     
     def solve_with_lambda(self, A: np.ndarray, y: np.ndarray, lambda_: float) -> np.ndarray:
         """

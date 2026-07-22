@@ -26,13 +26,14 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(gettempdir()) / "p4p-matplotlib-c
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import matplotlib
+import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
+import matplotlib.pyplot as plt  # noqa: E402
+import networkx as nx  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
 from project_paths import add_project_paths  # noqa: E402
 
@@ -62,6 +63,53 @@ def metric_or_nan(metrics: dict[str, float], key: str) -> float:
         return float(value)
     except (TypeError, ValueError):
         return float("nan")
+
+
+def metric_context_from_network(network_path: Path, candidate_node_ids: list[int]) -> dict:
+    raw = json.loads(network_path.read_text(encoding="utf-8"))
+    graph = nx.Graph()
+    node_records = raw.get("nodes", [])
+    by_id: dict[int, dict] = {}
+    for idx, rec in enumerate(node_records):
+        if isinstance(rec, dict):
+            node = int(rec.get("id", idx))
+            by_id[node] = rec
+        else:
+            node = int(rec)
+        graph.add_node(node)
+    for edge in raw.get("edges", []):
+        if isinstance(edge, dict):
+            src, tgt = int(edge["source"]), int(edge["target"])
+            weight = float(edge.get("length", 1.0))
+        else:
+            src, tgt = int(edge[0]), int(edge[1])
+            weight = 1.0
+        graph.add_edge(src, tgt, weight=max(weight, 1e-9))
+
+    xy = np.full((len(candidate_node_ids), 2), np.nan, dtype=float)
+    lonlat = np.full((len(candidate_node_ids), 2), np.nan, dtype=float)
+    has_xy = False
+    has_lonlat = False
+    for idx, node in enumerate(candidate_node_ids):
+        rec = by_id.get(int(node))
+        if rec is None:
+            continue
+        x = rec.get("x", rec.get("lon"))
+        y = rec.get("y", rec.get("lat"))
+        lon = rec.get("lon")
+        lat = rec.get("lat")
+        if x is not None and y is not None:
+            xy[idx] = (float(x), float(y))
+            has_xy = True
+        if lon is not None and lat is not None:
+            lonlat[idx] = (float(lon), float(lat))
+            has_lonlat = True
+    return {
+        "graph": graph,
+        "coordinates": xy if has_xy else None,
+        "geographic_coordinates": lonlat if has_lonlat else None,
+        "node_ids": candidate_node_ids,
+    }
 
 
 def refined_prediction_name(model: str, k: int, leak_count: int) -> str:
@@ -811,13 +859,13 @@ def plot_metrics_comparison(
     out_file: Path,
     context: str,
 ) -> None:
-    accuracy_keys = ["top_1_accuracy", "top_3_accuracy", "top_5_accuracy"]
-    error_keys = ["l2_error", "localization_error", "nrmse"]
+    primary_keys = ["mean_graph_distance", "mean_geographic_error_m", "within_2_hop_accuracy", "top_5_accuracy"]
+    support_keys = ["residual_norm", "l2_error", "nrmse", "top_1_accuracy"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.5))
     for ax, keys, labels, title in [
-        (axes[0], accuracy_keys, ["Top-1", "Top-3", "Top-5"], "Localization accuracy"),
-        (axes[1], error_keys, ["L2", "Loc. error", "NRMSE"], "Error metrics"),
+        (axes[0], primary_keys, ["Graph dist.", "Geo error", "Within 2 hops", "Top-5"], "Engineering localization"),
+        (axes[1], support_keys, ["Residual", "L2", "NRMSE", "Top-1"], "Supporting diagnostics"),
     ]:
         x = np.arange(len(keys))
         width = 0.36
@@ -984,6 +1032,7 @@ def plot_regularization_fit(
     out_dir: Path,
     args: argparse.Namespace,
     context: str,
+    metric_context: dict | None = None,
 ) -> pd.DataFrame:
     """Plot data-fit and localization metrics over fixed regularization values."""
     lambdas = np.logspace(np.log10(args.lambda_min), np.log10(args.lambda_max), args.n_lambdas)
@@ -1015,7 +1064,7 @@ def plot_regularization_fit(
         for solver_name, solver in [("lasso", lasso), ("ridge", ridge)]:
             x_pred = solver.solve_with_lambda(A, y_test, float(lambda_))
             y_fit = x_pred @ A.T
-            metrics = LeakLocalizationMetrics.all_metrics(x_test, x_pred, A, y_true=y_test_clean)
+            metrics = LeakLocalizationMetrics.all_metrics(x_test, x_pred, A, y_true=y_test_clean, **(metric_context or {}))
             residual_norm = float(np.mean(np.linalg.norm(y_test - y_fit, axis=1)))
             if solver_name == "lasso":
                 solution_norm = float(np.mean(np.sum(np.abs(x_pred), axis=1)))
@@ -1036,6 +1085,12 @@ def plot_regularization_fit(
                     "top_1_accuracy": metric_or_nan(metrics, "top_1_accuracy"),
                     "top_3_accuracy": metric_or_nan(metrics, "top_3_accuracy"),
                     "top_5_accuracy": metric_or_nan(metrics, "top_5_accuracy"),
+                    "mean_graph_distance": metric_or_nan(metrics, "mean_graph_distance"),
+                    "mean_geographic_error_m": metric_or_nan(metrics, "mean_geographic_error_m"),
+                    "within_2_hop_accuracy": metric_or_nan(metrics, "within_2_hop_accuracy"),
+                    "average_inspection_nodes_until_hit": metric_or_nan(metrics, "average_inspection_nodes_until_hit"),
+                    "inspection_success_at_3_nodes": metric_or_nan(metrics, "inspection_success_at_3_nodes"),
+                    "inspection_success_at_5_nodes": metric_or_nan(metrics, "inspection_success_at_5_nodes"),
                     f"recall@{leak_count}": float(recall_k),
                     f"precision@{leak_count}": float(precision_k),
                     "nrmse": metric_or_nan(metrics, "nrmse"),
@@ -1053,7 +1108,7 @@ def plot_regularization_fit(
         color = SOLVER_COLORS[solver_name]
         label = solver_name.upper()
         axes[0].plot(group["lambda"], group["fit_rmse_noisy"], marker="o", linewidth=2, label=label, color=color)
-        axes[1].plot(group["lambda"], group["top_1_accuracy"], marker="o", linewidth=2, label=label, color=color)
+        axes[1].plot(group["lambda"], group["mean_graph_distance"], marker="o", linewidth=2, label=label, color=color)
 
     axes[0].set_xscale("log")
     axes[0].set_xlabel("Regularization lambda")
@@ -1064,8 +1119,8 @@ def plot_regularization_fit(
     axes[1].set_xscale("log")
     axes[1].set_ylim(0, 1)
     axes[1].set_xlabel("Regularization lambda")
-    axes[1].set_ylabel("Top-1 localization accuracy")
-    axes[1].set_title("Localization across regularization")
+    axes[1].set_ylabel("Mean graph distance")
+    axes[1].set_title("Engineering localization across regularization")
     axes[1].legend()
 
     add_plot_context(fig, context)
@@ -1346,8 +1401,11 @@ def run_case(
     if args.test_samples and len(test_df) > args.test_samples:
         test_df = test_df.iloc[: args.test_samples].reset_index(drop=True)
 
-    x_train = extract_vectors(train_df, "leak")
-    x_test = extract_vectors(test_df, "leak")
+    x_train, candidate_node_ids_train = extract_vectors_with_ids(train_df, "leak")
+    x_test, candidate_node_ids = extract_vectors_with_ids(test_df, "leak")
+    if candidate_node_ids_train != candidate_node_ids:
+        raise ValueError("Train/test leak columns do not describe the same candidate nodes")
+    metric_context = metric_context_from_network(network_path, candidate_node_ids)
     leak_nodes = infer_leak_nodes_from_data(train_df, test_df)
     y_train_all, train_head_nodes = extract_vectors_with_ids(train_df, "head_noisy")
     y_test_all, test_head_nodes = extract_vectors_with_ids(test_df, "head_noisy")
@@ -1388,8 +1446,8 @@ def run_case(
     progress_log(args, "Fitting LASSO and Ridge models")
     lasso, ridge, x_lasso, x_ridge = fit_and_predict(A, y_train, y_test, args)
 
-    metrics_lasso = LeakLocalizationMetrics.all_metrics(x_test, x_lasso, A, y_true=y_test_clean)
-    metrics_ridge = LeakLocalizationMetrics.all_metrics(x_test, x_ridge, A, y_true=y_test_clean)
+    metrics_lasso = LeakLocalizationMetrics.all_metrics(x_test, x_lasso, A, y_true=y_test_clean, **metric_context)
+    metrics_ridge = LeakLocalizationMetrics.all_metrics(x_test, x_ridge, A, y_true=y_test_clean, **metric_context)
 
     leak_count = infer_leak_count(x_test)
     if leak_count > 1:
@@ -1409,7 +1467,7 @@ def run_case(
     for refined_name, refined_x in refined_predictions.items():
         if refined_name in {"lasso", "ridge"}:
             continue
-        metrics = LeakLocalizationMetrics.all_metrics(x_test, refined_x, A, y_true=y_test_clean)
+        metrics = LeakLocalizationMetrics.all_metrics(x_test, refined_x, A, y_true=y_test_clean, **metric_context)
         if leak_count > 1:
             add_multi_leak_metrics(metrics, x_test, refined_x, leak_count)
         refined_metrics[refined_name] = metrics
@@ -1473,7 +1531,18 @@ def run_case(
         plot_context,
         max_k=max(8, leak_count),
     )
-    plot_regularization_fit(A, y_train, y_test, y_test_clean, x_test, sensor_nodes, out_dir, args, plot_context)
+    plot_regularization_fit(
+        A,
+        y_train,
+        y_test,
+        y_test_clean,
+        x_test,
+        sensor_nodes,
+        out_dir,
+        args,
+        plot_context,
+        metric_context=metric_context,
+    )
 
     if refined_metrics:
         plot_refinement_comparison(

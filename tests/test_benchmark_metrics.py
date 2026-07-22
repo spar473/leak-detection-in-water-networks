@@ -1,13 +1,8 @@
-import sys
 import unittest
 from pathlib import Path
 
 import networkx as nx
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
 from research_pipeline.benchmark import evaluate_localisation, mean_confidence_interval  # noqa: E402
 from research_pipeline.benchmark_realism import (  # noqa: E402
     perturb_demands,

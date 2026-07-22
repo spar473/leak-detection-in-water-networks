@@ -1,0 +1,32 @@
+{
+  "calibration_count": 13,
+  "calibration_seed": 1614991611,
+  "dataset_id": "seed_20260723:n60:s12",
+  "epsilon_m3s": 1e-05,
+  "measurement_modes": [
+    "clean",
+    "scenario_noisy"
+  ],
+  "network_id": "seed_20260723:n60",
+  "network_seed": 20260723,
+  "network_size": 60,
+  "noise_scale": 0.001,
+  "protocol_id": "cross_seed_generalisation_v1",
+  "sensor_count": 12,
+  "sensor_nodes": [
+    1,
+    3,
+    6,
+    11,
+    16,
+    25,
+    26,
+    27,
+    35,
+    45,
+    47,
+    56
+  ],
+  "test_count": 12,
+  "test_seed": 1594169290
+}

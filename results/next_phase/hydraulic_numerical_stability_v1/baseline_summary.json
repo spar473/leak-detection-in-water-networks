@@ -1,0 +1,19 @@
+{
+  "actual_attempts": 77,
+  "all_attempts_retained": true,
+  "completion_status": "phase2c_baseline_complete",
+  "expected_attempts": 77,
+  "failure_counts": {
+    "optimizer_stagnation_status_4": 1,
+    "optimizer_stagnation_status_5": 17,
+    "success": 59
+  },
+  "first_degraded_size": 90,
+  "function_evaluation_rows": 28434,
+  "protocol_id": "hydraulic_numerical_stability_v1",
+  "retry_disabled": true,
+  "thresholds_unchanged": true,
+  "total_converged": 59,
+  "total_failed": 18,
+  "warm_start_disabled": true
+}

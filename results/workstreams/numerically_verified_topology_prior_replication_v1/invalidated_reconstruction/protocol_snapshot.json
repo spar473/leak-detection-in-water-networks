@@ -1,0 +1,42 @@
+{
+  "gamma_grid": [
+    0.0,
+    1e-12,
+    3.1622776602e-11,
+    1e-09,
+    3.1622776602e-08,
+    1e-06,
+    3.1622776602e-05,
+    0.001,
+    0.031622776602,
+    1.0
+  ],
+  "lambda_grid": [
+    0.0,
+    1e-12,
+    3.1622776602e-11,
+    1e-09,
+    3.1622776602e-08,
+    1e-06,
+    3.1622776602e-05,
+    0.001,
+    0.031622776602,
+    1.0
+  ],
+  "measurement_modes": [
+    "clean",
+    "scenario_noisy"
+  ],
+  "parent_commit": "c9320bd6a15d17dca6d21f505f8db74ae90aa6a6",
+  "phase3_dataset_manifest_sha256": "03331666748a2df0d7f49ab3165eb38cd3da26e010de722c54a5ff1b2b9acbd9",
+  "phase3_failed_networks_retained": 13,
+  "phase3_scenario_manifest_sha256": "c63749ab87c4898fe2efdf495d596c6bf08e6f91e6ed69f45d67c2cd473d4144",
+  "protocol_id": "graph_structured_inverse_v1",
+  "protocol_sha256": "27b2723b43454093b6ec93e42fa90fd59960c681342ee3bd4583287d87ca48d6",
+  "source_datasets": 40,
+  "spaces": [
+    "all_node",
+    "candidate"
+  ],
+  "status": "frozen_before_phase4_results"
+}

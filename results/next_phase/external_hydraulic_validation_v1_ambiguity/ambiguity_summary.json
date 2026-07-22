@@ -1,0 +1,61 @@
+{
+  "diagnostic_status": "post_hoc_diagnostic_complete",
+  "interpretation": "Pairwise ambiguity geometry is extremely closely preserved across engines; this supports, but does not preregister, the structural-ambiguity interpretation of Phase 1E.",
+  "metrics": {
+    "candidate_maximum_absolute_pairwise_cosine_difference": 6.097701363594332e-05,
+    "candidate_mean_absolute_pairwise_cosine_difference": 9.595712715857833e-06,
+    "candidate_off_diagonal_cosine_correlation": 0.9999999995864356,
+    "candidate_pair_count": 45,
+    "changed_nearest_neighbour_nodes": [
+      14,
+      27
+    ],
+    "maximum_absolute_pairwise_cosine_difference": 8.245520163413511e-05,
+    "mean_absolute_pairwise_cosine_difference": 6.063111863857833e-06,
+    "nearest_neighbour_match_count": 42,
+    "nearest_neighbour_match_rate": 0.9545454545454546,
+    "off_diagonal_cosine_correlation": 0.9999999997271194,
+    "pair_count": 946
+  },
+  "protocol_id": "external_hydraulic_validation_v1_phase1d_posthoc_ambiguity",
+  "retroactive_gate_change": false,
+  "source_phase1d_failure_classification": "saved_cache_provenance_mismatch",
+  "threshold_comparisons": [
+    {
+      "cosine_threshold": 0.95,
+      "epanet_pair_count": 672,
+      "intersection_count": 672,
+      "jaccard_similarity": 1.0,
+      "local_pair_count": 672,
+      "set_match": 1,
+      "union_count": 672
+    },
+    {
+      "cosine_threshold": 0.98,
+      "epanet_pair_count": 672,
+      "intersection_count": 672,
+      "jaccard_similarity": 1.0,
+      "local_pair_count": 672,
+      "set_match": 1,
+      "union_count": 672
+    },
+    {
+      "cosine_threshold": 0.995,
+      "epanet_pair_count": 575,
+      "intersection_count": 575,
+      "jaccard_similarity": 1.0,
+      "local_pair_count": 575,
+      "set_match": 1,
+      "union_count": 575
+    },
+    {
+      "cosine_threshold": 0.999,
+      "epanet_pair_count": 250,
+      "intersection_count": 250,
+      "jaccard_similarity": 1.0,
+      "local_pair_count": 250,
+      "set_match": 1,
+      "union_count": 250
+    }
+  ]
+}

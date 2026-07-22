@@ -1,0 +1,24 @@
+{
+  "artifacts": {
+    "SOLVER_VALIDITY_REPORT.md": {
+      "bytes": 1226,
+      "sha256": "76581a1b51926b58ed6685812dc30947848d8092c464cf2fdd741d1b2800d714"
+    },
+    "solver_validation_cases.csv": {
+      "bytes": 93386390,
+      "sha256": "4f26af84779384a4dc8c930150046a68e699719f7aedaba78921547dc9758959"
+    },
+    "solver_validation_vectors.npz": {
+      "bytes": 66469992,
+      "sha256": "23646048ba0e1502a5e26aed37a77e9bc6054acb666bc310d22e73db0a7b4b93"
+    },
+    "solver_validity_summary.json": {
+      "bytes": 1047,
+      "sha256": "e6f73a1c8befa2c8f24550681164918ff79c7a5babe7f39a66c8b61801775424"
+    }
+  },
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "protocol_sha256": "7130ade900957bd4aef68eefe6020907c7a33e12d0fe2a93ae2329413e9ee92c",
+  "solver_source_sha256": "6bc4a25eee9c34aac0385b819a5091a2e604f23416e66326a84790479f7fcc1f",
+  "source_commit": "fa90f9267c59e2102f3f0011ab5e27d6f82afd5a"
+}

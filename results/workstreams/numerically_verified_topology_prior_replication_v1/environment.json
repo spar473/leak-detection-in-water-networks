@@ -1,0 +1,29 @@
+{
+  "operating_system": {
+    "machine": "AMD64",
+    "node": "DESKTOP-2NH1DSA",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "release": "11",
+    "system": "Windows",
+    "version": "10.0.22621"
+  },
+  "packages": {
+    "matplotlib": "3.11.0",
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "pyright": "1.1.411",
+    "pytest": "8.0.2",
+    "ruff": "0.15.20",
+    "scikit-learn": "1.5.1",
+    "scipy": "1.18.0",
+    "seaborn": "0.13.2",
+    "wntr": "1.5.0"
+  },
+  "platform": "Windows-11-10.0.22621-SP0",
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\User\\Documents\\P4P\\.venv\\Scripts\\python.exe",
+  "requirements_lock": "requirements-external-validation.lock.txt",
+  "requirements_lock_sha256": "6b9e91812da51c582d06f481ab953ea7aaaa681dbc8dfbd5aa471edbdf0668e0"
+}

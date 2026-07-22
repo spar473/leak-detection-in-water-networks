@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -21,14 +20,15 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/p4p-matplotlib-cache")
 
+import sys
 # Ensure repo root is on sys.path so local modules import correctly
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "forward-model-refined"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "inverse-model"))
 
-from core.sensitivity import SensitivityAnalyzer  # noqa: E402
-from core.solver import HydraulicSolver  # noqa: E402
-from utils.loaders import load_network_from_json  # noqa: E402
+from utils.loaders import load_network_from_json
+from core.sensitivity import SensitivityAnalyzer
+from core.solver import HydraulicSolver
 
 
 def load_leak_events(path: Path) -> pd.DataFrame:
@@ -37,6 +37,16 @@ def load_leak_events(path: Path) -> pd.DataFrame:
 
 def load_demand_timeseries(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
+
+
+def average_demand_profile_m3s(demand_ts: pd.DataFrame, network_demands: np.ndarray, num_nodes: int):
+    """Return mean demand profile in m3/s from demand_timeseries.csv values stored in L/s."""
+    demand_cols = [f"N{i}" for i in range(num_nodes) if f"N{i}" in demand_ts.columns]
+    if demand_cols:
+        avg_profile_lps = np.asarray(demand_ts.loc[:, demand_cols].astype(float).mean(axis=0), dtype=float)
+        if len(avg_profile_lps) == num_nodes:
+            return avg_profile_lps / 1000.0, "demand_timeseries_mean_lps_converted_to_m3s"
+    return np.asarray(network_demands, dtype=float), "network_json_demands_m3s"
 
 
 def resolve_real_folder(path: Path) -> Path:
@@ -137,8 +147,7 @@ def build_sample_row(
         head_clean = baseline_sensor_heads + residual_clean
     else:
         head_clean = residual_clean
-    noise_std = 0.0 if noise_scale <= 0 else max(1e-12, noise_scale * np.std(head_clean))
-    noise = rng.normal(scale=noise_std, size=head_clean.shape)
+    noise = rng.normal(scale=max(1e-12, noise_scale * max(float(np.std(head_clean)), 1e-12)), size=head_clean.shape)
     head_noisy = head_clean + noise
 
     row = {}
@@ -225,16 +234,9 @@ def main():
         out_dir = real_folder / f"scenario_n{num_nodes}_{args.leak_count}leaks"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Use average daily demand profile as nodal demands for scenario generation
-    # demand_timeseries.csv columns are N0..N{n-1}
-    demand_cols = [f"N{i}" for i in range(num_nodes) if f"N{i}" in demand_ts.columns]
-    if demand_cols:
-        avg_profile = np.asarray(demand_ts.loc[:, demand_cols].astype(float).mean(axis=0), dtype=float)
-        # ensure ordering by node index
-        if len(avg_profile) != num_nodes:
-            avg_profile = np.array(network.demands, dtype=float)
-    else:
-        avg_profile = np.array(network.demands, dtype=float)
+    # demand_timeseries.csv columns are N0..N{n-1} and are generated in L/s.
+    # The hydraulic solver and sensitivity matrix use m3/s.
+    avg_profile, demand_source = average_demand_profile_m3s(demand_ts, network.demands, num_nodes)
 
     # Compute sensitivity matrix A for the selected sensor nodes only.
     A_res = analyzer.compute_A(avg_profile, baseline_leaks=None, sensor_nodes=sensor_nodes)
@@ -346,6 +348,8 @@ def main():
         "leak_count": args.leak_count,
         "noise_scale": args.noise_scale,
         "epsilon": args.epsilon,
+        "demand_source": demand_source,
+        "demand_units": "m3/s",
         "train_samples": args.train_samples,
         "test_samples": args.test_samples,
         "seed": args.seed,

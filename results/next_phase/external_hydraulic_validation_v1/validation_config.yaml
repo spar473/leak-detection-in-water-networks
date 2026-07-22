@@ -1,0 +1,26 @@
+protocol_id: external_hydraulic_validation_v1
+stage: micro_network
+python_version: 3.12.13
+wntr_version: 1.5.0
+epanet_version: 2.2
+headloss_model: H-W
+demand_model: DD
+inpfile_units: LPS
+reservoir_head_m: 0.0
+junction_elevations_m: 0.0
+flow_transform: q_epanet_equals_negative_q_local
+head_transform: epanet_source_referenced_head_equals_negative_local_head
+tolerances:
+  demand_abs_error_m3s: 1e-10
+  source_supply_abs_error_m3s: 1e-10
+  flow_analytic_abs_error_m3s: 1e-09
+  local_head_analytic_abs_error_m: 1e-08
+  epanet_head_analytic_abs_error_m: 1e-05
+canonical_network: data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json
+canonical_tolerances:
+  continuity_abs_error_m3s: 1e-08
+  source_supply_abs_error_m3s: 1e-08
+  head_normalised_mae: 0.01
+  head_normalised_max_error: 0.02
+  flow_normalised_l1_error: 0.01
+  active_flow_direction_agreement: 1.0

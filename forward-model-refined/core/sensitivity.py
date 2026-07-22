@@ -7,8 +7,154 @@ This is critical for the inverse problem:
 where x is the leak vector and y is the measurement vector.
 """
 
+from __future__ import annotations
+
+import hashlib
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
 import numpy as np
 from .solver import HydraulicSolver
+
+
+def hash_array(arr):
+    """Return a stable SHA-256 hash for a NumPy-compatible array."""
+    values = np.ascontiguousarray(np.asarray(arr))
+    digest = hashlib.sha256()
+    digest.update(str(values.shape).encode("utf-8"))
+    digest.update(str(values.dtype).encode("utf-8"))
+    digest.update(values.tobytes())
+    return digest.hexdigest()
+
+
+def hash_file(path):
+    """Return a SHA-256 hash for a file."""
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _git_commit_or_unknown():
+    """Best-effort git commit for cache provenance."""
+    root = Path(__file__).resolve().parents[2]
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except Exception:
+        return "unknown"
+    commit = result.stdout.strip()
+    return commit or "unknown"
+
+
+def build_sensitivity_cache_metadata(
+    *,
+    network_path=None,
+    network_hash=None,
+    sensor_nodes=None,
+    epsilon=None,
+    demands=None,
+    demand_vector_hash=None,
+    source_node=0,
+    num_nodes=None,
+    num_sensors=None,
+    matrix_shape=None,
+    created_at=None,
+    code_version=None,
+):
+    """Build provenance metadata for a cached sensitivity matrix."""
+    if network_hash is None and network_path is not None:
+        network_hash = hash_file(network_path)
+    if demand_vector_hash is None and demands is not None:
+        demand_vector_hash = hash_array(demands)
+
+    sensor_nodes = [] if sensor_nodes is None else [int(node) for node in sensor_nodes]
+    if matrix_shape is not None:
+        matrix_shape = [int(v) for v in tuple(matrix_shape)]
+
+    return {
+        "network_path": None if network_path is None else str(network_path),
+        "network_hash": network_hash,
+        "sensor_nodes": sensor_nodes,
+        "epsilon": None if epsilon is None else float(epsilon),
+        "demand_vector_hash": demand_vector_hash,
+        "source_reference_node": None if source_node is None else int(source_node),
+        "num_nodes": None if num_nodes is None else int(num_nodes),
+        "num_sensors": None if num_sensors is None else int(num_sensors),
+        "matrix_shape": matrix_shape,
+        "created_at": created_at
+        or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "code_version": code_version or _git_commit_or_unknown(),
+    }
+
+
+def validate_sensitivity_cache_metadata(
+    metadata,
+    *,
+    expected_network_path=None,
+    expected_network_hash=None,
+    expected_sensor_nodes=None,
+    expected_epsilon=None,
+    expected_demands=None,
+    expected_demand_vector_hash=None,
+    expected_source_node=None,
+    expected_num_nodes=None,
+    expected_num_sensors=None,
+    expected_matrix_shape=None,
+    raise_on_error=False,
+):
+    """
+    Validate sensitivity-cache metadata against expected inputs.
+
+    Returns:
+        tuple[bool, list[str]]: Validity flag and mismatch messages.
+    """
+    errors = []
+    metadata = metadata or {}
+
+    if expected_network_hash is None and expected_network_path is not None:
+        expected_network_hash = hash_file(expected_network_path)
+    if expected_demand_vector_hash is None and expected_demands is not None:
+        expected_demand_vector_hash = hash_array(expected_demands)
+
+    checks = [
+        ("network_hash", expected_network_hash),
+        ("demand_vector_hash", expected_demand_vector_hash),
+        ("source_reference_node", None if expected_source_node is None else int(expected_source_node)),
+        ("num_nodes", None if expected_num_nodes is None else int(expected_num_nodes)),
+        ("num_sensors", None if expected_num_sensors is None else int(expected_num_sensors)),
+    ]
+    for key, expected in checks:
+        if expected is not None and metadata.get(key) != expected:
+            errors.append(f"{key} mismatch")
+
+    if expected_sensor_nodes is not None:
+        expected = [int(node) for node in expected_sensor_nodes]
+        actual = [int(node) for node in metadata.get("sensor_nodes", [])]
+        if actual != expected:
+            errors.append("sensor_nodes mismatch")
+
+    if expected_epsilon is not None:
+        actual = metadata.get("epsilon")
+        if actual is None or not np.isclose(float(actual), float(expected_epsilon), rtol=0.0, atol=0.0):
+            errors.append("epsilon mismatch")
+
+    if expected_matrix_shape is not None:
+        expected = [int(v) for v in tuple(expected_matrix_shape)]
+        actual = [int(v) for v in metadata.get("matrix_shape", [])]
+        if actual != expected:
+            errors.append("matrix_shape mismatch")
+
+    if raise_on_error and errors:
+        raise ValueError("Sensitivity cache metadata mismatch: " + "; ".join(errors))
+    return len(errors) == 0, errors
 
 
 class SensitivityAnalyzer:
@@ -58,9 +204,18 @@ class SensitivityAnalyzer:
         
         if baseline_leaks is None:
             baseline_leaks = np.zeros(num_nodes)
+        baseline_leaks = np.asarray(baseline_leaks, dtype=float)
+        if len(baseline_leaks) != num_nodes:
+            raise ValueError(
+                f"Baseline leak vector length must match num_nodes ({num_nodes}); got {len(baseline_leaks)}"
+            )
         
         if sensor_nodes is None:
             sensor_nodes = list(range(num_nodes))
+        sensor_nodes = [int(node) for node in sensor_nodes]
+        invalid_sensors = [node for node in sensor_nodes if node < 0 or node >= num_nodes]
+        if invalid_sensors:
+            raise ValueError(f"Sensor nodes out of range: {invalid_sensors}")
         
         num_sensors = len(sensor_nodes)
         
@@ -73,6 +228,9 @@ class SensitivityAnalyzer:
         
         # Initialize sensitivity matrix
         A = np.zeros((num_sensors, num_nodes))
+        column_converged = []
+        failed_columns = []
+        column_diagnostics = []
 
         fd_method = (method or self.method or "forward").lower()
         use_one_sided = self.one_sided_if_negative if one_sided_if_negative is None else one_sided_if_negative
@@ -100,6 +258,15 @@ class SensitivityAnalyzer:
                 if not plus_sol.get('converged', False) or not minus_sol.get('converged', False):
                     raise RuntimeError(f"Hydraulic solve did not converge for sensitivity column {j}")
                 head_change = (plus_sol['heads'] - minus_sol['heads']) / (2.0 * self.epsilon)
+                converged = bool(plus_sol.get('converged', False) and minus_sol.get('converged', False))
+                residual = max(
+                    float(plus_sol.get('residual', np.nan)),
+                    float(minus_sol.get('residual', np.nan)),
+                )
+                iterations = max(
+                    int(plus_sol.get('iterations', 0)),
+                    int(minus_sol.get('iterations', 0)),
+                )
             else:
                 leak_pert = baseline_leaks.copy()
                 leak_pert[j] += self.epsilon
@@ -107,16 +274,34 @@ class SensitivityAnalyzer:
                 if not pert_sol.get('converged', False):
                     raise RuntimeError(f"Hydraulic solve did not converge for sensitivity column {j}")
                 head_change = (pert_sol['heads'] - baseline_heads) / self.epsilon
+                converged = bool(pert_sol.get('converged', False))
+                residual = float(pert_sol.get('residual', np.nan))
+                iterations = int(pert_sol.get('iterations', 0))
             
             # Extract sensitivities at sensor nodes
             A[:, j] = head_change[sensor_nodes]
+            column_converged.append(converged)
+            if not converged:
+                failed_columns.append(int(j))
+            column_diagnostics.append(
+                {
+                    'node': int(j),
+                    'method': fd_method_local,
+                    'converged': converged,
+                    'residual': residual,
+                    'iterations': iterations,
+                }
+            )
         
         return {
             'A': A,
             'sensor_nodes': sensor_nodes,
             'baseline_heads': baseline_heads,
             'baseline_solution': baseline_sol,
-            'epsilon': self.epsilon
+            'epsilon': self.epsilon,
+            'column_converged': column_converged,
+            'failed_columns': failed_columns,
+            'column_diagnostics': column_diagnostics,
         }
     
     def compute_A_cached(self, demands, baseline_leaks=None, sensor_nodes=None, recompute=False):

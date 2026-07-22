@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
@@ -22,6 +23,15 @@ os.environ.setdefault("MPLCONFIGDIR", "/tmp/p4p-matplotlib-cache")
 import numpy as np
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from project_paths import add_project_paths
+
+add_project_paths(include_root=False)
+
+from metrics import LeakLocalizationMetrics  # noqa: E402
 from research_pipeline.diagnostics import matrix_diagnostics, plot_l_curve, plot_singular_values
 from research_pipeline.benchmark import evaluate_localisation, mean_confidence_interval
 from research_pipeline.effective_network import (
@@ -50,8 +60,10 @@ from research_pipeline.common import (
 )
 from research_pipeline.visualisation import (
     plot_error_heatmap,
+    plot_metric_distributions,
     plot_model_comparison,
     plot_prediction_overlay,
+    plot_success_curves,
     write_prediction_html,
 )
 
@@ -130,13 +142,26 @@ def evaluate_solution(
 ) -> dict[str, object]:
     """Convert one solver result into reportable metrics."""
     x_hat = solver_result.x_hat
-    true_idx = int(np.argmax(x_true))
-    pred_idx = int(np.argmax(np.abs(x_hat)))
+    true_indices = np.where(x_true > 1e-12)[0].astype(int).tolist()
+    ranked_indices = LeakLocalizationMetrics.ranked_indices(x_hat)[0].astype(int).tolist()
+    true_idx = int(true_indices[0]) if true_indices else int(np.argmax(x_true))
+    pred_idx = int(ranked_indices[0]) if ranked_indices else int(np.argmax(np.abs(x_hat)))
     true_node = int(network.nodes[true_idx])
     pred_node = int(network.nodes[pred_idx])
+    predicted_top_nodes = [int(network.nodes[i]) for i in ranked_indices[:10]]
     true_magnitude = float(x_true[true_idx])
     predicted_magnitude = float(x_hat[pred_idx])
-    localisation = evaluate_localisation(network, x_true, x_hat)
+    localisation = evaluate_localisation(network, x_true, x_hat, eligible_indices=range(len(x_hat)))
+    metric_values = LeakLocalizationMetrics.engineering_metrics(
+        x_true,
+        x_hat,
+        graph=network.graph,
+        coordinates=network.xy,
+        geographic_coordinates=network.lonlat,
+        node_ids=network.nodes,
+        configurable_k=5,
+        threshold=1e-12,
+    )
     return {
         "case_id": case_id,
         "trial": int(trial),
@@ -146,26 +171,76 @@ def evaluate_solution(
         "method": method,
         "true_leak_node": true_node,
         **localisation,
+        "predicted_top_nodes": ";".join(map(str, predicted_top_nodes)),
+        "graph_distance_error": metric_values["graph_distance_top1"],
         "euclidean_distance_error": euclidean_distance(network, true_node, pred_node),
+        "geographic_distance_error_m": metric_values["geographic_distance_top1_m"],
         "true_magnitude": true_magnitude,
         "predicted_magnitude": predicted_magnitude,
-        "magnitude_error": abs(predicted_magnitude - true_magnitude),
+        "magnitude_error": abs(float(np.sum(x_hat)) - float(np.sum(x_true))),
+        "top_node_magnitude_error": abs(predicted_magnitude - true_magnitude),
         "residual_norm": float(solver_result.residual_norm),
         "sparsity": int(solver_result.sparsity),
         "rank_A": int(np.linalg.matrix_rank(A)),
         "condition_number_A": float(np.linalg.cond(A)),
         "lambda_value": solver_result.lambda_value,
+        **metric_values,
     }
 
 
 def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
     """Save aggregate JSON summary and return the payload."""
+    results_df = results_df.copy()
+    fallback_columns = {
+        "mean_graph_distance": "graph_distance_error",
+        "median_graph_distance": "graph_distance_error",
+        "mean_geographic_error_m": "geographic_distance_error_m",
+        "median_geographic_error_m": "geographic_distance_error_m",
+        "top_1_accuracy": "top_1_hit",
+        "top_3_accuracy": "top_3_hit",
+        "top_5_accuracy": "top_5_hit",
+    }
+    for target, source in fallback_columns.items():
+        if target not in results_df.columns and source in results_df.columns:
+            results_df[target] = results_df[source]
+    optional_metric_columns = [
+        "within_1_hop_accuracy",
+        "within_2_hop_accuracy",
+        "within_3_hop_accuracy",
+        "average_inspection_nodes_until_hit",
+        "inspection_success_at_3_nodes",
+        "inspection_success_at_5_nodes",
+        "inspection_success_at_10_nodes",
+        "mean_matched_graph_distance_top5",
+        "mean_matched_geographic_distance_top5_m",
+        "leak_level_recall_at_5",
+        "scenario_level_success_at_5",
+    ]
+    for column in optional_metric_columns:
+        if column not in results_df.columns:
+            results_df[column] = np.nan
+
     grouped = (
         results_df.groupby("method")
         .agg(
-            mean_graph_distance=("graph_distance_error", "mean"),
-            median_graph_distance=("graph_distance_error", "median"),
-            mean_geo_error_m=("geographic_distance_error_m", "mean"),
+            mean_graph_distance=("mean_graph_distance", "mean"),
+            median_graph_distance=("median_graph_distance", "median"),
+            mean_geographic_error_m=("mean_geographic_error_m", "mean"),
+            median_geographic_error_m=("median_geographic_error_m", "median"),
+            within_1_hop_accuracy=("within_1_hop_accuracy", "mean"),
+            within_2_hop_accuracy=("within_2_hop_accuracy", "mean"),
+            within_3_hop_accuracy=("within_3_hop_accuracy", "mean"),
+            top_1_accuracy=("top_1_accuracy", "mean"),
+            top_3_accuracy=("top_3_accuracy", "mean"),
+            top_5_accuracy=("top_5_accuracy", "mean"),
+            average_inspection_nodes_until_hit=("average_inspection_nodes_until_hit", "mean"),
+            inspection_success_at_3_nodes=("inspection_success_at_3_nodes", "mean"),
+            inspection_success_at_5_nodes=("inspection_success_at_5_nodes", "mean"),
+            inspection_success_at_10_nodes=("inspection_success_at_10_nodes", "mean"),
+            mean_matched_graph_distance_top5=("mean_matched_graph_distance_top5", "mean"),
+            mean_matched_geographic_distance_top5_m=("mean_matched_geographic_distance_top5_m", "mean"),
+            leak_level_recall_at_5=("leak_level_recall_at_5", "mean"),
+            scenario_level_success_at_5=("scenario_level_success_at_5", "mean"),
             top_1_hit_rate=("top_1_hit", "mean"),
             top_3_hit_rate=("top_3_hit", "mean"),
             top_5_hit_rate=("top_5_hit", "mean"),
@@ -175,11 +250,14 @@ def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
             mean_sparsity=("sparsity", "mean"),
         )
         .reset_index()
-        .sort_values(["mean_graph_distance", "mean_residual_norm"])
+        .sort_values(
+            ["mean_graph_distance", "mean_geographic_error_m", "within_2_hop_accuracy", "top_5_accuracy", "mean_residual_norm"],
+            ascending=[True, True, False, False, True],
+        )
     )
     ci_metrics = {
-        "graph_distance_error": "mean_graph_distance",
-        "geographic_distance_error_m": "mean_geo_error_m",
+        "mean_graph_distance": "mean_graph_distance",
+        "mean_geographic_error_m": "mean_geographic_error_m",
         "top_1_hit": "top_1_hit_rate",
         "top_3_hit": "top_3_hit_rate",
         "exact_leak_set_hit": "exact_leak_set_hit_rate",
@@ -187,6 +265,8 @@ def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
     for row_index, row in grouped.iterrows():
         method_rows = rows_matching(results_df, "method", str(row["method"]))
         for source, target in ci_metrics.items():
+            if source not in method_rows.columns:
+                continue
             _, low, high = mean_confidence_interval(
                 method_rows[source].to_numpy(dtype=float),
                 n_resamples=2_000,
@@ -198,9 +278,9 @@ def save_summary(results_df: pd.DataFrame, out_path: Path) -> dict[str, object]:
     worst_cases = dataframe_records(
         select_columns(
             results_df.sort_values("residual_norm", ascending=False)
-            .sort_values("graph_distance_error", ascending=False)
+            .sort_values("mean_graph_distance", ascending=False)
             .head(10),
-            ["case_id", "method", "true_leak_node", "predicted_top_node", "graph_distance_error", "residual_norm"],
+            ["case_id", "method", "true_leak_node", "predicted_top_node", "mean_graph_distance", "mean_geographic_error_m", "top_5_accuracy", "residual_norm"],
         )
     )
     ols_rows = rows_matching(results_df, "method", "OLS")
@@ -496,6 +576,8 @@ def main() -> None:
     results_df.to_csv(results_dir / "ols_ridge_lasso_comparison.csv", index=False)
     summary = save_summary(results_df, results_dir / "ols_ridge_lasso_summary.json")
     plot_model_comparison(results_df, figures_dir / "model_comparison_all_cases.png")
+    plot_metric_distributions(results_df, figures_dir)
+    plot_success_curves(results_df, figures_dir)
 
     diagnostics_df = pd.DataFrame(diagnostic_rows)
     diagnostics_df.to_csv(results_dir / "ill_posedness_diagnostics.csv", index=False)

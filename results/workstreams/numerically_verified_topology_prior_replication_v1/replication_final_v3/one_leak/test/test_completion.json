@@ -1,0 +1,412 @@
+{
+  "failed_solves": 0,
+  "leak_view": "one_leak",
+  "per_solve_artifacts": [
+    {
+      "bytes": 209194,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s12.csv.gz",
+      "sha256": "6e55fedf185bd82691456528c9b38c9ad16e01751e3464e49e7f01de7ef53a97"
+    },
+    {
+      "bytes": 177570,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s12.npz",
+      "sha256": "be48588ebbc558484209cf7dd4215aad1bd8deb3b092ba1a6af5eed84dfa2f17"
+    },
+    {
+      "bytes": 205667,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s15.csv.gz",
+      "sha256": "1e2bad667113c705ffafd720742d5d7f4b035bb8c4d98662cc038cb2fa06b207"
+    },
+    {
+      "bytes": 176712,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s15.npz",
+      "sha256": "057786b4c36f9aa9fedf0d44ce30b942d2aa1b382cdb95c30019c16c4b0786e4"
+    },
+    {
+      "bytes": 208833,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s6.csv.gz",
+      "sha256": "e2328a43b591cc47c51d1cadd6b161246d4fb237a2ed57676e0f6cfcfa43220f"
+    },
+    {
+      "bytes": 194352,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s6.npz",
+      "sha256": "4177da8ad5844ce52a0dab6aa4ab29d9acc9841796aca03507c00febf5f45d49"
+    },
+    {
+      "bytes": 211107,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s8.csv.gz",
+      "sha256": "5068db65fcb7e91a02474c48e6d40b583e9a3e37c2a1846af4273a50d52fd0f3"
+    },
+    {
+      "bytes": 174458,
+      "path": "one_leak/test/per_solve/seed_20260721__n45__s8.npz",
+      "sha256": "c0c3c47562b2a4298ed193268a9770d1d3d3f4a20cd1096f61380359a552848e"
+    },
+    {
+      "bytes": 210392,
+      "path": "one_leak/test/per_solve/seed_20260721__n60__s12.csv.gz",
+      "sha256": "c531bca7b27966496f18404d93188fca60290eb5352afb537a5b2e7c1e0bd194"
+    },
+    {
+      "bytes": 241918,
+      "path": "one_leak/test/per_solve/seed_20260721__n60__s12.npz",
+      "sha256": "3d668f02f341d6b6235367798be55527b9cf3b047ec00c33b6347cf6c5288c6f"
+    },
+    {
+      "bytes": 210221,
+      "path": "one_leak/test/per_solve/seed_20260721__n60__s16.csv.gz",
+      "sha256": "2696da021f26b19f38d0fa44e7a353beab6daf0019c971c497d5ed30b61ebcf1"
+    },
+    {
+      "bytes": 221274,
+      "path": "one_leak/test/per_solve/seed_20260721__n60__s16.npz",
+      "sha256": "a1d18616585d7cb811614a7e281995a5c4051dfd183c41a2955a50ea18d84d02"
+    },
+    {
+      "bytes": 207687,
+      "path": "one_leak/test/per_solve/seed_20260721__n60__s8.csv.gz",
+      "sha256": "d4651c931fc4d451b183f8e33d5205927402f745ef5dc99ed8d800948d31e72f"
+    },
+    {
+      "bytes": 231282,
+      "path": "one_leak/test/per_solve/seed_20260721__n60__s8.npz",
+      "sha256": "cfe867c7a3adabd5dd0df5891f4bda1dfd60662951a32d6812f1f473e99e68b5"
+    },
+    {
+      "bytes": 212767,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s12.csv.gz",
+      "sha256": "d4e50ffb232676bf84dfff987755fce18dcd98f39b1046a3d671488a9527c165"
+    },
+    {
+      "bytes": 203816,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s12.npz",
+      "sha256": "90b81421469a2a96fedfcffb59f01c0e476077df8ea386957d429fa4bc402567"
+    },
+    {
+      "bytes": 208525,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s15.csv.gz",
+      "sha256": "38f8ad64ca19d52cd402b0db543dafac8a0ef8631104173cf6261073813f3702"
+    },
+    {
+      "bytes": 172067,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s15.npz",
+      "sha256": "3eac4ef6eae96395070932d128b33956d7092c28eb667eeb8cb0f6582c77bd02"
+    },
+    {
+      "bytes": 210319,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s6.csv.gz",
+      "sha256": "44a455144b4fdef8be94b5ab3cf63c98242a9f300096fe25b2442e5dd079d7d5"
+    },
+    {
+      "bytes": 162887,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s6.npz",
+      "sha256": "1776377733013a1db1304abc44c9fc51c64af31a8e0f02c259038095d48eeebc"
+    },
+    {
+      "bytes": 209233,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s8.csv.gz",
+      "sha256": "2dc8edf5684cd96ae1bd6f277098c286fdc835499c6a87e7f74760a96691eaf4"
+    },
+    {
+      "bytes": 198437,
+      "path": "one_leak/test/per_solve/seed_20260722__n45__s8.npz",
+      "sha256": "c44c41be540ba092858084ac07458b4cc6c0900f5446aa8fd56bbe5a8bdfee42"
+    },
+    {
+      "bytes": 210005,
+      "path": "one_leak/test/per_solve/seed_20260722__n60__s12.csv.gz",
+      "sha256": "ff0aa41203d43e5f2db3ef68d500a2308356e95ea621ecdc259695bba341ea2e"
+    },
+    {
+      "bytes": 240722,
+      "path": "one_leak/test/per_solve/seed_20260722__n60__s12.npz",
+      "sha256": "9fea3c4f7e00c2b0724861a3c8eb4142ae90edf0115d8b3d3b4024fe2d05a43b"
+    },
+    {
+      "bytes": 209155,
+      "path": "one_leak/test/per_solve/seed_20260722__n60__s16.csv.gz",
+      "sha256": "189bcf3efd51851710fd803ea1cf9a49a3a5a7fcd0985ec53b52fa38643baa5b"
+    },
+    {
+      "bytes": 240576,
+      "path": "one_leak/test/per_solve/seed_20260722__n60__s16.npz",
+      "sha256": "aa4c0543bcd1cc736a1d5f93bf8ff680428e1ec524b954816a115b74b33774d3"
+    },
+    {
+      "bytes": 209141,
+      "path": "one_leak/test/per_solve/seed_20260722__n60__s8.csv.gz",
+      "sha256": "337d7017b2df90d30a57b1bec88955b7caf79dd38f90cc21ef905278361ebfd7"
+    },
+    {
+      "bytes": 232545,
+      "path": "one_leak/test/per_solve/seed_20260722__n60__s8.npz",
+      "sha256": "225b790031ba0fcbbdee07ff9c7257a0a6ae0347c2d99ef738ff7c75354cfb4f"
+    },
+    {
+      "bytes": 208788,
+      "path": "one_leak/test/per_solve/seed_20260722__n75__s10.csv.gz",
+      "sha256": "3e5b25da53da823ba587982716a954b19d4f4cb716aca46f498a4a34f198fde9"
+    },
+    {
+      "bytes": 252179,
+      "path": "one_leak/test/per_solve/seed_20260722__n75__s10.npz",
+      "sha256": "42616765e8455f8eb6d6b846e72bdb76261e376dad94592219dff86d74b8015c"
+    },
+    {
+      "bytes": 208450,
+      "path": "one_leak/test/per_solve/seed_20260722__n75__s15.csv.gz",
+      "sha256": "29eb09c3e5db3f72583052bc6803f18480ebe934636f16de8bac68a834ada308"
+    },
+    {
+      "bytes": 286295,
+      "path": "one_leak/test/per_solve/seed_20260722__n75__s15.npz",
+      "sha256": "7455fa16a3ae800090ebdc57e49c7a1f6ce08d5328af617e7c9ba091a1f9d375"
+    },
+    {
+      "bytes": 209516,
+      "path": "one_leak/test/per_solve/seed_20260722__n75__s20.csv.gz",
+      "sha256": "adaf5fd411937e704d021391c41b4304d437752d2ccedc53650c13251771c1eb"
+    },
+    {
+      "bytes": 281580,
+      "path": "one_leak/test/per_solve/seed_20260722__n75__s20.npz",
+      "sha256": "7ed428f53421aa5dd7a46742a10cb9099828b13d051c99c833e2dafbbca0119f"
+    },
+    {
+      "bytes": 205002,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s12.csv.gz",
+      "sha256": "7f5d25bdb1fb21817891118624beb7ec5f44a7d85a390002da10478b2a487eab"
+    },
+    {
+      "bytes": 166537,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s12.npz",
+      "sha256": "0176125000f8b1a5b0d854a38b1cb499018ca585aa774a2364565d3f9a12ec93"
+    },
+    {
+      "bytes": 204528,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s15.csv.gz",
+      "sha256": "cb7fa724ce4e010afcac5f6992c6665f531c67bc9bb96b47416950c31646c476"
+    },
+    {
+      "bytes": 167104,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s15.npz",
+      "sha256": "af695b678fd67f49be95fe452f38efddc1a818de4c24df90b895afc1f290446d"
+    },
+    {
+      "bytes": 205103,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s6.csv.gz",
+      "sha256": "30c691860142eb4ab22655028ff0fe65dff16a0c5031d5cd3424c611ba3dc0eb"
+    },
+    {
+      "bytes": 169836,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s6.npz",
+      "sha256": "7cb3a407983679b40d402a709b2a1014dd67027ea5600d90bae938cd27f049b9"
+    },
+    {
+      "bytes": 207221,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s8.csv.gz",
+      "sha256": "7596429dd33d22d090666c4d8cd66464c848ad544e999e4dd4721e59ac2bd773"
+    },
+    {
+      "bytes": 168569,
+      "path": "one_leak/test/per_solve/seed_20260723__n45__s8.npz",
+      "sha256": "b41e2c5b10e971e2352659353adb56334d2e2cd3b7e9a39f18712bf4e4befe3c"
+    },
+    {
+      "bytes": 211618,
+      "path": "one_leak/test/per_solve/seed_20260723__n60__s12.csv.gz",
+      "sha256": "15ca0aee6c136f1d9775c755e3ec08f1e0a0a81db83d8e8653945c385ef5e6cd"
+    },
+    {
+      "bytes": 250898,
+      "path": "one_leak/test/per_solve/seed_20260723__n60__s12.npz",
+      "sha256": "4a302d94a28e7f3bcfa9ca623dde9dd3f7775ae296cb3fb47c659289785ef74d"
+    },
+    {
+      "bytes": 215027,
+      "path": "one_leak/test/per_solve/seed_20260723__n60__s16.csv.gz",
+      "sha256": "5c654864a16935d961292641552aa9b3e7c7e50cd72d9496305430dd6804798d"
+    },
+    {
+      "bytes": 248854,
+      "path": "one_leak/test/per_solve/seed_20260723__n60__s16.npz",
+      "sha256": "a3f77720c35af1a508d31ea4f4f5c46c302ee4f72a1e4bf074886f00e459a94f"
+    },
+    {
+      "bytes": 214689,
+      "path": "one_leak/test/per_solve/seed_20260723__n60__s8.csv.gz",
+      "sha256": "c271aaeaec0c91f2371ec65b32694e5142595fec4b35aae822e2165cc47232ab"
+    },
+    {
+      "bytes": 246980,
+      "path": "one_leak/test/per_solve/seed_20260723__n60__s8.npz",
+      "sha256": "ad29a264c454eacb94f35030ac7e141e1132df7077f96be52792f53bfb8a6127"
+    },
+    {
+      "bytes": 219123,
+      "path": "one_leak/test/per_solve/seed_20260723__n75__s10.csv.gz",
+      "sha256": "51ace1a1d059959e82932f7bdd5e4d8369772e8506f3cd9bff1f7c7c17d27d0b"
+    },
+    {
+      "bytes": 316690,
+      "path": "one_leak/test/per_solve/seed_20260723__n75__s10.npz",
+      "sha256": "0d7df805178233bd0837bbc766cabd331037e3a1a6b336f74449ded641011cf9"
+    },
+    {
+      "bytes": 217906,
+      "path": "one_leak/test/per_solve/seed_20260723__n75__s15.csv.gz",
+      "sha256": "32a26547e51594247312e33fb0f4dac28046aa688f9708bbfb8a1b0bb9af4dbd"
+    },
+    {
+      "bytes": 317869,
+      "path": "one_leak/test/per_solve/seed_20260723__n75__s15.npz",
+      "sha256": "a886c1d59875aabd8db37b8c5ffa95465c4bc77fb9f70e7a26e54d81b7ce1e7c"
+    },
+    {
+      "bytes": 213323,
+      "path": "one_leak/test/per_solve/seed_20260723__n75__s20.csv.gz",
+      "sha256": "644977046e3b9a240bd8afed5ed3ff6a0913f961a090d2439ce50693031be595"
+    },
+    {
+      "bytes": 273310,
+      "path": "one_leak/test/per_solve/seed_20260723__n75__s20.npz",
+      "sha256": "3d4283d2800e3526b03c191153e999ac25e76c12cf86491d03e697ca64404170"
+    },
+    {
+      "bytes": 203002,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s12.csv.gz",
+      "sha256": "3c764f62a58588cd24515f36626ee3c49e5c3278b93795e3ba660ecf0f0d4783"
+    },
+    {
+      "bytes": 192262,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s12.npz",
+      "sha256": "d77b4acf28cde19fc3645b80404f7c9d811fa68b2d953235e6922b0243befff2"
+    },
+    {
+      "bytes": 206447,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s15.csv.gz",
+      "sha256": "e607c775e5562736bb46e528d64a017b13b094b3fdaa14718551a893e028f490"
+    },
+    {
+      "bytes": 169620,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s15.npz",
+      "sha256": "fbc3b1993c0257797b63b13289c585a8a71effe0571b4a9a1f71837c81c34f4a"
+    },
+    {
+      "bytes": 206110,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s6.csv.gz",
+      "sha256": "c9d3cec97e147afdd9d9373903a663b14b08904dedcd0c79ccccf72b1be34f36"
+    },
+    {
+      "bytes": 165644,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s6.npz",
+      "sha256": "d3e8f3be661feb8aab0c6dc56f6269295ee43b9087365343759a3548b11a8b3e"
+    },
+    {
+      "bytes": 211203,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s8.csv.gz",
+      "sha256": "d6e8c696654717d81749e620772fb68ce54fcce4bb523c46637f4be08ed5d5f9"
+    },
+    {
+      "bytes": 186947,
+      "path": "one_leak/test/per_solve/seed_20260724__n45__s8.npz",
+      "sha256": "ae18ea0fda0b78529c1ab318a5529a8d0a7adef21ae46e42b7988ad661375719"
+    },
+    {
+      "bytes": 211441,
+      "path": "one_leak/test/per_solve/seed_20260724__n60__s12.csv.gz",
+      "sha256": "bb834ccc6e53315122d36108c7d1d19b18b14fd62c0a2e2bb40f7e2819f9c61d"
+    },
+    {
+      "bytes": 243389,
+      "path": "one_leak/test/per_solve/seed_20260724__n60__s12.npz",
+      "sha256": "1215c3b7c77a06872b958040fb09ffba568e394f8df812f00d78daca9c6013d6"
+    },
+    {
+      "bytes": 206166,
+      "path": "one_leak/test/per_solve/seed_20260724__n60__s16.csv.gz",
+      "sha256": "357a0339579b2a1b40b94e47677c9121ebda2f4fa6931dca6af14f76e1b5362c"
+    },
+    {
+      "bytes": 224517,
+      "path": "one_leak/test/per_solve/seed_20260724__n60__s16.npz",
+      "sha256": "b98d42fc33f1a8db69b28603f6ee1b31c405aeef5cae105ccdfe0b8781b33dda"
+    },
+    {
+      "bytes": 207755,
+      "path": "one_leak/test/per_solve/seed_20260724__n60__s8.csv.gz",
+      "sha256": "8404e02603521663e3596dd59f1bc521b29602a9c330aae0a04b03286811a4b1"
+    },
+    {
+      "bytes": 235511,
+      "path": "one_leak/test/per_solve/seed_20260724__n60__s8.npz",
+      "sha256": "7ba7a2b24a57cad038ad08bf8ca2325ca777670de8c50ab6ffa09779ba35135b"
+    },
+    {
+      "bytes": 217089,
+      "path": "one_leak/test/per_solve/seed_20260724__n75__s10.csv.gz",
+      "sha256": "bdf129a63ecd7814e37cff11658a96a62b8425fdb07329aa829fc4cc6f45345c"
+    },
+    {
+      "bytes": 297458,
+      "path": "one_leak/test/per_solve/seed_20260724__n75__s10.npz",
+      "sha256": "0c639e7f2a15503b7f35c8eb5418bf5d2941eaa61867e7b3ce0d07cd4df573a3"
+    },
+    {
+      "bytes": 212236,
+      "path": "one_leak/test/per_solve/seed_20260724__n75__s15.csv.gz",
+      "sha256": "6822ae591f98d99b9a1e0821dda9a21f83c7c58d5b890298b18a539ab484b073"
+    },
+    {
+      "bytes": 269782,
+      "path": "one_leak/test/per_solve/seed_20260724__n75__s15.npz",
+      "sha256": "43c4e1dca87d99e01d4e0b2a8f6c9d266f4aa0fac29ba3e5f4d640ad5297125b"
+    },
+    {
+      "bytes": 212970,
+      "path": "one_leak/test/per_solve/seed_20260724__n75__s20.csv.gz",
+      "sha256": "81225f18f1de7aa5d7cfa2cd667b2159457db79677e21f1077c661a0970348ab"
+    },
+    {
+      "bytes": 301226,
+      "path": "one_leak/test/per_solve/seed_20260724__n75__s20.npz",
+      "sha256": "7c0a72676bc8a2fbfe1dcd03a56cca11e61859b0448064d5aeb9f8f34bc94cdb"
+    },
+    {
+      "bytes": 214245,
+      "path": "one_leak/test/per_solve/seed_20260725__n60__s12.csv.gz",
+      "sha256": "9ccf6b1b63d93a580227a0e2501788e5cbdc108f27d3762a68d40b34e033b06b"
+    },
+    {
+      "bytes": 246517,
+      "path": "one_leak/test/per_solve/seed_20260725__n60__s12.npz",
+      "sha256": "17a166adb781ef9cbbf715090dc6630f8f16d0c8c0314eba85ce159f28f6e632"
+    },
+    {
+      "bytes": 213181,
+      "path": "one_leak/test/per_solve/seed_20260725__n60__s16.csv.gz",
+      "sha256": "1545f39f40ba5db68cd88c13c4fd7a807618e0684c95a36abb4307996a13a47d"
+    },
+    {
+      "bytes": 246225,
+      "path": "one_leak/test/per_solve/seed_20260725__n60__s16.npz",
+      "sha256": "c1d8586f71a8e5d39e27d028d542b70007333ed76f4ee339157b574bd8db178b"
+    },
+    {
+      "bytes": 205729,
+      "path": "one_leak/test/per_solve/seed_20260725__n60__s8.csv.gz",
+      "sha256": "af6db0a1326b2ec639c3edd81a7e9c331ae070dad3e26d8a09dff4ee68be7e24"
+    },
+    {
+      "bytes": 239104,
+      "path": "one_leak/test/per_solve/seed_20260725__n60__s8.npz",
+      "sha256": "fc2ef4627699ddb36f2833209a1f28be7ad68c3c8ca88a270ea62cdb5ab58082"
+    }
+  ],
+  "protocol_id": "numerically_verified_topology_prior_replication_v1",
+  "rows": 15360,
+  "selection_sha256": "91564922913e6c064b5c6556178fd99b8b87f061c864af53ae3c89666a4afce6",
+  "status": "corrected_test_complete",
+  "test_results_sha256": "69c1458404b1bd30f2d7c81e15ed0df59e7dd7187efa2a8e2520e9664d6249ca",
+  "valid_solves": 15360
+}

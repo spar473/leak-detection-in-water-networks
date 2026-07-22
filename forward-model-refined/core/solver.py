@@ -64,21 +64,29 @@ class HydraulicSolver:
             dtype=int,
         )
 
-    def solve(self, demands, leaks=None, initial_heads=None):
+    def solve(self, demands=None, leaks=None, initial_heads=None):
         """
         Solve for heads and flows.
 
         Returns a dict with the same keys the rest of the project expects.
         """
-        base_demands = np.asarray(demands, dtype=float)
+        base_demands = np.asarray(
+            self.network.demands if demands is None else demands,
+            dtype=float,
+        )
         if base_demands.shape != (self.num_nodes,):
             raise ValueError(f"demands must have shape ({self.num_nodes},)")
-        leak_vector = np.zeros(self.num_nodes, dtype=float) if leaks is None else np.asarray(leaks, dtype=float)
+
+        leak_vector = (
+            np.zeros(self.num_nodes, dtype=float)
+            if leaks is None
+            else np.asarray(leaks, dtype=float)
+        )
         if leak_vector.shape != (self.num_nodes,):
             raise ValueError(f"leaks must have shape ({self.num_nodes},)")
         self.network.set_leak_vector(leak_vector)
 
-        d = base_demands + leak_vector
+        d = (base_demands + leak_vector).astype(float, copy=True)
         imbalance = float(np.sum(d))
         if abs(imbalance) > 1e-12:
             d[self.source_index] -= imbalance
@@ -91,6 +99,8 @@ class HydraulicSolver:
                 "iterations": 0,
                 "residual": 0.0,
                 "residuals": [0.0],
+                "balanced_demands": d.copy(),
+                "message": "single-node network",
             }
 
         flow_scale = max(float(np.sum(np.abs(d[self.unknown_indices]))), 1e-12)
@@ -136,6 +146,7 @@ class HydraulicSolver:
             "iterations": int(getattr(result, "nfev", 0)),
             "residual": residual,
             "residuals": [residual],
+            "balanced_demands": d.copy(),
             "message": str(result.message),
         }
 

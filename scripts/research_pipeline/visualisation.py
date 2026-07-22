@@ -75,20 +75,97 @@ def plot_prediction_overlay(
 def plot_model_comparison(summary_df: pd.DataFrame, out_path: Path) -> None:
     """Plot method comparison over localisation and residual metrics."""
     grouped = summary_df.groupby("method", as_index=False).agg(
-        mean_graph_error=("graph_distance_error", "mean"),
+        mean_graph_error=("mean_graph_distance", "mean") if "mean_graph_distance" in summary_df else ("graph_distance_error", "mean"),
+        mean_geo_error=("mean_geographic_error_m", "mean") if "mean_geographic_error_m" in summary_df else ("geographic_distance_error_m", "mean"),
+        within_2_hop=("within_2_hop_accuracy", "mean") if "within_2_hop_accuracy" in summary_df else ("graph_distance_error", lambda s: float(np.mean(np.asarray(s) <= 2))),
+        top_5=("top_5_accuracy", "mean") if "top_5_accuracy" in summary_df else ("graph_distance_error", lambda s: 0.0),
         mean_residual=("residual_norm", "mean"),
-        mean_sparsity=("sparsity", "mean"),
     )
-    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.0))
-    metrics = [("mean_graph_error", "Graph distance"), ("mean_residual", "Residual norm"), ("mean_sparsity", "Sparsity")]
+    fig, axes = plt.subplots(1, 5, figsize=(17.0, 4.0))
+    metrics = [
+        ("mean_graph_error", "Mean graph distance"),
+        ("mean_geo_error", "Mean geographic error (m)"),
+        ("within_2_hop", "Within 2 hops"),
+        ("top_5", "Top-5 exact"),
+        ("mean_residual", "Residual norm"),
+    ]
     for ax, (col, label) in zip(axes, metrics):
         ax.bar(grouped["method"], grouped[col], color=["#7c3aed", "#2563eb", "#dc2626"][: len(grouped)])
         ax.set_ylabel(label)
+        if col in {"within_2_hop", "top_5"}:
+            ax.set_ylim(0, 1)
         ax.grid(axis="y", alpha=0.25)
     fig.suptitle("OLS / Ridge / LASSO Comparison")
     plt.tight_layout()
     plt.savefig(out_path, dpi=230)
     plt.close()
+
+
+def plot_metric_distributions(summary_df: pd.DataFrame, figures_dir: Path) -> None:
+    """Plot graph and geographic localisation error distributions by method."""
+    specs = [
+        ("mean_graph_distance", "graph_distance_distribution_by_model.png", "Graph distance distribution", "Graph distance (hops)"),
+        ("mean_geographic_error_m", "geographic_error_distribution_by_model.png", "Geographic error distribution", "Geographic error (m)"),
+    ]
+    for col, fname, title, ylabel in specs:
+        if col not in summary_df or summary_df.empty:
+            continue
+        methods = list(summary_df["method"].drop_duplicates())
+        data = [np.asarray(summary_df.loc[summary_df["method"] == method, col], dtype=float) for method in methods]
+        plt.figure(figsize=(7.8, 4.8))
+        plt.boxplot(data, tick_labels=methods, showmeans=True)
+        plt.title(title)
+        plt.ylabel(ylabel)
+        plt.grid(axis="y", alpha=0.3)
+        plt.tight_layout()
+        plt.savefig(figures_dir / fname, dpi=230)
+        plt.close()
+
+
+def plot_success_curves(summary_df: pd.DataFrame, figures_dir: Path) -> None:
+    """Plot Top-k, within-hop, and inspection success curves by method."""
+    curve_specs = [
+        (
+            [("top_1_accuracy", 1), ("top_3_accuracy", 3), ("top_5_accuracy", 5)],
+            "topk_success_curve.png",
+            "Top-k Exact-Node Success",
+            "k",
+            "Scenario success",
+        ),
+        (
+            [("within_1_hop_accuracy", 1), ("within_2_hop_accuracy", 2), ("within_3_hop_accuracy", 3)],
+            "within_hop_success_curve.png",
+            "Within-Hop Success",
+            "Hop tolerance",
+            "Success rate",
+        ),
+        (
+            [("inspection_success_at_3_nodes", 3), ("inspection_success_at_5_nodes", 5), ("inspection_success_at_10_nodes", 10)],
+            "inspection_success_curve.png",
+            "Inspection Success Curve",
+            "Nodes inspected",
+            "Success rate",
+        ),
+    ]
+    grouped = summary_df.groupby("method").mean(numeric_only=True)
+    for specs, fname, title, xlabel, ylabel in curve_specs:
+        available = [(col, x) for col, x in specs if col in grouped.columns]
+        if not available:
+            continue
+        plt.figure(figsize=(7.4, 4.8))
+        for method, row in grouped.iterrows():
+            xs = [x for _, x in available]
+            ys = [float(row[col]) for col, _ in available]
+            plt.plot(xs, ys, marker="o", linewidth=1.8, label=str(method))
+        plt.ylim(0, 1)
+        plt.title(title)
+        plt.xlabel(xlabel)
+        plt.ylabel(ylabel)
+        plt.legend()
+        plt.grid(alpha=0.3)
+        plt.tight_layout()
+        plt.savefig(figures_dir / fname, dpi=230)
+        plt.close()
 
 
 def plot_error_heatmap(network: NetworkData, scores: pd.Series, out_path: Path, title: str, map_backed: bool = True) -> None:
