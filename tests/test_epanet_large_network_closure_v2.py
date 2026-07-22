@@ -20,7 +20,18 @@ from scripts.epanet_large_network_closure_v2 import (
     snapshot_v1,
 )
 
+V1_REQUIRED_EVIDENCE = (
+    V1_ROOT / "manifests/output_hashes.json",
+    V1_ROOT / "hydraulics/baseline_status.csv",
+    V1_ROOT / "inverse/case_results.csv",
+)
+requires_v1_evidence = pytest.mark.skipif(
+    not all(path.is_file() for path in V1_REQUIRED_EVIDENCE),
+    reason="requires the retained EPANET v1 evidence bundle, which is not packaged in this checkout",
+)
 
+
+@requires_v1_evidence
 def test_v1_pilot_values_reproduce_from_retained_evidence(tmp_path: Path) -> None:
     initialise_v2(tmp_path, "pytest")
     result = snapshot_v1(tmp_path)
@@ -66,6 +77,7 @@ def test_candidate_label_permutation_is_detected() -> None:
     assert "true_label_order_mismatch" in issues
 
 
+@requires_v1_evidence
 def test_independent_reconstruction_retained_rankings_are_present() -> None:
     retained = pd.read_csv(V1_ROOT / "inverse/case_results.csv")
     rows = retained[(retained.engine == "epanet_matched") & (retained.method == "nnls") & (retained.scope == "all_node")]
