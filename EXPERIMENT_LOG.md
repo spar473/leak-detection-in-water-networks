@@ -2,7 +2,7 @@
 
 **Project period covered:** March 2026 to 20 July 2026
 
-**Last reconstructed from repository evidence:** 20 July 2026
+**Last reconstructed from repository evidence:** 20 July 2026, including all local and remote branch tips available in the repository
 
 **Canonical current network:** `data/current/titahi_bay_gloaming_hill_n45_sensors12/`
 
@@ -10,7 +10,7 @@
 
 ## Purpose of this file
 
-This is the running record of what the project has built, tested, attempted, rejected, and learned. It combines the earlier experiment log with the Git history, current documentation, scripts, and compact result summaries.
+This is the running record of what the project has built, tested, attempted, rejected, and learned. It combines the earlier experiment log with the Git history, current documentation, scripts, compact result summaries, and a read-only audit of the other local and remote branch tips. Branch-only work is labelled explicitly so that it is not mistaken for code or evidence already integrated into the active branch.
 
 This file must be updated after every significant implementation or experiment. Each future entry should state:
 
@@ -43,6 +43,8 @@ On the current 600-case synthetic holdout, adaptive v2 achieved 96.3% complete s
 
 The central scientific finding is that the problem is strongly ill posed. Different leak locations and leak pairs can create almost identical sensor responses. More complicated classification helps only modestly unless the system receives additional information, such as multiple operating periods or a controlled valve/hydrant test.
 
+A separate research lineage on `main`/`kevin-test` investigated inverse diagnostics, fair sensor placement, grouped calibration/test evaluation, external EPANET checks, numerical stability, cross-seed transfer, and graph-Laplacian regularisation. Its most consequential finding is negative: the first Phase 4 graph-prior result was numerically invalidated, and the corrected frozen replication concluded **No Defensible Graph-Prior Benefit** under its tested assumptions. That lineage also confirmed that the local hydraulic solver's large-network failures were numerical rather than shared EPANET failures, while exposing negative-pressure warnings that prevent operational hydraulic claims.
+
 ## Evidence labels used below
 
 - **Held-out:** configuration was frozen before evaluating the stated seeds.
@@ -50,6 +52,7 @@ The central scientific finding is that the problem is strongly ill posed. Differ
 - **Exploratory:** useful for diagnosis or direction, but small, previously inspected, or not preregistered.
 - **Invalidated:** retained for provenance but excluded from current claims.
 - **Synthetic only:** truth and measurements come from project simulators rather than field/SCADA data.
+- **Branch-only:** present on another audited branch, but not merged into the active adaptive-ML branch.
 
 ## Current canonical network and assumptions
 
@@ -72,7 +75,8 @@ Important scope decisions:
 - The Gloaming Hill boundary is modelled as a single source. Tuna Terrace/Pikarere is reserved for a separate pressure-zone or later multi-boundary extension.
 - Public GIS geometry and some asset attributes are real; demands, missing attributes, sensor locations, leak events, and some elevation information are engineering assumptions or synthetic.
 - The source node is excluded from leak sampling.
-- No field pressure, SCADA, confirmed leak, valve-state, or EPANET cross-validation has been completed.
+- No field pressure, SCADA, confirmed leak, or operational valve-state validation has been completed.
+- The active adaptive-ML branch does not integrate an EPANET backend. Branch-only Phase 1 and closure studies on `kevin-test` completed matched EPANET checks under simplified zero-elevation, demand-driven Hazen-Williams assumptions; those results are summarised in Phase 8 and are not utility-model or field validation.
 
 Reference: `docs/TITAHI_BAY_PUBLIC_SOURCE_REVIEW.md` and the metadata inside the canonical `network.json`.
 
@@ -106,7 +110,7 @@ The forward model was progressively refined into a head-based hydraulic solver u
 - JSON/CSV loaders; and
 - plotting and summary metrics.
 
-The forward solver is the physical foundation for every later inverse experiment. The project does not yet claim equivalence with EPANET or field behaviour.
+The forward solver is the physical foundation for every later inverse experiment. The active branch does not itself establish EPANET equivalence, and no branch establishes equivalence with field behaviour. The narrower branch-only EPANET checks are recorded in Phase 8.
 
 ### Initial inverse model and pipeline alignment
 
@@ -568,6 +572,155 @@ Implementation and results were committed as `0cdc31a` on `codex/adaptive-ml-pip
 
 ---
 
+## Phase 8 - Cross-branch validation and graph-prior research lineage (June-20 July 2026)
+
+**Status:** branch-only evidence audited from `kevin-test`; its history contains `main` and `integration/kevin-test-cleaned`. It is not merged into the active `codex/adaptive-ml-pipeline-v2` branch.
+
+### Branch coverage and provenance
+
+The repository branch graph was audited without checking out or merging another branch:
+
+| Ref | Relationship to this log's active branch | Unique contribution audited |
+|---|---|---|
+| `main` at `bcc0ca1` | Separate 24-commit lineage | Inverse diagnostics, sensor-density work, forward/sensitivity validation, constrained solvers, ambiguity metrics, fair sensor placement, robustness, and regional refinement |
+| `integration/kevin-test-cleaned` at `05102e3` | Integration ancestor | Combination of the earlier `main`, `kevin-test`, and cleanup work |
+| `kevin-test` at `51911fe` | Descends from `main`; 38 commits not in the active branch | Grouped evaluation, Phases 0-4, corrected topology-prior replication, repository/evidence consolidation, and EPANET full-family closure/noise stress |
+| `Cleaned` at `ca21d24` | Separate one-commit tip | `.gitignore` policy for regenerable research artifacts; no additional experiment result |
+
+Because `main` is an ancestor of `kevin-test`, the `kevin-test` audit covers its scientific work as well as the later additions. The result paths below describe that branch's tree; many do not exist on the active branch.
+
+### Inverse diagnostics, sensor density, and regional solving
+
+The branch extended the fixed Titahi Bay/Gloaming Hill comparison to `n45_sensors8`, `n45_sensors12`, and `n60_sensors12`, then built a 16-case grid spanning n45, n60, n75, n100, and n150 with several sensor counts.
+
+Key diagnostic results:
+
+- all three fixed inverse systems were underdetermined, with effective rank only about 1.1-1.5;
+- raw OLS obtained nearly zero sensor residual while remaining dense and sometimes spatially wrong;
+- on `n60_sensors12`, raw OLS Top-3 hit rate was 0.32 despite residual `2.86e-15`, while clipped truncated SVD with eight components reached 0.84;
+- distance to the nearest sensor was strongly associated with error, including Spearman 0.95 with mean graph error on `n45_sensors8` and -0.73 with Top-3 success on `n60_sensors12`; and
+- sensitivity-column similarity explained repeated confusion among hydraulically similar nodes.
+
+Regional/effective-network methods grouped nodes by topology, geography, sensor distance, sensitivity signature, or hybrid similarity, then solved coarsely before local refinement. The strongest exploratory result was on `n60_sensors12`: mean graph error fell from 5.06 to 2.26 hops, node Top-3 reached 0.84, and the mean search space fell by 73%. A later controlled 36-row evaluation showed improvement in 22 rows, worsening in 13, and no change in one. The clearest controlled gain was NNLS on `n60_sensors12`, with mean graph-error delta -3.48 hops and interval [-4.70, -2.26]. Decision: regional refinement is promising and configuration-dependent, not universally better.
+
+The fair sensor-placement benchmark retained 1,360 source rows, wrote 800 deployable ranking rows, and formed 160 fair comparison groups. Clean, scenario-noisy, diagnostic, and oracle placements were kept separate so favourable oracle layouts could not be presented as deployable evidence.
+
+### Methodology deep dive and grouped Phase 0 evaluation
+
+The 10 July methodology deep dive evaluated regularisation choice, robustness, shortlist burden, local linearity, regional refinement, and iterative budgets across the sensor-density grid:
+
+- residual-minimum lambda selection disagreed with the retrospective graph-error oracle in 83.3% of 48 comparisons;
+- only 46% of attempted local-linearity comparisons were hydraulically accepted; and
+- historical candidate coverage and parameter choices were correctly reclassified as descriptive/oracle evidence because the same labelled rows had been used for selection and reporting.
+
+The grouped evaluation protocol then split each dataset by original scenario row so alternate views of one scenario could not straddle calibration and test. It retained 2,400 training, 208 calibration, and 192 test samples with zero overlap. On 96 paired test groups, graph-primary selection beat residual-minimum in 30, tied in 34, and lost in 32; its pooled mean graph error was 2.737 versus 2.632 for residual-minimum. This did not make residual fit a localisation metric; it showed that the small single-seed calibration sets did not reliably select the retrospective opportunity.
+
+Shortlist policies remained expensive. For calibration targets 0.80/0.90, mean test coverage ranged roughly 0.767-0.853 and mean candidate burden roughly 50-64 nodes depending on measurement mode. Many groups had no feasible calibration rule. A CPython 3.12 reproduction passed 144 tests but changed 179 of 864 selected-parameter rows relative to the frozen Python 3.11 authority, so it was retained as an environment-sensitivity audit rather than silently substituted.
+
+### Phase 1 external hydraulic and sensitivity validation
+
+Matched EPANET 2.2/WNTR checks passed first on a micro-network and then on the canonical n45 network under a zero-elevation, source-referenced, demand-driven Hazen-Williams contract. On n45:
+
+- transformed-head normalised MAE was 0.146%;
+- flow normalised L1 error was 0.0045%;
+- all 61 active-pipe flow directions agreed; and
+- both engines satisfied continuity and source-supply checks.
+
+Representative near/middle/far leak responses passed. Fresh local and EPANET 12-by-44 sensitivity matrices differed by 0.201% in relative Frobenius norm and had minimum column cosine similarity 0.999999998. The saved legacy sensitivity cache failed a stricter provenance/reproduction gate (`1.36e-7` error versus `1e-8` threshold), so it was preserved and a separate current-solver matrix was used.
+
+In noiseless single-leak inverse tests, all-node NNLS Top-1 was 43.2% with the current local matrix and 68.2% with the EPANET matrix; candidate-constrained NNLS reached 90% and 100%, respectively. Positive Ridge had different trade-offs, including all-node EPANET Top-3 of 81.8%. These results confirmed implementation alignment and persistent ambiguity; they did not validate field pressures, multiple leaks, pressure-dependent leakage, or operational use.
+
+### Phase 2 hydraulic numerical-stability study
+
+The branch ran 77 retry-disabled cases over n45, n60, n75, n90, n100, n125, and n150. Local zero-start convergence was 11/11 through n75, 9/11 at n90 and n100, 7/11 at n125, and 1/11 at n150. All 18 failures were retained; the graphs were connected, source-reachable, and demand-balanced, and failures were classified as local numerical stagnation.
+
+Intervention results:
+
+| Intervention | Converged | Interpretation |
+|---|---:|---|
+| Flow-derived initial heads | 77/77 | Recovered all 18 failures and lost no successes |
+| MINPACK diagonal scaling | 55/77 | Recovered four failures but lost eight previous successes |
+| Zero-start trust-region least squares | 0/77 | Recovered none and took about 865 seconds |
+| EPANET matched solver | 77/77 in the completeness supplement | Converged on every local failure |
+
+Decision: the large-network disagreement was a local initialisation/solver failure, not evidence that the saved networks were disconnected or that EPANET shared the failure. Flow-derived initialisation remained a separately labelled intervention pending transfer and cyclic-graph audits.
+
+### Phase 3 cross-seed generalisation
+
+Five generator seeds and 25 planned networks were frozen before evaluation. Sensitivity generation succeeded for only 12 networks and failed for 13, including every n100 and n150 case. The successful n45-n75 subset contained 40 sensor configurations and 1,000 grouped scenarios: 520 calibration and 480 untouched test.
+
+On that partial scope:
+
+- residual-minimum minus graph-primary mean graph-distance contrast was -0.047 hops with seed-clustered 95% interval [-0.241, 0.167];
+- graph-primary was favoured in only two of five seeds;
+- the deployable test-to-oracle gap was positive in all five seeds and pooled to 0.423 hops [0.230, 0.578];
+- Ridge's graph-primary mean was 0.986 hops; and
+- shortlist targets 0.80/0.90 transferred at rates 0.598/0.743, with test coverage 0.799/0.886 and burdens of 17.9/20.1 nodes.
+
+Decision: this supports limited n45-n75 synthetic transfer only. Failed n100/n150 families stayed in the denominator and were not replaced with convenient seeds.
+
+### Phase 4 graph-Laplacian inverse method - historical result, then invalidated
+
+The first Phase 4 implementation added non-negative graph-Laplacian Ridge and compared it with Ridge, NNLS, and Positive Ridge on the successful Phase 3 subset. It initially reported benefits for the derived all-node one-leak view: -0.269 hops under clean measurements and -0.123 under scenario noise. All primary two-leak intervals crossed zero, candidate-clean performance was 0.115 hops worse, and 183 paired cases matched an oversmoothing pattern. Even before the validity audit, the result was conditional rather than a general win.
+
+This Phase 4 evidence was later **invalidated**. Its bounded TRF backend could report success while returning materially inaccurate non-negative solutions. In a reconstructed 23,040-solve replay, 15,081 solves failed the frozen numerical contract; correction changed 19,248 coefficient vectors, 13,312 Top-1 rankings, 736 of 1,280 selections, and 28 aggregate effect directions. The historical Phase 4 claims must not be used as current evidence.
+
+### Corrected, frozen topology-prior replication
+
+The follow-up workstream froze equations, data, seeds, roles, grids, solver diagnostics, selection order, hashes, and practical thresholds before corrected test access. Production bounded solves used dedicated SciPy NNLS and independent BVLS references. Gate 1 passed all 79,450 validation cases; calibration passed 230,880/230,880 primary two-leak and 461,760/461,760 derived one-leak solves, with 640 selections frozen per view.
+
+The primary test completed 7,680 solves: 7,678 passed and two retained noisy n45/s15 baseline solves failed the frozen KKT limit. The derived test passed 15,360/15,360. Against matched Positive Ridge, graph-prior distance benefits were:
+
+| Space | Measurement | Positive Ridge minus graph method |
+|---|---|---:|
+| All-node | Clean | -2.240 hops |
+| All-node | Scenario-noisy | -0.428 hops |
+| Candidate | Clean | -0.639 hops |
+| Candidate | Scenario-noisy | +0.203 hops |
+
+Only noisy candidate inversion had a positive mean, but +0.203 missed the frozen +0.25-hop practical threshold, was positive in only three of five seeds, and had an interval including zero. Noisy candidate Top-5 improved by 7.24 percentage points, but the joint distance, consistency, burden, and spreading contract failed. Gate 2 passed for methodological completeness; Gate 3 failed. Final outcome:
+
+> **No Defensible Graph-Prior Benefit.** The corrected frozen replication did not establish a reproducible and practically meaningful benefit from graph-Laplacian regularisation under the tested assumptions.
+
+A separate sensitivity-matrix study generated 45 matrices across three network sizes, five perturbation steps, and demand multipliers 0.8/1.0/1.2. It retained four hydraulic generation failures; median independent-response mismatch was 2.51%, maximum was 29.93%, and effect direction changed in three of six size/space groups. This reinforced the negative decision and the need to establish Jacobian convergence.
+
+### EPANET full-family closure and fixed-noise stress
+
+The final `kevin-test` workstream preserved a three-network pilot, then generated matched EPANET matrices for the complete frozen 25-network family: five seeds each at n45, n60, n75, n100, and n150. All 25 baselines and all 2,125 perturbation columns completed, and all 80 sensor slices passed alignment checks. This closed the earlier algebraic matrix-generation gap for large networks.
+
+However, every one of the 2,150 EPANET solve rows carried warning code 6: negative pressure at one or more positive-demand junctions. States were finite and continuity residuals were at most `7.37e-14 m3/s`, so they passed the preregistered algebraic gate, but the warning prevents pressure-feasible or operational hydraulic claims.
+
+Under exact-matrix, noiseless NNLS at the highest sensor count, n150 mean Top-1 was 0.981 across five seeds (range 0.940-1.000; 745 node cases). This is an identifiability ceiling because the same EPANET matrix both generated and inverted each linear observation. With fixed 0.1 mm perturbations, n150 mean Top-1 collapsed to 0.078 under independent sensor noise and 0.060 under combined noise and common drift. The result demonstrates severe noise fragility, not independent nonlinear leak-truth performance. A local warm-start/continuation recovery experiment was designed but not executed.
+
+### Repository and evidence consolidation on the separate lineage
+
+The branch reorganised the research repository while preserving frozen evidence:
+
+- reader-facing documentation was consolidated around `README.md`, `docs/PROJECT_GUIDE.md`, `docs/REPRODUCTION.md`, `docs/RESEARCH_LOG.md`, and `docs/VALIDATION_CONTRACTS.md`;
+- Phase 0-4 protocols, closeouts, and schemas were moved without content changes to `docs/archive/frozen_validation/`, and maintained runners were updated to resolve those exact copies;
+- root Python utilities were moved under `scripts/` or archived when superseded/broken, while stable import names were preserved;
+- duplicate CI/test bootstrap logic was consolidated, but distinct scientific tests and failed-attempt artifacts were retained; and
+- active, previous-generated, and frozen result authorities were separated instead of deleting inconvenient historical evidence.
+
+One attempted Matplotlib cache-path cleanup changed a source file protected by a frozen SHA-256 contract. The test suite rejected it and the edit was reverted, demonstrating that convenience cleanup could not override preregistered evidence. The separate `Cleaned` tip added only ignore rules for regenerable research artifacts; it contributed no new model result. Later result-folder cleanup preserved indexed/frozen evidence and did not change the scientific decisions summarised above.
+
+### Cross-branch decision
+
+The branch-only validation work strengthens several conclusions already reached by the adaptive-ML track:
+
+- low residual does not establish correct localisation;
+- ambiguity is structured by sensor distance and sensitivity similarity;
+- more sensors usually help, but operating diversity and physically valid models matter;
+- regional outputs are more defensible than forced exact-node answers;
+- explicit graph smoothing is not automatically beneficial and may spread coefficient mass; and
+- additional independent information, such as multiple operating snapshots or a controlled hydraulic intervention, remains the highest-value next direction.
+
+It also changes one historical statement: an EPANET comparison has been completed on another branch, but only under simplified and, in the full-family run, negative-pressure conditions. The remaining need is pressure-feasible, calibrated, multi-period, and ultimately field-based validation.
+
+Authoritative branch-only narrative: `kevin-test:docs/RESEARCH_LOG.md`. Frozen result authorities include `kevin-test:results/next_phase/`, `kevin-test:results/workstreams/numerically_verified_topology_prior_replication_v1/`, and `kevin-test:results/workstreams/epanet_large_network_closure_v2/`.
+
+---
+
 ## Attempt and failure register
 
 This section prevents negative results from disappearing when the project moves on.
@@ -587,6 +740,15 @@ This section prevents negative results from disappearing when the project moves 
 | Zone pruning | 94.5% coverage for negligible workload saving | Rejected; preserve full shortlist |
 | Fixed linear model under regime shift | Non-negligible model-form and rate errors remain even with oracle support | Use nonlinear/multi-regime evidence where needed |
 | Robust methods under combined OOD | Best top-1 only 25% | No robustness claim |
+| Residual-minimum vs graph-primary calibration | Mixed across 96 grouped tests; graph-primary won 30, tied 34, lost 32 | Keep residual and localisation selection as separate comparators |
+| Historical large-network local solves | 18/77 zero-start failures, falling to 1/11 convergence at n150 | Classify as numerical stagnation; flow-derived starts recovered 18/18 |
+| Phase 3 full-family cross-seed inverse run | 13/25 sensitivity generations failed, including all n100/n150 cases | Retain failures; restrict inverse claims to successful n45-n75 scope |
+| First Phase 4 graph-prior study | 15,081/23,040 reconstructed solves failed the later numerical contract | Invalidated; do not use its reported benefit |
+| Corrected graph-prior replication | Practical/consistency gate failed despite isolated secondary gains | Final decision: No Defensible Graph-Prior Benefit |
+| Sensitivity finite-difference robustness | Median response mismatch 2.51%, maximum 29.93%; directions changed | Establish Jacobian convergence before broad method claims |
+| Full-family EPANET closure | 25/25 matrices completed, but all 2,150 solves had negative-pressure warning code 6 | Algebraic evidence only; no pressure-feasible/operational claim |
+| EPANET fixed-noise stress | n150 Top-1 fell from a 0.981 noiseless ceiling to 0.078/0.060 under noise/combined drift | Exact-matrix clean performance is fragile and not field evidence |
+| Local warm-start/continuation closure v2 | Protocol designed but not executed | Remains open work, not a result |
 
 ## Current software and research components
 
@@ -615,9 +777,23 @@ This section prevents negative results from disappearing when the project moves 
 - `scripts/run_graph_aware_zone_evaluation.py`.
 - `scripts/run_linear_limitations_benchmark.py`.
 
+### Branch-only validation stack
+
+The following components were audited on `kevin-test` and are not integrated into the active branch:
+
+- grouped evaluation and frozen Phase 0-4 protocols;
+- external hydraulic, leak-response, sensitivity, and inverse checks using EPANET/WNTR;
+- numerical-stability, cross-seed, and graph-structured inverse runners;
+- dedicated NNLS/BVLS numerical-validity and corrected topology-prior replication tools; and
+- full-family EPANET closure, identifiability, and fixed-noise stress workflows.
+
+The branch also reorganises maintained scripts under `scripts/`, consolidates its documentation into `docs/PROJECT_GUIDE.md`, `docs/REPRODUCTION.md`, `docs/RESEARCH_LOG.md`, and `docs/VALIDATION_CONTRACTS.md`, and preserves frozen protocols under `docs/archive/frozen_validation/`.
+
 ### Testing and quality status
 
-As of 19 July 2026, all 46 repository tests passed. The graph-aware and linear-limitations increments pass focused lint/type checks. A repository-wide Ruff run still reports 72 pre-existing issues in older scripts, mostly import ordering, intentional path/bootstrap imports, long lines, and a small number of unused variables. The prototype is reproducible research code, not a packaged production application.
+On the active branch, all 46 repository tests passed as of 19 July 2026. The graph-aware and linear-limitations increments pass focused lint/type checks. A repository-wide Ruff run still reports 72 pre-existing issues in older scripts, mostly import ordering, intentional path/bootstrap imports, long lines, and a small number of unused variables.
+
+The separate `kevin-test` record reports 212 passing tests for the completed corrected topology-prior workstream, with its 14-file workstream surface clean under Ruff and Pyright. Its later repository consolidation reported 187 passing tests, zero findings on the maintained CI lint/type-check surface, and large inherited repository-wide style/type backlogs. These counts describe different branch states and scopes and must not be added together. The project remains reproducible research code, not a packaged production application.
 
 ## Current interpretation and supported claims
 
@@ -630,6 +806,9 @@ As of 19 July 2026, all 46 repository tests passed. The graph-aware and linear-l
 - Learned count/ranking models improve over the BIC-style baseline on the current synthetic protocol.
 - Adaptive v2 preserves approximately 96% complete shortlist coverage while reducing estimated candidate fits by approximately 17% relative to always using top-10.
 - Graph-aware zones make the shortlist more honest and operationally interpretable without claiming exact identifiability.
+- Branch-only matched-engine tests show that the local and EPANET implementations can agree closely under a simplified equation contract.
+- Branch-only numerical evidence shows that zero-head initialisation causes avoidable large-network local-solver failures and that flow-derived initial heads can recover the tested failures.
+- The corrected branch-only replication does not support a practically meaningful graph-Laplacian prior benefit under its frozen synthetic protocol.
 
 ### Not supported yet
 
@@ -638,7 +817,7 @@ As of 19 July 2026, all 46 repository tests passed. The graph-aware and linear-l
 - Reliable noisy two-leak count inference.
 - Measured end-to-end runtime savings from staged fitting.
 - Generalisation to field pressures, live demands, actual valve states, or confirmed leaks.
-- Equivalence with EPANET or a utility-calibrated hydraulic model.
+- Equivalence with a pressure-feasible, utility-calibrated hydraulic model. The branch-only EPANET checks are narrower implementation/algebraic comparisons.
 - Automated valve/hydrant operation or production deployment.
 
 ## Recommended operational framing
@@ -689,7 +868,9 @@ Run the true incremental path end to end and report wall-clock, hydraulic evalua
 
 ### 5. Independent physical validation
 
-- cross-check network/sensitivity responses against EPANET;
+- integrate or reproduce the branch-only EPANET checks in the chosen final code line;
+- correct the negative-pressure/zero-elevation model limitations before treating the full-family closure as physically feasible;
+- cross-check multiple operating snapshots and nonlinear leak responses, not only exact-matrix linear observations;
 - obtain or construct multi-period data;
 - seek field pressure and confirmed leak events; and
 - separate model calibration from final temporal/site validation.
@@ -739,8 +920,16 @@ python scripts/run_linear_limitations_benchmark.py
 | 2026-06-14 | `a506f57` | Consolidated research analysis suite |
 | 2026-06-16 | `8123859` | Within-cluster search and maintenance outputs |
 | 2026-07-08 | `c990343` | Reproducible statistical/nonlinear benchmarks |
+| 2026-07-10 | `bcc0ca1` on `main` | Integrated inverse diagnostics, sensor-density, robustness, constrained-solver, and regional-refinement lineage |
+| 2026-07-11 | `1975b05` on `kevin-test` | Frozen grouped calibration/test evaluation protocol |
+| 2026-07-12 | `bf4ea42` on `kevin-test` | External hydraulic/sensitivity validation and Phase 1 audit |
+| 2026-07-13 | `4dcb9ac` and `c9320bd` on `kevin-test` | Numerical-stability and partial cross-seed validation |
+| 2026-07-13 | `27ce09c` on `kevin-test` | Historical graph-structured Phase 4; later invalidated |
 | 2026-07-18 | `7979b9f` | Adaptive staged ML pipeline v2 |
+| 2026-07-18 | `4208fe6` to `9c5b1f3` on `kevin-test` | Corrected, frozen topology-prior replication and reporting; no defensible benefit |
 | 2026-07-19 | `0cdc31a` | Graph-aware leak inspection zones |
+| 2026-07-20 | `51911fe` on `kevin-test` | EPANET full-family algebraic closure and fixed-noise fragility audit |
+| 2026-07-20 | `ca21d24` on `Cleaned` | Ignore policy for regenerable research artifacts; no scientific result |
 
 ## Related documentation
 
@@ -752,6 +941,10 @@ python scripts/run_linear_limitations_benchmark.py
 - `docs/GRAPH_AWARE_ZONE_RESULTS.md` - zone method and metrics.
 - `docs/TITAHI_BAY_PUBLIC_SOURCE_REVIEW.md` - map/source scope and caveats.
 - `docs/water-leak-localization-research.md` and `docs/deep-research-report.md` - research background.
+- `kevin-test:docs/RESEARCH_LOG.md` - authoritative chronology for the separate validation lineage.
+- `kevin-test:docs/VALIDATION_CONTRACTS.md` - Phase 0-4 and corrected-replication evidence rules.
+- `kevin-test:results/workstreams/numerically_verified_topology_prior_replication_v1/completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md` - final corrected graph-prior decision.
+- `kevin-test:results/workstreams/epanet_large_network_closure_v2/` - full-family EPANET matrix and noise-stress evidence.
 
 ## Running-log rule from this point forward
 
