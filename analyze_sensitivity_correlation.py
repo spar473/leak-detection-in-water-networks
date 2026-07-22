@@ -55,6 +55,32 @@ def summarize_correlation(corr: np.ndarray, top_k: int = 5) -> dict[str, float]:
     }
 
 
+def summarize_matrix_rank(A: np.ndarray) -> tuple[dict[str, float], np.ndarray]:
+    """Return rank/conditioning diagnostics and singular values for A."""
+    singular_values = np.linalg.svd(A, compute_uv=False)
+    positive = singular_values[singular_values > 1e-12]
+    rank = int(np.linalg.matrix_rank(A, tol=1e-12))
+    if positive.size == 0:
+        condition_number = float("inf")
+        effective_rank = 0.0
+    else:
+        condition_number = float(singular_values[0] / positive[-1])
+        weights = positive / positive.sum()
+        effective_rank = float(np.exp(-np.sum(weights * np.log(weights))))
+
+    summary = {
+        "matrix_rows_sensors": int(A.shape[0]),
+        "matrix_cols_candidate_nodes": int(A.shape[1]),
+        "matrix_rank": rank,
+        "nullity_candidate_space": int(A.shape[1] - rank),
+        "condition_number_nonzero_singulars": condition_number,
+        "largest_singular_value": float(singular_values[0]) if singular_values.size else 0.0,
+        "smallest_singular_value": float(singular_values[-1]) if singular_values.size else 0.0,
+        "effective_rank_entropy": effective_rank,
+    }
+    return summary, singular_values
+
+
 def top_correlated_pairs(corr: np.ndarray, top_k: int) -> pd.DataFrame:
     rows = []
     for i in range(corr.shape[0]):
@@ -84,6 +110,20 @@ def plot_heatmap(corr: np.ndarray, output_path: Path, title: str) -> None:
     plt.close(fig)
 
 
+def plot_singular_values(singular_values: np.ndarray, output_path: Path, title: str) -> None:
+    fig, ax = plt.subplots(figsize=(8.0, 4.8))
+    indices = np.arange(1, len(singular_values) + 1)
+    ax.plot(indices, singular_values, marker="o", linewidth=1.8, markersize=4.0)
+    ax.set_yscale("log")
+    ax.set_xlabel("Singular value index")
+    ax.set_ylabel("Singular value")
+    ax.set_title(title)
+    ax.grid(True, alpha=0.28)
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=220)
+    plt.close(fig)
+
+
 def analyze_one(scenario_dir: Path, output_dir: Path, top_k: int, preprocess: str) -> dict:
     a_path = scenario_dir / "sensitivity_A.npy"
     if not a_path.exists():
@@ -94,6 +134,8 @@ def analyze_one(scenario_dir: Path, output_dir: Path, top_k: int, preprocess: st
     output_dir.mkdir(parents=True, exist_ok=True)
 
     summary = summarize_correlation(corr, top_k=top_k)
+    rank_summary, singular_values = summarize_matrix_rank(A)
+    summary.update(rank_summary)
     summary.update(
         {
             "scenario_dir": str(scenario_dir),
@@ -106,12 +148,23 @@ def analyze_one(scenario_dir: Path, output_dir: Path, top_k: int, preprocess: st
 
     pd.DataFrame([summary]).to_csv(output_dir / "sensitivity_correlation_summary.csv", index=False)
     pairs.to_csv(output_dir / "top_correlated_node_pairs.csv", index=False)
+    pd.DataFrame(
+        {
+            "index": np.arange(1, len(singular_values) + 1),
+            "singular_value": singular_values,
+        }
+    ).to_csv(output_dir / "sensitivity_singular_values.csv", index=False)
     np.save(output_dir / "sensitivity_column_correlation.npy", corr)
     pd.DataFrame(corr).to_csv(output_dir / "sensitivity_column_correlation.csv", index=False)
     plot_heatmap(
         corr,
         output_dir / "sensitivity_column_correlation_heatmap.png",
         f"Sensitivity column correlation ({A.shape[0]} sensors, {preprocess})",
+    )
+    plot_singular_values(
+        singular_values,
+        output_dir / "sensitivity_singular_values.png",
+        f"Sensitivity singular values ({A.shape[0]} sensors, {preprocess})",
     )
     (output_dir / "sensitivity_correlation_summary.json").write_text(
         json.dumps(summary, indent=2) + "\n",
@@ -156,6 +209,9 @@ def run(args: argparse.Namespace) -> None:
                 "max_abs_corr_offdiag",
                 "nodes_with_neighbor_corr_ge_0_99",
                 "nodes_with_neighbor_corr_ge_0_999",
+                "matrix_rank",
+                "nullity_candidate_space",
+                "effective_rank_entropy",
             ]
         ].to_string(index=False)
     )

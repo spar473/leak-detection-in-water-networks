@@ -11,7 +11,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
 ROOT = Path(__file__).resolve().parent
 
 
@@ -86,8 +85,30 @@ def run_one_count(args: argparse.Namespace, sensor_count: int) -> list[dict]:
         "--sensor-preprocess",
         args.sensor_preprocess,
     ]
+    if args.candidate_refine_k_values:
+        compare_command.extend(
+            [
+                "--candidate-refine-k-values",
+                args.candidate_refine_k_values,
+                "--candidate-refine-selection-metric",
+                args.candidate_refine_selection_metric,
+                "--candidate-refine-leaks",
+                str(args.candidate_refine_leaks),
+            ]
+        )
+    elif args.candidate_refine_k > 0:
+        compare_command.extend(
+            [
+                "--candidate-refine-k",
+                str(args.candidate_refine_k),
+                "--candidate-refine-leaks",
+                str(args.candidate_refine_leaks),
+            ]
+        )
     if args.skip_elastic_net:
         compare_command.append("--skip-elastic-net")
+    if args.include_ols:
+        compare_command.append("--include-ols")
 
     run_command(compare_command)
 
@@ -115,6 +136,8 @@ def run_one_count(args: argparse.Namespace, sensor_count: int) -> list[dict]:
                 "threshold_selected": fit_info.get("threshold_selected"),
                 "top_1_accuracy": row.get("top_1_accuracy"),
                 "top_3_accuracy": row.get("top_3_accuracy"),
+                "exact_support_accuracy": row.get("exact_support_accuracy"),
+                "partial_support_accuracy": row.get("partial_support_accuracy"),
                 "l2_error": row.get("l2_error"),
                 "nrmse": row.get("nrmse"),
                 "sparsity_true": row.get("sparsity_true"),
@@ -151,6 +174,8 @@ def run_sweep(args: argparse.Namespace) -> None:
                 "model",
                 "top_1_accuracy",
                 "top_3_accuracy",
+                "exact_support_accuracy",
+                "partial_support_accuracy",
                 "nrmse",
                 "lambda_selected",
                 "l1_ratio_selected",
@@ -161,7 +186,7 @@ def run_sweep(args: argparse.Namespace) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Sweep sensor counts for the core nodal inverse model")
-    parser.add_argument("--sensor-counts", type=str, default="5,10,15,20,40")
+    parser.add_argument("--sensor-counts", type=str, default="5,10,15,20,39")
     parser.add_argument("--nodes", type=int, default=40)
     parser.add_argument("--sensor-placement", choices=["random", "even"], default="random")
     parser.add_argument("--leak-count", type=int, default=1)
@@ -180,7 +205,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n-thresholds", type=int, default=80)
     parser.add_argument("--elastic-net-l1-ratios", type=str, default="0.1,0.3,0.5,0.7,0.9")
     parser.add_argument("--sensor-preprocess", choices=["none", "demean"], default="none")
+    parser.add_argument("--candidate-refine-k", type=int, default=0)
+    parser.add_argument("--candidate-refine-k-values", type=str, default="")
+    parser.add_argument(
+        "--candidate-refine-selection-metric",
+        choices=["exact_support", "partial_support", "nrmse"],
+        default="exact_support",
+    )
+    parser.add_argument("--candidate-refine-leaks", type=int, default=1)
     parser.add_argument("--skip-elastic-net", action="store_true")
+    parser.add_argument("--include-ols", action="store_true")
     parser.add_argument("--data-root", type=str, default=str(ROOT / "data" / "sensor_count_sweep"))
     parser.add_argument("--results-root", type=str, default=str(ROOT / "results" / "sensor_count_sweep"))
     return parser.parse_args()

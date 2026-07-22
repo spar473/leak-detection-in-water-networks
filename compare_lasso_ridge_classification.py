@@ -16,7 +16,6 @@ import re
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent
 FORWARD_MODEL_DIR = ROOT / "forward-model-refined"
 INVERSE_MODEL_DIR = ROOT / "inverse-model"
@@ -36,10 +35,11 @@ def load_runtime_dependencies() -> None:
     """Import scientific/model packages only when the experiment is run."""
     global matplotlib, plt, np, pd
     global SensitivityAnalyzer, HydraulicSolver, LeakLocalizationMetrics
-    global LassoSolver, RidgeSolver, ElasticNet, ConvergenceWarning, warnings, load_network_from_json
+    global LassoSolver, RidgeSolver, ElasticNet, ConvergenceWarning, warnings, load_network_from_json, nnls
+
+    import warnings
 
     import matplotlib
-    import warnings
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -48,6 +48,7 @@ def load_runtime_dependencies() -> None:
     from core.sensitivity import SensitivityAnalyzer
     from core.solver import HydraulicSolver
     from metrics import LeakLocalizationMetrics
+    from scipy.optimize import nnls
     from sklearn.exceptions import ConvergenceWarning
     from sklearn.linear_model import ElasticNet
     from solvers import LassoSolver, RidgeSolver
@@ -209,6 +210,29 @@ def topk_accuracy_for_predictions(x_true: np.ndarray, x_pred: np.ndarray, k: int
     return float(np.mean(successes)) if successes else 0.0
 
 
+def lambda_diagnostic_metrics(
+    A: np.ndarray,
+    y: np.ndarray,
+    x_pred: np.ndarray,
+    true_threshold: float,
+) -> dict[str, float]:
+    """Summarise residual and solution norms for lambda/L-curve diagnostics."""
+    if x_pred.ndim == 1:
+        x_pred = x_pred.reshape(1, -1)
+        y = y.reshape(1, -1)
+
+    residual = x_pred @ A.T - y
+    residual_norms = np.linalg.norm(residual, axis=1)
+    y_norms = np.linalg.norm(y, axis=1)
+    return {
+        "residual_norm_mean": float(np.mean(residual_norms)),
+        "relative_residual_norm_mean": float(np.mean(residual_norms / np.maximum(y_norms, 1e-20))),
+        "solution_l1_norm_mean": float(np.mean(np.sum(np.abs(x_pred), axis=1))),
+        "solution_l2_norm_mean": float(np.mean(np.linalg.norm(x_pred, axis=1))),
+        "nonzero_nodes_mean": float(np.mean(np.sum(np.abs(x_pred) > true_threshold, axis=1))),
+    }
+
+
 def score_rows_for_lambda(
     model_name: str,
     lambda_: float,
@@ -216,6 +240,8 @@ def score_rows_for_lambda(
     x_pred: np.ndarray,
     args: argparse.Namespace,
     l1_ratio: float | None = None,
+    A: np.ndarray | None = None,
+    y: np.ndarray | None = None,
 ) -> list[dict[str, float | str]]:
     thresholds = build_thresholds(x_pred, args.n_thresholds)
     rows = classification_rows(
@@ -232,6 +258,8 @@ def score_rows_for_lambda(
         row["l1_ratio"] = float(l1_ratio) if l1_ratio is not None else np.nan
         row["top_1_accuracy"] = topk_accuracy_for_predictions(x_true, x_pred, 1, args.true_threshold)
         row["top_3_accuracy"] = topk_accuracy_for_predictions(x_true, x_pred, 3, args.true_threshold)
+        if A is not None and y is not None:
+            row.update(lambda_diagnostic_metrics(A, y, x_pred, args.true_threshold))
     return rows
 
 
@@ -279,6 +307,15 @@ def parse_l1_ratios(text: str) -> list[float]:
     return ratios
 
 
+def parse_int_list(text: str) -> list[int]:
+    values = [int(item.strip()) for item in text.split(",") if item.strip()]
+    if not values:
+        raise ValueError("Expected at least one comma-separated integer")
+    if any(value <= 0 for value in values):
+        raise ValueError("Integer list values must be positive")
+    return sorted(set(values))
+
+
 def solve_elastic_net(A: np.ndarray, y: np.ndarray, alpha: float, l1_ratio: float, non_negative: bool) -> np.ndarray:
     """Solve Elastic Net independently for each scenario."""
     single_scenario = y.ndim == 1
@@ -303,26 +340,169 @@ def solve_elastic_net(A: np.ndarray, y: np.ndarray, alpha: float, l1_ratio: floa
     return x_solutions[0] if single_scenario else x_solutions
 
 
-def solve_small_nonnegative_least_squares(A_subset: np.ndarray, y: np.ndarray) -> np.ndarray:
-    """Solve a tiny non-negative least-squares problem by active-set enumeration."""
-    n_columns = A_subset.shape[1]
-    best_rates = np.zeros(n_columns, dtype=float)
-    best_residual = float(np.linalg.norm(y))
+def solve_ordinary_least_squares(A: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Solve the unregularised least-squares baseline for each scenario."""
+    single_scenario = y.ndim == 1
+    if single_scenario:
+        y = y.reshape(1, -1)
 
-    for active_size in range(1, n_columns + 1):
-        for active in itertools.combinations(range(n_columns), active_size):
-            active = tuple(active)
-            active_rates, *_ = np.linalg.lstsq(A_subset[:, active], y, rcond=None)
-            if np.any(active_rates < -1e-12):
+    x_solutions = np.zeros((y.shape[0], A.shape[1]), dtype=float)
+    for scenario_idx, y_scenario in enumerate(y):
+        x_hat, *_ = np.linalg.lstsq(A, y_scenario, rcond=None)
+        x_solutions[scenario_idx] = x_hat
+
+    return x_solutions[0] if single_scenario else x_solutions
+
+
+def solve_fixed_support_least_squares(
+    A_subset: np.ndarray,
+    y: np.ndarray,
+    non_negative: bool,
+) -> np.ndarray:
+    """Fit leak rates for one fixed candidate support."""
+    if non_negative:
+        rates, _ = nnls(A_subset, y)
+        return rates
+    rates, *_ = np.linalg.lstsq(A_subset, y, rcond=None)
+    return rates
+
+
+def support_metrics_for_predictions(
+    x_true: np.ndarray,
+    x_pred: np.ndarray,
+    true_threshold: float,
+) -> dict[str, float]:
+    """Return exact and partial support recovery metrics."""
+    if x_true.ndim == 1:
+        x_true = x_true.reshape(1, -1)
+        x_pred = x_pred.reshape(1, -1)
+
+    exact_hits = []
+    partial_hits = []
+    for true_row, pred_row in zip(x_true, x_pred):
+        true_nodes = set(np.where(true_row > true_threshold)[0])
+        if not true_nodes:
+            continue
+        predicted_nodes = set(np.argsort(-np.abs(pred_row))[: len(true_nodes)])
+        exact_hits.append(predicted_nodes == true_nodes)
+        partial_hits.append(bool(predicted_nodes & true_nodes))
+
+    return {
+        "exact_support_accuracy": float(np.mean(exact_hits)) if exact_hits else 0.0,
+        "partial_support_accuracy": float(np.mean(partial_hits)) if partial_hits else 0.0,
+    }
+
+
+def refine_prediction_matrix(
+    A: np.ndarray,
+    y: np.ndarray,
+    x_pred: np.ndarray,
+    candidate_k: int,
+    non_negative: bool,
+    refine_leaks: int,
+    source_model: str,
+    refined_name: str,
+) -> tuple[np.ndarray, list[dict[str, float | int | str]]]:
+    """Refine one model's predictions using top-k candidate residual fits."""
+    if refine_leaks <= 0:
+        raise ValueError("--candidate-refine-leaks must be positive")
+
+    refined = np.zeros_like(x_pred)
+    candidate_rows = []
+
+    for sample_idx, (prediction_row, y_row) in enumerate(zip(x_pred, y)):
+        candidate_nodes = np.argsort(-np.abs(prediction_row))[:candidate_k]
+        combo_size = min(refine_leaks, len(candidate_nodes))
+        candidate_sets = itertools.combinations([int(node) for node in candidate_nodes], combo_size)
+        best_nodes: tuple[int, ...] = (int(candidate_nodes[0]),)
+        best_rates = np.array([0.0], dtype=float)
+        best_residual = float("inf")
+
+        for rank, nodes in enumerate(candidate_sets, start=1):
+            A_subset = A[:, nodes]
+            rates = solve_fixed_support_least_squares(A_subset, y_row, non_negative=non_negative)
+            if rates is None:
                 continue
-            rates = np.zeros(n_columns, dtype=float)
-            rates[list(active)] = np.maximum(active_rates, 0.0)
-            residual = float(np.linalg.norm(y - A_subset @ rates))
+            residual = float(np.linalg.norm(y_row - A_subset @ rates))
+            candidate_rows.append(
+                {
+                    "sample": sample_idx,
+                    "source_model": source_model,
+                    "refined_model": refined_name,
+                    "candidate_set_rank": rank,
+                    "candidate_nodes": ",".join(str(node) for node in nodes),
+                    "source_scores": ",".join(f"{abs(prediction_row[node]):.12g}" for node in nodes),
+                    "candidate_leak_rates": ",".join(f"{rate:.12g}" for rate in rates),
+                    "residual_norm": residual,
+                }
+            )
             if residual < best_residual:
+                best_nodes = nodes
                 best_rates = rates
                 best_residual = residual
 
-    return best_rates
+        for node, rate in zip(best_nodes, best_rates):
+            refined[sample_idx, node] = rate
+
+    return refined, candidate_rows
+
+
+def select_candidate_refinement_k(
+    A: np.ndarray,
+    x_validation: np.ndarray,
+    y_validation: np.ndarray,
+    validation_predictions: dict[str, np.ndarray],
+    args: argparse.Namespace,
+) -> tuple[dict[str, int], pd.DataFrame]:
+    """Choose candidate-refinement k values using validation predictions only."""
+    k_values = parse_int_list(args.candidate_refine_k_values)
+    rows = []
+    selected: dict[str, int] = {}
+
+    for model_name, x_pred in validation_predictions.items():
+        for candidate_k in k_values:
+            refined_name = f"{model_name}_refined_k{candidate_k}_m{args.candidate_refine_leaks}"
+            refined, _ = refine_prediction_matrix(
+                A,
+                y_validation,
+                x_pred,
+                candidate_k,
+                non_negative=not args.allow_negative,
+                refine_leaks=args.candidate_refine_leaks,
+                source_model=model_name,
+                refined_name=refined_name,
+            )
+            support = support_metrics_for_predictions(x_validation, refined, args.true_threshold)
+            nrmse = LeakLocalizationMetrics.normalized_rmse(y_validation, refined @ A.T)
+            rows.append(
+                {
+                    "source_model": model_name,
+                    "candidate_refine_k": candidate_k,
+                    "candidate_refine_leaks": args.candidate_refine_leaks,
+                    "exact_support_accuracy": support["exact_support_accuracy"],
+                    "partial_support_accuracy": support["partial_support_accuracy"],
+                    "nrmse": float(nrmse),
+                }
+            )
+
+    scores = pd.DataFrame(rows)
+    if args.candidate_refine_selection_metric == "nrmse":
+        ordered = scores.sort_values(["source_model", "nrmse", "candidate_refine_k"])
+    elif args.candidate_refine_selection_metric == "partial_support":
+        ordered = scores.sort_values(
+            ["source_model", "partial_support_accuracy", "exact_support_accuracy", "nrmse", "candidate_refine_k"],
+            ascending=[True, False, False, True, True],
+        )
+    else:
+        ordered = scores.sort_values(
+            ["source_model", "exact_support_accuracy", "partial_support_accuracy", "nrmse", "candidate_refine_k"],
+            ascending=[True, False, False, True, True],
+        )
+
+    for row in ordered.groupby("source_model").head(1).itertuples(index=False):
+        selected[str(row.source_model)] = int(row.candidate_refine_k)
+
+    return selected, scores
 
 
 def refine_predictions_with_candidate_residuals(
@@ -334,68 +514,39 @@ def refine_predictions_with_candidate_residuals(
     non_negative: bool,
     output_dir: Path,
     refine_leaks: int,
+    candidate_k_by_model: dict[str, int] | None = None,
 ) -> tuple[dict[str, np.ndarray], dict[str, dict]]:
     """Use model top-k nodes as candidates, then pick the best residual fit."""
-    if candidate_k <= 0:
+    if candidate_k <= 0 and not candidate_k_by_model:
         return predictions, fit_info
-    if refine_leaks <= 0:
-        raise ValueError("--candidate-refine-leaks must be positive")
 
     refined_predictions = dict(predictions)
     refined_fit_info = {model: dict(info) for model, info in fit_info.items()}
     candidate_rows = []
-    column_denoms = np.sum(A * A, axis=0)
-
     for model_name, x_pred in predictions.items():
-        refined_name = f"{model_name}_refined_k{candidate_k}_m{refine_leaks}"
-        refined = np.zeros_like(x_pred)
-
-        for sample_idx, (prediction_row, y_row) in enumerate(zip(x_pred, y)):
-            candidate_nodes = np.argsort(-np.abs(prediction_row))[:candidate_k]
-            combo_size = min(refine_leaks, len(candidate_nodes))
-            candidate_sets = itertools.combinations([int(node) for node in candidate_nodes], combo_size)
-            best_nodes: tuple[int, ...] = (int(candidate_nodes[0]),)
-            best_rates = np.array([0.0], dtype=float)
-            best_residual = float("inf")
-
-            for rank, nodes in enumerate(candidate_sets, start=1):
-                A_subset = A[:, nodes]
-                if combo_size == 1:
-                    denom = float(column_denoms[nodes[0]])
-                    rates = np.array([0.0 if denom <= 1e-20 else float((A[:, nodes[0]] @ y_row) / denom)])
-                    if non_negative:
-                        rates = np.maximum(rates, 0.0)
-                elif non_negative:
-                    rates = solve_small_nonnegative_least_squares(A_subset, y_row)
-                else:
-                    rates, *_ = np.linalg.lstsq(A_subset, y_row, rcond=None)
-                residual = float(np.linalg.norm(y_row - A_subset @ rates))
-                candidate_rows.append(
-                    {
-                        "sample": sample_idx,
-                        "source_model": model_name,
-                        "refined_model": refined_name,
-                        "candidate_set_rank": rank,
-                        "candidate_nodes": ",".join(str(node) for node in nodes),
-                        "source_scores": ",".join(f"{abs(prediction_row[node]):.12g}" for node in nodes),
-                        "candidate_leak_rates": ",".join(f"{rate:.12g}" for rate in rates),
-                        "residual_norm": residual,
-                    }
-                )
-                if residual < best_residual:
-                    best_nodes = nodes
-                    best_rates = rates
-                    best_residual = residual
-
-            for node, rate in zip(best_nodes, best_rates):
-                refined[sample_idx, node] = rate
+        model_k = candidate_k_by_model.get(model_name, candidate_k) if candidate_k_by_model else candidate_k
+        if model_k <= 0:
+            continue
+        refined_name = f"{model_name}_refined_k{model_k}_m{refine_leaks}"
+        refined, rows = refine_prediction_matrix(
+            A,
+            y,
+            x_pred,
+            model_k,
+            non_negative=non_negative,
+            refine_leaks=refine_leaks,
+            source_model=model_name,
+            refined_name=refined_name,
+        )
+        candidate_rows.extend(rows)
 
         refined_predictions[refined_name] = refined
         refined_fit_info[refined_name] = {
             **refined_fit_info[model_name],
             "source_model": model_name,
-            "candidate_refine_k": candidate_k,
+            "candidate_refine_k": model_k,
             "candidate_refine_leaks": refine_leaks,
+            "candidate_refine_k_selected_on": "validation" if candidate_k_by_model else "manual",
             "selection_metric": f"{fit_info[model_name]['selection_metric']} + candidate residual refinement",
         }
 
@@ -409,7 +560,7 @@ def predict_with_selected_lambdas(
     y_validation: np.ndarray,
     y_test: np.ndarray,
     args: argparse.Namespace,
-) -> tuple[dict[str, np.ndarray], dict[str, dict], pd.DataFrame]:
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict[str, dict], pd.DataFrame]:
     non_negative = not args.allow_negative
     lambda_grids = {
         "lasso": np.logspace(np.log10(args.lasso_lambda_min), np.log10(args.lasso_lambda_max), args.n_lambdas),
@@ -448,7 +599,17 @@ def predict_with_selected_lambdas(
         for lambda_ in lambda_grids[model_name]:
             x_pred = solver.solve_with_lambda(A, y_validation, float(lambda_))
             validation_predictions[(model_name, float(lambda_))] = x_pred
-            validation_rows.extend(score_rows_for_lambda(model_name, float(lambda_), x_validation, x_pred, args))
+            validation_rows.extend(
+                score_rows_for_lambda(
+                    model_name,
+                    float(lambda_),
+                    x_validation,
+                    x_pred,
+                    args,
+                    A=A,
+                    y=y_validation,
+                )
+            )
 
     if not args.skip_elastic_net:
         for lambda_ in lambda_grids["elastic_net"]:
@@ -469,8 +630,24 @@ def predict_with_selected_lambdas(
                         x_pred,
                         args,
                         l1_ratio=float(l1_ratio),
+                        A=A,
+                        y=y_validation,
                     )
                 )
+
+    if args.include_ols:
+        x_pred = solve_ordinary_least_squares(A, y_validation)
+        validation_rows.extend(
+            score_rows_for_lambda(
+                "ols",
+                0.0,
+                x_validation,
+                x_pred,
+                args,
+                A=A,
+                y=y_validation,
+            )
+        )
 
     validation_scores = pd.DataFrame(validation_rows)
     best_by_model = choose_best_lambda(validation_scores, args.lambda_selection_metric)
@@ -480,6 +657,10 @@ def predict_with_selected_lambdas(
     predictions = {
         "lasso": lasso.solve_with_lambda(A, y_test, selected_lasso_lambda),
         "ridge": ridge.solve_with_lambda(A, y_test, selected_ridge_lambda),
+    }
+    validation_selected_predictions = {
+        "lasso": lasso.solve_with_lambda(A, y_validation, selected_lasso_lambda),
+        "ridge": ridge.solve_with_lambda(A, y_validation, selected_ridge_lambda),
     }
     fit_info = {
         "lasso": {
@@ -509,12 +690,35 @@ def predict_with_selected_lambdas(
             "validation_top_3_accuracy": float(best_by_model.loc["ridge", "top_3_accuracy"]),
         },
     }
+    if args.include_ols:
+        predictions["ols"] = solve_ordinary_least_squares(A, y_test)
+        validation_selected_predictions["ols"] = solve_ordinary_least_squares(A, y_validation)
+        fit_info["ols"] = {
+            "lambda_selected": 0.0,
+            "threshold_selected": float(best_by_model.loc["ols", "threshold"]),
+            "selection_metric": f"{args.lambda_selection_metric} (unregularised baseline)",
+            "lambda_range": (0.0, 0.0),
+            "n_lambdas": 1,
+            "validation_f1": float(best_by_model.loc["ols", "f1"]),
+            "validation_recall": float(best_by_model.loc["ols", "recall"]),
+            "validation_precision": float(best_by_model.loc["ols", "precision"]),
+            "validation_expected_cost": float(best_by_model.loc["ols", "expected_cost"]),
+            "validation_top_1_accuracy": float(best_by_model.loc["ols", "top_1_accuracy"]),
+            "validation_top_3_accuracy": float(best_by_model.loc["ols", "top_3_accuracy"]),
+        }
     if not args.skip_elastic_net:
         selected_en_lambda = float(best_by_model.loc["elastic_net", "lambda"])
         selected_en_l1_ratio = float(best_by_model.loc["elastic_net", "l1_ratio"])
         predictions["elastic_net"] = solve_elastic_net(
             A,
             y_test,
+            alpha=selected_en_lambda,
+            l1_ratio=selected_en_l1_ratio,
+            non_negative=non_negative,
+        )
+        validation_selected_predictions["elastic_net"] = solve_elastic_net(
+            A,
+            y_validation,
             alpha=selected_en_lambda,
             l1_ratio=selected_en_l1_ratio,
             non_negative=non_negative,
@@ -534,7 +738,7 @@ def predict_with_selected_lambdas(
             "validation_top_1_accuracy": float(best_by_model.loc["elastic_net", "top_1_accuracy"]),
             "validation_top_3_accuracy": float(best_by_model.loc["elastic_net", "top_3_accuracy"]),
         }
-    return predictions, fit_info, validation_scores
+    return predictions, validation_selected_predictions, fit_info, validation_scores
 
 
 def reconstruction_summary(
@@ -645,7 +849,6 @@ def plot_threshold_tradeoff(results: pd.DataFrame, output_dir: Path) -> None:
 
 def plot_best_confusion(results: pd.DataFrame, output_dir: Path) -> None:
     best = results.sort_values(["model", "expected_cost", "false_negative_rate"]).groupby("model").head(1)
-    labels = ["TN", "FP", "FN", "TP"]
     fig, axes = plt.subplots(1, len(best), figsize=(5.2 * len(best), 4.2))
     if len(best) == 1:
         axes = [axes]
@@ -684,17 +887,21 @@ def plot_reconstruction(
     fig, ax = plt.subplots(figsize=(10.5, 4.8))
     ax.plot(nodes, x_true[idx], "-o", linewidth=2.2, markersize=4, color="#111827", label="True leak")
     colors = {
+        "ols": "#4b5563",
         "lasso": "#2563eb",
         "ridge": "#dc2626",
         "elastic_net": "#7c3aed",
+        "ols_refined": "#64748b",
         "lasso_refined": "#0891b2",
         "ridge_refined": "#f97316",
         "elastic_net_refined": "#9333ea",
     }
     markers = {
+        "ols": "o",
         "lasso": "s",
         "ridge": "^",
         "elastic_net": "P",
+        "ols_refined": "v",
         "lasso_refined": "D",
         "ridge_refined": "X",
         "elastic_net_refined": "P",
@@ -709,6 +916,8 @@ def plot_reconstruction(
             style_key = "ridge_refined"
         elif model_name.startswith("elastic_net_refined"):
             style_key = "elastic_net_refined"
+        elif model_name.startswith("ols_refined"):
+            style_key = "ols_refined"
         lambda_ = float(selected_info[model_name]["lambda_selected"])
         if model_name == "elastic_net":
             label = f"ELASTIC NET alpha={lambda_:.1e}, l1={float(selected_info[model_name]['l1_ratio_selected']):.2f}"
@@ -877,13 +1086,32 @@ def run(args: argparse.Namespace) -> None:
     x_validation = x_train[-validation_count:]
     y_validation = y_train[-validation_count:]
 
-    predictions, fit_info, validation_scores = predict_with_selected_lambdas(
+    predictions, validation_selected_predictions, fit_info, validation_scores = predict_with_selected_lambdas(
         A,
         x_validation,
         y_validation,
         y_test,
         args,
     )
+    selected_refine_k_by_model = None
+    selected_refine_validation: dict[str, dict] = {}
+    candidate_refinement_selection = pd.DataFrame()
+    if args.candidate_refine_k_values:
+        selected_refine_k_by_model, candidate_refinement_selection = select_candidate_refinement_k(
+            A,
+            x_validation,
+            y_validation,
+            validation_selected_predictions,
+            args,
+        )
+        for model_name, selected_k in selected_refine_k_by_model.items():
+            rows = candidate_refinement_selection[
+                (candidate_refinement_selection["source_model"] == model_name)
+                & (candidate_refinement_selection["candidate_refine_k"] == selected_k)
+            ]
+            if not rows.empty:
+                selected_refine_validation[model_name] = rows.iloc[0].to_dict()
+
     predictions, fit_info = refine_predictions_with_candidate_residuals(
         A,
         y_test,
@@ -893,7 +1121,16 @@ def run(args: argparse.Namespace) -> None:
         non_negative=not args.allow_negative,
         output_dir=output_dir,
         refine_leaks=args.candidate_refine_leaks,
+        candidate_k_by_model=selected_refine_k_by_model,
     )
+    for model_name, info in fit_info.items():
+        source_model = info.get("source_model")
+        if source_model in selected_refine_validation:
+            selected_row = selected_refine_validation[source_model]
+            info["candidate_refine_selection_metric"] = args.candidate_refine_selection_metric
+            info["validation_refined_exact_support_accuracy"] = float(selected_row["exact_support_accuracy"])
+            info["validation_refined_partial_support_accuracy"] = float(selected_row["partial_support_accuracy"])
+            info["validation_refined_nrmse"] = float(selected_row["nrmse"])
 
     threshold_rows = []
     for model_name, x_pred in predictions.items():
@@ -914,6 +1151,8 @@ def run(args: argparse.Namespace) -> None:
     reconstruction = reconstruction_summary(x_true, predictions, A, y_test_clean, fit_info, args.true_threshold)
 
     validation_scores.to_csv(output_dir / "lambda_selection.csv", index=False)
+    if not candidate_refinement_selection.empty:
+        candidate_refinement_selection.to_csv(output_dir / "candidate_refinement_selection.csv", index=False)
     results.to_csv(output_dir / "classification_thresholds.csv", index=False)
     reconstruction.to_csv(output_dir / "reconstruction_summary.csv", index=False)
     write_predictions(output_dir, x_true, predictions)
@@ -946,7 +1185,13 @@ def run(args: argparse.Namespace) -> None:
         "false_negative_cost": args.false_negative_cost,
         "lambda_selection_metric": args.lambda_selection_metric,
         "sensor_preprocess": args.sensor_preprocess,
+        "include_ols": args.include_ols,
         "candidate_refine_k": args.candidate_refine_k,
+        "candidate_refine_k_values": parse_int_list(args.candidate_refine_k_values) if args.candidate_refine_k_values else None,
+        "candidate_refine_selection_metric": (
+            args.candidate_refine_selection_metric if args.candidate_refine_k_values else None
+        ),
+        "candidate_refine_k_selected_by_model": selected_refine_k_by_model,
         "candidate_refine_leaks": args.candidate_refine_leaks,
         "plot_models": sorted(plot_models) if plot_models is not None else None,
         "validation_fraction": args.validation_fraction,
@@ -963,6 +1208,11 @@ def run(args: argparse.Namespace) -> None:
                 "source_model": info.get("source_model"),
                 "candidate_refine_k": info.get("candidate_refine_k"),
                 "candidate_refine_leaks": info.get("candidate_refine_leaks"),
+                "candidate_refine_k_selected_on": info.get("candidate_refine_k_selected_on"),
+                "candidate_refine_selection_metric": info.get("candidate_refine_selection_metric"),
+                "validation_refined_exact_support_accuracy": info.get("validation_refined_exact_support_accuracy"),
+                "validation_refined_partial_support_accuracy": info.get("validation_refined_partial_support_accuracy"),
+                "validation_refined_nrmse": info.get("validation_refined_nrmse"),
                 "n_lambdas": int(info["n_lambdas"]),
                 "validation_f1": float(info["validation_f1"]),
                 "validation_recall": float(info["validation_recall"]),
@@ -1025,6 +1275,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--elastic-net-lambda-min", type=float, default=1e-10)
     parser.add_argument("--elastic-net-lambda-max", type=float, default=1e0)
     parser.add_argument(
+        "--include-ols",
+        action="store_true",
+        help="Include the unregularised ordinary least-squares baseline in outputs.",
+    )
+    parser.add_argument(
         "--elastic-net-l1-ratios",
         type=str,
         default="0.1,0.3,0.5,0.7,0.9",
@@ -1066,6 +1321,18 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=0,
         help="If >0, refine each model by testing combinations from its top-k candidate nodes.",
+    )
+    parser.add_argument(
+        "--candidate-refine-k-values",
+        type=str,
+        default="",
+        help="Comma-separated k values to select using validation data before test evaluation.",
+    )
+    parser.add_argument(
+        "--candidate-refine-selection-metric",
+        choices=["exact_support", "partial_support", "nrmse"],
+        default="exact_support",
+        help="Validation metric used to choose k when --candidate-refine-k-values is provided.",
     )
     parser.add_argument(
         "--candidate-refine-leaks",

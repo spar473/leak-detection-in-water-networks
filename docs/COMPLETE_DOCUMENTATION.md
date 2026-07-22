@@ -183,7 +183,15 @@ A[i, j] ~= (h_i(leak_j + delta) - h_i(baseline)) / delta
 
 ### 3.6 Inverse Regularization
 
-The inverse problem is ill-conditioned when there are fewer sensors than possible leak locations or when sensitivity columns are correlated. The project uses two regularized solvers.
+The inverse problem is ill-conditioned when there are fewer sensors than possible leak locations or when sensitivity columns are correlated. The current core workflow uses ordinary least squares as the unregularised baseline, then compares regularised LASSO and Ridge solvers.
+
+OLS baseline:
+
+```text
+min_x ||A x - y||_2^2
+```
+
+OLS is useful because it shows what the inverse problem does without a penalty term. In sparse-sensor cases it is often unstable or non-unique, which motivates regularisation.
 
 LASSO:
 
@@ -207,11 +215,11 @@ x = (A.T A + lambda I)^(-1) A.T y
 
 Regularization parameter selection:
 
-- The solvers generate a log-spaced lambda grid.
-- Default range is typically `(1e-4, 1e-1)`.
-- `n_lambdas` defaults to `25` in solvers.
-- Cross-validation is scenario-level over full measurement vectors.
-- The best lambda is stored as `lambda_`.
+- The experiment script generates log-spaced lambda grids for LASSO, Ridge, and optional Elastic Net.
+- A fraction of `train.csv` is held out as validation scenarios.
+- Each lambda is scored using leak-localisation metrics such as F1, top-1, top-3, expected cost, recall, or precision.
+- The final test set is evaluated only after lambda has been selected on validation data.
+- `lambda_selection.csv` records localisation metrics plus residual norm, solution L1/L2 norm, and non-zero node count for lambda sweep and L-curve diagnostics.
 
 ### 3.7 Recent Workflow Updates
 
@@ -1056,7 +1064,42 @@ Why it works:
 - The pseudoinverse avoids failure on singular or near-singular systems.
 - Ridge does not impose sparsity; it is a useful baseline and often reconstructs measurements smoothly.
 
-### 7.8 End-to-End Batch Leak Detection
+### 7.8 Candidate Refinement Workflow
+
+The candidate-refinement workflow treats LASSO/Ridge as candidate generators
+rather than final leak-location deciders.
+
+Pseudocode:
+
+```text
+Input: A, validation measurements, test measurements, selected LASSO/Ridge predictions
+
+Step 1: Select lambda using validation data.
+Step 2: For each candidate_refine_k in the validation grid:
+        a. Rank nodes by |x_pred|.
+        b. Keep the top k candidate nodes.
+        c. Test candidate singletons or pairs using:
+             y ~= A[:, candidate_nodes] @ q
+        d. Solve q by least squares on that fixed support.
+        e. Reject supports that require negative leak rates when non-negativity is enabled.
+        f. Select the candidate set with the lowest residual.
+        g. Score support recovery on validation data.
+Step 3: Choose k using validation only.
+Step 4: Apply the selected k once to the held-out test set.
+```
+
+Important:
+
+- This is a linear sensitivity residual refinement, not a fresh nonlinear
+  hydraulic forward solve.
+- `--candidate-refine-k-values` should be preferred over manually picking
+  `--candidate-refine-k`, because it avoids choosing k from test performance.
+- For multi-leak cases, report exact support accuracy and partial support
+  accuracy rather than only top-k rankings.
+- OLS can be included with `--include-ols`; it is a baseline, not the preferred
+  sparse final model.
+
+### 7.9 End-to-End Batch Leak Detection
 
 Pseudocode:
 
@@ -1307,7 +1350,67 @@ Healthy runs should show:
 pip install -r requirements.txt
 ```
 
-### 11.2 Generate a Network
+### 11.2 Run the Core Defensible Workflow
+
+For the current project direction, this is the recommended starting command:
+
+```bash
+python run_defensible_inverse_workflow.py --nodes 40 --sensor-count 10 --leak-count 1 --noise-scale 0.001
+```
+
+It runs the core nodal-leak workflow:
+
+- random sparse junction sensors,
+- OLS baseline,
+- validation-selected LASSO and Ridge,
+- candidate refinement using validation-selected `k`,
+- lambda sweep and L-curve plots,
+- sensitivity correlation, rank, and singular-value diagnostics.
+
+Main outputs:
+
+```text
+results/defensible_inverse_workflow/reconstruction_summary.csv
+results/defensible_inverse_workflow/lambda_selection.csv
+results/defensible_inverse_workflow/leak_reconstruction.png
+results/defensible_inverse_workflow/l_curve_l2_solution_norm.png
+results/defensible_inverse_workflow/sensitivity_diagnostics/sensitivity_correlation_summary.csv
+results/defensible_inverse_workflow/sensitivity_diagnostics/sensitivity_singular_values.png
+```
+
+### 11.3 Run Multi-Network Rank Sweep
+
+To estimate how many leak parameters are actually identifiable across many
+40-node network topologies:
+
+```bash
+python run_rank_sweep_40node_networks.py --networks 20 --nodes 40 --sensor-counts 5,10,20,39 --sensor-preprocess demean
+```
+
+This reports hard rank and softer effective-parameter metrics:
+
+```text
+matrix_rank
+nullity_candidate_space
+numerical_rank_relative
+entropy_effective_rank
+stable_rank
+participation_rank
+energy_rank_95
+mean/p95 sensitivity-column correlation
+```
+
+Main outputs:
+
+```text
+results/rank_sweep_40node_networks/rank_sweep_summary.csv
+results/rank_sweep_40node_networks/rank_sweep_by_sensor_count.csv
+results/rank_sweep_40node_networks/rank_sweep_singular_values.csv
+results/rank_sweep_40node_networks/entropy_effective_rank_by_sensor_count.png
+results/rank_sweep_40node_networks/singular_value_spectra.png
+```
+
+### 11.4 Generate a Network
 
 Random connected network:
 
@@ -1329,7 +1432,7 @@ Typical output:
 data/networks_generated/network_n{nodes}_e{edges}_{random}.json
 ```
 
-### 11.3 Run the Forward Model
+### 11.5 Run the Forward Model
 
 Single network:
 
@@ -1355,7 +1458,7 @@ With explicit leaks:
 python run_forward_model.py --network data/networks_generated/network_n10_e10_42.json --leak-nodes 2,5 --leak-rates 0.01,0.01
 ```
 
-### 11.4 Generate Scenario CSVs
+### 11.6 Generate Scenario CSVs
 
 ```bash
 python forward-model-refined/generate_scenarios.py \
@@ -1424,7 +1527,7 @@ results/core_nodal_lasso_ridge/classification_metadata.json
 
 ```bash
 python run_sensor_count_sweep.py \
-  --sensor-counts 5,10,15,20,40 \
+  --sensor-counts 5,10,15,20,39 \
   --sensor-preprocess demean \
   --candidate-refine-k 3 \
   --candidate-refine-leaks 1

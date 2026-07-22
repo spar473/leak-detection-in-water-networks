@@ -34,18 +34,75 @@ def summarize_lambda_selection(lambda_selection: pd.DataFrame) -> pd.DataFrame:
                 "best_f1_precision": float(best_f1["precision"]),
             }
         )
+        for column in (
+            "residual_norm_mean",
+            "relative_residual_norm_mean",
+            "solution_l1_norm_mean",
+            "solution_l2_norm_mean",
+            "nonzero_nodes_mean",
+        ):
+            if column in group.columns:
+                row[column] = float(group[column].iloc[0])
         rows.append(row)
     return pd.DataFrame(rows).sort_values(group_cols)
 
 
 def plot_metric(summary: pd.DataFrame, metric: str, output_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(9.5, 5.0))
+    plotted = False
     for model, group in summary.groupby("model"):
+        group = group[group["lambda"] > 0]
+        if group.empty:
+            continue
         ax.plot(group["lambda"], group[metric], marker="o", linewidth=1.7, markersize=3.5, label=model)
+        plotted = True
+    if not plotted:
+        plt.close(fig)
+        return
     ax.set_xscale("log")
     ax.set_xlabel("lambda")
     ax.set_ylabel(metric.replace("_", " "))
-    ax.set_ylim(-0.02, 1.02)
+    if metric in {"top_1_accuracy", "top_3_accuracy", "best_f1"}:
+        ax.set_ylim(-0.02, 1.02)
+    ax.grid(True, alpha=0.28)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=220)
+    plt.close(fig)
+
+
+def plot_l_curve(summary: pd.DataFrame, norm_col: str, output_path: Path, label: str) -> None:
+    required = {"residual_norm_mean", norm_col}
+    if not required.issubset(summary.columns):
+        return
+
+    fig, ax = plt.subplots(figsize=(7.2, 5.4))
+    for model, group in summary.groupby("model"):
+        group = group.sort_values("lambda")
+        regularized = group[group["lambda"] > 0]
+        if not regularized.empty:
+            ax.plot(
+                regularized[norm_col],
+                regularized["residual_norm_mean"],
+                marker="o",
+                linewidth=1.7,
+                markersize=3.5,
+                label=model,
+            )
+        baseline = group[group["lambda"] == 0]
+        if not baseline.empty:
+            ax.scatter(
+                baseline[norm_col],
+                baseline["residual_norm_mean"],
+                marker="x",
+                s=70,
+                linewidths=2.0,
+                label=f"{model} baseline",
+            )
+    ax.set_xlabel(label)
+    ax.set_ylabel("mean validation residual norm")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
     ax.grid(True, alpha=0.28)
     ax.legend()
     fig.tight_layout()
@@ -65,6 +122,22 @@ def run(args: argparse.Namespace) -> None:
     plot_metric(summary, "top_1_accuracy", output_dir / "lambda_sweep_top1.png")
     plot_metric(summary, "top_3_accuracy", output_dir / "lambda_sweep_top3.png")
     plot_metric(summary, "best_f1", output_dir / "lambda_sweep_best_f1.png")
+    if "residual_norm_mean" in summary.columns:
+        plot_metric(summary, "residual_norm_mean", output_dir / "lambda_sweep_residual_norm.png")
+    if "nonzero_nodes_mean" in summary.columns:
+        plot_metric(summary, "nonzero_nodes_mean", output_dir / "lambda_sweep_nonzero_nodes.png")
+    plot_l_curve(
+        summary,
+        "solution_l2_norm_mean",
+        output_dir / "l_curve_l2_solution_norm.png",
+        "mean validation solution L2 norm",
+    )
+    plot_l_curve(
+        summary,
+        "solution_l1_norm_mean",
+        output_dir / "l_curve_l1_solution_norm.png",
+        "mean validation solution L1 norm",
+    )
 
     best = summary.sort_values(["model", "top_1_accuracy", "top_3_accuracy"], ascending=[True, False, False])
     print(best.groupby("model").head(5).to_string(index=False))

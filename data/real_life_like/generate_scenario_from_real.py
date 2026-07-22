@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,15 +21,14 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/p4p-matplotlib-cache")
 
-import sys
 # Ensure repo root is on sys.path so local modules import correctly
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "forward-model-refined"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "inverse-model"))
 
-from utils.loaders import load_network_from_json
-from core.sensitivity import SensitivityAnalyzer
-from core.solver import HydraulicSolver
+from core.sensitivity import SensitivityAnalyzer  # noqa: E402
+from core.solver import HydraulicSolver  # noqa: E402
+from utils.loaders import load_network_from_json  # noqa: E402
 
 
 def load_leak_events(path: Path) -> pd.DataFrame:
@@ -137,7 +137,8 @@ def build_sample_row(
         head_clean = baseline_sensor_heads + residual_clean
     else:
         head_clean = residual_clean
-    noise = rng.normal(scale=max(1e-12, noise_scale * max(float(np.std(head_clean)), 1e-12)), size=head_clean.shape)
+    noise_std = 0.0 if noise_scale <= 0 else max(1e-12, noise_scale * np.std(head_clean))
+    noise = rng.normal(scale=noise_std, size=head_clean.shape)
     head_noisy = head_clean + noise
 
     row = {}

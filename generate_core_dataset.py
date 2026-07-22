@@ -26,7 +26,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-
 ROOT = Path(__file__).resolve().parent
 FORWARD_MODEL_DIR = ROOT / "forward-model-refined"
 INVERSE_MODEL_DIR = ROOT / "inverse-model"
@@ -38,8 +37,9 @@ for path in (ROOT, FORWARD_MODEL_DIR, INVERSE_MODEL_DIR):
 
 from core.sensitivity import SensitivityAnalyzer  # noqa: E402
 from core.solver import HydraulicSolver  # noqa: E402
-from network_generator import DemandProfileGenerator, NetworkExporter, NetworkTopologyGenerator  # noqa: E402
 from utils.loaders import load_network_from_json  # noqa: E402
+
+from network_generator import DemandProfileGenerator, NetworkExporter, NetworkTopologyGenerator  # noqa: E402
 
 
 def choose_sensor_nodes(
@@ -47,16 +47,23 @@ def choose_sensor_nodes(
     sensor_count: int,
     placement: str,
     rng: np.random.Generator,
+    allow_source_sensor: bool,
 ) -> list[int]:
     """Choose sensor nodes for the generated scenarios."""
-    if sensor_count <= 0 or sensor_count >= num_nodes:
-        return list(range(num_nodes))
+    candidate_nodes = np.arange(0 if allow_source_sensor else 1, num_nodes)
+    if sensor_count <= 0:
+        return candidate_nodes.astype(int).tolist()
+    if sensor_count > len(candidate_nodes):
+        raise ValueError("--sensor-count is larger than the number of available sensor candidate nodes")
+    if sensor_count == len(candidate_nodes):
+        return candidate_nodes.astype(int).tolist()
 
     if placement == "even":
-        return sorted(set(np.linspace(0, num_nodes - 1, sensor_count, dtype=int).tolist()))
+        indices = np.linspace(0, len(candidate_nodes) - 1, sensor_count, dtype=int)
+        return sorted(candidate_nodes[indices].astype(int).tolist())
 
     if placement == "random":
-        return sorted(rng.choice(np.arange(num_nodes), size=sensor_count, replace=False).astype(int).tolist())
+        return sorted(rng.choice(candidate_nodes, size=sensor_count, replace=False).astype(int).tolist())
 
     raise ValueError(f"Unknown sensor placement: {placement}")
 
@@ -100,7 +107,7 @@ def build_rows(
 
     for leak_vector in leak_vectors:
         residual_clean = A @ leak_vector
-        noise_std = max(1e-12, noise_scale * max(float(np.std(residual_clean)), 1e-12))
+        noise_std = 0.0 if noise_scale <= 0 else max(1e-12, noise_scale * float(np.std(residual_clean)))
         residual_noisy = residual_clean + rng.normal(0.0, noise_std, size=residual_clean.shape)
 
         row: dict[str, float] = {}
@@ -115,6 +122,49 @@ def build_rows(
         rows.append(row)
 
     return pd.DataFrame(rows)
+
+
+def validate_sensitivity_matrix(
+    A: np.ndarray,
+    baseline_heads: np.ndarray,
+    leak_max: float,
+    leak_count: int,
+    max_abs_residual: float,
+    max_column_norm_ratio: float,
+) -> dict[str, float]:
+    """Reject non-finite or numerically implausible sensitivity matrices."""
+    if not np.all(np.isfinite(A)) or not np.all(np.isfinite(baseline_heads)):
+        raise RuntimeError("Hydraulic sensitivity analysis produced non-finite values")
+
+    column_norms = np.linalg.norm(A, axis=0)
+    positive_norms = column_norms[column_norms > 1e-12]
+    if positive_norms.size == 0:
+        raise RuntimeError("Hydraulic sensitivity matrix has no observable leak columns")
+
+    median_norm = float(np.median(positive_norms))
+    max_norm = float(np.max(positive_norms))
+    norm_ratio = max_norm / max(median_norm, 1e-20)
+    if norm_ratio > max_column_norm_ratio:
+        raise RuntimeError(
+            "Hydraulic sensitivity matrix contains an extreme column: "
+            f"max/median norm={norm_ratio:.3g} exceeds {max_column_norm_ratio:.3g}"
+        )
+
+    active_count = max(1, min(int(leak_count), A.shape[1]))
+    per_column_effect = np.max(np.abs(A), axis=0) * float(leak_max)
+    worst_case_residual = float(np.sum(np.sort(per_column_effect)[-active_count:]))
+    if worst_case_residual > max_abs_residual:
+        raise RuntimeError(
+            "Hydraulic sensitivity implies an implausible pressure residual: "
+            f"worst-case bound={worst_case_residual:.3g} exceeds {max_abs_residual:.3g}"
+        )
+
+    return {
+        "max_abs_sensitivity": float(np.max(np.abs(A))),
+        "median_nonzero_column_norm": median_norm,
+        "max_column_norm_ratio": norm_ratio,
+        "worst_case_abs_residual_bound": worst_case_residual,
+    }
 
 
 def generate_core_dataset(args: argparse.Namespace) -> None:
@@ -151,6 +201,7 @@ def generate_core_dataset(args: argparse.Namespace) -> None:
         args.sensor_count,
         args.sensor_placement,
         rng,
+        args.allow_source_sensor,
     )
 
     solver = HydraulicSolver(network, tolerance=args.hydraulic_tolerance, relax=args.relax)
@@ -158,6 +209,14 @@ def generate_core_dataset(args: argparse.Namespace) -> None:
     sensitivity = analyzer.compute_A(network.demands, baseline_leaks=None, sensor_nodes=sensor_nodes)
     A = sensitivity["A"]
     baseline_heads = np.asarray(sensitivity["baseline_heads"], dtype=float)
+    sensitivity_validation = validate_sensitivity_matrix(
+        A,
+        baseline_heads,
+        leak_max=args.leak_max,
+        leak_count=args.leak_count,
+        max_abs_residual=args.max_abs_pressure_residual,
+        max_column_norm_ratio=args.max_sensitivity_column_ratio,
+    )
 
     total_samples = args.train_samples + args.test_samples
     leak_vectors = generate_leak_vectors(
@@ -200,6 +259,7 @@ def generate_core_dataset(args: argparse.Namespace) -> None:
         "num_sensors": len(sensor_nodes),
         "sensor_nodes": sensor_nodes,
         "sensor_selection": "all" if len(sensor_nodes) == network.num_nodes else args.sensor_placement,
+        "allow_source_sensor": args.allow_source_sensor,
         "leak_model": "direct_nodal_outflow",
         "leak_count": args.leak_count,
         "leak_min": args.leak_min,
@@ -213,6 +273,7 @@ def generate_core_dataset(args: argparse.Namespace) -> None:
         "test_samples": args.test_samples,
         "seed": args.seed,
         "network_path": str(network_path),
+        "sensitivity_validation": sensitivity_validation,
     }
     (scenario_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     np.save(scenario_dir / "sensitivity_A.npy", A)
@@ -228,13 +289,13 @@ def generate_core_dataset(args: argparse.Namespace) -> None:
     print(f"  nodes:         {network.num_nodes}")
     print(f"  sensors:       {len(sensor_nodes)} ({','.join(str(node) for node in sensor_nodes)})")
     print(f"  train/test:    {args.train_samples}/{args.test_samples}")
-    print(f"  leak model:    direct nodal outflow")
+    print("  leak model:    direct nodal outflow")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a bare-bones nodal-leak inverse-modelling dataset")
     parser.add_argument("--nodes", type=int, default=40, help="Total network nodes including source node 0")
-    parser.add_argument("--sensor-count", type=int, default=10, help="0 means use all nodes as sensors")
+    parser.add_argument("--sensor-count", type=int, default=10, help="0 means use all eligible sensor nodes")
     parser.add_argument(
         "--sensor-placement",
         choices=["random", "even"],
@@ -247,7 +308,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--leak-min", type=float, default=0.001, help="Minimum nodal leak rate [m^3/s]")
     parser.add_argument("--leak-max", type=float, default=0.01, help="Maximum nodal leak rate [m^3/s]")
     parser.add_argument("--noise-scale", type=float, default=1e-3)
-    parser.add_argument("--demand-per-node", type=float, default=0.05, help="Uniform consumer demand [m^3/s]")
+    parser.add_argument("--demand-per-node", type=float, default=5e-4, help="Uniform consumer demand [m^3/s]")
     parser.add_argument("--meshedness", type=float, default=0.28)
     parser.add_argument("--area-size", type=float, default=500.0)
     parser.add_argument("--diameter-min", type=float, default=80.0)
@@ -258,6 +319,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--relax", type=float, default=0.4)
     parser.add_argument("--seed", type=int, default=20260507)
     parser.add_argument("--allow-source-leak", action="store_true", help="Allow leak scenarios at source node 0")
+    parser.add_argument("--allow-source-sensor", action="store_true", help="Allow node 0 to be selected as a sensor")
+    parser.add_argument(
+        "--max-abs-pressure-residual",
+        type=float,
+        default=1000.0,
+        help="Reject sensitivity matrices whose configured leaks imply a larger pressure-residual bound.",
+    )
+    parser.add_argument(
+        "--max-sensitivity-column-ratio",
+        type=float,
+        default=100.0,
+        help="Reject sensitivity matrices with a max/median nonzero column-norm ratio above this value.",
+    )
     parser.add_argument(
         "--output-root",
         type=str,

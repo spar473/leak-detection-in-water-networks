@@ -635,6 +635,44 @@ returns one final node rather than a ranked list. The useful metric is exact
 top-1 hit rate, plus the candidate-refinement CSV showing which candidates
 were tested and their residual errors.
 
+Important robustness note:
+
+The first `k=3,5,10` comparison above was exploratory. To make the method
+defensible, `k` should not be chosen from test-set performance. The code now
+supports validation selection of `k` using:
+
+```text
+--candidate-refine-k-values
+--candidate-refine-selection-metric
+```
+
+Validation-selected single-leak run:
+
+```powershell
+python compare_lasso_ridge_classification.py `
+  --network data/sensor_count_sweep_top1_demean/sensors_10/network/network.json `
+  --scenario-dir data/sensor_count_sweep_top1_demean/sensors_10/scenario `
+  --output-dir results/candidate_refine_10_demean_validation_k `
+  --lambda-selection-metric top1 `
+  --sensor-preprocess demean `
+  --candidate-refine-k-values 3,5,10,20 `
+  --candidate-refine-selection-metric exact_support `
+  --candidate-refine-leaks 1 `
+  --n-lambdas 80 `
+  --n-thresholds 80 `
+  --skip-elastic-net
+```
+
+Validation selected `k=20` for both LASSO and Ridge.
+
+```text
+method                  validation exact  test exact
+lasso refined k=20,m=1  0.658             0.760
+ridge refined k=20,m=1  0.974             1.000
+```
+
+This replaces the test-picked `k=10` result as the more defensible result.
+
 ## Two-Leak Candidate Refinement
 
 Extended `--candidate-refine-k` with `--candidate-refine-leaks`.
@@ -645,9 +683,9 @@ For two leaks, the refinement tests pairs of candidate nodes:
 y ~= A[:, i] q_i + A[:, j] q_j
 ```
 
-For each candidate pair, the code solves a small non-negative least-squares
-problem by active-set enumeration, then picks the pair with the lowest pressure
-residual.
+For each candidate pair, the code fits leak magnitudes on that fixed pair by
+least squares and rejects the pair if the non-negative fit would require a
+negative leak rate. It then picks the pair with the lowest pressure residual.
 
 Generated a 10-sensor, 2-leak dataset:
 
@@ -666,16 +704,17 @@ python generate_core_dataset.py `
   --output-root data/two_leak_10_demean
 ```
 
-Best run:
+Validation-selected best run:
 
 ```powershell
 python compare_lasso_ridge_classification.py `
   --network data/two_leak_10_demean/network/network.json `
   --scenario-dir data/two_leak_10_demean/scenario `
-  --output-dir results/two_leak_10_demean_refine_k20_nnls `
+  --output-dir results/two_leak_10_demean_validation_k `
   --lambda-selection-metric top3 `
   --sensor-preprocess demean `
-  --candidate-refine-k 20 `
+  --candidate-refine-k-values 10,20 `
+  --candidate-refine-selection-metric exact_support `
   --candidate-refine-leaks 2 `
   --n-lambdas 80 `
   --n-thresholds 80 `
@@ -702,11 +741,11 @@ python compare_lasso_ridge_classification.py `
 Results:
 
 ```text
-method                   exact pair  at least one leak found
-lasso                    0.00        0.04
-ridge                    0.00        0.32
-lasso refined k=20, m=2  0.24        0.44
-ridge refined k=20, m=2  0.48        0.80
+method                   validation exact  test exact  test at least one leak found
+lasso                    -                 0.00        0.04
+ridge                    -                 0.00        0.32
+lasso refined k=20, m=2  0.316             0.24        0.44
+ridge refined k=20, m=2  0.526             0.48        0.80
 ```
 
 Interpretation:
@@ -745,3 +784,196 @@ results/core_nodal_lasso_ridge/lambda_selection.csv
 results/core_nodal_lasso_ridge/example_sensitivity_match.csv
 results/core_nodal_lasso_ridge/example_reconstruction_ranking.csv
 ```
+
+## Defensible Core Workflow Update
+
+The meeting notes shifted the emphasis from "make LASSO work" to "characterise
+the inverse problem and compare methods fairly." The current workflow now
+implements that directly.
+
+Changes made:
+
+- `generate_core_dataset.py` now keeps random sparse sensors on junction nodes
+  by default. Node 0 is still included when all nodes are sensors, and it can
+  be opted into for sparse layouts using `--allow-source-sensor`.
+- `data/real_life_like/generate_scenario_from_real.py` now chooses random
+  junction sensors using `--seed`, records `random_junction_nodes` in metadata,
+  and uses the same seeded RNG for measurement noise.
+- `compare_lasso_ridge_classification.py` now supports `--include-ols` so
+  ordinary least squares can be reported as the unregularised baseline.
+- `lambda_selection.csv` now includes residual norm, relative residual norm,
+  solution L1 norm, solution L2 norm, and mean number of non-zero nodes for
+  each lambda. These are the quantities needed for L-curve-style diagnostics.
+- `plot_lambda_sweep.py` now writes L-curve plots:
+
+```text
+l_curve_l2_solution_norm.png
+l_curve_l1_solution_norm.png
+lambda_sweep_residual_norm.png
+lambda_sweep_nonzero_nodes.png
+```
+
+- `analyze_sensitivity_correlation.py` now also reports matrix rank,
+  candidate-space nullity, condition number over non-zero singular values,
+  singular values, and entropy effective rank.
+- `run_defensible_inverse_workflow.py` was added as a one-command workflow for
+  the core single-network experiment.
+
+Recommended core command:
+
+```powershell
+python run_defensible_inverse_workflow.py `
+  --nodes 40 `
+  --sensor-count 10 `
+  --leak-count 1 `
+  --noise-scale 0.001
+```
+
+This produces:
+
+```text
+data/defensible_inverse_workflow/
+results/defensible_inverse_workflow/reconstruction_summary.csv
+results/defensible_inverse_workflow/lambda_selection.csv
+results/defensible_inverse_workflow/l_curve_l2_solution_norm.png
+results/defensible_inverse_workflow/l_curve_l1_solution_norm.png
+results/defensible_inverse_workflow/sensitivity_diagnostics/sensitivity_correlation_summary.csv
+results/defensible_inverse_workflow/sensitivity_diagnostics/sensitivity_singular_values.png
+```
+
+Supervisor-facing interpretation:
+
+```text
+OLS is the unregularised baseline. Ridge and LASSO are regularised inverse
+solvers applied to the linear sensitivity approximation y ~= A x. Lambda is
+selected on validation scenarios using leak-localisation metrics, not test
+performance. Candidate refinement treats Ridge/LASSO as shortlisting methods
+and then chooses the candidate support whose sensitivity prediction best
+matches the measured residual. Matrix rank, singular values, and column
+correlation are reported to show whether exact localisation is identifiable
+from the available sensors.
+```
+
+## Multi-Network Rank / Effective Parameter Sweep
+
+Added `run_rank_sweep_40node_networks.py`.
+
+Purpose:
+
+```text
+Estimate how many independent leak-location parameters are actually visible
+from the sensitivity matrix A across many 40-node network topologies.
+```
+
+Why plain rank is not enough:
+
+```text
+rank(A) <= number of sensors
+```
+
+So with 10 sensors and 40 candidate leak nodes, the rank can never exceed 10.
+However, rank only counts mathematically non-zero singular values. If one
+singular value dominates and the rest are tiny, the inverse problem may behave
+like it has far fewer than 10 useful dimensions. That is why the sweep also
+reports softer effective-parameter metrics.
+
+Metrics now reported:
+
+```text
+matrix_rank
+nullity_candidate_space = 40 - rank(A)
+numerical_rank_relative = number of singular values above relative cutoff
+entropy_effective_rank
+stable_rank
+participation_rank
+energy_rank_90 / 95 / 99
+condition_number_nonzero_singulars
+mean/p95/max sensitivity-column correlation
+```
+
+Recommended command:
+
+```powershell
+python run_rank_sweep_40node_networks.py `
+  --networks 20 `
+  --nodes 40 `
+  --sensor-counts 5,10,20,39 `
+  --sensor-preprocess demean `
+  --output-dir results/rank_sweep_40node_networks
+```
+
+Interpretation guide:
+
+```text
+matrix_rank:
+  The hard upper bound on independent leak combinations visible to sensors.
+
+nullity_candidate_space:
+  Number of leak-vector directions that are invisible or unresolved.
+
+entropy_effective_rank / stable_rank:
+  Softer estimates of how many dimensions are meaningfully active.
+
+energy_rank_95:
+  Number of singular directions needed to explain 95% of A's energy.
+
+numerical_rank_relative:
+  Number of singular values above a chosen fraction of the largest singular value.
+```
+
+This gives a better answer to "how many parameters are we actually using?"
+than simply saying "there are 40 possible leak nodes." In a 40-node network
+with 10 pressure sensors, the model has 40 candidate parameters, but the data
+can only constrain a much smaller effective number of independent pressure
+patterns.
+
+## Ridge vs LASSO Correlated-Column Hypothesis
+
+Question tested:
+
+```text
+Does Ridge work more reliably because it is less brittle when A columns are
+highly correlated, while LASSO chooses arbitrary sparse representatives?
+```
+
+Added `test_ridge_lasso_correlation_hypothesis.py`.
+
+The test compares each model prediction with the sensitivity-column correlation
+neighbourhood of the true leak node(s). For each sample it reports:
+
+```text
+top1_exact
+top1_in_corr_neighbourhood
+top1_wrong_but_corr
+score_mass_true_nodes
+score_mass_corr_neighbourhood
+top-k true-leak containment
+effective_prediction_support
+```
+
+Single-leak 10-sensor result using the validation-selected run:
+
+```text
+model  exact top1  top1 is wrong-but-correlated  top10 contains true  score mass on true node  effective support
+LASSO  0.04        0.96                          0.40                 0.052                    2.98
+Ridge  0.24        0.76                          0.80                 0.228                    6.22
+```
+
+Two-leak 10-sensor result:
+
+```text
+model  exact top1  top1 is wrong-but-correlated  top10 contains any true  score mass on true nodes  effective support
+LASSO  0.00        1.00                          0.48                     0.0068                    3.57
+Ridge  0.28        0.72                          0.80                     0.280                     6.06
+```
+
+Interpretation:
+
+The hypothesis is partly confirmed, but the wording needs to be precise.
+LASSO is not just "bad"; it often chooses a node whose pressure signature is
+almost perfectly correlated with the true leak signature. This supports the
+idea that LASSO is brittle under collinear sensitivity columns. Ridge is less
+sparse and has higher effective prediction support, so it keeps more candidate
+nodes alive. It also assigns much more score mass to the actual true leak
+nodes and has better top-k containment. That explains why Ridge is a stronger
+candidate generator for the residual-refinement stage.
