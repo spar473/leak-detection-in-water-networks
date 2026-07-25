@@ -104,6 +104,8 @@ supporting diagnostics. Residual norm is never a sufficient localisation claim.
 | Cross-seed Phase 3 | `results/next_phase/cross_seed_generalisation_v1/` | Transfer across generated seed families |
 | Graph method Phase 4 | `results/next_phase/graph_structured_inverse_v1/` | Historical graph comparison; numerically invalidated |
 | Verified graph-prior workstream | `results/workstreams/numerically_verified_topology_prior_replication_v1/` | Authoritative numerical audit, frozen replication, robustness study, and decision |
+| Node-sensor density scaling pilot | `results/next_phase/node_sensor_density_scaling_v1_pilot/` | 110-attempt preregistered pilot: cost/feasibility snapshot for the densified 45-90 node grid and one real-DMA-scale (n400) probe; not itself a scaling-behaviour claim |
+| Node-sensor density scaling grid | `results/next_phase/node_sensor_density_scaling_v1/` | Densification tier closeout (10 sizes x 10 seeds, 2,200 attempts): flow-derived convergence and B-eligible cell certification. Large-scale tier deferred |
 
 `data/previous_generated/`, `results/previous_generated/`, and the archive trees
 are historical evidence. They must not silently replace current inputs or be
@@ -259,6 +261,29 @@ supplementary figure inventories; it reads frozen outputs only and records that
 no corrected test was rerun. Earlier completion supplements are explicitly
 preserved as superseded readouts.
 
+### Node-sensor density scaling: densification grid
+
+The preregistered `node_sensor_density_scaling_v1` pilot (110 attempts) first
+found that flow-derived initialization rescues zero-start failures on a
+2-seed densification sample but does not rescue a single case at one
+real-DMA-scale probe point (n400, 0/22 across both policies), and that
+baseline convergence does not imply full sensitivity-column eligibility. The
+subsequent full densification grid (10 sizes x 10 seeds, 2,200 attempts)
+confirmed and sharpened this: `flow_derived` converged on **all 1,100/1,100**
+primary attempts (complete rescue, all 161 `zero_start` failures recovered,
+zero lost), while `zero_start` converged on 85.4% and first degrades at size
+65. The sensitivity-eligibility pass found **61/100 cells (61%) B-eligible**
+(every non-source candidate-node finite-difference column converged),
+non-monotonic in size (8/10 at n45, 10/10 at n60, dropping to 3/10 at n65,
+back up to 9/10 at n70, then down to 1/10 by n85-n90) — materially higher and
+less regular than the pilot's 4-cell estimate. The large-scale tier (550
+attempts, sizes 150-700) remains deferred pending a contract redesign, since
+the pilot's single n400 probe failed under both initialization policies on
+every case. See `RESEARCH_LOG.md` (2026-07-24, two entries), the pilot
+readout at `results/next_phase/node_sensor_density_scaling_v1_pilot/NSDS_PILOT_READOUT.md`,
+and the densification-grid closeout at
+`results/next_phase/node_sensor_density_scaling_v1/NSDS_READOUT.md`.
+
 ### Canonical nonlinear and ML track
 
 The historical same-model nonlinear benchmark improved exact leak-set recovery
@@ -318,6 +343,10 @@ materially fragile at `1e-8 m`. See
    untouched test sets.
 7. Obtain field pressure and confirmed-leak data before making operational
    claims.
+8. Decide a redesigned real-DMA-scale contract (retry, continuation, or a
+   different intervention) before resuming the node-sensor density scaling
+   large-scale tier; the pilot's single n400 probe failed under the current
+   zero-retry, zero-continuation contract on both initialization policies.
 
 ## Detailed records
 

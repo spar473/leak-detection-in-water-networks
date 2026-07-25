@@ -670,3 +670,169 @@ what Phase 4 reported, not current scientific evidence.
 - See `reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md`. The next work,
   if authorised, is separate stored-elevation and nonlinear held-out EPANET
   modelling; it was not begun here.
+
+## 2026-07-24 - Node-sensor density scaling: pilot and tier sign-off
+
+**Purpose**
+
+- Preregistered `node_sensor_density_scaling_v1` (Protocol A of a
+  three-protocol node-sensor-leak-scaling initiative) freezes a densified
+  45-90 node grid (10 sizes x 10 seeds, 2,200 primary attempts) and a
+  separate real-DMA-scale 150-700 node tier (5 sizes x 5 seeds, 550 primary
+  attempts). Its frozen pilot dependency required a 110-attempt combined
+  pilot and the user's explicit, separately recorded sign-off per tier before
+  either tier's remaining cells could be generated.
+- Verified all 7 frozen source hashes, all 5 GIS snapshot hashes, and the
+  protocol document hash before generation. The repository's single `.venv`
+  held the independent-engine EPANET sub-environment stack at session start
+  (NumPy 2.5.1/SciPy 1.18.0/pandas 3.0.3/Matplotlib 3.11.0); `requirements-lock.txt`
+  (NumPy 2.0.0/SciPy 1.14.0/pandas 2.2.2/Matplotlib 3.9.0) was reinstalled
+  into the same environment before any generation or solving.
+
+**Pilot outcome**
+
+- Densification probe (n45, n90 x seeds 20260801/20260802, both
+  initialization policies, 11 cases): 88 primary attempts. `flow_derived`
+  converged 44/44; `zero_start` converged 39/44. `flow_derived` recovered
+  every `zero_start` failure without losing a success, reproducing Phase 2's
+  intervention on independent seeds at a finer size step.
+- Sensitivity-eligibility pass ran on all 4 densification cells (all 4
+  `flow_derived` baselines converged). Only 1 of 4 cells reached full
+  column-level B-eligibility (44/44 columns at n45/seed20260801); the other
+  three converged on 7/44, 80/89, and 15/89 columns respectively. Baseline
+  convergence therefore does not imply B-eligibility; the observed 25% rate
+  is directional only (4 trials, grid extremes only, 8 interior sizes
+  unsampled).
+- Large-scale probe (n400 x seed 20260801, both policies, 11 cases): 22
+  primary attempts, 0 converged under either policy. `flow_derived` did not
+  rescue a single case; failures were finite optimizer stagnations and
+  `maxfev` exhaustion, the same signature Phase 2 classified at n150. The
+  `flow_derived` baseline never converged, so its sensitivity-eligibility
+  pass was correctly skipped and recorded as `hydraulic_generation_failed`.
+- Measured wall-clock and CPU-hour projections: remaining densification grid
+  (2,112 attempts, 96 networks) projects to about 0.19 CPU-hours; remaining
+  large-scale tier (528 attempts, 24 networks) projects to about 0.32-0.33
+  CPU-hours. Compute cost is not the constraint for either tier.
+- Full pilot evidence, projections, and both draft recommendations:
+  `results/next_phase/node_sensor_density_scaling_v1_pilot/NSDS_PILOT_READOUT.md`.
+
+**Tier sign-off (recorded per the frozen stage-gate contract)**
+
+- **Densification grid: GO.** Authorised to generate the remaining 2,112
+  attempts across the remaining 96 networks. Compute cost is negligible and
+  `flow_derived` remains an effective rescue at these sizes on independent
+  seeds; the low, uncertain pilot B-eligibility rate is itself a reason to
+  complete the full grid rather than stop at a 4-cell sample.
+- **Large-scale tier: NO-GO for this session.** Not authorised to generate
+  the remaining 528 attempts. The single probed cell (n400) failed primary
+  convergence under both policies on all 11 cases, including the
+  intervention that fully rescued the densification tier; proceeding under
+  the current frozen zero-retry, zero-continuation contract has a real
+  prospect of returning 0 B-eligible cells across the entire tier. Deferred
+  pending a contract redesign (e.g. retry/continuation or a different
+  intervention) rather than run under the current definition.
+- Protocol B1 and B2 remain untouched; they may not begin generation until
+  Protocol A records a closeout, which requires the large-scale tier's
+  disposition to be resolved (authorised or explicitly closed as a no-go),
+  not merely deferred silently.
+
+## 2026-07-24 - Node-sensor density scaling: densification-grid closeout
+
+**Purpose**
+
+- Following the same-day tier sign-off above, generated and solved the
+  full authorised densification grid: 10 sizes (45-90, step 5) x 10 seeds
+  (`20260801`-`20260810`), 100 independently generated networks, 2,200
+  primary attempts (`zero_start`/`flow_derived` x 11 cases per network),
+  plus the sensitivity-eligibility pass on every cell whose `flow_derived`
+  baseline converged. The large-scale tier remains deferred and was not run.
+- All 7 frozen source hashes and all 5 GIS snapshot hashes were reverified
+  before generation; the primary environment (NumPy 2.0.0/SciPy 1.14.0/
+  pandas 2.2.2/Matplotlib 3.9.0) was confirmed installed.
+
+**Outcome**
+
+- All 100 networks generated successfully (connected, source-reachable);
+  none dropped or regenerated with a different seed.
+- `flow_derived` converged on **all 1,100/1,100** primary attempts across
+  every size and every seed — a complete rescue, not merely a partial one:
+  it recovered all 161 `zero_start` failures with zero lost successes.
+  `zero_start` converged on 939/1,100 (85.4%) and first degrades (frozen
+  definition) at size 65.
+- Sensitivity-eligibility pass: all 100 cells reached a converged
+  `flow_derived` baseline and were attempted; **61/100 cells (61%) are
+  B-eligible** (every non-source candidate-node finite-difference column
+  converged). This materially supersedes the pilot's 4-cell, 25% estimate.
+  The rate by size is non-monotonic rather than a smooth decline (8/10 at
+  n45, 10/10 at n60, dropping to 3/10 at n65, recovering to 9/10 at n70,
+  then falling to 1/10 by n85-n90), consistent with Phase 2's finding that
+  topology and size interact rather than size acting alone.
+- Full evidence: `results/next_phase/node_sensor_density_scaling_v1/`
+  (`NSDS_READOUT.md`, `nsds_summary.json`, `b_eligibility_manifest.csv`,
+  `convergence_by_size_and_policy.csv`, `rescue_analysis.csv`, five figures).
+
+**Decision**
+
+- Densification tier: **closed out, B-eligible subset certified.** The
+  61 B-eligible (size, seed) cells are available for Protocol B1/B2 to
+  consume once those protocols are separately authorised to begin; the
+  other 39 cells remain `hydraulic_generation_failed` for Protocol B
+  purposes and are retained in the denominator, not dropped.
+- Large-scale tier: unchanged from the same-day sign-off above — still
+  deferred, not run.
+- Protocol A's overall closeout (both tiers resolved) is still open pending
+  the large-scale tier's disposition; this entry closes only the
+  densification tier per the protocol's explicit allowance for a
+  per-tier partial closeout.
+
+## 2026-07-24 - Large-scale tier: intervention probe (exploratory, not a protocol stage)
+
+**Purpose**
+
+- Explicitly NOT part of the frozen `node_sensor_density_scaling_v1`
+  protocol. A small exploratory diagnostic, requested after the densification
+  closeout, to test whether a redesigned contract could rescue the deferred
+  large-scale tier before committing further compute or a formal redesign.
+  Reused the pilot's already-generated n400/seed20260801 network read-only;
+  wrote new evidence only to
+  `results/next_phase/node_sensor_density_scaling_v1_large_scale_intervention_probe/`.
+
+**Candidates and outcome**
+
+- Tried five candidates on the same 11 cases, all starting from `flow_derived`
+  heads: 5x `maxfev` budget; a 10-step demand/leak continuation ramp;
+  `scipy.optimize.root(method="krylov")`; a two-stage ladder
+  (`higher_maxfev` then `krylov` on failure); and a three-stage ladder adding
+  a tight-tolerance `hybr` polish.
+- None reached full strict convergence (0/11 for every candidate, matching
+  the pilot's frozen-contract result). The naive continuation ramp performed
+  *worse* than doing nothing extra, landing on the same fixed point
+  `zero_start` finds. `higher_maxfev` alone captured most of the achievable
+  residual improvement (~6x) at near-baseline cost; escalating to `krylov`
+  and then a polish step bought only marginal further improvement at 20-30x
+  the cost.
+- Surfaced a definitional nuance: one case (`three_stage_polish`/`single_q50`)
+  landed within all four independent numeric tolerances (continuity `3.5e-7`
+  under the `1e-6` limit, energy at machine precision) but was still blocked
+  by MINPACK's own non-success flag. Added a second, explicitly separate
+  `residual_passed` criterion (numeric tolerances only, backend self-report
+  ignored) to test this directly; under it, only 1 of 11 n400 cases passes.
+  This is a labelled alternate lens for this exploratory probe only — it does
+  not revise the strict definition used by the already-recorded densification
+  grid (2,200 attempts) or by Protocol A generally.
+- Full comparison table and reasoning: `PROBE_NOTE.md` in the probe's output
+  directory.
+
+**Decision**
+
+- The "try harder with the existing dense-Jacobian `hybr`/`krylov` backend"
+  option space is now reasonably well explored and does not look promising:
+  cost grows much faster than convergence, and even the best combination
+  converts only 1 of 11 cases under a relaxed criterion. A viable fix likely
+  needs either an analytic/sparse Jacobian with a proper large-scale
+  Newton-Krylov solver and preconditioning, a revisited tier size floor, or
+  continued deferral pending dedicated follow-up work — this probe narrows
+  the option space but does not itself pick one.
+- Large-scale tier remains deferred; no change to its earlier no-go
+  disposition. This entry is retained as evidence for whoever picks up the
+  redesign next, not as a closeout.
