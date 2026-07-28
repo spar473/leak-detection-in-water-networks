@@ -1,17 +1,21 @@
 # Conference figure series — conference_series_complete
 
-Twenty-six presentation figures covering all 20 slides.
+Twenty-seven presentation figures covering all 20 slides.
 Each PNG uses an exact white slide canvas at 300 dpi; PDFs are vector.
 Slide titles are intentionally omitted so the figures sit cleanly beneath deck headings.
 
 ## Provenance
 
-- Figures 1–12, 16, 17, 19, and 24 are based on retained repository evidence.
+- Figures 1–11, 16, 17, 19, and 24 are based on retained repository evidence.
+- Figures 12 and 27 use the retained public PCC/Wellington Water GIS extract.
+  Figure 12 adds street-map context; Figure 27 is the separate full asset-network view.
+  Both are indicative public asset layouts, not operationally calibrated hydraulic models.
 - Figures 13–15, 18, and 26 are conceptual or definition diagrams.
 - Figures 20–23 and 25 use values transcribed from the supplied presentation script.
   Reconcile these values with a retained machine-readable export before external publication.
 
-The evidence is synthetic, map-backed, or matched-equation; it is not field validation.
+Except for Figures 12 and 27's public-GIS asset layouts, the evidence is synthetic, map-backed, or matched-equation.
+No figure is field validation or an operational hydraulic model.
 Exact plotted values, input hashes, qualifications, and the slide mapping are in
 `figure_manifest.json`.
 
@@ -20,7 +24,7 @@ Exact plotted values, input hashes, qualifications, and the slide mapping are in
 - Slide 1: Leak localisation in water networks — `fig_12_actual_map_network`
 - Slide 2: Why this problem matters — `fig_13_buried_access`
 - Slide 3: Scope — `fig_14_scope_boundary`
-- Slide 4: Current test network — `fig_12_actual_map_network`, `fig_01_network`
+- Slide 4: Public network and research reduction — `fig_27_full_network`, `fig_01_network`
 - Slide 5: General methodology — `fig_15_methodology_flow`
 - Slide 6: Forward solver — `fig_16_forward_solver`
 - Slide 7: EPANET parity — `fig_04_epanet_parity`

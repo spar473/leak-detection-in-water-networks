@@ -12,7 +12,7 @@
   "figures": [
     {
       "stem": "fig_01_network",
-      "description": "Canonical network, sensors, candidates, and source",
+      "description": "Canonical research network, sensors, candidates, and source",
       "outputs": [
         "mid-year-report\\figures\\conference_series_complete\\fig_01_network.pdf",
         "mid-year-report\\figures\\conference_series_complete\\fig_01_network.png"
@@ -307,20 +307,32 @@
     },
     {
       "stem": "fig_12_actual_map_network",
-      "description": "Canonical network over an actual OpenStreetMap basemap",
+      "description": "Full public-GIS water-main asset layout for Titahi Bay and Gloaming Hill",
       "outputs": [
         "mid-year-report\\figures\\conference_series_complete\\fig_12_actual_map_network.pdf",
         "mid-year-report\\figures\\conference_series_complete\\fig_12_actual_map_network.png"
       ],
       "plotted_values": {
-        "nodes": 45,
-        "pipes": 61,
-        "sensors": 12,
-        "source": 0,
+        "source_snapshot": "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_pipes.geojson",
+        "source_snapshot_sha256": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+        "raw_pipe_assets_total": 3158,
+        "plotted_pipe_assets": 2949,
+        "unique_asset_ids": 2949,
+        "asset_counts_by_dma": {
+          "Titahi Bay": 2614,
+          "Gloaming Hill": 335
+        },
+        "operational_status_filter": "In Use",
+        "system_type_filter": "Potable Water",
+        "line_parts": {
+          "Titahi Bay": 2614,
+          "Gloaming Hill": 335
+        },
         "basemap": "OpenStreetMap Standard raster tiles",
         "basemap_zoom": 15,
         "basemap_cache": "mid-year-report\\figures\\conference_series_complete\\titahi_bay_osm_standard_z15.png",
-        "attribution": "\u00a9 OpenStreetMap contributors"
+        "attribution": "\u00a9 OpenStreetMap contributors",
+        "qualification": "Public GIS asset geometry; not field-verified construction data or an operationally calibrated hydraulic model."
       }
     },
     {
@@ -693,6 +705,60 @@
         },
         "defensible_output": "ranked inspection region, preliminary leak rate, and explicit ambiguity"
       }
+    },
+    {
+      "stem": "fig_27_full_network",
+      "description": "Full public-GIS pipes, fittings/nodes, hydrants, and reservoir",
+      "outputs": [
+        "mid-year-report\\figures\\conference_series_complete\\fig_27_full_network.pdf",
+        "mid-year-report\\figures\\conference_series_complete\\fig_27_full_network.png"
+      ],
+      "plotted_values": {
+        "source_snapshot": "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_pipes.geojson",
+        "source_snapshot_sha256": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+        "raw_pipe_assets_total": 3158,
+        "plotted_pipe_assets": 2949,
+        "unique_asset_ids": 2949,
+        "asset_counts_by_dma": {
+          "Titahi Bay": 2614,
+          "Gloaming Hill": 335
+        },
+        "asset_counts_by_hierarchy": {
+          "Network mains": 918,
+          "Service connections": 2031
+        },
+        "public_point_assets": {
+          "Fittings/nodes": 873,
+          "Hydrants": 245,
+          "Reservoirs": 1
+        },
+        "public_point_asset_sources": {
+          "Fittings/nodes": {
+            "path": "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_fittings_nodes.geojson",
+            "sha256": "8fcf500853257f9221840fb0e784425cd37f6aa4f16e138078de702765a3e35e",
+            "raw_features_total": 933
+          },
+          "Hydrants": {
+            "path": "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_hydrants.geojson",
+            "sha256": "c3f959b9c8b6cde48d5a42382934f445ff5179f543094051192eb5c00b5a39a0",
+            "raw_features_total": 262
+          },
+          "Reservoirs": {
+            "path": "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_reservoirs_tanks.geojson",
+            "sha256": "56e089f65c72394fdad5da1a5514b4167a4ee72c09b01dcf2fed938065d25e25",
+            "raw_features_total": 2
+          }
+        },
+        "line_parts_by_dma_and_hierarchy": {
+          "Titahi Bay \u00b7 Network mains": 788,
+          "Titahi Bay \u00b7 Service connections": 1826,
+          "Gloaming Hill \u00b7 Network mains": 130,
+          "Gloaming Hill \u00b7 Service connections": 205
+        },
+        "operational_status_filter": "In Use",
+        "system_type_filter": "Potable Water",
+        "qualification": "Public GIS asset geometry; not field-verified construction data or an operationally calibrated hydraulic model."
+      }
     }
   ],
   "slide_coverage": [
@@ -719,9 +785,9 @@
     },
     {
       "slide": 4,
-      "topic": "Current test network",
+      "topic": "Public network and research reduction",
       "figures": [
-        "fig_12_actual_map_network",
+        "fig_27_full_network",
         "fig_01_network"
       ]
     },
@@ -862,6 +928,10 @@
     "results\\workstreams\\numerically_verified_topology_prior_replication_v1\\replication_final_v3\\analysis_final\\seed_paired_effects.csv": "ef75b168f2c86a80238fc354ee71230459fcc1a039e409087957db6171562471",
     "results\\workstreams\\numerically_verified_topology_prior_replication_v1\\replication_final_v3\\analysis_final\\paired_effect_summary.csv": "7cba2a53f3581fbded1fc34c0ec665eef9f16ed41818e6e1b0d7d8bd5a1b2ac9",
     "data\\current\\titahi_bay_gloaming_hill_n45_sensors12\\leak_candidates.csv": "1eb92918d1095ee4971711b7f79663b529ce72d5df3eb52ec01f7033d98c3924",
+    "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_pipes.geojson": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+    "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_fittings_nodes.geojson": "8fcf500853257f9221840fb0e784425cd37f6aa4f16e138078de702765a3e35e",
+    "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_hydrants.geojson": "c3f959b9c8b6cde48d5a42382934f445ff5179f543094051192eb5c00b5a39a0",
+    "data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis\\water_reservoirs_tanks.geojson": "56e089f65c72394fdad5da1a5514b4167a4ee72c09b01dcf2fed938065d25e25",
     "results\\next_phase\\cross_seed_generalisation_v1\\hydraulic_generation_diagnostics.csv": "a94b63b5c517373f02607cca03ae6b17d0f6b0ac45d469756a7eae4e7bd6006d",
     "results\\next_phase\\cross_seed_generalisation_v1\\failed_hydraulic_generation_diagnostics.csv": "fd45de42d481b41dd63b5fb0927ba3b15a2d4761689a0bd697114d82fc92def4",
     "results\\next_phase\\cross_seed_generalisation_v1\\network_manifest.csv": "4bc7d08d8da0c50ee4f9851b1e8118b2e6d587224fb85c93a5a2e8d1ca4c2072",
@@ -880,11 +950,14 @@
       "fig_09_singular_value_spectrum",
       "fig_10_solver_convergence",
       "fig_11_map_backed_network",
-      "fig_12_actual_map_network",
       "fig_16_forward_solver",
       "fig_17_inverse_problem",
       "fig_19_asset_prior",
       "fig_24_pipeline_completion"
+    ],
+    "public_gis_asset_extract": [
+      "fig_12_actual_map_network",
+      "fig_27_full_network"
     ],
     "script_stated_values_requiring_export_reconciliation": [
       "fig_20_asset_prior_performance",
@@ -901,5 +974,5 @@
       "fig_26_evidence_boundary"
     ]
   },
-  "qualification": "The retained-data figures use synthetic, map-backed, or matched-equation evidence and are not field validation. Figures marked script-stated reproduce values supplied in the presentation script and require reconciliation with a retained machine-readable export before external publication. Conceptual diagrams make no quantitative claim."
+  "qualification": "Figures 12 and 27 map retained public GIS asset geometry and are not field-verified construction data or operationally calibrated hydraulic models. Figure 1 remains the reduced research network. The other retained-data figures use synthetic, map-backed, or matched-equation evidence and are not field validation. Figures marked script-stated reproduce values supplied in the presentation script and require reconciliation with a retained machine-readable export before external publication. Conceptual diagrams make no quantitative claim."
 }
