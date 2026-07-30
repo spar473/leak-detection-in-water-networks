@@ -46,6 +46,10 @@ evidence uses graph/geographic distance, within-hop success, Top-k support,
 exact support/count recovery, ambiguity-family coverage, and inspection
 burden. Residual norm and condition diagnostics are supporting measures.
 
+For a consolidated account of the inverse-regression methods, validation
+phases, branch integration, regression tests, retained findings, and claim
+boundaries, see `docs/REGRESSION_OVERVIEW.md`.
+
 ## Quick start
 
 Use CPython 3.12. Install the full test/development environment, then run the
