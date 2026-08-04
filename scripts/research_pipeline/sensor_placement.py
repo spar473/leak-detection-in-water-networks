@@ -13,8 +13,16 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
+from metrics.ambiguity import ambiguity_metrics_for_predictions
 
 from research_pipeline.common import compute_or_load_full_sensitivity
+from research_pipeline.pilot_objectives import (
+    averaged_coherence_statistics,
+    averaged_logdet_information,
+    averaged_signature_energy,
+    averaged_soft_min_separation,
+    default_separation_scale,
+)
 from research_pipeline.research_analysis import (
     column_metrics,
     ensure_output_dir,
@@ -31,12 +39,25 @@ from research_pipeline.research_analysis import (
     solve_truncated_svd,
     solver_metadata_from_name,
 )
-from metrics.ambiguity import ambiguity_metrics_for_predictions
 
 NODE56_AMBIGUITY_FAMILY = (43, 17, 10, 21, 19, 58, 8, 55, 35)
 FIXED_SOURCE_REFERENCE_NODE = 0
 CURRENT_REFERENCE_PLACEMENTS = {"current"}
-DEPLOYABLE_GENERATED_PLACEMENTS = {"random", "degree", "greedy_condition", "greedy_rank", "spread", "topology_spread"}
+DEPLOYABLE_GENERATED_PLACEMENTS = {
+    "random",
+    "degree",
+    "greedy_condition",
+    "greedy_rank",
+    "spread",
+    "topology_spread",
+    # Rejection-pilot design objectives. All four are design-time only: they use
+    # the nominal model and the candidate masks, never the true leak locations,
+    # so they are deployable rather than oracle strategies.
+    "min_mean_coherence",
+    "min_max_coherence",
+    "d_optimal",
+    "nearest_competitor",
+}
 DIAGNOSTIC_AMBIGUITY_PLACEMENTS = {"ambiguity", "ambiguity_node56", "node56_ambiguity"}
 ORACLE_DIAGNOSTIC_PLACEMENTS = {"ambiguity_family_cover", "node56_family_cover"}
 
@@ -115,6 +136,165 @@ def choose_greedy(A_all: np.ndarray, candidates: list[int], count: int, mode: st
         selected.append(int(best_node))
         remaining.remove(int(best_node))
     return sorted(selected)
+
+
+# --- Rejection-pilot design objectives ---------------------------------------
+#
+# The four strategies below share one greedy forward-selection loop and differ
+# only in their scoring key. Every one of them is evaluated across the whole
+# six-state design partition (see research_pipeline.pilot_objectives): selecting
+# on a single hydraulic state would tune the layout to one operating point and
+# would not support any claim about the objective in general.
+
+
+def _as_state_list(A_states) -> list[np.ndarray]:
+    """Accept either one design-state matrix or a sequence of them."""
+    if isinstance(A_states, np.ndarray):
+        return [np.asarray(A_states, dtype=float)]
+    states = [np.asarray(state, dtype=float) for state in A_states]
+    if not states:
+        raise ValueError("at least one design state is required")
+    return states
+
+
+def _greedy_forward_selection(candidates: list[int], count: int, score_key) -> list[int]:
+    """Greedy forward selection shared by the pilot objectives.
+
+    ``score_key(trial_selection, node)`` returns a tuple in which larger is
+    better. Node 0 is filtered by ``eligible_sensor_candidates`` before the loop
+    starts, so no objective can select the fixed source/reference node.
+    """
+    selected: list[int] = []
+    remaining = eligible_sensor_candidates(candidates)
+    count = max(0, min(int(count), len(remaining)))
+    while len(selected) < count and remaining:
+        best_node = None
+        best_key = None
+        for node in remaining:
+            key = score_key(selected + [node], node)
+            if best_key is None or key > best_key:
+                best_key = key
+                best_node = node
+        if best_node is None:
+            break
+        selected.append(int(best_node))
+        remaining.remove(int(best_node))
+    return sorted(selected)
+
+
+def _coherence_score_key(states: list[np.ndarray], noise_covariance, leak_columns, statistic: str):
+    """Lexicographic key for the two coherence objectives (larger is better).
+
+    Unobservable candidate columns are penalised ahead of coherence itself.
+    Without that term, blinding a candidate entirely would remove it from the
+    coherence average and register as an improvement, which would make the
+    objective actively prefer worse placements. Signature energy breaks the exact
+    tie at one sensor, where every pair of one-dimensional signatures has
+    coherence 1 and the coherence term carries no information at all.
+    """
+
+    def score_key(trial: list[int], node: int) -> tuple:
+        stats = averaged_coherence_statistics(states, trial, noise_covariance, leak_columns)
+        value = float(stats[statistic])
+        if not np.isfinite(value):
+            value = float("inf")
+        energy = averaged_signature_energy(states, trial, noise_covariance, leak_columns)
+        return (-int(stats["n_unobservable_columns"]), -value, energy, -int(node))
+
+    return score_key
+
+
+def choose_min_mean_coherence(
+    A_states,
+    candidates: list[int],
+    count: int,
+    noise_covariance,
+    leak_columns: list[int] | None = None,
+) -> list[int]:
+    """Greedily minimise mean absolute coherence across the design partition.
+
+    This is the objective the earlier plan called "mutual coherence"; it is
+    renamed here because the textbook mutual coherence is the *maximum* pairwise
+    value, implemented separately as :func:`choose_min_max_coherence`. A mean can
+    look healthy while a single pair of candidates remains inseparable, so the
+    two are tracked as distinct methods rather than one.
+    """
+    states = _as_state_list(A_states)
+    key = _coherence_score_key(states, noise_covariance, leak_columns, "mean_absolute_coherence")
+    return _greedy_forward_selection(candidates, count, key)
+
+
+def choose_min_max_coherence(
+    A_states,
+    candidates: list[int],
+    count: int,
+    noise_covariance,
+    leak_columns: list[int] | None = None,
+) -> list[int]:
+    """Greedily minimise the worst pairwise coherence (textbook mutual coherence)."""
+    states = _as_state_list(A_states)
+    key = _coherence_score_key(states, noise_covariance, leak_columns, "max_pairwise_coherence")
+    return _greedy_forward_selection(candidates, count, key)
+
+
+def choose_d_optimal(
+    A_states,
+    candidates: list[int],
+    count: int,
+    noise_covariance,
+    prior_variance,
+    leak_columns: list[int] | None = None,
+) -> list[int]:
+    """Greedily maximise the six-state averaged log-det information objective.
+
+    Literal D-optimality maximises ``det(A^T A)`` over the candidate space, which
+    is identically zero here because the pilot budgets 12 sensors against 44 leak
+    candidates. The regularised form in
+    ``pilot_objectives.averaged_logdet_information`` is finite for every subset and
+    is the standard Gaussian mutual-information objective, so greedy forward
+    selection carries the usual near-optimality argument for a monotone
+    submodular objective.
+    """
+    states = _as_state_list(A_states)
+
+    def score_key(trial: list[int], node: int) -> tuple:
+        score = averaged_logdet_information(states, trial, noise_covariance, prior_variance, leak_columns)
+        return (score, -int(node))
+
+    return _greedy_forward_selection(candidates, count, score_key)
+
+
+def choose_nearest_competitor(
+    A_states,
+    candidates: list[int],
+    count: int,
+    noise_covariance,
+    tau: float,
+    leak_columns: list[int] | None = None,
+    separation_scale: float | None = None,
+) -> list[int]:
+    """Greedily maximise the soft-min amplitude-adjusted nearest-competitor separation.
+
+    Each candidate's score is its distance to the competitor it is easiest to
+    confuse with, after optimising over the competitor's amplitude; the soft-min
+    aggregates those per-candidate scores so the objective improves the whole
+    weak tail rather than only the single worst candidate.
+
+    ``separation_scale`` defaults to the placement-independent reference from
+    :func:`pilot_objectives.default_separation_scale`. Supplying ``1.0`` instead
+    leaves the whitened separations in raw ``(signal / noise)^2`` units, where they
+    are of order ``1e14`` and every practical ``tau`` collapses to a hard minimum.
+    """
+    states = _as_state_list(A_states)
+    eligible = eligible_sensor_candidates(candidates)
+    if separation_scale is None:
+        separation_scale = default_separation_scale(states, eligible, noise_covariance, leak_columns)
+
+    def score_key(trial: list[int], node: int) -> tuple:
+        score = averaged_soft_min_separation(states, trial, noise_covariance, tau, leak_columns, separation_scale)
+        return (score, -int(node))
+
+    return _greedy_forward_selection(candidates, count, score_key)
 
 
 def choose_spread(graph: nx.Graph, candidates: list[int], count: int, seed: int) -> list[int]:

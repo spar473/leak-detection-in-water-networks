@@ -836,3 +836,127 @@ what Phase 4 reported, not current scientific evidence.
 - Large-scale tier remains deferred; no change to its earlier no-go
   disposition. This entry is retained as evidence for whoever picks up the
   redesign next, not as a closeout.
+
+## 2026-08-02 - Sensor-placement rejection pilot v2 (n45/12): no objective passed
+
+**Purpose**
+
+Decide, before committing to a full `[10,12,15,20]` x `{n45,n60}` sweep, whether
+any information-theoretic sensor-placement objective is worth carrying forward.
+Structured deliberately as a *rejection* pilot: the question was which candidates
+to discard, not which to crown.
+
+**Design**
+
+- Scope deliberately narrow: `titahi_bay_gloaming_hill_n45_sensors12` only, 12
+  sensors only, independent noise only. The full sweep, `n60`, criticality
+  weighting, and correlated/common-mode noise were gated out.
+- Five selection strategies compared against two baselines (the existing
+  `greedy_condition` heuristic, and a 30-layout random ensemble): six-state
+  averaged log-det (`d_optimal`), mean-absolute coherence, max-pairwise
+  coherence, amplitude-adjusted nearest-competitor separation, plus the current
+  deployed layout as a reference.
+- 6 design / 6 validation / 12 locked-test independent hydraulic states, each
+  with its own spatial demand pattern across low/medium/high periods. Half the
+  locked-test states are model-mismatch states, with `theta_true` enforced
+  type-separately from `theta_nominal` so the design matrix can never be built
+  from the perturbed truth.
+- 10,330 locked-test trials per method per solver. All intervals use a clustered
+  bootstrap over states, because the rows are nested and an IID bootstrap on
+  ~10k nested rows would be far too narrow for what is really 12 states.
+
+**Outcome: nothing passed**
+
+| Method | Within-2-hop | Median GD | p90 GD | Percentile vs random | Final verdict |
+|---|---:|---:|---:|---:|---|
+| `current_reference` | 0.670 | 2.0 | 7.0 | 93rd | pareto/inconclusive |
+| `greedy_condition` (baseline) | 0.626 | 2.0 | 6.0 | 73rd | baseline |
+| `d_optimal` | 0.626 | 2.0 | 6.0 | 73rd | pareto/inconclusive |
+| `min_max_coherence` | 0.407 | 3.0 | 8.0 | 0th | **reject** |
+| `min_mean_coherence` | 0.294 | 6.0 | 12.0 | 0th | **reject** |
+| `nearest_competitor` | 0.477 | 3.0 | 11.0 | 3rd | pareto (solver-sensitive) |
+
+- **The log-det objective selected exactly the same 12 sensors as the existing
+  condition-number heuristic.** Every contrast between them is identically zero.
+  On this network D-optimality is not a new design, it is a re-derivation of what
+  the repository already had.
+- **Both coherence objectives are decisively worse than doing nothing clever.**
+  They sit at the 0th percentile of the 30-layout random ensemble on within-2-hop:
+  worse than every random layout drawn. Rejected under both solvers.
+- `nearest_competitor` is the one genuinely interesting case. It is worst-in-class
+  under NNLS (within-2-hop `-0.148` vs baseline, p90 `+5` hops) but *best* in class
+  under the amplitude-adjusted nearest-signature matcher (0.857 vs 0.809). The
+  objective helps precisely the solver whose assumptions it encodes. Solver staging
+  correctly downgraded it from reject to Pareto rather than discarding it.
+- **The currently deployed 12-sensor layout is hard to beat.** It sits at the 93rd
+  percentile of random on within-2-hop and beats `greedy_condition` there
+  (0.670 vs 0.626), while losing on exact top-1 (0.199 vs 0.260). The two are
+  trading "get close" against "get it exactly right", not dominating each other.
+- **Solver choice mattered far more than placement.** Swapping NNLS for the
+  nearest-signature matcher moved within-2-hop from 0.626 to 0.809 on the same
+  sensors -- a larger effect than any placement change measured here.
+- Per-state spread confirms these are not one-state artefacts: the ordering holds
+  across all 12 locked-test states, and matched-vs-mismatch states differ only
+  slightly (e.g. `d_optimal` 0.657 vs 0.595).
+
+**Incidental findings worth keeping**
+
+- The repository's documented candidate leak range (1e-3 to 5e-2 m3/s) is **1x to
+  72x this network's entire total consumer demand** (~0.70 L/s). At those sizes
+  the steady-state solve fails for a large share of candidates (26/44 at 1e-2) and
+  the linearisation error exceeds 90%. The pilot therefore expresses leak size as
+  a fraction of total demand. The documented absolute range should not be used on
+  this network.
+- Across the tested leak sizes the linear model preserves signature *direction*
+  (cosine similarity >= 0.985) but not *amplitude*. Magnitude-sensitive readings of
+  linear-inverse results are not supported; direction-based ones are.
+- 30,389 non-negative solves hit a singular active set in `scipy.optimize.nnls`
+  and fell back to bounded least squares. `research_analysis.solve_nnls_batch`
+  guards only the max-iteration `RuntimeError`, not `LinAlgError`; the pilot uses
+  its own guarded wrapper rather than modifying a function on the frozen-evidence
+  path. A pre-existing test, `test_phase1e_integration_writes_exact_inventory`,
+  fails on the same root cause and was left untouched.
+- 46 of 1,056 leak scenarios failed to converge and were dropped; all 24 generated
+  states were usable. Both are retained in their denominators.
+
+**Decision**
+
+- Do **not** proceed to the full `[10,12,15,20]` x `{n45,n60}` sweep on the
+  strength of these objectives. Both coherence variants are dead. `d_optimal` is
+  redundant with the existing heuristic.
+- The live question this pilot surfaced is not placement but **solver choice**,
+  and specifically whether the amplitude-adjusted nearest-signature matcher
+  generalises. That is the cheaper and higher-yield next experiment.
+- Thresholds in the rejection rule are defaults and were not ratified with
+  supervisors before the locked test was opened. They should be agreed before any
+  verdict here is treated as settled.
+- Evidence: `results/current/sensor_placement_rejection_pilot_v2/`, report
+  `rejection_pilot_v2_report.md`.
+
+## 2026-08-04 - Solver–placement generalisation pilot: direction and pre-test freeze
+
+**Decision**
+
+- The rejection-pilot v2 package is frozen as exploratory evidence. It does
+  not authorise the planned full sensor-count/objective sweep.
+- `min_mean_coherence` and `min_max_coherence` are retired from active
+  follow-on work. Their implementation and the v2 records remain so the
+  rejection is reproducible.
+- `d_optimal` is retained only as a labelled diagnostic. It selected exactly
+  the `greedy_condition` layout on n45/12, so it is not treated as an
+  independent placement result there.
+
+**Next experiment (preregistered, not yet run)**
+
+- The next experiment is the solver–placement generalisation pilot defined in
+  `results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md`.
+  It uses fresh hydraulic states on n45/12 and n60/12. Every retained placement
+  is crossed with both NNLS with BVLS fallback/checks and amplitude-adjusted
+  nearest-signature inversion.
+- Its primary estimands are the solver main effect and solver-by-placement
+  interaction, reported separately by network with state-clustered intervals.
+  It is explicitly not a mechanism for choosing, promoting, or extending a
+  placement objective.
+- Practical effect thresholds, the interaction rule, failure denominators,
+  retained placements, solver definitions, partitions, and reporting rules are
+  fixed in the preregistration before any locked-test state is generated.

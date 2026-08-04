@@ -172,6 +172,18 @@ python data/real_life_like/generate_scenario_from_real.py \
 
 ## Current benchmark commands
 
+### Preregistered solver–placement generalisation pilot (not yet run)
+
+Do not reuse the rejection-pilot runner to extend its objective sweep. The next
+authorised follow-on is the solver–placement generalisation pilot defined in
+`results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md`.
+Verify `PREREGISTRATION.sha256` before generating its fresh states. It retains
+only the current-reference, condition-number, and nearest-competitor placements
+as primary arms; D-optimality is a labelled diagnostic, and both coherence
+objectives are out of active follow-on work. The locked test must not be
+generated until an implementation that records this checksum and enforces the
+staged protocol is available.
+
 Canonical linear benchmark:
 
 ```bash

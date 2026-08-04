@@ -8,8 +8,12 @@ from research_pipeline.sensor_placement import (  # noqa: E402
     FIXED_SOURCE_REFERENCE_NODE,
     choose_ambiguity_family_cover,
     choose_ambiguity_reduction,
+    choose_d_optimal,
     choose_degree,
     choose_greedy,
+    choose_min_max_coherence,
+    choose_min_mean_coherence,
+    choose_nearest_competitor,
     choose_random,
     choose_spread,
     placement_evidence_class,
@@ -58,6 +62,46 @@ class SensorPlacementFairnessTests(unittest.TestCase):
         for sensors in placements:
             self.assertNoSourceNode(sensors)
 
+    def test_rejection_pilot_placements_exclude_node_zero(self):
+        """The four pilot objectives inherit the same node-0 exclusion policy."""
+        leak_columns = [1, 2, 3, 4, 5, 6]
+        states = [self.A_all, self.A_all * 1.05]
+        placements = [
+            choose_min_mean_coherence(states, self.candidates_with_zero, 3, 1.0, leak_columns),
+            choose_min_max_coherence(states, self.candidates_with_zero, 3, 1.0, leak_columns),
+            choose_d_optimal(states, self.candidates_with_zero, 3, 1.0, 1.0, leak_columns),
+            choose_nearest_competitor(states, self.candidates_with_zero, 3, 1.0, 0.5, leak_columns),
+        ]
+
+        for sensors in placements:
+            self.assertNoSourceNode(sensors)
+            self.assertEqual(len(sensors), 3)
+
+    def test_rejection_pilot_placements_respect_a_restricted_sensor_mask(self):
+        """Sensor candidacy is independent of leak candidacy and must be honoured."""
+        restricted_sensor_candidates = [2, 3, 5]
+        leak_columns = [1, 2, 3, 4, 5, 6]
+        states = [self.A_all]
+
+        placements = [
+            choose_min_mean_coherence(states, restricted_sensor_candidates, 2, 1.0, leak_columns),
+            choose_min_max_coherence(states, restricted_sensor_candidates, 2, 1.0, leak_columns),
+            choose_d_optimal(states, restricted_sensor_candidates, 2, 1.0, 1.0, leak_columns),
+            choose_nearest_competitor(states, restricted_sensor_candidates, 2, 1.0, 0.5, leak_columns),
+        ]
+
+        for sensors in placements:
+            self.assertTrue(set(sensors).issubset(set(restricted_sensor_candidates)))
+
+    def test_rejection_pilot_placements_accept_a_single_state_matrix(self):
+        """A bare ndarray is treated as a one-state design partition."""
+        leak_columns = [1, 2, 3, 4, 5, 6]
+
+        sensors = choose_d_optimal(self.A_all, self.candidates_with_zero, 3, 1.0, 1.0, leak_columns)
+
+        self.assertNoSourceNode(sensors)
+        self.assertEqual(len(sensors), 3)
+
     def test_evidence_class_mapping_is_explicit_and_conservative(self):
         expected = {
             "current": "current_reference",
@@ -69,6 +113,11 @@ class SensorPlacementFairnessTests(unittest.TestCase):
             "ambiguity_node56": "diagnostic_ambiguity_targeted",
             "ambiguity_node12": "diagnostic_ambiguity_targeted",
             "ambiguity_family_cover": "diagnostic_oracle",
+            # Rejection-pilot objectives: design-time only, so deployable.
+            "min_mean_coherence": "deployable_generated",
+            "min_max_coherence": "deployable_generated",
+            "d_optimal": "deployable_generated",
+            "nearest_competitor": "deployable_generated",
         }
 
         for placement, evidence_class in expected.items():

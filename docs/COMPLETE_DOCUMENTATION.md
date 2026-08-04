@@ -61,6 +61,21 @@ Canonical evidence locations are:
 - `results/current/titahi_bay_gloaming_hill_n45_sensors12/` for the canonical
   nonlinear and ML benchmark track.
 
+### Sensor-placement follow-on status
+
+The n45/12 sensor-placement rejection pilot v2 is retained as exploratory
+evidence at `results/current/sensor_placement_rejection_pilot_v2/`. It does not
+support extending the planned placement-objective sweep: both coherence
+objectives were rejected and the regularised D-optimal objective reproduced the
+condition-number layout on n45/12. The next, not-yet-run experiment is the
+checksum-frozen solver–placement generalisation pilot at
+`results/current/solver_placement_generalisation_pilot_v1/`. It crosses every
+retained placement with NNLS/BVLS and amplitude-adjusted nearest-signature
+inversion on fresh n45/12 and n60/12 states. Its purpose is to estimate solver
+effects and solver-by-placement interactions, not select a placement objective;
+D-optimality is therefore diagnostic-only and the coherence objectives are out
+of active follow-on work.
+
 ### Current Phase 0-4 evidence summary
 
 **Grouped Phase 0 evaluation.** The 16-case linear grid used 13 calibration and

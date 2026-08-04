@@ -7,8 +7,8 @@ operational
 
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
 
-**Evidence current through:** numerically verified topology-prior replication,
-2026-07-18
+**Evidence current through:** sensor-placement rejection pilot v2, 2026-08-02;
+solver–placement generalisation preregistration, 2026-08-04
 
 **Repository structure current through:** 2026-07-19 documentation consolidation
 
@@ -106,6 +106,8 @@ supporting diagnostics. Residual norm is never a sufficient localisation claim.
 | Verified graph-prior workstream | `results/workstreams/numerically_verified_topology_prior_replication_v1/` | Authoritative numerical audit, frozen replication, robustness study, and decision |
 | Node-sensor density scaling pilot | `results/next_phase/node_sensor_density_scaling_v1_pilot/` | 110-attempt preregistered pilot: cost/feasibility snapshot for the densified 45-90 node grid and one real-DMA-scale (n400) probe; not itself a scaling-behaviour claim |
 | Node-sensor density scaling grid | `results/next_phase/node_sensor_density_scaling_v1/` | Densification tier closeout (10 sizes x 10 seeds, 2,200 attempts): flow-derived convergence and B-eligible cell certification. Large-scale tier deferred |
+| Sensor-placement rejection pilot | `results/current/sensor_placement_rejection_pilot_v2/` | n45/12 only, 12 sensors, independent noise. Five placement objectives vs the condition-number heuristic and a 30-layout random ensemble, on 6/6/12 partitioned states with clustered-bootstrap intervals. No objective passed; both coherence variants rejected, log-det identical to the existing heuristic. Gates the full sweep |
+| Solver–placement generalisation pilot (preregistered) | `results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md` | Not yet run. Fresh n45/12 and n60/12 hydraulic states; every retained placement crossed with NNLS/BVLS and amplitude-adjusted nearest-signature inversion. Estimates solver main effects and solver-by-placement interactions; it does not select a placement objective |
 
 `data/previous_generated/`, `results/previous_generated/`, and the archive trees
 are historical evidence. They must not silently replace current inputs or be
@@ -347,6 +349,16 @@ materially fragile at `1e-8 m`. See
    different intervention) before resuming the node-sensor density scaling
    large-scale tier; the pilot's single n400 probe failed under the current
    zero-retry, zero-continuation contract on both initialization policies.
+9. Run the preregistered solver–placement generalisation pilot only after its
+   frozen protocol checksum is verified. It estimates solver effects and
+   solver-by-placement interactions on fresh n45/12 and n60/12 states; it is
+   not a renewed placement-objective sweep. Both coherence objectives are out
+   of active follow-on work, and D-optimality remains a labelled diagnostic
+   because it reproduced the condition-number layout on n45/12.
+10. Replace the documented candidate leak range for the canonical network. At
+   1e-3 to 5e-2 m3/s it is 1x to 72x that network's total consumer demand
+   (~0.70 L/s), does not converge for a large share of candidates, and exceeds
+   90% linearisation error.
 
 ## Detailed records
 
