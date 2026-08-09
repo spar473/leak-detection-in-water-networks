@@ -27,10 +27,14 @@
 5. Data formats, provenance, active datasets, and evidence packages.
 6. Automated tests, environments, CI, and documentation preservation.
 7. Current limitations and non-claims.
-8. Repository migration record and historical April implementation appendix.
+8. Module-level implementation deep dive (added 2026-08-09): exact equations,
+   literal constants, control flow, returned keys, failure modes, per-solver
+   numerical specifications, parameter-selection semantics, a consolidated
+   threshold table, and implementation subtleties. Sections D1-D18.
+9. Repository migration record and historical April implementation appendix.
 
 The numbered Table of Contents later in the file applies only to the historical
-appendix.
+appendix. The `D`-prefixed subsections belong to the deep dive in item 8.
 
 ## Current research update
 
@@ -933,6 +937,949 @@ parallel active guides.
 Field pressure data, confirmed leaks, calibrated elevations/source heads, and
 independent nonlinear operating states are prerequisites for operational
 claims.
+
+## Module-level implementation deep dive (added 2026-08-09)
+
+### Scope, authority, and how to read this section
+
+The preceding audit section (2026-07-22) states *what each module is responsible
+for*. This section states *what each module actually computes*: exact equations,
+literal constants, argument defaults, control flow, returned keys, failure
+modes, and the cross-module conventions that are easy to violate by accident.
+
+Authority ordering is unchanged and this section does not alter it:
+
+1. Frozen protocols and generated evidence remain authoritative for their own
+   hashes, thresholds, denominators, and results.
+2. The implementation itself is authoritative for equations and tolerances.
+3. This section is a faithful reading of that implementation at the date in the
+   heading, provided so a reader does not have to reconstruct it from source.
+4. The historical April snapshot later in this document remains superseded
+   wherever it conflicts.
+
+No scientific conclusion, threshold, denominator, or evidence claim is
+introduced, revised, or reinterpreted here. Where a value below is also fixed by
+a frozen protocol, the protocol governs. Numbers quoted from source are literals
+present in the code at the audit date; if the code changes, re-read the module
+rather than trusting this prose.
+
+### D1. Shared notation, shapes, and unit conventions
+
+Every module below uses this vocabulary. Most cross-module defects come from
+breaking one of these silently.
+
+| Symbol | Meaning | Shape | Units |
+| --- | --- | --- | --- |
+| `n` / `num_nodes` | Candidate/junction count | scalar | — |
+| `m` / `num_sensors` | Instrumented node count | scalar | — |
+| `E` / `num_edges` | Pipe count | scalar | — |
+| `B` | Node-edge incidence matrix | `(n, E)` sparse CSR | — |
+| `q` | Pipe flows | `(E,)` | m³/s |
+| `d` | Nodal demand including leaks | `(n,)` | m³/s |
+| `h` | Nodal heads | `(n,)` | m (relative to node `0`) |
+| `r` | Pipe resistance coefficients | `(E,)` | s^α/m^(3α−1) |
+| `A` | Sensitivity matrix `∂h/∂l` | `(m, n)` | s/m² |
+| `x` | Leak vector | `(n,)` | m³/s |
+| `y` | Sensor residual observation | `(m,)` | m |
+
+Conventions that hold repository-wide:
+
+- **Sign.** Positive demand means water *leaves* the network at that node. A
+  leak is therefore an additional positive withdrawal, which is why
+  non-negativity (`x ≥ 0`) is a physical constraint rather than a convenience.
+- **Incidence.** `B[i, j] = +1` when pipe `j` leaves node `i`, `−1` when it
+  enters. Continuity is `B q = d`.
+- **Datum.** Node index `0` is the fixed source/reference. Its head is pinned to
+  `0`, and it absorbs any demand imbalance. Solved heads are therefore
+  *relative*, not absolute pressures.
+- **Batch orientation.** Single-sample code writes `y = A @ x`; batched code
+  writes `y = x @ A.T` with `x` shaped `(num_scenarios, n)` and `y` shaped
+  `(num_scenarios, m)`. Both appear in the tree and are equivalent.
+- **Node ID versus node index.** `WaterNetwork.nodes` holds IDs;
+  `_node_to_index` maps ID to positional index. Metric code converts explicitly
+  (`network.nodes[index]`). Confusing the two produces plausible-looking but
+  wrong graph distances.
+- **Units at the boundary.** Pipe diameter is stored and supplied in **mm** and
+  converted to metres inside the resistance calculation. Leak rates are stored
+  in **m³/s** internally but appear as **L/s** in some generated metadata keys
+  (`candidate_leak_rate_min_lps`), which are divided by 1,000 on load.
+
+### D2. `forward-model-refined/core/hydraulics.py`
+
+Pure equations with no state; every function is a `@staticmethod`.
+
+**Class constants.** `HeadLossModel.ALPHA = 1.852`, `HeadLossModel.K = 10.67`.
+
+**`compute_resistance_coefficient(roughness, diameter, length)`**
+
+```text
+d_m = diameter / 1000.0                                  # mm -> m
+r   = K * roughness**(-1.852) * length / d_m**4.87
+```
+
+Returns `r` elementwise, so it accepts scalars or `(E,)` arrays.
+
+**`head_loss(q, r)`** — signed Hazen-Williams loss:
+
+```text
+h_f = r * |q|**ALPHA * sign(q)
+```
+
+The explicit `sign(q)` factor is what allows flow reversal to be represented
+without branching.
+
+**`head_loss_derivative(q, r)`** — the diagonal Jacobian term:
+
+```text
+dh_f/dq = r * ALPHA * max(|q|, 1e-10)**(ALPHA - 1)
+```
+
+The `1e-10` floor prevents a division-by-zero singularity as `q -> 0`, where the
+true derivative of `|q|^0.852` diverges.
+
+**`ContinuityConstraint.residual(B, q, demands)`** returns `B @ q - demands`.
+
+**`HydraulicEquations`** exposes `compute_head_loss_vector` and
+`compute_head_loss_jacobian` as vectorised wrappers over the two `HeadLossModel`
+functions. It is a thin façade retained for callers that want the combined
+naming.
+
+> **Subtlety.** The roughness exponent inside
+> `compute_resistance_coefficient` is the literal `-1.852`, whereas `head_loss`
+> and `head_loss_derivative` read `HeadLossModel.ALPHA`. The two are numerically
+> identical today, but they are not coupled: changing `ALPHA` alone would change
+> the loss law without changing the resistance coefficient. Any experiment that
+> varies the exponent must edit both.
+
+### D3. `forward-model-refined/core/network.py`
+
+**`WaterNetwork(nodes, edges, demands, params)`.** Coerces `nodes` to an array,
+`edges` to `int`, `demands` to `float`, and every entry of `params`
+(`roughness`, `diameter`, `length`) to `float`. Derives `num_nodes`,
+`num_edges`, and `_node_to_index` (ID → positional index), then builds `B`.
+
+**`_build_incidence_matrix()`.** Iterates edges, appending `+1` at the source row
+and `−1` at the target row of column `j`, and assembles a
+`scipy.sparse.csr_matrix` of shape `(num_nodes, num_edges)`. Raises `ValueError`
+naming the offending edge index if either endpoint is not a known node — a
+construction-time guard rather than a later solve failure.
+
+**`validate(source_node=0, require_connected=True)`.** Accumulates *all* failures
+into a list and raises a single combined `ValueError` (`"WaterNetwork validation
+failed: " + "; ".join(errors)`) rather than failing on the first. Checks:
+
+| Check | Condition |
+| --- | --- |
+| Non-empty | `num_nodes > 0`, `num_edges > 0` |
+| Unique IDs | `len(set(nodes)) == num_nodes` |
+| Edge shape | `edges.ndim == 2` and second dimension `== 2` |
+| Endpoint validity | every `src`/`tgt` present in the node-ID set |
+| Demand length | `len(demands) == num_nodes` |
+| Pipe arrays | `length`, `diameter`, `roughness` each present, length `== num_edges`, finite, and strictly `> 0` |
+| Finiteness | `nodes`, `edges`, `demands` all finite when cast to float |
+| Source presence | `source_node` exists in the node-ID set |
+| Connectivity | `_is_connected()` over the undirected graph |
+
+**`_is_connected(node_ids, edges)`.** Builds an undirected adjacency dictionary
+and runs an iterative DFS from an arbitrary start node, returning whether the
+visited set covers every node. Iterative rather than recursive, so large
+networks cannot exhaust the Python stack.
+
+**Leak and accessor API.** `set_leak_vector(v)` stores `v` after asserting its
+length. `get_total_demands()` returns `demands + leak_vector` when a leak vector
+has been set and a defensive `demands.copy()` otherwise — callers cannot mutate
+the network's demands through the returned array. `get_num_nodes()`,
+`get_num_edges()`, and `get_incidence_matrix()` are trivial accessors.
+
+**`from_json(json_path)`** is a classmethod compatibility wrapper that imports
+`utils.loaders.load_network_from_json` *inside the method body*, deliberately
+deferring the import to avoid a circular dependency between `core` and `utils`.
+
+### D4. `forward-model-refined/core/solver.py`
+
+**Construction.**
+`HydraulicSolver(network, max_iterations=200, tolerance=1e-3, relax=0.4,
+root_tolerance=1e-9, source_index=0)`.
+
+At construction it computes `r` once for all pipes, densifies `B` with
+`.toarray()`, validates `0 <= source_index < num_nodes`, builds
+`unknown_indices` (every index except the source), and precomputes
+`edge_src_idx` / `edge_tgt_idx` by locating each edge endpoint within
+`network.nodes`. Precomputing the index arrays keeps the residual function free
+of lookups, which matters because the root finder evaluates it many times.
+
+**The formulation.** The solver makes *head* the unknown and recovers flow from
+head difference:
+
+```text
+q_j = sign(Δh_j) * ( |Δh_j| / max(r_j, 1e-12) )**(1 / ALPHA)
+```
+
+Because flow is *defined* from head difference through the inverse
+Hazen-Williams law, the energy equation is satisfied by construction and only
+continuity remains to be solved — reducing the system to `n − 1` equations in
+`n − 1` unknowns.
+
+**`solve(demands=None, leaks=None, initial_heads=None)`** in order:
+
+1. Resolve `base_demands` (falling back to `network.demands`) and require shape
+   `(n,)`; resolve `leak_vector` (defaulting to zeros) and require shape `(n,)`.
+   Both raise `ValueError` naming the expected shape.
+2. Record the leak vector on the network via `set_leak_vector()`.
+3. Form `d = base_demands + leak_vector`, compute `imbalance = sum(d)`, and if
+   `|imbalance| > 1e-12` subtract it at `source_index`. This is the demand
+   compensation step: the source supplies whatever the leaks withdraw.
+4. Short-circuit the degenerate single-node network with a fully populated
+   zero-state result and `message="single-node network"`.
+5. Compute `flow_scale = max(sum(|d[unknown_indices]|), 1e-12)` and define the
+   residual as non-source continuity divided by `flow_scale`, so the convergence
+   tolerance carries the same meaning across network sizes.
+6. Choose `x0`: zeros when `initial_heads is None`, otherwise
+   `initial_heads[unknown_indices]` (shape-checked). This argument is the hook
+   used by the Phase 2 flow-derived initialisation intervention.
+7. Call `scipy.optimize.root(..., method="hybr", tol=root_tolerance,
+   options={"maxfev": max(2000, max_iterations * 20)})`.
+8. Reassemble the full head vector with the source pinned at `0`, recover flows,
+   and compute both residuals:
+   `continuity = B @ flows − d` and
+   `energy = (h_src − h_tgt) − head_loss(flows, r)`.
+9. Return the result dictionary.
+
+**Returned keys.** `heads` `(n,)`, `flows` `(E,)`, `converged` (bool),
+`iterations` (int), `residual` (float), `residuals` (single-element list, kept
+for callers that expect a history), `balanced_demands` `(n,)`, `message` (str).
+
+**Convergence contract.**
+
+```text
+residual  = max(max|continuity|, max|energy|)
+converged = result.success AND residual < tolerance          # default 1e-3
+```
+
+Requiring *both* the backend success flag and an independently recomputed
+residual is precisely the property that let Phase 2 and the topology-prior audit
+identify solves that the backend reported as successful but which did not
+satisfy the equations.
+
+**Legacy helpers.** `_init_flows(d)` (pseudoinverse flow initialisation),
+`_project_continuity(q_trial, d)` (pseudoinverse projection onto the continuity
+manifold), and `_heads_from_flows(q)` (BFS propagation of head losses outward
+from node 0) are retained for older exploratory paths and are not called by
+`solve()`.
+
+> **Subtleties.**
+> - `relax` is accepted and stored but is **not used** by `solve()`; it is
+>   vestigial from an earlier fixed-point iteration.
+> - `iterations` is populated from `result.nfev`, i.e. *function evaluations*,
+>   not Newton iterations. Cross-solver runtime comparisons should say so.
+> - `_heads_from_flows` hardcodes node index `0` rather than `source_index`, and
+>   its BFS tree propagation assigns each node a head from a single path, which
+>   is not well defined on a cyclic graph. Auditing this helper before promoting
+>   flow-derived initialisation to a default is already recorded as an open
+>   research decision in `PROJECT_GUIDE.md`.
+
+### D5. `forward-model-refined/core/sensitivity.py`
+
+**Provenance helpers.**
+
+| Function | Behaviour |
+| --- | --- |
+| `hash_array(arr)` | SHA-256 over the array's `shape`, `dtype`, and contiguous bytes — so shape or dtype changes alter the digest |
+| `hash_file(path)` | SHA-256 streamed in 1 MiB chunks |
+| `_git_commit_or_unknown()` | `git rev-parse HEAD` from the repository root; returns `"unknown"` on any failure rather than raising |
+
+**`build_sensitivity_cache_metadata(...)`** returns a dictionary with
+`network_path`, `network_hash`, `sensor_nodes`, `epsilon`,
+`demand_vector_hash`, `source_reference_node`, `num_nodes`, `num_sensors`,
+`matrix_shape`, `created_at` (UTC, second resolution, `Z`-suffixed), and
+`code_version`. It derives `network_hash` from `network_path` and
+`demand_vector_hash` from `demands` when those are not supplied directly.
+
+**`validate_sensitivity_cache_metadata(metadata, ...)`** returns
+`(is_valid, errors)` and optionally raises. It compares `network_hash`,
+`demand_vector_hash`, `source_reference_node`, `num_nodes`, `num_sensors`, the
+**ordered** `sensor_nodes` list, `epsilon`, and `matrix_shape`. Only the checks
+whose `expected_*` argument is non-`None` are applied.
+
+> **Subtlety.** Epsilon is compared with
+> `np.isclose(..., rtol=0.0, atol=0.0)` — that is exact floating-point equality,
+> not approximate agreement. A cache written at a re-parsed or re-rounded
+> epsilon will be rejected. This strictness is deliberate: the perturbation size
+> defines the matrix.
+
+**`SensitivityAnalyzer(solver, epsilon=1e-5, method="forward",
+one_sided_if_negative=True)`.**
+
+**`compute_A(demands, baseline_leaks=None, sensor_nodes=None, method=None,
+one_sided_if_negative=None)`** proceeds as:
+
+1. Default `baseline_leaks` to zeros and validate its length; default
+   `sensor_nodes` to all nodes, coerce to `int`, and reject out-of-range indices
+   with a message naming them.
+2. Solve the baseline state. A non-converged baseline raises `RuntimeError`
+   immediately — no matrix is produced from an invalid operating point.
+3. Store `baseline_solution` on the instance and allocate `A` as `(m, n)`.
+4. Validate the finite-difference mode against `{"forward", "central"}`.
+5. For each candidate column `j`, apply the perturbation and re-solve, **warm
+   starting every perturbed solve from `baseline_heads`**:
+
+   ```text
+   forward:  A[:, j] = (h(l_j + ε) − h_baseline)[sensors] / ε
+   central:  A[:, j] = (h(l_j + ε) − h(l_j − ε))[sensors] / (2ε)
+   ```
+
+   Central differencing falls back to forward for column `j` when
+   `baseline_leaks[j] − ε < 0` and `one_sided_if_negative` is enabled, because a
+   negative baseline leak is not physically admissible.
+6. Raise `RuntimeError` naming the column index if any perturbed solve fails to
+   converge.
+
+**Returned keys.** `A`, `sensor_nodes`, `baseline_heads`, `baseline_solution`,
+`epsilon`, `column_converged` (list of bool), `failed_columns` (list of int),
+and `column_diagnostics` — one record per column with `node`, `method` (the
+mode actually used for that column), `converged`, `residual`, and `iterations`.
+
+> **Subtleties.**
+> - Because step 6 raises, a *successful return* always carries an all-`True`
+>   `column_converged` and an empty `failed_columns`. The ledger documents intent
+>   and supports callers that catch the error; it is not a silent-degradation
+>   path. This is why "sensitivity generation failed" is an all-or-nothing event
+>   in Phase 3 and the node-sensor density scaling work: a single bad column
+>   invalidates the whole matrix.
+> - `compute_A_cached()` currently calls `compute_A()` on both branches and
+>   performs no persistent caching. Real caching lives in
+>   `scripts/research_pipeline/common.py` (§D12).
+
+### D6. `forward-model-refined/simulation/measurement.py`
+
+`MeasurementModel` is a `@dataclass` with fields `sensor_nodes`,
+`sigma_abs=0.0`, `sigma_rel=0.0`, `sensor_noise_std=0.0`, and `seed=None`.
+
+**`__post_init__`.** When `sensor_noise_std > 0`, draws one multiplicative scale
+per sensor from `RandomState(seed).normal(1.0, sensor_noise_std, m)` and clips it
+at `0` from below, modelling *fixed per-instrument* quality that persists across
+readings. Otherwise the scales are all `1`.
+
+**`measure(heads, seed=None)`.**
+
+```text
+readings = heads[sensor_nodes]
+if sigma_abs <= 0 and sigma_rel <= 0:  return readings.copy()
+sigma    = (sigma_abs + sigma_rel * |readings|) * sensor_scales
+return readings + Normal(0, sigma)
+```
+
+The noise is heteroscedastic — a constant floor plus a signal-proportional term
+— which is how pressure transducers behave in practice.
+
+> **Subtlety.** When `seed is None`, `measure()` draws from the **global** NumPy
+> RNG (`np.random`) rather than a local generator. That path is not
+> independently reproducible; experiment runners pass an explicit seed.
+
+### D7. `forward-model-refined/utils/loaders.py`
+
+**`load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0)`**
+accepts both the current generator format and older edge-list variants.
+
+*Node parsing.* If `data["nodes"]` is a list of dicts, IDs come from `id` and
+demands from `demand` when present. If it is a list of scalars, those are the
+IDs and demands are left unresolved.
+
+*Edge parsing.* Dict edges read `source`, `target`, `length` (default `1000.0`),
+`diameter` (default `diameter_mm`), and `roughness` (default `roughness`). List
+or tuple edges are the legacy form; a third dict element carrying `capacity`
+maps to `length = capacity * 10`, otherwise `length = 1000.0`, and both diameter
+and roughness fall back to the function arguments.
+
+*Demand resolution order.* Node-level demands are used when present and not
+effectively all zero; otherwise `metadata.demands` is used when its length
+matches the node count; otherwise **every node is assigned `0.01` m³/s**.
+
+**`load_network_simple(num_nodes=4, num_edges=None, seed=None)`** builds a ring
+topology with `C = 130`, `D = 250` mm, `L = 1000` m on every pipe and places
+`0.05` m³/s of demand at each of the last two nodes. It is a unit-test fixture,
+not a research network.
+
+> **Subtlety.** The `0.01` m³/s uniform demand fallback and the
+> `capacity * 10` length heuristic are both silent. A dataset that reaches
+> either path will solve without complaint but is not the network its author
+> intended. Generated `network.json` files under `data/current/` carry explicit
+> demands and lengths and do not rely on either fallback.
+
+### D8. `inverse-model/solvers/base.py`
+
+**`InverseSolver`** is the abstract contract: `fit(A, y_train, val_data=None)`,
+`solve(A, y)`, and `get_info()`, plus two shared static helpers.
+
+**`validate_inputs(A, y)`** requires `A.ndim == 2`, `y.ndim in {1, 2}`, and
+agreement between `A.shape[0]` and the sensor dimension of `y`, raising
+`ValueError` with both shapes on mismatch.
+
+**`_single_or_batch(values, single)`** returns a Python scalar for a
+single-sample call and the full array for a batch, so diagnostics have a
+consistent type per call shape.
+
+**`solution_diagnostics(A, y, x, *, solver_name, objective, regularisation,
+nonnegative_mode, alpha=None, lambda_value=None, active_count=None,
+convergence_status=None, extra=None)`** computes
+
+```text
+residuals        = y_batch − x_batch @ A.T
+residual_norm    = ||residuals||_2      per row
+solution_norm_l1 = ||x||_1              per row
+solution_norm_l2 = ||x||_2              per row
+nonzero_count    = count(|x| > 1e-10)   per row
+```
+
+and returns them alongside the descriptive fields, merging any `extra` dict
+last so solver-specific keys can be added without changing the schema.
+
+**The non-negativity flags.** Three keys are always present and are the
+mechanism that keeps a genuine constrained solve distinguishable from a clipped
+unconstrained one:
+
+| Key | Meaning |
+| --- | --- |
+| `nonnegative_mode` | `"true_constraint"`, `"posthoc_clip"`, or `"none"` |
+| `post_hoc_clipping` | `nonnegative_mode == "posthoc_clip"` |
+| `true_nonnegative_constraint` | `nonnegative_mode == "true_constraint"` |
+
+Clipping a negative Ridge or LASSO coefficient to zero after fitting does not
+solve the constrained problem and generally does not reach the constrained
+optimum. Recording the distinction in every diagnostic dict makes the error
+detectable in retained evidence rather than invisible.
+
+### D9. `inverse-model/solvers/` — per-solver numerical specification
+
+#### `ols.py` / `OlsSolver`
+
+`OlsSolver(method="lstsq", non_negative=False, name="OLS")`, with `method`
+restricted to `{"lstsq", "pinv"}` at construction.
+
+`fit()` precomputes `np.linalg.pinv(A)` and records `rank` and
+`condition_number`. `_solve_single()` uses the cached pseudoinverse or
+`np.linalg.lstsq(A, y_row, rcond=None)`, then clips when `non_negative` is set.
+`solve()` stacks per-row solutions and unwraps to 1-D for a single sample.
+
+Its purpose is diagnostic: on an underdetermined, column-correlated system OLS
+attains a very small sensor residual while localising poorly. That contrast is
+the evidence behind the metric hierarchy, so the solver is retained deliberately
+rather than as a legacy artefact.
+
+#### `ridge.py` / `RidgeSolver`
+
+`RidgeSolver(lambda_range=(1e-8, 1e1), cv_folds=5, use_closed_form=False,
+n_lambdas=41, non_negative=False, verbose=1, name="Ridge")`.
+
+Objective: `min ||A x − y||² + λ ||x||²`.
+
+**Lambda selection is row-wise over sensor equations.**
+`_cross_validate_lambda()` builds a log-spaced grid of `n_lambdas` values, then
+for each lambda partitions the **sensor rows** (`RandomState(42)` permutation,
+`min(cv_folds, m)` folds) and, for every training scenario, fits the closed-form
+solution on the retained rows and scores mean squared error on the held-out
+rows. When `m < 2` it returns the first grid value without cross-validating.
+
+`_solve_closed_form_single()` evaluates
+`pinv(AᵀA + λI) @ (Aᵀ y)` — a pseudoinverse rather than a direct inverse, so a
+singular regularised normal matrix degrades gracefully.
+
+`solve()` either applies the closed form or refits
+`sklearn.linear_model.Ridge(alpha=lambda_, fit_intercept=False, max_iter=10000)`
+per scenario. `solve_with_lambda()` and the static `solve_closed_form()` expose
+the same computation at a caller-supplied lambda for sensitivity studies.
+
+Recorded selection metadata: `parameter_selection_method="row_wise_sensor_cv"`,
+`parameter_selection_metric="heldout_sensor_mse"`,
+`parameter_selection_unit="sensor_equation"`,
+`parameter_selection_uses_localisation_metrics=False`.
+
+#### `lasso.py` / `LassoSolver`
+
+`LassoSolver(lambda_range=(1e-8, 1e1), cv_folds=5, n_lambdas=41,
+non_negative=False, normalize_columns=True, max_iter=50000, max_iter_grid=None,
+normalize_grid=None, verbose=1, name="LASSO")`.
+
+Objective: `min ||A x − y||² + λ ||x||₁`.
+
+**Column scaling.** `_scale_A()` divides each column by its L2 norm (floored at
+`1e-12`) and stores the scales; `_unscale_x()` divides the fitted coefficients
+by the same scales to return leak-rate units. Without this, L1 shrinkage would
+penalise a node purely for having a small-magnitude sensitivity column, biasing
+selection toward well-observed nodes for a non-physical reason.
+
+**Lambda selection is scenario-level.** `_cv_score_lambda()` partitions
+**scenarios** (`RandomState(0)`, `max(2, min(cv_folds, n_scenarios))` folds) and
+scores either `leak_vector_mse` when true `x` is available or `measurement_mse`
+otherwise. `fit()` searches the outer product of `normalize_grid`,
+`max_iter_grid`, and the lambda grid, records every combination in `cv_grid`,
+and keeps the best. `ConvergenceWarning` is suppressed around each solve.
+
+Recorded selection metadata: `parameter_selection_method="scenario_level_cv"`,
+`parameter_selection_unit="scenario"`, `parameter_selection_metric` as above,
+`parameter_selection_source` distinguishing explicit validation data from
+training-scenario k-fold, and
+`parameter_selection_uses_localisation_metrics=False`.
+
+**`compute_l_curve(A, y, lambdas, ...)`** returns one row per lambda with
+`lambda`, `residual_norm`, and `solution_norm`, averaged across scenarios.
+
+> **Subtlety.** In `compute_l_curve` the residual is computed in **scaled**
+> coordinates (`A_scaled @ x_scaled − y`) while the solution norm is the
+> **unscaled** L1 norm. The corner location is unaffected for a fixed scaling,
+> but the two axes are not in the same coordinate system and the values should
+> not be compared against a differently scaled run.
+
+#### `nnls.py` / `NNLSSolver`
+
+`NNLSSolver(maxiter=None, fallback_tol=1e-10, name="NNLS")`.
+
+Objective: `min ||A x − y||₂` subject to `x ≥ 0` — a **true constraint**.
+
+`_solve_single()` sets `iteration_cap = maxiter or max(1000, 20 * n)` and calls
+`scipy.optimize.nnls`. On a `RuntimeError` whose message contains
+`"Maximum number of iterations reached"` it emits a `RuntimeWarning` and falls
+back to `scipy.optimize.lsq_linear(bounds=(0, inf), method="trf",
+tol=fallback_tol, lsq_solver="exact", max_iter=iteration_cap)`, raising if the
+fallback also fails. **Any other `RuntimeError` is re-raised unchanged**, so
+genuine failures are not absorbed by the fallback path.
+
+`solve()` loops rows, collecting per-row residual norm, backend method, success
+flag, and status message. `active_count` counts `x > 1e-10`. The diagnostics
+dict reports `solve_method` as a single string when every row used the same
+backend and as a per-row list otherwise, so a partial fallback is visible.
+`solve_with_diagnostics()` returns `(x, last_diagnostics)`.
+
+#### `positive_ridge.py` / `PositiveRidgeSolver`
+
+`PositiveRidgeSolver(alpha=1e-3, tol=1e-10, max_iter=None,
+name="PositiveRidge")`, rejecting negative `alpha` at construction.
+
+Objective: `min ||A x − y||² + α ||x||²` subject to `x ≥ 0` — a **true
+constraint**, achieved by augmentation rather than by clipping:
+
+```text
+A_aug = [ A ; sqrt(α) · I_n ]        y_aug = [ y ; 0_n ]
+```
+
+so that a bound-constrained least-squares solve on the augmented system is
+exactly the constrained Ridge problem. `_solve_single()` calls
+`lsq_linear(bounds=(0, inf), method="trf", tol=tol, lsq_solver="exact")` and
+clips the result at `0` to remove sub-tolerance negative values. When
+`alpha == 0` it short-circuits to plain `nnls` and synthesises a result object
+carrying `success`, `message`, `optimality=0.0`, and `cost`.
+
+Diagnostics additionally record `regularisation_norm` (the L2 norm of the
+solution), `optimality` (the backend's first-order optimality measure), and
+`cost`.
+
+#### `elastic_net.py` / `PositiveElasticNetSolver`
+
+Objective: `min ||A x − y||² + λ(α||x||₁ + (1−α)||x||²)` subject to `x ≥ 0`,
+implemented through scikit-learn's native `positive=True` coefficient
+constraint — again a true constraint rather than post-hoc clipping. Elastic Net
+is retained because pure L1 selects erratically among near-collinear columns,
+which is exactly the regime `A` occupies.
+
+### D10. `inverse-model/metrics/`
+
+**`LeakLocalizationMetrics`** supplies stable ranking, Top-k all-leak success,
+recall/precision/F1/Jaccard at `k`, exact-set recovery, symmetric support error,
+leak-rate error, NRMSE, sparsity, and the engineering bundle (graph distance,
+matched multi-leak distance, haversine geographic error, within-hop rates, and
+support/count correctness).
+
+**`LeakClassificationMetrics`** supplies thresholded confusion counts, derived
+classification metrics, threshold grids, and validation-based threshold
+selection. Module-level helpers build threshold, ROC, precision-recall, and risk
+curves.
+
+**`metrics/ambiguity.py`** is the module that makes structural
+non-identifiability measurable rather than anecdotal.
+
+**`sensitivity_column_correlation(A, zero_tol=1e-15)`.**
+
+```text
+norms      = ||A[:, j]||_2                       for each j
+normalized = A / where(norms > zero_tol, norms, 1.0)
+corr       = clip(normalizedᵀ @ normalized, −1, 1)
+```
+
+Columns whose norm is at or below `zero_tol` have their row and column zeroed,
+then the diagonal is forced to exactly `1.0`. Zeroing degenerate columns
+prevents a numerically empty column from appearing perfectly correlated with
+everything.
+
+**`ambiguity_families(A, node_ids=None, threshold=0.98)`.** Runs an iterative
+DFS over the graph whose edges are pairs with `corr >= threshold`, returning the
+connected components sorted by descending size then by smallest member. Each
+component is a set of candidate nodes whose sensor signatures are close enough
+to be practically indistinguishable.
+
+Supporting functions — `ambiguity_family_for_node`, `ambiguity_hit`,
+`ambiguity_metrics_for_sample`, `ambiguity_metrics_for_predictions` — lift a
+prediction into family space so that "landed in the correct indistinguishable
+family" can be reported separately from "identified the exact node". Ambiguity
+coverage supplements direct localisation and burden reporting and does not
+replace it.
+
+### D11. `scripts/research_pipeline/benchmark.py`
+
+This module defines what a "result" means for most benchmark tables.
+
+**`mean_confidence_interval(values, *, confidence=0.95, n_resamples=2000,
+seed=42, clusters=None)`** returns `(mean, low, high)` from a deterministic
+percentile bootstrap. Non-finite entries are filtered first, and the mean is
+computed on the finite subset. When `clusters` is supplied it must match the
+shape of `values`; whole clusters — normally simulation seeds — are then
+resampled with replacement, preserving within-seed dependence instead of
+treating every generated case as independent. When the effective sample size
+(cluster count if clustered, otherwise observation count) is `1`, or
+`n_resamples <= 0`, it degenerates to `(mean, mean, mean)` rather than
+fabricating an interval. Empty input returns `(nan, nan, nan)`.
+
+Using an i.i.d. bootstrap where a clustered one is required would understate
+intervals; the clustered path exists so that choice is explicit and auditable.
+
+**`evaluate_localisation(network, x_true, x_hat, eligible_indices=None)`**
+defines every primary localisation metric:
+
+1. True leaks are `x_true > 1e-12`; an all-zero `x_true` raises `ValueError`.
+2. `eligible` defaults to all indices; when supplied it is de-duplicated,
+   sorted, range-checked, and **required to contain every true leak** — a guard
+   that prevents scoring a candidate-restricted method on a scenario whose
+   answer was excluded from its search space.
+3. `ranking` sorts eligible indices by descending `|x_hat|` using a **stable**
+   sort, so ties resolve by node index reproducibly.
+4. `_nearest_true` selects the closest true leak by `(distance, index)`, again
+   breaking ties deterministically. Distances are evaluated both as graph hops
+   and as haversine metres.
+5. `predicted_set` is the top `leak_count` entries of the ranking;
+   `predicted_support` is every eligible index with `|x_hat| > 1e-12`.
+
+Returned keys: `true_leak_nodes` (semicolon-joined), `nearest_true_node`,
+`predicted_top_node`, `top_1_hit`, `top_3_hit`, `top_5_hit`,
+`exact_leak_set_hit`, `support_exact_leak_set_hit`, `predicted_leak_count`,
+`leak_count_correct`, `graph_distance_error`, `geographic_distance_error_m`.
+
+Note that `exact_leak_set_hit` (top-`k` equals the truth, where `k` is the known
+leak count) and `support_exact_leak_set_hit` (the full non-zero support equals
+the truth) are different and much harder metrics; the second additionally
+requires the method to have produced the right number of non-zeros.
+
+### D12. `scripts/research_pipeline/common.py`
+
+**`NetworkData`** is the loaded-network record used across the pipeline,
+exposing `num_nodes`, `num_edges`, `node_xy()`, and `node_lonlat()` alongside
+the raw JSON, a NetworkX graph view, and the source path.
+
+**`compute_or_load_full_sensitivity(network_path, cache_dir, epsilon=1e-4)`** is
+the real caching layer. Its cache key is
+
+```text
+digest = sha1( network.json bytes
+             + core/solver.py source bytes
+             + core/sensitivity.py source bytes
+             + repr(float(epsilon)) )[:12]
+```
+
+so the cache is invalidated by a change to the network, **the solver source, the
+sensitivity source**, or the perturbation size. Files are written as
+`sensitivity_all_nodes_{stem}_{digest}.npy` with a sibling
+`.metadata.json`. On a hit, the metadata is checked with
+`validate_sensitivity_cache_metadata()` against the expected network path,
+ordered sensor list, epsilon, demands, source node `0`, node/sensor counts, and
+matrix shape before the array is trusted; a legacy cache with no metadata but
+the correct `(n, n)` shape is adopted and its metadata written. It computes the
+**all-node** matrix (`sensor_nodes = range(num_nodes)`), from which sensor rows
+are selected downstream.
+
+Keying the cache on solver source bytes means a numerical change to the
+hydraulics cannot silently reuse a stale matrix — a strong reproducibility
+property worth stating in methodology writeups.
+
+**`documented_leak_range(network)`** resolves the candidate leak-rate bounds in
+m³/s, in order: `metadata.candidate_leak_rate_min_lps` /
+`candidate_leak_rate_max_lps` divided by 1,000; else the min and max of
+`nominal_leak_rate_m3s` in `leak_candidates.csv`; else the fallback
+`(0.001, 0.05)`. That fallback pair is the `1e-3`–`5e-2` m³/s range recorded as
+an open research decision in `PROJECT_GUIDE.md`, where it is noted as 1× to 72×
+the canonical network's total consumer demand.
+
+**Other helpers.** `load_network_data()`, `ensure_dirs()`,
+`stable_case_hash()` (deterministic case identity), `choose_sensor_nodes()`
+(seeded deterministic selection), `build_measurements()`, `simulate_leaks()`,
+`leak_candidate_indices()`, `graph_distance()` (`nx.shortest_path_length` hops,
+`inf` when disconnected), `euclidean_distance()`, `haversine_m()`, and
+`normalise_series()`.
+
+> **Subtlety.** The default epsilon here is `1e-4`, whereas
+> `SensitivityAnalyzer` defaults to `1e-5` and the canonical scenario metadata
+> records `1e-5`. The two defaults belong to different call paths and both are
+> intentional, but a matrix should always be attributed to the epsilon actually
+> used — which is why epsilon is part of both the cache key and the validated
+> metadata.
+
+### D13. `scripts/research_pipeline/graph_structured_inverse.py`
+
+The historical Graph Positive Ridge implementation used by the Phase 4
+reconstruction. Its earlier bounded evidence is invalidated; the module is
+retained because reconstruction and audit work reads it.
+
+**`scaled_system(matrix, observation)`** applies the preregistered objective
+scaling:
+
+```text
+scale   = ||A||_F / sqrt(m · p)
+divisor = sqrt(m) · scale
+return  A / divisor,  y / divisor,  scale
+```
+
+raising when the shapes disagree or the scale is not finite and positive. The
+purpose is to make the lambda and gamma grids comparable across matrices of
+different magnitude and size.
+
+**`combinatorial_laplacian(graph, node_ids)`** builds an unweighted simple graph
+restricted to `node_ids` (dropping self-loops and out-of-set edges), forms
+`L = D − Adj`, divides by the spectral radius (largest eigenvalue, required to
+be finite and positive), and returns `L_normalised`, its matrix square root, and
+the radius. The square root comes from a symmetric eigendecomposition with
+eigenvalues below `1e-12 × max` clamped to zero, so tiny negative eigenvalues
+from round-off cannot produce NaNs.
+
+**`solve_graph_positive_ridge(matrix, observation, laplacian_sqrt,
+lambda_value, gamma_value, *, tolerance=1e-10, max_iterations=1000)`** solves
+
+```text
+min ||A_s x − y_s||² + λ||x||² + γ xᵀL x     subject to  x ≥ 0
+```
+
+by stacking `[A_s ; sqrt(λ)·I ; sqrt(γ)·L^{1/2}]` against `[y_s ; 0 ; 0]` and
+calling `lsq_linear(bounds=(0, inf), method="trf", lsq_solver="exact")`. Blocks
+are appended only when their coefficient is strictly positive. Validity requires
+`result.success`, an all-finite solution, **and** `min(x) >= −1e-12`; the
+returned `x` is then clipped at zero. Returns a frozen `GraphInverseResult` with
+`x`, `success`, `status`, `message`, `iterations`, `elapsed_seconds`,
+`scaled_residual_norm`, and `optimality`.
+
+**`solution_spread(x)`** returns the oversmoothing diagnostics: `solution_l1`,
+`solution_l2`, `nonzero_count` (`x > 1e-8`), `effective_support_size`
+(`(L1/L2)²`), and `normalised_entropy` (Shannon entropy of the normalised
+positive mass divided by `log n`). These quantify the concern that a graph prior
+spreads mass across neighbours instead of localising it.
+
+### D14. `scripts/research_pipeline/verified_topology_prior.py`
+
+The corrected, independently verified replacement for the invalidated Phase 4
+solver. Its distinguishing feature is that it does not trust a backend success
+flag: it recomputes optimality conditions and makes a hard validity decision.
+
+**Frozen dataclasses.** `AugmentedSystem`, `ObjectiveDiagnostics`,
+`KKTDiagnostics`, `SolverComparison`, `VerifiedBoundedResult`,
+`UnrestrictedStationarity`, and `VerifiedUnrestrictedResult` — all
+`@dataclass(frozen=True)`, so a recorded diagnostic cannot be mutated after
+assessment.
+
+**`validate_laplacian_factor(..., tolerance=1e-10)`** checks that the supplied
+factor is symmetric, positive semi-definite (`min eigenvalue >= −tolerance`),
+and reconstructs its parent matrix within tolerance, returning the three boolean
+verdicts alongside the measured errors.
+
+**`kkt_diagnostics(matrix, observation, x)`** computes, in float64:
+
+```text
+residual        = A x − y
+gradient        = 2 Aᵀ residual
+operator_norm   = ||A||_2
+x_scale         = max( ||x||_inf , ||y|| / operator_norm , tiny )
+gradient_scale  = max( 2 · operator_norm · (||A x|| + ||y||) , tiny )
+active_threshold= sqrt(float_eps) · x_scale
+free            = x >  active_threshold
+active          = x <= active_threshold
+```
+
+and from those the four lower-bound KKT quantities: `primal` (`max(0, −min x)`),
+`stationarity` (`max|gradient|` over free variables), `dual`
+(`max(0, −gradient)` over active variables), and `complementarity`
+(`max|x · gradient|`), plus a projected-gradient measure. Each is reported both
+absolutely and normalised by the scale terms, so the criterion is invariant to
+the magnitude of `A` and `y`.
+
+**The validity contract.** `_validity_reasons()` marks a solution invalid when
+any of the normalised `stationarity`, `dual`, `complementarity`, or
+`projected_gradient_lipschitz` measures exceeds **`1e-8`**. This is the frozen
+numerical contract referenced throughout the topology-prior workstream — the
+threshold against which 15,081 of 23,040 reconstructed legacy test solves failed
+despite reporting backend success, and the same limit the two retained primary
+test failures exceeded at `1.94e-7`.
+
+**Solve and compare.** `solve_verified_bounded()` and
+`solve_verified_unrestricted()` produce solutions with attached diagnostics;
+`compare_solutions(..., support_threshold=1e-8)` measures agreement between
+independent backends; `relative_residual()` provides the scale-free fit measure;
+`assess_bounded_solution()` combines objective, KKT, and comparison evidence
+into the recorded verdict. `result_scalar_record()` and
+`unrestricted_result_scalar_record()` flatten a result into the row schema used
+by the frozen evidence tables.
+
+### D15. `scripts/research_pipeline/nonlinear_refinement.py`
+
+Re-tests a ranked shortlist using **full nonlinear hydraulic solves**, escaping
+the linearisation error inherent in `A`.
+
+**`NonlinearHydraulicRefiner(solver, demands, sensor_indices, leak_bounds, *,
+max_nfev=30, fit_pressure_bias=False, baseline_initial_heads=None)`** validates
+`0 <= leak_min < leak_max` and `max_nfev >= 2`, then solves and stores the
+baseline state, raising `RuntimeError` if the baseline does not converge.
+
+**`simulate(nodes, rates, initial_heads=None)`** places `rates` at `nodes`,
+solves warm-started from the stored baseline heads, and returns the sensor-space
+**response** `h[sensors] − baseline_h[sensors]` together with the raw solve
+result — the same residual quantity the linear model approximates, so linear and
+nonlinear scores are directly comparable.
+
+**`refine(observed_residual, source_prediction, eligible_indices, *, k=5,
+leak_count=1, max_leak_count=2, complexity_penalty=1.0,
+ridge_prior_strength=0.0, sensitivity_A=None, sensor_sigma=None)`**:
+
+1. Validates that `observed_residual` has one entry per sensor and
+   `source_prediction` one per node, that `max_leak_count >= 1`, and that both
+   penalties are non-negative.
+2. Determines the leak-count hypotheses: a single known count, or
+   `1 .. min(max_leak_count, |eligible|)` when `leak_count is None`.
+3. Builds the shortlist as the top `min(max(k, max(leak_counts)), |eligible|)`
+   eligible indices by descending `|source_prediction|`, using a stable sort.
+4. Sets the per-sensor scale: the supplied `sensor_sigma`, or a uniform
+   `max(||observed|| / sqrt(m), 1e-8)`, rejecting any non-positive or
+   wrongly shaped vector.
+5. Enumerates node combinations at each hypothesised count, fits leak rates
+   within `leak_bounds` using `scipy.optimize.least_squares` (bounded, capped at
+   `max_nfev` evaluations) with `nnls` support, and scores each candidate.
+
+Results are returned as a frozen `NonlinearRefinementResult` carrying the
+refined `prediction`, the `shortlisted_nodes`, the `best_fit`, and every
+`candidate_fits` record — each a `NonlinearCandidateFit` with `nodes`, `rates`,
+`residual_norm`, `converged`, `hydraulic_failures`, `function_evaluations`,
+`selection_score`, and `parameter_count`. Retaining the full candidate table,
+including hydraulic failures, keeps failed attempts in the denominator.
+
+Because a model with more leaks can always fit at least as well,
+`complexity_penalty` is applied in the selection score so that count hypotheses
+are compared fairly rather than always favouring the largest.
+
+### D16. Cross-cutting: parameter-selection semantics
+
+Different estimators select their hyperparameters against different objectives
+and different units of resampling. Comparing methods without accounting for this
+would confound the estimator with its tuning protocol, so every solver records
+its own selection metadata.
+
+| Solver | Selection unit | Selection metric | Uses localisation metrics | Resampling seed |
+| --- | --- | --- | --- | --- |
+| `RidgeSolver` | sensor equation (rows of `A`) | held-out sensor MSE | No | `RandomState(42)` |
+| `LassoSolver` | scenario | leak-vector MSE if truth supplied, else measurement MSE | No | `RandomState(0)` |
+| `NNLSSolver` | none — no hyperparameter | — | — | — |
+| `PositiveRidgeSolver` | none — `alpha` supplied by the caller | — | — | — |
+| `PositiveElasticNetSolver` | none — supplied by the caller | — | — | — |
+| `solve_graph_positive_ridge` | workstream protocol grid over `λ`, `γ` | protocol-defined | Per protocol | Per protocol |
+
+The recurring `parameter_selection_uses_localisation_metrics=False` flag is the
+important one: lambda is chosen to fit **sensor measurements**, not to minimise
+graph distance. A method can therefore be optimally tuned by its own criterion
+and still localise poorly, which is the same distinction the metric hierarchy
+enforces and which the grouped Phase 0 protocol examined directly.
+
+### D17. Cross-cutting: numerical constants and thresholds
+
+Every literal below is read from the implementation at the audit date. Where a
+frozen protocol also fixes a value, the protocol governs.
+
+| Constant | Value | Location | Role |
+| --- | --- | --- | --- |
+| `ALPHA` | `1.852` | `hydraulics.py` | Hazen-Williams flow exponent |
+| `K` | `10.67` | `hydraulics.py` | Hazen-Williams constant |
+| Derivative floor | `1e-10` | `hydraulics.py` | Guards `q -> 0` singularity |
+| `tolerance` | `1e-3` | `solver.py` | Combined continuity/energy convergence limit |
+| `root_tolerance` | `1e-9` | `solver.py` | SciPy `hybr` tolerance |
+| `maxfev` | `max(2000, 20 × max_iterations)` | `solver.py` | Root-finder evaluation cap |
+| Imbalance trigger | `1e-12` | `solver.py` | Source demand compensation threshold |
+| `flow_scale` floor | `1e-12` | `solver.py` | Residual normalisation guard |
+| Resistance floor | `1e-12` | `solver.py` | Guard in inverse Hazen-Williams |
+| `epsilon` | `1e-5` | `sensitivity.py` | Finite-difference step (analyzer default) |
+| `epsilon` | `1e-4` | `common.py` | Finite-difference step (cached all-node path default) |
+| Epsilon cache comparison | `rtol=0, atol=0` | `sensitivity.py` | Exact equality required |
+| `zero_tol` | `1e-15` | `ambiguity.py` | Degenerate-column detection |
+| Ambiguity threshold | `0.98` | `ambiguity.py` | Family membership correlation |
+| Non-zero coefficient | `1e-10` | `base.py`, `nnls.py` | Support and active-count detection |
+| True-leak / support | `1e-12` | `benchmark.py` | Truth and predicted-support detection |
+| Bootstrap resamples | `2000` | `benchmark.py` | Percentile bootstrap |
+| Bootstrap seed | `42` | `benchmark.py` | Determinism |
+| Confidence | `0.95` | `benchmark.py` | Interval level |
+| NNLS iteration cap | `max(1000, 20 × n)` | `nnls.py` | Before fallback |
+| `fallback_tol` | `1e-10` | `nnls.py` | Bounded-least-squares fallback |
+| `alpha` | `1e-3` | `positive_ridge.py` | Default constrained Ridge strength |
+| `tol` | `1e-10` | `positive_ridge.py` | Bounded solve tolerance |
+| Graph solve `tolerance` | `1e-10` | `graph_structured_inverse.py` | Bounded solve tolerance |
+| Graph `max_iterations` | `1000` | `graph_structured_inverse.py` | Iteration cap |
+| Negativity allowance | `−1e-12` | `graph_structured_inverse.py` | Validity floor before clipping |
+| Eigenvalue clamp | `1e-12 × max` | `graph_structured_inverse.py` | Laplacian square-root stability |
+| Spread active count | `1e-8` | `graph_structured_inverse.py` | Oversmoothing diagnostics |
+| **KKT validity limit** | **`1e-8`** | `verified_topology_prior.py` | Frozen numerical validity contract |
+| Laplacian factor check | `1e-10` | `verified_topology_prior.py` | Symmetry/PSD/reconstruction |
+| Support comparison | `1e-8` | `verified_topology_prior.py` | Cross-solver agreement |
+| Refiner `max_nfev` | `30` | `nonlinear_refinement.py` | Per-candidate evaluation cap |
+| Sigma floor | `1e-8` | `nonlinear_refinement.py` | Residual-scale guard |
+| Default demand fallback | `0.01` m³/s | `loaders.py` | Applied only when no demand data exists |
+| Leak-range fallback | `(0.001, 0.05)` m³/s | `common.py` | Applied only when metadata and CSV are absent |
+
+### D18. Cross-cutting: implementation subtleties to carry forward
+
+These are factual properties of the current implementation. Several are already
+recorded as open decisions or limitations elsewhere in the canonical
+documentation; the cross-references are given so this section adds detail
+without creating a competing claim.
+
+1. **Two epsilon defaults coexist** — `1e-5` in `SensitivityAnalyzer` and `1e-4`
+   in `compute_or_load_full_sensitivity`. Both are intentional for their call
+   paths. Always attribute a matrix to the epsilon recorded in its metadata.
+2. **`compute_A` raises on the first failed column**, so a successful return
+   always has an empty `failed_columns`. Sensitivity generation is all-or-nothing
+   per network, which is why large-network failures in Phase 3 and the
+   node-sensor density scaling grid are reported at matrix granularity.
+3. **`relax` is unused** in `HydraulicSolver.solve()`.
+4. **`iterations` is `nfev`**, i.e. function evaluations, not solver iterations.
+5. **`_heads_from_flows` hardcodes node `0`** rather than `source_index` and is
+   not well defined on cyclic graphs. Auditing it before promoting flow-derived
+   initialisation to a default is an open decision in `PROJECT_GUIDE.md`.
+6. **The Hazen-Williams roughness exponent is duplicated** as a literal in
+   `compute_resistance_coefficient` and as `ALPHA` elsewhere; they are not
+   coupled.
+7. **`MeasurementModel.measure` uses the global NumPy RNG** when no seed is
+   passed. Runners pass explicit seeds.
+8. **`load_network_from_json` has two silent fallbacks** — uniform `0.01` m³/s
+   demands and `length = capacity × 10` for a legacy edge form. Current
+   `data/current/` networks trigger neither.
+9. **Epsilon cache validation is exact-equality**, by design.
+10. **`compute_l_curve` mixes scaled residual with unscaled solution norm**; its
+    axes are not in a single coordinate system.
+11. **`RidgeSolver.solve` refits scikit-learn per scenario** inside a loop when
+    not using the closed form. This is a runtime characteristic, not a
+    correctness issue, but it dominates cost in large sweeps.
+12. **The documented candidate leak range is a known open decision.** The
+    `(0.001, 0.05)` m³/s fallback in `documented_leak_range` corresponds to the
+    range recorded in `PROJECT_GUIDE.md` as 1× to 72× the canonical network's
+    total consumer demand, with non-convergence for a large share of candidates
+    and linearisation error above 90%.
+13. **Clipping is not constraining.** `nonnegative_mode` distinguishes
+    `posthoc_clip` from `true_constraint` in every diagnostic dict. Scientific
+    comparisons must preserve the distinction.
+14. **Hyphenated implementation directories are not importable packages.**
+    `forward-model-refined` and `inverse-model` are placed on `sys.path` by
+    `scripts/project_paths.py::add_project_paths()`, which is why modules import
+    as `from core.solver import HydraulicSolver`. Pyright resolves them through
+    `extraPaths` in `pyproject.toml`. Renaming would break frozen path strings
+    in retained manifests; this is recorded as a known limitation rather than a
+    pending fix.
 
 ## Repository consolidation and path migration (2026-07-18)
 
