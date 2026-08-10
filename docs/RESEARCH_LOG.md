@@ -960,3 +960,87 @@ to discard, not which to crown.
 - Practical effect thresholds, the interaction rule, failure denominators,
   retained placements, solver definitions, partitions, and reporting rules are
   fixed in the preregistration before any locked-test state is generated.
+
+## 2026-08-10 - Solver–placement generalisation pilot: run, results, and what it settles
+
+**What was run**
+
+- The preregistered pilot was implemented and executed under its frozen protocol
+  on both datasets. `PREREGISTRATION.sha256` was verified at run time by the
+  runner itself, which refuses to generate any state if the protocol has drifted.
+  This closes the `REPRODUCTION.md` gate that required checksum-enforcing code
+  before the locked test could be opened.
+- New code: `scripts/research_pipeline/pilot_solver_contrasts.py` (estimands and
+  the frozen decision rule), `scripts/benchmarks/run_solver_placement_pilot.py`
+  (staged runner), `scripts/benchmarks/write_solver_placement_pilot_report.py`
+  (report generated from the artefacts, not hand-typed),
+  `tests/test_solver_placement_pilot.py` (17 tests).
+- `tau=1.0` and `prior_variance=0.1` were fixed constants, not selections. The
+  validation partition was generated for partition integrity and used to tune
+  nothing, so no locked-test information could reach a design choice.
+
+**Results**
+
+- **The solver main effect replicates.** Within-two-hop success rises by
+  `+0.209` `[+0.169, +0.241]` on n45/12 and `+0.209` `[+0.138, +0.282]` on
+  n60/12. Adverse tail improves by `-4.0` `[-5.33, -3.00]` and `-5.67`
+  `[-7.67, -4.00]` hops. Both clear both thresholds on both networks.
+- **No layout favours NNLS.** Every placement's solver contrast is positive on
+  both networks and clears the primary threshold.
+- **`greedy_condition` is a trade-off, not a clear win.** Its p90 interval is
+  `[-3.0, 0.0]` on n45 and `[-4.0, +1.0]` on n60; neither clears `-0.5`. The
+  co-primary safeguard is what separates this from the three other layouts, and
+  a primary-only rule would have reported four clean wins instead of two.
+- **One interaction replicates: `nearest_competitor` × solver**, `+0.220`
+  `[+0.166, +0.258]` on n45 and `+0.157` `[+0.115, +0.196]` on n60. The
+  amplitude-adjusted separation objective helps specifically the solver whose
+  assumptions it encodes. This confirms on fresh states and a second network what
+  the rejection pilot v2 could only hypothesise from a single downgraded verdict.
+- **The other interaction does not replicate.** `current_reference` × solver is
+  `-0.034` `[-0.066, -0.005]` on n45 and `+0.037` `[-0.010, +0.080]` on n60 — the
+  sign flips. The n45 interval excludes zero while sitting far below `+0.05`,
+  which is precisely the case the practical-effect rule exists to catch.
+
+**Incidental findings worth keeping**
+
+- **The v2 D-optimality duplication is network- and state-dependent.** On fresh
+  n45/12 states `d_optimal` did *not* reproduce the `greedy_condition` layout; it
+  differed by one sensor (node 14 versus node 27). On n60/12 it duplicated the
+  layout exactly, giving an identically zero interaction. v2's "log-det is a
+  re-derivation of the condition-number heuristic" claim was therefore a property
+  of that network *and those states*, not a stable fact about the objective.
+- **Both datasets landed exactly on the feasibility floor**: 10 usable
+  locked-test states of 12 attempted, against a floor of 10. n45 also lost one
+  validation state. All failures were retained in their denominators and none was
+  replaced. n45's two failures were baseline-solve non-convergence, n60's were
+  sensitivity-column non-convergence.
+- The state losses disturbed the matched/mismatch balance in **opposite**
+  directions — n45 lost two mismatch states, n60 lost two matched states — and
+  the two networks still agree. That makes the agreement more convincing, not
+  less.
+- NNLS-to-BVLS fallbacks: 1,972 on n45 and 4,668 on n60, recorded as the protocol
+  requires. The underlying `scipy.optimize.nnls` singular-active-set issue noted
+  in v2 is unchanged.
+- Abstention is identical across solvers within a placement by construction: it is
+  decided from the observed residual norm against the detection floor before any
+  solver runs.
+
+**Decision**
+
+- The pilot's estimates are final. Its **verdicts** carry the label "threshold
+  rule not yet ratified" until the sign-off block in
+  `results/current/solver_placement_generalisation_pilot_v1/THRESHOLD_RATIFICATION.md`
+  is completed. The estimates and intervals do not carry that label: the rule is
+  applied as a separate layer, so any revised threshold re-applies to the stored
+  contrasts in seconds without re-running the pilot.
+- The thresholds were frozen and checksummed *before* any locked-test state
+  existed, which is the statistical requirement v2 failed. Ratification here is
+  governance, not validity.
+- This pilot does **not** rank placements, promote an objective, revive the
+  coherence objectives, or authorise the sensor-count/objective sweep. A
+  placement decision still requires a separate protocol.
+- The live research axis is the solver, specifically the amplitude-adjusted
+  nearest-signature matcher and its coupling to the separation objective. That
+  coupling is now the only replicated interaction in the evidence base.
+- Evidence: `results/current/solver_placement_generalisation_pilot_v1/`, report
+  `solver_placement_pilot_v1_report.md`.

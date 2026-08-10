@@ -1,0 +1,17 @@
+dataset,estimand,placement,metric,estimate,ci_low,ci_high,n_states,n_resamples,confidence,n_finite_resamples,is_diagnostic_only
+n60_sensors12,solver_contrast,current_reference,within_2_hop,0.18147113594040976,0.11219934315008116,0.24260628465804068,10,2000,0.95,2000,False
+n60_sensors12,solver_contrast,greedy_condition,within_2_hop,0.14487895716945992,0.06833131610845751,0.22270891272791396,10,2000,0.95,2000,False
+n60_sensors12,solver_contrast,nearest_competitor,within_2_hop,0.30167597765363136,0.2124935747663551,0.38988943021578176,10,2000,0.95,2000,False
+n60_sensors12,solver_contrast,d_optimal,within_2_hop,0.14487895716945992,0.06833131610845751,0.22270891272791396,10,2000,0.95,2000,True
+n60_sensors12,solver_main_effect,,within_2_hop,0.2093420235878337,0.1377967913410752,0.2822476346585499,10,2000,0.95,2000,False
+n60_sensors12,interaction,current_reference,within_2_hop,0.036592178770949835,-0.01023153949499643,0.0795973419834507,10,2000,0.95,2000,False
+n60_sensors12,interaction,nearest_competitor,within_2_hop,0.15679702048417143,0.11503662411350113,0.1960537658802179,10,2000,0.95,2000,False
+n60_sensors12,interaction,d_optimal,within_2_hop,0.0,0.0,0.0,10,2000,0.95,2000,True
+n60_sensors12,solver_contrast,current_reference,p90_graph_distance,-8.0,-9.0,-5.0,10,2000,0.95,2000,False
+n60_sensors12,solver_contrast,greedy_condition,p90_graph_distance,-1.0,-4.0,1.0,10,2000,0.95,2000,False
+n60_sensors12,solver_contrast,nearest_competitor,p90_graph_distance,-8.0,-10.0,-6.0,10,2000,0.95,2000,False
+n60_sensors12,solver_contrast,d_optimal,p90_graph_distance,-1.0,-4.0,1.0,10,2000,0.95,2000,True
+n60_sensors12,solver_main_effect,,p90_graph_distance,-5.666666666666667,-7.666666666666667,-4.0,10,2000,0.95,2000,False
+n60_sensors12,interaction,current_reference,p90_graph_distance,-7.0,-9.0,-4.0,10,2000,0.95,2000,False
+n60_sensors12,interaction,nearest_competitor,p90_graph_distance,-7.0,-9.0,-4.0,10,2000,0.95,2000,False
+n60_sensors12,interaction,d_optimal,p90_graph_distance,0.0,0.0,0.0,10,2000,0.95,2000,True

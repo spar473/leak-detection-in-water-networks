@@ -1,0 +1,295 @@
+state_id,scope,method,replicate_id,reason,count,scenario_id,leak_node,magnitude,magnitude_fraction,solver
+locked_test_00,solver_fallback,current_reference,0.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,1.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,2.0,13 NNLS solves fell back to bounded least squares,13.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,3.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,4.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,5.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,6.0,19 NNLS solves fell back to bounded least squares,19.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,7.0,24 NNLS solves fell back to bounded least squares,24.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,8.0,13 NNLS solves fell back to bounded least squares,13.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,current_reference,9.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,0.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,1.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,2.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,3.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,4.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,5.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,6.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,7.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,8.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,greedy_condition,9.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,d_optimal,1.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,d_optimal,2.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,d_optimal,3.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,d_optimal,5.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,d_optimal,6.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_00,solver_fallback,d_optimal,7.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n006_f0.05,6.0,3.571233553645761e-05,0.05,nnls_bvls
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n031_f0.20,31.0,0.00014284934214583045,0.2,nnls_bvls
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n035_f0.05,35.0,3.571233553645761e-05,0.05,nnls_bvls
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n042_f0.05,42.0,3.571233553645761e-05,0.05,nnls_bvls
+locked_test_01,solver_fallback,current_reference,0.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,1.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,2.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,3.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,4.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,5.0,11 NNLS solves fell back to bounded least squares,11.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,6.0,11 NNLS solves fell back to bounded least squares,11.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,7.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,8.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,current_reference,9.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,0.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,1.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,2.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,3.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,4.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,5.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,6.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,7.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,8.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,greedy_condition,9.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,0.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,1.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,2.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,3.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,4.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,5.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,6.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,7.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,8.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_01,solver_fallback,d_optimal,9.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n001_f0.20,1.0,0.00018031767986549386,0.2,nnls_bvls
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n008_f0.20,8.0,0.00018031767986549386,0.2,nnls_bvls
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n009_f0.20,9.0,0.00018031767986549386,0.2,nnls_bvls
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n010_f0.05,10.0,4.5079419966373465e-05,0.05,nnls_bvls
+locked_test_02,solver_fallback,current_reference,0.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,1.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,2.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,3.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,4.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,5.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,6.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,7.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,8.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,current_reference,9.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,0.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,1.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,2.0,13 NNLS solves fell back to bounded least squares,13.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,3.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,4.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,5.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,6.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,7.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,8.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,greedy_condition,9.0,11 NNLS solves fell back to bounded least squares,11.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,0.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,1.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,2.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,3.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,4.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,5.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,6.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,7.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,8.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_02,solver_fallback,d_optimal,9.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,0.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,1.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,2.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,3.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,4.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,5.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,6.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,7.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,8.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,current_reference,9.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,0.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,1.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,2.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,3.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,5.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,7.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,8.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_03,solver_fallback,greedy_condition,9.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_04,scenario,,,hydraulic solve did not converge,,locked_test_04_n031_f0.20,31.0,0.00013627375946126668,0.2,nnls_bvls
+locked_test_04,solver_fallback,current_reference,0.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,1.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,2.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,3.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,4.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,5.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,6.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,7.0,6 NNLS solves fell back to bounded least squares,6.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,8.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,current_reference,9.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,greedy_condition,3.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,greedy_condition,6.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,greedy_condition,7.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,0.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,1.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,3.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,4.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,5.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,6.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,7.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,8.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_04,solver_fallback,d_optimal,9.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_05,scenario,,,hydraulic solve did not converge,,locked_test_05_n033_f0.05,33.0,4.619398980323927e-05,0.05,nnls_bvls
+locked_test_05,solver_fallback,current_reference,0.0,26 NNLS solves fell back to bounded least squares,26.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,1.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,2.0,22 NNLS solves fell back to bounded least squares,22.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,3.0,22 NNLS solves fell back to bounded least squares,22.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,4.0,17 NNLS solves fell back to bounded least squares,17.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,5.0,23 NNLS solves fell back to bounded least squares,23.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,6.0,22 NNLS solves fell back to bounded least squares,22.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,7.0,20 NNLS solves fell back to bounded least squares,20.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,8.0,23 NNLS solves fell back to bounded least squares,23.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,current_reference,9.0,23 NNLS solves fell back to bounded least squares,23.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,0.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,1.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,2.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,3.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,4.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,5.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,6.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,7.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,8.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,greedy_condition,9.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,0.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,1.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,2.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,3.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,4.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,5.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,6.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,8.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_05,solver_fallback,d_optimal,9.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,0.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,1.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,2.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,3.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,4.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,5.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,6.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,7.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,8.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,current_reference,9.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_06,solver_fallback,greedy_condition,7.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_07,scenario,,,hydraulic solve did not converge,,locked_test_07_n019_f0.20,19.0,0.00013946086771853312,0.2,nnls_bvls
+locked_test_07,scenario,,,hydraulic solve did not converge,,locked_test_07_n029_f0.05,29.0,3.486521692963328e-05,0.05,nnls_bvls
+locked_test_07,solver_fallback,current_reference,0.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,1.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,2.0,13 NNLS solves fell back to bounded least squares,13.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,3.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,4.0,17 NNLS solves fell back to bounded least squares,17.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,5.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,6.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,7.0,17 NNLS solves fell back to bounded least squares,17.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,8.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,current_reference,9.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,0.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,1.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,2.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,3.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,4.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,5.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,6.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,7.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,8.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,greedy_condition,9.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,0.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,1.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,2.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,3.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,4.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,5.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,6.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,7.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_07,solver_fallback,d_optimal,8.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_08,scenario,,,hydraulic solve did not converge,,locked_test_08_n031_f0.05,31.0,4.5673041216560446e-05,0.05,nnls_bvls
+locked_test_08,solver_fallback,current_reference,0.0,19 NNLS solves fell back to bounded least squares,19.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,1.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,2.0,13 NNLS solves fell back to bounded least squares,13.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,3.0,19 NNLS solves fell back to bounded least squares,19.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,4.0,14 NNLS solves fell back to bounded least squares,14.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,5.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,6.0,18 NNLS solves fell back to bounded least squares,18.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,7.0,18 NNLS solves fell back to bounded least squares,18.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,8.0,21 NNLS solves fell back to bounded least squares,21.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,current_reference,9.0,14 NNLS solves fell back to bounded least squares,14.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,0.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,1.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,2.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,3.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,4.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,5.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,6.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,7.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,8.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,greedy_condition,9.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,0.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,1.0,20 NNLS solves fell back to bounded least squares,20.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,2.0,19 NNLS solves fell back to bounded least squares,19.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,3.0,17 NNLS solves fell back to bounded least squares,17.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,4.0,17 NNLS solves fell back to bounded least squares,17.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,5.0,19 NNLS solves fell back to bounded least squares,19.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,6.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,7.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,8.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_08,solver_fallback,d_optimal,9.0,17 NNLS solves fell back to bounded least squares,17.0,,,,,nnls_bvls
+locked_test_09,state,,,RuntimeError: nominal baseline solve did not converge; cannot build the design sensitivity matrix,,,,,,nnls_bvls
+locked_test_10,state,,,RuntimeError: nominal baseline solve did not converge; cannot build the design sensitivity matrix,,,,,,nnls_bvls
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n022_f0.05,22.0,4.697720564937399e-05,0.05,nnls_bvls
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n027_f0.05,27.0,4.697720564937399e-05,0.05,nnls_bvls
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n027_f0.20,27.0,0.00018790882259749596,0.2,nnls_bvls
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n034_f0.05,34.0,4.697720564937399e-05,0.05,nnls_bvls
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n044_f0.20,44.0,0.00018790882259749596,0.2,nnls_bvls
+locked_test_11,solver_fallback,current_reference,0.0,17 NNLS solves fell back to bounded least squares,17.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,1.0,12 NNLS solves fell back to bounded least squares,12.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,2.0,21 NNLS solves fell back to bounded least squares,21.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,3.0,21 NNLS solves fell back to bounded least squares,21.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,4.0,11 NNLS solves fell back to bounded least squares,11.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,5.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,6.0,16 NNLS solves fell back to bounded least squares,16.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,7.0,10 NNLS solves fell back to bounded least squares,10.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,8.0,18 NNLS solves fell back to bounded least squares,18.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,current_reference,9.0,18 NNLS solves fell back to bounded least squares,18.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,0.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,1.0,5 NNLS solves fell back to bounded least squares,5.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,2.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,3.0,11 NNLS solves fell back to bounded least squares,11.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,4.0,15 NNLS solves fell back to bounded least squares,15.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,5.0,9 NNLS solves fell back to bounded least squares,9.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,6.0,11 NNLS solves fell back to bounded least squares,11.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,7.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,8.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,greedy_condition,9.0,8 NNLS solves fell back to bounded least squares,8.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,0.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,1.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,2.0,4 NNLS solves fell back to bounded least squares,4.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,4.0,7 NNLS solves fell back to bounded least squares,7.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,5.0,2 NNLS solves fell back to bounded least squares,2.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,6.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,7.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,8.0,3 NNLS solves fell back to bounded least squares,3.0,,,,,nnls_bvls
+locked_test_11,solver_fallback,d_optimal,9.0,1 NNLS solves fell back to bounded least squares,1.0,,,,,nnls_bvls
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n006_f0.05,6.0,3.571233553645761e-05,0.05,nearest_signature
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n031_f0.20,31.0,0.00014284934214583045,0.2,nearest_signature
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n035_f0.05,35.0,3.571233553645761e-05,0.05,nearest_signature
+locked_test_01,scenario,,,hydraulic solve did not converge,,locked_test_01_n042_f0.05,42.0,3.571233553645761e-05,0.05,nearest_signature
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n001_f0.20,1.0,0.00018031767986549386,0.2,nearest_signature
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n008_f0.20,8.0,0.00018031767986549386,0.2,nearest_signature
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n009_f0.20,9.0,0.00018031767986549386,0.2,nearest_signature
+locked_test_02,scenario,,,hydraulic solve did not converge,,locked_test_02_n010_f0.05,10.0,4.5079419966373465e-05,0.05,nearest_signature
+locked_test_04,scenario,,,hydraulic solve did not converge,,locked_test_04_n031_f0.20,31.0,0.00013627375946126668,0.2,nearest_signature
+locked_test_05,scenario,,,hydraulic solve did not converge,,locked_test_05_n033_f0.05,33.0,4.619398980323927e-05,0.05,nearest_signature
+locked_test_07,scenario,,,hydraulic solve did not converge,,locked_test_07_n019_f0.20,19.0,0.00013946086771853312,0.2,nearest_signature
+locked_test_07,scenario,,,hydraulic solve did not converge,,locked_test_07_n029_f0.05,29.0,3.486521692963328e-05,0.05,nearest_signature
+locked_test_08,scenario,,,hydraulic solve did not converge,,locked_test_08_n031_f0.05,31.0,4.5673041216560446e-05,0.05,nearest_signature
+locked_test_09,state,,,RuntimeError: nominal baseline solve did not converge; cannot build the design sensitivity matrix,,,,,,nearest_signature
+locked_test_10,state,,,RuntimeError: nominal baseline solve did not converge; cannot build the design sensitivity matrix,,,,,,nearest_signature
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n022_f0.05,22.0,4.697720564937399e-05,0.05,nearest_signature
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n027_f0.05,27.0,4.697720564937399e-05,0.05,nearest_signature
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n027_f0.20,27.0,0.00018790882259749596,0.2,nearest_signature
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n034_f0.05,34.0,4.697720564937399e-05,0.05,nearest_signature
+locked_test_11,scenario,,,hydraulic solve did not converge,,locked_test_11_n044_f0.20,44.0,0.00018790882259749596,0.2,nearest_signature

@@ -71,14 +71,37 @@ The n45/12 sensor-placement rejection pilot v2 is retained as exploratory
 evidence at `results/current/sensor_placement_rejection_pilot_v2/`. It does not
 support extending the planned placement-objective sweep: both coherence
 objectives were rejected and the regularised D-optimal objective reproduced the
-condition-number layout on n45/12. The next, not-yet-run experiment is the
-checksum-frozen solver–placement generalisation pilot at
-`results/current/solver_placement_generalisation_pilot_v1/`. It crosses every
-retained placement with NNLS/BVLS and amplitude-adjusted nearest-signature
-inversion on fresh n45/12 and n60/12 states. Its purpose is to estimate solver
-effects and solver-by-placement interactions, not select a placement objective;
-D-optimality is therefore diagnostic-only and the coherence objectives are out
-of active follow-on work.
+condition-number layout on n45/12.
+
+The solver–placement generalisation pilot at
+`results/current/solver_placement_generalisation_pilot_v1/` was run on
+2026-08-10 under its checksum-frozen protocol, on fresh n45/12 and n60/12 states.
+It crossed every retained placement with NNLS/BVLS and amplitude-adjusted
+nearest-signature inversion. Its purpose was to estimate solver effects and
+solver-by-placement interactions, not to select a placement objective;
+D-optimality was diagnostic-only and the coherence objectives were out of scope.
+
+Its results, in one paragraph: the solver main effect on within-two-hop success
+is `+0.209` on both networks (95% state-clustered intervals `[+0.169, +0.241]`
+and `[+0.138, +0.282]`), with adverse-tail improvements of `-4.0` and `-5.7`
+hops. No layout favoured NNLS. The `nearest_competitor` × solver interaction
+replicated on both networks (`+0.220` and `+0.157`), confirming that the
+amplitude-adjusted separation objective benefits specifically the solver whose
+assumptions it encodes. The `current_reference` × solver interaction did not
+replicate and changed sign. On the condition-number layout the solver contrast is
+a **trade-off**, not a clear improvement: the adverse-tail safeguard was not met
+on either network. Both datasets retained exactly 10 of 12 locked-test states,
+landing on the protocol's feasibility floor, so verdicts are issued at minimum
+admissible power.
+
+Two governance caveats attach to that paragraph. The practical-effect thresholds
+were frozen and checksummed before any locked-test state existed, which is the
+statistical requirement, but supervisor ratification is still open
+(`THRESHOLD_RATIFICATION.md`); every verdict therefore carries a "threshold rule
+not yet ratified" label, while the estimates and intervals do not, because they
+are computed independently of the rule. And the study still cannot rank
+placements or authorise the sensor-count/objective sweep — a placement decision
+requires a separate protocol.
 
 ### Current Phase 0-4 evidence summary
 

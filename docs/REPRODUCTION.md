@@ -172,17 +172,31 @@ python data/real_life_like/generate_scenario_from_real.py \
 
 ## Current benchmark commands
 
-### Preregistered solver–placement generalisation pilot (not yet run)
+### Solver–placement generalisation pilot (run 2026-08-10)
 
-Do not reuse the rejection-pilot runner to extend its objective sweep. The next
-authorised follow-on is the solver–placement generalisation pilot defined in
-`results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md`.
-Verify `PREREGISTRATION.sha256` before generating its fresh states. It retains
-only the current-reference, condition-number, and nearest-competitor placements
-as primary arms; D-optimality is a labelled diagnostic, and both coherence
-objectives are out of active follow-on work. The locked test must not be
-generated until an implementation that records this checksum and enforces the
-staged protocol is available.
+Do not reuse the rejection-pilot runner to extend its objective sweep. The
+solver–placement generalisation pilot defined in
+`results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md`
+has been run under its frozen protocol on both n45/12 and n60/12.
+
+```bash
+python scripts/benchmarks/run_solver_placement_pilot.py
+python scripts/benchmarks/write_solver_placement_pilot_report.py
+```
+
+The runner verifies `PREREGISTRATION.sha256` before generating any state and
+exits without writing anything if the protocol has drifted, so the staged
+contract is enforced by the code rather than by convention. It retains only the
+current-reference, condition-number, and nearest-competitor placements as primary
+arms; D-optimality is a labelled diagnostic, and both coherence objectives are
+out of active follow-on work. `tau=1.0` and `prior_variance=0.1` are fixed
+constants here, not selections: nothing is tuned inside this study.
+
+The report is regenerated from the run's own CSV/JSON artefacts, so it cannot
+drift from the evidence. The practical-effect thresholds remain **unratified**
+(`THRESHOLD_RATIFICATION.md`); the estimates and intervals are independent of
+that rule, and a threshold change re-applies to the stored contrasts without
+re-running the pilot.
 
 Canonical linear benchmark:
 

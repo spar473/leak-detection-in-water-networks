@@ -1,0 +1,34 @@
+{
+  "n_total_nodes": 45,
+  "n_leak_candidates": 44,
+  "n_sensor_candidates": 44,
+  "source_reference_node": 0,
+  "config": {
+    "seed": 20260804,
+    "epsilon": 1e-05,
+    "solver_tolerance": 0.001,
+    "state_demand_relative_sd": 0.1,
+    "mismatch_roughness_relative_sd": 0.1,
+    "mismatch_diameter_relative_sd": 0.05,
+    "mismatch_demand_relative_sd": 0.15,
+    "locked_test_mismatch_fraction": 0.5,
+    "demand_periods": {
+      "low": 0.7,
+      "medium": 1.0,
+      "high": 1.3
+    },
+    "partition_sizes": {
+      "design": 6,
+      "validation": 6,
+      "locked_test": 12
+    }
+  },
+  "n_states_attempted": 24,
+  "n_states_usable": 21,
+  "n_states_failed": 3,
+  "n_usable_by_partition": {
+    "design": 6,
+    "validation": 5,
+    "locked_test": 10
+  }
+}

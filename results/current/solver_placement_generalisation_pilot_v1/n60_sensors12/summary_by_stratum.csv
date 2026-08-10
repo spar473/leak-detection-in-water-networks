@@ -1,0 +1,17 @@
+placement,solver,stratum,n_trials,within_2_hop,p90_graph_distance,exact_top1
+current_reference,nearest_signature,matched,4280,0.7866822429906543,4.0,0.26588785046728974
+current_reference,nearest_signature,model_mismatch,6460,0.603405572755418,7.0,0.1931888544891641
+current_reference,nnls_bvls,matched,4280,0.5317757009345795,13.0,0.14672897196261683
+current_reference,nnls_bvls,model_mismatch,6460,0.47058823529411764,14.0,0.12507739938080495
+d_optimal,nearest_signature,matched,4280,0.750233644859813,5.0,0.3264018691588785
+d_optimal,nearest_signature,model_mismatch,6460,0.535139318885449,8.0,0.21253869969040248
+d_optimal,nnls_bvls,matched,4280,0.4871495327102804,7.0,0.1969626168224299
+d_optimal,nnls_bvls,model_mismatch,6460,0.46857585139318886,8.0,0.17894736842105263
+greedy_condition,nearest_signature,matched,4280,0.750233644859813,5.0,0.3264018691588785
+greedy_condition,nearest_signature,model_mismatch,6460,0.535139318885449,8.0,0.21253869969040248
+greedy_condition,nnls_bvls,matched,4280,0.4871495327102804,7.0,0.1969626168224299
+greedy_condition,nnls_bvls,model_mismatch,6460,0.46857585139318886,8.0,0.17894736842105263
+nearest_competitor,nearest_signature,matched,4280,0.8114485981308411,4.0,0.34205607476635513
+nearest_competitor,nearest_signature,model_mismatch,6460,0.5513931888544892,8.0,0.234984520123839
+nearest_competitor,nnls_bvls,matched,4280,0.3553738317757009,15.0,0.11051401869158879
+nearest_competitor,nnls_bvls,model_mismatch,6460,0.3520123839009288,15.0,0.1130030959752322
