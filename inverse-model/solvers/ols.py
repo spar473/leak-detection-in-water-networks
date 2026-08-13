@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict, Optional, Tuple
 
 import numpy as np
+from scipy.optimize import nnls
 
 from .base import InverseSolver
 
@@ -54,14 +55,15 @@ class OlsSolver(InverseSolver):
         return self.fit_info
 
     def _solve_single(self, A: np.ndarray, y_row: np.ndarray) -> np.ndarray:
+        if self.non_negative:
+            return nnls(A, y_row)[0]
+
         if self.method == "pinv":
             pinv = self.pinv_ if self.pinv_ is not None else np.linalg.pinv(A)
             x_hat = pinv @ y_row
         else:
             x_hat = np.linalg.lstsq(A, y_row, rcond=None)[0]
 
-        if self.non_negative:
-            x_hat = np.maximum(x_hat, 0.0)
         return x_hat
 
     def solve(self, A: np.ndarray, y: np.ndarray) -> np.ndarray:
