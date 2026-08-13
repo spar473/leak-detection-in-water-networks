@@ -1,8 +1,0 @@
-audit_id: evaluation_protocol_20260711_py312_reproduction
-baseline_commit: 1975b05b356bdb0a885c2aa9fdf661d109b0cb99
-baseline_environment: recorded_cpython_3_11_5
-reproduction_python: 3.12.13
-reproduction_lock: requirements-lock.txt
-tests: 144_passed
-baseline_replacement: false
-evidence_class: environment_reproduction_audit

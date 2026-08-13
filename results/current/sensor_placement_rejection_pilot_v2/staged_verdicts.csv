@@ -1,6 +1,0 @@
-method,provisional_verdict_primary_solver,secondary_solver_verdict,final_verdict,staging_note
-current_reference,reject,pareto_inconclusive,pareto_inconclusive,"solver-sensitive: rejected under primary, pareto_inconclusive under secondary"
-d_optimal,reject,pareto_inconclusive,pareto_inconclusive,"solver-sensitive: rejected under primary, pareto_inconclusive under secondary"
-min_max_coherence,reject,reject,reject,rejected under both solvers
-min_mean_coherence,reject,reject,reject,rejected under both solvers
-nearest_competitor,reject,pass,pareto_inconclusive,"solver-sensitive: rejected under primary, pass under secondary"

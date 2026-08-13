@@ -1,3 +1,0 @@
-leak_id,candidate_id,pipe_id,node_id,node_index,start_time_h,end_time_h,flow_rate_lps,flow_rate_m3s,leak_type,calibration_scale,calibration_clipped_to_lps_bounds,target_leakage_fraction,calibrated_event_leakage_fraction
-L1,C20,P32,N22,22,251.804,262.913,0.08,8e-05,Burst,2.5,True,0.08,0.0565
-L2,C14,P28,N25,25,72.443,321.153,0.05315,5.315e-05,SlowLeak,2.5,True,0.08,0.0565
