@@ -727,16 +727,18 @@ def panel_coverage_burden(
         )
 
 
-OPERATING_KS = (1, 5, 10)
+OPERATING_KS = (1, 3, 5, 10)
 # Left edge of the delta column in panel (b), clear of the largest burden value.
 DELTA_COLUMN_X = 7350.0
-OPERATING_ORDER = ["nearest_signature", "ridge", "lasso", "nnls_bvls"]
+# Ordered by coverage at k=10, descending. The oracle is shown as a fifth row,
+# styled identically to the four deployable estimators, not singled out.
+OPERATING_ORDER = ["nearest_signature", "ridge", "oracle_ml", "lasso", "nnls_bvls"]
 
 
-def operating_point_table(evidence: Evidence) -> pd.DataFrame:
-    """Locked-test coverage and burden at the three reported operating points."""
+def operating_point_table(evidence: Evidence, k_values=OPERATING_KS) -> pd.DataFrame:
+    """Locked-test coverage and burden at the reported operating points."""
     table = evidence["coverage_burden"]
-    table = table[(table.partition == "locked_test") & (table.k.isin(OPERATING_KS))]
+    table = table[(table.partition == "locked_test") & (table.k.isin(k_values))]
     return table.set_index(["method", "k"]).sort_index()
 
 
@@ -750,6 +752,7 @@ def panel_operating_points(
     deltas: bool = False,
     methods: list[str] | None = None,
     k_labels: bool = True,
+    k_values: tuple = OPERATING_KS,
 ) -> None:
     """One row per estimator; the move from the point estimate k=1 out to k=10.
 
@@ -758,7 +761,7 @@ def panel_operating_points(
     panels rather than one composite, because they have different units and the
     reader has to be able to weigh them against each other.
     """
-    table = operating_point_table(evidence)
+    table = operating_point_table(evidence, k_values=k_values)
     column, scale = {
         "coverage": ("coverage", 100.0),
         "burden": ("mean_survey_length_m", 1.0),
@@ -782,7 +785,7 @@ def panel_operating_points(
 
     for y, method in zip(ys, methods, strict=True):
         style = STYLE[method]
-        values = [table.loc[(method, k), column] * scale for k in OPERATING_KS]
+        values = [table.loc[(method, k), column] * scale for k in k_values]
         # NNLS's three operating points sit within a few points of each other, so
         # a crowded row has its labels pushed apart along the row and tied back to
         # their marker with a leader. Stepping them vertically instead would put
@@ -798,7 +801,7 @@ def panel_operating_points(
                             shrinkA=0, shrinkB=sizes + 3.0, alpha=0.55),
             zorder=2,
         )
-        for index, (k, value) in enumerate(zip(OPERATING_KS, values, strict=True)):
+        for index, (k, value) in enumerate(zip(k_values, values, strict=True)):
             point_estimate = k == 1
             axis.plot(
                 value, y, marker=style["marker"],
@@ -833,7 +836,7 @@ def panel_operating_points(
             # the same in all of them.
             if k_labels and y == ys[0]:
                 axis.text(
-                    value, y - 0.26, f"k={k}", ha="center", va="top",
+                    label_x[index], y - 0.26, f"k={k}", ha="center", va="top",
                     fontsize=label_size - 0.6, color=P4P["grey_navy"],
                 )
 
@@ -1656,7 +1659,7 @@ def panel_score_profile(
     positions = np.arange(geometry.candidates.size)
     marker_size = {"discussion": 3.8, "paper": 2.9, "presentation": 5.0}[surface]
 
-    for method in DEPLOYABLE:
+    for method in METHOD_ORDER:
         row = rows.loc[method]
         scores = np.asarray(
             evidence.arrays["scores_repaired"][int(row["row_index"])], dtype=float
@@ -1703,8 +1706,8 @@ def panel_score_profile(
     axis.set_ylabel("Score, normalised to each\nestimator's own maximum")
     finish_axis(axis, surface=surface, grid_axis="y")
     method_legend(
-        axis, DEPLOYABLE, loc="upper right", short=True, ncol=2,
-        markersize=marker_size + 1.2,
+        axis, METHOD_ORDER, loc="upper right", short=True, ncol=2,
+        markersize=marker_size + 1.2, diagnostic_suffix=False,
     )
 
 
@@ -2375,23 +2378,25 @@ def dfig05_operating_points(evidence: Evidence, overwrite: bool) -> dict:
     apply_p4p_style(surface)
     footer_lines = [
         denominator_line(evidence),
-        "Evidence role: locked-test partition only. The known-magnitude matched filter is omitted because it is an "
-        "oracle and not deployable; the four rows shown are the deployable estimators, ordered by coverage at k=10.",
-        "Both panels are the same four rows in the same order, so a row can be read straight across: what the crew "
+        "Evidence role: locked-test partition only. All five estimators are shown, styled identically, ordered by "
+        "coverage at k=10; the known-magnitude matched filter (oracle) is included alongside the four deployable "
+        "estimators but consumes the true leak magnitude and cannot itself be deployed in the field.",
+        "Both panels are the same five rows in the same order, so a row can be read straight across: what the crew "
         "finds on the left, what it costs on the right. Burden is the mean length of pipe incident on the returned "
         "candidate set, so a geometrically compact set is cheaper to survey as well as more likely to contain the leak.",
         "Qualification: burden in metres exists for the v1 solver arm only, so the NNLS and LASSO rows carry the v1 "
-        "solver route and their v1 coverage is biased upward (see dfig03). Nearest signature and Ridge are unchanged "
-        "by the solver repair.",
-        "Source: analysis/coverage_burden_curve.csv (point_vs_set_estimation_v1), locked_test rows at k = 1, 5 and 10.",
+        "solver route and their v1 coverage is biased upward (see dfig03). Nearest signature, Ridge and the oracle "
+        "are unchanged by the solver repair.",
+        "Source: analysis/coverage_burden_curve.csv (point_vs_set_estimation_v1), locked_test rows at "
+        "k = 1, 3, 5 and 10.",
         "Decision informed: which k to standardise on for a field trial.  Question remaining: what survey burden per "
         "scenario is operationally acceptable? That number, not the curve, picks the operating point.",
     ]
     figure_height = 7.1
     bottom = footer_band(figure_height, footer_lines)
-    figure = plt.figure(figsize=(13.0, figure_height))
+    figure = plt.figure(figsize=(13.4, figure_height))
     grid = figure.add_gridspec(
-        1, 2, left=0.070, right=0.988, top=0.822, bottom=bottom, wspace=0.20,
+        1, 2, left=0.068, right=0.988, top=0.822, bottom=bottom, wspace=0.20,
         width_ratios=[1.0, 1.18],
     )
     axis_a = figure.add_subplot(grid[0, 0])
@@ -2407,7 +2412,7 @@ def dfig05_operating_points(evidence: Evidence, overwrite: bool) -> dict:
 
     heading(
         figure,
-        "Point estimate against set estimate, at three operating points",
+        "Point estimate against set estimate, at four operating points",
         "One candidate finds the leak a third of the time at best. Ten candidates find it 89% of the time for under "
         "5 km of survey - and the ranking of estimators is not the same at k=1 as it is at k=10.",
         BADGE_CORE,
@@ -2456,14 +2461,16 @@ def pfig04_operating_points(evidence: Evidence, overwrite: bool) -> dict:
     axis = figure.add_axes((0.165, 0.235, 0.810, 0.560))
     # One panel on a slide: coverage carries the position, burden rides along as
     # the second line of each label, so the trade is one read rather than two.
-    # Only the best and worst deployable rules are shown; four rows of two-line
-    # labels do not fit a slide, and the paper figure carries the full set.
+    # Best deployable, the oracle, and worst deployable are shown; five rows or
+    # six k-points of two-line labels do not fit a slide, and the paper figure
+    # carries the full set. k is kept at 1, 5, 10 here for the same reason.
     panel_operating_points(
         axis, evidence, surface=surface, quantity="coverage", combined_labels=True,
-        methods=["nearest_signature", "nnls_bvls"], k_labels=False,
+        methods=["nearest_signature", "oracle_ml", "nnls_bvls"], k_labels=False,
+        k_values=(1, 5, 10),
     )
     axis.set_xlabel("Coverage of the true leak node (%)")
-    axis.set_ylim(-0.62, 1.55)
+    axis.set_ylim(-0.62, 2.55)
     figure.text(
         0.045, 0.905,
         "One candidate finds a third of leaks. Ten find nine in ten.",
