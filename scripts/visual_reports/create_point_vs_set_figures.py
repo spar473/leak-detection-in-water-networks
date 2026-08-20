@@ -538,7 +538,11 @@ def figure_error_source_decomposition(decomposition: pd.DataFrame, output: Path)
     # Right panel: the three arm levels, so the reader can see the stack is a
     # difference of measured quantities rather than a modelled allocation.
     arms = ["n3_ambiguity_only", "n2_no_noise", "n1_all_sources"]
-    arm_labels = ["N3 linear, noiseless", "N2 nonlinear, noiseless", "N1 nonlinear + noise"]
+    arm_labels = [
+        "Perfect linear model (no noise) N3",
+        "Noise removed (nonlinear) N2",
+        "As measured (nonlinear + noise) N1",
+    ]
     width = 0.26
     for index, (arm, colour, label) in enumerate(zip(arms, (NAVY, BLUE, MAHINA), arm_labels)):
         values = [float(panel[panel["method"] == m][arm].iloc[0]) for m in methods]

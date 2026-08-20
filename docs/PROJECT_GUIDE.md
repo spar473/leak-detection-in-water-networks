@@ -376,6 +376,8 @@ materially fragile at `1e-8 m`. See
 - Dated decisions and failed attempts: `RESEARCH_LOG.md`.
 - Comprehensive long-form reference: `COMPLETE_DOCUMENTATION.md`.
 - Combined validation overview: `VALIDATION_CONTRACTS.md`.
+- Future discussion, paper, and presentation figure standard:
+  `FIGURE_GUIDE.md`.
 - Exact protocols, closeouts, baseline freeze, and schemas:
   `archive/frozen_validation/`.
 - Historical audits and narrative sources: `archive/`.

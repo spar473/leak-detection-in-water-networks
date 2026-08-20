@@ -441,8 +441,9 @@ or any solver.
 - Persist failed cases and convergence denominators.
 - Record network, sensitivity, protocol, and selection hashes when a phase
   contract requires them.
-- Keep result reports and figure guides beside the corresponding machine-
-  readable artifacts.
+- Use `FIGURE_GUIDE.md` for the shared discussion, paper, and presentation
+  design/QA standard. Keep each result-specific figure guide and manifest beside
+  the corresponding machine-readable artifacts.
 - Use `VALIDATION_CONTRACTS.md` for the schema overview and
   `archive/frozen_validation/RESULT_SCHEMAS.md` for exact CSV/JSON fields.
 

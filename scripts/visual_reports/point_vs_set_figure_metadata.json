@@ -1,0 +1,697 @@
+{
+  "_note": "Declarative figure contracts for create_point_vs_set_synthesis_figures.py. Captions, alt text, claim boundaries and qualifications live here so the generator stays thin and so the manifest cannot drift from the figure. Quantitative values are never stored here; they are read from the retained CSVs at plot time.",
+
+  "DFIGURE_01": {
+    "status": "candidate",
+    "analytical_question": "Does reporting a candidate set instead of a single point estimate change what an inspection crew can actually find, and at what survey cost?",
+    "supported_takeaway": "On the locked-test partition, moving from one candidate to ten raises nearest-signature coverage from 32% to 89% for about 4 km of additional survey, and the returned sets stay in roughly one connected zone. Panels (a) and (c) are the same curve priced in metres and in candidates returned.",
+    "claim_boundary": "Locked-test, synthetic evidence on one network and one fixed 12-sensor layout. Burden is available for the v1 solver arm only, so the NNLS and LASSO curves carry the v1 route. It does not establish a field survey cost, nor that this operating point transfers to another network.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC", "ORACLE"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package preserved byte-identical (CLOSE_OUT.md section 1)",
+    "experiment_role": "locked-test evaluation",
+    "layout_contract": {"nominal_figure_inches": [13.0, 6.0], "target_placed_width_mm": null, "placement_scale": null},
+    "filters_and_transforms": {"partition": "locked_test", "k_range": "1 to 20", "coverage_units": "percent", "burden_units": "mean metres of pipe incident on the returned set", "component_subsample": "8000 rows per estimator, seed 20260816", "panel_c": "same coverage column as panel (a), plotted against k instead of burden"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (23 usable; 12 locked test)"},
+    "uncertainty": {"method": "not shown on this figure; see DFIGURE_04", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Three-panel discussion figure. Panel a plots coverage of the true leak node against mean survey burden in metres for five estimators, with the point estimate marked as the k=1 endpoint; nearest signature sits highest at every burden. Panel b plots mean connected components per returned set against set size; nearest signature stays near one while NNLS and LASSO rise above seven. Panel c plots coverage against set size k from 1 to 20 for the same five estimators; nearest signature and Ridge climb steeply while NNLS and LASSO stay far below. Locked-test synthetic evidence; the oracle curve is diagnostic, not deployable.",
+    "long_description": "Reading order is left to right. Panel (a): x axis mean survey burden 0 to about 7,000 m, y axis coverage 0 to 100 percent; each estimator contributes one curve from k=1 to k=20, the filled marker is the point estimate and open markers are k=2, 3, 5, 10 and 20. Panel (b): x axis set size k 0 to 21, y axis mean connected components per returned set, with a reference line at one connected zone. Panel (c): x axis set size k 0 to 21, y axis coverage 0 to 100 percent; this is panel (a) with the cost axis replaced by the number of candidates returned, so an operating k can be read off directly. The mechanism behind the flat NNLS and LASSO curves in panel (c) is the estimators\u2019 support size, shown in DFIGURE_08.",
+    "caption": "Point estimation is the k=1 case of set estimation. (a) Coverage of the true leak node against mean survey burden on the locked-test partition; filled markers are the point estimate at k=1 and open markers are k=2, 3, 5, 10 and 20. (b) Mean connected components per returned set against set size, with the one-connected-zone reference. (c) Coverage against set size k for the same estimators, the plain-units companion to (a). Locked-test rows only; the known-magnitude matched filter is a diagnostic control, not an achievable ceiling. Adaptive set sizing, previously panel (c), is now DFIGURE_09.",
+    "qualifications": [
+      "Burden in metres exists for the v1 solver arm only; the NNLS and LASSO curves therefore carry the v1 route and LASSO coverage is biased upward (CLOSE_OUT.md section 2.5).",
+      "The oracle consumes the true leak magnitude, is not deployable, and is explicitly not a ceiling.",
+      "Component counting has no vectorised form and uses a seeded 8,000-row subsample per estimator; every other set metric uses all rows.",
+      "Panels (a) and (c) are two views of one coverage column and are not independent evidence.",
+      "1,380 solver-log entries and 1 state failure are recorded in the run in addition to the 41 hydraulic scenario failures."
+    ]
+  },
+
+  "DFIGURE_02": {
+    "status": "candidate",
+    "analytical_question": "What actually limits localisation on this sensor set: structural ambiguity, linearisation and model mismatch, or sensor noise?",
+    "supported_takeaway": "Structural ambiguity is not the binding constraint. Given the exact linear forward model and no noise, NNLS recovers the true node in 88.3% of locked-test scenarios; the dominant term for the unbiased estimators is linearisation error plus model mismatch, at 41 to 58 percentage points.",
+    "claim_boundary": "The ambiguity column is per estimator, not a property of the network: for Ridge and LASSO it is ambiguity plus their own shrinkage bias, and the two are not separable from that column alone. The estimator-independent floor is the best N3 in the panel, not the column average. It does not separate linearisation from mismatch by design, only by conditioning.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json); three-arm error-source decomposition package",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_errsplit, repaired solver route throughout",
+    "experiment_role": "diagnostic mechanism analysis, not deployment-like performance",
+    "layout_contract": {"nominal_figure_inches": [13.0, 6.2], "target_placed_width_mm": null, "placement_scale": null},
+    "filters_and_transforms": {"partition": "locked_test", "metric": "exact_accuracy", "arms": "N1 nonlinear plus noise, N2 nonlinear noise removed, N3 exact linear forward model", "shares": "1 - N3, N3 - N2, N2 - N1, summing to 1 - N1 by construction", "mismatch_conditioning": "is_model_mismatch flag on the locked-test states"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (12 locked test, half with perturbed truth parameters)"},
+    "uncertainty": {"method": "sanity gate on arm ordering rather than a resampling interval", "level": "0.005 tie-break tolerance", "cluster_unit": "n/a"},
+    "alt_text": "Three-panel discussion figure on error sources. Panel a shows exact accuracy rising from arm N1 to N2 to N3 for five estimators; NNLS reaches 88 percent under the exact linear forward model. Panel b is a stacked bar per estimator splitting outcomes into achieved accuracy, sensor noise, linearisation plus model mismatch, and ambiguity; the linearisation term dominates for NNLS, nearest signature and the oracle. Panel c is a paired dot plot showing the linearisation term on matched-parameter states against perturbed-parameter states, with the mismatch increment labelled. Diagnostic synthetic evidence; the ambiguity term is per estimator.",
+    "long_description": "Panel (a): x axis three arms N1, N2, N3; y axis exact node accuracy 0 to 100 percent. Every estimator rises left to right. NNLS ends highest at 88 percent, nearest signature and the oracle near 86 percent, LASSO 33 percent and Ridge 27 percent, the last two limited by their own shrinkage rather than by network geometry. Panel (b): horizontal stacked bars, one per estimator, spanning 0 to 100 percent of locked-test outcomes, segmented as achieved accuracy at N1 (azure), sensor noise (pale cyan, dotted hatch), linearisation plus model mismatch (coral, diagonal hatch), and ambiguity plus estimator bias (navy). For NNLS the coral segment is 58 percent and the navy segment 12 percent; for Ridge the pattern inverts. Panel (c): x axis the linearisation term as a share of outcomes, y axis one row per estimator; an open circle marks matched-parameter states and a coral circle perturbed-parameter states, joined by a grey connector, with the increment attributable to mismatch labelled in percentage points. Denominators, the arm construction, the per-estimator caveat on the ambiguity column, the sanity-gate result and sources are printed in the footer.",
+    "caption": "Error-source decomposition on the locked-test partition. (a) Exact node accuracy under three arms that differ only in how the observation is generated. (b) The three-way split of the shortfall, ambiguity plus linearisation-and-mismatch plus noise, summing with achieved accuracy to one by construction. (c) The middle term conditioned on whether the state carries perturbed truth parameters, separating pure linearisation error from model mismatch.",
+    "qualifications": [
+      "The ambiguity term is what THAT estimator fails to recover from a perfect forward model. For Ridge and LASSO it is ambiguity plus regularisation bias and must never be read as network geometry.",
+      "The sanity gate passed with two soft flags, both on the oracle's coverage and both under 0.0021.",
+      "The decomposition package uses the repaired solvers only; its solver dependence is untested.",
+      "N3 minus N2 carries linearisation and model mismatch together; panel (c) separates them descriptively, not by design.",
+      "This figure revises the v1 framing that the residual error was structural ambiguity (CLOSE_OUT.md section 2.6)."
+    ]
+  },
+
+  "DFIGURE_03": {
+    "status": "candidate",
+    "analytical_question": "Did a solver defect manufacture any of the workstream's results, and which published numbers must be withdrawn?",
+    "supported_takeaway": "The published 82.1% NNLS fallback rate is withdrawn as a sum across two estimators and two failure modes; the correct rates are 15.2% raw and 2.5% unit. Repairing both solvers moves LASSO coverage down by up to 17 points, and all 16 pre-declared headline claims still hold in all four arms.",
+    "claim_boundary": "The fallback solved the same [0, inf) feasible set as NNLS, so this is a labelling and reproducibility defect, not a change of estimator. The census is a seeded 3,111-solve sample per cell, not the full grid; the full-grid replay that reproduces the shipped scores is reported separately in BVLS_AUDIT.md.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json); solver audit and repair arms",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired and v1/bvls_audit; v1 baseline preserved byte-identical",
+    "experiment_role": "solver provenance audit and matched repair comparison",
+    "layout_contract": {"nominal_figure_inches": [13.0, 6.0], "target_placed_width_mm": null, "placement_scale": null},
+    "filters_and_transforms": {"panel_a": "rate against one estimator's solve count, as v1 published it", "panel_b": "seeded convergence census, KKT tolerance 1e-06", "panel_c": "raw columns, locked-test partition, repaired minus v1"},
+    "denominators": {"attempted": 89850, "valid": 89850, "failed": 13702, "independent_unit": "solve (per column parameterisation); 3,111 solves per census cell"},
+    "uncertainty": {"method": "census counts, not a resampling interval", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Three-panel discussion figure auditing the solver. Panel a shows that the published 82.1 percent fallback rate is the sum of a 15.2 percent NNLS fallback and a 66.8 percent LASSO non-convergence logged through one channel; the sum bar is marked withdrawn in coral. Panel b shows fallback and non-convergence rates dropping to zero under the repaired route. Panel c shows locked-test metric movement after repair, with LASSO coverage falling up to 17 points, alongside a note that 16 of 16 pre-declared claims still hold.",
+    "long_description": "Panel (a): grouped horizontal bars for raw and unit column parameterisations. Three bars per group: NNLS fallback (navy), LASSO non-convergence (mahina, cross hatch), and the sum as published in v1 (coral, diagonal hatch, labelled WITHDRAWN). Values are printed at the bar ends. The coral bar is not an NNLS quantity; v1 logged both failure modes under one scope and divided the sum by one estimator's solve count. Panel (b): four rows, one per failure mode and column parameterisation, each a connector between a coral circle at the v1 rate and an azure circle at the repaired rate, with both values printed. All repaired rates are at or near zero. Panel (c): diverging horizontal bars of repaired minus v1 in percentage points for exact accuracy and coverage at k=5 and k=10, for NNLS and LASSO on raw columns, with a zero line; coral bars are adverse movement. A boxed note records that 16 of 16 pre-declared headline claims hold identically in all four arms and that nearest signature, Ridge and the oracle move by 0.000. Denominators, the do-not-quote list and sources are printed in the footer.",
+    "caption": "Solver audit and repair. (a) The withdrawn 82.1% figure decomposed: v1 logged an NNLS fallback and a LASSO non-convergence under one scope and divided the sum by one estimator's solve count. (b) Fallback and non-convergence rates before and after the repair, on a seeded census of 3,111 solves per cell at a KKT tolerance of 1e-06. (c) Locked-test movement after repair on raw columns; every pre-declared headline claim retains its truth value.",
+    "qualifications": [
+      "Do not quote the 82.1% or 65.2% figure at all: it is a sum across two estimators. Correct NNLS fallback rates are 15.2% raw and 2.5% unit.",
+      "Any v1 LASSO number must be qualified with its solver route; coordinate descent missed the KKT test on 47.6% of raw-column solves.",
+      "The NNLS A0-versus-C2a contrast is solver behaviour, not an effect of column scaling: NNLS is exactly scale-equivariant under positive column scaling.",
+      "The repair is a labelling and reproducibility fix; the fallback used the same [0, inf) feasible set, so the estimator is not renamed."
+    ]
+  },
+
+  "DFIGURE_04": {
+    "status": "candidate",
+    "analytical_question": "How much of the estimator ordering survives honest resampling, and what may not be claimed from this package?",
+    "supported_takeaway": "The nearest-signature advantage over NNLS excludes zero on every pre-declared contrast under a state-clustered bootstrap. Precision is bound by the 23 hydraulic states rather than the 449,250 rows, and no candidate ceiling survived contact with the data.",
+    "claim_boundary": "Synthetic bootstrap intervals are not field confidence and not posterior probability. No closed-form ceiling is reported, so statements of the form 'X% is near-optimal given these sensors' are not supported by this package.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC", "ORACLE"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package preserved byte-identical",
+    "experiment_role": "locked-test uncertainty and claim-boundary evidence",
+    "layout_contract": {"nominal_figure_inches": [13.0, 6.0], "target_placed_width_mm": null, "placement_scale": null},
+    "filters_and_transforms": {"partition": "locked_test", "contrasts": "pre-declared in analysis_manifest.json before the intervals were read", "excluded_from_panel_a": "point_error_hop, which is on a hop scale rather than a percentage scale"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (11 states in the resample; 23 usable overall)"},
+    "uncertainty": {"method": "state-clustered hierarchical bootstrap (states, then scenarios, then replicates), pairing preserved at every level, percentile interval", "level": "95%, 1000 resamples", "cluster_unit": "hydraulic state"},
+    "alt_text": "Three-panel discussion figure on uncertainty and claim boundaries. Panel a is a dot-and-interval plot of five pre-declared paired contrasts with a zero line; the nearest-signature advantages exclude zero and the Ridge contrast does not. Panel b compares naive independent-rows interval widths with state-clustered widths, which are 8 to 12 times wider. Panel c plots exact accuracy against leak magnitude; the deployable estimators rise while the known-magnitude oracle falls, which is why it is not a ceiling.",
+    "long_description": "Panel (a): x axis paired difference in percentage points with a zero line, y axis one row per pre-declared contrast. A filled azure marker with a navy interval means the 95% interval excludes zero; an open marker with a grey interval means it includes zero. The nearest-signature minus NNLS contrasts on exact accuracy, within-two-pipes and coverage at k=5 all exclude zero, the largest being about 48 points on coverage; the Ridge minus NNLS contrast on exact accuracy includes zero. Point estimates and interval bounds are printed beside each row. Panel (b): x axis interval width in percentage points, y axis one row per estimator and metric; an open circle marks the naive independent-rows width and a coral circle the state-clustered width, joined by a connector, with the ratio printed. Ratios run from about 6 to 18 times. Panel (c): x axis leak magnitude at 5, 10 and 20 percent of nominal total demand, y axis exact node accuracy. The four deployable estimators rise with leak size; the oracle, drawn in coral, falls from about 25 to 19 percent, annotated as the reason it cannot be a ceiling. Uncertainty method, claim boundary and sources are printed in the footer.",
+    "caption": "Uncertainty and claim boundary. (a) Pre-declared paired contrasts on the locked-test partition under a state-clustered hierarchical bootstrap, 1,000 resamples, pairing preserved at every level; filled markers exclude zero. (b) Naive independent-rows interval width against the state-clustered width for the same quantities. (c) Exact node accuracy against leak magnitude; the known-magnitude matched filter degrades as the leak grows because observations come from a nonlinear solve and, on half the locked-test states, perturbed parameters.",
+    "qualifications": [
+      "The clustered interval is the wider one, which is the correct direction: with 23 hydraulic states the independent evidence is far thinner than the row count suggests.",
+      "Two candidate ceilings were tried and both failed; the negative result is retained rather than dropped.",
+      "The oracle is a diagnostic control that consumes the true leak magnitude and must never be reported as a deployable estimator.",
+      "All evidence is synthetic; demands, sensors, noise and leak labels are modelled assumptions and nothing here is a field-accuracy claim."
+    ]
+  },
+
+  "DFIGURE_05": {
+    "status": "candidate",
+    "analytical_question": "At the three operating points the workstream reports, what does a point estimate deliver against a set estimate, and what does each cost to survey?",
+    "supported_takeaway": "The best deployable point estimate finds the leak 32% of the time for 756 m of survey; ten candidates from the same estimator find it 89% of the time for 4,637 m, and the estimator ranking at k=1 is not the ranking at k=10.",
+    "claim_boundary": "Locked-test, synthetic evidence on one network with a fixed 12-sensor layout. Burden is the mean length of pipe incident on the returned set, not a costed field survey. The figure supports a relative comparison of operating points on this network; it does not establish an operationally acceptable burden, which is an external input.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package preserved byte-identical",
+    "experiment_role": "locked-test evaluation",
+    "layout_contract": {"nominal_figure_inches": [13.0, 6.2], "target_placed_width_mm": null, "placement_scale": null},
+    "filters_and_transforms": {"partition": "locked_test", "k_values": [1, 5, 10], "methods_shown": "the four deployable estimators, ordered by coverage at k=10; the oracle is omitted as non-deployable", "coverage_units": "percent", "burden_units": "mean metres of pipe incident on the returned set", "deltas": "k=10 minus k=1, differences of the plotted values"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (23 usable; 12 locked test)"},
+    "uncertainty": {"method": "not shown on this figure; the paired contrasts and their state-clustered intervals are DFIGURE_04", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Two row-aligned panels, one row per deployable estimator. Panel a plots coverage of the true leak node at set sizes k=1, 5 and 10, with an arrow running from the filled k=1 point estimate out to k=10; nearest signature moves from 32 to 89 percent, NNLS only from 19 to 36. Panel b plots the matching mean survey burden in metres over the same three operating points, with the k=1 to k=10 gain and cost labelled per row. Locked-test synthetic evidence.",
+    "long_description": "Both panels share the same four rows in the same order, top to bottom: nearest signature, Ridge, LASSO, NNLS, ordered by coverage at k=10. Panel (a): x axis coverage of the true leak node, 0 to 100 percent. Each row carries three markers, a filled one at k=1 which is the point estimate and open ones at k=5 and k=10, joined by a translucent arrow running left to right in the estimator's own colour. Values are printed above each marker and the k label below it. Nearest signature reads 32, 75 and 89 percent; Ridge 19, 67 and 81; LASSO 22, 42 and 56; NNLS 19, 27 and 36. Panel (b): x axis mean survey burden in metres of pipe inspected, same rows and same marker convention. Nearest signature reads 756, 2,592 and 4,637 m; Ridge 718, 2,710 and 4,991; LASSO 855, 3,369 and 6,223; NNLS 858, 3,517 and 6,748. At the right of each row in panel (b) the k=1 to k=10 move is summarised as a coverage gain in points and a burden cost in metres: +57 for +3,881 m, +62 for +4,273 m, +34 for +5,368 m, and +17 for +5,889 m respectively. Reading a row straight across gives what the crew finds against what it costs. Denominators, evidence role, the v1 solver-route qualification, the source and the decision the figure informs are printed in the footer.",
+    "caption": "Point estimation against set estimation at three operating points on the locked-test partition. (a) Coverage of the true leak node at k=1, 5 and 10; the filled marker is the point estimate and the arrow shows the move out to k=10. (b) The matching mean survey burden, in metres of pipe incident on the returned set, with the k=1 to k=10 coverage gain and burden cost printed per row. Rows are the four deployable estimators in the same order in both panels; the known-magnitude matched filter is omitted as non-deployable.",
+    "qualifications": [
+      "Burden in metres exists for the v1 solver arm only; the NNLS and LASSO rows carry the v1 solver route and their v1 coverage is biased upward. Nearest signature and Ridge are unchanged by the solver repair.",
+      "Ridge is second at k=10 but tied last at k=1: the estimator ranking depends on the operating point, so a single-k comparison is not a general ordering.",
+      "Burden is a geometric proxy for survey effort, not a costed field estimate.",
+      "No uncertainty interval is drawn here; the state-clustered paired contrasts are DFIGURE_04, and precision is bound by 23 hydraulic states rather than the row count."
+    ]
+  },
+
+  "FIGURE_04": {
+    "status": "candidate",
+    "analytical_question": "What does a set-valued localisation output deliver over a point estimate at the reported operating points, and at what survey cost?",
+    "supported_takeaway": "Ten candidates from the nearest-signature rule cover the true leak node in 89% of locked-test scenarios for 4,637 m of survey, against 32% for 756 m from the point estimate; the estimator ranking at k=1 differs from the ranking at k=10.",
+    "claim_boundary": "Locked-test, synthetic evidence on one network with a fixed 12-sensor layout. Burden is the mean length of pipe incident on the returned set, not a costed field survey, and no operationally acceptable burden is asserted.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package preserved byte-identical",
+    "experiment_role": "locked-test evaluation",
+    "layout_contract": {"nominal_figure_inches": [7.09, 2.95], "target_placed_width_mm": 180, "placement_scale": null},
+    "filters_and_transforms": {"partition": "locked_test", "k_values": [1, 5, 10], "methods_shown": "the four deployable estimators, ordered by coverage at k=10"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (23 usable; 12 locked test)"},
+    "uncertainty": {"method": "not shown; state-clustered paired contrasts are reported in FIGURE_01(b)", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Two row-aligned panels, one row per deployable estimator, showing coverage of the true leak node and the matching mean survey burden at set sizes k=1, 5 and 10. An arrow runs from the filled k=1 point estimate to k=10 in each row. Nearest signature moves from 32 to 89 percent coverage for 756 to 4,637 metres; NNLS only from 19 to 36 percent for 858 to 6,748 metres.",
+    "caption": "Figure 4. Point estimation against set estimation at three operating points, locked-test partition. (a) Coverage of the true leak node at k=1, 5 and 10 candidates; the filled marker is the point estimate, k=1, and the arrow shows the move out to k=10. (b) Mean survey burden over the same operating points, measured as the length of pipe incident on the returned candidate set, with the k=1 to k=10 coverage gain and burden cost printed per row. Rows are the four deployable estimators in the same order in both panels, ordered by coverage at k=10; the known-magnitude matched filter is omitted because it consumes the true leak magnitude and is not deployable. Results cover 42,840 locked-test rows per estimator from 12 held-out hydraulic states, of a 449,250-row run; 41 hydraulic scenario failures are retained in the denominator. The figure supports the claim that set-valued output converts a point-estimate hit rate of at best a third into coverage near nine in ten at a survey cost under 5 km, and that the estimator ordering is operating-point dependent. It does not establish a field survey cost, an operationally acceptable burden, or transfer to another network, and the NNLS and LASSO rows carry the v1 solver route.",
+    "qualifications": [
+      "Burden exists for the v1 solver arm only; NNLS and LASSO carry the v1 route and their v1 coverage is biased upward.",
+      "Ridge is tied last at k=1 and second at k=10; a single-k comparison is not a general ordering.",
+      "Synthetic evidence; no field-accuracy or field-cost claim."
+    ]
+  },
+
+  "PFIGURE_04": {
+    "status": "candidate",
+    "analytical_question": "How much more does a crew find if it inspects ten candidates instead of one?",
+    "supported_takeaway": "One candidate finds about a third of leaks; ten find nine in ten, for under 5 km of survey.",
+    "claim_boundary": "Locked-test synthetic evidence on one network and one fixed 12-sensor layout; burden is a geometric proxy, not a field survey cost.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package",
+    "experiment_role": "locked-test evaluation",
+    "layout_contract": {"nominal_figure_inches": [9.0, 4.2], "target_placed_width_mm": null, "placement_scale": 1.0},
+    "filters_and_transforms": {"partition": "locked_test", "k_values": [1, 5, 10], "label_convention": "coverage on the first line, survey burden in metres on the second"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (12 locked test)"},
+    "uncertainty": {"method": "not shown on the slide asset; see the paper figure and speaker notes", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Slide asset. Four rows, one per estimator, each showing coverage at k=1, 5 and 10 with an arrow from the point estimate outward; every marker is labelled with its coverage and the metres of pipe that set would require. Nearest signature runs 32 percent for 756 metres up to 89 percent for 4,637 metres.",
+    "caption": "Slide asset. Coverage at three operating points with the matching survey burden as the second label line. The slide title carries the takeaway.",
+    "qualifications": [
+      "Burden exists for the v1 solver arm only; the NNLS and LASSO rows carry the v1 route.",
+      "The oracle is omitted; all four rows are deployable estimators.",
+      "Synthetic evidence; no field-accuracy claim."
+    ]
+  },
+
+  "FIGURE_01": {
+    "status": "candidate",
+    "analytical_question": "What does a set-valued localisation output buy over a point estimate, and is the estimator ordering real?",
+    "supported_takeaway": "Set-valued output converts a 32% point-estimate hit rate into 89% coverage at ten candidates for under 5 km of survey, and the nearest-signature advantage over NNLS excludes zero on every pre-declared contrast under state-clustered resampling.",
+    "claim_boundary": "Locked-test, synthetic evidence on one network with a fixed 12-sensor layout. Burden is available for the v1 solver arm only. The figure supports a relative ordering of estimators and a coverage-per-metre trade-off; it does not establish field survey cost or transfer to another network.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC", "ORACLE"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package preserved byte-identical",
+    "experiment_role": "locked-test evaluation",
+    "layout_contract": {"nominal_figure_inches": [7.09, 3.30], "target_placed_width_mm": 180, "placement_scale": null},
+    "filters_and_transforms": {"partition": "locked_test", "k_range": "1 to 20", "excluded_from_panel_b": "point_error_hop, which is on a hop scale", "panel_c": "same coverage column as panel (a), plotted against k instead of burden"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (23 usable; 12 locked test)"},
+    "uncertainty": {"method": "state-clustered hierarchical bootstrap, pairing preserved at every level, percentile interval", "level": "95%, 1000 resamples", "cluster_unit": "hydraulic state"},
+    "alt_text": "Three-panel figure. Panel a plots coverage of the true leak node against mean survey burden in metres for five estimators on the locked-test partition, with the point estimate marked as the k=1 endpoint; nearest signature sits highest at every burden. Panel b is a dot-and-interval plot of pre-declared paired contrasts about a zero line, with the nearest-signature advantages excluding zero. Panel c plots coverage against set size k from 1 to 20 for the same five estimators.",
+    "caption": "Figure 1. Point estimation as the k=1 case of set estimation, on the locked-test partition. (a) Coverage of the true leak node against mean survey burden in metres of pipe; each curve runs from k=1 to k=20, the filled marker is the point estimate and open markers are k=2, 3, 5, 10 and 20. (b) Pre-declared paired contrasts with 95% percentile intervals from a state-clustered hierarchical bootstrap (states, then scenarios, then replicates; 1,000 resamples; pairing preserved at every level); filled markers exclude zero. (c) The same coverage column against set size k, so an operating k can be read without converting from metres. Results cover 42,840 locked-test rows per estimator from 12 held-out hydraulic states, of a 449,250-row run; 41 hydraulic scenario failures are retained in the denominator. The figure supports the ordering of the deployable estimators and the coverage-per-metre trade-off on this network. It does not establish field survey cost, and the known-magnitude matched filter is a diagnostic control that consumes the true leak magnitude, not an achievable ceiling.",
+    "qualifications": [
+      "Burden in metres exists for the v1 solver arm only; NNLS and LASSO curves carry the v1 route and v1 LASSO coverage is biased upward.",
+      "The oracle row is diagnostic and is not a ceiling.",
+      "Panels (a) and (c) are two views of one coverage column and are not independent evidence.",
+      "Synthetic evidence; no field-accuracy claim."
+    ]
+  },
+
+  "FIGURE_02": {
+    "status": "candidate",
+    "analytical_question": "Is the residual localisation error structural ambiguity in the sensor set, or error in the forward model?",
+    "supported_takeaway": "Given the exact linear forward model and no noise, NNLS recovers the true node in 88.3% of locked-test scenarios, so structural ambiguity is not the binding constraint; linearisation error plus model mismatch accounts for 41 to 58 percentage points for the unbiased estimators.",
+    "claim_boundary": "The ambiguity term is per estimator, not a property of the network. For Ridge and LASSO it is ambiguity plus their own shrinkage bias and the two are not separable from that term alone; the estimator-independent floor is the best N3, not the average.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json); three-arm error-source decomposition package",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_errsplit, repaired solver route throughout",
+    "experiment_role": "diagnostic mechanism analysis, not deployment-like performance",
+    "layout_contract": {"nominal_figure_inches": [7.09, 3.55], "target_placed_width_mm": 180, "placement_scale": null},
+    "filters_and_transforms": {"partition": "locked_test", "metric": "exact_accuracy", "shares": "1 - N3, N3 - N2, N2 - N1, summing with N1 to one by construction"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (12 locked test, half with perturbed truth parameters)"},
+    "uncertainty": {"method": "arm-ordering sanity gate rather than a resampling interval", "level": "0.005 tie-break tolerance; passed with 2 soft flags under 0.0021", "cluster_unit": "n/a"},
+    "alt_text": "Two-panel figure. Panel a shows exact node accuracy for five estimators across three arms that remove error sources in turn; NNLS reaches 88 percent once the forward model is the exact linear one and noise is removed. Panel b is a stacked bar per estimator splitting outcomes into achieved accuracy, sensor noise, linearisation plus model mismatch, and ambiguity; the linearisation term dominates for the unbiased estimators.",
+    "caption": "Figure 2. Error-source decomposition on the locked-test partition. The three arms differ only in how the observation is generated: N1 a nonlinear hydraulic solve under the true parameters plus isotropic sensor noise, N2 the same solve with noise removed, N3 an observation built from the design sensitivity matrix. States, leak nodes, magnitudes, penalties and tie-break draws are identical across arms. (a) Exact node accuracy by arm. (b) The resulting three-way split, where the shares 1-N3, N3-N2 and N2-N1 sum with achieved accuracy to one by construction. Results cover 42,840 locked-test rows per estimator per arm from 12 held-out hydraulic states; 41 hydraulic scenario failures are retained in the denominator; the arm-ordering sanity gate passed with two soft flags, both on the oracle's coverage and both under 0.0021. The figure supports the claim that structural ambiguity is not the binding constraint on this sensor set. It does not separate linearisation error from model mismatch by design, and the ambiguity share of a penalised estimator also contains its regularisation bias.",
+    "qualifications": [
+      "Read the ambiguity term per estimator, never as a property of the network.",
+      "The decomposition uses the repaired solvers only; its solver dependence is untested.",
+      "This figure revises the v1 framing that the residual error was structural ambiguity."
+    ]
+  },
+
+  "FIGURE_03": {
+    "status": "candidate",
+    "analytical_question": "Do the workstream's conclusions depend on solver routes that stopped short of the optimum?",
+    "supported_takeaway": "Repairing both solvers removes all fallback and non-convergence, moves locked-test metrics by up to 17 percentage points, and leaves every one of the 16 pre-declared headline claims with the same truth value in all four arms.",
+    "claim_boundary": "The repair solves the same objectives on the same feasible sets by routes that reach the optimum; it is a reproducibility fix, not a change of estimator. The census is a seeded 3,111-solve sample per cell.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json); solver repair arms",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired; v1 baseline preserved byte-identical",
+    "experiment_role": "matched solver-repair comparison against the v1 arm",
+    "layout_contract": {"nominal_figure_inches": [7.09, 3.15], "target_placed_width_mm": 180, "placement_scale": null},
+    "filters_and_transforms": {"panel_a": "seeded convergence census, KKT tolerance 1e-06, 3111 solves per cell", "panel_b": "raw columns, locked-test partition, repaired minus v1"},
+    "denominators": {"attempted": 3111, "valid": 3111, "failed": 0, "independent_unit": "solve (census cell); locked-test metrics use 42,840 rows per estimator per arm"},
+    "uncertainty": {"method": "census counts, not a resampling interval", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Two-panel figure. Panel a shows NNLS fallback and LASSO non-convergence rates falling from 17.2 and 47.6 percent under the v1 route to zero under the repaired route, on both column parameterisations. Panel b shows locked-test movement after repair as diverging bars about zero, with LASSO coverage falling up to 17 percentage points, beside a note that 16 of 16 pre-declared claims still hold.",
+    "caption": "Figure 3. Solver repair against the v1 arm. (a) Fallback rate for NNLS and non-convergence rate for LASSO, both scored against the relative KKT stationarity residual of the estimator's own problem at a tolerance of 1e-06, on a seeded census of 3,111 solves per cell. (b) Locked-test movement after repair on raw columns, as repaired minus v1 in percentage points; nearest signature, Ridge and the oracle move by 0.000 and are omitted. The repaired arm solves the same objectives on the same feasible sets, with penalties re-selected on the design partition under each column parameterisation, and holds states, seeds, noise draws and partitions fixed. Locked-test metrics cover 42,840 rows per estimator per arm. The figure supports the claim that the substantive findings survive the repair; every claim fixed before the repaired numbers were read retains its truth value in all four arms. It does not establish that the v1 numbers themselves are usable, and v1 LASSO coverage in particular is biased upward.",
+    "qualifications": [
+      "Do not quote the v1 82.1% fallback figure: it is a sum across two estimators and two failure modes.",
+      "Any v1 LASSO number must be qualified with its solver route.",
+      "The fallback used the same [0, inf) feasible set as NNLS, so the estimator is not renamed."
+    ]
+  },
+
+  "PFIGURE_01": {
+    "status": "candidate",
+    "analytical_question": "What does a crew gain by inspecting four candidates instead of one?",
+    "supported_takeaway": "Nearest signature moves from 32% to 70% coverage for about 1.4 km more survey.",
+    "claim_boundary": "Locked-test synthetic evidence on one network and one fixed 12-sensor layout; not a field survey cost.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package",
+    "experiment_role": "locked-test evaluation",
+    "layout_contract": {"nominal_figure_inches": [9.0, 4.2], "target_placed_width_mm": null, "placement_scale": 1.0},
+    "filters_and_transforms": {"partition": "locked_test", "methods_shown": "nearest signature, Ridge, NNLS; LASSO and the oracle omitted to keep three active series"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (12 locked test)"},
+    "uncertainty": {"method": "not shown on the slide asset; see the paper figure and speaker notes", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Slide asset. A coverage-against-survey-burden chart for three estimators with the k=1 point estimate marked, and a large callout reading 32 percent from one candidate against 70 percent from four candidates for about 1.4 km more survey.",
+    "caption": "Slide asset. Coverage against survey burden, locked test, three estimators. The slide title carries the takeaway.",
+    "qualifications": [
+      "LASSO and the oracle are omitted from the slide to keep three active series; both appear in the paper and discussion figures.",
+      "Burden is available for the v1 solver arm only.",
+      "Synthetic evidence; no field-accuracy claim."
+    ]
+  },
+
+  "PFIGURE_02": {
+    "status": "candidate",
+    "analytical_question": "What is the binding constraint on localisation accuracy?",
+    "supported_takeaway": "Linearisation error and model mismatch, not structural ambiguity in the sensor set.",
+    "claim_boundary": "The ambiguity term is per estimator; the two deployable estimators shown are the unbiased ones, for which it reads as structural ambiguity.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json); three-arm error-source decomposition package",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_errsplit, repaired solver route",
+    "experiment_role": "diagnostic mechanism analysis",
+    "layout_contract": {"nominal_figure_inches": [9.0, 4.2], "target_placed_width_mm": null, "placement_scale": 1.0},
+    "filters_and_transforms": {"partition": "locked_test", "metric": "exact_accuracy", "methods_shown": "nearest signature and NNLS, the two unbiased estimators"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (12 locked test)"},
+    "uncertainty": {"method": "arm-ordering sanity gate rather than a resampling interval", "level": "passed with 2 soft flags under 0.0021", "cluster_unit": "n/a"},
+    "alt_text": "Slide asset. Two stacked bars, for nearest signature and NNLS, splitting locked-test outcomes into achieved accuracy, sensor noise, linearisation plus model mismatch, and ambiguity. The linearisation and mismatch segment is the largest in both.",
+    "caption": "Slide asset. Three-way error-source split for the two unbiased estimators. The slide title carries the takeaway.",
+    "qualifications": [
+      "Ridge and LASSO are omitted because their ambiguity term also contains their shrinkage bias and would mislead at slide density.",
+      "The decomposition uses the repaired solvers only."
+    ]
+  },
+
+  "PFIGURE_03": {
+    "status": "candidate",
+    "analytical_question": "Did the solver defect change the conclusions?",
+    "supported_takeaway": "It changed the numbers by up to 17 percentage points and left all 16 pre-declared claims standing.",
+    "claim_boundary": "Raw columns, locked test. The repair is a reproducibility fix, not a change of estimator.",
+    "display_evidence_labels": ["SYNTHETIC", "DIAGNOSTIC"],
+    "evidence_class_exact": "evaluation_only = true (run_config.json); solver repair arms",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired",
+    "experiment_role": "matched solver-repair comparison",
+    "layout_contract": {"nominal_figure_inches": [9.0, 4.2], "target_placed_width_mm": null, "placement_scale": 1.0},
+    "filters_and_transforms": {"panel": "raw columns, locked-test partition, repaired minus v1"},
+    "denominators": {"attempted": 449250, "valid": 449250, "failed": 41, "independent_unit": "hydraulic state (12 locked test); 42,840 rows per estimator per arm"},
+    "uncertainty": {"method": "point deltas between matched arms, not a resampling interval", "level": "n/a", "cluster_unit": "n/a"},
+    "alt_text": "Slide asset. Diverging bars showing locked-test metric movement after the solver repair, with LASSO coverage falling up to 17 percentage points, beside a large 16 of 16 reading pre-declared headline claims still hold.",
+    "caption": "Slide asset. Locked-test movement after solver repair, raw columns. The slide title carries the takeaway.",
+    "qualifications": [
+      "Nearest signature, Ridge and the oracle move by 0.000 and are omitted from the bars.",
+      "v1 LASSO coverage figures are biased upward and must not be quoted without their solver route."
+    ]
+  },
+
+  "DFIGURE_06": {
+    "status": "candidate",
+    "analytical_question": "What is the inverse problem on this network, physically, before any statistics are quoted?",
+    "supported_takeaway": "Twelve pressure sensors observe a 45-node, 61-pipe network and the estimator must name which one of 44 junctions is leaking; a single wrong guess costs roughly 770 m of pipe walked.",
+    "claim_boundary": "A description of the problem instance, not a result. The network geometry is synthetic: a 45-node research graph reduced from the Titahi Bay / Gloaming Hill GIS extract, drawn in a local metric frame with no basemap, no imagery and no street names. No figure in this suite supports a field-accuracy claim.",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "GEOMETRY DERIVED FROM GIS"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; dataset data/current/titahi_bay_gloaming_hill_n45_sensors12 and the v1 baseline package",
+    "experiment_role": "problem statement; no estimator output is plotted",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        12.6,
+        7.4
+      ],
+      "target_placed_width_mm": null,
+      "placement_scale": null
+    },
+    "filters_and_transforms": {
+      "coordinates": "nodes.csv x_m / y_m, the dataset's local metric frame",
+      "edges": "pipes.csv, cross-checked against precompute.npz edge_ends and edge_lengths",
+      "basemap": "none drawn, by design"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "not applicable; no estimated quantity is plotted",
+      "level": "n/a",
+      "cluster_unit": "n/a"
+    },
+    "alt_text": "Two-panel discussion figure. Panel a is a map of a 45-node water network drawn on a plain white canvas with a 500 m scale bar: 61 grey pipe segments, 44 small unfilled circles marking leak candidates, 12 larger filled squares marking pressure sensors, and a star marking the source reservoir. Panel b is a text block listing what is observed, what is unknown, the network size, the leak magnitudes tested, the sensor noise level, and the mean pipe length incident on one candidate.",
+    "long_description": "Panel (a) plots node coordinates in the dataset's local metric frame, x from 0 to about 2,570 m and y from 0 to about 2,500 m, at equal aspect with the axis frame removed and a 500 m scale bar at the bottom right. Sensors are a subset of the leak candidates and are distinguished by both shape and size, not by colour alone. No basemap, imagery or street names are drawn. Panel (b) reads every figure it quotes from the run configuration and the geometry at plot time.",
+    "caption": "The localisation problem on the study network. Twelve pressure sensors (filled squares) observe a synthetic 45-node, 61-pipe research graph; the estimator must name which of the 44 junctions (unfilled circles) is leaking. Coordinates are derived from the Titahi Bay / Gloaming Hill GIS reduction and are plotted in a local metric frame with a scale bar; no basemap is drawn, because the graph is synthetic and no field claim is made.",
+    "qualifications": [
+      "Synthetic network; coordinates and pipe lengths descend from a GIS reduction but the graph is not an as-built model.",
+      "No basemap, satellite imagery or street names are drawn, by design.",
+      "The 12-sensor layout is inherited and fixed; this figure poses the placement question and does not answer it."
+    ]
+  },
+
+  "DFIGURE_07": {
+    "status": "candidate",
+    "analytical_question": "Where on the network do the returned candidate sets land, and is localisation failure spatially structured?",
+    "supported_takeaway": "The returned set is a compact patch of the network rather than a scatter across it, and per-node coverage at k=5 ranges from about 10% to 100% across the 44 candidates, so a single coverage average hides where localisation fails.",
+    "claim_boundary": "Locked-test evidence on the repaired solver route, one network, one fixed 12-sensor layout. Panels (a) to (c) are single scenarios and are illustrative only. The network geometry is synthetic: a 45-node research graph reduced from the Titahi Bay / Gloaming Hill GIS extract, drawn in a local metric frame with no basemap, no imagery and no street names. No figure in this suite supports a field-accuracy claim.",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "GEOMETRY DERIVED FROM GIS",
+      "ILLUSTRATIVE PANELS"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired raw__repaired arm, aggregated but not rerun",
+    "experiment_role": "locked-test evaluation, aggregated per candidate node",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        12.4,
+        12.2
+      ],
+      "target_placed_width_mm": null,
+      "placement_scale": null
+    },
+    "filters_and_transforms": {
+      "partition": "locked_test",
+      "solver_route": "raw__repaired",
+      "worked_example_selection": "pre-declared rule recorded in derived/worked_example_scenarios.csv",
+      "set_size": "k=5 for both the worked examples and the coverage map",
+      "coverage_definition": "true_rank <= k, the definition the retained coverage curve uses",
+      "burden_definition": "total length of pipe with at least one endpoint in the returned set"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "not shown; per-node rates rest on unequal denominators of 930 to 990 locked-test rows per node, stated in the figure footer",
+      "level": "n/a",
+      "cluster_unit": "hydraulic state"
+    },
+    "alt_text": "Four-panel discussion figure on the same network map. Panels a, b and c each show one locked-test scenario: the true leak node as a filled star, the point estimate of nearest signature and NNLS as filled markers in each estimator's colour, their five-candidate sets as rings, and the pipes incident on those sets thickened to show the survey burden. Panel a is a best case where the truth is ranked first, panel b a median case, panel c a worst case where the truth is ranked 41 of 44. Panel d colours all 44 candidate nodes by their coverage at k=5 under nearest signature on a white-to-coral ramp, with pressure sensors overlaid as neutral outlined squares.",
+    "long_description": "Panels (a) to (c) are drawn at reduced base contrast so the overlay reads: the true node is a navy star, each estimator's k=1 point estimate is a filled marker in that estimator's assigned shape and colour, its k=5 set is drawn as rings, and the pipes a crew would walk to inspect that set are thickened in the same colour. Each panel is annotated with the true node's rank and the set's survey burden in metres, both read from retained data. Panel (d) is the aggregate the first three panels illustrate: one mark per candidate node filled by coverage on a sequential white-to-coral ramp with an independently drawn ink outline, so a zero-coverage node is still visible on the white canvas. The ramp is built on coral because every other saturated palette colour is reserved for estimator identity. Per-node denominators are unequal, 930 to 990 locked-test rows per node.",
+    "caption": "Where the estimates land. (a) to (c) Three locked-test scenarios at k=5, selected by a pre-declared rule recorded in derived/worked_example_scenarios.csv: the best, median and worst case by the true node's rank under nearest signature at the median hydraulic state and middle magnitude. The star is the true leak node, filled markers are each estimator's point estimate, rings are its five-candidate set, and the thickened pipes are the survey burden that set implies. (d) Coverage at k=5 for nearest signature at every one of the 44 candidate nodes, with the 12 pressure sensors overlaid. Panels (a) to (c) are illustrative and carry no evidential weight individually; panel (d) is the aggregate over 930 to 990 locked-test rows per node.",
+    "qualifications": [
+      "Panels (a) to (c) are single scenarios and are illustrative; they carry no evidential weight on their own.",
+      "The three scenarios were fixed by a pre-declared selection rule stated verbatim in the figure footer, and the rule was not revisited after the panels were drawn.",
+      "Per-node denominators are unequal (930 to 990 locked-test rows per node), so the extremes of the ramp rest on a smaller base than the middle.",
+      "Repaired solver route (raw__repaired); NNLS and LASSO ranks differ from the v1 route, nearest signature and Ridge do not.",
+      "Synthetic network geometry; no basemap and no field-accuracy claim."
+    ]
+  },
+
+  "DFIGURE_08": {
+    "status": "candidate",
+    "analytical_question": "Why does returning a larger candidate set help the dense estimators but not the sparse ones?",
+    "supported_takeaway": "NNLS assigns a non-zero score to about 4 of 44 candidates and LASSO to about 3.7, so most rows have exhausted their support before k=5 and every rank past it is tie-break noise, while Ridge scores all 44 and keeps gaining as k grows.",
+    "claim_boundary": "Locked-test evidence on the repaired solver route, one network, one fixed 12-sensor layout. The figure explains the mechanism behind the coverage curves; the coverage consequence itself is DFIGURE_01 panel (c) and FIGURE_01 panel (c).",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "DIAGNOSTIC",
+      "REPAIRED ROUTE"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired raw__repaired arm, aggregated but not rerun",
+    "experiment_role": "locked-test evaluation; mechanism diagnostic",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        12.8,
+        6.9
+      ],
+      "target_placed_width_mm": null,
+      "placement_scale": null
+    },
+    "filters_and_transforms": {
+      "partition": "locked_test",
+      "solver_route": "raw__repaired",
+      "panel_a_scenario": "one scenario, selected by the pre-declared rule in derived/worked_example_scenarios.csv",
+      "panel_a_normalisation": "each estimator's scores divided by its own maximum; raw scales are not comparable across estimators",
+      "panel_a_ordering": "candidates ordered by hop distance from the true node, ascending, ties by node id",
+      "support_definition": "count of non-zero entries in the stored 44-vector of scores for that row"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "panel (b) shows the full distribution over locked-test rows as p5-p95 whiskers and a p25-p75 box; no resampling interval is drawn",
+      "level": "n/a",
+      "cluster_unit": "hydraulic state"
+    },
+    "alt_text": "Two-panel discussion figure. Panel a plots each of the 44 candidate nodes' scores for one locked-test scenario, one series per deployable estimator, with the x axis ordered by hop distance from the true leak node and scores normalised to each estimator's own maximum; NNLS and LASSO fall to exactly zero after a handful of nodes while nearest signature plateaus near 0.5 and Ridge stays non-zero and noisy across the whole network. Panel b shows the distribution of the number of non-zero scores per row for each estimator as a box and whisker row with the mean annotated, and vertical reference lines at k equals 5 and k equals 10; NNLS and LASSO sit near 4 while nearest signature, Ridge and the oracle sit near 43 or 44.",
+    "long_description": "Panel (a) makes the x axis physical by ordering candidates by hop distance from the true node, so a score that decays with distance is an estimator localising and a score that is exactly zero past a handful of nodes is an estimator whose ranking has run out of information. A vertical rule marks the true node at hop zero. Panel (b) carries one row per estimator with the absolute mean annotated, so it reads straight across in the same way the operating-point figure does; the box spans p25 to p75, the whisker p5 to p95, and the line is the median. Reference lines at k=5 and k=10 let the reader see the support falling below the operating set sizes. Every support size is computed in this run from the retained repaired-route score array and is not carried over from an earlier note.",
+    "caption": "Why a shortlist helps Ridge but not NNLS. (a) All 44 candidate scores for one locked-test scenario, one series per deployable estimator, ordered by hop distance from the true leak node and normalised to each estimator's own maximum because the raw scales are not comparable; the vertical rule marks the true node. (b) Distribution of the number of non-zero scores per locked-test row, with the mean annotated on each row and reference lines at the k=5 and k=10 operating sizes. The sparse estimators return about four non-zero scores, so ranks beyond their support are tie-break noise; the dense estimators score every candidate. Repaired solver route (raw__repaired), because LASSO on the v1 route fails to converge on roughly half of solves and a support size measured off a truncated iterate is not a measure of sparsity.",
+    "qualifications": [
+      "Panel (a) is one scenario and is illustrative; panel (b) is the distribution over all 42,840 locked-test rows per estimator.",
+      "Support sizes are computed in this run from the retained repaired-route score array; the ~3.6 figure in the v1 scoring-confound note was measured on unconverged LASSO iterates and is not reused.",
+      "Repaired solver route (raw__repaired) throughout. The coverage consequence is on the v1 route in DFIGURE_01 panel (c) to match its neighbouring burden axis, and the two are not directly comparable for NNLS and LASSO.",
+      "Ridge is unpenalised at the stored tolerance and returns a dense score vector by construction; its density is not evidence of better localisation.",
+      "The oracle row consumes the true leak magnitude and is diagnostic, not deployable."
+    ]
+  },
+
+  "DFIGURE_09": {
+    "status": "candidate",
+    "analytical_question": "Is it worth choosing the candidate-set size per scenario rather than fixing it in advance?",
+    "supported_takeaway": "No tuned adaptive rule that reached its target size beat a fixed-k rule of the size it actually produced by a margin worth implementing; the adaptive-versus-fixed comparison is a pre-declared null.",
+    "claim_boundary": "Locked-test, synthetic evidence on one network and one fixed 12-sensor layout. Adaptive rules were tuned on the validation partition and evaluated once. A null on the rules tested, not a proof that no adaptive rule can help.",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "DIAGNOSTIC",
+      "NULL RESULT"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1 baseline package preserved byte-identical",
+    "experiment_role": "locked-test evaluation; adaptive rules tuned on the validation partition and evaluated once",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        8.6,
+        6.2
+      ],
+      "target_placed_width_mm": null,
+      "placement_scale": null
+    },
+    "filters_and_transforms": {
+      "partition": "locked_test",
+      "comparison": "adaptive rule against the fixed-k rule of the mean set size that rule actually realised",
+      "excluded": "rules that could not reach their target mean size are drawn but marked"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "not shown on this figure; see DFIGURE_04",
+      "level": "n/a",
+      "cluster_unit": "n/a"
+    },
+    "alt_text": "Single-panel discussion figure. A dot plot with one row per deployable estimator showing adaptive minus fixed coverage advantage in percentage points at the realised set size, scattered around a zero reference line; circles mark an adaptive gain, down-triangles an adaptive loss, and crosses mark rules that never reached their target set size. Most markers sit at or below zero.",
+    "long_description": "Each marker is one tuned adaptive rule evaluated once on the locked test. The comparison is against the fixed-size rule of the mean set size that adaptive rule actually produced, so a rule cannot buy an apparent advantage by returning larger sets. Sign is carried by marker shape as well as colour, so the panel survives a grayscale check. Rules that could not reach their target mean size are drawn as crosses because their apparent advantage is an artefact of the size mismatch rather than a result.",
+    "caption": "Adaptive against fixed candidate-set sizing, locked test. Each marker is one tuned adaptive rule against the fixed-k rule of the size that rule actually realised; the reference line is no difference. Rules that failed to reach their target mean set size are marked separately. The null is the result: fixed k is the operating recommendation in DFIGURE_01 and DFIGURE_05. Previously panel (c) of DFIGURE_01, moved to its own surface because it answers a design question the reader of that figure has not yet formed.",
+    "qualifications": [
+      "A null on the rules tested, not a proof that no adaptive rule can help.",
+      "Cumulative-mass rules were tuned for the coefficient estimators only; nearest signature has relative-threshold rules only.",
+      "Rules that could not reach their target mean set size are marked; their apparent advantage is a size artefact.",
+      "Synthetic evidence; no field-accuracy claim."
+    ]
+  },
+
+  "FIGURE_05": {
+    "status": "candidate",
+    "analytical_question": "What is the problem instance the paper's results are computed on?",
+    "supported_takeaway": "Twelve pressure sensors observe a synthetic 45-node, 61-pipe network in which any of 44 junctions may leak.",
+    "claim_boundary": "A description of the problem instance, not a result. The network geometry is synthetic: a 45-node research graph reduced from the Titahi Bay / Gloaming Hill GIS extract, drawn in a local metric frame with no basemap, no imagery and no street names. No figure in this suite supports a field-accuracy claim.",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "GEOMETRY DERIVED FROM GIS"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; dataset data/current/titahi_bay_gloaming_hill_n45_sensors12",
+    "experiment_role": "problem statement; no estimator output is plotted",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        3.545,
+        3.05
+      ],
+      "target_placed_width_mm": 90,
+      "placement_scale": null
+    },
+    "filters_and_transforms": {
+      "coordinates": "nodes.csv x_m / y_m, the dataset's local metric frame",
+      "edges": "pipes.csv, cross-checked against precompute.npz edge_ends and edge_lengths",
+      "basemap": "none drawn, by design"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "not applicable; no estimated quantity is plotted",
+      "level": "n/a",
+      "cluster_unit": "n/a"
+    },
+    "alt_text": "Single-panel map of a 45-node water network on a plain white canvas with a 500 m scale bar. Grey lines are the 61 pipes, small unfilled circles are the 44 leak candidates, larger filled squares are the 12 pressure sensors, and a star marks the source reservoir.",
+    "long_description": "Node coordinates are plotted in the dataset's local metric frame at equal aspect with the axis frame removed and a 500 m scale bar. Sensors are a subset of the leak candidates and differ from them by shape and size as well as fill. No basemap, imagery or street names are drawn.",
+    "caption": "Figure 5. The study network: a synthetic 45-node, 61-pipe research graph with 12 fixed pressure sensors (filled squares) and 44 leak candidates (unfilled circles). Coordinates derive from the Titahi Bay / Gloaming Hill GIS reduction and are plotted in a local metric frame with a scale bar; the graph is synthetic and no basemap is drawn, because no field claim is made.",
+    "qualifications": [
+      "Synthetic network; coordinates and pipe lengths descend from a GIS reduction but the graph is not an as-built model.",
+      "No basemap, satellite imagery or street names are drawn, by design.",
+      "The 12-sensor layout is inherited and fixed."
+    ]
+  },
+
+  "FIGURE_06": {
+    "status": "candidate",
+    "analytical_question": "Where do the returned candidate sets land on the network, and is localisation failure spatially structured?",
+    "supported_takeaway": "The returned set is a compact patch of pipe rather than a scatter, and per-node coverage at k=5 ranges from about 10% to 100% across the 44 candidates.",
+    "claim_boundary": "Locked-test evidence on the repaired solver route, one network, one fixed 12-sensor layout. Panel (a) is a single scenario and is illustrative only. The network geometry is synthetic: a 45-node research graph reduced from the Titahi Bay / Gloaming Hill GIS extract, drawn in a local metric frame with no basemap, no imagery and no street names. No figure in this suite supports a field-accuracy claim.",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "GEOMETRY DERIVED FROM GIS",
+      "ILLUSTRATIVE PANEL"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired raw__repaired arm, aggregated but not rerun",
+    "experiment_role": "locked-test evaluation, aggregated per candidate node",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        7.09,
+        3.55
+      ],
+      "target_placed_width_mm": 180,
+      "placement_scale": null
+    },
+    "filters_and_transforms": {
+      "partition": "locked_test",
+      "solver_route": "raw__repaired",
+      "panel_a_selection": "the median case of the pre-declared rule in derived/worked_example_scenarios.csv",
+      "set_size": "k=5",
+      "coverage_definition": "true_rank <= k",
+      "burden_definition": "total length of pipe with at least one endpoint in the returned set"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "not shown; per-node rates rest on unequal denominators of 930 to 990 locked-test rows per node",
+      "level": "n/a",
+      "cluster_unit": "hydraulic state"
+    },
+    "alt_text": "Two-panel figure on the same network map. Panel a shows one locked-test scenario: the true leak node as a filled star, the point estimates of nearest signature and NNLS as filled markers, their five-candidate sets as rings, and the pipes incident on those sets thickened to show survey burden. Panel b colours all 44 candidate nodes by coverage at k=5 under nearest signature on a white-to-coral ramp, with the 12 pressure sensors overlaid as neutral outlined squares and a percentage colour bar.",
+    "long_description": "Panel (a) is the median case of the pre-declared scenario selection rule; the discussion figure carries the best and worst cases as well, which do not survive reduction to 180 mm. It is annotated with the true node's rank and the set's survey burden in metres, both read from retained data. Panel (b) colours each candidate by its coverage on a sequential white-to-coral ramp with an independently drawn ink outline, so a zero-coverage node is still a visible mark; the ramp is built on coral because every other saturated palette colour is reserved for estimator identity. Per-node denominators are unequal, 930 to 990 locked-test rows per node.",
+    "caption": "Figure 6. Spatial behaviour of set-valued localisation. (a) One locked-test scenario at k=5, the median case of a pre-declared selection rule recorded in derived/worked_example_scenarios.csv: the star is the true leak node, filled markers are each estimator's point estimate, rings are its five-candidate set, and thickened pipes are the survey burden that set implies. (b) Coverage at k=5 for nearest signature at each of the 44 candidate nodes, with the 12 pressure sensors overlaid; per-node denominators range from 930 to 990 locked-test rows. Panel (a) is illustrative and carries no evidential weight on its own.",
+    "qualifications": [
+      "Panel (a) is a single scenario and is illustrative; it carries no evidential weight on its own.",
+      "The scenario was fixed by a pre-declared selection rule and was not revisited after the panel was drawn.",
+      "Per-node denominators are unequal (930 to 990 locked-test rows per node).",
+      "Repaired solver route (raw__repaired); NNLS ranks differ from the v1 route, nearest signature does not.",
+      "Synthetic network geometry; no basemap and no field-accuracy claim."
+    ]
+  },
+
+  "FIGURE_07": {
+    "status": "candidate",
+    "analytical_question": "Why does a larger candidate set help the dense estimators but not the sparse ones?",
+    "supported_takeaway": "NNLS assigns a non-zero score to about 4 of 44 candidates and LASSO to about 3.7, so ranks past their support are tie-break noise, while the dense estimators score every candidate.",
+    "claim_boundary": "Locked-test evidence on the repaired solver route, one network, one fixed 12-sensor layout. Explains the mechanism behind the coverage curves; the coverage consequence is FIGURE_01 panel (c).",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "DIAGNOSTIC",
+      "REPAIRED ROUTE"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired raw__repaired arm, aggregated but not rerun",
+    "experiment_role": "locked-test evaluation; mechanism diagnostic",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        7.09,
+        3.05
+      ],
+      "target_placed_width_mm": 180,
+      "placement_scale": null
+    },
+    "filters_and_transforms": {
+      "partition": "locked_test",
+      "solver_route": "raw__repaired",
+      "panel_a_scenario": "one scenario, selected by the pre-declared rule in derived/worked_example_scenarios.csv",
+      "panel_a_normalisation": "each estimator's scores divided by its own maximum",
+      "panel_a_ordering": "candidates ordered by hop distance from the true node, ascending",
+      "support_definition": "count of non-zero entries in the stored 44-vector of scores for that row"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "panel (b) shows the full distribution over locked-test rows as p5-p95 whiskers and a p25-p75 box",
+      "level": "n/a",
+      "cluster_unit": "hydraulic state"
+    },
+    "alt_text": "Two-panel figure. Panel a plots all 44 candidate scores for one locked-test scenario, one series per deployable estimator, with the x axis ordered by hop distance from the true leak node and each series normalised to its own maximum; NNLS and LASSO fall to exactly zero after a few nodes while nearest signature plateaus and Ridge stays non-zero across the network. Panel b shows the distribution of non-zero score counts per row for each estimator as a box-and-whisker row with the mean annotated, and reference lines at k equals 5 and 10.",
+    "long_description": "Ordering panel (a) by hop distance from the true node makes the x axis physical rather than an arbitrary node id, so a decaying score is an estimator localising and an exactly-zero tail is an estimator whose ranking has run out of information. Panel (b) carries one row per estimator with the absolute mean annotated so it reads straight across; the box spans p25 to p75, the whisker p5 to p95, and the line is the median. Support sizes are computed in this run from the retained repaired-route score array.",
+    "caption": "Figure 7. Why a shortlist helps the dense estimators but not the sparse ones. (a) All 44 candidate scores for one locked-test scenario, ordered by hop distance from the true leak node and normalised to each estimator's own maximum because the raw scales are not comparable; the vertical rule marks the true node. (b) Distribution of the number of non-zero scores per locked-test row, with the mean annotated and reference lines at the k=5 and k=10 operating sizes. Repaired solver route (raw__repaired), because LASSO on the v1 route fails to reach the duality-gap tolerance on roughly half of census solves and a support size measured off a truncated iterate is not a measure of sparsity.",
+    "qualifications": [
+      "Panel (a) is one scenario and is illustrative; panel (b) is the distribution over all 42,840 locked-test rows per estimator.",
+      "Support sizes are computed in this run; the ~3.6 figure in the v1 scoring-confound note was measured on unconverged LASSO iterates and is not reused.",
+      "Repaired solver route throughout; the coverage consequence in FIGURE_01 panel (c) is on the v1 route and the two are not directly comparable for NNLS and LASSO.",
+      "The oracle row consumes the true leak magnitude and is diagnostic, not deployable."
+    ]
+  },
+
+  "PFIGURE_05": {
+    "status": "candidate",
+    "analytical_question": "Why does ranking more candidates not help NNLS?",
+    "supported_takeaway": "NNLS gives a non-zero score to about four of the 44 candidates, so every rank past the fourth is a tie-break rather than an estimate.",
+    "claim_boundary": "Locked-test, synthetic evidence on one network and one fixed 12-sensor layout, repaired solver route. One illustrative scenario; the distribution behind it is on the paper and discussion figures.",
+    "display_evidence_labels": [
+      "SYNTHETIC",
+      "DIAGNOSTIC",
+      "REPAIRED ROUTE"
+    ],
+    "evidence_class_exact": "evaluation_only = true (run_config.json)",
+    "evidence_status_exact": "retained; point_vs_set_estimation_v1_repaired raw__repaired arm",
+    "experiment_role": "locked-test evaluation; mechanism diagnostic",
+    "layout_contract": {
+      "nominal_figure_inches": [
+        9.0,
+        4.2
+      ],
+      "target_placed_width_mm": null,
+      "placement_scale": 1.0
+    },
+    "filters_and_transforms": {
+      "partition": "locked_test",
+      "solver_route": "raw__repaired",
+      "scenario": "one scenario, selected by the pre-declared rule in derived/worked_example_scenarios.csv",
+      "normalisation": "each estimator's scores divided by its own maximum",
+      "ordering": "candidates ordered by hop distance from the true node, ascending"
+    },
+    "denominators": {
+      "attempted": 449250,
+      "valid": 449250,
+      "failed": 41,
+      "independent_unit": "hydraulic state (23 usable; 12 locked test)"
+    },
+    "uncertainty": {
+      "method": "not shown on the slide asset; see FIGURE_07 panel (b)",
+      "level": "n/a",
+      "cluster_unit": "n/a"
+    },
+    "alt_text": "Slide asset. A chart of all 44 candidate scores for one scenario, one line per deployable estimator, with the x axis ordered by hop distance from the true leak node and each line normalised to its own maximum. NNLS and LASSO drop to exactly zero after a handful of candidates while nearest signature plateaus and Ridge stays non-zero across the whole network. The slide heading reads that NNLS scores about four candidates and ranks past that are noise.",
+    "long_description": "The x axis is ordered by hop distance from the true leak node rather than by node id, so the axis is physical: a score that decays with distance is an estimator localising, and a score that is exactly zero past a handful of nodes is an estimator whose ranking has run out of information. A vertical rule marks the true node at hop zero. Each estimator's series is divided by its own maximum because the raw score scales are not comparable across estimators. The distribution behind this single scenario is FIGURE_07 panel (b).",
+    "caption": "Slide asset. Candidate scores for one locked-test scenario, ordered by hop distance from the true leak node and normalised per estimator. The slide title carries the takeaway; the distribution over all locked-test rows is on the paper figure.",
+    "qualifications": [
+      "One illustrative scenario, selected by a pre-declared rule; the distribution over all locked-test rows is FIGURE_07 panel (b).",
+      "Scores are normalised per estimator because the raw scales are not comparable across estimators.",
+      "Repaired solver route (raw__repaired).",
+      "Synthetic evidence; no field-accuracy claim."
+    ]
+  }
+}

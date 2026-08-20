@@ -1,6 +1,7 @@
 # P4P Water Leak Localisation: Complete Documentation
 
-> **Current scope and freshness (audited 2026-07-22):** This is the
+> **Current scope and freshness (audited 2026-07-22; navigation updated
+> 2026-08-18):** This is the
 > intentionally comprehensive repository reference. The audit covered the
 > tracked project source, tests, configuration, canonical documentation, data
 > layout, result layout, frozen validation packages, and closed research
@@ -15,8 +16,9 @@
 > explicitly historical; they must not override the current reference. For a
 > concise orientation start with `PROJECT_GUIDE.md`; for executable commands
 > use `REPRODUCTION.md`; for dated decisions and failed approaches use
-> `RESEARCH_LOG.md`; and for frozen gates use `VALIDATION_CONTRACTS.md`. The
-> July 2 branch snapshot remains at `archive/COMPLETE_DOCUMENTATION.md`.
+> `RESEARCH_LOG.md`; for frozen gates use `VALIDATION_CONTRACTS.md`; and for
+> future figure design and QA use `FIGURE_GUIDE.md`. The July 2 branch snapshot
+> remains at `archive/COMPLETE_DOCUMENTATION.md`.
 
 ## Current-reference contents
 
@@ -884,9 +886,11 @@ The active reading path is:
 3. `docs/REPRODUCTION.md` for environments, safe output rules, and exact
    commands;
 4. `docs/RESEARCH_LOG.md` for chronology, failures, and decisions;
-5. this comprehensive document; and
+5. this comprehensive document;
 6. optional `docs/VALIDATION_CONTRACTS.md` when exact validation mapping is
-   needed.
+   needed; and
+7. optional `docs/FIGURE_GUIDE.md` when designing or reviewing a new discussion,
+   paper, report, or presentation figure.
 
 `docs/REPOSITORY_MAINTENANCE.md` is operational infrastructure loaded through
 root `AGENTS.md`. `docs/reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md`
@@ -1963,6 +1967,11 @@ The normal reader-facing path is now exactly `README.md`, `PROJECT_GUIDE.md`,
 `VALIDATION_CONTRACTS.md` is the one optional active validation guide. It
 combines the shared evidence rules, phase sequence, gate meanings, outcomes, and
 an exact map to the archived authorities.
+
+On 2026-08-18, `FIGURE_GUIDE.md` was added as a separate optional specialist
+design and QA guide for future figures. It does not alter this scientific
+authority chain and cannot supersede retained evidence, a protocol, or a
+result-specific figure guide/manifest.
 
 The source protocols and closeouts were moved rather than deleted. Their names
 and contents remain unchanged under `docs/archive/frozen_validation/`, and that
@@ -3816,6 +3825,7 @@ P4P/
 |   |-- REPRODUCTION.md
 |   |-- RESEARCH_LOG.md
 |   |-- COMPLETE_DOCUMENTATION.md
+|   |-- FIGURE_GUIDE.md
 |   |-- VALIDATION_CONTRACTS.md
 |   |-- REPOSITORY_MAINTENANCE.md
 |   `-- archive/

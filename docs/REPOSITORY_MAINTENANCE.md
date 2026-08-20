@@ -84,6 +84,11 @@ freeze notes, and schemas under `docs/archive/frozen_validation/`. Keep those
 archived authorities versioned and byte-preserved. Historical result artifacts
 may retain pre-migration paths and must not be rewritten merely to update links.
 
+`docs/FIGURE_GUIDE.md` is the optional specialist design and QA guide for new
+discussion, paper, report, and presentation figures. It does not replace a
+protocol, retained result, or result-specific guide/manifest and must never be
+treated as scientific evidence authority.
+
 Consolidate overlapping active documents into these canonical files. Remove
 superseded duplicate prose only after its useful content has been captured.
 Keep archival source material in a clearly labelled archive only when it has
