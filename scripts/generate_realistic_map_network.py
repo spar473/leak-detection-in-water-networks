@@ -50,6 +50,23 @@ from project_paths import add_project_paths
 add_project_paths(include_root=True)
 
 DEFAULT_OUTPUT_DIR = ROOT / "data" / "current" / "titahi_bay_gloaming_hill_n45_sensors12"
+
+# Network-design identity: distinguishes the existing Titahi Bay / Gloaming
+# Hill n45/s12 network (the current map/topology-driven reduction
+# methodology every downstream workstream is validated against) from a
+# future redesigned network, so outputs from the two designs cannot
+# silently collide or overwrite one another. "map_reduced" preserves
+# DEFAULT_OUTPUT_DIR exactly so every existing caller that omits
+# --network-design/--output-dir is unaffected. "redesigned" is a
+# structural placeholder only; it is not yet one of the eventual
+# exact_reduced/heuristic_reduced scientific identities.
+NETWORK_DESIGN_CHOICES = ("map_reduced", "redesigned")
+DEFAULT_NETWORK_DESIGN = "map_reduced"
+NETWORK_DESIGN_OUTPUT_DIRS = {
+    "map_reduced": DEFAULT_OUTPUT_DIR,
+    # No size suffix: the redesigned network may change node/sensor counts.
+    "redesigned": ROOT / "data" / "redesigned" / "titahi_bay_gloaming_hill",
+}
 DEFAULT_PLACE = "Titahi Bay, Porirua, New Zealand"
 # south, west, north, east; compact Titahi Bay / western Porirua extent.
 DEFAULT_BBOX = (-41.1152, 174.8270, -41.0890, 174.8555)
@@ -2272,6 +2289,8 @@ def build_road_proxy_network(
 
 
 def generate_map_network(args: argparse.Namespace) -> dict:
+    if args.output_dir is None:
+        args.output_dir = NETWORK_DESIGN_OUTPUT_DIRS[args.network_design]
     rng = np.random.default_rng(args.seed)
     bbox = parse_bbox(args.bbox)
     if args.bbox is None and args.place != DEFAULT_PLACE:
@@ -2420,6 +2439,7 @@ def generate_map_network(args: argparse.Namespace) -> dict:
     source_row = source_rows.iloc[0] if not source_rows.empty else nodes_df.iloc[0]
 
     metadata = {
+        "network_design": args.network_design,
         "place": args.place,
         "seed": args.seed,
         "target_nodes": args.target_nodes,
@@ -2539,7 +2559,22 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--target-pipes", type=int, default=None, help="Reduced pipe count target; default is about 1.35x nodes")
     parser.add_argument("--sensor-count", type=int, default=12, help="Number of pressure sensor nodes")
     parser.add_argument("--seed", type=int, default=20260606, help="Deterministic random seed")
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory")
+    parser.add_argument(
+        "--network-design",
+        choices=NETWORK_DESIGN_CHOICES,
+        default=DEFAULT_NETWORK_DESIGN,
+        help=(
+            "Network-design identity recorded in metadata.json and used to pick the default "
+            "--output-dir when --output-dir is not given, so legacy and redesigned outputs "
+            "cannot collide. 'map_reduced' keeps the existing n45/s12 default path."
+        ),
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Output directory (default: chosen from --network-design)",
+    )
     parser.add_argument("--make-html", action="store_true", help="Also write network_topology.html with Folium")
     parser.add_argument(
         "--refresh-topology-only",
@@ -2568,6 +2603,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.output_dir is None:
+        args.output_dir = NETWORK_DESIGN_OUTPUT_DIRS[args.network_design]
     if args.refresh_topology_only:
         validation = refresh_existing_topology(args.output_dir, args.tile_zoom, args.place)
         print(f"Refreshed map-backed topology plot in: {args.output_dir}")

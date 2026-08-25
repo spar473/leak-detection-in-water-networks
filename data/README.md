@@ -8,6 +8,15 @@ they are useful for comparison or reproducibility.
 
 Use `data/current/` for active experiments and dissertation figures.
 
+Everything under `data/current/` is the `map_reduced` network design (see
+`scripts/generate_realistic_map_network.py --network-design` and
+`docs/PROJECT_GUIDE.md`): the current map/topology-driven reduction
+methodology that produces the Titahi Bay / Gloaming Hill n45/s12 network,
+and the reference network the existing sensitivity, localisation,
+inverse-estimation, and sensor-placement evidence was built against. It
+stays unchanged and reproducible while a second design is developed under
+`data/redesigned/` (below).
+
 - `titahi_bay_gloaming_hill_n45_sensors12/`
   - Canonical current dataset.
   - 45 nodes, 61 pipes, 12 topology-aware hypothetical pressure sensors.
@@ -24,6 +33,28 @@ Use `data/current/` for active experiments and dissertation figures.
 All current datasets use the public Wellington Water / PCC GIS source where
 available, prefer the Gloaming Hill DMA/source context, and bound candidate leak
 rates to the local graph scale.
+
+## Redesigned
+
+Use `data/redesigned/` for the new network design being developed to sit
+alongside the `map_reduced` network described above. It is a scaffold only:
+no redesigned topology has been generated yet, and nothing under
+`data/current/` is affected by its presence. Generate into it with
+`scripts/generate_realistic_map_network.py --network-design redesigned`,
+whose default output directory is `data/redesigned/titahi_bay_gloaming_hill/`
+(no node/sensor-count suffix, since the redesign may change either). Every
+package written under a given `--network-design` records that identity in its
+own `metadata.json` (`network_design: "map_reduced"` or `"redesigned"`), so
+downstream results stay attributable and the two designs' outputs cannot
+silently overwrite one another.
+
+`redesigned` is a structural placeholder name, not yet a scientific method
+identity. The intended eventual architecture is a single canonical
+`parent` network (source-GIS-derived, pre-reduction) with multiple named
+reductions built from it: `map_reduced` (current, above), `exact_reduced`
+(topology-preserving reduction; not yet implemented), and `heuristic_reduced`
+(only later, if required). Nothing under `data/redesigned/` currently
+implements `parent`, `exact_reduced`, or `heuristic_reduced` generation.
 
 ## Previous Generated
 

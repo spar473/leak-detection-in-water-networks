@@ -6,6 +6,7 @@
 operational
 
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
+(`network_design: map_reduced`; see "Network designs" below)
 
 **Evidence current through:** sensor-placement rejection pilot v2, 2026-08-02;
 solver–placement generalisation preregistration, 2026-08-04
@@ -108,6 +109,30 @@ supporting diagnostics. Residual norm is never a sufficient localisation claim.
 | Node-sensor density scaling grid | `results/next_phase/node_sensor_density_scaling_v1/` | Densification tier closeout (10 sizes x 10 seeds, 2,200 attempts): flow-derived convergence and B-eligible cell certification. Large-scale tier deferred |
 | Sensor-placement rejection pilot | `results/current/sensor_placement_rejection_pilot_v2/` | n45/12 only, 12 sensors, independent noise. Five placement objectives vs the condition-number heuristic and a 30-layout random ensemble, on 6/6/12 partitioned states with clustered-bootstrap intervals. No objective passed; both coherence variants rejected, log-det identical to the existing heuristic. Gates the full sweep |
 | Solver–placement generalisation pilot | `results/current/solver_placement_generalisation_pilot_v1/` | Run 2026-08-10 under its verified frozen protocol. Fresh n45/12 and n60/12 states; every retained placement crossed with NNLS/BVLS and amplitude-adjusted nearest-signature inversion. Solver main effect `+0.209` within-two-hop on both networks; `nearest_competitor` × solver interaction replicates; `greedy_condition` is a trade-off on the adverse-tail safeguard. Both datasets sit on the 10-state feasibility floor. Threshold rule not yet ratified. Does not select a placement objective |
+
+### Network designs
+
+Generated network packages carry a `network_design` identity in their
+`metadata.json` (extended by `scripts/generate_realistic_map_network.py
+--network-design`), so a network's provenance and its outputs stay
+attributable without relying on node/sensor counts alone:
+
+- `map_reduced`: the network above, under `data/current/`. The current
+  map/topology-driven reduction methodology, unchanged and reproducible;
+  every retained evidence table in this guide was produced against it.
+- `redesigned`: a second network under development, scaffolded at
+  `data/redesigned/` (see `data/README.md`). No redesigned topology exists
+  yet; this is a structural placeholder so the redesign can be developed and
+  later compared against `map_reduced` without either overwriting the
+  other's data, results, or manifests.
+
+The intended eventual scientific architecture is a single canonical `parent`
+network (source-GIS-derived, pre-reduction) with multiple named reductions
+built from it: `map_reduced` (current), `exact_reduced` (topology-preserving
+reduction), and `heuristic_reduced` (only later, if required). Only
+`map_reduced` exists today; `parent`, `exact_reduced`, and `heuristic_reduced`
+generation are not yet implemented, and `redesigned` is a structural
+placeholder, not a claim that `exact_reduced` exists.
 
 `data/previous_generated/`, `results/previous_generated/`, and the archive trees
 are historical evidence. They must not silently replace current inputs or be
