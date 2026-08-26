@@ -1,0 +1,11 @@
+candidate_id,reference_most_confusable,test_most_confusable,most_confusable_preserved,top_3_overlap,top_3_reference,top_3_test,rank_inversions,ranking_identical
+C1,C6,C6,True,3,C6|C9|C7,C6|C9|C7,4,False
+C2,C10,C10,True,2,C10|C4|C5,C10|C8|C4,9,False
+C3,C5,C5,True,2,C5|C4|C10,C5|C4|C8,11,False
+C4,C5,C8,False,2,C5|C3|C10,C8|C10|C5,15,False
+C5,C4,C3,False,2,C4|C3|C10,C3|C4|C8,12,False
+C6,C9,C9,True,2,C9|C1|C4,C9|C1|C3,9,False
+C7,C1,C1,True,3,C1|C6|C9,C1|C6|C9,4,False
+C8,C4,C10,False,3,C4|C5|C10,C10|C4|C5,8,False
+C9,C6,C6,True,2,C6|C1|C4,C6|C1|C3,9,False
+C10,C4,C8,False,2,C4|C5|C3,C8|C4|C5,12,False

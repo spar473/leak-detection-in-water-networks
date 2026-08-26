@@ -74,6 +74,10 @@ The largest relevant connected water-main component contains approximately:
 - **770 nodes**;
 - **869 edges**.
 
+(As built and frozen: the canonical parent package carries exactly 770 nodes and
+869 solver-facing hydraulic pipes, one hydraulic representative per original
+endpoint pair.)
+
 This larger component is the main physical/geographic source from which the current n45 research model is produced.
 
 ---
@@ -553,10 +557,14 @@ However, conceptually the structure should distinguish:
 
 ```text
 titahi_bay_gloaming_hill/
-    parent/
-    map_reduced/
-    exact_reduced/
-    heuristic_reduced/
+    parent/                  BUILT  770 nodes / 869 pipes
+    parent_experiment/       BUILT  shared roles in parent coordinates
+    parent_hydraulic/        BUILT  the parent made solver-facing
+    map_reduced/             BUILT   45 nodes /  61 edges
+    exact_reduced/           BUILT  179 nodes / 259 edges
+    hydraulic_comparison/    BUILT  head comparisons between the arms
+    sensitivity_validation/  BUILT  sensitivity-matrix preservation
+    heuristic_reduced/       not built
 ```
 
 Possible interpretation:
@@ -571,7 +579,18 @@ Preserved existing reduction method.
 
 ### `exact_reduced`
 
-Analytically safe hydraulic simplification.
+Analytically safe hydraulic simplification. **As built: 179 nodes / 259 edges**
+- a 76.75% node reduction and 70.20% edge reduction from the parent, produced
+entirely by operations that leave the steady-state solution at every retained
+node mathematically unchanged (dead-end pruning, degree-2 series contraction
+with `r_eq = sum r_j`, and exact parallel equivalence
+`r_eq = (sum_j r_j^(-1/n))^(-n)` for parallelism *created by the reduction*).
+
+The reduction stops at 179 nodes because every remaining unprotected node is a
+junction of degree 3 or more. Eliminating one needs a star-mesh (Y-delta)
+transform, which is exact only for a linear head-loss law; at `n = 1.852` the
+transformed resistances depend on the flow split, so no flow-independent
+`r_eq` exists.
 
 ### `heuristic_reduced`
 
@@ -1868,10 +1887,40 @@ The intended end-state comparison is:
 
 | Network | Reduction philosophy | Nodes | Pipes | Hydraulic error | Signature preservation | Ambiguity change | Localisation performance | Runtime |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Parent | Common reference | ~770 before cleaning | ~869 before cleaning | — | — | — | Reference | Slow |
-| Map-reduced | Existing geographic/topological method | 45 | 61 | Measured | Measured | Measured | Measured | Fast |
-| Exact-reduced | Analytically safe hydraulic simplification | TBD | TBD | Expected very low where exact | Measured | Measured | Measured | TBD |
+| Parent | Common reference | 770 | 869 | — | — | — | Reference | Slow |
+| Map-reduced | Existing geographic/topological method | 45 | 61 | max 0.3819 m at anchors | materially distorted | materially changed | Not yet measured | Fast |
+| Exact-reduced | Analytically safe hydraulic simplification | 179 | 259 | 2.60e-18 m (numerical precision) | preserved to numerical precision | unchanged to numerical precision | Not yet measured | Moderate |
 | Heuristic-reduced | Localisation-aware approximate reduction | TBD | TBD | Controlled | Controlled | Controlled | Controlled | Target fast |
+
+Hydraulic and sensitivity columns are **as-built measurements** over the 336
+controlled demand states. The localisation column is deliberately still empty:
+no inverse estimator has been run against these arms.
+
+## As-built status
+
+**Parent vs exact_reduced is numerically exact.** Across all 336 controlled
+demand states the maximum head difference at any retained node is
+**2.60e-18 m**, against a precision threshold of 1.39e-15 m derived from the
+head scale (1.88 ULP). Series, parallel, pruned-branch and inert-loop flow
+equivalence all hold to the parent solve's own residual. The exact reduction is
+therefore a drop-in substitute for the parent at every retained node, not an
+approximation with a small error.
+
+**The controlled map_reduced arm is materially distorted.** Over the same
+states the anchor head error reaches **0.3819 m** with RMSE 0.1261 m, which is
+about 61x the parent's entire head range (6.24e-03 m); its own head field is
+62x the parent's. The dominant mechanism is coverage: the 45-node arm
+represents only **282 of the 869 parent pipes**, so it discards parallel routes
+and raises the effective resistance of the retained skeleton. Directly
+comparing resistances, `r_parent_series_sum / r_map_reduced` ranges from 0.36x
+to 35.5x (median 1.05x).
+
+`map_reduced` is therefore retained as the **original pragmatic reduction
+baseline, not as a hydraulically equivalent model**. It remains a valid arm of
+the controlled comparison precisely because it is the reduction the earlier
+project work actually used; it is not evidence about what the parent network
+does. Nothing in `map_reduced/` was changed in response to these measurements.
+
 
 ---
 

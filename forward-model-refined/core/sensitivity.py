@@ -165,7 +165,7 @@ class SensitivityAnalyzer:
         A[i,j] ≈ (h_i(l_j + δ) - h_i(l_j)) / δ
     """
     
-    def __init__(self, solver, epsilon=1e-5, method="forward", one_sided_if_negative=True):
+    def __init__(self, solver, epsilon=1e-5, method="forward", one_sided_if_negative=True, presolve=None):
         """
         Initialize sensitivity analyzer.
         
@@ -175,14 +175,35 @@ class SensitivityAnalyzer:
             method (str): Finite-difference mode: forward or central
             one_sided_if_negative (bool): Use forward difference if central would
                 require a negative leak at a node
+            presolve (callable, optional): ``presolve(demands, leaks, fallback_heads)``
+                returning an ``initial_heads`` guess for that solve. It is purely a
+                starting point: it changes neither the equations nor the finite
+                difference, only where the root-find begins. Needed on networks whose
+                default starting point does not converge. When None (the default) the
+                historical starting points are used unchanged.
         """
         self.solver = solver
         self.epsilon = epsilon
         self.method = method
         self.one_sided_if_negative = one_sided_if_negative
+        self.presolve = presolve
         self.baseline_solution = None
+
+    def _start(self, demands, leaks, fallback_heads):
+        """Starting heads for one solve; identical to history when no presolve hook."""
+        if self.presolve is None:
+            return fallback_heads
+        return self.presolve(demands, leaks, fallback_heads)
     
-    def compute_A(self, demands, baseline_leaks=None, sensor_nodes=None, method=None, one_sided_if_negative=None):
+    def compute_A(
+        self,
+        demands,
+        baseline_leaks=None,
+        sensor_nodes=None,
+        method=None,
+        one_sided_if_negative=None,
+        leak_nodes=None,
+    ):
         """
         Compute full sensitivity matrix A.
         
@@ -192,11 +213,18 @@ class SensitivityAnalyzer:
                 If None, assumes no baseline leaks
             sensor_nodes (list, optional): Indices of sensor nodes
                 If None, uses all nodes
+            leak_nodes (list, optional): Indices of the leak locations to build
+                columns for. If None (the default) a column is built for every node,
+                exactly as before. Every column is computed independently from the
+                shared baseline, so restricting this list yields bit-identical values
+                to the corresponding columns of the full matrix. It is an efficiency
+                restriction, never a change of sensitivity definition.
         
         Returns:
             dict: Sensitivity analysis results with keys:
-                - 'A': Sensitivity matrix, shape (num_sensors, num_nodes)
+                - 'A': Sensitivity matrix, shape (num_sensors, num_leak_nodes)
                 - 'sensor_nodes': List of sensor node indices
+                - 'leak_nodes': List of leak-location node indices
                 - 'baseline_heads': Baseline heads without leaks
                 - 'baseline_solution': Full baseline solution
         """
@@ -218,16 +246,25 @@ class SensitivityAnalyzer:
             raise ValueError(f"Sensor nodes out of range: {invalid_sensors}")
         
         num_sensors = len(sensor_nodes)
+
+        if leak_nodes is None:
+            leak_nodes = list(range(num_nodes))
+        leak_nodes = [int(node) for node in leak_nodes]
+        invalid_leaks = [node for node in leak_nodes if node < 0 or node >= num_nodes]
+        if invalid_leaks:
+            raise ValueError(f"Leak nodes out of range: {invalid_leaks}")
         
         # Compute baseline solution (no leaks)
-        baseline_sol = self.solver.solve(demands, leaks=baseline_leaks)
+        baseline_sol = self.solver.solve(
+            demands, leaks=baseline_leaks, initial_heads=self._start(demands, baseline_leaks, None)
+        )
         if not baseline_sol.get('converged', False):
             raise RuntimeError("Baseline hydraulic solve did not converge during sensitivity analysis")
         baseline_heads = baseline_sol['heads']
         self.baseline_solution = baseline_sol
         
         # Initialize sensitivity matrix
-        A = np.zeros((num_sensors, num_nodes))
+        A = np.zeros((num_sensors, len(leak_nodes)))
         column_converged = []
         failed_columns = []
         column_diagnostics = []
@@ -237,8 +274,8 @@ class SensitivityAnalyzer:
         if fd_method not in {"forward", "central"}:
             raise ValueError(f"Unknown finite-difference method: {fd_method}")
         
-        # Compute sensitivity for each node (leak location)
-        for j in range(num_nodes):
+        # Compute sensitivity for each leak location
+        for column, j in enumerate(leak_nodes):
             if fd_method == "central":
                 leak_plus = baseline_leaks.copy()
                 leak_plus[j] += self.epsilon
@@ -253,8 +290,16 @@ class SensitivityAnalyzer:
                 fd_method_local = "forward"
 
             if fd_method_local == "central":
-                plus_sol = self.solver.solve(demands, leaks=leak_plus, initial_heads=baseline_heads)
-                minus_sol = self.solver.solve(demands, leaks=leak_minus, initial_heads=baseline_heads)
+                plus_sol = self.solver.solve(
+                    demands,
+                    leaks=leak_plus,
+                    initial_heads=self._start(demands, leak_plus, baseline_heads),
+                )
+                minus_sol = self.solver.solve(
+                    demands,
+                    leaks=leak_minus,
+                    initial_heads=self._start(demands, leak_minus, baseline_heads),
+                )
                 if not plus_sol.get('converged', False) or not minus_sol.get('converged', False):
                     raise RuntimeError(f"Hydraulic solve did not converge for sensitivity column {j}")
                 head_change = (plus_sol['heads'] - minus_sol['heads']) / (2.0 * self.epsilon)
@@ -270,7 +315,11 @@ class SensitivityAnalyzer:
             else:
                 leak_pert = baseline_leaks.copy()
                 leak_pert[j] += self.epsilon
-                pert_sol = self.solver.solve(demands, leaks=leak_pert, initial_heads=baseline_heads)
+                pert_sol = self.solver.solve(
+                    demands,
+                    leaks=leak_pert,
+                    initial_heads=self._start(demands, leak_pert, baseline_heads),
+                )
                 if not pert_sol.get('converged', False):
                     raise RuntimeError(f"Hydraulic solve did not converge for sensitivity column {j}")
                 head_change = (pert_sol['heads'] - baseline_heads) / self.epsilon
@@ -279,7 +328,7 @@ class SensitivityAnalyzer:
                 iterations = int(pert_sol.get('iterations', 0))
             
             # Extract sensitivities at sensor nodes
-            A[:, j] = head_change[sensor_nodes]
+            A[:, column] = head_change[sensor_nodes]
             column_converged.append(converged)
             if not converged:
                 failed_columns.append(int(j))
@@ -296,6 +345,7 @@ class SensitivityAnalyzer:
         return {
             'A': A,
             'sensor_nodes': sensor_nodes,
+            'leak_nodes': leak_nodes,
             'baseline_heads': baseline_heads,
             'baseline_solution': baseline_sol,
             'epsilon': self.epsilon,

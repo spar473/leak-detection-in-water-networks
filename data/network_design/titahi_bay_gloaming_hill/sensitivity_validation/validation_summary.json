@@ -1,0 +1,1015 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_sensitivity_validation_v1",
+  "sensitivity_definition": {
+    "formula": "A[i, j] = ( h_i(leak eps at candidate j) - h_i(no leak) ) / eps",
+    "implementation": "core.sensitivity.SensitivityAnalyzer.compute_A (reused, not reimplemented)",
+    "epsilon_m3s": 1e-05,
+    "finite_difference_method": "forward",
+    "epsilon_provenance": "data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks/metadata.json",
+    "epsilon_sensitivity_note": "A is materially epsilon-dependent: eps=1e-5 reproduces the checked-in reference matrix to 1.2e-6 relative, while eps=1e-4 and eps=1e-6 differ from it by 56% and 6.3%. A is a finite-difference secant, not a true derivative.",
+    "leak_convention": "a leak is an added positive demand at the candidate's parent node",
+    "head_convention": "head at the source boundary PN0000 fixed at 0 as reference",
+    "normalisation": "none; raw m/(m3/s)",
+    "sign_convention": "positive - a leak raises head under this reference convention",
+    "units": "m per (m3/s)",
+    "row_order": "sensor id S1..S12",
+    "column_order": "candidate record id C1..C10",
+    "column_restriction_note": "columns are built only for the 10 candidate records via the new leak_nodes argument. Each column is computed independently from the shared baseline, so these are bit-identical to the corresponding columns of the full per-node matrix - an efficiency restriction, never a definition change.",
+    "presolve_note": "every solve on every arm is seeded by the same deterministic damped-Newton pre-solve. On the parent the perturbed solves otherwise do not converge at all - the residual stays at exactly eps. Seeding changes only where the root-find starts, never the equations or the finite difference."
+  },
+  "identities": {
+    "sensor_ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "sensor_parent_node_ids": [
+      "PN0019",
+      "PN0048",
+      "PN0082",
+      "PN0097",
+      "PN0332",
+      "PN0340",
+      "PN0466",
+      "PN0520",
+      "PN0626",
+      "PN0654",
+      "PN0666",
+      "PN0743"
+    ],
+    "candidate_ids": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10"
+    ],
+    "candidate_parent_node_ids": [
+      "PN0399",
+      "PN0048",
+      "PN0609",
+      "PN0192",
+      "PN0520",
+      "PN0466",
+      "PN0344",
+      "PN0019",
+      "PN0466",
+      "PN0061"
+    ],
+    "distinct_candidate_nodes": [
+      "PN0019",
+      "PN0048",
+      "PN0061",
+      "PN0192",
+      "PN0344",
+      "PN0399",
+      "PN0466",
+      "PN0520",
+      "PN0609"
+    ],
+    "shared_candidate_nodes": {
+      "PN0466": [
+        "C6",
+        "C9"
+      ]
+    },
+    "sensor_nodes_that_are_also_candidates": [
+      "PN0019",
+      "PN0048",
+      "PN0466",
+      "PN0520"
+    ]
+  },
+  "states": {
+    "evaluated": 4,
+    "controlled_states": 3,
+    "reference_state": "base",
+    "reference_state_definition": "parent_experiment base demand profile - what the existing localisation pipeline uses via compute_A(network.demands, ...); the controlled arm's network.json metadata.demands reproduces it to 1.1e-19 m3/s",
+    "state_114_total_lps": 1.4504519999999999,
+    "state_114_demand_rank": 336,
+    "min_demand_state": 195,
+    "max_demand_state": 114
+  },
+  "matrix_shape": {
+    "sensors": 12,
+    "candidate_records": 10,
+    "tensor_shape": [
+      4,
+      12,
+      10
+    ]
+  },
+  "candidate_degeneracy": {
+    "shared_candidate_nodes": {
+      "PN0466": [
+        "C6",
+        "C9"
+      ]
+    },
+    "candidate_records": 10,
+    "distinct_candidate_nodes": 9,
+    "findings": [
+      {
+        "parent_node_id": "PN0466",
+        "candidate_ids": [
+          "C6",
+          "C9"
+        ],
+        "arm": "parent",
+        "states_evaluated": 4,
+        "states_bitwise_identical": 4,
+        "max_abs_column_difference": 0.0,
+        "columns_identical_in_every_state": true
+      },
+      {
+        "parent_node_id": "PN0466",
+        "candidate_ids": [
+          "C6",
+          "C9"
+        ],
+        "arm": "exact_reduced",
+        "states_evaluated": 4,
+        "states_bitwise_identical": 4,
+        "max_abs_column_difference": 0.0,
+        "columns_identical_in_every_state": true
+      },
+      {
+        "parent_node_id": "PN0466",
+        "candidate_ids": [
+          "C6",
+          "C9"
+        ],
+        "arm": "map_reduced",
+        "states_evaluated": 4,
+        "states_bitwise_identical": 4,
+        "max_abs_column_difference": 0.0,
+        "columns_identical_in_every_state": true
+      }
+    ],
+    "classification": "candidate-definition degeneracy, NOT network-reduction error: two candidate RECORDS occupy one parent node, and the current formulation injects the leak at a node, so their columns cannot differ in any network. This is a property of the experimental candidate definition and is identical in parent, exact_reduced and map_reduced.",
+    "consequence_for_rank": "the duplicated column makes every 10-column A structurally rank-deficient by at least one. Spectral diagnostics are therefore reported for both the 10-column matrix and the 9-column deduplicated matrix, so this structural degeneracy is never confused with reduction-induced rank loss.",
+    "columns_not_collapsed": "the matrix keeps 10 candidate columns, matching the experimental definition. C6 and C9 are not merged in this phase."
+  },
+  "parent_vs_exact_reduced": {
+    "acceptance": {
+      "criterion": "max sensor-component |dA| <= threshold_abs_m_per_m3s",
+      "threshold_abs_m_per_m3s": 1.3861693592399696e-10,
+      "threshold_relative_to_largest_entry": 2.3815638198479617e-12,
+      "derivation": "A is a finite-difference secant with eps = 1e-05 m3/s. The parent head field spans 6.242752e-03 m, so one ULP of a head is 1.386e-18 m and dividing by eps puts the floor on a single A entry at 1.386e-13 m/(m3/s). The threshold is 1000x that floor, which also absorbs the two arms' solver residuals. It is a numerical-precision bound, not an engineering tolerance.",
+      "single_entry_rounding_floor_m_per_m3s": 1.3861693592399697e-13,
+      "largest_parent_entry_m_per_m3s": 58.204166005866774,
+      "observed_max_abs_entry_difference": 4.3520742565306136e-14,
+      "observed_max_matrix_relative_error": 3.26276372494131e-15,
+      "observed_min_column_cosine": 0.9999999999999998,
+      "passed": true,
+      "failure_policy": "material error here is a sensitivity-generation or implementation issue, NOT evidence that exact reduction damages sensitivity - the hydraulics at every sensor and candidate node are already exact to 2.60e-18 m"
+    },
+    "column_summary": {
+      "candidates": 10,
+      "cosine_similarity": {
+        "min": 0.9999999999999998,
+        "median": 1.0,
+        "max": 1.0,
+        "worst_candidate": "C3"
+      },
+      "norm_ratio": {
+        "min": 0.9999999999999944,
+        "median": 0.9999999999999988,
+        "max": 1.0000000000000204,
+        "furthest_from_one_candidate": "C1"
+      },
+      "relative_l2_error": {
+        "median": 6.573355359024839e-15,
+        "max": 2.9045176867409014e-14,
+        "worst_candidate": "C1"
+      },
+      "abs_l2_error": {
+        "median": 6.417956483896255e-14,
+        "max": 1.1311036956023227e-13
+      },
+      "max_sensor_component_difference": {
+        "median": 3.4139358007223564e-14,
+        "max": 4.3520742565306136e-14
+      }
+    },
+    "matrix_relative_error": {
+      "reference_state": 3.26276372494131e-15,
+      "min": 1.7515896357106714e-15,
+      "median": 1.798795614179544e-15,
+      "max": 3.26276372494131e-15,
+      "worst_state": "base"
+    },
+    "state_distribution": {
+      "min_column_cosine": {
+        "min": 0.9999999999999996,
+        "median": 0.9999999999999998,
+        "max": 1.0
+      },
+      "median_column_cosine": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "max_abs_offdiagonal_ambiguity_change": {
+        "min": 5.051514762044462e-15,
+        "median": 6.494804694057166e-15,
+        "max": 6.994405055138486e-15
+      }
+    },
+    "reference_state_ambiguity": {
+      "off_diagonal_pairs": 45,
+      "max_abs_offdiagonal_change": 5.051514762044462e-15,
+      "rmse_offdiagonal_change": 2.4384922607280874e-15,
+      "median_abs_offdiagonal_change": 1.5543122344752192e-15,
+      "largest_change_pair": {
+        "candidate_a": "C1",
+        "candidate_b": "C2",
+        "reference_cosine": 0.4481450021791148,
+        "test_cosine": 0.44814500217910974,
+        "change": -5.051514762044462e-15,
+        "reference_band": "low",
+        "test_band": "low",
+        "band_changed": false
+      },
+      "pairs_crossing_similarity_bands": 0,
+      "bands_are_descriptive_only": "similarity bands label how many candidate pairs move between regimes; the project defines no pass/fail ambiguity threshold and none is invented here"
+    },
+    "reference_state_rankings": {
+      "top_k": 3,
+      "candidates": 10,
+      "most_confusable_preserved": 10,
+      "most_confusable_preserved_fraction": 1.0,
+      "mean_top_k_overlap": 3.0,
+      "min_top_k_overlap": 3,
+      "total_rank_inversions": 0,
+      "candidates_with_identical_ranking": 10
+    }
+  },
+  "parent_vs_map_reduced": {
+    "column_summary": {
+      "candidates": 10,
+      "cosine_similarity": {
+        "min": 0.6301731075671744,
+        "median": 0.9762635812679328,
+        "max": 0.9965298062315741,
+        "worst_candidate": "C2"
+      },
+      "norm_ratio": {
+        "min": 0.03839946764598698,
+        "median": 30.235213941397436,
+        "max": 89.55676288114559,
+        "furthest_from_one_candidate": "C4"
+      },
+      "relative_l2_error": {
+        "median": 29.562952573173966,
+        "max": 88.56693864402942,
+        "worst_candidate": "C4"
+      },
+      "abs_l2_error": {
+        "median": 1045.7421265444104,
+        "max": 1144.6157237241982
+      },
+      "max_sensor_component_difference": {
+        "median": 342.0017593624341,
+        "max": 477.46127987169905
+      }
+    },
+    "matrix_relative_error": {
+      "reference_state": 37.59853849585807,
+      "min": 30.341598308628075,
+      "median": 31.773247871783404,
+      "max": 37.59853849585807,
+      "worst_state": "base"
+    },
+    "state_distribution": {
+      "min_column_cosine": {
+        "min": 0.621400986037785,
+        "median": 0.622113454584428,
+        "max": 0.6301731075671744
+      },
+      "median_column_cosine": {
+        "min": 0.9746188105002378,
+        "median": 0.9750747378183796,
+        "max": 0.9762635812679328
+      },
+      "max_abs_offdiagonal_ambiguity_change": {
+        "min": 0.6447405632882254,
+        "median": 0.7107838422039393,
+        "max": 0.725697977452646
+      }
+    },
+    "reference_state_ambiguity": {
+      "off_diagonal_pairs": 45,
+      "max_abs_offdiagonal_change": 0.6447405632882254,
+      "rmse_offdiagonal_change": 0.24653818973679206,
+      "median_abs_offdiagonal_change": 0.07554035173424167,
+      "largest_change_pair": {
+        "candidate_a": "C2",
+        "candidate_b": "C8",
+        "reference_cosine": 0.3490626215909157,
+        "test_cosine": 0.9938031848791411,
+        "change": 0.6447405632882254,
+        "reference_band": "low",
+        "test_band": "very_high",
+        "band_changed": true
+      },
+      "pairs_crossing_similarity_bands": 20,
+      "band_crossings": [
+        {
+          "candidate_a": "C1",
+          "candidate_b": "C2",
+          "reference_cosine": 0.4481450021791148,
+          "test_cosine": 0.881720800288857,
+          "change": 0.4335757981097422,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C1",
+          "candidate_b": "C8",
+          "reference_cosine": 0.6343224069307976,
+          "test_cosine": 0.8907645588661169,
+          "change": 0.2564421519353194,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C2",
+          "candidate_b": "C3",
+          "reference_cosine": 0.4974281670609053,
+          "test_cosine": 0.9885665285073811,
+          "change": 0.4911383614464758,
+          "reference_band": "low",
+          "test_band": "high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C2",
+          "candidate_b": "C4",
+          "reference_cosine": 0.5324573353207384,
+          "test_cosine": 0.9935822147883309,
+          "change": 0.4611248794675925,
+          "reference_band": "low",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C2",
+          "candidate_b": "C5",
+          "reference_cosine": 0.5116028959934679,
+          "test_cosine": 0.9888073266066776,
+          "change": 0.4772044306132097,
+          "reference_band": "low",
+          "test_band": "high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C2",
+          "candidate_b": "C6",
+          "reference_cosine": 0.42378757498734154,
+          "test_cosine": 0.9245124038609118,
+          "change": 0.5007248288735703,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C2",
+          "candidate_b": "C8",
+          "reference_cosine": 0.3490626215909157,
+          "test_cosine": 0.9938031848791411,
+          "change": 0.6447405632882254,
+          "reference_band": "low",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C2",
+          "candidate_b": "C9",
+          "reference_cosine": 0.42378757498734154,
+          "test_cosine": 0.9245124038609118,
+          "change": 0.5007248288735703,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C2",
+          "candidate_b": "C10",
+          "reference_cosine": 0.7722073200623967,
+          "test_cosine": 0.993990390854029,
+          "change": 0.2217830707916323,
+          "reference_band": "low",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C3",
+          "candidate_b": "C8",
+          "reference_cosine": 0.7001125961333909,
+          "test_cosine": 0.9977163637904387,
+          "change": 0.29760376765704777,
+          "reference_band": "low",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C3",
+          "candidate_b": "C10",
+          "reference_cosine": 0.9241923289912285,
+          "test_cosine": 0.9976823673521673,
+          "change": 0.07349003836093881,
+          "reference_band": "moderate",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C4",
+          "candidate_b": "C8",
+          "reference_cosine": 0.7321450680910788,
+          "test_cosine": 0.9999935061280144,
+          "change": 0.2678484380369356,
+          "reference_band": "low",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C4",
+          "candidate_b": "C10",
+          "reference_cosine": 0.9467951568352764,
+          "test_cosine": 0.9999898069987238,
+          "change": 0.05319465016344738,
+          "reference_band": "moderate",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C5",
+          "candidate_b": "C8",
+          "reference_cosine": 0.7137473135554038,
+          "test_cosine": 0.9978659979799506,
+          "change": 0.2841186844245468,
+          "reference_band": "low",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C5",
+          "candidate_b": "C10",
+          "reference_cosine": 0.934993138186963,
+          "test_cosine": 0.9978330150519176,
+          "change": 0.06283987686495462,
+          "reference_band": "moderate",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C6",
+          "candidate_b": "C8",
+          "reference_cosine": 0.6007153124964029,
+          "test_cosine": 0.933990515112273,
+          "change": 0.3332752026158702,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C6",
+          "candidate_b": "C10",
+          "reference_cosine": 0.7978244814796276,
+          "test_cosine": 0.9339486434643438,
+          "change": 0.13612416198471622,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C8",
+          "candidate_b": "C9",
+          "reference_cosine": 0.6007153124964029,
+          "test_cosine": 0.933990515112273,
+          "change": 0.3332752026158702,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C8",
+          "candidate_b": "C10",
+          "reference_cosine": 0.7101469928931788,
+          "test_cosine": 0.999998475278758,
+          "change": 0.2898514823855791,
+          "reference_band": "low",
+          "test_band": "very_high",
+          "band_changed": true
+        },
+        {
+          "candidate_a": "C9",
+          "candidate_b": "C10",
+          "reference_cosine": 0.7978244814796276,
+          "test_cosine": 0.9339486434643438,
+          "change": 0.13612416198471622,
+          "reference_band": "low",
+          "test_band": "moderate",
+          "band_changed": true
+        }
+      ],
+      "bands_are_descriptive_only": "similarity bands label how many candidate pairs move between regimes; the project defines no pass/fail ambiguity threshold and none is invented here"
+    },
+    "reference_state_rankings": {
+      "top_k": 3,
+      "candidates": 10,
+      "most_confusable_preserved": 6,
+      "most_confusable_preserved_fraction": 0.6,
+      "mean_top_k_overlap": 2.3,
+      "min_top_k_overlap": 2,
+      "total_rank_inversions": 93,
+      "candidates_with_identical_ranking": 0
+    },
+    "interpretation": "measurement of the distortion the existing map/topology reduction introduces in the sensitivity matrix. map_reduced is not changed because of it and no localisation conclusion is drawn in this phase.",
+    "state_114_check": {
+      "hydraulic_worst_state": 114,
+      "sensitivity_worst_state": "base",
+      "same_state": false,
+      "state_114_matrix_relative_error": null,
+      "state_114_min_column_cosine": null,
+      "note": "the relationship between hydraulic head distortion and sensitivity distortion is measured, not assumed"
+    }
+  },
+  "spectral": {
+    "unique_candidate_columns": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C10"
+    ],
+    "dropped_duplicate_columns": [
+      "C9"
+    ],
+    "per_arm": {
+      "parent": {
+        "full_10_column": {
+          "shape": [
+            12,
+            10
+          ],
+          "singular_values": [
+            63.448336357959334,
+            29.520732691280735,
+            13.110614253680975,
+            2.739281270007623,
+            1.2422463041898089,
+            1.0665277133715174,
+            0.48025714985023205,
+            0.16580471556888302,
+            0.009462265436931286,
+            1.6176622098777285e-17
+          ],
+          "weakest_direction": [
+            0.0,
+            3.2745804271939285e-17,
+            -1.3595728064405377e-16,
+            4.717181375263093e-16,
+            4.5363389740757854e-17,
+            0.7071067811865475,
+            -1.7515113288458235e-16,
+            7.727926421617675e-18,
+            -0.7071067811865472,
+            -3.979415137507016e-16
+          ],
+          "numerical_rank": 9,
+          "full_rank": false,
+          "rank_deficiency": 1,
+          "effective_rank": 3.1380053188561163,
+          "condition_number": Infinity,
+          "max_singular_value": 63.448336357959334,
+          "min_singular_value": 1.6176622098777285e-17
+        },
+        "deduplicated_9_column": {
+          "shape": [
+            12,
+            9
+          ],
+          "singular_values": [
+            63.43809173626114,
+            29.49785046569525,
+            13.081599788459354,
+            2.6173682961479345,
+            1.2396088166704509,
+            0.84222176710756,
+            0.4798902927338768,
+            0.1655582111240914,
+            0.008934448686041742
+          ],
+          "weakest_direction": [
+            0.8584236537429453,
+            -0.006768927422180944,
+            -0.0013029598922725174,
+            -0.1226062396070479,
+            0.018845380518572992,
+            -0.4657394778590599,
+            -0.16075571975201933,
+            -0.001677541516162796,
+            0.07010990970793897
+          ],
+          "numerical_rank": 9,
+          "full_rank": true,
+          "rank_deficiency": 0,
+          "effective_rank": 3.105191901785563,
+          "condition_number": 7100.3924210086125,
+          "max_singular_value": 63.43809173626114,
+          "min_singular_value": 0.008934448686041742
+        }
+      },
+      "exact_reduced": {
+        "full_10_column": {
+          "shape": [
+            12,
+            10
+          ],
+          "singular_values": [
+            63.44833635795921,
+            29.520732691280696,
+            13.110614253680959,
+            2.739281270007618,
+            1.2422463041898049,
+            1.066527713371521,
+            0.4802571498502196,
+            0.16580471556888424,
+            0.009462265436917673,
+            1.6330512512329312e-17
+          ],
+          "weakest_direction": [
+            -0.0,
+            -4.874709488747766e-18,
+            2.5796642976607714e-18,
+            -1.9877677309533004e-16,
+            1.7947559874181758e-16,
+            -0.7071067811865475,
+            -5.1647704089539895e-17,
+            -1.8869228415717103e-17,
+            0.7071067811865476,
+            4.762511453450475e-17
+          ],
+          "numerical_rank": 9,
+          "full_rank": false,
+          "rank_deficiency": 1,
+          "effective_rank": 3.1380053188561123,
+          "condition_number": Infinity,
+          "max_singular_value": 63.44833635795921,
+          "min_singular_value": 1.6330512512329312e-17
+        },
+        "deduplicated_9_column": {
+          "shape": [
+            12,
+            9
+          ],
+          "singular_values": [
+            63.438091736261036,
+            29.4978504656952,
+            13.081599788459329,
+            2.617368296147931,
+            1.2396088166704493,
+            0.8422217671075597,
+            0.47989029273386574,
+            0.16555821112409363,
+            0.008934448686029169
+          ],
+          "weakest_direction": [
+            0.8584236537429566,
+            -0.0067689274221756565,
+            -0.0013029598922801849,
+            -0.12260623960698096,
+            0.01884538051856098,
+            -0.46573947785906206,
+            -0.16075571975202815,
+            -0.0016775415161617655,
+            0.07010990970788655
+          ],
+          "numerical_rank": 9,
+          "full_rank": true,
+          "rank_deficiency": 0,
+          "effective_rank": 3.1051919017855596,
+          "condition_number": 7100.392421018593,
+          "max_singular_value": 63.438091736261036,
+          "min_singular_value": 0.008934448686029169
+        }
+      },
+      "map_reduced": {
+        "full_10_column": {
+          "shape": [
+            12,
+            10
+          ],
+          "singular_values": [
+            2720.6634202564474,
+            140.18836163867505,
+            60.278538047356015,
+            2.739210448295179,
+            2.1924011618202948,
+            1.840164941862316,
+            0.9930707095678695,
+            0.1491157087584289,
+            7.209328532728934e-13,
+            4.1672137863237264e-17
+          ],
+          "weakest_direction": [
+            -6.728140614343859e-06,
+            -3.2363813697412857e-18,
+            2.1432378310758896e-17,
+            4.69616062903658e-17,
+            -2.8937538710420366e-17,
+            0.7071068270468488,
+            7.063796070881976e-08,
+            4.0646316904530093e-16,
+            -0.7071067352942304,
+            -4.420205190260076e-16
+          ],
+          "numerical_rank": 8,
+          "full_rank": false,
+          "rank_deficiency": 2,
+          "effective_rank": 1.3684737866848218,
+          "condition_number": Infinity,
+          "max_singular_value": 2720.6634202564474,
+          "min_singular_value": 4.1672137863237264e-17
+        },
+        "deduplicated_9_column": {
+          "shape": [
+            12,
+            9
+          ],
+          "singular_values": [
+            2720.6605544493,
+            140.18810122614434,
+            60.27830039796074,
+            2.38529311135681,
+            2.1922949711759934,
+            1.8401645790998147,
+            0.80647907824494,
+            0.14911570860868403,
+            7.209172820820035e-13
+          ],
+          "weakest_direction": [
+            0.9998519337800782,
+            -5.061038122877032e-14,
+            -1.1193747074004709e-14,
+            -8.512464957097579e-13,
+            3.406877813986065e-14,
+            -0.013635124225035,
+            -0.010497328403254876,
+            -2.168155161430454e-12,
+            3.0386218003309717e-12
+          ],
+          "numerical_rank": 8,
+          "full_rank": false,
+          "rank_deficiency": 1,
+          "effective_rank": 1.3666833957419449,
+          "condition_number": Infinity,
+          "max_singular_value": 2720.6605544493,
+          "min_singular_value": 7.209172820820035e-13
+        }
+      }
+    },
+    "comparisons": {
+      "exact_vs_parent_full": {
+        "compared_singular_values": 10,
+        "max_absolute_difference": 1.2789769243681803e-13,
+        "max_relative_difference": 0.009513136463987682,
+        "max_difference_normalised_by_largest_singular_value": 2.0157769262105133e-15,
+        "effective_rank_change": -3.9968028886505635e-15,
+        "numerical_rank_change": 0,
+        "reference_rank_deficiency": 1,
+        "test_rank_deficiency": 1
+      },
+      "exact_vs_parent_deduplicated": {
+        "compared_singular_values": 9,
+        "max_absolute_difference": 1.0658141036401503e-13,
+        "max_relative_difference": 1.4072805380283937e-12,
+        "max_difference_normalised_by_largest_singular_value": 1.6800853784681738e-15,
+        "effective_rank_change": -3.552713678800501e-15,
+        "numerical_rank_change": 0,
+        "reference_rank_deficiency": 0,
+        "test_rank_deficiency": 0
+      },
+      "map_vs_parent_full": {
+        "compared_singular_values": 10,
+        "max_absolute_difference": 2657.215083898488,
+        "max_relative_difference": 41.8799804128379,
+        "max_difference_normalised_by_largest_singular_value": 41.8799804128379,
+        "effective_rank_change": -1.7695315321712946,
+        "numerical_rank_change": -1,
+        "reference_rank_deficiency": 1,
+        "test_rank_deficiency": 2
+      },
+      "map_vs_parent_deduplicated": {
+        "compared_singular_values": 9,
+        "max_absolute_difference": 2657.222462713039,
+        "max_relative_difference": 41.88685992889306,
+        "max_difference_normalised_by_largest_singular_value": 41.88685992889306,
+        "effective_rank_change": -1.7385085060436183,
+        "numerical_rank_change": -1,
+        "reference_rank_deficiency": 0,
+        "test_rank_deficiency": 1
+      }
+    },
+    "identity_preservation": {
+      "per_arm": {
+        "parent": {
+          "distinct_candidate_nodes_in_arm": 9,
+          "distinct_sensor_nodes_in_arm": 12
+        },
+        "exact_reduced": {
+          "distinct_candidate_nodes_in_arm": 9,
+          "distinct_sensor_nodes_in_arm": 12
+        },
+        "map_reduced": {
+          "distinct_candidate_nodes_in_arm": 9,
+          "distinct_sensor_nodes_in_arm": 12
+        }
+      },
+      "expected_distinct_candidate_nodes": 9,
+      "expected_distinct_sensors": 12,
+      "no_candidate_or_sensor_collapse": true,
+      "note": "every arm keeps all 9 distinct candidate nodes and all 12 sensor nodes as separate nodes, so any near-dependency in a spectrum is genuine hydraulic degeneracy, not two identities collapsing onto one node"
+    },
+    "weakest_observable_direction": {
+      "parent__full_10_column": {
+        "smallest_singular_value": 1.6176622098777285e-17,
+        "dominant_candidates": [
+          {
+            "candidate_id": "C6",
+            "weight": 0.7071067811865475
+          },
+          {
+            "candidate_id": "C9",
+            "weight": -0.7071067811865472
+          },
+          {
+            "candidate_id": "C4",
+            "weight": 4.717181375263093e-16
+          }
+        ]
+      },
+      "parent__deduplicated_9_column": {
+        "smallest_singular_value": 0.008934448686041742,
+        "dominant_candidates": [
+          {
+            "candidate_id": "C1",
+            "weight": 0.8584236537429453
+          },
+          {
+            "candidate_id": "C6",
+            "weight": -0.4657394778590599
+          },
+          {
+            "candidate_id": "C7",
+            "weight": -0.16075571975201933
+          }
+        ]
+      },
+      "exact_reduced__full_10_column": {
+        "smallest_singular_value": 1.6330512512329312e-17,
+        "dominant_candidates": [
+          {
+            "candidate_id": "C9",
+            "weight": 0.7071067811865476
+          },
+          {
+            "candidate_id": "C6",
+            "weight": -0.7071067811865475
+          },
+          {
+            "candidate_id": "C4",
+            "weight": -1.9877677309533004e-16
+          }
+        ]
+      },
+      "exact_reduced__deduplicated_9_column": {
+        "smallest_singular_value": 0.008934448686029169,
+        "dominant_candidates": [
+          {
+            "candidate_id": "C1",
+            "weight": 0.8584236537429566
+          },
+          {
+            "candidate_id": "C6",
+            "weight": -0.46573947785906206
+          },
+          {
+            "candidate_id": "C7",
+            "weight": -0.16075571975202815
+          }
+        ]
+      },
+      "map_reduced__full_10_column": {
+        "smallest_singular_value": 4.1672137863237264e-17,
+        "dominant_candidates": [
+          {
+            "candidate_id": "C6",
+            "weight": 0.7071068270468488
+          },
+          {
+            "candidate_id": "C9",
+            "weight": -0.7071067352942304
+          },
+          {
+            "candidate_id": "C1",
+            "weight": -6.728140614343859e-06
+          }
+        ]
+      },
+      "map_reduced__deduplicated_9_column": {
+        "smallest_singular_value": 7.209172820820035e-13,
+        "dominant_candidates": [
+          {
+            "candidate_id": "C1",
+            "weight": 0.9998519337800782
+          },
+          {
+            "candidate_id": "C6",
+            "weight": -0.013635124225035
+          },
+          {
+            "candidate_id": "C7",
+            "weight": -0.010497328403254876
+          }
+        ]
+      }
+    },
+    "rank_loss_attribution": {
+      "parent": {
+        "full_10_column_rank_deficiency": 1,
+        "deduplicated_9_column_rank_deficiency": 0,
+        "candidate_definition_rank_loss": 1,
+        "reduction_induced_rank_loss": 0,
+        "deduplicated_min_singular_value": 0.008934448686041742,
+        "deduplicated_condition_number": 7100.3924210086125
+      },
+      "exact_reduced": {
+        "full_10_column_rank_deficiency": 1,
+        "deduplicated_9_column_rank_deficiency": 0,
+        "candidate_definition_rank_loss": 1,
+        "reduction_induced_rank_loss": 0,
+        "deduplicated_min_singular_value": 0.008934448686029169,
+        "deduplicated_condition_number": 7100.392421018593
+      },
+      "map_reduced": {
+        "full_10_column_rank_deficiency": 2,
+        "deduplicated_9_column_rank_deficiency": 1,
+        "candidate_definition_rank_loss": 1,
+        "reduction_induced_rank_loss": 1,
+        "deduplicated_min_singular_value": 7.209172820820035e-13,
+        "deduplicated_condition_number": Infinity
+      }
+    },
+    "rank_loss_attribution_note": "candidate_definition_rank_loss is the deficiency that disappears when the duplicated C6/C9 column is removed - it is a property of the experimental candidate definition and is identical in every arm. reduction_induced_rank_loss is what survives deduplication and therefore belongs to the network representation itself. The parent sets the reference; the exact reduction must match it.",
+    "interpretation": "the 10-column matrix is rank-deficient by exactly one in every arm because C6 and C9 share parent node PN0466. The deduplicated 9-column spectrum is the one to read for reduction-induced observability change."
+  },
+  "not_implemented_here": [
+    "Nearest Signature",
+    "Ridge",
+    "LASSO",
+    "NNLS",
+    "Oracle MF",
+    "top-k localisation",
+    "graph-distance localisation scoring",
+    "heuristic skeletonisation",
+    "sensor optimisation"
+  ],
+  "figures": [
+    "A_column_cosine_preservation.pdf",
+    "A_column_cosine_preservation.png",
+    "B_ambiguity_matrices.pdf",
+    "B_ambiguity_matrices.png",
+    "C_ambiguity_change.pdf",
+    "C_ambiguity_change.png",
+    "D_singular_value_spectra.pdf",
+    "D_singular_value_spectra.png",
+    "E_state_wise_distortion.pdf",
+    "E_state_wise_distortion.png"
+  ],
+  "deterministic_regeneration": {
+    "requested": false
+  }
+}

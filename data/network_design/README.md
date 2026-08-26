@@ -15,6 +15,7 @@ network_design/
         parent_hydraulic/     <- POPULATED: the parent made solver-facing + 336-state validation
         exact_reduced/        <- POPULATED: the analytically exact reduction
         hydraulic_comparison/ <- POPULATED: parent vs exact_reduced vs map_reduced heads
+        sensitivity_validation/ <- POPULATED: sensitivity-matrix preservation across arms
         heuristic_reduced/    <- placeholder (not built yet)
 ```
 
@@ -24,12 +25,32 @@ Build order:
 python scripts/network_design/build_parent_network.py --determinism-check
 python scripts/network_design/build_map_reduced_controlled.py --determinism-check
 python scripts/network_design/build_exact_reduced.py --determinism-check
+python scripts/network_design/build_sensitivity_validation.py --determinism-check
 ```
 
 The second reads `parent/` as its only graph input and writes both
 `map_reduced/` and `parent_experiment/`. The third reads `parent/` plus
 `parent_experiment/`, writes `parent_hydraulic/` and `exact_reduced/`, and
-measures `map_reduced/` without modifying it.
+measures `map_reduced/` without modifying it. The fourth reads all of those and
+writes `sensitivity_validation/`, modifying none of them.
+
+## Shared sensitivity definition
+
+`sensitivity_validation/` reuses the project's existing finite-difference
+definition from `core.sensitivity.SensitivityAnalyzer` rather than
+reimplementing one:
+
+```text
+A[i, j] = ( h_i(leak eps at candidate j) - h_i(no leak) ) / eps
+```
+
+with the forward-difference default and **eps = 1e-5 m3/s** - the value recorded
+in the checked-in reference scenario metadata under
+`data/current/titahi_bay_gloaming_hill_n45_sensors12/scenario_2leaks/`. That
+epsilon is not a free parameter: it reproduces the checked-in reference matrix
+to 1.2e-6 relative, while eps = 1e-4 and eps = 1e-6 disagree by 56% and 6.3%.
+`A` is a finite-difference secant, not a true derivative, so every arm must use
+the identical epsilon for the comparison to mean anything.
 
 ## Hydraulic conventions shared by every arm
 

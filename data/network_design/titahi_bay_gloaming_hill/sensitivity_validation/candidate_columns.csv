@@ -1,0 +1,11 @@
+column_index,candidate_id,parent_node_id,shares_node_with,is_also_sensor
+0,C1,PN0399,,False
+1,C2,PN0048,,True
+2,C3,PN0609,,False
+3,C4,PN0192,,False
+4,C5,PN0520,,True
+5,C6,PN0466,C9,True
+6,C7,PN0344,,False
+7,C8,PN0019,,True
+8,C9,PN0466,C6,True
+9,C10,PN0061,,False
