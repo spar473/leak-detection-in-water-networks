@@ -1,0 +1,47 @@
+{
+  "question": "why does an earlier diagnostic report install_year real 863 / imputed 6 while the canonical parent report says real 373 / imputed 496?",
+  "verdict": "both counts are correct; they answer different questions",
+  "authoritative_definitions": {
+    "raw_source_field_presence": {
+      "definition": "the parent pipe's GIS source record carried a non-empty value in one of ('Install_Year','Year_Installed','Date_Installed','Install_Date','Construction_Date'). Recorded in parent_pipes.csv as install_year_source != 'imputed_by_material_age'.",
+      "real": 863,
+      "imputed": 6,
+      "matches_earlier_diagnostic_863_6": true
+    },
+    "resolved_generator_value_realness": {
+      "definition": "the raw value was successfully parsed into a plausible year (1850..2026) by generate_realistic_map_network.parse_year and used directly. Recorded in parent_pipes.csv as install_year_is_real.",
+      "real": 373,
+      "imputed": 496,
+      "matches_canonical_parent_report_373_496": true
+    }
+  },
+  "which_is_authoritative": "install_year_is_real (373 real / 496 imputed) is the authoritative attribute coverage statistic, because it reports whether the value carried in the parent package is real GIS data. install_year_source (863 / 6) is a source-field presence statistic and must not be reported as attribute coverage.",
+  "root_cause_of_the_gap": {
+    "gap_records": 490,
+    "explanation": "Date_Installed is an ArcGIS epoch-milliseconds field. parse_year only recognises the positive epoch branch (value > 1e10), so every pre-1970 install date arrives as a NEGATIVE integer, fails the epoch test, fails the 4-digit token test, fails the 1850..2026 range test, and is imputed from the material age profile instead.",
+    "representative_breakdown": {
+      "field_absent_or_empty": 6,
+      "negative_epoch_ms_unparsed_pre_1970": 487,
+      "other_numeric_unparsed": 3,
+      "positive_epoch_ms_parsed": 373
+    },
+    "recoverable_pre_1970_years": {
+      "count": 487,
+      "min": 1951,
+      "max": 1969
+    }
+  },
+  "not_repaired_here_because": [
+    "install_year is not a solver input: length, diameter and Hazen-Williams C are independent of it, so no head or flow in this study depends on the parse.",
+    "install_year feeds age_years and leak_propensity only.",
+    "parse_year is consumed inside the canonical parent generator's RNG-ordered attribute resolution; recovering the 487 pre-1970 dates would change how many rng.integers draws are consumed and would therefore change imputed diameters and materials downstream, i.e. it would change hydraulic properties."
+  ],
+  "follow_up": "recovering the negative-epoch branch is a genuine data-quality improvement worth doing, but it belongs to a deliberate canonical-parent revision with its own regeneration and re-hash, not to this hydraulic phase.",
+  "regression_assertions": {
+    "install_year_source_Date_Installed": 863,
+    "install_year_source_imputed_by_material_age": 6,
+    "install_year_is_real_true": 373,
+    "install_year_is_real_false": 496,
+    "source_presence_equals_real_plus_unparsed": true
+  }
+}

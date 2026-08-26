@@ -1,0 +1,99 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_parent_hydraulic_v1",
+  "nodes": 770,
+  "pipes": 869,
+  "demand_states": 336,
+  "solver": {
+    "class": "core.solver.HydraulicSolver",
+    "resistance_source": "computed_from_length_diameter_roughness",
+    "tolerance": 1e-06,
+    "root_tolerance": 1e-12,
+    "initial_heads": "deterministic damped-Newton pre-solve on the SAME continuity equations; supplies initial_heads only. The default all-zero start does not converge on the 770-node parent because many branches carry exactly zero flow and dQ/d(dh) is unbounded at dh = 0."
+  },
+  "convergence": {
+    "states_converged": 336,
+    "max_residual": 5.254747574478477e-12,
+    "median_residual": 3.9635170349223113e-16,
+    "max_warm_start_residual": 5.254747574478477e-12,
+    "solver_messages": [
+      "The solution converged."
+    ]
+  },
+  "source_balance": {
+    "max_source_reconciliation_error_m3s": 4.336808689942018e-19,
+    "max_declared_vs_solved_source_error_m3s": 9.000000000033287e-09,
+    "declared_vs_solved_source_error_bound_m3s": 2.25e-08,
+    "declared_vs_solved_source_error_cause": "the demand timeseries is stored rounded to 6 dp in L/s; summing 44 rounded consumption columns cannot reproduce the separately rounded source column bit-exactly. Both the parent and the map_reduced arms consume the same stored columns, so the comparison between arms is unaffected.",
+    "first_state_source_flow_m3s": 0.000356127
+  },
+  "first_state_note": "'first state' means state 0 (hour 0) of the 336 controlled demand states. It is NOT the parent_experiment 'experimental_base_demand_lps' profile, which is a different quantity; the two must not be conflated.",
+  "head_field": {
+    "min_head_m": 0.0,
+    "max_head_m": 0.006242751809745527,
+    "reference": "head at PN0000 (solver index 0) is fixed to 0.0 by convention"
+  },
+  "all_checks_passed": true,
+  "checks_failed": [],
+  "checks": [
+    {
+      "check": "parent_graph_connected",
+      "passed": true,
+      "detail": "WaterNetwork.validate(require_connected=True) passed for 770 nodes / 869 pipes"
+    },
+    {
+      "check": "resistance_source_is_recomputed_not_rounded_column",
+      "passed": true,
+      "detail": "max relative difference against the rounded parent reporting column = 8.755e-07"
+    },
+    {
+      "check": "base_state_converges",
+      "passed": true,
+      "detail": "residual=2.383e-16 tolerance=1e-06"
+    },
+    {
+      "check": "all_336_states_converge",
+      "passed": true,
+      "detail": "336/336 converged; max residual=5.255e-12"
+    },
+    {
+      "check": "source_flow_reconciles_with_consumption",
+      "passed": true,
+      "detail": "max |solved source throughput - total consumption| = 4.337e-19 m3/s"
+    },
+    {
+      "check": "solved_source_flow_matches_declared_balancing_value_to_csv_precision",
+      "passed": true,
+      "detail": "the parent_experiment source column is reproduced by continuity, not imposed: max difference = 9.000e-09 m3/s against a CSV-rounding bound of 2.250e-08 m3/s (6 dp in L/s across 44 consumption columns plus the source column)"
+    },
+    {
+      "check": "no_demand_invented_outside_the_44_consumption_nodes",
+      "passed": true,
+      "detail": "44 consumption nodes carry load; the remaining 726 carry exactly 0.0, including the source"
+    },
+    {
+      "check": "source_demand_entry_is_exactly_zero",
+      "passed": true,
+      "detail": "PN0000's negative balancing accounting value is never imposed as a junction demand; the solver's balancing step derives it"
+    },
+    {
+      "check": "mass_balance_error_within_numerical_noise",
+      "passed": true,
+      "detail": "max=0.000e+00 m3/s"
+    },
+    {
+      "check": "all_comparison_anchor_heads_available",
+      "passed": true,
+      "detail": "45 anchors x 336 states, all finite"
+    },
+    {
+      "check": "all_sensor_heads_available",
+      "passed": true,
+      "detail": "12 sensors"
+    },
+    {
+      "check": "elevation_not_used_as_hydraulic_input",
+      "passed": true,
+      "detail": "the head-based solver consumes only length/diameter/roughness and a fixed reference head; elevation_m_context_only was not introduced"
+    }
+  ]
+}

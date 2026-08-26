@@ -11,6 +11,11 @@ Represents a water distribution network as a graph with:
 import numpy as np
 from scipy.sparse import csr_matrix
 
+#: Optional ``params`` key carrying an explicit Hazen-Williams resistance.
+#: When absent (the default for every historical and map-reduced dataset)
+#: the solver recomputes r from length/diameter/roughness exactly as before.
+RESISTANCE_OVERRIDE_KEY = "hazen_williams_r_si"
+
 
 class WaterNetwork:
     """
@@ -24,6 +29,10 @@ class WaterNetwork:
             - 'roughness': Manning/Hazen-Williams coefficient, shape (num_edges,)
             - 'diameter': Pipe diameter in mm, shape (num_edges,)
             - 'length': Pipe length in m, shape (num_edges,)
+            - 'hazen_williams_r_si' (optional): explicit Hazen-Williams
+              resistance r used directly by the solver instead of recomputing
+              it from length/diameter/roughness. Absent by default; networks
+              that do not supply it keep their existing behaviour exactly.
     """
     
     def __init__(self, nodes, edges, demands, params):
@@ -135,6 +144,23 @@ class WaterNetwork:
                 errors.append(f"pipe parameter '{name}' contains NaN or infinite values")
             if not np.all(values > 0):
                 errors.append(message)
+
+        override = self.params.get(RESISTANCE_OVERRIDE_KEY)
+        if override is not None:
+            if len(override) != self.num_edges:
+                errors.append(
+                    f"pipe parameter '{RESISTANCE_OVERRIDE_KEY}' length must match num_edges "
+                    f"({self.num_edges}); got {len(override)}"
+                )
+            else:
+                if not np.all(np.isfinite(override)):
+                    errors.append(
+                        f"pipe parameter '{RESISTANCE_OVERRIDE_KEY}' contains NaN or infinite values"
+                    )
+                if not np.all(override > 0):
+                    errors.append(
+                        f"all '{RESISTANCE_OVERRIDE_KEY}' resistances must be > 0"
+                    )
 
         core_arrays = {
             "nodes": self.nodes,

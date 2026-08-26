@@ -1,0 +1,37 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_parent_hydraulic_v1",
+  "files": {
+    "install_year_provenance.json": {
+      "sha256": "314fa26bd56c3d3ac5dc0418a01855bd943fa930e62423c690c975ce5a074696",
+      "bytes": 3106
+    },
+    "parent_anchor_heads.csv": {
+      "sha256": "a5d70fac775f1ad00cbd0fafdbec77f54dc568c7ece640bc5d8462c6f7565873",
+      "bytes": 327055
+    },
+    "parent_first_state_node_heads.csv": {
+      "sha256": "531b3792b449f471d2709a15fa7ea7698f6a260dee8a05271a57fd62a6336828",
+      "bytes": 25610
+    },
+    "parent_first_state_pipe_flows.csv": {
+      "sha256": "6b4db584ae6f2a1e8223eb0e6024aed632747343a3717ab54f15fc684f1cc5d0",
+      "bytes": 33263
+    },
+    "parent_hydraulic_network.json": {
+      "sha256": "9946f952a9f63ba95ea7936928f7f29478f15ea2b220afcf9f172c0309af7efb",
+      "bytes": 349637
+    },
+    "parent_hydraulic_nodes.csv": {
+      "sha256": "07293641e491d8a0b44d6d439014aea7c0f8afdc5367d6d217df081f8a58e586",
+      "bytes": 39526
+    },
+    "parent_hydraulic_validation.json": {
+      "sha256": "7cb3c4f32385eb2423086ace1acb9f58331794700fce702d3fc32c1083fe1645",
+      "bytes": 4166
+    },
+    "parent_state_convergence.csv": {
+      "sha256": "2a059376bb300b9ec70f135b3fe4c4ff2b5a5839a7a6909cb37d106cc35a1153",
+      "bytes": 33633
+    }
+  }
+}

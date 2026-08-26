@@ -1,0 +1,21 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_hydraulic_comparison_v1",
+  "files": {
+    "hydraulic_comparison_summary.json": {
+      "sha256": "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019",
+      "bytes": 7787
+    },
+    "parent_vs_exact_reduced_state_errors.csv": {
+      "sha256": "723b047b0fdcdf4bf0006713aa51ddb589e9fe3f4bccf4d55786a968bb5fb839",
+      "bytes": 46421
+    },
+    "parent_vs_map_reduced_anchor_errors.csv": {
+      "sha256": "c8b3e31579658c287aacf444a3d53c83611df2b364506d2ca4d71e3f7f4c0e1a",
+      "bytes": 3789
+    },
+    "parent_vs_map_reduced_state_errors.csv": {
+      "sha256": "6832555de5c3086541d35ab6bcb1594b406ecc4b564aa174e0b9802ab61d91c2",
+      "bytes": 36927
+    }
+  }
+}

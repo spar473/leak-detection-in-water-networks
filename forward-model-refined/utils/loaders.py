@@ -7,11 +7,28 @@ import numpy as np
 from core.network import WaterNetwork
 
 
+#: A network JSON opts into explicit solver resistances by setting this
+#: top-level key. Datasets that omit it keep the historical behaviour, where
+#: r is always recomputed from length/diameter/roughness. The opt-in is
+#: deliberately explicit so that a *reporting* resistance column present on an
+#: existing artefact (for example the rounded ``hazen_williams_r_si`` in the
+#: canonical parent package) can never become hydraulic input by accident.
+EXPLICIT_RESISTANCE_MODE = "explicit_equivalent_hazen_williams_r_si"
+RESISTANCE_MODE_KEY = "solver_resistance_mode"
+EXPLICIT_RESISTANCE_EDGE_FIELD = "equivalent_hazen_williams_r_si"
+
+
 def load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0):
     """
     Load network from JSON file (networkx-style in P4P or generator format).
     
     Supports both old P4P format and new generator format.
+
+    If the JSON declares ``solver_resistance_mode ==
+    "explicit_equivalent_hazen_williams_r_si"``, each edge's
+    ``equivalent_hazen_williams_r_si`` value is passed to the solver as the
+    authoritative resistance instead of being recomputed. Without that
+    declaration the loader behaves exactly as before.
     
     Args:
         json_path (str): Path to JSON network file
@@ -104,7 +121,19 @@ def load_network_from_json(json_path, roughness=130.0, diameter_mm=250.0):
         'diameter': diameters,
         'length': lengths,
     }
-    
+
+    if data.get(RESISTANCE_MODE_KEY) == EXPLICIT_RESISTANCE_MODE:
+        explicit = []
+        for edge_data in edges_raw:
+            if not isinstance(edge_data, dict) or EXPLICIT_RESISTANCE_EDGE_FIELD not in edge_data:
+                raise ValueError(
+                    f"{json_path}: declares {RESISTANCE_MODE_KEY}="
+                    f"{EXPLICIT_RESISTANCE_MODE} but an edge is missing "
+                    f"'{EXPLICIT_RESISTANCE_EDGE_FIELD}'"
+                )
+            explicit.append(float(edge_data[EXPLICIT_RESISTANCE_EDGE_FIELD]))
+        params['hazen_williams_r_si'] = np.array(explicit, dtype=float)
+
     return WaterNetwork(nodes, edges, demands, params)
 
 

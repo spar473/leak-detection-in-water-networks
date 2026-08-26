@@ -9,11 +9,13 @@ See `docs/network_redesign_option_b_design_note.md` for the workstream scope and
 ```text
 network_design/
     titahi_bay_gloaming_hill/
-        parent/              <- POPULATED: the canonical parent network (770 / 869)
-        map_reduced/         <- POPULATED: the controlled arm (45 / 61)
-        parent_experiment/   <- POPULATED: shared roles in parent coordinates
-        exact_reduced/       <- placeholder (not built yet)
-        heuristic_reduced/   <- placeholder (not built yet)
+        parent/               <- POPULATED: the canonical parent network (770 / 869)
+        map_reduced/          <- POPULATED: the controlled arm (45 / 61)
+        parent_experiment/    <- POPULATED: shared roles in parent coordinates
+        parent_hydraulic/     <- POPULATED: the parent made solver-facing + 336-state validation
+        exact_reduced/        <- POPULATED: the analytically exact reduction
+        hydraulic_comparison/ <- POPULATED: parent vs exact_reduced vs map_reduced heads
+        heuristic_reduced/    <- placeholder (not built yet)
 ```
 
 Build order:
@@ -21,10 +23,38 @@ Build order:
 ```bash
 python scripts/network_design/build_parent_network.py --determinism-check
 python scripts/network_design/build_map_reduced_controlled.py --determinism-check
+python scripts/network_design/build_exact_reduced.py --determinism-check
 ```
 
 The second reads `parent/` as its only graph input and writes both
-`map_reduced/` and `parent_experiment/`.
+`map_reduced/` and `parent_experiment/`. The third reads `parent/` plus
+`parent_experiment/`, writes `parent_hydraulic/` and `exact_reduced/`, and
+measures `map_reduced/` without modifying it.
+
+## Hydraulic conventions shared by every arm
+
+The canonical `parent/` package is deliberately **not** solver-ready: it carries
+no demand vector. `parent_hydraulic/` is where the parent becomes executable, by
+combining parent topology and properties with the `parent_experiment/` lifted
+demands. Every arm then uses the same conventions:
+
+* `PN0000` is the fixed-head source at solver index 0 and its head is the
+  reference head.
+* The source carries a demand entry of **exactly 0.0**. Its negative balancing
+  value is an accounting entry, never an imposed junction load; source
+  throughput is recovered from continuity.
+* `elevation_m_context_only` is not a hydraulic input - the solver does not
+  consume node elevation.
+* Resistances are recomputed at full precision from length/diameter/C. The
+  `hazen_williams_r_si` column in `parent/parent_pipes.csv` is a **rounded
+  reporting value** and must never be fed to a solver.
+
+`exact_reduced/` is the one exception to the last point, and it is explicit
+about it: its equivalent resistances cannot be recovered from any single
+physical pipe, so its network JSON declares
+`solver_resistance_mode = "explicit_equivalent_hazen_williams_r_si"` and the
+solver consumes `equivalent_hazen_williams_r_si` directly. Datasets that do not
+declare that mode are unaffected.
 
 ## Shared hydraulic parent semantics
 
@@ -38,6 +68,14 @@ it is shared identically by `map_reduced`, `exact_reduced` and
 Non-representative parallel records remain fully retained in
 `parent/parent_pipe_source_records.csv`. A parallel-aware hydraulic-parent
 sensitivity study may be possible later; it is not implemented.
+
+**Reduction-created parallelism is a different thing.** Exact series contraction
+in a loopy graph can leave two or more hydraulic edges sharing one retained
+endpoint pair. Those are combined exactly with
+`r_eq = (sum_j r_j^(-1/n))^(-n)`. Because the solver-facing parent is a simple
+graph, any such pair is provably created by the reduction framework and never a
+re-activated original GIS parallel record. `exact_reduction.py` keeps the two
+concepts textually and structurally separate.
 
 ## Why this tree exists separately from `data/current/`
 

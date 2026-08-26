@@ -12,6 +12,7 @@ import numpy as np
 from scipy.optimize import root
 
 from .hydraulics import HeadLossModel
+from .network import RESISTANCE_OVERRIDE_KEY
 
 
 class HydraulicSolver:
@@ -22,6 +23,10 @@ class HydraulicSolver:
     - Positive demand means water leaves the network at that node.
     - Node 0 is the compensating source when leaks add extra demand.
     - Head at node 0 is fixed to 0 as a reference.
+    - Pipe resistance r is recomputed from length/diameter/roughness unless the
+      network supplies an explicit ``hazen_williams_r_si`` parameter array, in
+      which case that array is used verbatim. ``resistance_source`` records
+      which path was taken.
     """
 
     def __init__(
@@ -40,11 +45,30 @@ class HydraulicSolver:
         self.root_tolerance = float(root_tolerance)
         self.source_index = int(source_index)
 
-        self.r = HeadLossModel.compute_resistance_coefficient(
-            network.params["roughness"],
-            network.params["diameter"],
-            network.params["length"],
-        )
+        override = network.params.get(RESISTANCE_OVERRIDE_KEY)
+        if override is None:
+            # Default path, unchanged: recompute r from length/diameter/roughness.
+            self.r = HeadLossModel.compute_resistance_coefficient(
+                network.params["roughness"],
+                network.params["diameter"],
+                network.params["length"],
+            )
+            self.resistance_source = "computed_from_length_diameter_roughness"
+        else:
+            # Opt-in path used by exactly-reduced networks, whose equivalent
+            # resistances are not recoverable from any single physical pipe.
+            r_explicit = np.asarray(override, dtype=float)
+            if r_explicit.shape != (network.num_edges,):
+                raise ValueError(
+                    f"'{RESISTANCE_OVERRIDE_KEY}' must have shape ({network.num_edges},); "
+                    f"got {r_explicit.shape}"
+                )
+            if not np.all(np.isfinite(r_explicit)) or not np.all(r_explicit > 0):
+                raise ValueError(
+                    f"'{RESISTANCE_OVERRIDE_KEY}' must be finite and strictly positive"
+                )
+            self.r = r_explicit
+            self.resistance_source = "explicit_hazen_williams_r_si"
 
         self.B = network.get_incidence_matrix().toarray()
         self.num_nodes = network.num_nodes

@@ -1,0 +1,176 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_hydraulic_comparison_v1",
+  "demand_states": 336,
+  "arms": {
+    "parent": "titahi_bay_gloaming_hill_parent_hydraulic_v1 (770 nodes / 869 pipes)",
+    "exact_reduced": "titahi_bay_gloaming_hill_exact_reduced_v1",
+    "map_reduced": "titahi_bay_gloaming_hill_map_reduced_controlled_v1 (45 nodes / 61 pipes)"
+  },
+  "parent_vs_exact_reduced": {
+    "expectation": "analytically exact; differences are numerical-solver noise only",
+    "head_errors": {
+      "all_retained_nodes": {
+        "count": 60144,
+        "max": 2.6020852139652106e-18,
+        "median": 1.0842021724855044e-19,
+        "rmse": 3.242105504920664e-19,
+        "mean_abs": 1.8753132564510397e-19
+      },
+      "comparison_anchors": {
+        "count": 15120,
+        "max": 2.6020852139652106e-18,
+        "median": 5.421010862427522e-20,
+        "rmse": 3.3050703028854503e-19,
+        "mean_abs": 1.8880767743320856e-19
+      },
+      "sensors": {
+        "count": 4032,
+        "max": 1.734723475976807e-18,
+        "median": 1.0842021724855044e-19,
+        "rmse": 3.4260010099369886e-19,
+        "mean_abs": 1.9682423925543677e-19
+      },
+      "leak_candidate_nodes": {
+        "count": 3024,
+        "max": 1.734723475976807e-18,
+        "median": 5.421010862427522e-20,
+        "rmse": 3.102300580329776e-19,
+        "mean_abs": 1.6698649531584778e-19
+      }
+    },
+    "worst_state": 103,
+    "worst_state_max_abs_head_diff_m": 2.6020852139652106e-18,
+    "acceptance": {
+      "criterion": "max comparison-anchor |dh| <= threshold_m",
+      "threshold_m": 1.3861693592399697e-15,
+      "threshold_justification": "the parent head field spans 0 .. 6.242752e-03 m, so one ULP of a head value is 1.386e-18 m. The acceptance threshold is 1000 ULP of that head scale, which bounds rounding accumulated through the root-find, the Hazen-Williams power law and the resistance summation. This is a numerical-precision criterion, not an engineering-acceptable one: at 1.386e-15 m it is 2.2e-13 of the head range.",
+      "observed_max_anchor_abs_head_diff_m": 2.6020852139652106e-18,
+      "observed_max_abs_head_diff_m_all_retained_nodes": 2.6020852139652106e-18,
+      "observed_anchor_error_in_ulp_of_head_scale": 1.8771769817448005,
+      "max_solver_residual_either_arm_m3s": 5.254747574478477e-12,
+      "passed": true,
+      "failure_policy": "an error materially larger than numerical precision is an implementation failure; it must never be reported as approximately exact"
+    },
+    "flow_equivalence": {
+      "flow_scale_m3s": 0.0014504520000000003,
+      "acceptance_bound_m3s": {
+        "value": 7.882121361717716e-11,
+        "parent_max_nodal_continuity_residual_m3s": 5.254747574478477e-12,
+        "deepest_zero_flow_branch_pipes": 15,
+        "basis": "flow equivalence cannot be tighter than the parent solve's own continuity residual. For a zero-flow branch the relevant bound is that residual times the branch depth, because a pipe partway along a pruned chain carries the accumulated nodal residual of everything beyond it. This is a numerical bound derived from observed solver behaviour, not an engineering tolerance: it is 5.4e-08 of the largest parent pipe flow."
+      },
+      "series_member_flow_vs_reduced_flow": {
+        "count": 178752,
+        "max": 2.218233599192085e-15,
+        "median": 1.0482032722271967e-19,
+        "rmse": 2.9510643948873436e-17,
+        "mean_abs": 4.256769083323635e-18
+      },
+      "parallel_member_flow_reconstruction": {
+        "count": 25536,
+        "max": 3.890930546507354e-16,
+        "median": 7.962109704190423e-20,
+        "rmse": 1.6855974529612653e-17,
+        "mean_abs": 4.2087528805623106e-18
+      },
+      "parallel_branch_sum_vs_reduced_flow": {
+        "count": 3024,
+        "max": 1.233822072288504e-16,
+        "median": 7.115076756936123e-20,
+        "rmse": 1.347000164385751e-17,
+        "mean_abs": 4.683227588875164e-18
+      },
+      "reduced_edge_flow_vs_parent_branch_flow": {
+        "count": 87024,
+        "max": 2.218233599192085e-15,
+        "median": 5.251604272976662e-20,
+        "rmse": 3.844788419543142e-17,
+        "mean_abs": 4.51675362689519e-18
+      },
+      "pruned_branch_parent_flow_should_be_zero": {
+        "count": 87696,
+        "max": 5.254747574478477e-12,
+        "median": 0.0,
+        "rmse": 2.2233081033392082e-14,
+        "mean_abs": 1.353493145011352e-16
+      },
+      "inert_loop_parent_flow_should_be_zero": {
+        "count": 7056,
+        "max": 0.0,
+        "median": 0.0,
+        "rmse": 0.0,
+        "mean_abs": 0.0
+      },
+      "zero_flow_parent_pipes_checked": 261,
+      "worst_flow_check_m3s": 5.254747574478477e-12,
+      "all_flow_checks_within_acceptance_bound": true,
+      "zero_flow_set_reconciliation": {
+        "parent_pipes_removed_as_zero_flow": 261,
+        "of_which_inside_maximal_inert_appendages": 73,
+        "maximal_inert_appendage_pipes": 73,
+        "inert_loop_pipes": 21,
+        "note": "the removal set is larger than the maximal inert appendages found in the initial graph: iterated pruning also removes dead-end twigs hanging off components that are through-paths as a whole and are therefore correctly not classified as inert appendages. Every pipe in the removal set is checked here for numerically zero parent flow in every state."
+      }
+    }
+  },
+  "parent_vs_map_reduced": {
+    "common_comparison_anchor_count": 45,
+    "sensor_nodes_compared": 12,
+    "leak_candidate_nodes_compared": 9,
+    "head_errors": {
+      "common_comparison_anchors": {
+        "count": 15120,
+        "max": 0.3819234696722226,
+        "median": 0.06921842274444036,
+        "rmse": 0.1260757256902401,
+        "mean_abs": 0.08809988840445937
+      },
+      "sensors": {
+        "count": 4032,
+        "max": 0.3819234696722226,
+        "median": 0.07825849639878296,
+        "rmse": 0.13075266034188074,
+        "mean_abs": 0.09407328033737387
+      },
+      "leak_candidate_nodes": {
+        "count": 3024,
+        "max": 0.3819234696722226,
+        "median": 0.0427322540116732,
+        "rmse": 0.12196021812063838,
+        "mean_abs": 0.07873200036002614
+      }
+    },
+    "state_distribution_of_max_abs_head_error_m": {
+      "min": 0.015541003421013725,
+      "p25": 0.04598381835169117,
+      "median": 0.09558705888867744,
+      "p75": 0.1690054958647253,
+      "p90": 0.2827986445972355,
+      "max": 0.3819234696722226
+    },
+    "worst_state": 114,
+    "worst_state_max_abs_head_error_m": 0.3819234696722226,
+    "worst_state_clock_time": "18:00",
+    "max_error_as_fraction_of_parent_head_range": 61.17870473018067,
+    "map_reduced_convergence": {
+      "states_converged": 336,
+      "max_residual": 1.6946079955948434e-16
+    },
+    "head_field_scale": {
+      "parent_max_abs_head_m": 0.006242751809745527,
+      "map_reduced_max_abs_head_m": 0.38816622148196817,
+      "map_reduced_over_parent": 62.17870473018068
+    },
+    "parent_coverage": {
+      "parent_pipes_represented": 282,
+      "note": "the controlled map_reduced arm retains a subset of parent routes; parent pipes outside those retained paths are not represented at all. Dropping parallel routes raises the effective resistance of the retained skeleton and is the dominant mechanism behind the head distortion measured here.",
+      "parent_pipes_total": 869
+    },
+    "interpretation": "This is a MEASUREMENT of the distortion the existing map/topology reduction introduces relative to the parent under identical controlled demand states. It is not expected to be exact, and map_reduced is not changed because of it."
+  },
+  "relative_scale": {
+    "exact_reduced_max_anchor_error_m": 2.6020852139652106e-18,
+    "map_reduced_max_anchor_error_m": 0.3819234696722226,
+    "ratio_map_over_exact": 1.4677592709972214e+17
+  }
+}
