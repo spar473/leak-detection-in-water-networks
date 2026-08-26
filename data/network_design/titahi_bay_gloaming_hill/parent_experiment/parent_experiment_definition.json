@@ -1,0 +1,130 @@
+{
+  "parent_experiment_id": "titahi_bay_gloaming_hill_parent_experiment_v1",
+  "experimental_role_definition_version": "1.0.0",
+  "generated_at": "2026-08-26T00:53:08+00:00",
+  "generator": "scripts/network_design/build_map_reduced_controlled.py",
+  "coordinate_system": "canonical parent node identities (PN0000..PN0769)",
+  "derives_from": {
+    "controlled_arm_dataset_id": "titahi_bay_gloaming_hill_map_reduced_controlled_v1",
+    "parent_dataset_id": "titahi_bay_gloaming_hill_parent_v1",
+    "parent_manifest_sha256": "583fa34b928c45679af548629b6ecfe77fb59421447d40e1eb2e2c08b89d6dcf",
+    "source_snapshot_id": "map_backed_titahi_bay_20260613"
+  },
+  "mapping_method": "Every role descends from the controlled map_reduced arm through the parent_node_id carried on each retained node during reduction. No nearest-coordinate matching was used, and no historical n45/s12 role was mapped onto the parent.",
+  "protection_rule": "A parent node is protected if it is at least one of: source/boundary, comparison anchor, nonzero experimental demand location, sensor, or leak candidate. All applicable reasons are recorded, not just the first.",
+  "protection_reason_vocabulary": [
+    "source_boundary",
+    "comparison_anchor",
+    "nonzero_experimental_demand",
+    "sensor",
+    "leak_candidate"
+  ],
+  "role_counts": {
+    "parent_nodes_total": 770,
+    "source_boundary": 1,
+    "comparison_anchor": 45,
+    "nonzero_experimental_demand": 44,
+    "sensor": 12,
+    "leak_candidate": 9,
+    "protected": 45,
+    "not_protected_role_complete": 725,
+    "protected_reason_histogram": {
+      "source_boundary": 1,
+      "comparison_anchor": 45,
+      "nonzero_experimental_demand": 44,
+      "sensor": 12,
+      "leak_candidate": 9
+    },
+    "protected_reason_count_histogram": {
+      "0": 725,
+      "2": 28,
+      "3": 13,
+      "4": 4
+    }
+  },
+  "demand_reconciliation": {
+    "base_demand_total_lps_map_reduced": 0.721273,
+    "base_demand_total_lps_parent_lift": 0.721273,
+    "source_balancing_demand_lps": -0.721273,
+    "source_balancing_demand_note": "The source/boundary node carries the NEGATIVE balancing demand that closes continuity, not a consumption load. It is therefore recorded with has_experimental_demand = False while experimental_base_demand_lps is negative, and it is excluded from the consumption total above. Every other node with has_experimental_demand = False carries exactly 0.0.",
+    "base_demand_absolute_difference_lps": 0.0,
+    "base_demand_reconciles_exactly": true,
+    "demand_states": 336,
+    "max_per_state_absolute_difference_lps": 0.0,
+    "per_state_demand_reconciles_exactly": true,
+    "demand_carrying_parent_nodes": 44,
+    "zero_experimental_demand_parent_nodes": 726,
+    "semantics": "These are EXPERIMENTAL CONTROL demands derived from the controlled map_reduced experimental design. They are not a claim about the real spatial distribution of water demand in Titahi Bay / Gloaming Hill. experimental_demand = 0 means no load was assigned to that parent node under this controlled synthetic experiment; it does NOT mean the true physical demand there is zero."
+  },
+  "sensor_parent_node_ids": [
+    "PN0019",
+    "PN0048",
+    "PN0082",
+    "PN0097",
+    "PN0332",
+    "PN0340",
+    "PN0466",
+    "PN0520",
+    "PN0626",
+    "PN0654",
+    "PN0666",
+    "PN0743"
+  ],
+  "sensor_id_by_parent_node_id": {
+    "PN0019": "S1",
+    "PN0048": "S2",
+    "PN0082": "S3",
+    "PN0097": "S4",
+    "PN0332": "S5",
+    "PN0340": "S6",
+    "PN0466": "S7",
+    "PN0520": "S8",
+    "PN0626": "S9",
+    "PN0654": "S10",
+    "PN0666": "S11",
+    "PN0743": "S12"
+  },
+  "leak_candidate_parent_node_ids": [
+    "PN0019",
+    "PN0048",
+    "PN0061",
+    "PN0192",
+    "PN0344",
+    "PN0399",
+    "PN0466",
+    "PN0520",
+    "PN0609"
+  ],
+  "leak_candidate_ids_by_parent_node_id": {
+    "PN0019": [
+      "C8"
+    ],
+    "PN0048": [
+      "C2"
+    ],
+    "PN0061": [
+      "C10"
+    ],
+    "PN0192": [
+      "C4"
+    ],
+    "PN0344": [
+      "C7"
+    ],
+    "PN0399": [
+      "C1"
+    ],
+    "PN0466": [
+      "C6",
+      "C9"
+    ],
+    "PN0520": [
+      "C5"
+    ],
+    "PN0609": [
+      "C3"
+    ]
+  },
+  "exact_reduction_eligibility": "Deliberately not determined. Every parent node records exact_reduction_eligibility = not_yet_determined_next_phase. No node is marked exact_reduction_eligible and no contraction has been performed.",
+  "topological_class_note": "topological_class is carried through from the parent package unchanged and is kept separate from experimental roles."
+}

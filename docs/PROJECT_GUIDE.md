@@ -130,22 +130,46 @@ attributable without relying on node/sensor counts alone:
   sensors or leak candidates and **no** hydraulic reduction. See its
   `DATASET_CARD.md`.
 
+- `map_reduced` (controlled arm): `data/network_design/titahi_bay_gloaming_hill/
+  map_reduced/`. The same map-reduction methodology, unchanged, applied to the
+  canonical parent instead of a GIS fetch. 45 nodes, 61 pipes, 12 sensors, 10
+  leak candidates; hydraulic solve converges (residual 2.69e-13, 188
+  iterations). Every reduced node resolves to exactly one `PN####` and every
+  reduced pipe to an ordered, contiguity-validated `PN####`/`PP####` parent
+  path. Built by `scripts/network_design/build_map_reduced_controlled.py`.
+- `parent_experiment`: `data/network_design/titahi_bay_gloaming_hill/
+  parent_experiment/`. The controlled experiment lifted into parent
+  coordinates: 45 comparison anchors, 44 experimental-demand nodes, 12 sensors,
+  9 leak-candidate nodes, 45 protected nodes with all applicable protection
+  reasons recorded. Demand totals reconcile exactly with the controlled arm.
+
 The eventual scientific architecture is that single canonical `parent` with
-multiple named reductions built from it: `map_reduced` (current),
+multiple named reductions built from it: `map_reduced` (built),
 `exact_reduced` (topology-preserving reduction), and `heuristic_reduced` (only
-later, if required). Only `parent` and the existing `map_reduced` baseline
-exist today; `data/network_design/titahi_bay_gloaming_hill/map_reduced/`,
-`exact_reduced/` and `heuristic_reduced/` are labelled placeholders.
+later, if required). `exact_reduced/` and `heuristic_reduced/` remain labelled
+placeholders.
+
+All three reduction arms share one hydraulic parent, whose solver-facing graph
+carries exactly one hydraulic representative per endpoint pair.
+Representative-only parallel handling is a canonical-parent modelling
+assumption for the core experiment; `exact_reduced` must not adopt
+parallel-aware physics while `map_reduced` uses representative-only physics.
+Non-representative parallel records stay fully retained in parent provenance.
 
 The `data/current/` n45/s12 baseline and the parent tree are **separate
-experimental arms**. The frozen snapshot reproduces every raw/pre-reduction
-statistic recorded in the n45/s12 `metadata.json` exactly, but is not a proven
-byte-exact ancestor of that dataset's 45-node/12-sensor selection. Only the
-parent tree's own reductions may be used for strictly controlled
-reduction-method comparisons; the n45/s12 baseline remains the historical
-project baseline. `data/network_design/` replaces the former `data/redesigned/`
-scaffold, which held a README only and never produced a generated artifact.
-`scripts/generate_realistic_map_network.py` is scientifically unchanged.
+experimental arms**. The n45/s12 package was produced from an uncommitted
+historical GIS fetch: the frozen snapshot reproduces every raw/pre-reduction
+statistic recorded in its `metadata.json` exactly, but is not a proven
+byte-exact ancestor of its 45-node/12-sensor selection. It is therefore
+prior-project continuity/reference evidence, and is **not** the parent of the
+controlled `map_reduced` arm. Only the parent tree's own reductions may be used
+for strictly controlled reduction-method comparisons.
+`data/network_design/` replaces the former `data/redesigned/` scaffold, which
+held a README only and never produced a generated artifact.
+`scripts/generate_realistic_map_network.py` is scientifically unchanged; the
+controlled arm calls its existing functions directly, and the only edit made to
+it in this workstream is an additive provenance record of the ordered path
+behind each reduced edge.
 
 `data/previous_generated/`, `results/previous_generated/`, and the archive trees
 are historical evidence. They must not silently replace current inputs or be

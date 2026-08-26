@@ -375,8 +375,7 @@ def load_parent_graph(parent_dir) -> nx.Graph:
 
     graph = nx.Graph()
     for node in payload["nodes"]:
-        graph.add_node(
-            int(node["id"]),
+        attributes = dict(
             lat=float(node["lat"]),
             lon=float(node["lon"]),
             x_web=float(gen.lonlat_to_web_mercator(node["lon"], node["lat"])[0]),
@@ -385,6 +384,14 @@ def load_parent_graph(parent_dir) -> nx.Graph:
             coordinate_key=node["coordinate_key"],
             source_asset_id=node.get("source_asset_id", ""),
         )
+        # build_nodes_dataframe reads these to prefer the reservoir's real GIS
+        # level over the synthetic surface for the source node, exactly as the
+        # GIS-fed path does. Only the source node carries them.
+        if node.get("elevation_source") == "gis_reservoir_TWL_m":
+            attributes["source_twl_m"] = float(node["elevation_m_context_only"])
+        elif node.get("elevation_source") == "gis_reservoir_Elevation_m":
+            attributes["source_elevation_m"] = float(node["elevation_m_context_only"])
+        graph.add_node(int(node["id"]), **attributes)
     for edge in payload["edges"]:
         graph.add_edge(
             int(edge["source"]),

@@ -1,0 +1,53 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_map_reduced_controlled_v1",
+  "files": {
+    "nodes.csv": {
+      "sha256": "0c50d9845a685c1bb7e34fc14b4c68dbdaa1f2ee14b2faa9079108ad40dbfea7",
+      "bytes": 5748
+    },
+    "pipes.csv": {
+      "sha256": "a6155246b3396525a6cd4e344c721ff02803eb5c5d4e58124dcb9cab6e3b3953",
+      "bytes": 98124
+    },
+    "sensor_nodes.csv": {
+      "sha256": "6b1d484d7f1811f0bd9d6aa3c568e44469fed1fa351bb406328f4f2e0ac4ff45",
+      "bytes": 44
+    },
+    "demand_timeseries.csv": {
+      "sha256": "defc594ba3c345b2cc7efaa838e30d134031601bd9a87a1c6fdd501bff700408",
+      "bytes": 138099
+    },
+    "leak_candidates.csv": {
+      "sha256": "95b65992afd67724db420ed069c4018923a09757b4f7fdfe1c60783bd0d8d4c2",
+      "bytes": 404
+    },
+    "leak_events.csv": {
+      "sha256": "cc6b72a51de2149bbdb84e15df86a6d422c3fce4ca49952b0c194b33bf39c313",
+      "bytes": 372
+    },
+    "network.json": {
+      "sha256": "64869020fd28ee08906918eef6842702dbcee6a855da6b5765cc985b87f33e54",
+      "bytes": 199187
+    },
+    "map_reduced_node_parent_crosswalk.csv": {
+      "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5",
+      "bytes": 5484
+    },
+    "map_reduced_edge_parent_paths.csv": {
+      "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a",
+      "bytes": 17611
+    },
+    "metadata.json": {
+      "sha256": "3f877f46a35543eab3f710db81e5042e133341eb72c9b99bb988c15179167e94",
+      "bytes": 7097
+    },
+    "validation_summary.json": {
+      "sha256": "51287a88d1686c837df56beefb1c3033549c65673c88c2ccfb3fc350d025f1b8",
+      "bytes": 5404
+    },
+    "hydraulic_validation.json": {
+      "sha256": "a5ca1ad16b212aa449d076f9bda2e24f5e066ecf3e3490fa3a6e339b3ab44977",
+      "bytes": 754
+    }
+  }
+}

@@ -1154,3 +1154,98 @@ after — byte-identical failure set, plus 17 new parent contract tests).
 - Evidence: `data/network_design/titahi_bay_gloaming_hill/parent/`, dataset card
   `DATASET_CARD.md`, builder `scripts/network_design/build_parent_network.py`,
   contract tests `tests/test_canonical_parent_network.py`.
+
+## 2026-08-26 — Controlled map_reduced arm and shared parent-coordinate roles
+
+**Purpose**
+
+Build the CONTROL experiment for the Option B reduction study: the existing
+map-reduction methodology applied to the frozen canonical parent, plus the
+shared experimental roles expressed in parent coordinates so every later arm
+faces the same spatial support. Deliberately stops before any exact hydraulic
+contraction.
+
+**Locked hydraulic parent semantics**
+
+The canonical parent's solver-facing graph carries exactly one hydraulic
+representative per endpoint pair. That representative-only parallel handling is
+recorded as a **canonical-parent modelling assumption for the core experiment**
+and is shared identically by `map_reduced`, `exact_reduced` and
+`heuristic_reduced`. `PP0197`'s representative was deliberately **not** switched
+to its 250 mm alternate record: changing it would move the shared hydraulic
+parent underneath every arm and would let `exact_reduced` use parallel-aware
+physics while `map_reduced` used representative-only physics. The
+non-representative records remain fully retained in parent provenance, and a
+parallel-aware sensitivity study is left as possible future work.
+
+**Controlled arm**
+
+45 nodes / 61 pipes / 12 sensors / 10 leak candidates on 9 distinct nodes;
+0.721273 L/s total base demand; hydraulic solve converges at residual
+2.69e-13 in 188 iterations. The canonical parent is the only graph input and is
+re-verified against its own `MANIFEST.json` before anything is produced; no GIS
+reconstruction and no live ArcGIS access occur.
+
+Scientific behaviour is unchanged because every step calls the existing
+generator functions directly — `reduce_asset_graph_if_needed`,
+`choose_sensor_nodes`, `build_nodes_dataframe`, `build_pipes_dataframe`,
+`generate_demand_timeseries`, `generate_leak_tables` — in the generator's own
+order at seed 20260606 with the historical package's configuration. The single
+edit to the generator is additive: `attrs_from_path` now also records the
+ordered path (`path_node_indices`, `path_parent_node_ids`,
+`path_parent_pipe_ids`). No aggregated value changes and every existing output
+column is untouched, because all consumers read edge attributes by explicit key.
+
+**Parent identity carried, not inferred**
+
+`parent_node_id` travels as a node attribute through the reducer's node copy and
+through `relabel_nodes`, so the 0..44 relabelling never loses it. All 45 reduced
+nodes resolve to exactly one `PN####` with no duplicates, and all 61 reduced
+pipes carry an ordered parent path whose contiguity, endpoint agreement,
+`PP####` resolution and summed length are validated against the canonical
+parent. Nothing is matched geometrically.
+
+**Shared roles in parent coordinates**
+
+Roles were lifted through the crosswalk only: 45 comparison anchors, 44
+experimental-demand nodes, 12 sensors, 9 leak-candidate nodes (10 candidate
+records; `PN0466` carries two), 1 source/boundary. The protected set is exactly
+the union of those roles — **45 protected, 725 not protected** — and every
+applicable reason is recorded rather than only the first. No node is marked
+exact-reduction eligible; all 770 record
+`exact_reduction_eligibility = not_yet_determined_next_phase`. Topological class
+is carried through from the parent package unchanged and kept separate.
+
+**Demand semantics**
+
+The lifted demands are **experimental control demands**, not a claim about real
+water demand in Titahi Bay / Gloaming Hill. `experimental_demand = 0` on 726
+parent nodes means no load was assigned under this controlled synthetic
+experiment, not that true physical demand is zero. Totals reconcile exactly:
+0.721273 L/s in both arms with 0.0 difference, and 0.0 maximum absolute
+difference across all 336 demand states.
+
+**Relationship to the historical n45/s12 package**
+
+Distinct datasets, and deliberately not forced to match. The historical package
+came from an uncommitted live GIS fetch and remains prior-project continuity
+evidence; it is not the controlled arm's parent. The controlled arm's shared RNG
+stream starts fresh because the raw-GIS ingestion draws now happen during parent
+construction — the documented reason the two selections differ. Descriptively:
+45/45 nodes, 61/61 pipes, 12/12 sensors, 12 vs 10 leak candidates, and by exact
+coordinate 42 of 45 retained nodes, 11 of 12 sensor locations and 4
+leak-candidate locations coincide. Node indices are meaningless across arms
+since each relabels 0..44 independently. All of this is documentation only; no
+geometric matching was used to define any controlled role.
+
+**Outcome**
+
+32 package validation checks pass; two probe builds with a pinned timestamp
+produce byte-identical artefacts across every file, including `metadata.json`
+and `network.json`. The canonical parent package, `data/current/**` and the
+frozen raw GIS are unchanged.
+
+- Evidence: `data/network_design/titahi_bay_gloaming_hill/map_reduced/` and
+  `.../parent_experiment/`, builder
+  `scripts/network_design/build_map_reduced_controlled.py`, contract tests
+  `tests/test_controlled_map_reduced_arm.py`.

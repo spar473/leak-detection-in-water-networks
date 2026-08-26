@@ -967,6 +967,22 @@ def reduce_asset_graph_if_needed(
         return {
             "asset_id": "+".join(asset_ids[:4]) + ("+..." if len(asset_ids) > 4 else ""),
             "aggregated_asset_ids": asset_ids,
+            # Additive provenance only -- no aggregated value above or below is
+            # affected. Recording the ordered path here is what lets a reduced
+            # edge be traced back to the exact contiguous chain of input-graph
+            # nodes/edges it was collapsed from, instead of being re-derived
+            # geometrically afterwards. When the input graph is the canonical
+            # parent, path_parent_node_ids/path_parent_pipe_ids resolve to
+            # PN####/PP#### identities; for any other input graph they are
+            # empty strings and the integer path_node_indices still apply.
+            "path_node_indices": [int(p) for p in path],
+            "path_parent_node_ids": [
+                str(graph.nodes[p].get("parent_node_id", "")) for p in path
+            ],
+            "path_parent_pipe_ids": [
+                str(graph[a][b].get("parent_pipe_id", ""))
+                for a, b in zip(path[:-1], path[1:])
+            ],
             "length": float(sum(lengths)),
             "length_source": "aggregated_real_pipe_lengths",
             "diameter": diameter,

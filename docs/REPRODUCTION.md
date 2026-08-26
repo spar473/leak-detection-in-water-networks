@@ -84,10 +84,12 @@ The canonical network is the 45-node, 12-sensor Titahi Bay / Gloaming Hill
 folder. Its normal scenario input is `scenario_2leaks/`. Dataset cards and
 metadata inside each folder define the generated assumptions.
 
-The canonical **parent** network for the Option B network-reduction study is a
-separate experimental arm:
+The Option B network-reduction study is a separate experimental arm:
 
-- `data/network_design/titahi_bay_gloaming_hill/parent/`.
+- `data/network_design/titahi_bay_gloaming_hill/parent/` — canonical parent;
+- `data/network_design/titahi_bay_gloaming_hill/map_reduced/` — controlled arm;
+- `data/network_design/titahi_bay_gloaming_hill/parent_experiment/` — shared
+  experimental roles in parent coordinates.
 
 It is built from the frozen raw-GIS snapshot
 `data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/`, which is used
@@ -205,6 +207,31 @@ The snapshot is immutable. Do not modify or overwrite it, and do not point the
 builder at `data/current/**/raw_gis/` (which `.gitignore` excludes by design).
 
 Contract tests: `pytest tests/test_canonical_parent_network.py`.
+
+## Rebuild the controlled map_reduced arm
+
+The controlled comparator and the shared parent-coordinate experimental roles
+are rebuilt together:
+
+```bash
+python scripts/network_design/build_map_reduced_controlled.py --determinism-check
+```
+
+Its only graph input is `data/network_design/titahi_bay_gloaming_hill/parent/`,
+whose package is re-verified against its own `MANIFEST.json` before anything is
+produced. No GIS reconstruction and no live ArcGIS access occur. It writes
+`map_reduced/` (controlled network, crosswalks, hydraulic validation) and
+`parent_experiment/` (roles in parent coordinates). `--dry-run` validates
+without writing.
+
+The reduction and experiment stages call the existing
+`generate_realistic_map_network` functions directly, so scientific behaviour is
+unchanged. This arm is **not** an attempt to reproduce
+`data/current/titahi_bay_gloaming_hill_n45_sensors12/`, which is a separate
+historical arm from an uncommitted GIS fetch and must not be treated as this
+dataset's parent.
+
+Contract tests: `pytest tests/test_controlled_map_reduced_arm.py`.
 
 ## Current benchmark commands
 
