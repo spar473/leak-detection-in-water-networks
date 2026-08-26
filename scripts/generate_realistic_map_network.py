@@ -60,12 +60,22 @@ DEFAULT_OUTPUT_DIR = ROOT / "data" / "current" / "titahi_bay_gloaming_hill_n45_s
 # --network-design/--output-dir is unaffected. "redesigned" is a
 # structural placeholder only; it is not yet one of the eventual
 # exact_reduced/heuristic_reduced scientific identities.
+#
+# The placeholder's output directory now lives under data/network_design/,
+# which replaced the former data/redesigned/ scaffold. This is a path change
+# only: no scientific behaviour of this generator changed, and "map_reduced"
+# still resolves to DEFAULT_OUTPUT_DIR exactly as before. It deliberately does
+# NOT point at data/network_design/titahi_bay_gloaming_hill/map_reduced/,
+# because that slot is reserved for the controlled comparator produced by
+# running this algorithm against the canonical parent
+# (data/network_design/titahi_bay_gloaming_hill/parent/), not by a fresh
+# GIS fetch.
 NETWORK_DESIGN_CHOICES = ("map_reduced", "redesigned")
 DEFAULT_NETWORK_DESIGN = "map_reduced"
 NETWORK_DESIGN_OUTPUT_DIRS = {
     "map_reduced": DEFAULT_OUTPUT_DIR,
     # No size suffix: the redesigned network may change node/sensor counts.
-    "redesigned": ROOT / "data" / "redesigned" / "titahi_bay_gloaming_hill",
+    "redesigned": ROOT / "data" / "network_design" / "titahi_bay_gloaming_hill" / "redesigned",
 }
 DEFAULT_PLACE = "Titahi Bay, Porirua, New Zealand"
 # south, west, north, east; compact Titahi Bay / western Porirua extent.

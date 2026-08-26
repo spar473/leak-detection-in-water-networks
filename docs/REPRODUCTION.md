@@ -84,6 +84,19 @@ The canonical network is the 45-node, 12-sensor Titahi Bay / Gloaming Hill
 folder. Its normal scenario input is `scenario_2leaks/`. Dataset cards and
 metadata inside each folder define the generated assumptions.
 
+The canonical **parent** network for the Option B network-reduction study is a
+separate experimental arm:
+
+- `data/network_design/titahi_bay_gloaming_hill/parent/`.
+
+It is built from the frozen raw-GIS snapshot
+`data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/`, which is used
+here as an immutable, checksum-verified *source* rather than as a substitute
+dataset. That snapshot reproduces every raw/pre-reduction statistic in the
+n45/s12 `metadata.json` exactly, but is not a proven byte-exact ancestor of that
+dataset's 45-node/12-sensor selection, so the parent's reductions and the
+n45/s12 baseline must not be presented as the same lineage.
+
 Do not use `data/previous_generated/` or `data/archive/` as a silent replacement
 for a current dataset. Do not overwrite a historical sensitivity matrix when a
 fresh computation differs; write a versioned artifact and retain both hashes.
@@ -169,6 +182,29 @@ python data/real_life_like/generate_scenario_from_real.py \
   --epsilon 1e-5 \
   --seed 20260606
 ```
+
+## Rebuild the canonical parent network
+
+The Option B parent network is a checked-in generated artifact. Rebuild and
+verify it with:
+
+```bash
+python scripts/network_design/build_parent_network.py --determinism-check
+```
+
+It reads only the frozen raw-GIS snapshot
+`data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/` (never a live
+ArcGIS service), sha256-verifies every layer file against that snapshot's
+`PROVENANCE.md`, and rewrites
+`data/network_design/titahi_bay_gloaming_hill/parent/` in place. The build is
+deterministic: `--determinism-check` performs a second independent build and
+asserts byte-identical artefacts and identical `PN####`/`PP####` identities.
+`--dry-run` validates without writing.
+
+The snapshot is immutable. Do not modify or overwrite it, and do not point the
+builder at `data/current/**/raw_gis/` (which `.gitignore` excludes by design).
+
+Contract tests: `pytest tests/test_canonical_parent_network.py`.
 
 ## Current benchmark commands
 

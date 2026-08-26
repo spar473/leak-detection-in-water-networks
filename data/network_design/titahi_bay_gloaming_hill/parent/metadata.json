@@ -1,0 +1,415 @@
+{
+  "parent_dataset_id": "titahi_bay_gloaming_hill_parent_v1",
+  "network_design": "parent",
+  "study_area": "Titahi Bay / Gloaming Hill, Porirua, New Zealand",
+  "generator": "scripts/network_design/build_parent_network.py",
+  "generated_at": "2026-08-26T00:26:32+00:00",
+  "source_snapshot": {
+    "source_snapshot_id": "map_backed_titahi_bay_20260613",
+    "snapshot_dir": "C:\\Users\\spar473\\Downloads\\P4P\\data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis",
+    "arcgis_service_url": "https://gis.wellingtonwater.co.nz/server1/rest/services/Councils/PCC_3_Waters_Underground_Services/MapServer",
+    "files": {
+      "water_fittings_nodes.geojson": {
+        "present": true,
+        "sha256": "8fcf500853257f9221840fb0e784425cd37f6aa4f16e138078de702765a3e35e",
+        "sha256_expected": "8fcf500853257f9221840fb0e784425cd37f6aa4f16e138078de702765a3e35e",
+        "bytes": 955067,
+        "bytes_expected": 955067,
+        "matches_expected": true
+      },
+      "water_hydrants.geojson": {
+        "present": true,
+        "sha256": "c3f959b9c8b6cde48d5a42382934f445ff5179f543094051192eb5c00b5a39a0",
+        "sha256_expected": "c3f959b9c8b6cde48d5a42382934f445ff5179f543094051192eb5c00b5a39a0",
+        "bytes": 289513,
+        "bytes_expected": 289513,
+        "matches_expected": true
+      },
+      "water_pipes.geojson": {
+        "present": true,
+        "sha256": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+        "sha256_expected": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+        "bytes": 4911518,
+        "bytes_expected": 4911518,
+        "matches_expected": true
+      },
+      "water_reservoirs_tanks.geojson": {
+        "present": true,
+        "sha256": "56e089f65c72394fdad5da1a5514b4167a4ee72c09b01dcf2fed938065d25e25",
+        "sha256_expected": "56e089f65c72394fdad5da1a5514b4167a4ee72c09b01dcf2fed938065d25e25",
+        "bytes": 3152,
+        "bytes_expected": 3152,
+        "matches_expected": true
+      },
+      "water_valves.geojson": {
+        "present": true,
+        "sha256": "9556e4014197e6042f3999b91c087f7f9ab1404702b3f8825fbd092aaea76160",
+        "sha256_expected": "9556e4014197e6042f3999b91c087f7f9ab1404702b3f8825fbd092aaea76160",
+        "bytes": 3177311,
+        "bytes_expected": 3177311,
+        "matches_expected": true
+      }
+    },
+    "all_files_match_expected": true,
+    "problems": []
+  },
+  "construction_parameters": {
+    "seed": 20260606,
+    "bbox_south_west_north_east": [
+      -41.1152,
+      174.827,
+      -41.089,
+      174.8555
+    ],
+    "snap_tolerance_m": 1.0,
+    "preferred_source_dma_keywords": [
+      "Titahi_Bay",
+      "Gloaming_Hill"
+    ],
+    "attribute_derivation": "imported unchanged from scripts/generate_realistic_map_network.py so the parent and the existing map_reduced baseline share identical attribute semantics"
+  },
+  "parent_identity_design": {
+    "parent_node_id": "PN%04d over the canonical study-component index: the source/boundary node is index 0, remaining nodes are ordered by (latitude, longitude). Deterministic for this frozen snapshot; independent of any reduced network numbering.",
+    "parent_pipe_id": "PP%04d over parent pipes sorted by (min node_index, max node_index). Deterministic for this frozen snapshot; independent of any reduced network numbering.",
+    "coordinate_key": "lat_lon at 7 decimal places (~1 cm), a numbering-independent cross-check that a parent node still denotes the same location.",
+    "source_asset_ids": "Wellington Water asset IDs are kept in separate columns (representative_source_asset_id, source_asset_id) and are never overloaded as parent identities.",
+    "stability_scope": "These identities are guaranteed stable only within this frozen source snapshot and datasets derived from it. No claim is made that they survive an arbitrary future live ArcGIS fetch."
+  },
+  "cleaning_rules": {
+    "CR-1": {
+      "id": "CR-1",
+      "name": "sub-tolerance snapped self-loop exclusion",
+      "applies_to_exclusion_reason": "snapped_self_loop_within_snap_tolerance",
+      "rule": "A raw water-main line-part whose two endpoints snap to the same graph node under the 1.0 m endpoint-snapping tolerance is excluded from the canonical parent hydraulic representation and recorded in excluded_source_records.csv.",
+      "justification": [
+        "Both ends of such a record are the same node by construction, so in the steady-state nodal model its head difference is identically zero: it can carry no flow and can change no solution.",
+        "It removes no connectivity. Snapping two endpoints onto one node can only add connectivity, never remove it, and every excluded record satisfies u == v, so it joins no pair of distinct nodes.",
+        "It cannot be given distinct endpoints without fabricating a node split below the snapping tolerance, which would introduce near-zero-length pipes with pathological Hazen-Williams resistance (r ~ L / D^4.87)."
+      ],
+      "do_not": "These records are NOT converted into hydraulic self-loop pipes, and they are NOT deleted: every one is retained with its asset ID, geometry, geometric length, GIS diameter/material/install year and the parent node it collapsed onto."
+    },
+    "CR-2": {
+      "id": "CR-2",
+      "name": "parallel source-record preservation",
+      "applies_to_exclusion_reason": null,
+      "rule": "Where two or more source records share the same endpoint pair, ALL of them are retained in parent_pipe_source_records.csv under one parent_pipe_id. One is designated the hydraulic representative using the existing generator rule (strictly shortest declared length; first encountered wins on ties) so the parent stays a simple graph consumable by the unchanged map-reduction algorithm and the current solver.",
+      "justification": [
+        "No parallel record is discarded, so a genuinely distinct physical parallel main is never silently removed.",
+        "The parent pipe carries is_parallel_bundle / parallel_record_count so a later exact parallel reduction can consume the full bundle."
+      ],
+      "do_not": "Parallel hydraulic equivalence is NOT computed here. The representative is a placeholder for solver compatibility only, not a claim of hydraulic equivalence."
+    },
+    "CR-3": {
+      "id": "CR-3",
+      "name": "study-component scope",
+      "applies_to_exclusion_reason": "outside_selected_study_component",
+      "rule": "Source records whose snapped endpoints lie outside the selected study component are excluded from the parent and recorded with reason 'outside_selected_study_component'.",
+      "justification": [
+        "See component_audit.csv and component_audit_summary.json for the evidence and the recorded selection verdict."
+      ],
+      "do_not": "No component is merged into the parent by fabricating a connector asset."
+    },
+    "CR-4": {
+      "id": "CR-4",
+      "name": "unusable source geometry exclusion",
+      "applies_to_exclusion_reason": "degenerate_geometry_fewer_than_two_vertices",
+      "rule": "A source record with fewer than two vertices, or with a non-positive declared length, cannot become a pipe and is excluded with its own reason. This snapshot contains zero such records; the rule exists so that a future snapshot cannot drop one silently.",
+      "justification": [
+        "No geometry means no length, no resistance and no topology."
+      ],
+      "do_not": "The record is still written to excluded_source_records.csv."
+    }
+  },
+  "record_reconciliation": {
+    "raw_water_pipes_features": 3158,
+    "raw_line_part_records": 3158,
+    "records_retained_by_generator_gates": 2732,
+    "records_excluded_snapped_self_loop": 426,
+    "records_excluded_degenerate_geometry": 0,
+    "records_excluded_non_positive_length": 0,
+    "records_excluded_outside_study_component": 1860,
+    "records_mapped_into_parent": 872,
+    "parent_pipes": 869,
+    "parent_extra_parallel_records": 3,
+    "excluded_records_table_rows": 2286,
+    "reconciles": true,
+    "raw_graph_nodes": 4547,
+    "raw_graph_edges": 2710,
+    "raw_graph_components": 1939,
+    "excluded_geometry_length_m": {
+      "snapped_self_loops": 215.711,
+      "outside_study_component": 12003.963
+    },
+    "snapped_self_loops_landing_on_a_parent_node": 188,
+    "snapped_self_loop_length_on_parent_nodes_m": 108.046
+  },
+  "snapped_self_loop_audit": {
+    "cleaning_rule": "CR-1",
+    "record_count": 426,
+    "geometric_length_m": {
+      "total": 215.711,
+      "mean": 0.5064,
+      "min": 0.0071,
+      "p25": 0.2848,
+      "p50": 0.4924,
+      "p75": 0.7504,
+      "p95": 0.951,
+      "max": 1.3702
+    },
+    "length_buckets_m": {
+      "[0,0.1)": 43,
+      "[0.1,0.5)": 172,
+      "[0.5,1)": 208,
+      "[1,2)": 3,
+      "[2,inf)": 0
+    },
+    "endpoint_straight_line_separation_m": {
+      "max": 1.1867,
+      "records_above_snap_tolerance": 1,
+      "note": "Separation can slightly exceed the 1 m tolerance because snapping is chained: each endpoint independently snaps to a node already within 1 m, so both can land on one node up to ~2 m apart."
+    },
+    "hairpin_records_path_longer_than_1m": 3,
+    "are_repeated_geometry_fragments": false,
+    "distinct_geometries": 426,
+    "distinct_base_asset_ids": 426,
+    "gis_diameter_mm_histogram": {
+      "20.0": 183,
+      "25.0": 67,
+      "32.0": 2,
+      "40.0": 3,
+      "50.0": 50,
+      "63.0": 8,
+      "75.0": 1,
+      "100.0": 43,
+      "110.0": 2,
+      "150.0": 28,
+      "180.0": 1,
+      "200.0": 15,
+      "225.0": 6,
+      "250.0": 17
+    },
+    "gis_material_histogram": {
+      "None": 115,
+      "PE100": 89,
+      "PE80": 74,
+      "AC": 49,
+      "CU": 30,
+      "DICL": 16,
+      "uPVC": 14,
+      "UPVC": 11,
+      "DI": 7,
+      "PVC": 5,
+      "STCL": 5,
+      "BUTYL": 3,
+      "CI": 3,
+      "MPVC": 3,
+      "HDPE": 2
+    },
+    "vertex_count_histogram": {
+      "2": 401,
+      "3": 24,
+      "5": 1
+    },
+    "gis_install_year_present": 280,
+    "spatial_distribution": {
+      "distinct_snapped_nodes_touched": 365,
+      "records_landing_on_a_parent_node": 188,
+      "distinct_parent_nodes_touched": 144,
+      "records_landing_on_an_isolated_raw_node": 197,
+      "isolated_raw_nodes_created": 194,
+      "degree_of_host_node_histogram": {
+        "0": 197,
+        "1": 41,
+        "2": 37,
+        "3": 127,
+        "4": 24
+      }
+    },
+    "hydraulic_significance": {
+      "length_on_parent_nodes_m": 108.046,
+      "parent_total_pipe_length_m": 39569.62,
+      "share_of_parent_pipe_length": 0.002731,
+      "longest_single_record_on_a_parent_node_m": 1.3702,
+      "assessment": "Not hydraulically significant. Every excluded record is a sub-metre geometry fragment whose two ends are the same node, so its head difference is identically zero and it can carry no flow. The portion landing on parent nodes totals well under 1% of parent pipe length, and the longest single record is ~1.4 m."
+    },
+    "are_short_connector_artefacts": "Yes. They are short real GIS fittings/connector segments (valve spool pieces, hydrant tees, short crossings) whose length is below the 1 m endpoint-snapping tolerance, not duplicated geometry: all records have distinct geometries and distinct asset IDs.",
+    "traceability": "All records are retained in excluded_source_records.csv with asset ID, full geometry, geometric length, GIS diameter/material/install year, and the related parent node where the snapped node is inside the parent."
+  },
+  "parallel_record_audit": {
+    "cleaning_rule": "CR-2",
+    "endpoint_pairs_with_multiple_source_records": 22,
+    "pairs_inside_the_canonical_parent": 3,
+    "records_per_pair_histogram": {
+      "2": 22
+    },
+    "classification_counts": {
+      "undetermined_distinct_geometry_matching_attributes": 12,
+      "distinct_physical_parallel_records": 10
+    },
+    "byte_or_geometry_duplicates_found": 0,
+    "in_parent_bundles": [
+      {
+        "parent_pipe_id": "PP0184",
+        "from_parent_node_id": "PN0160",
+        "to_parent_node_id": "PN0162",
+        "endpoint_separation_m": 1.98,
+        "source_asset_ids": "PCC_PWP006276|PCC_PWP006278",
+        "gis_diameters_mm": "150.0|100.0",
+        "gis_materials": "STCL|STCL",
+        "gis_install_years": "2001|2001",
+        "classification": "distinct_physical_parallel_records",
+        "evidence": "distinct geometry; distinct diameters ['100.0', '150.0']",
+        "hydraulic_representative_asset_id": "PCC_PWP006276"
+      },
+      {
+        "parent_pipe_id": "PP0383",
+        "from_parent_node_id": "PN0339",
+        "to_parent_node_id": "PN0348",
+        "endpoint_separation_m": 45.456,
+        "source_asset_ids": "PCC_PWP008175|PCC_PWP008257",
+        "gis_diameters_mm": "250.0|50.0",
+        "gis_materials": "PE100|PE80",
+        "gis_install_years": "2015|2015",
+        "classification": "distinct_physical_parallel_records",
+        "evidence": "distinct geometry; distinct diameters ['250.0', '50.0']; distinct materials ['PE100', 'PE80']",
+        "hydraulic_representative_asset_id": "PCC_PWP008175"
+      },
+      {
+        "parent_pipe_id": "PP0197",
+        "from_parent_node_id": "PN0173",
+        "to_parent_node_id": "PN0177",
+        "endpoint_separation_m": 1.965,
+        "source_asset_ids": "PCC_PWP031823|PCC_PWP031826",
+        "gis_diameters_mm": "250.0|180.0",
+        "gis_materials": "PE100|PE100",
+        "gis_install_years": "2018|2018",
+        "classification": "distinct_physical_parallel_records",
+        "evidence": "distinct geometry; distinct diameters ['180.0', '250.0']",
+        "hydraulic_representative_asset_id": "PCC_PWP031826"
+      }
+    ],
+    "assessment": "No pair is a byte or geometry duplicate: every pair has distinct geometry and distinct asset IDs. The three bundles that fall inside the canonical parent all differ in GIS diameter, so they are treated as distinct physical parallel records and BOTH records are retained. The existing generator rule would have kept only the shorter record, which for PP0197 discards a 250 mm record in favour of a 180 mm one -- a materially different Hazen-Williams resistance. That loss no longer occurs at parent level.",
+    "not_done_here": "Parallel hydraulic equivalence (r_eq = (sum r_j^(-1/n))^(-n)) is NOT computed. The parent only preserves the records."
+  },
+  "component_selection": {
+    "total_components": 1939,
+    "study_component_rank": 0,
+    "study_component_nodes": 770,
+    "study_component_edges": 869,
+    "study_component_pipe_length_m": 39569.62,
+    "discarded_components": 1938,
+    "discarded_nodes": 3777,
+    "discarded_edges": 1841,
+    "discarded_pipe_length_m": 8429.41,
+    "singleton_components": 194,
+    "multi_node_discarded_components": 1744,
+    "discarded_edges_by_diameter_class": {
+      "under_50_mm": 1807,
+      "50_to_under_100_mm": 13,
+      "100_mm_and_over": 21
+    },
+    "multi_node_discarded_within_gap_m": {
+      "1.0": 1,
+      "2.0": 49,
+      "5.0": 169,
+      "10.0": 329,
+      "25.0": 806,
+      "50.0": 1341,
+      "100.0": 1686
+    },
+    "components_with_a_distribution_main_100mm_plus": 12,
+    "reservoir_assets": [
+      {
+        "asset_id": "PCC_PWRS261",
+        "dma_zone": "Gloaming_Hill",
+        "alias": "Gloaming Hill",
+        "lon": 174.84980009789086,
+        "lat": -41.10738446209887
+      },
+      {
+        "asset_id": "PCC_PWRS263",
+        "dma_zone": "Pikarere",
+        "alias": "Tuna Terrace",
+        "lon": 174.82801986483312,
+        "lat": -41.11142952363543
+      }
+    ],
+    "selection_verdict": {
+      "verdict": "A",
+      "verdict_text": "The 770-node component remains justified as the parent study network. No fragment is merged.",
+      "evidence": {
+        "discarded_edge_scale": {
+          "study_component_median_diameter_mm": 100.0,
+          "study_component_edges": 869,
+          "study_component_pipe_length_m": 39569.62,
+          "study_component_mean_pipe_length_m": 45.535,
+          "discarded_edges": 1841,
+          "discarded_pipe_length_m": 8429.41,
+          "discarded_mean_pipe_length_m": 4.579,
+          "discarded_edges_by_diameter_class": {
+            "under_50_mm": 1807,
+            "50_to_under_100_mm": 13,
+            "100_mm_and_over": 21
+          }
+        },
+        "near_miss_check": {
+          "multi_node_components_within_5m": 169,
+          "of_those_with_any_pipe_50mm_or_more": 4,
+          "of_those_with_any_pipe_100mm_or_more": 1,
+          "interpretation": "The near-miss population is overwhelmingly 20-25 mm property laterals whose main-side endpoint was digitised one to five metres off the main; that is a service connection, not a missing distribution main."
+        },
+        "components_reviewed_individually": 12,
+        "source_boundary_assets_found_outside_the_study_component": [
+          {
+            "component_rank": 1,
+            "nodes": 7,
+            "edges": 7,
+            "max_diameter_mm": 250.0,
+            "total_pipe_length_m": 21.71,
+            "reservoir_asset_id": "PCC_PWRS261",
+            "reservoir_dma": "Gloaming_Hill",
+            "reservoir_distance_m": 8.95,
+            "min_gap_to_study_component_m": 18.554
+          },
+          {
+            "component_rank": 11,
+            "nodes": 3,
+            "edges": 3,
+            "max_diameter_mm": 150.0,
+            "total_pipe_length_m": 6.12,
+            "reservoir_asset_id": "PCC_PWRS263",
+            "reservoir_dma": "Pikarere",
+            "reservoir_distance_m": 8.952,
+            "min_gap_to_study_component_m": 1.517
+          }
+        ]
+      },
+      "reasoning": [
+        "The Gloaming Hill reservoir's own outlet manifold is a separate 7-node / 7-edge component of 150-250 mm CI/DI pipe, 18.55 m from the study component across a stretch that the public GIS simply does not digitise. It sits UPSTREAM of the fixed-head source boundary, so under this project's single-source fixed-head model it is hydraulically inert; merging it would require fabricating a connector asset that does not exist in the source data. Recorded, not merged.",
+        "The second reservoir cluster (PCC_PWRS263, Tuna Terrace) belongs to the Pikarere DMA, not Titahi Bay / Gloaming Hill. Merging it would introduce a second source and change the stated single-source research scope.",
+        "Apart from those two reservoir clusters, every remaining component containing a >= 100 mm main is a one- or two-pipe fragment of at most ~210 m, all at least 11 m from the study component (most far further, up to 115 m). None is within snapping distance of a study-component main, and none carries a source, boundary or control asset. Only 21 of the 1841 discarded edges are 100 mm or larger.",
+        "The remaining discarded population is service-connection scale: 1807 of 1841 discarded edges are under 50 mm, with a mean length of ~4.6 m, against a study component whose median diameter is 100 mm and whose mean pipe length is ~45.5 m. Of the 169 multi-node components lying within 5 m of the study component, only 4 contain any pipe of 50 mm or more.",
+        "The 194 singleton components exist only because a sub-tolerance self-loop record created an isolated node (cleaning rule CR-1); they contain no surviving pipe at all."
+      ],
+      "not_claimed": "This is a defensibility verdict for the stated single-source Titahi Bay / Gloaming Hill research scope, not a claim that the public GIS is complete or that the study component is the true physical DMA extent."
+    }
+  },
+  "not_yet_designed": {
+    "parent_demands": "No demand vector exists for the parent. Zero demand has deliberately NOT been assigned; demand design is a later phase.",
+    "parent_sensors": "No parent sensor set has been defined.",
+    "parent_leak_candidates": "No parent leak-candidate set has been defined.",
+    "hydraulic_reduction": "No reduction of any kind has been applied. map_reduced, exact_reduced and heuristic_reduced are all absent."
+  },
+  "protected_roles": {
+    "source_boundary": {
+      "parent_node_id": "PN0000",
+      "node_index": 0,
+      "source_asset_id": "PCC_PWRS261",
+      "degree": 1,
+      "protected": true,
+      "note": "The source/boundary node has degree 1 in the parent. It is protected as a fixed-head boundary and must never be classified removable by a degree-based rule."
+    },
+    "other_roles": "No other role is objectively known at parent level yet. No node is declared exact-reduction eligible on degree == 2 alone."
+  },
+  "disclaimer": "Research network from public PCC/Wellington Water GIS where available. Public GIS shows expected asset locations only and is not suitable for construction or operational use without field verification."
+}

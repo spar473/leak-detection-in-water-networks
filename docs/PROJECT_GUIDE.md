@@ -120,19 +120,32 @@ attributable without relying on node/sensor counts alone:
 - `map_reduced`: the network above, under `data/current/`. The current
   map/topology-driven reduction methodology, unchanged and reproducible;
   every retained evidence table in this guide was produced against it.
-- `redesigned`: a second network under development, scaffolded at
-  `data/redesigned/` (see `data/README.md`). No redesigned topology exists
-  yet; this is a structural placeholder so the redesign can be developed and
-  later compared against `map_reduced` without either overwriting the
-  other's data, results, or manifests.
+- `parent`: the canonical parent network at
+  `data/network_design/titahi_bay_gloaming_hill/parent/`. Built by
+  `scripts/network_design/build_parent_network.py` from the frozen raw-GIS
+  snapshot `data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/`.
+  770 nodes, 869 pipes, connected, 100 independent loops, 39,569.62 m of
+  water main; stable `PN####`/`PP####` identities; full source-record
+  provenance and a closed cleaning/exclusion audit. It carries **no** demands,
+  sensors or leak candidates and **no** hydraulic reduction. See its
+  `DATASET_CARD.md`.
 
-The intended eventual scientific architecture is a single canonical `parent`
-network (source-GIS-derived, pre-reduction) with multiple named reductions
-built from it: `map_reduced` (current), `exact_reduced` (topology-preserving
-reduction), and `heuristic_reduced` (only later, if required). Only
-`map_reduced` exists today; `parent`, `exact_reduced`, and `heuristic_reduced`
-generation are not yet implemented, and `redesigned` is a structural
-placeholder, not a claim that `exact_reduced` exists.
+The eventual scientific architecture is that single canonical `parent` with
+multiple named reductions built from it: `map_reduced` (current),
+`exact_reduced` (topology-preserving reduction), and `heuristic_reduced` (only
+later, if required). Only `parent` and the existing `map_reduced` baseline
+exist today; `data/network_design/titahi_bay_gloaming_hill/map_reduced/`,
+`exact_reduced/` and `heuristic_reduced/` are labelled placeholders.
+
+The `data/current/` n45/s12 baseline and the parent tree are **separate
+experimental arms**. The frozen snapshot reproduces every raw/pre-reduction
+statistic recorded in the n45/s12 `metadata.json` exactly, but is not a proven
+byte-exact ancestor of that dataset's 45-node/12-sensor selection. Only the
+parent tree's own reductions may be used for strictly controlled
+reduction-method comparisons; the n45/s12 baseline remains the historical
+project baseline. `data/network_design/` replaces the former `data/redesigned/`
+scaffold, which held a README only and never produced a generated artifact.
+`scripts/generate_realistic_map_network.py` is scientifically unchanged.
 
 `data/previous_generated/`, `results/previous_generated/`, and the archive trees
 are historical evidence. They must not silently replace current inputs or be

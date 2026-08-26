@@ -1044,3 +1044,113 @@ to discard, not which to crown.
   coupling is now the only replicated interaction in the evidence base.
 - Evidence: `results/current/solver_placement_generalisation_pilot_v1/`, report
   `solver_placement_pilot_v1_report.md`.
+
+## 2026-08-26 — Canonical parent network for the Option B reduction study
+
+**Purpose**
+
+Build the common, provenance-preserving parent representation that
+`map_reduced`, `exact_reduced` and `heuristic_reduced` must all descend from,
+so reduction methods can later be compared without confounding them with
+different source assumptions. Deliberately **no** hydraulic reduction: no
+degree-2 contraction, parallel equivalence, dead-end pruning, demand
+aggregation, sensor mapping or leak-candidate mapping.
+
+**Source and experimental arms**
+
+- Built only from the frozen snapshot `map_backed_titahi_bay_20260613`
+  (`data/previous_generated/.../raw_gis/`), sha256-verified against its own
+  `PROVENANCE.md` on every build. No live GIS fetch.
+- The snapshot reproduces every raw/pre-reduction statistic in the checked-in
+  n45/s12 `metadata.json` exactly, but is **not** a proven byte-exact ancestor
+  of that dataset's 45-node/12-sensor selection. The two are therefore kept as
+  separate arms: `data/current/...n45_sensors12/` remains the historical
+  project baseline, and only the parent tree's own reductions are eligible for
+  strictly controlled reduction-method comparisons.
+
+**Pre-parent topology audit**
+
+- *Parallel records.* 22 endpoint pairs carry more than one source record (2
+  each). **None is a byte or geometry duplicate** — all 22 have distinct
+  geometry, distinct asset IDs and distinct attribute payloads. Ten differ in
+  GIS diameter, material or install year (distinct physical parallel records);
+  twelve differ only in geometry and asset ID (undetermined). Three fall inside
+  the study component, and all three differ in diameter: 150/100 mm STCL,
+  250/50 mm PE100+PE80, and 250/180 mm PE100. The existing generator keeps only
+  the shorter record, which for `PP0197` would discard the 250 mm record in
+  favour of a 180 mm one — a materially different Hazen-Williams resistance,
+  since `r ∝ D^-4.87`. The parent now retains **all** records under one
+  `parent_pipe_id`; nothing is dropped.
+- *Snapped self-loops.* All 426 records whose endpoints collapse to one node
+  are sub-tolerance geometry fragments: median geometric length 0.49 m, max
+  1.37 m, 423 of 426 under 1 m, total 215.71 m. All 426 have **distinct**
+  geometries and **distinct** asset IDs, so they are short real connector
+  segments (valve spool pieces, hydrant tees, short crossings), not repeated
+  geometry. 188 land on parent nodes (144 distinct nodes) totalling 108.05 m —
+  0.273% of the parent's 39,569.62 m. 194 create isolated raw nodes and are the
+  sole cause of all 194 singleton components. Cleaning rule **CR-1** excludes
+  them: their head difference is identically zero so they can carry no flow;
+  they remove no connectivity (merging endpoints can only add it); and giving
+  them distinct endpoints would fabricate a sub-tolerance node split producing
+  pathological near-zero-length resistances. Every one is retained in
+  `excluded_source_records.csv` with geometry and attributes.
+
+**Component-selection verdict: A**
+
+The 770-node component remains justified as the parent study network; no
+fragment is merged. 1841 of the raw graph's edges lie outside it, but 1807 are
+under 50 mm with a mean length of 4.6 m — property service laterals — against a
+study component whose median diameter is 100 mm and mean pipe length 45.5 m.
+Only 21 discarded edges are ≥100 mm, in 12 components. Of the 169 multi-node
+components within 5 m of the study component, only 4 contain any pipe ≥50 mm.
+
+Two source/boundary assets were found outside the study component and both are
+recorded rather than merged:
+
+- The **Gloaming Hill reservoir's own outlet manifold** (`PCC_PWRS261`) is a
+  separate 7-node / 7-edge cluster of 150–250 mm CI/DI pipe, 18.55 m from the
+  study component across a stretch the public GIS does not digitise. The
+  canonical source node sits at a *Dead End* fitting 9.76 m from the tank. The
+  manifold is **upstream of the fixed-head source boundary**, so under this
+  project's single-source fixed-head model it is hydraulically inert; merging it
+  would require fabricating a connector asset that does not exist in the source.
+- The **Tuna Terrace reservoir** (`PCC_PWRS263`) cluster is only 1.52 m from the
+  study component but belongs to the **Pikarere** DMA. Merging it would
+  introduce a second source and change the stated single-source research scope.
+
+This is a defensibility verdict for the stated research scope, not a claim that
+the public GIS is complete or that the study component is the true DMA extent.
+
+**Parent identities and provenance**
+
+- `parent_node_id` `PN0000`–`PN0769` (source at index 0, remainder ordered by
+  latitude then longitude) and `parent_pipe_id` `PP0001`–`PP0869` (ordered by
+  node-index pair). Both deterministic for this frozen snapshot and independent
+  of any reduced-network numbering. A `coordinate_key` (lat_lon at 7 dp) gives a
+  numbering-independent cross-check. Wellington Water asset IDs are kept in
+  separate columns and never overloaded as parent identities. Stability is
+  claimed only within this frozen source, not across future live fetches.
+- Record accounting closes exactly: 3158 raw line-part records = 872 mapped into
+  the parent + 426 excluded (CR-1) + 1860 excluded (CR-3, outside the study
+  component).
+
+**Outcome**
+
+770 nodes, 869 pipes, connected, 100 independent loops, 39,569.62 m of water
+main. Attribute coverage: length and diameter 100% real, material 96.1% real,
+install year 42.9% real, Hazen-Williams C 100% imputed from material profile.
+Only the source/boundary node is protected; `PN0000` has **degree 1** and is
+protected regardless, and every node's `hydraulic_reduction_eligibility` is
+`undetermined_parent_roles_not_yet_defined` because parent demand/sensor/leak
+roles do not exist yet. No demands, sensors or leak candidates were invented,
+and zero demand was deliberately not assigned as a placeholder.
+
+24 package validation checks pass; two independent builds from the frozen source
+produce byte-identical artefacts and identical identities. The full regression
+suite is unchanged against its pre-change baseline in this environment (25
+failed / 380 passed / 11 skipped before; 25 failed / 397 passed / 11 skipped
+after — byte-identical failure set, plus 17 new parent contract tests).
+
+- Evidence: `data/network_design/titahi_bay_gloaming_hill/parent/`, dataset card
+  `DATASET_CARD.md`, builder `scripts/network_design/build_parent_network.py`,
+  contract tests `tests/test_canonical_parent_network.py`.
