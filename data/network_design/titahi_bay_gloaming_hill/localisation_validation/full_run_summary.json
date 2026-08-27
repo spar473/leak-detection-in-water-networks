@@ -1,0 +1,56 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_localisation_validation_v1",
+  "generated_at": "2026-08-27T19:05:48+00:00",
+  "states": 336,
+  "unique_locations": 9,
+  "raw_candidate_records": 10,
+  "magnitudes": 3,
+  "observation_cases": 31,
+  "primary_unique_observations": 281232,
+  "raw_estimator_rows": 4218480,
+  "truth_runtime": {
+    "states": 336,
+    "scenarios_per_state": 27,
+    "nonlinear_leak_scenarios": 9072,
+    "gate_states_reused": 5,
+    "checkpoint_states_restored": 11,
+    "truth_worker_count": 1,
+    "incremental_stage_wall_s": 9724.950006500003,
+    "measured_truth_generation_s": 10552.11119519989,
+    "gate_result_sha256": "a4f2a92ab1fb72b202295c399815a010aa97424d840a5a6cffb0c6b543a0d95e",
+    "gate_truth_sha256": "aadcd2dca809c86e9e4f67033e81c811dde9fafcb27b6beb72f7ac37c9273ec1"
+  },
+  "inverse_stage_wall_s": 785.664470900083,
+  "array_shapes": {
+    "raw_estimator_scores.npy": [
+      3,
+      5,
+      336,
+      31,
+      27,
+      10
+    ],
+    "raw_record_order.npy": [
+      3,
+      5,
+      336,
+      31,
+      27,
+      10
+    ],
+    "unique_location_order.npy": [
+      3,
+      5,
+      336,
+      31,
+      27,
+      9
+    ],
+    "noise_realizations.npy": [
+      336,
+      30,
+      27,
+      12
+    ]
+  }
+}

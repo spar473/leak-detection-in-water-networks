@@ -1,0 +1,382 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_localisation_validation_v1",
+  "generated_at": "2026-08-27T19:09:58+00:00",
+  "scientific_question": "Do controlled network-representation differences materially change actual leak localisation?",
+  "gates": {
+    "gate_A_passed": true,
+    "gate_B_passed": true,
+    "gate_C_passed": true,
+    "all_passed": true
+  },
+  "parent_exact_full_equivalence": {
+    "all_passed": true,
+    "rows": [
+      {
+        "estimator": "nnls_bvls",
+        "same_raw_record_ranking": false,
+        "same_unique_location_ranking": true,
+        "max_abs_score_difference_float32_storage": 0.0005089817568659782,
+        "max_relative_score_difference_float32_storage": 0.0005089817568659782,
+        "max_abs_singleton_record_score_difference_float32_storage": 2.2737367544323206e-13,
+        "max_abs_location_score_difference_float32_storage": 2.2737367544323206e-13,
+        "duplicate_allocation_nonidentifiability_observed": true,
+        "equivalence_aware_continuous_scores_passed": true,
+        "stored_score_tolerance": "atol=2e-10 plus row_scale * max(rtol=2e-8, four float32 eps); gate-time float64 tolerances unchanged",
+        "passed": true
+      },
+      {
+        "estimator": "nearest_signature",
+        "same_raw_record_ranking": true,
+        "same_unique_location_ranking": true,
+        "max_abs_score_difference_float32_storage": 3.0517578125e-05,
+        "max_relative_score_difference_float32_storage": 4.051394615263284e-11,
+        "max_abs_singleton_record_score_difference_float32_storage": 3.0517578125e-05,
+        "max_abs_location_score_difference_float32_storage": 3.0517578125e-05,
+        "duplicate_allocation_nonidentifiability_observed": false,
+        "equivalence_aware_continuous_scores_passed": true,
+        "stored_score_tolerance": "atol=2e-10 plus row_scale * max(rtol=2e-8, four float32 eps); gate-time float64 tolerances unchanged",
+        "passed": true
+      },
+      {
+        "estimator": "ridge",
+        "same_raw_record_ranking": true,
+        "same_unique_location_ranking": true,
+        "max_abs_score_difference_float32_storage": 2.9103830456733704e-11,
+        "max_relative_score_difference_float32_storage": 2.9103830456733704e-11,
+        "max_abs_singleton_record_score_difference_float32_storage": 2.9103830456733704e-11,
+        "max_abs_location_score_difference_float32_storage": 2.9103830456733704e-11,
+        "duplicate_allocation_nonidentifiability_observed": false,
+        "equivalence_aware_continuous_scores_passed": true,
+        "stored_score_tolerance": "atol=2e-10 plus row_scale * max(rtol=2e-8, four float32 eps); gate-time float64 tolerances unchanged",
+        "passed": true
+      },
+      {
+        "estimator": "lasso",
+        "same_raw_record_ranking": false,
+        "same_unique_location_ranking": true,
+        "max_abs_score_difference_float32_storage": 0.000573793426156044,
+        "max_relative_score_difference_float32_storage": 0.000573793426156044,
+        "max_abs_singleton_record_score_difference_float32_storage": 7.105427357601002e-15,
+        "max_abs_location_score_difference_float32_storage": 7.105427357601002e-15,
+        "duplicate_allocation_nonidentifiability_observed": true,
+        "equivalence_aware_continuous_scores_passed": true,
+        "stored_score_tolerance": "atol=2e-10 plus row_scale * max(rtol=2e-8, four float32 eps); gate-time float64 tolerances unchanged",
+        "passed": true
+      },
+      {
+        "estimator": "oracle_ml",
+        "same_raw_record_ranking": true,
+        "same_unique_location_ranking": true,
+        "max_abs_score_difference_float32_storage": 7.275957614183426e-12,
+        "max_relative_score_difference_float32_storage": 7.275957614183426e-12,
+        "max_abs_singleton_record_score_difference_float32_storage": 7.275957614183426e-12,
+        "max_abs_location_score_difference_float32_storage": 7.275957614183426e-12,
+        "duplicate_allocation_nonidentifiability_observed": false,
+        "equivalence_aware_continuous_scores_passed": true,
+        "stored_score_tolerance": "atol=2e-10 plus row_scale * max(rtol=2e-8, four float32 eps); gate-time float64 tolerances unchanged",
+        "passed": true
+      }
+    ]
+  },
+  "structural_diagnostics": {
+    "parent_map_top1_gap_noisy": {
+      "lasso": -0.2057943856554968,
+      "nearest_signature": -0.1621803350970018,
+      "nnls_bvls": -0.20246178718400948,
+      "oracle_ml": -0.5333517048794827,
+      "ridge": 0.05904247501469734
+    },
+    "parent_exact_top1_gap_noisy": {
+      "lasso": 0.0,
+      "nearest_signature": 0.0,
+      "nnls_bvls": 0.0,
+      "oracle_ml": 0.0,
+      "ridge": 0.0
+    },
+    "H2_nearest_signature_robustness": {
+      "supported": false,
+      "nearest_signature_map_minus_parent": -0.1621803350970018,
+      "amplitude_sensitive_map_minus_parent": {
+        "ridge": 0.05904247501469734,
+        "lasso": -0.2057943856554968,
+        "nnls_bvls": -0.20246178718400948,
+        "oracle_ml": -0.5333517048794827
+      }
+    },
+    "H3_amplitude_sensitive_degradation": {
+      "supported": false,
+      "gaps": {
+        "ridge": 0.05904247501469734,
+        "lasso": -0.2057943856554968,
+        "nnls_bvls": -0.20246178718400948,
+        "oracle_ml": -0.5333517048794827
+      }
+    },
+    "H4_C1_near_unobservability": {
+      "map_c1_top1": 0.11835978835978832,
+      "map_other_locations_top1": 0.34118386243386234,
+      "supported": true
+    },
+    "H5_C2_C8_confusion": {
+      "map_cross_confusion_rate": 0.007394179894179895,
+      "parent_cross_confusion_rate": 0.00011243386243386242,
+      "supported": true
+    },
+    "H6_state_robustness": {
+      "states_with_map_below_parent": 1427,
+      "state_estimator_rows": 1680,
+      "supported": true,
+      "worst_states_by_estimator": [
+        {
+          "estimator": "lasso",
+          "state_id": 18,
+          "map_minus_parent": -0.41851851851851857
+        },
+        {
+          "estimator": "nearest_signature",
+          "state_id": 114,
+          "map_minus_parent": -0.28395061728395066
+        },
+        {
+          "estimator": "nnls_bvls",
+          "state_id": 185,
+          "map_minus_parent": -0.42592592592592593
+        },
+        {
+          "estimator": "oracle_ml",
+          "state_id": 66,
+          "map_minus_parent": -0.7567901234567902
+        },
+        {
+          "estimator": "ridge",
+          "state_id": 114,
+          "map_minus_parent": -0.1913580246913581
+        }
+      ],
+      "preidentified_states": [
+        {
+          "estimator": "lasso",
+          "state_id": 9,
+          "exact_reduced": 0.6172839506172839,
+          "map_reduced": 0.3444444444444444,
+          "parent": 0.6172839506172839,
+          "map_minus_parent": -0.27283950617283953
+        },
+        {
+          "estimator": "lasso",
+          "state_id": 114,
+          "exact_reduced": 0.7864197530864198,
+          "map_reduced": 0.3851851851851852,
+          "parent": 0.7864197530864198,
+          "map_minus_parent": -0.4012345679012346
+        },
+        {
+          "estimator": "lasso",
+          "state_id": 195,
+          "exact_reduced": 0.2888888888888888,
+          "map_reduced": 0.2345679012345679,
+          "parent": 0.2888888888888888,
+          "map_minus_parent": -0.05432098765432092
+        },
+        {
+          "estimator": "nearest_signature",
+          "state_id": 9,
+          "exact_reduced": 0.682716049382716,
+          "map_reduced": 0.482716049382716,
+          "parent": 0.682716049382716,
+          "map_minus_parent": -0.2
+        },
+        {
+          "estimator": "nearest_signature",
+          "state_id": 114,
+          "exact_reduced": 0.8580246913580247,
+          "map_reduced": 0.5740740740740741,
+          "parent": 0.8580246913580247,
+          "map_minus_parent": -0.28395061728395066
+        },
+        {
+          "estimator": "nearest_signature",
+          "state_id": 195,
+          "exact_reduced": 0.3444444444444444,
+          "map_reduced": 0.2654320987654321,
+          "parent": 0.3444444444444444,
+          "map_minus_parent": -0.07901234567901227
+        },
+        {
+          "estimator": "nnls_bvls",
+          "state_id": 9,
+          "exact_reduced": 0.6185185185185185,
+          "map_reduced": 0.3506172839506173,
+          "parent": 0.6185185185185185,
+          "map_minus_parent": -0.26790123456790116
+        },
+        {
+          "estimator": "nnls_bvls",
+          "state_id": 114,
+          "exact_reduced": 0.7876543209876543,
+          "map_reduced": 0.3864197530864197,
+          "parent": 0.7876543209876543,
+          "map_minus_parent": -0.40123456790123463
+        },
+        {
+          "estimator": "nnls_bvls",
+          "state_id": 195,
+          "exact_reduced": 0.2814814814814815,
+          "map_reduced": 0.2320987654320987,
+          "parent": 0.2814814814814815,
+          "map_minus_parent": -0.0493827160493828
+        },
+        {
+          "estimator": "oracle_ml",
+          "state_id": 9,
+          "exact_reduced": 0.7197530864197531,
+          "map_reduced": 0.1259259259259259,
+          "parent": 0.7197530864197531,
+          "map_minus_parent": -0.5938271604938272
+        },
+        {
+          "estimator": "oracle_ml",
+          "state_id": 114,
+          "exact_reduced": 0.8777777777777778,
+          "map_reduced": 0.1296296296296296,
+          "parent": 0.8777777777777778,
+          "map_minus_parent": -0.7481481481481482
+        },
+        {
+          "estimator": "oracle_ml",
+          "state_id": 195,
+          "exact_reduced": 0.4222222222222222,
+          "map_reduced": 0.128395061728395,
+          "parent": 0.4222222222222222,
+          "map_minus_parent": -0.29382716049382723
+        },
+        {
+          "estimator": "ridge",
+          "state_id": 9,
+          "exact_reduced": 0.3469135802469136,
+          "map_reduced": 0.3938271604938271,
+          "parent": 0.3469135802469136,
+          "map_minus_parent": 0.0469135802469135
+        },
+        {
+          "estimator": "ridge",
+          "state_id": 114,
+          "exact_reduced": 0.6148148148148148,
+          "map_reduced": 0.4234567901234567,
+          "parent": 0.6148148148148148,
+          "map_minus_parent": -0.1913580246913581
+        },
+        {
+          "estimator": "ridge",
+          "state_id": 195,
+          "exact_reduced": 0.1086419753086419,
+          "map_reduced": 0.245679012345679,
+          "parent": 0.1086419753086419,
+          "map_minus_parent": 0.13703703703703707
+        }
+      ]
+    }
+  },
+  "scope": {
+    "controlled_states": 336,
+    "reference_state": "base (gates/reporting only, excluded from full-state aggregates)",
+    "unique_candidate_locations": 9,
+    "raw_candidate_records": 10,
+    "sensors": 12,
+    "single_leak_only": true,
+    "magnitude_fractions_of_state_total_consumption": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "noise_conditions": [
+      {
+        "id": "no_noise",
+        "sd_m": 0.0,
+        "replicates": 1
+      },
+      {
+        "id": "sensor_noise_0p1mm",
+        "sd_m": 0.0001,
+        "replicates": 30
+      }
+    ],
+    "study_seed": 20260814,
+    "tiebreak_seed": 20260815
+  },
+  "full_run": {
+    "dataset_id": "titahi_bay_gloaming_hill_localisation_validation_v1",
+    "generated_at": "2026-08-27T19:05:48+00:00",
+    "states": 336,
+    "unique_locations": 9,
+    "raw_candidate_records": 10,
+    "magnitudes": 3,
+    "observation_cases": 31,
+    "primary_unique_observations": 281232,
+    "raw_estimator_rows": 4218480,
+    "truth_runtime": {
+      "states": 336,
+      "scenarios_per_state": 27,
+      "nonlinear_leak_scenarios": 9072,
+      "gate_states_reused": 5,
+      "checkpoint_states_restored": 11,
+      "truth_worker_count": 1,
+      "incremental_stage_wall_s": 9724.950006500003,
+      "measured_truth_generation_s": 10552.11119519989,
+      "gate_result_sha256": "a4f2a92ab1fb72b202295c399815a010aa97424d840a5a6cffb0c6b543a0d95e",
+      "gate_truth_sha256": "aadcd2dca809c86e9e4f67033e81c811dde9fafcb27b6beb72f7ac37c9273ec1"
+    },
+    "inverse_stage_wall_s": 785.664470900083,
+    "array_shapes": {
+      "raw_estimator_scores.npy": [
+        3,
+        5,
+        336,
+        31,
+        27,
+        10
+      ],
+      "raw_record_order.npy": [
+        3,
+        5,
+        336,
+        31,
+        27,
+        10
+      ],
+      "unique_location_order.npy": [
+        3,
+        5,
+        336,
+        31,
+        27,
+        9
+      ],
+      "noise_realizations.npy": [
+        336,
+        30,
+        27,
+        12
+      ]
+    }
+  },
+  "figures": [
+    "figures/A_estimator_performance_by_network.png",
+    "figures/A_estimator_performance_by_network.pdf",
+    "figures/B_ranked_set_performance.png",
+    "figures/B_ranked_set_performance.pdf",
+    "figures/C_physical_localisation_distance.png",
+    "figures/C_physical_localisation_distance.pdf",
+    "figures/D_c1_diagnostic.png",
+    "figures/D_c1_diagnostic.pdf",
+    "figures/E_c2_c8_confusion.png",
+    "figures/E_c2_c8_confusion.pdf",
+    "figures/F_runtime_versus_fidelity.png",
+    "figures/F_runtime_versus_fidelity.pdf"
+  ],
+  "within_arm_self_consistency": {
+    "run": false,
+    "reason": "Secondary diagnostic deferred to avoid adding 18,144 non-primary nonlinear leak solves before the mandatory parent-truth comparison and its gates were validated."
+  },
+  "phase_9_boundary": "inputs only; no heuristic-reduction go/no-go decision made"
+}

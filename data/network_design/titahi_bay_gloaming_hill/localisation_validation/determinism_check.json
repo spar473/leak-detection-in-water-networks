@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-08-27T19:13:20+00:00",
+  "manifest_all_match": true,
+  "cached_noise_recomputed_in_full": true,
+  "noise_bitwise_identical": true,
+  "parent_truth_recomputed_states": [
+    "base",
+    "195",
+    "34",
+    "46",
+    "126",
+    "114"
+  ],
+  "parent_truth_bitwise_identical": {
+    "base": true,
+    "195": true,
+    "34": true,
+    "46": true,
+    "126": true,
+    "114": true
+  },
+  "parent_truth_scope": "reference plus min/p25/median/p75/max controlled states",
+  "full_parent_truth_recomputed": false,
+  "estimator_determinism": "covered by Gates A-C and full stored Parent/Exact ranking equivalence",
+  "passed": true
+}

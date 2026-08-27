@@ -1,0 +1,110 @@
+{
+  "raw_estimator_scores.npy": {
+    "shape": [
+      3,
+      5,
+      336,
+      31,
+      27,
+      10
+    ],
+    "axes": [
+      "arm",
+      "estimator",
+      "state",
+      "observation_case",
+      "scenario",
+      "candidate_record"
+    ],
+    "dtype": "float32",
+    "arm_order": [
+      "parent",
+      "exact_reduced",
+      "map_reduced"
+    ],
+    "estimator_order": [
+      "nnls_bvls",
+      "nearest_signature",
+      "ridge",
+      "lasso",
+      "oracle_ml"
+    ],
+    "candidate_record_order": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10"
+    ]
+  },
+  "raw_record_order.npy": {
+    "shape": [
+      3,
+      5,
+      336,
+      31,
+      27,
+      10
+    ],
+    "axes": [
+      "arm",
+      "estimator",
+      "state",
+      "observation_case",
+      "scenario",
+      "rank"
+    ],
+    "dtype": "uint8"
+  },
+  "unique_location_order.npy": {
+    "shape": [
+      3,
+      5,
+      336,
+      31,
+      27,
+      9
+    ],
+    "axes": [
+      "arm",
+      "estimator",
+      "state",
+      "observation_case",
+      "scenario",
+      "rank"
+    ],
+    "dtype": "uint8",
+    "location_order": [
+      "PN0399",
+      "PN0048",
+      "PN0609",
+      "PN0192",
+      "PN0520",
+      "PN0466",
+      "PN0344",
+      "PN0019",
+      "PN0061"
+    ]
+  },
+  "noise_realizations.npy": {
+    "shape": [
+      336,
+      30,
+      27,
+      12
+    ],
+    "axes": [
+      "state",
+      "noise_replicate",
+      "scenario",
+      "sensor"
+    ],
+    "dtype": "float32",
+    "note": "identical noise tensor consumed by every inverse arm"
+  }
+}
