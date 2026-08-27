@@ -1,7 +1,7 @@
 # P4P Water Leak Localisation: Complete Documentation
 
 > **Current scope and freshness (audited 2026-07-22; navigation updated
-> 2026-08-18):** This is the
+> 2026-08-28):** This is the
 > intentionally comprehensive repository reference. The audit covered the
 > tracked project source, tests, configuration, canonical documentation, data
 > layout, result layout, frozen validation packages, and closed research
@@ -65,7 +65,9 @@ Canonical evidence locations are:
 - `results/workstreams/epanet_large_network_closure_v2/`;
 - `results/workstreams/epanet_datum_and_fragility_validation_v1/`;
 - `results/current/titahi_bay_gloaming_hill_n45_sensors12/` for the canonical
-  nonlinear and ML benchmark track.
+  nonlinear and ML benchmark track;
+- `data/network_design/titahi_bay_gloaming_hill/` for the controlled Option B
+  Parent, Map, Exact, hydraulic, sensitivity, and Phase 8 localisation evidence.
 
 ### Sensor-placement follow-on status
 
@@ -193,6 +195,38 @@ perturbation stress materially degraded Top-1 from `1e-8 m` in every network
 size. These workstreams close the matched-equation algebraic and numerical
 sensitivity questions only; they do not revise frozen Phase 3, provide
 independent nonlinear truth, or support operational claims.
+
+### Option B controlled network-reduction evidence
+
+The Option B workstream uses one 770-node, 869-pipe canonical parent and shared
+parent-coordinate sensors, demands, leak candidates, and comparison anchors.
+The controlled Map arm has 45 nodes and 61 pipes; the analytically exact arm
+has 179 nodes and 259 pipes. Across 336 demand states, Exact retained-node
+heads match Parent within 2.60e-18 m and its sensitivity signatures and
+ambiguity structure match to numerical precision. Map reaches 0.3819 m maximum
+anchor-head error and materially changes the sensitivity geometry.
+
+Phase 8 completes the corresponding inverse test. For each of 9,072 single-leak
+scenarios, canonical-parent nonlinear truth and the same noise realization are
+fed to Parent, Exact, and Map inverse representations. The design covers nine
+unique candidate locations (10 raw records), three state-relative magnitudes,
+no noise and 30 replicates of 0.1 mm noise, and five established estimators.
+All gates and the full Parent/Exact equivalence audit pass. Under 0.1 mm noise,
+Exact Top-1 equals Parent for every estimator; Map-minus-Parent ranges from
+-0.533 to +0.059. The effect is estimator-dependent: Ridge improves while
+NNLS, nearest signature, LASSO, and the known-magnitude Oracle matched filter
+degrade. C1 near-unobservability, C2/C8 cross-confusion, and across-state Map
+degradation diagnostics are supported; the preregistered nearest-signature and
+uniform amplitude-sensitive degradation expectations are not.
+
+C6/C9 are duplicate physical candidates at `PN0466`. NNLS and LASSO may divide
+their raw coefficients differently, but singleton scores, summed duplicate
+mass, unique-location rankings, supports, and metrics match across Parent and
+Exact. Phase 8 retains the raw mismatch while making physical-location scoring
+primary. The package does not include the optional within-arm nonlinear
+runtime comparison and makes no Phase 9 heuristic-reduction decision. Evidence
+and its manifest are under
+`data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
 
 ### Current nonlinear and ML evidence summary
 

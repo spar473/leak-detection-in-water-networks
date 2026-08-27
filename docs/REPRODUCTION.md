@@ -233,6 +233,46 @@ dataset's parent.
 
 Contract tests: `pytest tests/test_controlled_map_reduced_arm.py`.
 
+## Reproduce the Option B exact, sensitivity, and Phase 8 localisation arms
+
+These commands are the authoritative build order for the remaining controlled
+Option B evidence. They write the named generated packages in place. Do not run
+them casually over retained evidence: first verify the current manifests and
+use a clean worktree or an explicitly authorized regeneration workflow.
+
+```bash
+python scripts/network_design/build_exact_reduced.py --determinism-check
+pytest tests/test_exact_network_reduction.py
+python scripts/network_design/build_sensitivity_validation.py --determinism-check
+pytest tests/test_sensitivity_preservation.py
+```
+
+Phase 8 is deliberately staged so its preregistration and numerical gates exist
+before the full nonlinear run:
+
+```bash
+python scripts/network_design/build_localisation_validation.py --stage preregister
+pytest tests/test_localisation_validation.py
+python scripts/network_design/build_localisation_validation.py --stage gates
+python scripts/network_design/build_localisation_validation.py --stage full
+python scripts/network_design/build_localisation_validation.py --stage finalize
+python scripts/network_design/build_localisation_validation.py --stage determinism-check
+```
+
+The full stage checkpoints canonical-parent truth by state and reuses validated
+gate states, but remains expensive: the retained run performed 9,072 nonlinear
+leak scenarios before inverse estimation. Do not change the preregistration
+between stages. `--stage all` is available for a deliberate fresh end-to-end
+build, but the explicit sequence above makes the frozen-before-results boundary
+auditable.
+
+The output is
+`data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
+Verify `MANIFEST.json`, `gate_results.json`, `determinism_check.json`, and
+`validation_summary.json` before citing results. The package uses nonlinear
+Parent truth and shared noise for all arms; it does not provide the optional
+within-arm nonlinear runtime comparison and makes no Phase 9 decision.
+
 ## Current benchmark commands
 
 ### Solver–placement generalisation pilot (run 2026-08-10)

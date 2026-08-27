@@ -1249,3 +1249,73 @@ frozen raw GIS are unchanged.
   `.../parent_experiment/`, builder
   `scripts/network_design/build_map_reduced_controlled.py`, contract tests
   `tests/test_controlled_map_reduced_arm.py`.
+
+## 2026-08-28 — Controlled leak-localisation estimator validation (Phase 8)
+
+**Question and frozen protocol**
+
+Test whether network representation alone changes leak localisation when every
+arm receives exactly the same canonical-parent nonlinear truth and noise. The
+preregistration was written before gates or results and is retained as
+`localisation_validation/PREREGISTRATION.json` with SHA-256
+`2F9973CD6448B6EE2550920BC9512DD0E7B07F14A3CAE3894CA862C10F0E93B4`.
+The five existing estimators were NNLS/BVLS, nearest signature, Ridge, LASSO,
+and the known-magnitude Oracle matched filter. Ridge and LASSO kept the frozen
+raw-column settings of relative alpha `1e-4` and alpha `1e-6`; no column
+normalisation or estimator redesign was introduced.
+
+**Scope and gates**
+
+- 336 controlled demand states; 9 unique parent locations and 10 raw candidate
+  records; 12 sensors.
+- Single leaks at 5%, 10%, and 20% of each state's total controlled
+  consumption.
+- No-noise observations plus 30 replicates of 0.1 mm Gaussian sensor noise,
+  generated once and shared across Parent, Exact, and Map.
+- 9,072 canonical-parent nonlinear leak scenarios, 281,232 primary
+  unique-location observations, and 4,218,480 raw estimator rows.
+- Gates A, B, and C passed; the full Parent/Exact equivalence audit passed.
+
+NNLS and LASSO sometimes split coefficients differently across raw duplicate
+records C6/C9, both at `PN0466`. Singleton scores, duplicate-class totals,
+unique-location rankings, supports, and metrics matched. Treating the arbitrary
+duplicate allocation as a raw-rank failure would have contradicted the frozen
+equivalence-aware primary estimand, so the raw mismatch is retained as audit
+evidence rather than promoted into an artificial gate failure.
+
+**Headline unique-location Top-1 at 0.1 mm noise**
+
+| Estimator | Parent | Exact | Map | Map minus Parent |
+| --- | ---: | ---: | ---: | ---: |
+| NNLS/BVLS | 0.529 | 0.529 | 0.327 | -0.202 |
+| Nearest signature | 0.598 | 0.598 | 0.436 | -0.162 |
+| Ridge | 0.302 | 0.302 | 0.361 | +0.059 |
+| LASSO | 0.531 | 0.531 | 0.326 | -0.206 |
+| Oracle matched filter | 0.666 | 0.666 | 0.133 | -0.533 |
+
+H2 (nearest signature is most robust) was not supported because Ridge improved
+more. H3 (all amplitude-sensitive methods degrade under Map) was not supported
+because Ridge improved. H4 was supported: Map C1 Top-1 was 0.118 versus 0.341
+for the other locations. H5 was supported: Map C2/C8 cross-confusion was
+0.00739 versus 0.000112 for Parent. H6 was supported: Map was below Parent in
+1,427 of 1,680 state-estimator rows.
+
+**Runtime, determinism, and boundary**
+
+Parent truth generation took 10,552.1 measured seconds and the inverse stage
+took 785.7 seconds. The retained raw arrays have the declared shapes and finite
+sample checks, every solver arm reports zero fallbacks and zero unconverged
+cases, and the independent determinism check passed for noise plus the base and
+five selected truth states. The optional within-arm nonlinear diagnostic was
+deferred because it would require 18,144 additional non-primary solves; inverse
+runtime is not a substitute because every inverse matrix is 12 x 10.
+
+This phase supplies inputs to the later Phase 9 decision but makes no
+heuristic-reduction go/no-go decision. It does not modify the canonical parent,
+the controlled Map/Exact arms, frozen protocols, or `data/current/**`.
+
+- Evidence:
+  `data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
+- Builder: `scripts/network_design/build_localisation_validation.py`.
+- Shared methods: `scripts/network_design/localisation_validation.py`.
+- Contract tests: `tests/test_localisation_validation.py`.

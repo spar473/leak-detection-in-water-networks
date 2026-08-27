@@ -564,6 +564,7 @@ titahi_bay_gloaming_hill/
     exact_reduced/           BUILT  179 nodes / 259 edges
     hydraulic_comparison/    BUILT  head comparisons between the arms
     sensitivity_validation/  BUILT  sensitivity-matrix preservation
+    localisation_validation/ BUILT  controlled nonlinear-truth localisation
     heuristic_reduced/       not built
 ```
 
@@ -1790,6 +1791,32 @@ Collect:
 
 Use parent-network mapping for distance comparisons when reduced graph hop counts differ.
 
+## As-built Phase 8 result
+
+The controlled validation is complete under
+`data/network_design/titahi_bay_gloaming_hill/localisation_validation/`. One
+canonical-parent nonlinear observation and one shared noise realization were
+sent to all three inverse representations for every comparison, so the arm was
+the network representation rather than the generated truth. The experiment
+covered 336 controlled demand states, nine unique parent candidate locations
+(10 raw records), leak magnitudes of 5%, 10%, and 20% of state consumption,
+and both no-noise and 0.1 mm sensor-noise conditions (30 noisy replicates).
+
+Gates A-C passed. Parent and `exact_reduced` produced identical unique-location
+rankings and metrics for all five established estimators. NNLS and LASSO could
+allocate coefficient mass differently between the duplicate C6/C9 records at
+`PN0466`; their summed physical-location scores and rankings remained equal, so
+this non-identifiable representation did not create an artificial failure.
+
+Under 0.1 mm noise, Parent Top-1 ranged from 0.302 (Ridge) to 0.666 (Oracle
+matched filter). Exact matched Parent for every estimator. Map Top-1 ranged
+from 0.133 to 0.436, with Map-minus-Parent gaps from -0.533 to +0.059. The
+preregistered H2 nearest-signature-robustness and H3 uniform
+amplitude-sensitive-degradation expectations were not supported; the C1
+near-unobservability (H4), C2/C8 artificial-confusion (H5), and across-state
+robustness (H6) diagnostics were supported. These mixed estimator-specific
+effects are evidence for the separate Phase 9 decision, not that decision.
+
 ---
 
 # 47. Phase 9 — Decision Gate
@@ -1887,14 +1914,15 @@ The intended end-state comparison is:
 
 | Network | Reduction philosophy | Nodes | Pipes | Hydraulic error | Signature preservation | Ambiguity change | Localisation performance | Runtime |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Parent | Common reference | 770 | 869 | — | — | — | Reference | Slow |
-| Map-reduced | Existing geographic/topological method | 45 | 61 | max 0.3819 m at anchors | materially distorted | materially changed | Not yet measured | Fast |
-| Exact-reduced | Analytically safe hydraulic simplification | 179 | 259 | 2.60e-18 m (numerical precision) | preserved to numerical precision | unchanged to numerical precision | Not yet measured | Moderate |
+| Parent | Common reference | 770 | 869 | — | — | — | noisy Top-1 0.302-0.666 by estimator | hydraulic reference |
+| Map-reduced | Existing geographic/topological method | 45 | 61 | max 0.3819 m at anchors | materially distorted | materially changed | noisy Top-1 0.133-0.436; gaps -0.533 to +0.059 | full nonlinear runtime not measured here |
+| Exact-reduced | Analytically safe hydraulic simplification | 179 | 259 | 2.60e-18 m (numerical precision) | preserved to numerical precision | unchanged to numerical precision | identical to Parent for all five estimators | full nonlinear runtime not measured here |
 | Heuristic-reduced | Localisation-aware approximate reduction | TBD | TBD | Controlled | Controlled | Controlled | Controlled | Target fast |
 
-Hydraulic and sensitivity columns are **as-built measurements** over the 336
-controlled demand states. The localisation column is deliberately still empty:
-no inverse estimator has been run against these arms.
+Hydraulic, sensitivity, and localisation columns are **as-built measurements**
+over the 336 controlled demand states. Localisation uses canonical-parent
+nonlinear truth with shared noise across arms; it is not a within-arm nonlinear
+runtime comparison. All inverse matrices have the same 12 x 10 shape.
 
 ## As-built status
 
@@ -1920,6 +1948,16 @@ baseline, not as a hydraulically equivalent model**. It remains a valid arm of
 the controlled comparison precisely because it is the reduction the earlier
 project work actually used; it is not evidence about what the parent network
 does. Nothing in `map_reduced/` was changed in response to these measurements.
+
+**Localisation preserves the Parent/Exact equivalence and exposes
+estimator-dependent Map distortion.** Under 0.1 mm noise, Exact matches Parent
+for all five estimators. Map materially degrades NNLS, nearest signature,
+LASSO, and the known-magnitude Oracle matched filter, while Ridge improves by
+0.059 Top-1. C1 remains markedly weak and C2/C8 cross-confusion increases in
+the Map arm. Therefore the result is not a universal ordering of estimators or
+a Phase 9 go/no-go decision. It is the controlled evidence needed for that
+later decision, with full nonlinear arm-runtime evidence still outside this
+phase.
 
 
 ---

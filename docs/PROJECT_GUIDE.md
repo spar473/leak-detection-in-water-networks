@@ -142,12 +142,22 @@ attributable without relying on node/sensor counts alone:
   coordinates: 45 comparison anchors, 44 experimental-demand nodes, 12 sensors,
   9 leak-candidate nodes, 45 protected nodes with all applicable protection
   reasons recorded. Demand totals reconcile exactly with the controlled arm.
+- `exact_reduced`: `data/network_design/titahi_bay_gloaming_hill/
+  exact_reduced/`. An exact steady-state reduction with 179 nodes and 259
+  pipes. Across all 336 controlled states, retained-node heads match Parent to
+  a maximum 2.60e-18 m. Its sensitivity signatures and ambiguity structure
+  match Parent to numerical precision.
+- `localisation_validation`: `data/network_design/titahi_bay_gloaming_hill/
+  localisation_validation/`. Completed Phase 8 evidence using canonical-parent
+  nonlinear truth, shared noise, five established estimators, and parent-node
+  scoring. Exact matches Parent for every estimator. Map effects are
+  estimator-dependent: noisy Top-1 gaps span -0.533 to +0.059. This package is
+  an input to Phase 9 and does not make the go/no-go decision.
 
 The eventual scientific architecture is that single canonical `parent` with
-multiple named reductions built from it: `map_reduced` (built),
-`exact_reduced` (topology-preserving reduction), and `heuristic_reduced` (only
-later, if required). `exact_reduced/` and `heuristic_reduced/` remain labelled
-placeholders.
+multiple named reductions built from it: `map_reduced` and `exact_reduced`
+(built), and `heuristic_reduced` (only later, if required). Only
+`heuristic_reduced/` remains a labelled placeholder.
 
 All three reduction arms share one hydraulic parent, whose solver-facing graph
 carries exactly one hydraulic representative per endpoint pair.
@@ -431,6 +441,11 @@ materially fragile at `1e-8 m`. See
    1e-3 to 5e-2 m3/s it is 1x to 72x that network's total consumer demand
    (~0.70 L/s), does not converge for a large share of candidates, and exceeds
    90% linearisation error.
+13. Make the Option B Phase 9 exact-reduction sufficiency decision separately.
+    Phase 8 now supplies controlled localisation evidence, including exact
+    Parent/Exact agreement and estimator-dependent Map distortion, but it does
+    not supply a full within-arm nonlinear runtime comparison or authorize a
+    heuristic-reduction go/no-go conclusion.
 
 ## Detailed records
 
