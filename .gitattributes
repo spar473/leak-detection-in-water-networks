@@ -15,5 +15,6 @@ results/workstreams/numerically_verified_topology_prior_replication_v1/** -text
 # Phase 8 arrays exceed ordinary GitHub blob limits and retain exact bytes.
 data/network_design/titahi_bay_gloaming_hill/localisation_validation/*.npy filter=lfs diff=lfs merge=lfs -text
 
-# The generated package hashes every artifact, so Git must not normalize its text.
-data/network_design/titahi_bay_gloaming_hill/localisation_validation/** -text
+# The generated package hashes every artifact, so Git must not normalize its text
+# or interpret CRLF terminators as trailing whitespace during patch checks.
+data/network_design/titahi_bay_gloaming_hill/localisation_validation/** -text whitespace=-trailing-space
