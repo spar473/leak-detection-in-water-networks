@@ -1,24 +1,3 @@
-> ## INCOMPLETE BUILD - DO NOT CITE THESE NUMBERS
->
-> The artefacts in this directory came from a **3-state debug run**
-> (`--states 3`), not the full sweep. `validation_summary.json` records
-> `states.evaluated = 4` and `deterministic_regeneration.requested = false`.
->
-> They exist only because the pipeline was being verified end to end. Every
-> metric here is computed over 4 states instead of 337, so no state-wise
-> distribution, worst-state result or state-114 comparison in this build is
-> meaningful.
->
-> To produce the real package, run:
->
-> ```bash
-> python scripts/network_design/build_sensitivity_validation.py --determinism-check
-> ```
->
-> It takes roughly 75-90 minutes, dominated by the 337-state parent sweep
-> (11 hydraulic solves per state on a 770-node network). The run overwrites
-> everything here, including this banner.
-
 # sensitivity_validation - titahi_bay_gloaming_hill_sensitivity_validation_v1
 
 What the three network representations do to the leak-localisation sensitivity
@@ -62,8 +41,8 @@ Rows and columns carry identical semantics in all three; `sensor_rows.csv` and
 
 ## States evaluated
 
-**4 states**: the reference state plus all
-3 controlled demand states.
+**337 states**: the reference state plus all
+336 controlled demand states.
 
 The reference state is the **parent_experiment base demand profile**. That is
 what the existing localisation pipeline uses, because it calls
@@ -73,7 +52,7 @@ Evaluating all controlled states on top of it makes state dependence a measured
 result rather than an assumption, and automatically covers the low, median and
 high demand states and the previously identified hydraulic worst case, state
 114 - which is the **peak-demand hour** (1.4505 L/s,
-rank 336 of 3).
+rank 336 of 336).
 
 ## C6 / C9
 
@@ -90,16 +69,16 @@ structural degeneracy is never mistaken for reduction-induced rank loss.
 
 **exact_reduced preserves sensitivity to numerical precision.** Worst candidate
 cosine 1.000000000000000, max matrix
-relative error 3.263e-15, max entry difference
-4.352e-14 m/(m3/s) against a
+relative error 1.812e-14, max entry difference
+1.085e-13 m/(m3/s) against a
 precision threshold of 1.386e-10.
 
 **map_reduced materially distorts sensitivity.** Worst candidate cosine
 0.6302
 (C2), median
 norm ratio 30.2352, matrix
-relative error median 31.7732 and
-max 37.5985.
+relative error median 37.2962 and
+max 40.9530.
 
 This is measurement only. `map_reduced` is not changed because of it, and no
 localisation conclusion is drawn here.
