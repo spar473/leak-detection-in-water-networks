@@ -1,5 +1,13 @@
 # Complete Research Record: Network-Redesign Workstream
 
+> **Expanded authoritative edition.** This version incorporates the complete
+> Network Redesign Research progression from the initial preservation/design
+> discussion through the Phase-9 stop decision, including the additional
+> chronology, demand-state provenance, exactness assumptions, state-persistence
+> results, validation baseline, and interpretation safeguards identified during
+> final review. It remains a record of completed work; no new scientific
+> experiment is introduced here.
+
 ## 1. Executive research overview
 
 ### 1.1 Purpose and final answer
@@ -94,6 +102,29 @@ underlying conclusion or a fresh experiment.
 13. Evidence packages, reproducibility, software, and validation
 14. Limitations, lessons, and final conclusion
 
+### 1.5 Research chain: evidence to conclusion
+
+The workstream was deliberately designed as a sequence of increasingly demanding
+checks. A network was not accepted merely because it looked reasonable on a map
+or because its nonlinear solver converged. Each stage had to preserve the object
+used by the next stage.
+
+| Research question | Evidence used | Final answer |
+| --- | --- | --- |
+| Can a reproducible common reference be constructed? | Frozen GIS provenance, component audit, deterministic Parent build | Yes: 770-node / 869-pipe canonical Parent |
+| Can the Parent be reduced using only proven hydraulic identities? | Dead-end, series, and reduction-created-parallel proofs plus operation ledger | Yes: 770 -> 179 nodes, 869 -> 259 edges |
+| Does Exact preserve forward hydraulics? | 336-state Parent/Exact head and flow comparison | Yes: maximum retained-node difference `2.60e-18 m` |
+| Does Exact preserve leak-response information? | 337-state sensitivity, ambiguity, and singular-value comparison | Yes: numerical-precision agreement and rank 9/9 |
+| Does Exact preserve the actual inverse task? | Parent-generated nonlinear observations evaluated by five estimators | Yes: Parent/Exact primary localisation metrics are equivalent |
+| Does the pragmatic Map reduction preserve the Parent problem? | Hydraulic, sensitivity, rank, and localisation comparisons | No: it materially changes the controlled forward and inverse problem |
+| Is Exact computationally useful? | Matched forward benchmark | Yes: measured Parent/Exact speed-up `75.95x` |
+| Is approximate Phase 10 reduction necessary? | Fidelity + runtime + workflow decision matrix | No: Outcome A, stop at Exact |
+
+This chain is important because it separates **model reduction fidelity** from
+**solver correctness**. A reduced network can solve its own equations perfectly
+and still be a poor surrogate for the Parent. The Map arm demonstrates exactly
+that distinction.
+
 ## 2. Scope, notation, units, and controlled terminology
 
 ### 2.1 Scope boundary
@@ -139,8 +170,9 @@ parallel-aware Parent physics, and repair of the install-year parser.
 | Sensitivity \(A\) | m/(m3/s) |
 | Finite-difference increment \(\epsilon\) | `1e-5 m3/s`, equal to `0.01 L/s` |
 | Source boundary | `PN0000`, fixed head `0 m` |
-| Positive leak | Added positive demand; under the source-head convention it raises the reported head response |
+| Positive leak | Added positive demand in the project algebra. The sign of the reported head/residual response follows the solver/reference convention and must not be read as the field statement that a physical leak increases pressure. |
 | Physical localisation distance | Shortest pipe-length distance on the canonical Parent, in m |
+| Elevation | Stored only as contextual/synthetic metadata in this controlled workstream; it is not consumed as a calibrated field-elevation input by the solver used for the reported comparisons |
 
 **Definitions used below.** A *comparison anchor* is one of the 45 retained
 Parent-coordinate locations used for cross-arm hydraulic comparison. A
@@ -217,6 +249,74 @@ workstream, not a claim that the historical model was useless.
 | Amplitude-sensitive estimators would degrade uniformly. | NNLS, LASSO, and Oracle degraded strongly, while Ridge pooled noisy Top-1 rose by 0.059. | Representation effects are estimator-dependent. |
 | A further heuristic phase might be necessary. | Exact gave a measured 75.95x forward speed-up and no workflow was blocked. | Phase 10 was unnecessary. |
 
+### 3.4 Detailed phase-by-phase chronology
+
+The numbered phases were a research-control device rather than independent
+software products. Supporting provenance work sometimes overlapped phases, but
+the scientific progression remained fixed: preserve -> diagnose -> construct ->
+reduce -> validate hydraulics -> validate sensitivity -> validate localisation ->
+decide whether further approximation is justified.
+
+**Phase 0 -- preservation and separation.** The existing historical n45/s12
+package was deliberately frozen in place because many scripts, tests, reports,
+and previous point-versus-set results referred to its canonical path. The new
+workstream therefore used a separate `data/network_design/...` hierarchy. The
+scientific terminology was also tightened: the old comparator was called
+`map_reduced`, not `legacy_reference`, because its role is a reduction method,
+not an unquestioned reference truth.
+
+**Phase 1 -- diagnostics and source recovery.** The raw GIS snapshot was
+recovered from Git history, checksum-verified, and audited before any new
+reduction was built. This phase exposed the 1,939-component raw graph, the
+770-node selected component, 426 snapped same-node line parts, 22 multi-record
+endpoint pairs, and the nearby source/manifold questions that had previously
+been implicit in generation code.
+
+**Phase 2 -- canonical Parent.** Stable Parent node/pipe IDs, explicit source
+provenance, component exclusions, attribute real/imputed flags, and a manifest
+were created. The Parent was intentionally created before experimental sensor,
+demand, or leak roles were imposed so that those roles could later be tracked
+as experimental design rather than source-GIS facts.
+
+**Phase 3 -- controlled Map and experimental roles.** The existing pragmatic
+45-node reduction method was reapplied to the same frozen Parent. Its retained
+locations were then lifted back to exact Parent IDs to define comparison
+anchors, 44 consumption-demand nodes, 12 sensors, and 10 candidate records on
+nine unique locations. This established one common coordinate system for every
+later comparison.
+
+**Phases 4--5 -- exact reduction and provenance.** Protected nodes were locked,
+then zero-flow dead ends, unprotected zero-demand series nodes, and
+reduction-created parallel branches were removed/combined using analytical
+Hazen-Williams identities. Every reduced edge carries recursive provenance back
+to Parent pipes; every removed pipe is accounted for in a removal ledger.
+
+**Phase 6 -- hydraulic validation.** Parent and Exact were compared over all
+336 controlled demand states. Exact agreed to floating-point precision. The
+controlled Map comparator, despite converging, produced head errors far larger
+than the complete Parent head-field span, establishing that solver convergence
+was not enough to certify reduction fidelity.
+
+**Phase 7 -- sensitivity validation.** The project's existing finite-leak
+sensitivity definition was reused without changing epsilon. A reference state
+plus all 336 controlled states were evaluated. Exact preserved columns, norms,
+ambiguity, nearest-confusable rankings, and effective rank. Map produced large
+non-uniform norm distortion, artificial ambiguity, and one additional lost
+observable direction.
+
+**Phase 8 -- localisation validation.** Nonlinear Parent simulations generated
+the truth observations once. Those identical observations and noise vectors
+were then inverted using Parent, Exact, and Map sensitivity models with the
+same five established estimators and frozen hyperparameters. Parent/Exact
+equivalence passed every gate. Map changed estimator behaviour in an
+estimator-dependent way.
+
+**Phase 9 -- sufficiency decision.** A matched forward benchmark showed Exact
+was approximately `75.95x` faster than Parent while retaining the complete
+controlled inverse behaviour. That removed the only remaining practical reason
+for a heuristic reduction stage. Outcome A was therefore recorded and Phase 10
+was intentionally not implemented.
+
 ## 4. Historical network, motivation, and Option B
 
 ### 4.1 Historical n45/s12 package
@@ -283,6 +383,57 @@ difference to a reduction method when it could instead be due to a different
 truth generator, demand state, sensor placement, candidate definition, or
 noise realisation.
 
+### 4.4 How the original map-backed reduction worked
+
+The historical generator was useful but deliberately pragmatic. At a high
+level its pipeline was:
+
+```text
+GIS water assets
+  -> snap pipe endpoints into a graph
+  -> select a connected study component
+  -> choose a small geographically/topologically spread retained set
+  -> reconnect retained points through Parent/GIS shortest paths
+  -> form an MST so the reduced graph is connected
+  -> add selected extra paths to restore some redundancy/cycles
+  -> aggregate the source-path pipe properties into one reduced edge
+  -> generate synthetic demand, sensor, and leak-role artefacts
+```
+
+The controlled Map arm reused this established logic rather than inventing a
+weaker straw-man comparator. Retained points are chosen by the existing
+farthest-point logic; shortest-path calculations use graph distance; the MST
+provides a connected backbone; and extra paths add selected non-tree
+connections. This procedure gives a compact, traceable graph but does not
+mathematically require the reduced edge to preserve the complete nonlinear
+endpoint head-loss relation of every route it replaces.
+
+That distinction motivated the new work. The original goal was **small,
+map-informed, connected, and plausible**. The Exact goal became **remove only
+what can be proven not to change the controlled hydraulic relation at retained
+nodes**. The two methods therefore optimise different concepts and should not
+be described as successive points on one size-accuracy curve.
+
+### 4.5 Relationship to the earlier localisation and sensor-placement work
+
+Earlier point-versus-set experiments, Nearest Signature/Ridge/LASSO/NNLS/Oracle
+comparisons, and sensor-placement studies remain historical results on their
+declared n45/s12 model. The redesign deliberately did not overwrite those
+artefacts or retroactively reinterpret them as Parent-derived evidence.
+
+The redesign instead adds a **model-representation layer** to the research:
+
+1. earlier work asks how different inverse estimators behave on the historical
+   research network;
+2. the redesign asks whether the network-reduction method itself preserves the
+   larger controlled Parent problem; and
+3. Phase 8 then checks whether the representation differences propagate into
+   the same estimator family under common Parent truth.
+
+This is why the final conclusion is not "the old experiments were wrong". It
+is that estimator conclusions should be interpreted together with the network
+representation on which they were obtained.
+
 ## 5. Repository and branch provenance
 
 ### 5.1 Early branch correction
@@ -304,6 +455,39 @@ the code history supplying the shared estimators.
 No irrelevant Git clean-up is part of the research claim. The only material
 fact is that the workstream was deliberately re-based before construction and
 then stayed on `s2-research-network`.
+
+### 5.2 Directory and naming preservation decisions
+
+The historical directory
+`data/current/titahi_bay_gloaming_hill_n45_sensors12/` was **not renamed**. By
+the time redesign began, it was referenced throughout scripts, tests, reports,
+and documentation. Renaming it would have mixed repository maintenance risk
+with a scientific network experiment. Instead, all controlled redesign outputs
+were placed under:
+
+```text
+data/network_design/titahi_bay_gloaming_hill/
+    parent/
+    parent_experiment/
+    parent_hydraulic/
+    map_reduced/
+    exact_reduced/
+    hydraulic_comparison/
+    sensitivity_validation/
+    localisation_validation/
+    phase9_decision/
+```
+
+This separation has two advantages. First, old work remains reproducible from
+its original paths. Second, a reader can tell immediately whether an artefact
+belongs to historical project continuity or to the controlled Parent-derived
+redesign experiment.
+
+The terminology was also corrected during the workstream. `map_reduced` is the
+scientific role of the pragmatic comparator. Language such as
+`legacy_reference` was removed because it could incorrectly imply that this
+small network was the physical truth against which new reductions should be
+judged.
 
 ## 6. Frozen GIS source and Parent diagnostics
 
@@ -483,6 +667,34 @@ The parser was not repaired: install year is not a solver input, and changing
 its random-number consumption would alter frozen imputed attributes. A repair
 belongs only in a deliberate future Parent revision.
 
+### 6.7 Canonical Parent package anatomy
+
+The Parent dataset identifier is `titahi_bay_gloaming_hill_parent_v1`. The
+package was built to make every modelling choice inspectable rather than bury
+it inside one generator script. Important artefacts include:
+
+| Artefact | Purpose |
+| --- | --- |
+| `parent_nodes.csv` | Stable Parent-node identities and source-coordinate provenance |
+| `parent_pipes.csv` | Solver-facing Parent pipes and reported hydraulic/source attributes |
+| `parent_pipe_source_records.csv` | One-to-many mapping from Parent pipe bundle to original source records |
+| `excluded_source_records.csv` | Every excluded source record and explicit reason |
+| `parallel_record_audit.csv` | Multi-record endpoint-pair audit and representative choice |
+| `component_audit.csv` / summary | Evidence for selecting the 770-node component |
+| `parent_node_roles.csv` | Source/protection eligibility information before experiment lifting |
+| `parent_network.json` | Machine-readable canonical Parent graph |
+| `network_statistics.json` | Final graph and attribute statistics |
+| `source_snapshot.json` | Frozen-source identity and verification |
+| `validation_summary.json` | Parent construction checks |
+| `MANIFEST.json` | Hash-bearing package inventory |
+| `DATASET_CARD.md` | Human-readable scope and caveats |
+
+The package closes source-record accounting explicitly: 869 solver-facing
+Parent pipes represent 872 mapped source records because three in-component
+parallel bundles retain a second source record as provenance. Combined with
+426 CR-1 exclusions and 1,860 outside-component exclusions, this reconciles all
+3,158 raw pipe line parts.
+
 ## 7. Shared Parent-coordinate experiment and controlled Map arm
 
 ### 7.1 Role design before exact reduction
@@ -517,6 +729,12 @@ that their real-world demand is zero.
 | S11 | PN0666 |  |  |
 | S12 | PN0743 |  |  |
 
+Four Parent nodes are simultaneously sensor and candidate locations:
+`PN0019`, `PN0048`, `PN0466`, and `PN0520`. Their sensitivity columns therefore
+contain a direct/self-location sensor response as well as responses at the
+other sensors. This is part of the frozen experiment, not an artefact introduced
+by Exact reduction.
+
 ### 7.2 Candidate degeneracy: C6/C9
 
 `C6` and `C9` are distinct raw records but both model a leak at `PN0466`.
@@ -534,7 +752,9 @@ mislocalisation.
 
 ### 7.3 Controlled Map construction
 
-The `map_reduced` package was rebuilt from the frozen Parent only. It uses the
+The controlled Map dataset identifier is
+`titahi_bay_gloaming_hill_map_reduced_controlled_v1`. The `map_reduced` package
+was rebuilt from the frozen Parent only. It uses the
 existing `map_reduction_farthest_point_mst_path_aggregation` procedure at the
 frozen seed `20260606`: retain geographically/topologically selected points,
 connect them by shortest Parent paths, form an MST, add required extra paths,
@@ -548,6 +768,61 @@ controlled Map and historical package happen to share size and much coordinate
 overlap, but their source/selection provenance differs. The comparison arms
 were built only from the canonical Parent, so differences can be attributed to
 representation under the frozen controlled setup.
+
+### 7.4 Controlled demand-state construction
+
+The shared controlled demand package contains **336 steady-state demand
+states**, corresponding to a 14-day by 24-hour experimental profile:
+
+\[
+14	imes 24 = 336.
+\]
+
+Each state is solved independently as a steady hydraulic condition; this is not
+an extended-period simulation with tank storage or transient carry-over. The
+44 non-source consumption locations are the lifted controlled-Map demand
+locations. The base total consumption is `0.721273 L/s`. The same state table
+is used by Parent, Exact, and Map, and state-total reconciliation between
+Parent coordinates and the Map arm is exact to numerical precision.
+
+`PN0000` is a fixed-head source. A negative balancing value may appear in
+accounting tables, but its solver demand input is zero; source throughput is
+solved from continuity. The remaining Parent nodes without an assigned
+experimental load receive zero controlled consumption. This is an experimental
+allocation convention, not an assertion that real households or service
+connections consume no water there.
+
+Several state IDs became useful diagnostics later:
+
+- **state 114**: peak total demand, approximately `1.4505 L/s`; hydraulic and
+  overall sensitivity-matrix distortion under Map are largest here;
+- **state 195**: minimum total demand, approximately `0.2575 L/s`; angular and
+  ambiguity distortion under Map are worst here;
+- **state 9**: the largest Map candidate-ranking inversion count in the
+  sensitivity sweep;
+- **state 34**: the median-demand representative selected by the final Phase-9
+  matched runtime benchmark.
+
+Because the temporal profile can contain repeated/near-repeated total-demand
+levels, a phrase such as "the median state" refers to the selected
+representative used by that particular final artefact, not to a claim that only
+one state can share the median total. Final generated metadata is the authority
+for exact state IDs used in each benchmark.
+
+### 7.5 Controlled Map parent-path provenance
+
+The controlled 45-node arm preserves more than endpoint coordinates. Every one
+of its 61 reduced edges stores the ordered Parent-node and Parent-pipe path from
+which it was built. Across the final package, a Map edge contains between 2 and
+17 Parent path nodes, with a median of 8. The 61 edges collapse 423 Parent
+path hops and collectively represent 282 distinct Parent pipe IDs.
+
+This provenance matters to the later interpretation. The Map arm does not
+replace all 869 Parent pipes with exact equivalents; it selects a much smaller
+set of routes and aggregates those routes. The resulting network can therefore
+remain connected and visually traceable while materially changing effective
+resistance because many alternative/cyclic hydraulic paths no longer
+participate in the reduced graph.
 
 ## 8. Hydraulic model and exact-reduction mathematics
 
@@ -568,13 +843,23 @@ r=10.67\,C^{-1.852}\frac{L}{D^{4.87}}.
 \]
 
 At each non-source node, continuity balances incident flows and imposed
-experimental demand. The Parent's rounded reporting field
-`hazen_williams_r_si` is never used as an input; resistance is recomputed at
-full precision from length, diameter, and \(C\). A deterministic damped-Newton
-pre-solve provides only initial heads because the Parent's default all-zero
-start fails around zero-flow branches with an unbounded \(dQ/d\Delta h\). The
-project `HydraulicSolver` remains the solver of record; equations, acceptance
-residual, and finite-difference definition were unchanged.
+experimental demand. `PN0000` is the fixed-head algebraic source boundary near
+Gloaming Hill, not the actual reservoir outlet asset itself; the upstream
+reservoir manifold is outside the controlled solver graph. Stored
+`elevation_m_context_only` values are contextual/synthetic metadata and are not
+consumed as calibrated field-elevation inputs in the reported controlled
+solves.
+
+The Parent's rounded reporting field `hazen_williams_r_si` is never used as an
+input; resistance is recomputed at full precision from length, diameter, and
+\(C\). A deterministic damped-Newton pre-solve provides only initial heads
+because the Parent's default all-zero start fails around zero-flow branches
+with an unbounded \(dQ/d\Delta h\). The project `HydraulicSolver` remains the
+solver of record; equations, acceptance residual, and finite-difference
+definition were unchanged. The Parent's maximum continuity residual over the
+336-state validation, about `5.25e-12 m3/s`, is therefore also the practical
+numerical floor used when checking whether nominally zero-flow pruned branches
+are inert.
 
 ### 8.2 Exact series contraction
 
@@ -633,6 +918,7 @@ the final operation log contained no unsafe loop deletion.
 
 ### 8.5 Why exact reduction stops at 179 nodes
 
+The Exact dataset identifier is `titahi_bay_gloaming_hill_exact_reduced_v1`.
 The fixed-point reduction applied 230 dead-end prunes, 361 series contractions,
 and 19 reduction-created parallel combinations: 610 exact operations. It
 retained 179 nodes and 259 hydraulic edges. Of the Parent pipes, 608 are
@@ -657,6 +943,53 @@ roughness present for schema compatibility is labelled as solver-equivalent,
 not physical provenance. Single-parent-pipe edges retain their physical source
 attributes. This prevents an accidental reversal in which a rounded or
 synthetic pipe attribute becomes the hydraulic input.
+
+### 8.7 Exactness assumptions and protection rules
+
+"Exact" is always shorthand for **exact relative to the defined canonical
+Parent and the stated passive steady-state model**. The proof does not claim
+that the Parent itself is field truth. The conditions required by the reduction
+are summarised below.
+
+| Assumption / rule | Why it is required |
+| --- | --- |
+| Independent steady-state solves | No storage/transient state has to be preserved when a subgraph is removed |
+| Passive Hazen-Williams pipes with common exponent `n=1.852` | Gives the series and parallel endpoint relations used in the proofs |
+| Zero injection at a contracted degree-2 node | Forces equal series flow through the two incident pipes |
+| Zero controlled demand in a pruned appendage | Allows the zero-net-flow argument |
+| Source, sensors, candidates, demand nodes, and comparison anchors are protected | Prevents the reduction from deleting the experimental coordinates being compared |
+| No pump/tank/control/active element inside an exact operation | Such devices cannot be represented by the simple passive `r_eq` identities |
+| Original Parent semantics are frozen | Exactness is relative to `parent_v1`; changing source parallel-pipe semantics would define a different Parent |
+| Explicit equivalent resistance is solver-authoritative | Prevents a synthetic diameter/roughness from reintroducing approximation |
+
+These conditions explain why the 179-node result is strong but bounded. It is
+not a universal graph-minimisation theorem; it is a proven reduction for the
+controlled hydraulic model the project actually solves.
+
+### 8.8 Complete exact-reduction accounting
+
+| Quantity | Final count |
+| --- | ---: |
+| Parent nodes | 770 |
+| Exact retained nodes | 179 |
+| Removed nodes | 591 |
+| Protected retained nodes | 45 |
+| Remaining unprotected retained junctions | 134 |
+| Parent solver-facing pipes | 869 |
+| Parent pipes represented by Exact reduced edges | 608 |
+| Parent pipes removed as proven zero-flow structure | 261 |
+| Dead-end prune operations | 230 |
+| Series-contraction operations | 361 |
+| Reduction-created parallel merges | 19 |
+| Total exact operations | 610 |
+| Node reduction | 76.7532% |
+| Edge reduction | 70.1956% |
+
+For the 259 Exact edges, contributing Parent-pipe counts range from one to 12;
+the median is two and the 90th percentile is five. Recursive structure
+expressions and Parent source-asset provenance are retained so an equivalent
+edge can be audited back through its series/parallel construction rather than
+being treated as an unexplained synthetic pipe.
 
 ## 9. Hydraulic validation: Parent, Exact, and Map
 
@@ -721,6 +1054,12 @@ not represent many Parent routes, which changes effective resistance and the
 head field. The Map arm remains a useful pragmatic baseline, but it cannot be
 described as hydraulically equivalent to the Parent under this experiment.
 
+The state-wise maximum anchor error is large across the operating range rather
+than being a single outlier. Its distribution is approximately `0.0155 m`
+minimum, `0.0460 m` p25, `0.0956 m` median, `0.1690 m` p75, `0.2828 m` p90,
+and `0.3819 m` maximum. State 114, the peak-demand state, is the worst by this
+hydraulic metric.
+
 ### 9.4 Hydraulic conclusion
 
 The hydraulic stage established the necessary forward-model distinction:
@@ -749,12 +1088,29 @@ A_{ij}=
 
 This is a *finite-leak secant sensitivity*, not an infinitesimal derivative:
 it compares the nonlinear solution at a positive leak increment with the
-no-leak solution. It was deliberately unnormalised, in physical
-`m/(m3/s)` units. The historical epsilon was retained because `1e-5` reproduced
+no-leak solution. The sign follows the project's algebraic demand/head
+reference convention; it must not be interpreted as the physical assertion
+that an added field leak raises pressure. It was deliberately unnormalised, in
+physical `m/(m3/s)` units. The historical epsilon was retained because `1e-5` reproduced
 the checked-in reference matrix, whereas `1e-4` and `1e-6` differed materially.
 All arms use the same deterministic pre-solve and equations; only the start of
 the root-finding procedure changed from the zero initialisation that otherwise
 failed on Parent perturbations.
+
+The sensitivity increment was not treated as a tunable Phase-7 parameter. It
+was traced to the existing project scenario metadata and checked against the
+checked-in historical reference matrix. That audit showed the finite-difference
+response is materially epsilon-dependent:
+
+| `epsilon` | Difference from checked-in reference behaviour | Interpretation |
+| ---: | ---: | --- |
+| `1e-5 m3/s` | maximum relative discrepancy about `1.2e-6` | Reproduces the established project convention |
+| `1e-4 m3/s` | about `5.6e-1` (`56%`) | Materially different secant response |
+| `1e-6 m3/s` | about `6.3e-2` (`6.3%`) | Materially different secant response |
+
+Therefore `epsilon=1e-5 m3/s` was frozen across all arms. The comparison tests
+network representation under the established project sensitivity convention;
+it does not claim epsilon-independence.
 
 The sweep evaluated the base/reference state plus all 336 controlled states:
 337 states in total. Every matrix has 12 sensor rows and 10 candidate-record
@@ -808,11 +1164,36 @@ effective rank.
 | Reference-state rank inversions | 93 |
 | Deduplicated rank in every state | 8/9 |
 
-At the reference state, the most changed pair was C2/C8: Parent cosine
-`0.3490626215909155` became Map cosine `0.9938031848791411`. The 10-column
-matrix is rank-deficient by one in every arm due to C6/C9. After removing that
-known duplicate, Parent and Exact retain rank nine; Map remains rank eight,
-demonstrating one representation-induced lost observable direction.
+At the reference state, candidate-level distortion shows why the Map error is
+not a harmless common scale factor:
+
+| Candidate | Parent node | Parent/Map column cosine | Map/Parent norm ratio | Relative L2 error |
+| --- | --- | ---: | ---: | ---: |
+| C1 | PN0399 | 0.9965 | 0.038 | 0.96 |
+| C2 | PN0048 | 0.6302 | 19.83 | 19.2 |
+| C3 | PN0609 | 0.9895 | 82.48 | 81.5 |
+| C4 | PN0192 | 0.9899 | 89.56 | 88.6 |
+| C5 | PN0520 | 0.9919 | 84.67 | 83.7 |
+| C6 | PN0466 | 0.9630 | 1.99 | 1.06 |
+| C7 | PN0344 | 0.9900 | 0.863 | 0.19 |
+| C8 | PN0019 | 0.7358 | 40.64 | 39.9 |
+| C9 | PN0466 | 0.9630 | 1.99 | 1.06 |
+| C10 | PN0061 | 0.9434 | 69.71 | 68.8 |
+
+Eight of ten record columns still have fairly high Parent/Map cosine, yet their
+magnitudes can change by orders of magnitude. This is the reason Phase 7
+separated **shape/direction preservation** from **magnitude preservation**.
+
+At the reference state, the most changed ambiguity pair was C2/C8: Parent
+cosine `0.3490626215909155` became Map cosine `0.9938031848791411`. Other large
+changes were also concentrated around C2: C2/C6 and C2/C9 rose by about `0.501`,
+C2/C3 by `0.491`, C2/C5 by `0.477`, and C2/C4 by `0.461`. The descriptive
+similarity-band analysis counted 20 of 45 off-diagonal candidate pairs crossing
+bands at the reference state, overwhelmingly toward greater confusability.
+
+The 10-column matrix is rank-deficient by one in every arm due to C6/C9. After
+removing that known duplicate, Parent and Exact retain rank nine; Map remains
+rank eight, demonstrating one representation-induced lost observable direction.
 
 ### 10.5 C1 and C2/C8 case studies
 
@@ -828,7 +1209,35 @@ them nearly collinear. The result is a concrete geometry change that an
 estimator can translate into confusion, rather than an artefact of the C6/C9
 duplicate definition.
 
-### 10.6 Sensitivity conclusion
+### 10.6 Operating-state dependence and persistence
+
+The full 337-state sweep showed that the main Map findings are **persistent
+structural effects**, not reference-state curiosities.
+
+- C1 (`PN0399`) is the dominant weakest-observable Map direction in **337/337
+  states**. Its Map/Parent signature-norm ratio remains only about `0.0373` to
+  `0.0422`.
+- C2/C8 is the single largest Map ambiguity-change pair in **337/337 states**.
+  Parent cosine ranges approximately `0.252` to `0.392`; Map cosine ranges
+  approximately `0.989` to `0.995`.
+- After removing the structural C6/C9 duplicate, Parent and Exact remain rank
+  `9/9` and Map remains rank `8/9` in **every state**.
+
+Different facets of distortion peak at different operating conditions:
+
+| Diagnostic state | Controlled demand context | Map finding |
+| --- | --- | --- |
+| 114 | Peak demand, about `1.4505 L/s` | Worst overall matrix-relative error, `40.95`; this is also the hydraulic-worst state |
+| 195 | Minimum demand, about `0.2575 L/s` | Worst minimum-column cosine, about `0.6213`, and worst ambiguity change, about `0.736` |
+| 9 | Intermediate demand | Largest candidate-ranking inversion count, 95 |
+
+Therefore the distortion is not monotonic in demand. High demand maximises one
+form of scale/matrix error, while low or intermediate conditions can maximise
+angular confusion or ranking disruption. The correct conclusion is that Map
+damage remains material throughout the controlled operating range, with
+different diagnostics responding differently to operating state.
+
+### 10.7 Sensitivity conclusion
 
 The sensitivity stage extended the hydraulic result from retained-node heads to
 the local inverse-response geometry:
@@ -1121,7 +1530,7 @@ claims.
 | Exact | 0.589039 s | 75.9518x |
 | Map | 0.242039 s | 184.8399x |
 
-The 75.95x Exact speed-up meets the pre-specified runtime criterion. A planning
+The 75.95x Exact speed-up satisfies the predefined manageability criterion: Exact materially reduces hydraulic runtime and leaves no identified remaining workflow computationally blocked. A planning
 projection based on median Exact leak-solve time estimates `54.2 s` for 337
 states times 11 solves; it is explicitly a projection, not a measured full
 sweep.
@@ -1334,6 +1743,33 @@ information loss for the defined experiment; it does not generalise automatic
 exactness to arbitrary network physics, arbitrary demands, multiple sources,
 or future live GIS snapshots.
 
+### 15.4 Final closeout validation baseline
+
+The final Phase-9 closeout environment and regression baseline should be kept
+with the scientific record so future changes can distinguish historical
+repository failures from regressions introduced by this workstream.
+
+| Check | Final closeout status |
+| --- | --- |
+| Python | 3.12.10 |
+| pytest | 8.0.2 |
+| Ruff | 0.15.20 |
+| New Phase-9 tests | 17 passed |
+| Combined Phase-8 / Exact / Sensitivity / Map / Phase-9 regression | 169 passed |
+| Full pytest excluding the known unrelated collection error | 570 passed, 21 pre-existing evidence-path failures, 11 skipped |
+| Targeted Ruff on workstream changes | PASS |
+| Python compilation checks | PASS |
+| Determinism checks | PASS |
+| Package manifest verification | PASS |
+| `git diff --check` | PASS |
+| Upstream scientific package mutation | None detected; all eight checked upstream packages remained manifest-identical |
+| Phase-10 / heuristic output | None generated |
+
+Repository-wide Ruff still contains historical violations outside the new
+workstream files, and the broader suite retains unrelated evidence-path and
+collection issues. They are recorded separately rather than silently repaired
+during a network-design experiment.
+
 ## 16. Limitations and conclusions that are not supported
 
 ### 16.1 Scope limitations
@@ -1373,6 +1809,29 @@ The completed evidence does **not** support any of the following statements:
 | "The sensor set is globally optimal." | Sensors were frozen for the comparison; no optimisation was carried out here. |
 | "Phase 10 happened or is merely postponed." | It was not implemented and is not required unless a future concrete workflow changes the decision evidence. |
 
+### 16.3 Non-blocking future revisions if the scientific scope changes
+
+Several issues discovered during the work are legitimate future research
+questions, but none is required to support the current conclusion. They should
+be treated as **new controlled revisions**, not silent fixes to `parent_v1`:
+
+- a `parent_v2` that correctly parses recoverable pre-1970 ArcGIS epoch dates
+  and deliberately re-freezes all downstream imputation;
+- a parallel-aware Parent in which original GIS parallel assets are activated
+  hydraulically as a group rather than represented by the frozen historical
+  representative-only rule;
+- sensor placement optimised specifically on the Parent/Exact network rather
+  than inherited from the controlled 45-node design;
+- richer demand calibration or measured customer-demand geography;
+- multiple-source, pressure-dependent-demand, pump/control, transient, or
+  extended-period models;
+- pipe-interior or continuous leak-location candidates instead of the current
+  discrete node-candidate formulation.
+
+Any such revision changes the scientific model and would require a new Parent
+identity, regenerated controlled arms where applicable, and renewed validation.
+It should not be presented as maintenance of the existing exactness proof.
+
 ## 17. Scientific contributions and final conclusion
 
 ### 17.1 Main contributions
@@ -1406,7 +1865,21 @@ The completed programme contributes the following, within its stated boundary:
 | Controlled Map Reduced | Original pragmatic geography/topology-driven reduction baseline | Retained to quantify consequences of non-equivalence-preserving reduction. |
 | Exact Reduced | Analytically exact Parent reduction for the defined steady-state controlled experiment | Recommended downstream representation after fidelity and runtime closeout. |
 
-### 17.3 Concise conclusion
+### 17.3 Final evidence-to-decision summary
+
+| Question | Key quantitative evidence | Conclusion |
+| --- | --- | --- |
+| How much exact simplification was possible? | `770 -> 179` nodes and `869 -> 259` edges | Large exact reduction was possible before any heuristic step |
+| Did Exact change retained hydraulics? | Max difference `2.60e-18 m` across 336 states | No measurable change beyond floating-point precision |
+| Did Exact change sensitivity geometry? | Max A-entry difference `1.085e-13`; min cosine essentially 1; rank 9/9 | No measurable information loss |
+| Did Exact change localisation? | Parent/Exact primary metrics identical across five estimators; detailed equivalence audit passed | No measured inverse-task loss |
+| Did Map preserve Parent hydraulics? | Max anchor error `0.3819 m` versus Parent head span `0.00624 m` | No |
+| Did Map preserve leak observability? | Deduplicated rank `8/9`; persistent C1 weakness and C2/C8 collinearity | No |
+| Did Map changes affect estimators? | Four estimators lose pooled noisy Top-1; Ridge changes differently | Yes, in an estimator-dependent way |
+| Is Exact fast enough to be useful? | Matched forward speed-up `75.95x` | Yes |
+| Is further approximate reduction necessary? | No fidelity deficit and no blocked workflow | No: Phase 10 intentionally omitted |
+
+### 17.4 Concise conclusion
 
 A 770-node canonical Parent was established from a frozen, auditable GIS
 snapshot without pretending that it was a field-calibrated real network.
