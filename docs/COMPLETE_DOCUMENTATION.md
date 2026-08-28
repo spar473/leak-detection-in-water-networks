@@ -67,7 +67,8 @@ Canonical evidence locations are:
 - `results/current/titahi_bay_gloaming_hill_n45_sensors12/` for the canonical
   nonlinear and ML benchmark track;
 - `data/network_design/titahi_bay_gloaming_hill/` for the controlled Option B
-  Parent, Map, Exact, hydraulic, sensitivity, and Phase 8 localisation evidence.
+  Parent, Map, Exact, hydraulic, sensitivity, Phase 8 localisation, and Phase 9
+  exact-sufficiency closeout evidence.
 
 ### Sensor-placement follow-on status
 
@@ -223,10 +224,38 @@ C6/C9 are duplicate physical candidates at `PN0466`. NNLS and LASSO may divide
 their raw coefficients differently, but singleton scores, summed duplicate
 mass, unique-location rankings, supports, and metrics match across Parent and
 Exact. Phase 8 retains the raw mismatch while making physical-location scoring
-primary. The package does not include the optional within-arm nonlinear
-runtime comparison and makes no Phase 9 heuristic-reduction decision. Evidence
-and its manifest are under
+primary. Evidence and its manifest are under
 `data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
+
+Phase 9 closed the remaining decision gap without rerunning the scientific
+experiment. Criteria were fixed before a small matched forward benchmark over
+base, minimum-demand state 195, median-demand state 34, and peak-demand state
+114. Each repeated arm suite contained one baseline and nine unique-location
+10%-leak solves per state. Median 40-solve wall times were 44.739 s for Parent,
+0.589 s for Exact, and 0.242 s for Map, corresponding to observed Parent/arm
+speed-ups of 75.95x and 184.84x. Exact's all-five-estimator Phase 8 inverse time
+is 163.6 s, and its 337 x 11-solve planning projection is 54.2 s. The latter is
+an empirical median-solve projection, not a measured full sweep or an
+asymptotic claim.
+
+The exact closeout passes across hydraulics, sensitivity, ambiguity,
+deduplicated rank, primary point and set localisation, magnitude, state, and
+noise metrics. Ridge's noisy Map Top-1 gain is concentrated in four locations;
+five locations deteriorate, no-noise performance and noisy Top-5 worsen, and
+relative coefficient calibration worsens. The evidence does not establish one
+causal mechanism or make Map a better representation.
+
+The resulting **Outcome A** stops at Exact. The 179-node analytically exact
+reduction is the recommended representation for downstream controlled work;
+Phase 10 heuristic skeletonisation is neither scientifically nor
+computationally necessary for the stated objective and was not implemented.
+The compact evidence and manifest are under
+`data/network_design/titahi_bay_gloaming_hill/phase9_decision/`.
+The repository-level closeout index is
+`data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`,
+with the report-ready comparison in `NETWORK_REDESIGN_CLOSEOUT.csv`. The final
+methods summary, Phase 0-10 status, and consolidated limitations register are
+maintained in `docs/network_redesign_option_b_design_note.md`.
 
 ### Current nonlinear and ML evidence summary
 

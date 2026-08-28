@@ -1310,12 +1310,72 @@ five selected truth states. The optional within-arm nonlinear diagnostic was
 deferred because it would require 18,144 additional non-primary solves; inverse
 runtime is not a substitute because every inverse matrix is 12 x 10.
 
-This phase supplies inputs to the later Phase 9 decision but makes no
-heuristic-reduction go/no-go decision. It does not modify the canonical parent,
-the controlled Map/Exact arms, frozen protocols, or `data/current/**`.
+At the Phase 8 boundary this evidence supplied decision inputs but made no
+heuristic-reduction go/no-go decision. It did not modify the canonical parent,
+the controlled Map/Exact arms, frozen protocols, or `data/current/**`. The
+Phase 9 entry below records the subsequent Outcome A decision.
 
 - Evidence:
   `data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
 - Builder: `scripts/network_design/build_localisation_validation.py`.
 - Shared methods: `scripts/network_design/localisation_validation.py`.
 - Contract tests: `tests/test_localisation_validation.py`.
+
+## 2026-08-28 — Exact-sufficiency closeout (Phase 9)
+
+**Decision criteria and evidence gap**
+
+The fidelity, runtime/manageability, complexity, and research-value criteria
+were written to `phase9_decision/DECISION_CRITERIA.json` before the supplemental
+benchmark. All eight upstream evidence manifests verified. Phase 8 had measured
+canonical-Parent truth generation (10,552.1 s for 9,072 scenarios) and inverse
+evaluation, but its 12 x 10 inverse timings could not answer the hydraulic
+network-speed question and it had no matched Exact/Map truth timing.
+
+**Small matched benchmark**
+
+Phase 9 reused the frozen arm loaders and changed no scientific input. It timed
+base plus states 195 (minimum demand), 34 (upper-middle/median demand), and 114
+(peak demand), with one baseline and nine unique-location 10%-leak solves per
+state. Three repetitions used a monotonic wall clock, one unmeasured warm-up per
+arm, and deterministic arm-order rotation. Median 40-solve suite times were
+44.739 s for Parent, 0.589 s for Exact, and 0.242 s for Map: observed speed-ups
+of 75.95x and 184.84x relative to Parent. These are empirical ratios, not
+asymptotic claims. An Exact 337 x 11-solve planning projection is 54.2 s; it is
+not a measured full sweep.
+
+**Scientific closeout and Ridge interpretation**
+
+Exact passes hydraulic, sensitivity, ambiguity, deduplicated rank, primary
+point and shortlist/set localisation, magnitude, state, and noise checks.
+Secondary raw-record LASSO/NNLS summaries can differ because coefficient mass
+between C6 and C9 at the same Parent node is non-identifiable; primary
+unique-location rankings and metrics match.
+
+Ridge's noisy Map-minus-Parent Top-1 gain (+0.059) is not broad: C2, C8,
+C6/C9, and C7 improve while C1, C3, C4, C5, and C10 deteriorate. Across states,
+253 improve and 83 deteriorate, but no-noise Top-1 falls from 0.889 to 0.444,
+Top-5 under noise falls from 0.787 to 0.701, and median relative coefficient
+error worsens from 0.770 to 0.957. Physical-distance summaries improve, showing
+that different metrics can move in different directions. The evidence supports
+an estimator-dependent interaction with the misspecified matrix but does not
+isolate one causal mechanism.
+
+**Decision**
+
+Outcome A: stop at exact reduction. The 179-node `exact_reduced` arm is the
+recommended representation for downstream controlled work. No remaining
+workflow is materially blocked, and the approximation, objective-selection,
+ordering/search, validation, and reporting burden of a new heuristic arm is not
+justified. Phase 10 is neither scientifically nor computationally necessary for
+the stated project objective and was not implemented.
+
+- Evidence: `data/network_design/titahi_bay_gloaming_hill/phase9_decision/`.
+- Builder: `scripts/network_design/build_phase9_decision.py`.
+- Pure helpers: `scripts/network_design/phase9_decision.py`.
+- Contract tests: `tests/test_phase9_decision.py`.
+- Workstream index:
+  `data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`.
+  Its companion `NETWORK_REDESIGN_CLOSEOUT.csv` is the final report-ready
+  Parent/Exact/Map table. The `heuristic_reduced/` directory contains only an
+  inactive explanatory README; no Phase 10 scientific output exists.

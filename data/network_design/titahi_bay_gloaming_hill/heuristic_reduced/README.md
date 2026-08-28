@@ -1,8 +1,8 @@
-# heuristic_reduced (placeholder - not generated)
+# heuristic_reduced (inactive placeholder - not generated)
 
-Reserved for the later localisation-aware approximate skeletonisation, which is
-only built if exact hydraulic simplification proves insufficient at the design
-note's decision gate. It would start from `../exact_reduced/`, not from
-`../parent/`.
+This directory was reserved for a possible localisation-aware approximate
+skeletonisation. Phase 9 selected Outcome A: the exact-reduced representation
+is sufficient and Phase 10 is not required. The placeholder is retained only
+to make that phase boundary explicit.
 
-Nothing has been generated here and nothing is implemented.
+Nothing has been generated here and no heuristic reduction is implemented.

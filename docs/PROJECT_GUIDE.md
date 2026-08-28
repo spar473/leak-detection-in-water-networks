@@ -151,13 +151,26 @@ attributable without relying on node/sensor counts alone:
   localisation_validation/`. Completed Phase 8 evidence using canonical-parent
   nonlinear truth, shared noise, five established estimators, and parent-node
   scoring. Exact matches Parent for every estimator. Map effects are
-  estimator-dependent: noisy Top-1 gaps span -0.533 to +0.059. This package is
-  an input to Phase 9 and does not make the go/no-go decision.
+  estimator-dependent: noisy Top-1 gaps span -0.533 to +0.059.
+- `phase9_decision`: `data/network_design/titahi_bay_gloaming_hill/
+  phase9_decision/`. Completed exact-sufficiency closeout. A matched 40-solve
+  benchmark measured medians of 44.739 s (Parent), 0.589 s (Exact), and 0.242 s
+  (Map), or observed Parent/arm speed-ups of 75.95x and 184.84x. Exact passes
+  the hydraulic-to-localisation closeout and is operationally manageable.
+  Outcome A stops at Exact; Phase 10 was not implemented.
 
-The eventual scientific architecture is that single canonical `parent` with
-multiple named reductions built from it: `map_reduced` and `exact_reduced`
-(built), and `heuristic_reduced` (only later, if required). Only
-`heuristic_reduced/` remains a labelled placeholder.
+- Workstream closeout index:
+  `data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`.
+  This compact manifest links the frozen source and every Phase 2-9 package by
+  dataset identity and manifest SHA-256. `NETWORK_REDESIGN_CLOSEOUT.csv` is the
+  reusable Parent/Exact/Map summary table; neither file duplicates large
+  arrays.
+
+The scientific architecture is one canonical `parent` with two named
+reductions built from it: `map_reduced` and `exact_reduced`. Phase 9 recommends
+`exact_reduced` for downstream controlled work. `heuristic_reduced/` remains a
+labelled, inactive placeholder because no scientific or computational need for
+Phase 10 was demonstrated.
 
 All three reduction arms share one hydraulic parent, whose solver-facing graph
 carries exactly one hydraulic representative per endpoint pair.
@@ -441,11 +454,11 @@ materially fragile at `1e-8 m`. See
    1e-3 to 5e-2 m3/s it is 1x to 72x that network's total consumer demand
    (~0.70 L/s), does not converge for a large share of candidates, and exceeds
    90% linearisation error.
-13. Make the Option B Phase 9 exact-reduction sufficiency decision separately.
-    Phase 8 now supplies controlled localisation evidence, including exact
-    Parent/Exact agreement and estimator-dependent Map distortion, but it does
-    not supply a full within-arm nonlinear runtime comparison or authorize a
-    heuristic-reduction go/no-go conclusion.
+13. Treat the Option B network-redesign sequence as closed at Exact unless a
+    new concrete workflow breaches the fixed Phase 9 manageability criterion.
+    Phase 9 selected Outcome A after a matched Parent/Exact/Map forward
+    benchmark and the complete hydraulic-to-localisation closeout. Do not start
+    heuristic reduction merely to obtain a smaller node count.
 
 ## Detailed records
 

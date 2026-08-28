@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-08-28T00:20:13+00:00",
+  "timer": "time.perf_counter (monotonic wall clock)",
+  "repetitions": 3,
+  "warmup": "one unmeasured base solve per arm",
+  "scenario_contract": "base, state 195 minimum, state 34 median, state 114 peak; baseline plus 9 unique locations at 10% demand",
+  "arm_order": "rotated deterministically by repetition",
+  "python": "3.12.10",
+  "python_implementation": "CPython",
+  "platform": "Windows-11-10.0.22621-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cpu_count": 28,
+  "numpy": "2.0.0",
+  "upstream_manifest_sha256": {
+    "parent": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+    "parent_experiment": "0882cbef0fe42372e75e294d0557e39e08d4c98b1326d9d6e02f61ae5e57d2d7",
+    "parent_hydraulic": "62d303749b4cdac53460da8569d7c99be3239c04dde4eb6a60cf142f513e872a",
+    "exact_reduced": "cd485d90ec6f8ed8b1caa284e841756fc5eb4479a9769c8c210130d9b9666aa9",
+    "map_reduced": "daa5e334b4a27e1550e93584157adbd2d6a205c2aa9213f21e478ffbbb79fc52",
+    "sensitivity_validation": "429f2254bf366e2d25a185b4e892d7281147469fd297922bf69245248ef00a8d"
+  },
+  "criteria_sha256": "fb4e93a1339a5d0aeb1ee8bd77a5e8eb3faabdd02567b7bc5892f341d17c9003"
+}

@@ -1,0 +1,45 @@
+relative_path,bytes,mib,category,role,git_recommendation
+array_schema.json,1738,0.0016574859619140625,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+c1_diagnostic.csv,29696,0.0283203125,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+c2_c8_confusion.csv,8952,0.00853729248046875,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+candidate_level_metrics.csv,249295,0.2377462387084961,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+determinism_check.json,676,0.000644683837890625,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+figures/A_estimator_performance_by_network.pdf,21929,0.020913124084472656,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/A_estimator_performance_by_network.png,113345,0.1080942153930664,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/B_ranked_set_performance.pdf,20000,0.019073486328125,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/B_ranked_set_performance.png,83045,0.07919788360595703,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/C_physical_localisation_distance.pdf,16880,0.0160980224609375,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/C_physical_localisation_distance.png,82556,0.07873153686523438,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/D_c1_diagnostic.pdf,18527,0.017668724060058594,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/D_c1_diagnostic.png,70144,0.06689453125,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/E_c2_c8_confusion.pdf,16200,0.01544952392578125,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/E_c2_c8_confusion.png,87261,0.08321857452392578,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/F_runtime_versus_fidelity.pdf,18881,0.018006324768066406,plot,report figure,commit if cited; reproducibly regenerate otherwise
+figures/F_runtime_versus_fidelity.png,78324,0.07469558715820312,plot,report figure,commit if cited; reproducibly regenerate otherwise
+full_run_summary.json,1309,0.0012483596801757812,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+gate_results.json,31746,0.030275344848632812,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+gate_truth_observations.npz,27428,0.026157379150390625,nonlinear_truth_evidence,avoids expensive parent truth regeneration and supports audit,"retain; ordinary Git is acceptable at current size, or LFS if policy changes"
+MANIFEST.json,6662,0.0063533782958984375,provenance,"defines protocol, schema, interpretation, or hashes",commit in ordinary Git
+metadata.json,5552,0.0052947998046875,provenance,"defines protocol, schema, interpretation, or hashes",commit in ordinary Git
+noise_level_metrics.csv,4034,0.0038471221923828125,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+noise_realizations.npy,13063808,12.4586181640625,large_reproducible_array,supports exact prediction/order audit and avoids expensive regeneration,Git LFS (already configured); do not place the binary in ordinary Git
+observation_case_index.csv,1050,0.0010013580322265625,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+observation_index.csv,408700,0.3897666931152344,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+parent_exact_equivalence_check.csv,6468,0.006168365478515625,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+parent_exact_full_equivalence_check.csv,1510,0.0014400482177734375,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+point_metrics.csv,9923,0.009463310241699219,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+PREREGISTRATION.json,7518,0.0071697235107421875,provenance,"defines protocol, schema, interpretation, or hashes",commit in ordinary Git
+raw_estimator_scores.npy,168739328,160.92236328125,large_reproducible_array,supports exact prediction/order audit and avoids expensive regeneration,Git LFS (already configured); do not place the binary in ordinary Git
+raw_record_order.npy,42184928,40.230682373046875,large_reproducible_array,supports exact prediction/order audit and avoids expensive regeneration,Git LFS (already configured); do not place the binary in ordinary Git
+README.md,5335,0.005087852478027344,provenance,"defines protocol, schema, interpretation, or hashes",commit in ordinary Git
+runtime_summary.csv,1368,0.00130462646484375,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+set_metrics.csv,22020,0.020999908447265625,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+solver_diagnostics.csv,485465,0.46297550201416016,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+state_level_metrics.csv,3442914,3.283418655395508,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+state_level_parent_map_gap.csv,153583,0.1464681625366211,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+truth_observations.npz,1395602,1.3309497833251953,nonlinear_truth_evidence,avoids expensive parent truth regeneration and supports audit,"retain; ordinary Git is acceptable at current size, or LFS if policy changes"
+truth_observations_checkpoint.npz,1395799,1.3311376571655273,restart_checkpoint,restart aid; redundant with the completed truth artefact,keep locally or in LFS; not essential to reproduce final reported numbers
+unique_location_confusion.csv,139240,0.13278961181640625,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+unique_location_index.csv,166,0.0001583099365234375,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git
+unique_location_order.npy,37966448,36.20762634277344,large_reproducible_array,supports exact prediction/order audit and avoids expensive regeneration,Git LFS (already configured); do not place the binary in ordinary Git
+validation_summary.json,13749,0.013112068176269531,machine_readable_summary,reproduces reported metrics or validation,commit in ordinary Git

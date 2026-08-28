@@ -1,0 +1,73 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_phase9_exact_sufficiency_v1",
+  "files": {
+    "artifact.json": {
+      "bytes": 13118,
+      "sha256": "ea74c70ccc6cc8183341e056f93fb4e78102e3f3f443274b87009b002f7f2bf3"
+    },
+    "artifact_size_audit.csv": {
+      "bytes": 6629,
+      "sha256": "51e7a3fefdba27362ce669c104002eec2e2299e9756ee6b9836c946eff4940dd"
+    },
+    "DECISION_CRITERIA.json": {
+      "bytes": 1629,
+      "sha256": "fb4e93a1339a5d0aeb1ee8bd77a5e8eb3faabdd02567b7bc5892f341d17c9003"
+    },
+    "decision_matrix.csv": {
+      "bytes": 1286,
+      "sha256": "68d7bf87484d83a6d706d9b7fb1770ca929a01f63d4771efee9cd345baad7e6e"
+    },
+    "decision_summary.json": {
+      "bytes": 9609,
+      "sha256": "a5d076962bc1fec659fc31e0ae563feefc22aca13cb954c908f9512327a2e18d"
+    },
+    "determinism_summary.json": {
+      "bytes": 533,
+      "sha256": "8ae34d0385359ba67bda6965dfd69626e6b7f05f3994b502b40ed479840e4c89"
+    },
+    "exact_parent_closeout.csv": {
+      "bytes": 2270,
+      "sha256": "72ed238442fd8027b25734fe5562152dd40a386580bc9c7bb1ff7e9d1a5aff69"
+    },
+    "localisation_metric_summary.csv": {
+      "bytes": 3576,
+      "sha256": "d00048ba0ba8c199b923f4264ab48b19bbe25f529dbc3cda995513a75d23a8ab"
+    },
+    "README.md": {
+      "bytes": 7570,
+      "sha256": "59b26b3b6ba42b3fd2b4444da54757ee6283cec7737b549c7b04713fcbf5565c"
+    },
+    "REPORT_BUILD_STATUS.json": {
+      "bytes": 526,
+      "sha256": "3e4176d6b2bb4f3bee82736c9f1c2c27aada2b9481c9bf31658090f2cc181323"
+    },
+    "ridge_post_analysis.csv": {
+      "bytes": 17755,
+      "sha256": "01859036c71e428459b08f7c9cda2d1a598d33887337687dd0df2c6e1bc52c5c"
+    },
+    "ridge_state_analysis.csv": {
+      "bytes": 106316,
+      "sha256": "b071ac3fca8388ccee095b52ff2a897a654e1a8ee4ee678ab60e9f81fc87d2cb"
+    },
+    "ridge_summary.json": {
+      "bytes": 6492,
+      "sha256": "732c4284ecd84807aa95c1373283523efd9b142d62a395be0cb061fe3ce81353"
+    },
+    "runtime_benchmark.csv": {
+      "bytes": 38848,
+      "sha256": "7ae3a9d0d78056424102f51ae0653636d08625ff691f0c6476ae008504bfbeda"
+    },
+    "runtime_environment.json": {
+      "bytes": 1250,
+      "sha256": "0d932cd72d5fdd16b334f24f385d6d5f7549aa0f948fd216e2b04368b37906ac"
+    },
+    "runtime_summary.csv": {
+      "bytes": 1329,
+      "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+    },
+    "upstream_manifest_audit.json": {
+      "bytes": 2766,
+      "sha256": "54b93a9f2edd42c357ba42d1f4b6bea86c29e445345515523341e3dff8bb6631"
+    }
+  }
+}

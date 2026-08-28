@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "workstream_id": "titahi_bay_gloaming_hill_option_b_network_redesign_v1",
+  "status": "complete",
+  "source_snapshot": {
+    "source_snapshot_id": "map_backed_titahi_bay_20260613",
+    "record_path": "data/network_design/titahi_bay_gloaming_hill/parent/source_snapshot.json",
+    "record_sha256": "348f42b69fa07b8dcec71fd9c62ee1c7634a87eed3f77a17e50745a3e8baec28",
+    "frozen_assets_path": "data/previous_generated/map_backed_titahi_bay_20260613/raw_gis",
+    "all_files_match_expected": true
+  },
+  "packages": [
+    {
+      "role": "canonical_parent",
+      "dataset_id": "titahi_bay_gloaming_hill_parent_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/parent/MANIFEST.json",
+      "manifest_sha256": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+      "declared_files": 13
+    },
+    {
+      "role": "parent_experiment",
+      "dataset_id": "titahi_bay_gloaming_hill_parent_experiment_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/MANIFEST.json",
+      "manifest_sha256": "0882cbef0fe42372e75e294d0557e39e08d4c98b1326d9d6e02f61ae5e57d2d7",
+      "declared_files": 3
+    },
+    {
+      "role": "parent_hydraulic",
+      "dataset_id": "titahi_bay_gloaming_hill_parent_hydraulic_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/parent_hydraulic/MANIFEST.json",
+      "manifest_sha256": "62d303749b4cdac53460da8569d7c99be3239c04dde4eb6a60cf142f513e872a",
+      "declared_files": 8
+    },
+    {
+      "role": "controlled_map",
+      "dataset_id": "titahi_bay_gloaming_hill_map_reduced_controlled_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/MANIFEST.json",
+      "manifest_sha256": "daa5e334b4a27e1550e93584157adbd2d6a205c2aa9213f21e478ffbbb79fc52",
+      "declared_files": 12
+    },
+    {
+      "role": "exact_reduced",
+      "dataset_id": "titahi_bay_gloaming_hill_exact_reduced_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json",
+      "manifest_sha256": "cd485d90ec6f8ed8b1caa284e841756fc5eb4479a9769c8c210130d9b9666aa9",
+      "declared_files": 15
+    },
+    {
+      "role": "hydraulic_validation",
+      "dataset_id": "titahi_bay_gloaming_hill_hydraulic_comparison_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/MANIFEST.json",
+      "manifest_sha256": "1610135cfe2e999cb0ac0abf17581afc6d03d00a8e1fc1508cbe843cc734125a",
+      "declared_files": 4
+    },
+    {
+      "role": "sensitivity_validation",
+      "dataset_id": "titahi_bay_gloaming_hill_sensitivity_validation_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/MANIFEST.json",
+      "manifest_sha256": "429f2254bf366e2d25a185b4e892d7281147469fd297922bf69245248ef00a8d",
+      "declared_files": 36
+    },
+    {
+      "role": "localisation_validation",
+      "dataset_id": "titahi_bay_gloaming_hill_localisation_validation_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation/MANIFEST.json",
+      "manifest_sha256": "86885ca467e3178cdf7c21546fd5d2a64486734b3b45b908e983df79c01fc21b",
+      "declared_files": 43
+    },
+    {
+      "role": "phase9_decision",
+      "dataset_id": "titahi_bay_gloaming_hill_phase9_exact_sufficiency_v1",
+      "manifest_path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/MANIFEST.json",
+      "manifest_sha256": "9467d412204b856e7b31e8cefbc535634b8d8039fefba74319610909c2169ea2",
+      "declared_files": 17
+    }
+  ],
+  "headline": {
+    "parent": {
+      "nodes": 770,
+      "hydraulic_edges": 869
+    },
+    "exact_reduced": {
+      "nodes": 179,
+      "hydraulic_edges": 259
+    },
+    "controlled_map": {
+      "nodes": 45,
+      "hydraulic_edges": 61
+    },
+    "exact_reduction": {
+      "node_reduction_percent": 76.7532,
+      "edge_reduction_percent": 70.1956
+    },
+    "exact_max_retained_node_head_difference_m": 2.6020852139652106e-18,
+    "exact_sensitivity": {
+      "classification": "numerical_precision",
+      "deduplicated_effective_rank": "9/9"
+    },
+    "exact_localisation": "Parent-equivalent for all five established estimators",
+    "observed_parent_over_exact_forward_speedup": 75.95177551250396
+  },
+  "decision": {
+    "value": "stop_at_exact_reduction",
+    "recommended_representation": "exact_reduced",
+    "phase10_required": false
+  },
+  "human_readable_closeout": "data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_CLOSEOUT.csv",
+  "limitations_register": "docs/network_redesign_option_b_design_note.md#57-final-limitations-register"
+}

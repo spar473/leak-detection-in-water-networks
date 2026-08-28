@@ -1,0 +1,12 @@
+{
+  "requested_surface": "portable self-contained HTML technical report",
+  "status": "blocked",
+  "blocker": "Node.js executable is not installed in the declared project environment",
+  "packager": "data-analytics build-report deliver_portable_artifact.mjs",
+  "report_html_created": false,
+  "fallbacks_retained": [
+    "artifact.json",
+    "README.md"
+  ],
+  "reason_no_custom_html_was_created": "The report contract forbids a parallel hand-built HTML renderer that bypasses canonical artifact validation and packaging."
+}

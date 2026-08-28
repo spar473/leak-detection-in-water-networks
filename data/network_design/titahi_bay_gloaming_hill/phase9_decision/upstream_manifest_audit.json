@@ -1,0 +1,77 @@
+{
+  "all_match": true,
+  "packages": [
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/parent/MANIFEST.json",
+      "manifest_sha256": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+      "declared_files": 13,
+      "files_checked": 13,
+      "all_match": true,
+      "problems": [],
+      "package": "parent"
+    },
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/MANIFEST.json",
+      "manifest_sha256": "0882cbef0fe42372e75e294d0557e39e08d4c98b1326d9d6e02f61ae5e57d2d7",
+      "declared_files": 3,
+      "files_checked": 3,
+      "all_match": true,
+      "problems": [],
+      "package": "parent_experiment"
+    },
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/parent_hydraulic/MANIFEST.json",
+      "manifest_sha256": "62d303749b4cdac53460da8569d7c99be3239c04dde4eb6a60cf142f513e872a",
+      "declared_files": 8,
+      "files_checked": 8,
+      "all_match": true,
+      "problems": [],
+      "package": "parent_hydraulic"
+    },
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json",
+      "manifest_sha256": "cd485d90ec6f8ed8b1caa284e841756fc5eb4479a9769c8c210130d9b9666aa9",
+      "declared_files": 15,
+      "files_checked": 15,
+      "all_match": true,
+      "problems": [],
+      "package": "exact_reduced"
+    },
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/map_reduced/MANIFEST.json",
+      "manifest_sha256": "daa5e334b4a27e1550e93584157adbd2d6a205c2aa9213f21e478ffbbb79fc52",
+      "declared_files": 12,
+      "files_checked": 12,
+      "all_match": true,
+      "problems": [],
+      "package": "map_reduced"
+    },
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/MANIFEST.json",
+      "manifest_sha256": "1610135cfe2e999cb0ac0abf17581afc6d03d00a8e1fc1508cbe843cc734125a",
+      "declared_files": 4,
+      "files_checked": 4,
+      "all_match": true,
+      "problems": [],
+      "package": "hydraulic_comparison"
+    },
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/MANIFEST.json",
+      "manifest_sha256": "429f2254bf366e2d25a185b4e892d7281147469fd297922bf69245248ef00a8d",
+      "declared_files": 36,
+      "files_checked": 36,
+      "all_match": true,
+      "problems": [],
+      "package": "sensitivity_validation"
+    },
+    {
+      "manifest": "data/network_design/titahi_bay_gloaming_hill/localisation_validation/MANIFEST.json",
+      "manifest_sha256": "86885ca467e3178cdf7c21546fd5d2a64486734b3b45b908e983df79c01fc21b",
+      "declared_files": 43,
+      "files_checked": 43,
+      "all_match": true,
+      "problems": [],
+      "package": "localisation_validation"
+    }
+  ]
+}

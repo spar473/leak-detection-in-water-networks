@@ -266,12 +266,82 @@ between stages. `--stage all` is available for a deliberate fresh end-to-end
 build, but the explicit sequence above makes the frozen-before-results boundary
 auditable.
 
-The output is
+The Phase 8 output is
 `data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
 Verify `MANIFEST.json`, `gate_results.json`, `determinism_check.json`, and
 `validation_summary.json` before citing results. The package uses nonlinear
 Parent truth and shared noise for all arms; it does not provide the optional
-within-arm nonlinear runtime comparison and makes no Phase 9 decision.
+within-arm nonlinear runtime comparison.
+
+Phase 9 closes that runtime gap with a small matched benchmark and then builds
+the decision package from frozen evidence. Run the stages in this order so the
+criteria exist before timing:
+
+```bash
+python scripts/network_design/build_phase9_decision.py criteria
+python scripts/network_design/build_phase9_decision.py benchmark --repetitions 3
+python scripts/network_design/build_phase9_decision.py finalize
+python scripts/network_design/build_phase9_decision.py determinism-check
+python scripts/network_design/build_phase9_decision.py manifest
+python scripts/network_design/build_phase9_decision.py workstream-closeout
+pytest tests/test_phase9_decision.py
+```
+
+The benchmark covers the reference/base state and controlled states 195
+(minimum demand), 34 (median demand), and 114 (peak demand), using one baseline
+plus all nine unique 10%-leak locations. It does not rerun Phase 8 or rebuild a
+sensitivity tensor. The output is
+`data/network_design/titahi_bay_gloaming_hill/phase9_decision/`. Outcome A is
+the generated result: stop at Exact; do not run Phase 10.
+
+`artifact.json` is the canonical portable-report input. Creating `report.html`
+also requires Node.js and the Data Analytics report packager. Node.js is not a
+declared project dependency and was unavailable for the retained build, so
+`REPORT_BUILD_STATUS.json` records the blocker and `README.md` is the readable
+report. Do not replace the packager with hand-written HTML.
+
+## Option B verification-first reproduction path
+
+Use this ten-step map when auditing the completed workstream. Verification of
+retained manifests and contract tests is normally sufficient; the regeneration
+commands above are only for a deliberate clean rebuild. One builder can produce
+more than one package, as noted below.
+
+1. Verify the frozen source snapshot without writing:
+   `python -c "from scripts.network_design.source_snapshot import verify_snapshot; assert verify_snapshot()['all_files_match_expected']"`.
+2. Verify Parent with `pytest tests/test_canonical_parent_network.py`; rebuild
+   only when authorised with
+   `python scripts/network_design/build_parent_network.py --determinism-check`.
+3. Build/verify controlled Map with
+   `python scripts/network_design/build_map_reduced_controlled.py --determinism-check`
+   and `pytest tests/test_controlled_map_reduced_arm.py`.
+4. The same controlled-Map command creates `parent_experiment/`; its manifest
+   and role crosswalks are covered by the same contract test.
+5. `python scripts/network_design/build_exact_reduced.py --determinism-check`
+   creates the retained `parent_hydraulic/` case.
+6. The same exact builder creates `exact_reduced/`.
+7. The same exact builder creates `hydraulic_comparison/`; verify all three
+   outputs with `pytest tests/test_exact_network_reduction.py`.
+8. Build/verify sensitivity with
+   `python scripts/network_design/build_sensitivity_validation.py --determinism-check`
+   and `pytest tests/test_sensitivity_preservation.py`.
+9. Run localisation only through the preregister/gates/full/finalize sequence
+   shown above, then verify with `pytest tests/test_localisation_validation.py`.
+   The retained full stage is expensive and should not be rerun merely to read
+   its already-manifested results.
+10. Inspect `phase9_decision/decision_summary.json`, verify with
+    `pytest tests/test_phase9_decision.py`, and regenerate only the compact
+    repository index with
+    `python scripts/network_design/build_phase9_decision.py workstream-closeout`.
+
+The final index is
+`data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`;
+the companion `NETWORK_REDESIGN_CLOSEOUT.csv` is the report-ready comparison.
+A clone with Git LFS materialised contains the frozen GIS, small manifests and
+summaries, and the four large Phase 8 arrays needed for full audit. The
+`truth_observations_checkpoint.npz` file is a retained frozen restart aid, not a
+source of final reported values. Future equivalent checkpoints should remain
+local-only unless a frozen manifest explicitly requires them.
 
 ## Current benchmark commands
 

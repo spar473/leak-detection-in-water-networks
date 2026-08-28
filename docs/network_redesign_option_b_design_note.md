@@ -1815,44 +1815,58 @@ preregistered H2 nearest-signature-robustness and H3 uniform
 amplitude-sensitive-degradation expectations were not supported; the C1
 near-unobservability (H4), C2/C8 artificial-confusion (H5), and across-state
 robustness (H6) diagnostics were supported. These mixed estimator-specific
-effects are evidence for the separate Phase 9 decision, not that decision.
+effects became one input to Phase 9, which subsequently selected Outcome A.
 
 ---
 
-# 47. Phase 9 — Decision Gate
+# 47. Phase 9 — Exact-sufficiency decision
 
-After exact reduction, ask:
+Phase 9 is complete. It asked whether the analytically exact 179-node
+reduction is sufficient for the project's remaining computational and
+experimental work. The criteria were written before the supplemental timing
+benchmark and covered fidelity, runtime/manageability, additional heuristic
+complexity, and research value.
 
-> Is exact hydraulic simplification sufficient for the project's computational and experimental needs?
+All eight upstream manifests passed before analysis. The Phase 8 runtime log
+contained a measured 10,552.1 s Parent truth build for 9,072 nonlinear
+scenarios and per-estimator inverse times, but no matched forward timing for
+Exact or Map. Phase 9 therefore ran only a small matched benchmark: base plus
+states 195 (minimum demand), 34 (median demand), and 114 (peak demand), with a
+baseline and all nine unique 10%-leak locations in each state. Three repeated
+40-solve suites gave these median wall times:
 
-Possible outcomes:
+| Arm | Nodes | Edges | Median 40-solve suite | Observed Parent/arm speed-up |
+|---|---:|---:|---:|---:|
+| Parent | 770 | 869 | 44.739 s | 1.00x |
+| Exact | 179 | 259 | 0.589 s | 75.95x |
+| Map | 45 | 61 | 0.242 s | 184.84x |
 
-## Outcome A — Yes
+These are empirical wall-clock ratios, not asymptotic-complexity claims. A
+median-solve planning projection for an Exact 337-state, 11-solve-per-state
+sensitivity-style workload is about 54.2 s; it is not a measured full sweep.
+The measured Exact inverse evaluation over all five Phase 8 estimators totals
+163.6 s. No identified remaining experiment, plot, selected robustness run, or
+reproduction workflow is blocked by the 179-node representation.
 
-Stop.
+The scientific closeout passes across hydraulics, sensitivity, ambiguity,
+deduplicated rank, point localisation, shortlist/set localisation, magnitude
+estimation, state robustness, and noise robustness. Secondary raw 10-record
+metrics can differ for NNLS/LASSO because coefficient mass at duplicate records
+C6/C9 is non-identifiable; unique-location rankings and primary metrics match.
 
-The project does not need heuristic skeletonisation.
-
-This is a valid and desirable outcome.
+**Outcome A — stop at exact reduction.** `exact_reduced` is the recommended
+representation for downstream controlled work. Phase 10 is neither
+scientifically nor computationally necessary for the stated project objective.
+The compact evidence is under `phase9_decision/`; no scientific arm was
+regenerated or changed.
 
 ---
 
-## Outcome B — No
+# 48. Phase 10 — Heuristic Skeletonisation (not activated)
 
-Continue to localisation-aware heuristic skeletonisation.
-
-The decision should be based on evidence such as:
-
-- reduction ratio;
-- sensitivity-build time;
-- nonlinear solve time;
-- memory usage;
-- localisation quality;
-- parent-network size.
-
----
-
-# 48. Phase 10 — Heuristic Skeletonisation
+Phase 9 concluded that this phase is not required. The outline below is
+retained only as a contingency if a future, concrete workflow breaches the
+fixed manageability criterion; it is not an active implementation plan.
 
 Start from the exact-reduced network.
 
@@ -1886,9 +1900,11 @@ Optionally use random restarts if reduction order is unstable.
 
 ---
 
-# 49. Computational Efficiency Improvements
+# 49. Computational Efficiency Improvements (inactive contingency)
 
-The heuristic will be expensive if every candidate requires a complete sensitivity rebuild.
+If a future project reopens heuristic reduction, it would be expensive if
+every candidate required a complete sensitivity rebuild. This is not an active
+Phase 10 plan.
 
 Use the optimisation-course principle:
 
@@ -1915,9 +1931,9 @@ The intended end-state comparison is:
 | Network | Reduction philosophy | Nodes | Pipes | Hydraulic error | Signature preservation | Ambiguity change | Localisation performance | Runtime |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Parent | Common reference | 770 | 869 | — | — | — | noisy Top-1 0.302-0.666 by estimator | hydraulic reference |
-| Map-reduced | Existing geographic/topological method | 45 | 61 | max 0.3819 m at anchors | materially distorted | materially changed | noisy Top-1 0.133-0.436; gaps -0.533 to +0.059 | full nonlinear runtime not measured here |
-| Exact-reduced | Analytically safe hydraulic simplification | 179 | 259 | 2.60e-18 m (numerical precision) | preserved to numerical precision | unchanged to numerical precision | identical to Parent for all five estimators | full nonlinear runtime not measured here |
-| Heuristic-reduced | Localisation-aware approximate reduction | TBD | TBD | Controlled | Controlled | Controlled | Controlled | Target fast |
+| Map-reduced | Existing geographic/topological method | 45 | 61 | max 0.3819 m at anchors | materially distorted | materially changed | noisy Top-1 0.133-0.436; gaps -0.533 to +0.059 | 0.242 s matched 40-solve median; 184.84x Parent/Map |
+| Exact-reduced | Analytically safe hydraulic simplification | 179 | 259 | 2.60e-18 m (numerical precision) | preserved to numerical precision | unchanged to numerical precision | identical primary location-aware behaviour to Parent for all five estimators | 0.589 s matched 40-solve median; 75.95x Parent/Exact |
+| Heuristic-reduced | Localisation-aware approximate reduction | not built | not built | not evaluated | not evaluated | not evaluated | not evaluated | Phase 9 found no need |
 
 Hydraulic, sensitivity, and localisation columns are **as-built measurements**
 over the 336 controlled demand states. Localisation uses canonical-parent
@@ -1954,10 +1970,12 @@ estimator-dependent Map distortion.** Under 0.1 mm noise, Exact matches Parent
 for all five estimators. Map materially degrades NNLS, nearest signature,
 LASSO, and the known-magnitude Oracle matched filter, while Ridge improves by
 0.059 Top-1. C1 remains markedly weak and C2/C8 cross-confusion increases in
-the Map arm. Therefore the result is not a universal ordering of estimators or
-a Phase 9 go/no-go decision. It is the controlled evidence needed for that
-later decision, with full nonlinear arm-runtime evidence still outside this
-phase.
+the Map arm. Ridge's increase is concentrated in C2, C8, C6/C9, and C7 while
+five other locations deteriorate; no-noise Ridge Top-1 falls from 0.889 to
+0.444, Top-5 falls under noise, and relative coefficient calibration worsens.
+The safest interpretation is an estimator-specific interaction with a
+misspecified matrix, not evidence that Map is a better representation. Phase 9
+used this result together with matched runtime evidence and selected Outcome A.
 
 
 ---
@@ -2060,21 +2078,24 @@ The answer is evaluated through:
 }
 \]
 
-The current n45/s12 network remains important as the existing **map-reduced baseline**.
+The historical n45/s12 network remains important as historical project
+evidence for earlier estimator and sensor-placement work. It is not claimed to
+be byte-derived from the frozen Parent snapshot. The separately rebuilt
+`map_reduced` arm is the controlled pragmatic geography/topology-driven
+comparator.
 
-The new work does not invalidate it.
-
-Instead, the new framework makes it possible to answer whether:
-
-1. the existing map reduction is already adequate;
-2. exact hydraulic simplification provides a stronger representation;
-3. additional localisation-aware heuristic reduction can achieve better computational scaling without unacceptable information loss.
+The completed evidence answers the representation question: Exact preserves
+the defined controlled experiment and is operationally manageable; Map changes
+the physics and estimator behaviour; no heuristic arm is required.
 
 ---
 
 # 54. Condensed Implementation Sequence
 
 For quick reference:
+
+This records the original gated sequence. The gate resolved **YES** at Phase 9;
+the listed heuristic and local-search branches were not activated.
 
 ```text
 1. Preserve current n45/s12 baseline
@@ -2135,6 +2156,139 @@ For quick reference:
 9. **Validate across multiple steady hydraulic states.**
 10. **Validate sensitivity-matrix preservation, not only heads and flows.**
 11. **Use actual localisation performance as the final acceptance criterion.**
-12. **Only build heuristic skeletonisation if exact reduction is not sufficient.**
+12. **Do not build heuristic skeletonisation: Phase 9 found Exact sufficient.**
 13. **Keep advanced Kron/local-equivalent elimination outside the initial implementation.**
 14. **Keep the main project aim unchanged: sparse-pressure leak localisation.**
+
+---
+
+# 56. Final workstream methods summary
+
+## A. Why the old reduction was revisited
+
+The historical 45-node/12-sensor package supported earlier estimator and
+sensor-placement work, but its relationship to a frozen parent snapshot was
+not auditable. Option B therefore separated network-representation fidelity
+from estimator behaviour.
+
+## B. Frozen GIS to canonical parent
+
+The public-GIS snapshot `map_backed_titahi_bay_20260613` was frozen with file
+hashes and converted into a 770-node, 869-pipe canonical controlled hydraulic
+reference. “Canonical” refers to this experiment's auditable reference, not a
+complete or calibrated real DMA.
+
+## C. Protected experimental roles
+
+The fixed-head source, comparison anchors, demand nodes, the inherited 12
+sensor locations, and leak-candidate nodes were protected. Parent identities
+were carried through crosswalks so all arms used the same experimental roles.
+
+## D. Exact reduction operations
+
+Only zero-demand dead-end pruning, zero-demand unprotected degree-2 series
+contraction, exact Hazen-Williams series resistance, reduction-created parallel
+equivalence, and conservative inert-appendage handling were permitted. No
+flow-dependent star-mesh approximation was used.
+
+## E. Size result
+
+The exact rules reduced 770 nodes / 869 pipes to 179 nodes / 259 hydraulic
+edges: 76.7532% fewer nodes and 70.1956% fewer edges. The controlled pragmatic
+Map comparator has 45 nodes / 61 pipes but uses a different,
+non-equivalence-preserving reduction method.
+
+## F. Hydraulic validation
+
+Across 336 controlled demand states, Parent/Exact maximum retained-node head
+difference was 2.6021e-18 m. Parent/Map maximum common-anchor error was 0.3819
+m with 0.1261 m RMSE.
+
+## G. Sensitivity validation
+
+Across the reference state plus 336 controlled states, Parent/Exact finite-leak
+sensitivity matrices matched to numerical precision and retained 9/9
+deduplicated effective rank. Map retained 8/9 rank and materially changed
+column scale, direction, and ambiguity.
+
+## H. Localisation validation
+
+Canonical-parent nonlinear observations and shared noise were evaluated with
+identical Parent, Exact, and Map inverse protocols. Exact matched Parent's
+primary point, shortlist/set, magnitude, state, and noise behaviour across all
+five established estimators. Map effects were estimator-dependent, including a
+pooled Ridge Top-1 increase that did not restore hydraulic or sensitivity
+fidelity.
+
+## I. Runtime result
+
+The matched selected 40-solve benchmark measured medians of 44.739 s for
+Parent, 0.589 s for Exact, and 0.242 s for Map. Parent/Exact observed speed-up
+was 75.95x. These are empirical wall-clock ratios, not complexity claims.
+
+## J. Why heuristic reduction was rejected
+
+Exact has no measured scientific information loss in the defined experiment,
+is operationally manageable, and already provides substantial size and runtime
+reduction. A heuristic arm would add approximation choices, order/search
+dependence, new validation, and reporting burden without answering a necessary
+project question. Phase 9 therefore selected Outcome A.
+
+---
+
+# 57. Final limitations register
+
+These limitations are retained as boundaries, not silently repaired:
+
+- The canonical Parent is based on public GIS; it is not a calibrated
+  operational digital twin or a claim of a complete real DMA.
+- The hydraulic experiment uses a single fixed-head source abstraction.
+- Original GIS parallel records use representative-only hydraulic treatment;
+  only parallelism created by exact reduction is combined analytically.
+- Parent v1 leaves 487 recoverable pre-1970 installation dates unparsed.
+- Experimental demands are synthetic.
+- The 12 sensors are inherited fixed locations, not locations optimised on the
+  Parent.
+- The sensitivity matrix uses a forward finite difference with
+  `epsilon = 1e-5 m3/s`; it is a finite-leak secant response, not a true
+  infinitesimal derivative.
+- C6 and C9 occupy the same node, PN0466, and are structurally
+  indistinguishable. Primary scoring therefore uses nine unique locations
+  while retaining the ten raw records for audit compatibility.
+- The remaining 134 unprotected Exact nodes are nonlinear degree-3-or-higher
+  junctions. The implemented flow-independent exact rules cannot eliminate
+  them; doing so would require an approximate transformation.
+- The historical n45/s12 package is not byte-derived from the frozen canonical
+  Parent snapshot.
+
+---
+
+# 58. Final phase status
+
+| Phase | Status | Closeout |
+|---:|---|---|
+| 0 | Complete | Historical baseline preserved. |
+| 1 | Complete | Existing paths, references, and reduction assumptions audited. |
+| 2 | Complete | Frozen-GIS canonical Parent established. |
+| 3 | Complete | Controlled pragmatic Map comparator established. |
+| 4 | Complete | Analytically Exact reduction established. |
+| 5 | Complete | Identity, crosswalk, provenance, and manifest chain established. |
+| 6 | Complete | Hydraulic equivalence/distortion validated. |
+| 7 | Complete | Sensitivity, ambiguity, and rank validated. |
+| 8 | Complete | Controlled localisation validation completed. |
+| 9 | Complete | Outcome A selected; Exact is sufficient. |
+| 10 | Not required | No heuristic reduction was implemented or generated. |
+
+---
+
+# 59. Final reusable closeout artefacts
+
+The repository-level machine-readable entry point is
+`data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`.
+It references the frozen source and all package manifests by identity and
+SHA-256 without duplicating large evidence. The companion
+`NETWORK_REDESIGN_CLOSEOUT.csv` provides the Parent/Exact/Map size, fidelity,
+noisy Top-1, and observed runtime comparison used by final reporting. Map's
+Ridge result must be read with its qualification: Map's estimator response is
+estimator-dependent while its hydraulic and sensitivity representations are
+materially distorted.

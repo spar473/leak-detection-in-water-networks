@@ -1,0 +1,381 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Phase 9 exact-sufficiency decision",
+    "description": "Technical closeout of exact-reduction fidelity, runtime, and project sufficiency.",
+    "generatedAt": "2026-08-28T00:20:13+00:00",
+    "sources": [
+      {
+        "id": "phase9",
+        "label": "Phase 9 derived evidence",
+        "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision",
+        "query": {
+          "description": "Deterministic analysis of frozen Phase 5--8 evidence plus matched timing benchmark",
+          "language": "Python",
+          "tables_used": [
+            "runtime_benchmark.csv",
+            "exact_parent_closeout.csv",
+            "decision_matrix.csv"
+          ],
+          "metric_definitions": [
+            "Observed speed-up = median Parent selected-suite wall time / median arm selected-suite wall time",
+            "Noisy Top-1 = unique-parent-location macro accuracy under 0.1 mm sensor noise, averaged over five estimators for chart context"
+          ]
+        }
+      },
+      {
+        "id": "phase8",
+        "label": "Phase 8 localisation validation",
+        "path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation"
+      }
+    ],
+    "cards": [
+      {
+        "id": "outcome",
+        "dataset": "headline",
+        "description": "Evidence-led Phase 9 decision outcome.",
+        "sourceId": "phase9",
+        "metrics": [
+          {
+            "label": "Outcome",
+            "field": "outcome"
+          }
+        ]
+      },
+      {
+        "id": "exact-speedup",
+        "dataset": "headline",
+        "description": "Matched 40-solve forward-suite median Parent/Exact ratio.",
+        "sourceId": "phase9",
+        "metrics": [
+          {
+            "label": "Parent / Exact speed-up",
+            "field": "exact_speedup",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "exact-nodes",
+        "dataset": "headline",
+        "description": "Nodes in the analytically exact reduction.",
+        "sourceId": "phase9",
+        "metrics": [
+          {
+            "label": "Exact nodes",
+            "field": "exact_nodes",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "runtime-by-arm",
+        "title": "Matched forward-suite runtime by network arm",
+        "subtitle": "Median wall time for 40 solves; three repetitions; Map is a different methodology, not an exact-reduction step",
+        "type": "bar",
+        "dataset": "arm_runtime",
+        "sourceId": "phase9",
+        "encodings": {
+          "x": {
+            "field": "arm_label",
+            "type": "nominal",
+            "label": "Network arm"
+          },
+          "y": {
+            "field": "median_s",
+            "type": "quantitative",
+            "label": "Median runtime",
+            "unit": "s"
+          },
+          "tooltip": [
+            {
+              "field": "nodes",
+              "type": "quantitative",
+              "label": "Nodes"
+            },
+            {
+              "field": "edges",
+              "type": "quantitative",
+              "label": "Edges"
+            },
+            {
+              "field": "p25_s",
+              "type": "quantitative",
+              "label": "p25",
+              "unit": "s"
+            },
+            {
+              "field": "p75_s",
+              "type": "quantitative",
+              "label": "p75",
+              "unit": "s"
+            },
+            {
+              "field": "parent_over_arm_speedup",
+              "type": "quantitative",
+              "label": "Parent / arm speed-up"
+            },
+            {
+              "field": "location_equivalence_top1_macro",
+              "type": "quantitative",
+              "label": "Mean noisy Top-1"
+            }
+          ]
+        },
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "decision-table",
+        "title": "Phase 9 decision matrix",
+        "subtitle": "Criteria were fixed before the supplemental benchmark",
+        "dataset": "decision_matrix",
+        "sourceId": "phase9",
+        "defaultSort": {
+          "field": "order",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "columns": [
+          {
+            "field": "criterion",
+            "label": "Criterion",
+            "type": "text"
+          },
+          {
+            "field": "evidence",
+            "label": "Evidence",
+            "type": "text"
+          },
+          {
+            "field": "exact_result",
+            "label": "Exact result",
+            "type": "text"
+          },
+          {
+            "field": "implication",
+            "label": "Implication",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Phase 9 exact-sufficiency decision",
+        "layout": "full"
+      },
+      {
+        "id": "summary",
+        "type": "markdown",
+        "body": "## Technical summary\n\nThe evidence leads to **Outcome A \u2014 stop at exact reduction**. Exact preserves every tested scientific layer and the matched benchmark makes the remaining workflow operationally manageable. Further approximate reduction is therefore neither scientifically nor computationally necessary for the stated research objective.",
+        "layout": "full"
+      },
+      {
+        "id": "metrics",
+        "type": "metric-strip",
+        "cardIds": [
+          "outcome",
+          "exact-speedup",
+          "exact-nodes"
+        ],
+        "layout": "full"
+      },
+      {
+        "id": "runtime-text",
+        "type": "markdown",
+        "body": "## Runtime evidence supports operational sufficiency\n\nPhase 8 measured Parent truth generation and inverse evaluation, but not matched hydraulic solves for all arms. Phase 9 therefore added only a small deterministic benchmark. The chart shows the median total time for the identical 40-solve suite. Ratios are empirical and are not claims about asymptotic complexity.",
+        "layout": "full"
+      },
+      {
+        "id": "runtime-chart",
+        "type": "chart",
+        "chartId": "runtime-by-arm",
+        "layout": "full"
+      },
+      {
+        "id": "ridge",
+        "type": "markdown",
+        "body": "## Ridge's pooled Top-1 increase does not establish a better representation\n\nThe candidate-, noise-, state-, shortlist-, distance-, and magnitude-level diagnostics are reported from existing Phase 8 outputs. They support an estimator-dependent interaction with a misspecified matrix, but do not isolate one causal mechanism.",
+        "layout": "full"
+      },
+      {
+        "id": "matrix-heading",
+        "type": "markdown",
+        "body": "## Decision matrix",
+        "layout": "full"
+      },
+      {
+        "id": "matrix",
+        "type": "table",
+        "tableId": "decision-table",
+        "layout": "full"
+      },
+      {
+        "id": "limits",
+        "type": "markdown",
+        "body": "## Scope and limitations\n\nExact means analytically exact for the defined steady-state controlled experiment; it is not a universal physical-equivalence claim. The runtime projection is a planning estimate from matched wall-clock samples. Map remains the original pragmatic geography/topology-driven baseline and is not an exact-reduction continuum point.",
+        "layout": "full"
+      },
+      {
+        "id": "next",
+        "type": "markdown",
+        "body": "## Recommended next step\n\nUse the 179-node Exact arm for downstream controlled work. Preserve Parent as the canonical controlled reference and Map as the pragmatic non-equivalent baseline. Do not start Phase 10 unless a new, concrete workflow later breaches the fixed runtime criterion.",
+        "layout": "full"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-28T00:20:13+00:00",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "outcome": "A",
+          "exact_speedup": 75.95177551250396,
+          "map_speedup": 184.8398727433241,
+          "exact_nodes": 179
+        }
+      ],
+      "arm_runtime": [
+        {
+          "arm": "exact_reduced",
+          "arm_label": "Exact",
+          "methodology": "analytically exact reduction",
+          "nodes": 179,
+          "edges": 259,
+          "median_s": 0.5890388999832775,
+          "p25_s": 0.5885947499773447,
+          "p75_s": 0.5914539999794197,
+          "parent_over_arm_speedup": 75.95177551250396,
+          "location_equivalence_top1_macro": 0.5253747795414462,
+          "n": 3
+        },
+        {
+          "arm": "map_reduced",
+          "arm_label": "Map",
+          "methodology": "pragmatic geography/topology baseline",
+          "nodes": 45,
+          "edges": 61,
+          "median_s": 0.2420394995715447,
+          "p25_s": 0.24111749965231655,
+          "p75_s": 0.24388449970865425,
+          "parent_over_arm_speedup": 184.8398727433241,
+          "location_equivalence_top1_macro": 0.3164256319811875,
+          "n": 3
+        },
+        {
+          "arm": "parent",
+          "arm_label": "Parent",
+          "methodology": "canonical controlled hydraulic reference",
+          "nodes": 770,
+          "edges": 869,
+          "median_s": 44.738550299662165,
+          "p25_s": 44.56910949992016,
+          "p75_s": 44.890095350157935,
+          "parent_over_arm_speedup": 1.0,
+          "location_equivalence_top1_macro": 0.5253747795414462,
+          "n": 3
+        }
+      ],
+      "decision_matrix": [
+        {
+          "order": 1,
+          "criterion": "Hydraulic fidelity",
+          "evidence": "336 controlled states",
+          "exact_result": "max retained-node difference 2.60e-18 m; PASS",
+          "implication": "preserved to numerical precision"
+        },
+        {
+          "order": 2,
+          "criterion": "Sensitivity fidelity",
+          "evidence": "337 states",
+          "exact_result": "max A-entry difference 1.085e-13; PASS",
+          "implication": "preserved to numerical precision"
+        },
+        {
+          "order": 3,
+          "criterion": "Localisation fidelity",
+          "evidence": "5 estimators; point, set, magnitude, state, noise",
+          "exact_result": "primary location-aware metrics match; magnitude deltas are numerical",
+          "implication": "no measured inverse-task information loss"
+        },
+        {
+          "order": 4,
+          "criterion": "Node reduction",
+          "evidence": "770 to 179",
+          "exact_result": "76.75% fewer nodes",
+          "implication": "substantial exact simplification already achieved"
+        },
+        {
+          "order": 5,
+          "criterion": "Edge reduction",
+          "evidence": "869 to 259",
+          "exact_result": "70.20% fewer hydraulic edges",
+          "implication": "substantial exact simplification already achieved"
+        },
+        {
+          "order": 6,
+          "criterion": "Runtime reduction",
+          "evidence": "matched 40-solve suite, 3 repetitions",
+          "exact_result": "75.95x Parent/Exact observed speed-up",
+          "implication": "meets the pre-fixed runtime rule"
+        },
+        {
+          "order": 7,
+          "criterion": "Remaining workflow cost",
+          "evidence": "measured suite plus planning projection",
+          "exact_result": "Exact suite median 0.59 s; projected full 337x11 solve workload 54.2 s",
+          "implication": "operationally manageable"
+        },
+        {
+          "order": 8,
+          "criterion": "Additional heuristic complexity",
+          "evidence": "methodological assessment",
+          "exact_result": "new approximation, objective, ordering, search, arm and validation burden",
+          "implication": "not justified without a blocked workflow"
+        },
+        {
+          "order": 9,
+          "criterion": "Scientific need",
+          "evidence": "stated sparse-sensing localisation objective",
+          "exact_result": "smallest possible network is not required",
+          "implication": "Phase 10 adds no necessary project answer"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "phase9",
+      "label": "Phase 9 derived evidence",
+      "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision",
+      "query": {
+        "description": "Deterministic analysis of frozen Phase 5--8 evidence plus matched timing benchmark",
+        "language": "Python",
+        "tables_used": [
+          "runtime_benchmark.csv",
+          "exact_parent_closeout.csv",
+          "decision_matrix.csv"
+        ],
+        "metric_definitions": [
+          "Observed speed-up = median Parent selected-suite wall time / median arm selected-suite wall time",
+          "Noisy Top-1 = unique-parent-location macro accuracy under 0.1 mm sensor noise, averaged over five estimators for chart context"
+        ]
+      }
+    },
+    {
+      "id": "phase8",
+      "label": "Phase 8 localisation validation",
+      "path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation"
+    }
+  ]
+}

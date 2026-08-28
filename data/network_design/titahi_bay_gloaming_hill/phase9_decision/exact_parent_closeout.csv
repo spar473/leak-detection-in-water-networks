@@ -1,0 +1,12 @@
+metric,parent_value,exact_value,difference,tolerance,evidence_scope,verdict,required_for_fidelity,source
+hydraulics: max retained-node head difference (m),0.0,2.6020852139652106e-18,2.6020852139652106e-18,1.3861693592399697e-15,336 controlled states,PASS,True,hydraulic_comparison/hydraulic_comparison_summary.json
+sensitivity: max A-entry difference (m per (m3/s)),0.0,1.084687895058778e-13,1.084687895058778e-13,1.3861693592399696e-10,"337 states, 12 sensors, 10 candidate records",PASS,True,sensitivity_validation/validation_summary.json
+ambiguity: max off-diagonal cosine change,0.0,6.439293542825908e-14,6.439293542825908e-14,1e-12,337 states,PASS,True,sensitivity_validation/validation_summary.json
+effective rank: deduplicated numerical rank,9.0,9.0,0.0,0.0,9 unique locations; rank 9/9 in every state,PASS,True,sensitivity_validation/validation_summary.json
+point localisation: max published metric difference,0.0,0.0,0.0,1e-12,"5 estimators, both noise conditions, 3 magnitudes",PASS,True,localisation_validation/point_metrics.csv
+set/shortlist localisation: max published metric difference,0.0,0.0,0.0,1e-12,Top-3/Top-5 and coefficient-support metrics,PASS,True,localisation_validation/set_metrics.csv
+magnitude estimation: max physical-unit metric difference (m3/s),0.0,1.5999571459368589e-15,1.5999571459368589e-15,1e-12,coefficient estimators where applicable,PASS,True,localisation_validation/candidate_level_metrics.csv
+magnitude estimation: max relative-error metric difference,0.0,2.3505641877363814e-12,2.3505641877363814e-12,1e-09,coefficient estimators where applicable; numerical comparison tolerance,PASS,True,localisation_validation/candidate_level_metrics.csv
+state robustness: max published metric difference,0.0,0.0,0.0,1e-12,336 controlled states,PASS,True,localisation_validation/state_level_metrics.csv
+noise robustness: max published metric difference,0.0,0.0,0.0,1e-12,no noise and 0.1 mm sensor noise,PASS,True,localisation_validation/noise_level_metrics.csv
+secondary raw 10-record compatibility metrics,0.0,0.05555555555555547,0.05555555555555547,,LASSO/NNLS C6-C9 coefficient-allocation non-identifiability; unique-location rankings match,STRUCTURAL DUPLICATE ONLY,False,localisation_validation/validation_summary.json and metric CSVs
