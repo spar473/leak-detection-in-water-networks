@@ -42,6 +42,7 @@ inside the winning block.
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -60,6 +61,72 @@ NONLINEAR_TIE_TOLERANCE: float = 1e-9
 INNER_XTOL: float = 1e-15
 INNER_FTOL: float = 1e-15
 
+#: Relative tolerance for the bounded fallback minimiser, used only when the
+#: trust-region solve cannot return an answer at all.
+#:
+#: ``least_squares(method='trf')`` cannot terminate at a *boundary* optimum here.
+#: TRF scales the gradient by ``d = sqrt(x - lb)``, which goes to zero as the
+#: iterate approaches ``q = 0``, and the trust-radius update divides by its norm:
+#: ``Delta / 0`` overflows to infinity, the augmented Jacobian fills with NaN and
+#: the SVD inside the step computation raises ``ValueError: array must not contain
+#: infs or NaNs``. The optimality-based exit that would normally stop the
+#: iteration first is disabled, because ``gtol=None`` is set deliberately above so
+#: that the optimiser never decides a ranking by stopping early.
+#:
+#: The objective is not pathological there -- the parameterisation is. When
+#: ``a_j' y <= 0`` the linear profile says the candidate is anti-correlated with
+#: the observation, and because the hydraulic response is monotone in ``q`` the
+#: derivative ``-2 (y - f(q)) . f'(q)`` is then positive for every ``q > 0``: the
+#: objective increases away from zero and the constrained minimiser *is* ``q = 0``.
+#: The answer exists and is easy; only TRF cannot report it.
+#:
+#: Rather than change the termination contract Phase 3 validated, the solve is
+#: guarded: on a raise or a non-finite result the same bounded problem is re-solved
+#: with ``minimize_scalar(method='bounded')`` -- Brent on ``[0, q_max]``, which has
+#: no boundary parameterisation and needs no derivative. The fallback fires only
+#: where TRF produced no answer at all, so it can never disagree with a successful
+#: TRF solve, and ``used_bounded_fallback`` travels on the fit so the affected fits
+#: are countable instead of invisible.
+#:
+#: Phase 3 is unaffected: on clean nonlinear observations ``a_j' y > 0`` for every
+#: candidate, no fit reaches a boundary optimum, and the guard never fires. The
+#: defect first appears in the noisy cells of Phase 4, where noise can flip the
+#: sign of ``a_j' y`` for a weak or anti-aligned column.
+BOUNDED_FALLBACK_STATUS: int = -2
+
+#: Continuity residual, as a fraction of total consumer demand, above which a
+#: hydraulic solve is not fit to carry an objective value.
+#:
+#: Neither reading the solver already provides can be used for this. The
+#: production criterion is ``residual < tolerance`` with ``tolerance = 1e-3`` in
+#: m^3/s, and total consumer demand on this network is ``4.8e-4`` to ``9.3e-4``
+#: m^3/s -- so the tolerance is *larger than the entire flow through the network*
+#: and a solve can be 100% wrong on mass balance and still pass. The raw MINPACK
+#: flag has the opposite problem: at ``root_tolerance = 1e-14`` it is false on
+#: solves whose residual is ``1e-16``.
+#:
+#: Measured over 79,332 solves (3 states x 44 candidates x 601 magnitudes spanning
+#: ``[0, 0.30 D]``):
+#:
+#: =========================================  ======
+#: solves with relative continuity > 1e-9      48 (0.061%)
+#: of those, caught by ``residual > 1e-3``      0
+#: solves with a false ``converged`` flag      23,473 (29.6%)
+#: largest relative continuity among passes    2.8e-11
+#: smallest relative continuity among fails    1.7e-5
+#: =========================================  ======
+#:
+#: The two populations are separated by **six orders of magnitude** with nothing
+#: in between, so any threshold from ``1e-10`` to ``1e-6`` classifies identically
+#: and ``1e-9`` is not a tuned number. Failures are isolated magnitudes on a
+#: handful of nodes -- 36, 43, 30, 9, 32, 38 -- where the warm-started ``hybr``
+#: solve stalls; 25 of the 48 sit inside the study magnitude range, so there is no
+#: safe window to restrict the search to.
+#:
+#: No study magnitude in any state produces one, so the *generated* observations
+#: are clean and only the estimator's inner search is exposed.
+RELATIVE_CONTINUITY_TOLERANCE: float = 1e-9
+
 
 @dataclass
 class CandidateFit:
@@ -68,6 +135,9 @@ class CandidateFit:
     node: int
     candidate_index: int
     q_initial: float
+    #: True when the trust-region solve could not return an answer and the bounded
+    #: fallback minimiser answered instead. See ``BOUNDED_FALLBACK_STATUS``.
+    used_bounded_fallback: bool
     q_hat: float
     objective: float
     residual_norm: float
@@ -78,9 +148,24 @@ class CandidateFit:
     n_function_evaluations: int
     n_hydraulic_flag_failures: int
     n_hydraulic_residual_failures: int
+    #: Evaluations whose continuity residual exceeded
+    #: ``RELATIVE_CONTINUITY_TOLERANCE`` of total consumer demand. This is the
+    #: reading that actually detects a failed solve; the two above are the
+    #: solver's own, and are kept because they disagree with it in both
+    #: directions.
+    n_hydraulic_relative_failures: int
+    max_relative_continuity: float
     max_hydraulic_residual: float
     final_hydraulic_residual: float
     final_solve_converged_by_residual: bool
+    #: True when this fit was re-run from a neutral start because its first
+    #: attempt evaluated an unacceptable solve.
+    refit_after_bad_solve: bool = False
+
+    @property
+    def hydraulically_acceptable(self) -> bool:
+        """Did every solve behind this fit satisfy the relative criterion?"""
+        return self.n_hydraulic_relative_failures == 0
 
 
 @dataclass
@@ -133,17 +218,88 @@ class NonlinearEstimate:
     def total_function_evaluations(self) -> int:
         return int(sum(fit.n_function_evaluations for fit in self.fits))
 
+    def total_bounded_fallbacks(self) -> int:
+        """Fits answered by the bounded fallback because TRF could not finish."""
+        return int(sum(1 for fit in self.fits if fit.used_bounded_fallback))
+
     def total_hydraulic_flag_failures(self) -> int:
         return int(sum(fit.n_hydraulic_flag_failures for fit in self.fits))
 
     def total_hydraulic_residual_failures(self) -> int:
         return int(sum(fit.n_hydraulic_residual_failures for fit in self.fits))
 
+    def total_hydraulic_relative_failures(self) -> int:
+        """Evaluations that failed the relative continuity criterion."""
+        return int(sum(fit.n_hydraulic_relative_failures for fit in self.fits))
+
+    def total_refits(self) -> int:
+        """Fits that had to be re-run because their first attempt hit a bad solve."""
+        return int(sum(1 for fit in self.fits if fit.refit_after_bad_solve))
+
+    def max_relative_continuity(self) -> float:
+        return float(max(fit.max_relative_continuity for fit in self.fits))
+
+    def n_unacceptable_fits(self) -> int:
+        """Fits still resting on an unacceptable solve after the re-fit."""
+        return int(sum(1 for fit in self.fits if not fit.hydraulically_acceptable))
+
     def max_hydraulic_residual(self) -> float:
         return float(max(fit.max_hydraulic_residual for fit in self.fits))
 
 
 # --- the inner 1-D fit ---------------------------------------------------------
+
+
+def _bounded_fallback(residual, upper: float):
+    """Derivative-free bounded minimisation of the same 1-D objective.
+
+    ``minimize_scalar(method='bounded')`` is Brent's method on ``[0, q_max]``. It
+    parameterises the interval directly instead of through a boundary-scaled
+    gradient, so a minimiser sitting exactly on an endpoint is an ordinary answer
+    for it. The objective it is handed is assembled from the identical residual
+    closure TRF was given, so the two routes minimise the same function.
+
+    Both endpoints are compared against Brent's interior answer before returning.
+    Brent never lands exactly on an endpoint, and the constrained optimum of this
+    objective is frequently *at* zero; returning a point ``1e-12`` away from it
+    would leave a spurious residual difference in a ranking that is read at
+    ``1e-9``.
+
+    Accuracy note: ``fminbound`` stops on ``sqrt(eps)*|x| + xatol/3``, so on an
+    *interior* minimum it recovers ``q`` to about ``1e-9`` relative and the
+    objective to about ``1e-10`` relative -- an order inside the tie tolerance, but
+    five orders short of what the trust-region route achieves. That is inherent to
+    derivative-free minimisation of a locally quadratic objective and it does not
+    bite here, because the fallback fires only where the optimum is *at* the
+    boundary and the endpoint comparison then returns it exactly.
+    """
+    from scipy.optimize import minimize_scalar
+
+    def objective(magnitude: float) -> float:
+        value = residual(np.array([float(magnitude)]))
+        return float(value @ value)
+
+    bound = float(upper) if np.isfinite(upper) else 1.0
+    # Brent's default xatol is 1e-5 *absolute*, which on a bound of 7e-3 leaves an
+    # answer accurate to three digits and a residual four orders above the tie
+    # tolerance the ranking is read at. Scaling it by the bound puts the fallback
+    # at the same precision as the trust-region route it stands in for.
+    result = minimize_scalar(
+        objective,
+        bounds=(0.0, bound),
+        method="bounded",
+        options={"xatol": INNER_XTOL * max(bound, 1.0), "maxiter": 200},
+    )
+    candidates = [float(np.clip(result.x, 0.0, bound)), 0.0, bound]
+    values = [objective(value) for value in candidates]
+    q_hat = float(candidates[int(np.argmin(values))])
+    return (
+        q_hat,
+        residual(np.array([q_hat])),
+        BOUNDED_FALLBACK_STATUS,
+        "bounded fallback: the trust-region solve could not terminate at the boundary optimum",
+        bool(result.success),
+    )
 
 
 def fit_candidate(
@@ -154,6 +310,7 @@ def fit_candidate(
     initial_magnitude: float,
     observation_norm: float | None = None,
     max_magnitude: float | None = None,
+    continuity_scale: float | None = None,
 ) -> CandidateFit:
     """Solve ``min_{q >= 0} ||observation - f_NL(q e_node)||^2`` for one candidate.
 
@@ -172,7 +329,15 @@ def fit_candidate(
     observation = np.asarray(observation, dtype=float)
     scale = float(observation_norm if observation_norm is not None else np.linalg.norm(observation))
     solver_tolerance = float(getattr(probe.solver, "tolerance", 1e-3))
-    counters = {"evaluations": 0, "flag_failures": 0, "residual_failures": 0, "max_residual": 0.0}
+    scale_flow = float(continuity_scale) if continuity_scale else 0.0
+    counters = {
+        "evaluations": 0,
+        "flag_failures": 0,
+        "residual_failures": 0,
+        "relative_failures": 0,
+        "max_residual": 0.0,
+        "max_relative": 0.0,
+    }
 
     def residual(parameters: np.ndarray) -> np.ndarray:
         counters["evaluations"] += 1
@@ -193,39 +358,121 @@ def fit_candidate(
             counters["flag_failures"] += 1
         if not (hydraulic_residual < solver_tolerance):
             counters["residual_failures"] += 1
+        if scale_flow > 0.0:
+            relative = hydraulic_residual / scale_flow
+            counters["max_relative"] = max(counters["max_relative"], relative)
+            if not (relative < RELATIVE_CONTINUITY_TOLERANCE):
+                counters["relative_failures"] += 1
         return difference[probe.sensor_nodes] - observation
 
     upper = float(max_magnitude) if max_magnitude is not None else np.inf
-    result = least_squares(
-        residual,
-        x0=[float(np.clip(initial_magnitude, 0.0, upper))],
-        bounds=([0.0], [upper]),
-        xtol=INNER_XTOL,
-        ftol=INNER_FTOL,
-        gtol=None,
-    )
-    residual_norm = float(np.linalg.norm(result.fun))
+    used_fallback = False
+    try:
+        # The boundary failure announces itself as a cascade of overflow and
+        # invalid-value RuntimeWarnings from inside TRF's step computation before
+        # it raises. They are the symptom, not additional information, and at the
+        # scale of this experiment they would bury the run log. The raise itself
+        # is what is acted on, and it is not suppressed.
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            result = least_squares(
+                residual,
+                x0=[float(np.clip(initial_magnitude, 0.0, upper))],
+                bounds=([0.0], [upper]),
+                xtol=INNER_XTOL,
+                ftol=INNER_FTOL,
+                gtol=None,
+            )
+        q_hat = float(result.x[0])
+        fun = np.asarray(result.fun, dtype=float)
+        status, message, converged = int(result.status), str(result.message), bool(result.success)
+        if not np.isfinite(q_hat) or not np.all(np.isfinite(fun)):
+            raise ValueError("trust-region solve returned a non-finite result")
+    except ValueError:
+        # See BOUNDED_FALLBACK_STATUS: TRF cannot terminate at a boundary optimum
+        # while gtol is disabled. Re-solve the identical bounded problem
+        # derivative-free rather than relax a tolerance Phase 3 validated.
+        used_fallback = True
+        q_hat, fun, status, message, converged = _bounded_fallback(residual, upper)
+
+    residual_norm = float(np.linalg.norm(fun))
     # The solve that actually produced the answer, judged on its own residual.
-    _, final_solution = probe.full_heads(int(node), max(float(result.x[0]), 0.0))
+    _, final_solution = probe.full_heads(int(node), max(q_hat, 0.0))
     final_residual = float(final_solution.get("residual", np.nan))
     return CandidateFit(
         node=int(node),
         candidate_index=int(candidate_index),
         q_initial=float(initial_magnitude),
-        q_hat=float(result.x[0]),
+        used_bounded_fallback=used_fallback,
+        q_hat=q_hat,
         objective=float(residual_norm**2),
         residual_norm=residual_norm,
         relative_residual=float(residual_norm / scale) if scale > 0.0 else float("nan"),
-        status=int(result.status),
-        message=str(result.message),
-        converged=bool(result.success),
+        status=status,
+        message=message,
+        converged=converged,
         n_function_evaluations=int(counters["evaluations"]),
         n_hydraulic_flag_failures=int(counters["flag_failures"]),
         n_hydraulic_residual_failures=int(counters["residual_failures"]),
+        n_hydraulic_relative_failures=int(counters["relative_failures"]),
+        max_relative_continuity=float(counters["max_relative"]),
         max_hydraulic_residual=float(counters["max_residual"]),
         final_hydraulic_residual=final_residual,
         final_solve_converged_by_residual=bool(final_residual < solver_tolerance),
     )
+
+
+def _fit_with_retry(
+    probe,
+    node: int,
+    candidate_index: int,
+    observation: np.ndarray,
+    start: float,
+    observation_norm: float,
+    max_magnitude: float | None,
+    continuity_scale: float | None,
+    fallback_start: float,
+) -> CandidateFit:
+    """Fit one candidate, re-running from a neutral start if a solve was bad.
+
+    Roughly one solve in 1600 stalls at an isolated magnitude (see
+    ``RELATIVE_CONTINUITY_TOLERANCE``). Usually that lands on a hopeless candidate
+    and changes nothing -- Phase 3's gate contained four such fits, all ranked 7th
+    or worse, none in a winning tie block. But when it lands on the *starting
+    point* of a fit it is fatal to that fit: the trust-region solve computes its
+    finite-difference Jacobian from the corrupted solve, rejects every step and
+    terminates on ``xtol`` essentially where it began. Measured on one Phase 5
+    case, the true node fitted to its own noise-free observation returned a 5.3%
+    relative residual instead of ``1e-15`` and fell to rank 18 of 44.
+
+    The retry starts from ``fallback_start`` instead of the linear projection.
+    Phase 3 established that the two starts give identical answers on every fit
+    that converges, so this changes nothing except which magnitudes get evaluated
+    on the way -- which is exactly the thing that went wrong. The better fit is
+    chosen on acceptability first and objective second, and never on whether it
+    identifies the true node.
+    """
+    first = fit_candidate(
+        probe, node, candidate_index, observation, start,
+        observation_norm=observation_norm, max_magnitude=max_magnitude,
+        continuity_scale=continuity_scale,
+    )
+    if first.hydraulically_acceptable or continuity_scale is None:
+        return first
+
+    second = fit_candidate(
+        probe, node, candidate_index, observation, fallback_start,
+        observation_norm=observation_norm, max_magnitude=max_magnitude,
+        continuity_scale=continuity_scale,
+    )
+    second.refit_after_bad_solve = True
+    if second.hydraulically_acceptable and not first.hydraulically_acceptable:
+        return second
+    if first.hydraulically_acceptable and not second.hydraulically_acceptable:
+        return first
+    # Neither is clean: keep the better objective and leave the fit flagged
+    # unacceptable, so it is visible in the tables rather than quietly reported.
+    return second if second.objective < first.objective else first
 
 
 def linear_start_magnitudes(A_S: np.ndarray, observation: np.ndarray) -> np.ndarray:
@@ -251,6 +498,7 @@ def exhaustive_nonlinear_estimate(
     default_start: float = 0.0,
     tie_tolerance: float = NONLINEAR_TIE_TOLERANCE,
     max_magnitude: float | None = None,
+    continuity_scale: float | None = None,
 ) -> NonlinearEstimate:
     """Fit **every** candidate node and rank them by final nonlinear objective.
 
@@ -267,15 +515,21 @@ def exhaustive_nonlinear_estimate(
         else np.full(len(candidates), float(default_start))
     )
 
+    if continuity_scale is None:
+        demands = np.asarray(getattr(probe, "demands", []), dtype=float)
+        continuity_scale = float(np.sum(demands[1:])) if demands.size > 1 else None
+
     fits = [
-        fit_candidate(
+        _fit_with_retry(
             probe,
             node,
             index,
             observation,
             float(starts[index]),
-            observation_norm=scale,
-            max_magnitude=max_magnitude,
+            scale,
+            max_magnitude,
+            continuity_scale,
+            float(default_start),
         )
         for index, node in enumerate(candidates)
     ]

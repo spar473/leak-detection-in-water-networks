@@ -46,3 +46,32 @@ notions of candidate indistinguishability — `structural` (topological, exact),
 `hydraulic` (nonlinear, numerical) and `signature` (column cosine, `A`-dependent).
 Prior work carried only the third, which is the weakest and the only one that
 depends on how `A` was built.
+
+---
+
+## Addendum from Phase 5 — one row above is now known to be wrong
+
+The solver-convergence row states that the mixed-units defect in
+`converged = result.success and residual < tolerance` is "real but inert". That
+was measured at the study magnitudes on the base state, where it is true. It is
+**not** true over the range the Phase 3 nonlinear estimator actually searches.
+
+`tolerance = 1e-3` is absolute and in m³/s. Total consumer demand is `4.8e-4` to
+`9.3e-4` m³/s across the locked state design, so the tolerance is **1.1 to 2.1
+times the entire flow through the network**: a solve can be 100% wrong on mass
+balance and still be reported as converged.
+
+Measured over 79,332 solves (3 states × 44 candidates × 601 magnitudes spanning
+`[0, 0.30 D]`), 48 solves have a continuity residual above `1e-9` of total
+demand — between `1.7e-5` and `1.5e-2` of it — and the absolute criterion catches
+**none of them**. The raw `success` flag catches all 48 but is false on 29.6% of
+solves whose residual is `1e-16`. Neither reading is usable on its own.
+
+The energy component being `~4e-17` by construction is unchanged and still true;
+what the audit under-stated is that the *continuity* component is therefore the
+whole residual, and it is being compared against a threshold larger than the
+quantity it measures.
+
+See `PILOT_RESULTS.md` §F1 for the measurement, the six-order separation between
+the passing and failing populations, and the validation-level relative criterion
+introduced in response. `HydraulicSolver.converged` remains untouched.

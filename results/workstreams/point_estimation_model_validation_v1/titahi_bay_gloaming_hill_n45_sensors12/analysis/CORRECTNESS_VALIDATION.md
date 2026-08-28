@@ -1098,3 +1098,73 @@ runner exists to measure, and nothing here anticipates its answer.
 - The `raw`-versus-`unit` NNLS parameterisation question, retained for the targeted Phase 6 sensitivity/reproduction arm, together with the validated-Jacobian reproduction of the historical three-arm decomposition. Phase 3 touches no linear estimator.
 - Whether the nonlinear estimator's advantage survives linearisation error, noise and parameter mismatch — the question `NN0` is constructed to exclude.
 - Cost at scale. 800 hydraulic solves per inversion is comfortable for 44 candidates; the exhaustive search is linear in candidate count, so a network ten times larger is ten times the cost per inversion, and that is a real constraint on generalisation rather than a hypothetical one.
+
+---
+
+# Phase 4 / 5 — the integrated eight-cell runner and its pilot
+
+Design in `EXPERIMENT_MATRIX.md`; pilot evidence and findings in
+`PILOT_RESULTS.md`. Code: `research_pipeline/experiment_matrix.py`,
+`research_pipeline/estimator_matrix_support.py`,
+`benchmarks/run_point_estimation_matrix.py`; contract tests in
+`tests/test_experiment_matrix.py`. Manifest: `phase5_run_manifest.json`.
+
+**Nothing validated in Phases 1, 2A, 2B or 3 was changed.** Forward difference,
+`epsilon = 1e-5`, `root_tolerance = 1e-14`; the structural equivalence classes;
+Phase 2B's identifiability tiers, read from its persisted taxonomy rather than
+recomputed; the frozen ridge `α` and lasso `λ`; the `1e-9` nonlinear tie
+tolerance; the `10 D` magnitude bound; the noise model, magnitudes, candidate
+masks and sensor configuration. Parameter mismatch is structurally absent, not
+merely disabled. Frozen historical packages are untouched on disk.
+
+## What the two integrated gates say
+
+`LL0` reproduces the Phase 2B gate: peak scores agree to `1.1e-13` relative for
+nearest signature and `8.6e-14` for the oracle — the decimal precision the Phase
+2B tables were written at — with identical exact-tie counts, identical
+degeneracy-aware correctness on all 132 cases, and identical deterministic-argmax
+predictions. Raw exact accuracy moves inside the structural tie blocks only,
+because the two phases key the seeded tie-break differently by design; the
+movement is 0.00 and 1.92 tie-break standard deviations respectively, against an
+analytic sd of `0.0315`.
+
+`NN0` reproduces the Phase 3 gate: best and true-node relative residuals agree to
+`1.6e-27`, tie sets are identical on all 132 cases, and pooled over all three
+pilot states — two of which Phase 3 never ran — degeneracy-aware,
+singleton-conditioned and separable-conditioned accuracy are all exactly
+**1.0000**, with the true node in the winning tie block on 396 of 396 cases.
+
+## Three defects found, all repaired
+
+Full evidence in `PILOT_RESULTS.md`. In the study's own interpretation
+categories, all three are **implementation/numerical**, none are estimator or
+identifiability findings, and none touch a frozen quantity.
+
+1. **The hydraulic acceptability criterion is unusable in both directions.** The
+   production absolute criterion detects 0 of 48 genuinely failed solves; the raw
+   MINPACK flag detects all 48 but is false on 29.6% of excellent ones. A
+   relative continuity criterion separates the two populations by six orders of
+   magnitude. One `NN0` case had its true node's own fit stalled at a 5.3%
+   residual by a corrupted solve at the fit's starting point. Repaired by the
+   relative criterion plus a re-fit from a neutral start; `NN0` returned to
+   1.0000. **Phase 3's own gate contained 4 such fits out of 5808, all ranked 7th
+   or worse and none in a winning tie block, so its conclusions stand unchanged.**
+2. **`least_squares(trf)` cannot terminate at a boundary optimum** with `gtol`
+   disabled, raising rather than reporting `q̂ = 0`. Reachable only when
+   `aⱼᵀy ≤ 0`, which clean data essentially never produces and noise does.
+   Repaired by a guarded bounded fallback that fires only where the trust-region
+   solve produced no answer at all. Phase 3 is unaffected: all 5808 of its fits
+   started strictly above zero.
+3. **`HydraulicProbe` refuses to build on 7 of 24 locked-design states** whose
+   baseline residuals are `2e-17` to `4e-16`, on the strength of the same
+   pessimistic flag. Repaired by judging the baseline on its residual, with both
+   readings recorded.
+
+## Carried forward to Phase 6, not resolved here
+
+The pilot's accuracy numbers are on 3 states and 2 replicates and are quoted in
+`PILOT_RESULTS.md` only to show the machinery produces coherent output. Two of
+them are worth restating as *hypotheses for the full run* rather than findings:
+that measurement noise costs more than hydraulic linearisation for a scale-free
+ranking, and that the nonlinear one-sparse estimator's advantage over nearest
+signature survives noise at roughly a third of its clean size.
