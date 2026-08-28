@@ -1,0 +1,9 @@
+cell_id,method,metric,direction,all_states,n_cases_all_states,frozen_compatible,n_cases_frozen_compatible,hydraulically_sound,n_cases_hydraulically_sound,all_minus_frozen,all_minus_sound,exceeds_structural_ceiling_all_states
+LL0,nearest_signature,raw_exact_accuracy,higher_is_better,0.8421212121212122,3300,0.8428853754940712,3036,0.8418560606060606,3168,-0.000764163372859,0.0002651515151516,True
+LL0,nearest_signature,degeneracy_aware_accuracy,higher_is_better,1.0,3300,1.0,3036,1.0,3168,0.0,0.0,False
+NLN,nearest_signature,raw_exact_accuracy,higher_is_better,0.3874444444444444,99000,0.3872200263504611,91080,0.3875631313131313,95040,0.0002244180939832,-0.0001186868686868,False
+NLN,nearest_signature,degeneracy_aware_accuracy,higher_is_better,0.4432727272727272,99000,0.442907334211682,91080,0.4433712121212121,95040,0.0003653930610452,-9.848484848484772e-05,False
+NN0,nonlinear_one_sparse,raw_exact_accuracy,higher_is_better,0.8445454545454546,3300,0.8445322793148881,3036,0.8456439393939394,3168,1.317523056654224e-05,-0.0010984848484848,True
+NN0,nonlinear_one_sparse,degeneracy_aware_accuracy,higher_is_better,1.0,3300,1.0,3036,1.0,3168,0.0,0.0,False
+NNN,nonlinear_one_sparse,raw_exact_accuracy,higher_is_better,0.4772828282828283,99000,0.4768445322793149,91080,0.4772095959595959,95040,0.0004382960035134,7.323232323236395e-05,False
+NNN,nonlinear_one_sparse,degeneracy_aware_accuracy,higher_is_better,0.5788585858585859,99000,0.5783157663592446,91080,0.5787457912457913,95040,0.0005428194993412,0.0001127946127945,False

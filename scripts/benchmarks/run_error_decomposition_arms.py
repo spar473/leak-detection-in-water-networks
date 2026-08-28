@@ -145,8 +145,31 @@ def run(
     output_root: Path,
     solver_variant: str = "v1",
     progress: bool = True,
+    jacobian_root_tolerance: float | None = None,
+    fixed_hyperparameters: tuple[float, float] | None = None,
+    output_name: str | None = None,
+    study_label: str | None = None,
 ) -> Path:
-    """Execute all three observation arms on one dataset and write the package."""
+    """Execute all three observation arms on one dataset and write the package.
+
+    The four keyword arguments below all default to the behaviour that produced
+    the frozen package, so calling ``run(dataset, output_root)`` is unchanged.
+    They exist so the *same code* can be re-run with exactly one variable moved --
+    the Jacobian's root-finder tolerance -- for the validated-Jacobian
+    compatibility reproduction.
+
+    ``jacobian_root_tolerance``
+        When given, ``A`` is rebuilt per state at this tolerance instead of being
+        taken from ``state.A_nominal`` (which ``build_sensitivity`` produced at
+        the production ``1e-9``). The replacement construction is verified to
+        reproduce ``state.A_nominal`` **bitwise** when handed ``1e-9``, so the
+        substitution moves the tolerance and nothing else.
+    ``fixed_hyperparameters``
+        ``(ridge_alpha_relative, lasso_alpha)``. When given, the design-partition
+        selection is skipped and these are used. The compatibility reproduction
+        must hold the estimator fixed at the frozen package's own penalties, or
+        the differenced quantity would be the Jacobian *and* the hyperparameters.
+    """
     started = time.time()
     network, sensors, masks, graph, node_ids, dataset_dir = load_dataset(dataset)
     leak_nodes = masks.leak_candidate_indices()
@@ -164,9 +187,26 @@ def run(
     # nonlinear* arm, and then held fixed across all three arms. Re-selecting per
     # arm would let the estimator change between the arms being differenced, and
     # the difference would no longer be attributable to the observation model.
-    ridge_alpha, lasso_alpha, sweep = select_hyperparameters(
-        network, list(partitions.design), leak_nodes, sensors, hop_candidates, "raw", solver_variant
-    )
+    if fixed_hyperparameters is None:
+        ridge_alpha, lasso_alpha, sweep = select_hyperparameters(
+            network, list(partitions.design), leak_nodes, sensors, hop_candidates, "raw", solver_variant
+        )
+    else:
+        ridge_alpha, lasso_alpha = (float(v) for v in fixed_hyperparameters)
+        sweep = pd.DataFrame(
+            [
+                {
+                    "method": "ridge",
+                    "parameter": ridge_alpha,
+                    "source": "frozen: carried from the reference package, not re-selected",
+                },
+                {
+                    "method": "lasso",
+                    "parameter": lasso_alpha,
+                    "source": "frozen: carried from the reference package, not re-selected",
+                },
+            ]
+        )
     config = pse.ScoreConfig(
         noise_sd=SENSOR_NOISE_SD,
         ridge_alpha_relative=ridge_alpha,
@@ -182,6 +222,7 @@ def run(
     order_blocks: list[np.ndarray] = []
     failures: list[dict] = []
     diagnostics_rows: list[dict] = []
+    jacobian_diagnostics: list[dict] = []
     n_score_rows = 0
 
     for state in all_states:
@@ -194,7 +235,29 @@ def run(
         if not scenarios:
             continue
 
-        A_state = np.asarray(state.A_nominal, dtype=float)
+        if jacobian_root_tolerance is None:
+            A_state = np.asarray(state.A_nominal, dtype=float)
+        else:
+            from research_pipeline.estimator_matrix_support import validated_all_node_jacobian
+
+            A_state, jacobian_notes = validated_all_node_jacobian(
+                network,
+                state.nominal.demands,
+                epsilon=state_config.epsilon,
+                root_tolerance=float(jacobian_root_tolerance),
+                solver_tolerance=state_config.solver_tolerance,
+            )
+            jacobian_diagnostics.append({"state_id": state.state_id, **jacobian_notes})
+            if jacobian_notes["jacobian_n_unacceptable_columns"]:
+                failures.append(
+                    {
+                        "state_id": state.state_id,
+                        "scope": "jacobian_column",
+                        "reason": "columns fail the relative continuity criterion",
+                        "count": jacobian_notes["jacobian_n_unacceptable_columns"],
+                        "columns": jacobian_notes["jacobian_unacceptable_columns"],
+                    }
+                )
         A_S = A_state[sensors, :][:, leak_nodes]
 
         truth_column = np.asarray([leak_nodes.index(s["leak_node"]) for s in scenarios], dtype=int)
@@ -333,7 +396,7 @@ def run(
     trials.insert(0, "row_index", np.arange(len(trials), dtype=np.int64))
 
     suffix = "" if solver_variant == "v1" else f"__{solver_variant}"
-    output = output_root / f"{dataset}{suffix}"
+    output = output_root / (output_name or f"{dataset}{suffix}")
     output.mkdir(parents=True, exist_ok=True)
     trials.to_csv(output / "trials.csv.gz", index=False, compression="gzip")
     np.save(output / "scores.npy", scores_array)
@@ -350,12 +413,26 @@ def run(
     )
     pd.DataFrame(failures).to_csv(output / "failures.csv", index=False)
     pd.DataFrame(diagnostics_rows).to_csv(output / "solver_diagnostics.csv", index=False)
+    if jacobian_diagnostics:
+        pd.DataFrame(jacobian_diagnostics).to_csv(output / "jacobian_diagnostics.csv", index=False)
     sweep.to_csv(output / "hyperparameter_sweep_design_partition.csv", index=False)
 
     run_config = {
         "dataset": dataset,
         "dataset_dir": str(dataset_dir.relative_to(ROOT)).replace("\\", "/"),
-        "study": "point_vs_set_estimation_v1_errsplit",
+        "study": study_label or "point_vs_set_estimation_v1_errsplit",
+        "jacobian_root_tolerance": float(jacobian_root_tolerance)
+        if jacobian_root_tolerance is not None
+        else "production default (1e-9), taken from state.A_nominal",
+        "jacobian_construction_note": (
+            "forward difference, epsilon = 1e-5, warm-started from the shared zero-leak baseline. "
+            "When a root tolerance is supplied here the matrix is rebuilt by "
+            "estimator_matrix_support.validated_all_node_jacobian, which reproduces "
+            "build_sensitivity bitwise at the production tolerance, so only the tolerance moves."
+        ),
+        "hyperparameter_source": "frozen from the reference package"
+        if fixed_hyperparameters is not None
+        else "re-selected on the design partition",
         "evaluation_only": True,
         "arms": list(ARMS),
         "arm_definitions": {

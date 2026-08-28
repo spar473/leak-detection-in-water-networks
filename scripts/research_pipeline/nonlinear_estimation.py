@@ -158,9 +158,13 @@ class CandidateFit:
     max_hydraulic_residual: float
     final_hydraulic_residual: float
     final_solve_converged_by_residual: bool
-    #: True when this fit was re-run from a neutral start because its first
-    #: attempt evaluated an unacceptable solve.
-    refit_after_bad_solve: bool = False
+    #: True when a re-run from a neutral start was *attempted* because the first
+    #: attempt evaluated an unacceptable solve. Attempted, not kept: a retry that
+    #: also lands on a bad solve leaves the original answer in place, and a flag
+    #: that only marked the kept ones would under-report the exposure.
+    refit_attempted: bool = False
+    #: True when the retry's answer is the one returned.
+    refit_answer_kept: bool = False
 
     @property
     def hydraulically_acceptable(self) -> bool:
@@ -232,9 +236,13 @@ class NonlinearEstimate:
         """Evaluations that failed the relative continuity criterion."""
         return int(sum(fit.n_hydraulic_relative_failures for fit in self.fits))
 
-    def total_refits(self) -> int:
-        """Fits that had to be re-run because their first attempt hit a bad solve."""
-        return int(sum(1 for fit in self.fits if fit.refit_after_bad_solve))
+    def total_refits_attempted(self) -> int:
+        """Fits re-run because their first attempt evaluated a bad solve."""
+        return int(sum(1 for fit in self.fits if fit.refit_attempted))
+
+    def total_refits_kept(self) -> int:
+        """Fits where the re-run's answer replaced the first attempt's."""
+        return int(sum(1 for fit in self.fits if fit.refit_answer_kept))
 
     def max_relative_continuity(self) -> float:
         return float(max(fit.max_relative_continuity for fit in self.fits))
@@ -465,14 +473,21 @@ def _fit_with_retry(
         observation_norm=observation_norm, max_magnitude=max_magnitude,
         continuity_scale=continuity_scale,
     )
-    second.refit_after_bad_solve = True
-    if second.hydraulically_acceptable and not first.hydraulically_acceptable:
-        return second
-    if first.hydraulically_acceptable and not second.hydraulically_acceptable:
-        return first
-    # Neither is clean: keep the better objective and leave the fit flagged
-    # unacceptable, so it is visible in the tables rather than quietly reported.
-    return second if second.objective < first.objective else first
+    first.refit_attempted = True
+    second.refit_attempted = True
+
+    if second.hydraulically_acceptable:
+        chosen = second
+    elif first.hydraulically_acceptable:
+        chosen = first
+    else:
+        # Neither is clean -- which happens when the bad magnitudes form a band
+        # rather than a point, as they do on node 36. Keep the better objective
+        # and leave the fit flagged unacceptable, so it stays visible in the
+        # tables instead of being quietly reported as a normal fit.
+        chosen = second if second.objective < first.objective else first
+    chosen.refit_answer_kept = chosen is second
+    return chosen
 
 
 def linear_start_magnitudes(A_S: np.ndarray, observation: np.ndarray) -> np.ndarray:

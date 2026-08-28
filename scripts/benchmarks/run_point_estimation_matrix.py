@@ -155,8 +155,18 @@ def _state(state_id: str) -> xm.StateContext:
     return cache[state_id]
 
 
-def _run_unit(unit: tuple[str, float, int]) -> tuple[list[dict], dict]:
-    """One ``(state, magnitude fraction, replicate)`` block, over every candidate."""
+def _run_unit(unit: tuple[str, float, int]) -> tuple[pd.DataFrame, dict]:
+    """One ``(state, magnitude fraction, replicate)`` block, over every candidate.
+
+    Returns a DataFrame rather than a list of dicts. At full scale the sweep
+    produces 1.2 million rows of 69 columns, and a Python dict per row costs
+    roughly an order of magnitude more memory than the equivalent typed frame --
+    enough, measured on this machine, to put the parent process into paging near
+    the end of a four-hour run.
+
+    Rows are emitted already sorted on the global key, which is what lets the
+    parent stream them straight to disk instead of holding them for a final sort.
+    """
     state_id, fraction, replicate = unit
     state = _state(state_id)
     config = _WORKER["config"]
@@ -168,32 +178,34 @@ def _run_unit(unit: tuple[str, float, int]) -> tuple[list[dict], dict]:
             xm.run_case(state, int(node), float(fraction), int(replicate), config, taxonomy=taxonomy)
         )
     elapsed = time.perf_counter() - started
+    frame = pd.DataFrame(rows).sort_values(list(RAW_SORT_KEYS), kind="stable")
     timing = {
         "state_id": state_id,
         "magnitude_fraction": float(fraction),
         "replicate": int(replicate),
         "n_cases": len(state.candidates),
-        "n_rows": len(rows),
+        "n_rows": len(frame),
         "runtime_seconds": float(elapsed),
     }
-    return rows, timing
+    return frame, timing
 
 
 # --- the sweep -----------------------------------------------------------------
 
 
 def work_units(config: xm.MatrixConfig) -> list[tuple[str, float, int]]:
-    """Every ``(state, fraction, replicate)`` block, in a fixed order.
+    """Every ``(state, fraction, replicate)`` block, in the global sort order.
 
-    ``CLEAN_REPLICATE`` blocks carry the four noise-free cells and are emitted
-    first, so a partial run always has the clean reference arms complete.
+    The order is exactly ``RAW_SORT_KEYS`` restricted to the unit key --
+    ``state_id``, then ``magnitude_fraction``, then ``replicate`` with the
+    noise-free block first because ``CLEAN_REPLICATE`` is ``-1``. Emitting units
+    in this order, with each unit's rows sorted internally, means the streamed
+    file is globally sorted without the parent ever holding the table.
     """
     units: list[tuple[str, float, int]] = []
-    for state_id in config.state_ids:
-        for fraction in config.magnitude_fractions:
+    for state_id in sorted(config.state_ids):
+        for fraction in sorted(config.magnitude_fractions):
             units.append((state_id, float(fraction), xm.CLEAN_REPLICATE))
-    for state_id in config.state_ids:
-        for fraction in config.magnitude_fractions:
             for replicate in range(int(config.n_noise_replicates)):
                 units.append((state_id, float(fraction), int(replicate)))
     return units
@@ -205,45 +217,65 @@ def sweep(
     state_specs: list[dict],
     taxonomy_csv: Path,
     workers: int,
+    raw_path: Path,
     progress: bool = True,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Execute every work unit and return ``(raw rows, per-unit timings)``."""
+) -> tuple[Path, pd.DataFrame]:
+    """Execute every work unit, streaming rows to ``raw_path`` as they complete.
+
+    Nothing is accumulated in the parent. ``pool.map`` yields results in *input*
+    order regardless of completion order, and :func:`work_units` emits units in
+    the global sort order while each unit emits its own rows sorted, so appending
+    them in arrival order produces a globally sorted file with no final sort and
+    no second copy of the table in memory.
+
+    That property is worth stating precisely because it is what makes the
+    streaming safe: determinism here does not depend on the writer, only on the
+    unit ordering and the per-case RNG keys, both of which are fixed.
+    """
     units = work_units(config)
-    rows: list[dict] = []
     timings: list[dict] = []
     started = time.perf_counter()
+    written = 0
+
+    def emit(frame: pd.DataFrame, first: bool) -> None:
+        frame.to_csv(
+            raw_path,
+            index=False,
+            mode="w" if first else "a",
+            header=first,
+            compression={"method": "gzip", "mtime": 0} if first else "gzip",
+        )
 
     if workers <= 1:
         _init_worker(dataset, config, state_specs, str(taxonomy_csv))
-        for index, unit in enumerate(units, start=1):
-            block, timing = _run_unit(unit)
-            rows.extend(block)
-            timings.append(timing)
-            if progress:
-                print(
-                    f"  unit {index}/{len(units)} {unit} "
-                    f"{timing['runtime_seconds']:.1f}s ({time.perf_counter() - started:.0f}s total)",
-                    flush=True,
-                )
+        results = (_run_unit(unit) for unit in units)
     else:
-        with ProcessPoolExecutor(
+        pool = ProcessPoolExecutor(
             max_workers=workers,
             initializer=_init_worker,
             initargs=(dataset, config, state_specs, str(taxonomy_csv)),
-        ) as pool:
-            for index, (block, timing) in enumerate(pool.map(_run_unit, units), start=1):
-                rows.extend(block)
-                timings.append(timing)
-                if progress and (index % 5 == 0 or index == len(units)):
-                    print(
-                        f"  {index}/{len(units)} units done "
-                        f"({time.perf_counter() - started:.0f}s)",
-                        flush=True,
-                    )
+        )
+        results = pool.map(_run_unit, units)
 
-    raw = pd.DataFrame(rows)
-    raw = raw.sort_values(list(RAW_SORT_KEYS), kind="stable").reset_index(drop=True)
-    return raw, pd.DataFrame(timings)
+    try:
+        for index, (frame, timing) in enumerate(results, start=1):
+            emit(frame, first=index == 1)
+            written += len(frame)
+            timings.append(timing)
+            if progress and (index % 25 == 0 or index == len(units)):
+                elapsed = time.perf_counter() - started
+                rate = index / max(elapsed, 1e-9)
+                remaining = (len(units) - index) / rate if rate else float("nan")
+                print(
+                    f"  {index}/{len(units)} units, {written:,} rows "
+                    f"({elapsed / 60:.0f} min elapsed, ~{remaining / 60:.0f} min left)",
+                    flush=True,
+                )
+    finally:
+        if workers > 1:
+            pool.shutdown()
+
+    return raw_path, pd.DataFrame(timings)
 
 
 # --- verifications -------------------------------------------------------------
@@ -338,6 +370,11 @@ def reproduction_check(raw: pd.DataFrame, workstream: Path, config: xm.MatrixCon
         if "jacobian_arm" in reference:
             reference = reference[reference["jacobian_arm"] == "validated"]
         current = base[(base["cell_id"] == "LL0") & (base["method"] == method)]
+        if current.empty:
+            # A run that carries only some cells or estimators -- the linear-only
+            # scaling arm, for instance -- has nothing to compare here. That is
+            # not a failed gate, so it is skipped rather than reported as one.
+            continue
         merged = reference.merge(
             current, on=["magnitude_fraction", "true_node"], suffixes=("_phase2b", "_phase4")
         )
@@ -406,9 +443,9 @@ def reproduction_check(raw: pd.DataFrame, workstream: Path, config: xm.MatrixCon
         )
 
     nn0_path = workstream / "tables" / "phase3" / "nn0_estimates.csv"
-    if nn0_path.is_file():
+    current = base[(base["cell_id"] == "NN0") & (base["method"] == xm.NONLINEAR_METHOD)]
+    if nn0_path.is_file() and not current.empty:
         reference = pd.read_csv(nn0_path)
-        current = base[(base["cell_id"] == "NN0") & (base["method"] == xm.NONLINEAR_METHOD)]
         merged = reference.merge(
             current, on=["magnitude_fraction", "true_node"], suffixes=("_phase3", "_phase4")
         )
@@ -562,8 +599,9 @@ def hydraulic_diagnostics(raw: pd.DataFrame) -> pd.DataFrame:
                     / max(group["n_hydraulic_evaluations"].sum(), 1)
                 ),
                 "max_relative_continuity": float(group["max_relative_continuity"].max()),
-                "n_inversions_with_a_refit": int((group["n_refits_after_bad_solve"] > 0).sum()),
-                "n_refits": int(group["n_refits_after_bad_solve"].sum()),
+                "n_inversions_with_a_refit": int((group["n_refits_attempted"] > 0).sum()),
+                "n_refits_attempted": int(group["n_refits_attempted"].sum()),
+                "n_refits_kept": int(group["n_refits_kept"].sum()),
                 "n_inversions_still_unacceptable": int((group["n_unacceptable_fits"] > 0).sum()),
                 "predicted_fit_acceptable_rate": float(
                     group["predicted_fit_hydraulically_acceptable"].mean()
@@ -675,10 +713,27 @@ def run(
         )
     mismatch = pd.DataFrame(mismatch_rows)
     states = pd.DataFrame(state_rows)
+    contaminated = states[states["jacobian_n_unacceptable_columns"] > 0]
+    if progress and len(contaminated):
+        for _, row in contaminated.iterrows():
+            print(
+                f"[{phase}] WARNING {row['state_id']}: Jacobian columns "
+                f"{row['jacobian_unacceptable_columns']} rest on solves with relative continuity "
+                f"{row['jacobian_max_relative_continuity']:.2e}; structural-twin gap is "
+                f"{row['structural_twin_max_relative_gap']:.2e}",
+                flush=True,
+            )
     if progress:
         print(f"[{phase}] parameter-mismatch assertion passed for {len(mismatch)} states")
 
-    raw, timings = sweep(dataset, config, state_specs, taxonomy_csv, workers, progress=progress)
+    raw_path = raw_dir / "point_estimation_matrix_raw.csv.gz"
+    _, timings = sweep(
+        dataset, config, state_specs, taxonomy_csv, workers, raw_path, progress=progress
+    )
+
+    if progress:
+        print(f"[{phase}] reading back {raw_path.name} for the summaries ...", flush=True)
+    raw = pd.read_csv(raw_path)
 
     summary = xm.summarise(raw, by=("cell_id", "method"))
     by_magnitude = xm.summarise(raw, by=("cell_id", "method", "magnitude_fraction"))
@@ -687,19 +742,23 @@ def run(
 
     pairing = pairing_check(raw, config, len(base["sensors"]))
     tie_rng = tie_rng_check(config)
-    reproduction = reproduction_check(raw, DEFAULT_OUTPUT / dataset, config)
+    reproduction = (
+        reproduction_check(raw, DEFAULT_OUTPUT / dataset, config)
+        if (raw["state_id"] == ems.BASE_STATE_ID).any()
+        else pd.DataFrame()
+    )
     leakage = tie_leakage_check(raw)
     identity = case_identity_check(raw)
     hydraulics = hydraulic_diagnostics(raw)
 
-    raw.to_csv(raw_dir / "point_estimation_matrix_raw.csv.gz", index=False)
     summary.to_csv(table_dir / "cell_method_summary.csv", index=False)
     by_magnitude.to_csv(table_dir / "cell_method_by_magnitude.csv", index=False)
     by_state.to_csv(table_dir / "cell_method_by_state.csv", index=False)
     by_tier.to_csv(table_dir / "cell_method_by_candidate_tier.csv", index=False)
     pairing.to_csv(table_dir / "noise_pairing_check.csv", index=False)
     tie_rng.to_csv(table_dir / "tie_rng_check.csv", index=False)
-    reproduction.to_csv(table_dir / "phase_reproduction_check.csv", index=False)
+    if not reproduction.empty:
+        reproduction.to_csv(table_dir / "phase_reproduction_check.csv", index=False)
     leakage.to_csv(table_dir / "tie_leakage_check.csv", index=False)
     identity.to_csv(table_dir / "case_identity_check.csv", index=False)
     if not hydraulics.empty:
@@ -737,6 +796,37 @@ def run(
             for cell in config.cells()
         ],
         "hydraulic_states": states.to_dict(orient="records"),
+        "state_population": {
+            "primary": "base + all 24 locked-design states",
+            "n_primary_states": len(config.state_ids),
+            "reinstated_state": ems.REINSTATED_STATE_ID,
+            "reinstatement_note": ems.REINSTATEMENT_NOTE,
+            "frozen_compatible_subset": list(ems.HISTORICAL_STATE_IDS),
+            "n_frozen_compatible_states": len(ems.HISTORICAL_STATE_IDS),
+            "frozen_compatible_subset_note": (
+                "the exact state set the frozen point-versus-set benchmark evaluated, read off "
+                "its own states.csv: the 24 locked-design states minus locked_test_01, and no "
+                "base state. Derived from the same raw results -- no second run."
+            ),
+        },
+        "jacobian_contamination": {
+            "n_states_with_an_unacceptable_jacobian_column": int(len(contaminated)),
+            "states": contaminated[
+                [
+                    "state_id",
+                    "jacobian_unacceptable_columns",
+                    "jacobian_max_relative_continuity",
+                    "structural_twin_max_relative_gap",
+                ]
+            ].to_dict(orient="records"),
+            "note": (
+                "a Jacobian column built from a solve that fails the relative continuity "
+                "criterion carries false separability of exactly the kind Phase 2A identified as "
+                "blocking. The structural-twin gap is the number that says how much: at the "
+                "validated tolerance a sound state sits at ~1e-15, and Phase 2A's blocking defect "
+                "was 2.5e-8."
+            ),
+        },
         "hydraulic_baseline_acceptance": (
             "a state's baseline solve is accepted on its continuity residual, not on the "
             "solver's convergence flag. At root_tolerance = 1e-14 MINPACK returns "
@@ -774,7 +864,10 @@ def run(
             "n_relative_criterion_failures": int(hydraulics["n_relative_criterion_failures"].sum())
             if not hydraulics.empty
             else 0,
-            "n_refits": int(hydraulics["n_refits"].sum()) if not hydraulics.empty else 0,
+            "n_refits_attempted": int(hydraulics["n_refits_attempted"].sum())
+            if not hydraulics.empty
+            else 0,
+            "n_refits_kept": int(hydraulics["n_refits_kept"].sum()) if not hydraulics.empty else 0,
             "n_inversions_still_unacceptable": int(
                 hydraulics["n_inversions_still_unacceptable"].sum()
             )
@@ -787,9 +880,13 @@ def run(
         "counts": {
             "n_raw_rows": int(len(raw)),
             "n_work_units": int(len(timings)),
+            # Absent entirely on a linear-only run, which has no hydraulic
+            # inversion to count.
             "n_hydraulic_evaluations": int(
-                pd.to_numeric(raw.get("n_hydraulic_evaluations"), errors="coerce").fillna(0).sum()
-            ),
+                pd.to_numeric(raw["n_hydraulic_evaluations"], errors="coerce").fillna(0).sum()
+            )
+            if "n_hydraulic_evaluations" in raw
+            else 0,
         },
         "runtime_seconds": round(elapsed, 1),
         "cell_runtime_seconds": {
@@ -806,7 +903,7 @@ def run(
             "total_cpu_seconds": float(timings["runtime_seconds"].sum()),
         },
         "outputs": {
-            "raw": _display_path(raw_dir / "point_estimation_matrix_raw.csv.gz"),
+            "raw": _display_path(raw_path),
             "tables": _display_path(table_dir),
         },
     }
@@ -829,6 +926,12 @@ def main() -> int:
     parser.add_argument("--replicates", type=int, default=None)
     parser.add_argument("--column-scaling", default="raw", choices=("raw", "unit"))
     parser.add_argument("--solver-variant", default="repaired", choices=("v1", "repaired"))
+    parser.add_argument(
+        "--cells",
+        default=None,
+        help="comma-separated cell ids to run; defaults to all eight. Used by the scaling arm, "
+        "which needs only the four linear-inversion cells.",
+    )
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
@@ -852,10 +955,19 @@ def main() -> int:
         replicates = int(args.replicates)
 
     scaling = str(args.column_scaling)
+    cell_ids = (
+        tuple(part.strip() for part in args.cells.split(",") if part.strip())
+        if args.cells
+        else tuple(cell.cell_id for cell in xm.CELLS)
+    )
+    unknown = [cell_id for cell_id in cell_ids if cell_id not in xm.CELL_BY_ID]
+    if unknown:
+        raise SystemExit(f"unknown cell ids: {unknown}")
     config = xm.MatrixConfig(
         dataset=args.dataset,
         state_ids=state_ids,
         n_noise_replicates=int(replicates),
+        cell_ids=cell_ids,
         column_scaling=scaling,
         solver_variant=str(args.solver_variant),
         ridge_alpha_relative=float(xm.ev.FROZEN_RIDGE_ALPHA_RELATIVE[scaling]),

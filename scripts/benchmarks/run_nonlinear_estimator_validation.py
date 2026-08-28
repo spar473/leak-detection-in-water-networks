@@ -196,6 +196,16 @@ def run_nn0(
                         "n_function_evaluations": fit.n_function_evaluations,
                         "n_hydraulic_flag_failures": fit.n_hydraulic_flag_failures,
                         "n_hydraulic_residual_failures": fit.n_hydraulic_residual_failures,
+                        # Added in Phase 5. The absolute criterion above is
+                        # vacuous on this network -- 1e-3 m^3/s exceeds total
+                        # consumer demand -- so the relative one is the reading
+                        # that actually detects a failed solve. Purely additive:
+                        # no existing column's value is affected.
+                        "n_hydraulic_relative_failures": fit.n_hydraulic_relative_failures,
+                        "max_relative_continuity": fit.max_relative_continuity,
+                        "refit_attempted": fit.refit_attempted,
+                        "refit_answer_kept": fit.refit_answer_kept,
+                        "used_bounded_fallback": fit.used_bounded_fallback,
                         "max_hydraulic_residual": fit.max_hydraulic_residual,
                         "final_hydraulic_residual": fit.final_hydraulic_residual,
                         "final_solve_converged_by_residual": fit.final_solve_converged_by_residual,

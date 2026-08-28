@@ -1,0 +1,31 @@
+state_id,baseline_flag_converged,baseline_residual,baseline_solver_message,baseline_accepted_by_residual,root_tolerance,epsilon,total_demand,jacobian_max_relative_continuity,jacobian_n_unacceptable_columns,jacobian_unacceptable_columns
+design_00,True,5.266071595715766e-16,The solution converged.,True,1e-14,1e-05,0.0004824898898390834,2.6311764607320586e-13,0,
+design_01,False,2.3359474619379095e-17,"xtol=0.000000 is too small, no further improvement in the approximate
+  solution is possible.",True,1e-14,1e-05,0.0007088798730759447,9.256149911248953e-13,0,
+design_02,True,1.0317877737094083e-16,The solution converged.,True,1e-14,1e-05,0.0009287276765492722,2.17005982507314e-12,0,
+design_03,True,5.90314201600467e-17,The solution converged.,True,1e-14,1e-05,0.00047777781497410613,3.5866011785523274e-13,0,
+design_04,True,1.3969436772707372e-15,The solution converged.,True,1e-14,1e-05,0.0007021784964712985,3.188063300471638e-12,0,
+design_05,True,6.359506427326342e-16,The solution converged.,True,1e-14,1e-05,0.000915296464473559,3.2251970587833343e-13,0,
+validation_00,True,2.0404515479587743e-16,The solution converged.,True,1e-14,1e-05,0.000482315436958739,6.680159244087263e-13,0,
+validation_01,True,2.6593446411996013e-17,The solution converged.,True,1e-14,1e-05,0.0006882954112733784,1.1381870365878192e-12,0,
+validation_02,False,2.0816681711721685e-17,"xtol=0.000000 is too small, no further improvement in the approximate
+  solution is possible.",True,1e-14,1e-05,0.0009107691046739497,5.970724625446495e-13,0,
+validation_03,False,2.510775062251197e-17,"xtol=0.000000 is too small, no further improvement in the approximate
+  solution is possible.",True,1e-14,1e-05,0.000478243741323592,8.616948387521482e-13,0,
+validation_04,False,3.773531780017908e-17,"xtol=0.000000 is too small, no further improvement in the approximate
+  solution is possible.",True,1e-14,1e-05,0.000690535593912062,4.896100995767197e-13,0,
+validation_05,True,5.489010667433097e-16,The solution converged.,True,1e-14,1e-05,0.0009182888463850729,6.649570730904633e-13,0,
+locked_test_00,True,1.70179083498756e-16,The solution converged.,True,1e-14,1e-05,0.0004834862998926633,6.166854896022818e-13,0,
+locked_test_02,True,1.0408171449271392e-16,The solution converged.,True,1e-14,1e-05,0.0009203032148174488,8.005652899898765e-13,0,
+locked_test_03,True,1.6324018959484876e-17,The solution converged.,True,1e-14,1e-05,0.000489625285655264,7.416691412513031e-13,0,
+locked_test_04,True,6.288203193826475e-17,The solution converged.,True,1e-14,1e-05,0.0007009263821770078,1.586215838117655e-12,0,
+locked_test_05,True,6.972842984433181e-16,The solution converged.,True,1e-14,1e-05,0.0009068876680763029,1.0544111122854856e-12,0,
+locked_test_06,True,4.3234255693754e-17,The solution converged.,True,1e-14,1e-05,0.0004973942210107046,8.306775267746488e-13,0,
+locked_test_07,True,6.377480466467078e-17,The solution converged.,True,1e-14,1e-05,0.0007065897367553367,1.5251681481803598e-12,0,
+locked_test_08,False,4.1169189368348014e-16,"xtol=0.000000 is too small, no further improvement in the approximate
+  solution is possible.",True,1e-14,1e-05,0.0009294114506338187,9.258409910935274e-13,0,
+locked_test_09,False,3.159602299847991e-17,"xtol=0.000000 is too small, no further improvement in the approximate
+  solution is possible.",True,1e-14,1e-05,0.0004950838644040447,4.788467013135226e-13,0,
+locked_test_10,True,2.2768245622195593e-17,The solution converged.,True,1e-14,1e-05,0.0007057727237766678,1.4381634301794884e-13,0,
+locked_test_11,False,7.564004218980902e-17,"xtol=0.000000 is too small, no further improvement in the approximate
+  solution is possible.",True,1e-14,1e-05,0.000911295296899096,6.976434701790738e-13,0,

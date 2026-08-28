@@ -815,7 +815,8 @@ def test_a_fit_that_hits_a_bad_solve_is_re_run_from_a_neutral_start() -> None:
         start=0.5, observation_norm=float(np.linalg.norm(observation)),
         max_magnitude=10.0, continuity_scale=9.3e-4, fallback_start=0.0,
     )
-    assert fit.refit_after_bad_solve is True
+    assert fit.refit_attempted is True
+    assert fit.refit_answer_kept is True
     assert fit.hydraulically_acceptable is True
     assert fit.q_hat == pytest.approx(0.8, rel=1e-6)
 
@@ -832,7 +833,7 @@ def test_a_clean_fit_is_never_re_run() -> None:
         start=0.7, observation_norm=float(np.linalg.norm(observation)),
         max_magnitude=10.0, continuity_scale=9.3e-4, fallback_start=0.0,
     )
-    assert fit.refit_after_bad_solve is False
+    assert fit.refit_attempted is False
     assert fit.hydraulically_acceptable is True
 
 
@@ -847,3 +848,120 @@ def test_a_corrupt_generating_solve_stops_the_case(toy_state: xm.StateContext) -
     )
     with pytest.raises(RuntimeError, match="continuity residual"):
         xm.generate_clean_observations(toy_state, 4, 0.3)
+
+
+def test_a_retry_that_also_fails_is_still_reported_as_attempted() -> None:
+    """Attempted, not kept.
+
+    When the bad magnitudes form a band rather than a point -- which is what node
+    36 does on the real network -- the neutral-start retry lands on a bad solve
+    too, the original answer is kept, and the fit stays flagged unacceptable. A
+    flag that only marked the *kept* retries would report zero activity on exactly
+    the cases that matter most.
+    """
+    from research_pipeline import nonlinear_estimation as nle
+
+    rng = np.random.default_rng(11)
+    # A band covering the whole search range: every magnitude is a bad solve.
+    probe = _StallingProbe(rng.random((4, 6)) + 0.5, [0, 1, 2, 3], band=(0.0, 10.0))
+    observation = ToyProbe(probe.coefficients, [0, 1, 2, 3]).response(1, 0.8)
+    fit = nle._fit_with_retry(
+        probe, node=1, candidate_index=0, observation=observation,
+        start=0.5, observation_norm=float(np.linalg.norm(observation)),
+        max_magnitude=10.0, continuity_scale=9.3e-4, fallback_start=0.0,
+    )
+    assert fit.refit_attempted is True
+    assert fit.hydraulically_acceptable is False
+
+
+# --- the streaming write contract ------------------------------------------------
+
+
+def test_work_units_are_emitted_in_the_global_sort_order() -> None:
+    """The property that lets the sweep stream to disk without a final sort.
+
+    ``pool.map`` yields in input order, and each unit emits its own rows sorted,
+    so if the units themselves are in the global order then appending them in
+    arrival order produces a globally sorted file. If this ordering is ever
+    changed the streamed table stops being sorted, and a reproduction comparing
+    files byte for byte would fail for a reason unrelated to the science.
+    """
+    from benchmarks.run_point_estimation_matrix import RAW_SORT_KEYS, work_units
+
+    config = xm.MatrixConfig(
+        state_ids=("design_02", "base", "design_00"),
+        magnitude_fractions=(0.20, 0.05, 0.10),
+        n_noise_replicates=3,
+    )
+    units = work_units(config)
+    assert units == sorted(units)
+    assert len(units) == 3 * 3 * (1 + 3)
+    # The unit key is the leading part of the raw sort key.
+    assert RAW_SORT_KEYS[:3] == ("state_id", "magnitude_fraction", "replicate")
+    # The clean block precedes its own noisy replicates for each (state, fraction).
+    first = [unit for unit in units if unit[0] == "base" and unit[1] == 0.05]
+    assert first[0][2] == xm.CLEAN_REPLICATE
+    assert [unit[2] for unit in first] == [xm.CLEAN_REPLICATE, 0, 1, 2]
+
+
+# --- the LARS warm-start guard ---------------------------------------------------
+
+
+def test_a_lars_warm_start_failure_is_guarded_and_counted() -> None:
+    """sklearn's LARS path raises on this network's near-duplicate columns.
+
+    Measured rate on the validated Jacobian: one row in 24,552. The active-set
+    refinement is a complete solver on its own, so an empty support is a valid
+    start -- but it is a *different* start, and the warm start selects among
+    non-unique optima rather than merely accelerating, so the substitution has to
+    be counted rather than absorbed.
+    """
+    from research_pipeline import point_set_estimation as pse
+
+    rng = np.random.default_rng(4)
+    A = rng.normal(size=(12, 6))
+    A[:, 3] = A[:, 2]  # exactly duplicated columns, the degenerate case
+    y = A[:, 0] * 3.0
+    config = pse.ScoreConfig(lasso_alpha=1e-9, solver_variant="repaired")
+
+    class _Raising:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def fit(self, *args, **kwargs):
+            raise ValueError("shapes (12,4) and (3,) not aligned")
+
+    import research_pipeline.point_set_estimation as module
+
+    original = module.LassoLars if hasattr(module, "LassoLars") else None
+    diagnostics: dict = {}
+    import sklearn.linear_model as sklm
+
+    saved = sklm.LassoLars
+    sklm.LassoLars = _Raising
+    try:
+        coefficients, _ = pse._score_lasso_repaired(A, y[None, :], config, diagnostics=diagnostics)
+    finally:
+        sklm.LassoLars = saved
+        if original is not None:
+            module.LassoLars = original
+
+    assert diagnostics["n_warm_start_failures"] == 1
+    assert np.all(np.isfinite(coefficients))
+    assert np.all(coefficients >= 0.0)
+    violation = pse.lasso_kkt_violation(A, y[None, :], coefficients, config.lasso_alpha)
+    assert float(violation[0]) <= pse.KKT_TOLERANCE
+
+
+def test_a_healthy_warm_start_reports_no_failures() -> None:
+    from research_pipeline import point_set_estimation as pse
+
+    rng = np.random.default_rng(5)
+    A = rng.normal(size=(12, 6))
+    y = A[:, 0] * 3.0
+    diagnostics: dict = {}
+    pse._score_lasso_repaired(
+        A, y[None, :], pse.ScoreConfig(lasso_alpha=1e-9, solver_variant="repaired"),
+        diagnostics=diagnostics,
+    )
+    assert diagnostics["n_warm_start_failures"] == 0

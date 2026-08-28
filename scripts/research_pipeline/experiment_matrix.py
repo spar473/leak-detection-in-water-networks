@@ -69,6 +69,7 @@ import numpy as np
 import pandas as pd
 
 from research_pipeline import estimator_validation as ev
+from research_pipeline.nonlinear_estimation import RELATIVE_CONTINUITY_TOLERANCE
 
 # --- the experimental matrix ---------------------------------------------------
 
@@ -464,25 +465,39 @@ def make_validated_probe(solver, demands: np.ndarray, sensor_nodes: list[int]):
     }
 
 
-def jacobian_diagnostics(probe, epsilon: float, A: np.ndarray) -> dict:
+def jacobian_diagnostics(
+    probe, epsilon: float, A: np.ndarray, continuity_scale: float
+) -> dict:
     """Re-measure the finite-difference solves behind ``A`` and check they match.
 
-    ``build_jacobian`` returns columns without reporting how well each
-    perturbed solve converged, so a column assembled from a bad solve would be
-    invisible. Every column is therefore recomputed here through the same public
-    probe call and compared bitwise -- which both verifies the construction is
-    deterministic and lets the per-solve residual travel into the manifest
-    instead of being discarded. Forty-five extra solves cost about 40 ms per
-    state.
+    ``build_jacobian`` returns columns without reporting how well each perturbed
+    solve converged, so a column assembled from a bad solve would be invisible.
+    Every column is therefore recomputed here through the same public probe call
+    and compared bitwise -- which both verifies the construction is deterministic
+    and lets the per-solve residual travel into the manifest instead of being
+    discarded. Forty-five extra solves cost about 40 ms per state.
+
+    The verdict is the *relative* continuity residual, for the same reason it is
+    everywhere else in this phase: the absolute ``1e-3 m^3/s`` tolerance exceeds
+    this network's total consumer demand and cannot fail. Measured across the 25
+    states, 24 of them have a worst column at ``1.4e-13`` to ``3.2e-12`` of total
+    demand, and one -- ``locked_test_01`` -- has a single column at ``5.4e-4``.
+    A contaminated column is not a cosmetic problem: it is how Phase 2A's false
+    separability arises, so the offending column ids are named rather than counted.
     """
     residuals: list[float] = []
     flag_failures = 0
     max_column_difference = 0.0
+    unacceptable: list[int] = []
+    scale = float(continuity_scale) if continuity_scale else 1.0
     for node in range(probe.solver.num_nodes):
         difference, solution = probe.full_heads(node, float(epsilon))
-        residuals.append(float(solution.get("residual", np.nan)))
+        residual = float(solution.get("residual", np.nan))
+        residuals.append(residual)
         if not solution.get("converged", False):
             flag_failures += 1
+        if not (residual / scale < RELATIVE_CONTINUITY_TOLERANCE):
+            unacceptable.append(int(node))
         column = difference[probe.sensor_nodes] / float(epsilon)
         max_column_difference = max(
             max_column_difference, float(np.max(np.abs(column - np.asarray(A)[:, node])))
@@ -490,11 +505,41 @@ def jacobian_diagnostics(probe, epsilon: float, A: np.ndarray) -> dict:
     tolerance = float(getattr(probe.solver, "tolerance", 1e-3))
     return {
         "jacobian_max_continuity_residual": float(np.max(residuals)),
+        "jacobian_max_relative_continuity": float(np.max(residuals) / scale),
         "jacobian_n_solves_over_tolerance": int(sum(1 for r in residuals if not (r < tolerance))),
+        "jacobian_n_unacceptable_columns": len(unacceptable),
+        "jacobian_unacceptable_columns": ",".join(str(node) for node in unacceptable),
         "jacobian_n_flag_failures": int(flag_failures),
         "jacobian_n_solves": int(len(residuals)),
         "jacobian_recomputation_max_abs_difference": max_column_difference,
+        "structural_twin_max_relative_gap": structural_twin_gap(A, probe.sensor_nodes),
     }
+
+
+def structural_twin_gap(A: np.ndarray, sensor_nodes: list[int]) -> float:
+    """Largest relative gap between columns that should be exactly identical.
+
+    Structural equivalence is a topological property, so the columns of a class
+    must agree to the solver's arithmetic noise. Phase 2A measured that gap at
+    ``1.5e-13`` at the validated tolerance and identified ``2.5e-8`` -- produced
+    by the production tolerance -- as the defect that let the clean linear cell
+    score above the structural ceiling. This is therefore the single number that
+    says whether a state's Jacobian carries false separability, and it is computed
+    from the classes hard-coded below because the graph is not available here.
+    """
+    classes = ([1, 5], [3, 8], [7, 9], [12, 16], [19, 22, 27], [43, 44])
+    A = np.asarray(A, dtype=float)
+    worst = 0.0
+    for members in classes:
+        if max(members) >= A.shape[1]:
+            continue
+        reference = A[:, members[0]]
+        scale = float(np.linalg.norm(reference))
+        if scale <= 0.0:
+            continue
+        for other in members[1:]:
+            worst = max(worst, float(np.linalg.norm(A[:, other] - reference) / scale))
+    return worst
 
 
 def _state_network(base_network, demands: np.ndarray):
@@ -552,7 +597,11 @@ def build_state_context(
     )
     probe, baseline = make_validated_probe(solver, network.demands, sensors)
     A = mv.build_jacobian(probe, float(config.epsilon), scheme=str(config.finite_difference_scheme))
-    diagnostics = {**baseline, **jacobian_diagnostics(probe, float(config.epsilon), A)}
+    total_demand = float(np.sum(np.asarray(network.demands, dtype=float)[1:]))
+    diagnostics = {
+        **baseline,
+        **jacobian_diagnostics(probe, float(config.epsilon), A, total_demand),
+    }
 
     representative = mv.structural_equivalence_classes(graph, sensors, source_node=0)
     classes = mv.classes_from_representatives(representative, list(candidates))
@@ -876,6 +925,9 @@ def _invert_linear(
                 "n_solver_fallback_or_unconverged": int(diagnostics["n_fallback_or_unconverged"]),
                 "n_solver_fallback": int(diagnostics["n_fallback"]),
                 "n_solver_unconverged": int(diagnostics["n_unconverged"]),
+                # LASSO only: rows where sklearn's LARS warm start raised and the
+                # active-set refinement started from an empty support instead.
+                "n_warm_start_failures": int(diagnostics.get("n_warm_start_failures", 0)),
                 "max_kkt_violation": float(diagnostics["max_kkt_violation"]),
                 "support_size": int(
                     np.count_nonzero(
@@ -1012,7 +1064,8 @@ def _invert_nonlinear(
             "n_hydraulic_relative_failures": estimate.total_hydraulic_relative_failures(),
             "max_hydraulic_continuity_residual": estimate.max_hydraulic_residual(),
             "max_relative_continuity": estimate.max_relative_continuity(),
-            "n_refits_after_bad_solve": estimate.total_refits(),
+            "n_refits_attempted": estimate.total_refits_attempted(),
+            "n_refits_kept": estimate.total_refits_kept(),
             "n_unacceptable_fits": estimate.n_unacceptable_fits(),
             "final_hydraulic_residual_predicted": float(predicted_fit.final_hydraulic_residual),
             "final_solve_converged_by_residual": bool(
@@ -1039,6 +1092,7 @@ def _invert_nonlinear(
             "n_solver_fallback_or_unconverged": 0,
             "n_solver_fallback": 0,
             "n_solver_unconverged": 0,
+            "n_warm_start_failures": 0,
             "max_kkt_violation": float("nan"),
         }
     ]

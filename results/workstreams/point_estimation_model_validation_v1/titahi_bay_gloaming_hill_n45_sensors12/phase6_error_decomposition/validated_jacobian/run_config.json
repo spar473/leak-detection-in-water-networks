@@ -1,0 +1,90 @@
+{
+  "dataset": "titahi_bay_gloaming_hill_n45_sensors12",
+  "dataset_dir": "data/current/titahi_bay_gloaming_hill_n45_sensors12",
+  "study": "point_estimation_model_validation_v1 / phase6_error_decomposition",
+  "jacobian_root_tolerance": 1e-14,
+  "jacobian_construction_note": "forward difference, epsilon = 1e-5, warm-started from the shared zero-leak baseline. When a root tolerance is supplied here the matrix is rebuilt by estimator_matrix_support.validated_all_node_jacobian, which reproduces build_sensitivity bitwise at the production tolerance, so only the tolerance moves.",
+  "hyperparameter_source": "frozen from the reference package",
+  "evaluation_only": true,
+  "arms": [
+    "N1_nonlinear_noisy",
+    "N2_nonlinear_noiseless",
+    "N3_linear_noiseless"
+  ],
+  "arm_definitions": {
+    "N1_nonlinear_noisy": "nonlinear hydraulic solve under theta_true, plus isotropic sensor noise",
+    "N2_nonlinear_noiseless": "the same nonlinear solve, noise removed",
+    "N3_linear_noiseless": "y = A x built from the design sensitivity matrix, noise removed"
+  },
+  "deterministic_arms": [
+    "N2_nonlinear_noiseless",
+    "N3_linear_noiseless"
+  ],
+  "deterministic_arm_note": "N2 and N3 observations do not depend on the replicate index, so their replicates re-draw the estimator's seeded tie-break and nothing else. Score vectors are stored once per distinct solve and addressed through the trial table's score_row column.",
+  "n3_linearisation_note": "N3's forward model is the inverse model's own sensitivity matrix, so model mismatch and linearisation error are both absent from it by construction, including on the perturbed locked-test states. The N3-to-N2 step therefore carries linearisation error and model mismatch together and is reported under that name.",
+  "sensor_layout": {
+    "sensors": [
+      2,
+      4,
+      8,
+      9,
+      19,
+      20,
+      26,
+      28,
+      35,
+      36,
+      37,
+      43
+    ],
+    "sensor_count": 12
+  },
+  "candidates": {
+    "n_total_nodes": 45,
+    "n_leak_candidates": 44,
+    "n_sensor_candidates": 44,
+    "source_reference_node": 0
+  },
+  "magnitude_fractions_of_nominal_total_demand": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "n_replicates": 30,
+  "sensor_noise_sd_m": 0.0001,
+  "study_seed": 20260814,
+  "tiebreak_seed": 20260815,
+  "tiebreak_note": "keyed by (state, replicate, method) and not by arm, so the arms break identical ties identically",
+  "d_cat_hops": 5,
+  "methods": [
+    "nnls_bvls",
+    "nearest_signature",
+    "ridge",
+    "lasso",
+    "oracle_ml"
+  ],
+  "score_config": {
+    "noise_sd_m": 0.0001,
+    "ridge_alpha_relative": 0.0001,
+    "ridge_alpha_basis": "fraction of trace(A_S^T A_S) / n_candidates",
+    "lasso_alpha": 1e-06,
+    "lasso_max_iter": 50000,
+    "lasso_tol": 1e-07,
+    "lasso_non_negative": true,
+    "ridge_non_negative": false,
+    "column_scaling": "raw",
+    "column_scaling_note": "'raw' penalises every column equally in physical units; 'unit' fits on unit-norm columns and unscales the coefficients afterwards, giving the penalised estimators the scale-invariance nearest-signature has by construction. Applies to nnls_bvls, ridge and lasso only: nearest-signature is already scale-free and the matched filter is defined on physical magnitude.",
+    "solver_variant": "repaired",
+    "solver_variant_note": "NNLS via BVLS on [0, inf) for every row -- identical feasible set and identical objective, no fallback branch, so the estimator label is true of every solve. LASSO via a LARS-warm-started Lawson-Hanson active-set solve of the penalised normal equations, using a rank-revealing pseudo-inverse on the active block; identical objective to the coordinate-descent route, solved to the KKT conditions instead of to an iteration cap.",
+    "lasso_active_set_rounds": 200,
+    "lasso_rcond": 1e-12,
+    "kkt_tolerance": 1e-06
+  },
+  "hyperparameter_selection": "exact accuracy on the design partition under N1 only, then frozen across all three arms so the differenced quantity is the observation model rather than the estimator",
+  "n_candidates": 44,
+  "n_rows": 1347750,
+  "n_distinct_score_rows": 479200,
+  "n_usable_states": 23,
+  "n_hydraulic_scenario_failures": 41,
+  "runtime_s": 185.8
+}

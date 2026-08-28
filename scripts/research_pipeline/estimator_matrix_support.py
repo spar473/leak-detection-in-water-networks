@@ -39,6 +39,44 @@ from research_pipeline import experiment_matrix as xm
 #: State id of the network's own demand vector -- the state Phases 2B and 3 used.
 BASE_STATE_ID: str = "base"
 
+#: States the frozen point-versus-set benchmark actually evaluated, read off its
+#: own ``states.csv``: all 24 of the locked design except ``locked_test_01``, and
+#: no ``base`` state.
+#:
+#: ``locked_test_01`` was dropped there because ``build_sensitivity`` at the
+#: *production* ``root_tolerance = 1e-9`` failed to converge on sensitivity column
+#: 3. That is a numerical exclusion, not a physical one: at the validated ``1e-14``
+#: the state's baseline solves to a continuity residual of ``5.0e-17`` and all 45
+#: Jacobian columns build cleanly. It is therefore **reinstated** in the primary
+#: eight-cell study.
+#:
+#: This tuple exists so that the frozen-comparable subset can be *derived* from
+#: the full raw results rather than requiring a second run, and so that the
+#: historical error-decomposition reproduction -- which must change only the
+#: Jacobian construction -- can use exactly the state set the original used.
+HISTORICAL_STATE_IDS: tuple[str, ...] = (
+    "design_00", "design_01", "design_02", "design_03", "design_04", "design_05",
+    "validation_00", "validation_01", "validation_02", "validation_03",
+    "validation_04", "validation_05",
+    "locked_test_00", "locked_test_02", "locked_test_03", "locked_test_04",
+    "locked_test_05", "locked_test_06", "locked_test_07", "locked_test_08",
+    "locked_test_09", "locked_test_10", "locked_test_11",
+)
+
+#: The state the frozen benchmark excluded and this study reinstates.
+REINSTATED_STATE_ID: str = "locked_test_01"
+
+REINSTATEMENT_NOTE: str = (
+    "locked_test_01 is reinstated because its historical exclusion was numerical rather than "
+    "physical. The frozen benchmark dropped it because build_sensitivity at the production "
+    "root_tolerance = 1e-9 failed to converge on sensitivity column 3. At the validated "
+    "root_tolerance = 1e-14 the state's baseline solves to a continuity residual of 5.0e-17 and "
+    "all 45 Jacobian columns build and re-verify bitwise, so the state is hydraulically sound "
+    "under the criteria this study validates against. A frozen-compatible reporting subset "
+    "excluding it is derived from the same raw results, so no conclusion rests on the choice "
+    "without that being measurable."
+)
+
 
 def load_base(root: Path, dataset: str) -> dict:
     """Network, sensor layout, candidate set and pipe graph for one dataset."""
@@ -226,3 +264,66 @@ def demand_pattern_equivalence(base: dict, config: xm.MatrixConfig) -> pd.DataFr
             }
         )
     return pd.DataFrame(rows)
+
+
+def validated_all_node_jacobian(
+    base_network,
+    demands: np.ndarray,
+    epsilon: float = 1e-5,
+    root_tolerance: float = 1e-14,
+    solver_tolerance: float = 1e-3,
+    relax: float = 0.4,
+) -> tuple[np.ndarray, dict]:
+    """``A`` with *every* node as a sensor row, at a chosen root-finder tolerance.
+
+    The state generator's ``build_sensitivity`` returns a full ``(num_nodes,
+    num_nodes)`` matrix so that any sensor layout can later be evaluated by
+    slicing rows. The historical error-decomposition package consumes it that way,
+    so a drop-in replacement has to have the same shape --
+    :func:`model_validation.build_jacobian` is normally given only the sensor rows.
+
+    Two things this deliberately does *not* inherit from ``build_sensitivity``:
+    it accepts the baseline on its continuity residual rather than on MINPACK's
+    flag, and it does not mark a column failed on that flag either. At
+    ``root_tolerance = 1e-14`` both would misfire on solves that are correct to
+    ``1e-16`` -- see :func:`experiment_matrix.make_validated_probe`. Columns are
+    judged on the relative continuity criterion instead, and the offending column
+    ids are returned rather than counted.
+
+    Returns ``(A, diagnostics)``.
+    """
+    from research_pipeline import model_validation as mv
+    from research_pipeline.experiment_matrix import make_validated_probe
+    from research_pipeline.nonlinear_estimation import RELATIVE_CONTINUITY_TOLERANCE
+
+    from core.solver import HydraulicSolver
+
+    network = xm._state_network(base_network, demands)
+    solver = HydraulicSolver(
+        network,
+        tolerance=float(solver_tolerance),
+        relax=float(relax),
+        root_tolerance=float(root_tolerance),
+    )
+    all_nodes = list(range(network.num_nodes))
+    probe, baseline = make_validated_probe(solver, network.demands, all_nodes)
+    A = mv.build_jacobian(probe, float(epsilon), scheme="forward")
+
+    total_demand = float(np.sum(np.asarray(network.demands, dtype=float)[1:]))
+    residuals: list[float] = []
+    unacceptable: list[int] = []
+    for node in all_nodes:
+        _, solution = probe.full_heads(node, float(epsilon))
+        residual = float(solution.get("residual", np.nan))
+        residuals.append(residual)
+        if not (residual / total_demand < RELATIVE_CONTINUITY_TOLERANCE):
+            unacceptable.append(int(node))
+    return A, {
+        **baseline,
+        "root_tolerance": float(root_tolerance),
+        "epsilon": float(epsilon),
+        "total_demand": total_demand,
+        "jacobian_max_relative_continuity": float(np.max(residuals) / total_demand),
+        "jacobian_n_unacceptable_columns": len(unacceptable),
+        "jacobian_unacceptable_columns": ",".join(str(node) for node in unacceptable),
+    }

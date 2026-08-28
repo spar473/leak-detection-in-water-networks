@@ -1,0 +1,25 @@
+population,regime,linear_cell,nonlinear_cell,metric,direction,n_paired_cases,nearest_signature,nonlinear_one_sparse,delta,mean_paired_delta,ci_estimand,ci_low,ci_high
+all_states,clean,NL0,NN0,raw_exact_accuracy,higher_is_better,3300,0.5851515151515152,0.8445454545454546,0.2593939393939394,0.2593939393939394,mean paired difference,0.24333333333333335,0.27667424242424243
+all_states,clean,NL0,NN0,degeneracy_aware_accuracy,higher_is_better,3300,0.6312121212121212,1.0,0.3687878787878788,0.3687878787878788,mean paired difference,0.3527272727272727,0.38575757575757574
+all_states,clean,NL0,NN0,within_2_hop_accuracy,higher_is_better,3300,0.8912121212121212,1.0,0.10878787878787877,0.1087878787878788,mean paired difference,0.09818181818181818,0.11969696969696969
+all_states,clean,NL0,NN0,median_graph_distance,lower_is_better,3300,0.0,0.0,0.0,-0.6357575757575757,difference of medians,0.0,0.0
+all_states,clean,NL0,NN0,median_true_node_rank,lower_is_better,3300,1.0,1.0,0.0,-1.3906060606060606,difference of medians,0.0,0.0
+all_states,clean,NL0,NN0,case_agreement,n/a,3300,71.0,927.0,1860.0,442.0,,,
+all_states,noisy,NLN,NNN,raw_exact_accuracy,higher_is_better,99000,0.3874444444444444,0.4772828282828283,0.08983838383838388,0.08983838383838384,mean paired difference,0.0872020202020202,0.09262626262626263
+all_states,noisy,NLN,NNN,degeneracy_aware_accuracy,higher_is_better,99000,0.44327272727272726,0.5788585858585859,0.1355858585858586,0.1355858585858586,mean paired difference,0.1329290404040404,0.13821237373737372
+all_states,noisy,NLN,NNN,within_2_hop_accuracy,higher_is_better,99000,0.8147676767676768,0.8877575757575757,0.07298989898989894,0.072989898989899,mean paired difference,0.07091919191919192,0.07493939393939394
+all_states,noisy,NLN,NNN,median_graph_distance,lower_is_better,99000,1.0,1.0,0.0,-0.350969696969697,difference of medians,0.0,0.0
+all_states,noisy,NLN,NNN,median_true_node_rank,lower_is_better,99000,2.0,2.0,0.0,-0.8960505050505051,difference of medians,0.0,0.0
+all_states,noisy,NLN,NNN,case_agreement,n/a,99000,5069.0,13963.0,33288.0,46680.0,,,
+frozen_compatible,clean,NL0,NN0,raw_exact_accuracy,higher_is_better,3036,0.5856389986824769,0.8445322793148881,0.2588932806324111,0.25889328063241107,mean paired difference,0.24208662714097495,0.27700922266139655
+frozen_compatible,clean,NL0,NN0,degeneracy_aware_accuracy,higher_is_better,3036,0.6310935441370223,1.0,0.36890645586297766,0.3689064558629776,mean paired difference,0.35177042160737815,0.38669301712779974
+frozen_compatible,clean,NL0,NN0,within_2_hop_accuracy,higher_is_better,3036,0.8909749670619236,1.0,0.10902503293807642,0.10902503293807642,mean paired difference,0.0981554677206851,0.12022397891963109
+frozen_compatible,clean,NL0,NN0,median_graph_distance,lower_is_better,3036,0.0,0.0,0.0,-0.6350461133069829,difference of medians,0.0,0.0
+frozen_compatible,clean,NL0,NN0,median_true_node_rank,lower_is_better,3036,1.0,1.0,0.0,-1.391304347826087,difference of medians,0.0,0.0
+frozen_compatible,clean,NL0,NN0,case_agreement,n/a,3036,65.0,851.0,1713.0,407.0,,,
+frozen_compatible,noisy,NLN,NNN,raw_exact_accuracy,higher_is_better,91080,0.38722002635046116,0.4768445322793149,0.08962450592885374,0.08962450592885375,mean paired difference,0.086945542380325,0.09243604523495828
+frozen_compatible,noisy,NLN,NNN,degeneracy_aware_accuracy,higher_is_better,91080,0.44290733421168205,0.5783157663592446,0.1354084321475626,0.13540843214756257,mean paired difference,0.13268555116381203,0.13828502415458938
+frozen_compatible,noisy,NLN,NNN,within_2_hop_accuracy,higher_is_better,91080,0.8138120333772507,0.8867588932806324,0.07294685990338168,0.07294685990338164,mean paired difference,0.0708824659639877,0.07504419191919191
+frozen_compatible,noisy,NLN,NNN,median_graph_distance,lower_is_better,91080,1.0,1.0,0.0,-0.35073561703996486,difference of medians,0.0,0.0
+frozen_compatible,noisy,NLN,NNN,median_true_node_rank,lower_is_better,91080,2.0,2.0,0.0,-0.894433465085639,difference of medians,0.0,0.0
+frozen_compatible,noisy,NLN,NNN,case_agreement,n/a,91080,4664.0,12827.0,30604.0,42985.0,,,

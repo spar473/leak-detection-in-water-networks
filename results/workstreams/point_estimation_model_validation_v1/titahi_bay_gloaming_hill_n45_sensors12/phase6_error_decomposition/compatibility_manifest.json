@@ -1,0 +1,44 @@
+{
+ "study": "point_estimation_model_validation_v1 / phase6_error_decomposition",
+ "purpose": "reproduce the frozen three-arm error decomposition with exactly one variable moved: the Jacobian root-finder tolerance, 1e-9 -> 1e-14",
+ "frozen_package": "results/workstreams/point_vs_set_estimation_v1_errsplit/titahi_bay_gloaming_hill_n45_sensors12__repaired",
+ "frozen_package_modified": false,
+ "held_constant": [
+  "hydraulic states, including the historical exclusion of locked_test_01",
+  "leak cases and magnitudes",
+  "noise realisations and the 30 replicates",
+  "the tie-break seed and its (state, replicate, method) keying",
+  "the scoring code and the repaired solver variant",
+  "the frozen package's own ridge and lasso penalties"
+ ],
+ "changed": "Jacobian root_tolerance only",
+ "jacobian_route_equivalence": "validated_all_node_jacobian reproduces build_sensitivity bitwise at the production tolerance (max relative deviation 0.0 on design_00, design_03, locked_test_00), so the substitution moves the tolerance and nothing else",
+ "ridge_alpha_relative": 0.0001,
+ "lasso_alpha": 1e-06,
+ "structural_ceiling": 0.8409090909090909,
+ "arms_above_the_structural_ceiling_legacy": [
+  {
+   "arm": "N3_linear_noiseless",
+   "method": "nearest_signature",
+   "exact_accuracy": 0.8528213689482471
+  },
+  {
+   "arm": "N3_linear_noiseless",
+   "method": "nnls_bvls",
+   "exact_accuracy": 0.8567612687813022
+  },
+  {
+   "arm": "N3_linear_noiseless",
+   "method": "oracle_ml",
+   "exact_accuracy": 0.8547913188647747
+  }
+ ],
+ "arms_above_the_structural_ceiling_validated": [
+  {
+   "arm": "N3_linear_noiseless",
+   "method": "nearest_signature",
+   "exact_accuracy": 0.8559154145798553
+  }
+ ],
+ "runtime_seconds": 190.2
+}

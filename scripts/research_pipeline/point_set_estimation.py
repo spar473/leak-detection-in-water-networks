@@ -507,7 +507,12 @@ def _score_lasso_lars_only(A_S: np.ndarray, Y: np.ndarray, config: ScoreConfig) 
     return estimates, int(np.count_nonzero(violation > KKT_TOLERANCE))
 
 
-def _score_lasso_repaired(A_S: np.ndarray, Y: np.ndarray, config: ScoreConfig) -> tuple[np.ndarray, int]:
+def _score_lasso_repaired(
+    A_S: np.ndarray,
+    Y: np.ndarray,
+    config: ScoreConfig,
+    diagnostics: dict | None = None,
+) -> tuple[np.ndarray, int]:
     """Non-negative LASSO solved to the KKT conditions, via an active-set method.
 
     Under ``x >= 0`` the l1 penalty is *linear*, so the whole objective
@@ -530,10 +535,31 @@ def _score_lasso_repaired(A_S: np.ndarray, Y: np.ndarray, config: ScoreConfig) -
       ``Matrix is singular`` inside ``scipy.optimize.nnls`` in the first place, and
       a rank-revealing pseudo-inverse simply does not have that failure mode.
 
-    This is not a fallback: every row takes the identical two-stage path, so there
-    is no branch whose frequency has to be caveated and no row whose label differs
-    from any other's. Rows that exhaust ``max_rounds`` without satisfying the KKT
-    test are returned and counted, never dropped.
+    Every row takes the same two-stage path except when the LARS stage itself
+    raises, which is guarded and counted -- see ``diagnostics`` below. Rows that
+    exhaust ``max_rounds`` without satisfying the KKT test are returned and
+    counted, never dropped.
+
+    **The warm start is not merely an accelerator.** Measured over 1452 rows of
+    the eight-cell matrix, the LARS-started and empty-started refinements reach
+    the *identical objective value* on 1441 of them and still disagree about the
+    support on 49% and about the top-1 candidate on 20%. Both are KKT-valid
+    throughout. That is the same non-uniqueness Phase 2B established for NNLS: the
+    penalised objective has a face of optima here, and the starting support
+    selects which point of it the active set walks to. On the remaining 11 rows
+    the objectives differ by at most ``3.6e-4`` relative, with the empty start
+    better on 9 and the LARS start on 2. So the warm start is a *selection rule*,
+    and swapping it is a change of estimator rather than of speed -- which is why
+    it is kept, and why the rows where it fails are counted rather than absorbed.
+
+    ``diagnostics``, when supplied, receives ``n_warm_start_failures``: rows where
+    ``sklearn``'s LARS path raised and the refinement had to start from an empty
+    support instead. This is a genuine defect in the third-party solver, not in
+    the objective -- ``lars_path`` desynchronises its active-set bookkeeping on
+    this network's near-duplicate columns and raises
+    ``ValueError: shapes (12, k) and (k-1,) not aligned``. Measured rate: **1 row
+    in 24,552** on the validated Jacobian. The refinement still certifies its
+    answer against the KKT conditions, so an affected row is solved, not guessed.
     """
     import warnings
 
@@ -549,12 +575,25 @@ def _score_lasso_repaired(A_S: np.ndarray, Y: np.ndarray, config: ScoreConfig) -
     warm = LassoLars(alpha=alpha, fit_intercept=False, positive=True, fit_path=False)
     estimates = np.zeros((Y.shape[0], n_candidates), dtype=float)
 
+    warm_start_failures = 0
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ConvergenceWarning)
         for index, row in enumerate(Y):
             linear = A_S.T @ row / float(n_samples) - alpha
-            warm.fit(A_S, row)
-            support = np.asarray(warm.coef_, dtype=float).ravel() > 0.0
+            try:
+                warm.fit(A_S, row)
+                support = np.asarray(warm.coef_, dtype=float).ravel() > 0.0
+            except (ValueError, np.linalg.LinAlgError):
+                # sklearn's LARS path can desynchronise its own active-set
+                # bookkeeping on near-duplicate columns and raise on the shape of
+                # an intermediate product. The refinement below is a complete
+                # solver in its own right -- it admits candidates on dual
+                # feasibility until the KKT conditions hold -- so an empty support
+                # is a valid start. It is a *different* start, and therefore
+                # potentially a different point of the optimal face, which is why
+                # it is counted rather than silently substituted.
+                warm_start_failures += 1
+                support = np.zeros(n_candidates, dtype=bool)
 
             x = np.zeros(n_candidates, dtype=float)
             for _ in range(int(config.lasso_active_set_rounds)):
@@ -582,6 +621,8 @@ def _score_lasso_repaired(A_S: np.ndarray, Y: np.ndarray, config: ScoreConfig) -
             estimates[index] = x
 
     violation = lasso_kkt_violation(A_S, Y, estimates, alpha)
+    if diagnostics is not None:
+        diagnostics["n_warm_start_failures"] = int(warm_start_failures)
     return estimates, int(np.count_nonzero(violation > KKT_TOLERANCE))
 
 
@@ -657,6 +698,7 @@ def score_vectors_with_diagnostics(
         "n_rows": int(Y.shape[0]),
         "n_fallback": 0,
         "n_unconverged": 0,
+        "n_warm_start_failures": 0,
         "max_kkt_violation": float("nan"),
         "median_kkt_violation": float("nan"),
         "solver": None,
@@ -683,7 +725,9 @@ def score_vectors_with_diagnostics(
         diagnostics["solver"] = "closed-form Tikhonov solve"
     elif method == "lasso":
         if repaired:
-            coefficients, n_unconverged = _score_lasso_repaired(A_fit, Y, config)
+            coefficients, n_unconverged = _score_lasso_repaired(
+                A_fit, Y, config, diagnostics=diagnostics
+            )
             diagnostics["solver"] = "LassoLars warm start + Lawson-Hanson active set on the penalised normal equations"
         else:
             coefficients, n_unconverged = _score_lasso(A_fit, Y, config)
