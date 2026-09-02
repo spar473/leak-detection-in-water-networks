@@ -15,6 +15,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+from autograd import jacobian
+from autograd import numpy as anp
+
+from .hydraulics import HeadLossModel
 
 
 def hash_array(arr):
@@ -160,8 +164,11 @@ class SensitivityAnalyzer:
     """
     Compute sensitivity matrix A = ∂h/∂l.
 
-    Uses finite-difference perturbation:
+    Supports finite-difference perturbation:
         A[i,j] ≈ (h_i(l_j + δ) - h_i(l_j)) / δ
+
+    It can also differentiate the hydraulic residual equations automatically
+    and recover the solution sensitivity by implicit differentiation.
     """
 
     def __init__(self, solver, epsilon=1e-5, method="forward", one_sided_if_negative=True):
@@ -196,7 +203,7 @@ class SensitivityAnalyzer:
             dict: Sensitivity analysis results with keys:
                 - 'A': Sensitivity matrix, shape (num_sensors, num_nodes)
                 - 'sensor_nodes': List of sensor node indices
-                - 'baseline_heads': Baseline heads without leaks
+                - 'baseline_heads': Heads at the requested operating point
                 - 'baseline_solution': Full baseline solution
         """
         num_nodes = self.solver.network.num_nodes
@@ -301,6 +308,105 @@ class SensitivityAnalyzer:
             "column_converged": column_converged,
             "failed_columns": failed_columns,
             "column_diagnostics": column_diagnostics,
+            "derivative_method": f"finite_difference_{fd_method}",
+            "operating_leaks": baseline_leaks.copy(),
+        }
+
+    def compute_A_autodiff(self, demands, baseline_leaks=None, sensor_nodes=None, zero_flow_tolerance=1e-10):
+        """Compute the leak-to-head Jacobian by implicit automatic differentiation.
+
+        Autograd differentiates the converged continuity equations with respect
+        to unknown heads and leaks.  The implicit-function theorem then gives
+        ``dh/dl = -(dF/dh)^-1 (dF/dl)``.  This differentiates the equations,
+        rather than the iterations taken by SciPy's nonlinear solver.
+        """
+        num_nodes = self.solver.network.num_nodes
+        demands = np.asarray(demands, dtype=float)
+        if demands.shape != (num_nodes,):
+            raise ValueError(f"demands must have shape ({num_nodes},)")
+
+        if baseline_leaks is None:
+            baseline_leaks = np.zeros(num_nodes, dtype=float)
+        baseline_leaks = np.asarray(baseline_leaks, dtype=float)
+        if baseline_leaks.shape != (num_nodes,):
+            raise ValueError(f"baseline_leaks must have shape ({num_nodes},)")
+
+        if sensor_nodes is None:
+            sensor_nodes = list(range(num_nodes))
+        sensor_nodes = [int(node) for node in sensor_nodes]
+        invalid = [node for node in sensor_nodes if node < 0 or node >= num_nodes]
+        if invalid:
+            raise ValueError(f"Sensor nodes out of range: {invalid}")
+
+        solution = self.solver.solve(demands, leaks=baseline_leaks)
+        if not solution.get("converged", False):
+            raise RuntimeError("Operating-point hydraulic solve did not converge during autodiff sensitivity analysis")
+        if len(solution["flows"]) and np.min(np.abs(solution["flows"])) <= zero_flow_tolerance:
+            raise RuntimeError(
+                "Autodiff sensitivity is undefined or ill-conditioned at zero-flow pipes; "
+                "choose a non-degenerate operating point"
+            )
+
+        unknown = self.solver.unknown_indices
+        expansion = np.zeros((num_nodes, len(unknown)), dtype=float)
+        expansion[unknown, np.arange(len(unknown))] = 1.0
+        source_basis = np.zeros(num_nodes, dtype=float)
+        source_basis[self.solver.source_index] = 1.0
+
+        B = anp.asarray(self.solver.B)
+        resistance = anp.asarray(self.solver.r)
+        edge_src = self.solver.edge_src_idx
+        edge_tgt = self.solver.edge_tgt_idx
+        alpha = HeadLossModel.ALPHA
+
+        def residual(h_unknown, leaks):
+            heads = anp.dot(expansion, h_unknown)
+            head_difference = heads[edge_src] - heads[edge_tgt]
+            flows = anp.sign(head_difference) * anp.power(anp.abs(head_difference) / resistance, 1.0 / alpha)
+            total_demands = demands + leaks
+            balanced_demands = total_demands - anp.sum(total_demands) * source_basis
+            return (anp.dot(B, flows) - balanced_demands)[unknown]
+
+        h_unknown = np.asarray(solution["heads"])[unknown]
+        dF_dh = np.asarray(jacobian(residual, 0)(h_unknown, baseline_leaks), dtype=float)
+        dF_dl = np.asarray(jacobian(residual, 1)(h_unknown, baseline_leaks), dtype=float)
+        try:
+            unknown_head_jacobian = -np.linalg.solve(dF_dh, dF_dl)
+        except np.linalg.LinAlgError as exc:
+            raise RuntimeError("Autodiff hydraulic Jacobian is singular at the operating point") from exc
+
+        full_head_jacobian = expansion @ unknown_head_jacobian
+        A = full_head_jacobian[sensor_nodes, :]
+        return {
+            "A": A,
+            "sensor_nodes": sensor_nodes,
+            "baseline_heads": np.asarray(solution["heads"], dtype=float),
+            "baseline_solution": solution,
+            "derivative_method": "implicit_autodiff",
+            "operating_leaks": baseline_leaks.copy(),
+            "hydraulic_jacobian_condition": float(np.linalg.cond(dF_dh)),
+        }
+
+    def compare_autodiff(self, demands, baseline_leaks=None, sensor_nodes=None, method="central"):
+        """Return finite-difference and autodiff matrices with error metrics."""
+        autodiff = self.compute_A_autodiff(demands, baseline_leaks, sensor_nodes)
+        finite_difference = self.compute_A(
+            demands,
+            baseline_leaks,
+            sensor_nodes,
+            method=method,
+            one_sided_if_negative=False,
+        )
+        difference = finite_difference["A"] - autodiff["A"]
+        reference_norm = max(float(np.linalg.norm(autodiff["A"])), np.finfo(float).eps)
+        column_scale = np.maximum(np.linalg.norm(autodiff["A"], axis=0), np.finfo(float).eps)
+        return {
+            "finite_difference": finite_difference,
+            "autodiff": autodiff,
+            "absolute_error": float(np.linalg.norm(difference)),
+            "relative_error": float(np.linalg.norm(difference) / reference_norm),
+            "max_absolute_error": float(np.max(np.abs(difference))) if difference.size else 0.0,
+            "column_relative_error": np.linalg.norm(difference, axis=0) / column_scale,
         }
 
     def compute_A_cached(self, demands, baseline_leaks=None, sensor_nodes=None, recompute=False):
