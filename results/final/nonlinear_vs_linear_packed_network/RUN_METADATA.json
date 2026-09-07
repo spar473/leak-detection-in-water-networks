@@ -1,0 +1,49 @@
+{
+  "study": "exploratory nonlinear-vs-linear packed-network comparison",
+  "evidence_class": "exploratory_post_merge",
+  "git_commit": "09b4e546f9cfa4243c94ee44f0e39e256d2460f6",
+  "generated_at_utc": "2026-09-07T10:03:38+00:00",
+  "runtime_seconds": 1972.1641367999837,
+  "states": [
+    195,
+    34,
+    114
+  ],
+  "state_roles": {
+    "195": "minimum demand",
+    "34": "median demand",
+    "114": "peak demand"
+  },
+  "magnitude_fractions": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "noise_sd_m": 0.0001,
+  "noise_replicates": 3,
+  "seed": 20260907,
+  "truth_network": {
+    "dataset_id": "titahi_bay_gloaming_hill_parent_v1",
+    "nodes": 770,
+    "hydraulic_edges": 869,
+    "truth": "retained nonlinear canonical-parent observations"
+  },
+  "nonlinear_inverse_network": {
+    "dataset_id": "titahi_bay_gloaming_hill_exact_reduced_v1",
+    "nodes": 179,
+    "hydraulic_edges": 259,
+    "equivalence": "max protected-node head difference 2.6020852139652106e-18 m"
+  },
+  "sensors": 12,
+  "candidate_records": 10,
+  "distinct_candidate_locations": 9,
+  "linear_method": "retained Parent-arm nearest-signature ranking",
+  "nonlinear_method": "s2-research exhaustive nonlinear one-sparse estimator",
+  "upstream": {
+    "network_redesign_manifest": "5b1cdcf63af1e01805e3d3735f5f0dacc1520f81ba88a27d55893ee0b963060a",
+    "localisation_manifest": "86885ca467e3178cdf7c21546fd5d2a64486734b3b45b908e983df79c01fc21b",
+    "truth_observations": "9ad4aee6aa4381dc664ae59b943ad66e7632a5c3b855d3fcd337a57cd341c2f7",
+    "noise_realizations": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6"
+  },
+  "boundary": "This is a post-merge exploratory comparison on representative states. It is not a rerun or replacement of a locked evaluation."
+}

@@ -1,0 +1,91 @@
+{
+  "dataset_id": "s2_research_final_packed_network_comparison_v1",
+  "status": "complete",
+  "generated_at_utc": "2026-09-07T10:03:38+00:00",
+  "files": {
+    "CHART_MAP.csv": {
+      "sha256": "84e16b00f694156ef44bac3be0944627816a800402ee2ef10c31282e48c19a7a",
+      "bytes": 691
+    },
+    "figures/fig01_accuracy.pdf": {
+      "sha256": "2e4bc630283aba948f1179438ccb1533bde06c983a6443eb206239457511a0bc",
+      "bytes": 19837
+    },
+    "figures/fig01_accuracy.png": {
+      "sha256": "0ebb3a57f0fb40a6943d2f48318929ded2ed55f2b17d201bd76891fcf003b196",
+      "bytes": 83004
+    },
+    "figures/fig02_paired_state_delta.pdf": {
+      "sha256": "a62e87dc99ad592025a5ec767a5c248a550aa20a7cb516938ff1d59946448bf7",
+      "bytes": 22987
+    },
+    "figures/fig02_paired_state_delta.png": {
+      "sha256": "5574b35ac5e063fc5cc1ae0fa736b5ec370f2a1a81b206f4ef430767c93036a6",
+      "bytes": 63297
+    },
+    "figures/fig03_magnitude_recovery.pdf": {
+      "sha256": "a4c6e63abd2fe06076fff1ad65bdd5b89c856f6f81156fb205bfbd1d99c3af57",
+      "bytes": 26480
+    },
+    "figures/fig03_magnitude_recovery.png": {
+      "sha256": "adbfa5cea40d6e435ae3e225f8a821410d95c6452938e589d5ca0cce426820c3",
+      "bytes": 99415
+    },
+    "figures/fig04_packed_network.pdf": {
+      "sha256": "63b9ff196e135efb15db7b77bd6cadf966ff516aaddfbc7c975419b1ed3c33e6",
+      "bytes": 50109
+    },
+    "figures/fig04_packed_network.png": {
+      "sha256": "a320196a3dfa6a70eba4d51a63540b2c2c271a81365becd3d9ddae0f49e4719c",
+      "bytes": 184142
+    },
+    "README.md": {
+      "sha256": "2a5b6d71dd58a7ee0bdec50059b9abe718eee274b74d4e1542175b0ab37e850d",
+      "bytes": 1917
+    },
+    "RUN_METADATA.json": {
+      "sha256": "57fa317105cb4f7d15c103b6a88965d1cce7f795b15bad925df18c398e9fb51c",
+      "bytes": 1796
+    },
+    "sources/fig01_accuracy_source.csv": {
+      "sha256": "f686e21da2215703308a7d637c4e6bacead1cd96293eddb40c4bbe968ae11b6b",
+      "bytes": 1188
+    },
+    "sources/fig02_paired_state_source.csv": {
+      "sha256": "8615189477a02cc2ce3a6503f4a339d5a82ff82b898bd366d4303dd42f7cec69",
+      "bytes": 353
+    },
+    "sources/fig03_magnitude_source.csv": {
+      "sha256": "ddb3bafc73d51e2710e9e38e4bb27422d293e2e4771c089553723f05e7cdadae",
+      "bytes": 75531
+    },
+    "sources/fig04_network_edges_source.csv": {
+      "sha256": "a5b93c12f2622922bc4154c0640a8200687475b264e109dd68918ccb7fa79d67",
+      "bytes": 24036
+    },
+    "sources/fig04_network_nodes_source.csv": {
+      "sha256": "0818e7ac7d1880349c583cd3c85ed86030f9c9f0ab3e11df98655c115e3de55c",
+      "bytes": 37789
+    },
+    "tables/case_results.csv": {
+      "sha256": "c0184d8c0cc3fe292dd83c5e422f309ec9b58734e25d3325e4ad227d147045bc",
+      "bytes": 161566
+    },
+    "tables/method_summary.csv": {
+      "sha256": "37517f6efa2b5b8c6b85c33a36851c4bd35e6b9fb86553d9994a293b7cd75e80",
+      "bytes": 1808
+    },
+    "tables/overall_paired_deltas.csv": {
+      "sha256": "a537d371b21d8787685f1ada0e5c401a12e85903fe4a52d26104654727c87d97",
+      "bytes": 208
+    },
+    "tables/overall_summary.csv": {
+      "sha256": "f34243cfe880207b1e9fe069ef9c114f077446df6bb500c30224651c26058343",
+      "bytes": 592
+    },
+    "tables/paired_case_deltas.csv": {
+      "sha256": "73c84d924f780dda61649021f9c795de923219a77e6c75ddad8f41dd59795e4c",
+      "bytes": 22115
+    }
+  }
+}

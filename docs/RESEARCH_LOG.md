@@ -1413,3 +1413,37 @@ retained for follow-up review and were not incorporated into existing headline
 claims, result indices, or correction records. In particular, the standing
 `k=4` versus `k=10` support-size question remains unresolved and unchanged by
 this integration.
+
+## 2026-09-07 — Packed-network nonlinear versus linear comparison
+
+A separate exploratory post-merge package combined the two S2 workstreams
+without altering either frozen evidence source. Retained nonlinear observations
+from the 770-node / 869-edge canonical Parent were evaluated with the
+`s2-research` exhaustive nonlinear one-sparse estimator on the proven equivalent
+179-node / 259-edge Exact representation. The linear comparator was the retained
+Parent-arm exhaustive nearest-signature ranking. Both methods received the same
+observation and retained noise realization for every paired case.
+
+The comparison covered the Phase-9 minimum-, median-, and peak-demand states
+(`195`, `34`, `114`), all nine distinct leak locations, 5%, 10%, and 20% demand
+fractions, one clean case, and three retained 0.1 mm noise realizations per
+state/location/magnitude combination. It produced 324 cases per estimator and
+52,106 nonlinear hydraulic evaluations in 1,972.2 seconds. No nonlinear fit
+failed the relative hydraulic-continuity contract.
+
+Both methods achieved 1.000 exact-location and within-one-hop accuracy without
+noise. With 0.1 mm noise, exact-location accuracy was 0.630 for linear nearest
+signature and 0.626 for nonlinear one-sparse; within-one-hop accuracy was the
+same as exact accuracy for each method in this three-state sample. Median
+relative magnitude error was 0.102 versus approximately zero without noise and
+0.450 versus 0.091 with noise, for linear versus nonlinear respectively. These
+are exploratory representative-state results, not a replacement for the locked
+matrix or a new headline claim.
+
+- Evidence and figures:
+  `results/final/nonlinear_vs_linear_packed_network/`.
+- Reproduction entry point:
+  `scripts/benchmarks/run_final_packed_network_comparison.py`.
+- Source commit recorded at run time:
+  `09b4e546f9cfa4243c94ee44f0e39e256d2460f6`.
+- The standing `k=4`/`k=10` and support-threshold questions remain untouched.

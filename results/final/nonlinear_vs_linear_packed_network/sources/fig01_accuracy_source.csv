@@ -1,0 +1,13 @@
+method,method_label,noise_condition,magnitude_fraction,n_cases,exact_location_accuracy,within_1_hop_accuracy
+linear_nearest_signature,Linear nearest signature,clean,0.05,27,1.0,1.0
+nonlinear_one_sparse,Nonlinear one-sparse,clean,0.05,27,1.0,1.0
+linear_nearest_signature,Linear nearest signature,clean,0.1,27,1.0,1.0
+nonlinear_one_sparse,Nonlinear one-sparse,clean,0.1,27,1.0,1.0
+linear_nearest_signature,Linear nearest signature,clean,0.2,27,1.0,1.0
+nonlinear_one_sparse,Nonlinear one-sparse,clean,0.2,27,1.0,1.0
+linear_nearest_signature,Linear nearest signature,sensor_noise_0p1mm,0.05,81,0.5432098765432098,0.5432098765432098
+nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_0p1mm,0.05,81,0.5061728395061729,0.5061728395061729
+linear_nearest_signature,Linear nearest signature,sensor_noise_0p1mm,0.1,81,0.5802469135802469,0.5802469135802469
+nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_0p1mm,0.1,81,0.5925925925925926,0.5925925925925926
+linear_nearest_signature,Linear nearest signature,sensor_noise_0p1mm,0.2,81,0.7654320987654321,0.7654320987654321
+nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_0p1mm,0.2,81,0.7777777777777778,0.7777777777777778

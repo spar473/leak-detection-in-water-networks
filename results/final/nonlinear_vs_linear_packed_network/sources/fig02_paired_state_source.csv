@@ -1,0 +1,7 @@
+state_id,noise_condition,n_cases,exact_accuracy_delta,within_1_hop_accuracy_delta,mean_graph_distance_delta
+34,clean,27,0.0,0.0,0.0
+114,clean,27,0.0,0.0,0.0
+195,clean,27,0.0,0.0,0.0
+34,sensor_noise_0p1mm,81,0.0,0.0,0.0
+114,sensor_noise_0p1mm,81,0.0,0.0,0.0
+195,sensor_noise_0p1mm,81,-0.012345679012345678,-0.012345679012345678,0.2962962962962963
