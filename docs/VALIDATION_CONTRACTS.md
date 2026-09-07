@@ -64,6 +64,31 @@ solver implementation passed the pre-test validation surface. The two failures
 seen only after opening the primary test partition were therefore kept as test
 findings rather than used to tune or rerun the experiment.
 
+## S2 branch workstreams
+
+`s2-research-final`'s network-redesign, point-vs-set estimation, and
+point-estimation-model-validation workstreams — plus the final packed-network
+nonlinear-versus-linear comparison that combines the first and third without
+altering either's evidence — are not part of the frozen Phase 0-4 /
+topology-prior protocol system above — none has a corresponding file under
+`archive/frozen_validation/`, and they are governed instead by their own
+retained pre-registration and manifest artifacts plus the branch-level rules
+in `docs/S2_RESEARCH_SCOPE.md` (fixed test partitions, predeclared metrics,
+no silent retuning). Network-redesign is the one workstream here with a
+formally staged gate structure comparable in spirit to the topology-prior
+gates above: its `PREREGISTRATION.json`, `DECISION_CRITERIA.json`, and
+`gate_results.json` were fixed before its Phase-9 benchmark ran
+(`data/network_design/titahi_bay_gloaming_hill/`). Point-vs-set estimation is
+evaluation-only per `S2_RESEARCH_SCOPE.md` rather than gate-structured; the
+packed-network comparison is explicitly exploratory (see its own
+"Interpretation boundary" in `results/final/nonlinear_vs_linear_packed_network/README.md`)
+and has no gate or pre-registration of its own beyond that. Current outcomes
+for all three except point-estimation-model-validation are summarised in
+`PROJECT_GUIDE.md`'s "Current evidence-backed conclusions"; that document's
+point-estimation-model-validation section will be added once written (held
+pending the `phase6_merge` delta
+question — see `docs/RESEARCH_LOG.md`).
+
 ## Exact archived authorities
 
 These files were moved on 2026-07-19 without changing their contents:

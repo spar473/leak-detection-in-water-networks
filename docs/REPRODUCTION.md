@@ -68,6 +68,17 @@ compilation, and its focused Ruff/Pyright regression surface. Run the broader
 Ruff command locally before a cleanup commit as required by root `AGENTS.md`
 and its authoritative `docs/REPOSITORY_MAINTENANCE.md` guide.
 
+On some local machines the default temp directory (`%TEMP%\pytest-of-<user>`
+on Windows) accumulates unreadable sibling entries from prior sandboxed
+sessions; pytest then reports dozens of spurious `PermissionError`s while
+enumerating it, not real test failures. If a full run reports many more
+failures than expected, rerun with an explicit clean temp directory before
+assuming a regression:
+
+```bash
+python -m pytest --basetemp=<a-fresh-empty-directory>
+```
+
 ## Canonical inputs
 
 The active fixed-network datasets are:

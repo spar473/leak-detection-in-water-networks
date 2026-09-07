@@ -22,6 +22,7 @@ import json
 import math
 import os
 import sys
+import tempfile
 import time
 import textwrap
 import urllib.parse
@@ -30,7 +31,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/p4p-matplotlib-cache")
+os.environ.setdefault(
+    "MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "p4p-matplotlib-cache")
+)
 
 import matplotlib.pyplot as plt
 import networkx as nx

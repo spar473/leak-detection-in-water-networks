@@ -144,6 +144,22 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
   `completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md`.
 - The parallel nonlinear/ML track contains promising synthetic case studies,
   but it remains separate from the frozen Phase 0-4 linear evidence chain.
+- A network-redesign workstream built a 770-node canonical Parent network and
+  validated an exact 179-node hydraulic reduction (`2.602e-18 m` equivalence
+  error) with no measured localisation cost; the exact-reduced representation
+  is recommended for downstream controlled work and a further heuristic
+  reduction arm was judged unnecessary.
+- A point-versus-set estimation workstream found that moving from a single
+  candidate to a small set materially raises coverage at a rising inspection-
+  burden cost; one discussion figure (`dfig01`) currently states two
+  different operating points (k=4 and k=10) as "the" headline value with no
+  recorded rationale for the split — an open internal-consistency question,
+  not a data error.
+- An exploratory post-merge comparison on a packed version of the network-
+  redesign network found linear and nonlinear point estimators close on
+  exact-location accuracy under noise, with nonlinear inversion recovering
+  leak magnitude substantially better; this does not replace the locked
+  point-estimation matrix.
 
 Exact values, intervals, denominators, and caveats are summarised in
 `docs/PROJECT_GUIDE.md`. `docs/VALIDATION_CONTRACTS.md` maps each validation to
@@ -225,6 +241,11 @@ failure.
   to exact archived protocols, closeouts, freezes, and schemas.
 - `docs/REPOSITORY_MAINTENANCE.md` — detailed cleanup, Git safety, evidence,
   verification, and future-agent instructions loaded through root `AGENTS.md`.
+- `docs/Point-Estimation Model Validation.md` — full validation writeup for the
+  `point_estimation_model_validation_v1` workstream (numerical correctness,
+  structural identifiability, noise, and linear-versus-nonlinear error
+  decomposition); a generated workstream report beside its evidence package,
+  not one of the five canonical documents listed above.
 
 The five canonical documents remain the normal reading path. Exact
 preregistration sources are archival authorities rather than additional active

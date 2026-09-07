@@ -149,6 +149,25 @@ If a full run is impractical, state exactly why, run the broadest feasible
 subset, and do not claim a clean full-suite result. Check `git diff --check`,
 review the final diff/stat, and confirm the branch name before committing.
 
+**Never edit a test's recorded expectation (an assertion, a hardcoded count,
+a docstring number) to match what the code currently does without a linked
+note explaining why the two diverged and which side was wrong.** A test
+whose expectation is quietly patched to agree with observed behaviour stops
+protecting against the drift it existed to catch. This branch has two
+confirmed instances of the opposite pattern going wrong first — a doc's
+recorded pytest-pass counts that no longer matched a live rerun
+(`docs/NETWORK_REDESIGN_COMPLETE_RESEARCH.md`, corrected 2026-09-07) and a
+test assertion silently updated to match a source constant that had drifted
+two and a half weeks earlier with no commit-message rationale
+(`tests/test_p4p_figure_style.py`'s `OPERATING_KS` check, also caught
+2026-09-07 — see `docs/RESEARCH_LOG.md` and
+`results/workstreams/point_vs_set_estimation_v1/operating_ks_k3_diagnostic.md`).
+Neither turned out to hide a wrong result, but neither was caught until an
+unrelated audit went looking — a live pytest run alone would not have
+flagged either, since by the time each was noticed the test had already been
+made to agree with the code. When a live rerun disagrees with a recorded
+number, investigate and record which one was wrong before changing either.
+
 ## Final report format
 
 Report:

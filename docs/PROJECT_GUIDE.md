@@ -385,6 +385,88 @@ improved exact support from 30.0% to 50.0% on 30 held-out cases but still
 under-detected second leaks. These results are separate from the frozen Phase
 0-4 linear track and remain synthetic.
 
+### Network redesign and exact hydraulic reduction (Phase 8-9)
+
+A canonical 770-node / 869-edge "Parent" network was built from public
+Wellington Water / Porirua City Council GIS asset layers for the Titahi Bay /
+Gloaming Hill area — representative-only, not a field-verified operational
+model. An exact hydraulic reduction ("Exact", 179 nodes / 259 edges, 76.75%
+fewer nodes, 70.20% fewer edges) was validated against the Parent through
+hydraulic, sensitivity, ambiguity, deduplicated-rank, primary point and
+shortlist/set localisation, magnitude, state, and noise checks; the retained
+maximum anchor-head equivalence error is `2.602e-18 m` — numerically exact,
+not approximate. A separate heuristic "Map" reduced-controlled arm was also
+built for comparison. Exact reduction carries large, empirically measured
+runtime speed-ups over Parent for this experiment (75.95x median for Exact,
+184.84x for Map, on the localisation validation suite) with no measured
+localisation, sensitivity, or magnitude-recovery cost; these are empirical
+ratios on this one experiment, not asymptotic claims. Ridge's apparent noisy
+Top-1 gain on the Map arm (+0.059 pooled) is not a broad win: 253 states
+improve and 83 deteriorate, and Map's no-noise Top-1 for Ridge falls from
+0.889 to 0.444, so it is reported as an estimator-dependent interaction with
+the misspecified matrix rather than a general Map advantage. The Phase-9
+decision is to stop at exact reduction: the 179-node Exact arm is recommended
+for downstream controlled work, and a further heuristic ("Phase 10") arm was
+judged unnecessary and was not built.
+
+- Evidence: `data/network_design/titahi_bay_gloaming_hill/`; workstream index
+  `NETWORK_REDESIGN_MANIFEST.json` and `NETWORK_REDESIGN_CLOSEOUT.csv`.
+- Full report: `docs/NETWORK_REDESIGN_COMPLETE_RESEARCH.md`.
+
+### Point versus set estimation
+
+Moving from a single point estimate (k=1) to a small candidate set materially
+raises coverage at a rising inspection-burden cost, on the Titahi Bay /
+Gloaming Hill n45/12-sensor network (44 candidates, locked-test partition,
+nearest signature): 32.3% coverage / 756 m burden at k=1, rising to 70.3% /
+2,188 m at k=4, 75.2% / 2,592 m at k=5, and 89.0% / 4,637 m at k=10. The
+pre-declared headline claim set is anchored at k=5 and k=10 only. The
+`dfig01` discussion figure currently states both k=4 (panel annotation,
+footer, and design doc) and k=10 (its own big rendered headline sentence and
+manifest text) as "the" operating point on the same canvas, with no recorded
+rationale for the split; both numbers are individually correct against the
+retained curve, but which one is the intended headline recommendation is an
+open internal-consistency question, not a data error — see
+`dfig01_operating_point_diagnostic.md` below. NNLS and LASSO support-size and
+coverage figures are reported on a separate, repaired solver route from the
+other three estimators (nearest signature, ridge, oracle) because LASSO
+fails its duality-gap tolerance on roughly half of census solves on the
+primary route; the two routes are not interchangeable and are labelled
+separately wherever they appear.
+
+- Evidence: `results/workstreams/point_vs_set_estimation_v1/`,
+  `point_vs_set_estimation_v1_repaired/`, `point_vs_set_estimation_v1_errsplit/`.
+- Figures: `results/workstreams/point_vs_set_estimation_synthesis_figures_v1/`.
+- Open question: `dfig01_operating_point_diagnostic.md` (k=4 vs. k=10 — not
+  yet resolved).
+- Resolved diagnostics, kept for the record: `oracle_support_diagnostic.md`
+  (clarifies the oracle's matched-filter support and the true 7-member
+  weak-column set) and `operating_ks_k3_diagnostic.md` (the `(1,3,5,10)`
+  reporting sweep — resolved 2026-09-07, rationale recorded in
+  `docs/RESEARCH_LOG.md`). All three under
+  `results/workstreams/point_vs_set_estimation_v1/`.
+
+### Final packed-network nonlinear-versus-linear comparison
+
+A deterministic, post-merge exploratory comparison combined the network-
+redesign and point-estimation-validation workstreams without altering either
+one's frozen evidence: the linear estimator (nearest signature) ran on the
+770-node Parent, and the nonlinear one-sparse estimator ran on the
+proven-equivalent 179-node Exact representation, both receiving identical
+observations and noise. Across three representative demand states, nine
+candidate locations, three leak magnitudes, and three retained 0.1 mm noise
+realisations per case (324 cases per estimator), both estimators reach 1.000
+exact-location accuracy without noise; under 0.1 mm noise, exact-location
+accuracy is close between the two (0.630 linear vs. 0.626 nonlinear — not a
+resolved advantage either way at this sample size), while nonlinear
+inversion recovers leak magnitude substantially better under noise (median
+relative error 0.091 vs. 0.450 for linear). This is explicitly exploratory,
+representative-state evidence: it does not replace the locked point-
+estimation matrix, and it leaves the k=4/k=10 operating-point question and
+the NNLS/LASSO solver-route split untouched.
+
+- Evidence and figures: `results/final/nonlinear_vs_linear_packed_network/`.
+
 ## Limitations that must accompany results
 
 - All measurements, leaks, demands, and sensors are synthetic or hypothetical.
@@ -472,6 +554,10 @@ materially fragile at `1e-8 m`. See
   `archive/frozen_validation/`.
 - Historical audits and narrative sources: `archive/`.
 - Generated readouts and figure guides: beside their evidence under `results/`.
+- Point-estimation model validation (numerical correctness, structural
+  identifiability, noise, and linear-versus-nonlinear error decomposition for
+  the `point_estimation_model_validation_v1` workstream):
+  `Point-Estimation Model Validation.md`.
 Archived and generated readouts are frozen records and may name documents or
 result folders at their historical paths. Resolve document pointers through
 `VALIDATION_CONTRACTS.md` rather than editing evidence packages in place.

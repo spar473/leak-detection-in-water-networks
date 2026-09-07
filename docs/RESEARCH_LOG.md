@@ -1447,3 +1447,108 @@ matrix or a new headline claim.
 - Source commit recorded at run time:
   `09b4e546f9cfa4243c94ee44f0e39e256d2460f6`.
 - The standing `k=4`/`k=10` and support-threshold questions remain untouched.
+
+## 2026-09-07 — Post-merge blindspot pass on `s2-research-final`
+
+A read-only audit of the merged branch (three parallel reviews covering the
+network-redesign workstream, the point-estimation-validation document and
+final packed-network deliverable, and repository/test hygiene) found nine
+issues, ranked by severity, and fixes were applied for all but the two most
+severe gated behind further triage:
+
+- **Test-count claims corrected.**
+  `docs/NETWORK_REDESIGN_COMPLETE_RESEARCH.md`'s Phase-9 closeout table
+  claimed "17 passed" / "169 passed" for `tests/test_phase9_decision.py` and
+  the combined six-file Phase-8/9 regression; a live rerun of the doc's own
+  §14.3 commands on unchanged test files gives 20 and 189. Corrected in
+  place with a dated provenance note. The full-suite row was refreshed
+  (707 passed / 7 pre-existing failures / 0 skipped, from 570/21/11) with an
+  explanation that the branch has since merged in the
+  point-estimation-model-validation workstream's five additional test files;
+  the original snapshot predates that merge rather than being wrong when
+  written.
+- **Self-flagged correction threaded through to the conclusion.**
+  `docs/Point-Estimation Model Validation.md` correctly recorded (§115's
+  correction box, ~line 3344) that the validated Jacobian moves NNLS/BVLS's
+  `N2` (nonlinear-clean) arm by −22.5%, not just the `N3` (clean-linear) arm
+  — but §116, §137 item 15, and the one-paragraph final conclusion (§138)
+  still described the withdrawal as clean-linear-only. All three now state
+  the corrected scope. A one-decimal rounding slip in the same correction
+  table (−22.6% against a source CSV value of −22.5%) was fixed in the same
+  pass.
+- **`raw_exact_accuracy` vs. `top_1_recall` divergence documented.** The
+  `NN0` cell (matched, no-noise) shows a 9-point gap between these two
+  metrics, caused by tie-broken prediction scoring versus rank-inclusive
+  scoring on a cell with a 29.5% structural-tie rate
+  (`experiment_matrix.py:994-1025`). Confirmed the workstream's own
+  `analysis/RESULTS.md` already cites the correct, more conservative
+  `raw_exact_accuracy` for this cell — no report change needed — and added
+  an explanatory note at §76 in the validation doc so a future citation
+  does not use the inflated figure instead.
+- **Reading-path links added.** `docs/Point-Estimation Model Validation.md`
+  (spaced filename, previously unlinked from any canonical document) is now
+  referenced from root `README.md`'s Documentation list and
+  `PROJECT_GUIDE.md`'s Detailed records.
+- **Reproduction note added.** `docs/REPRODUCTION.md` now documents that a
+  poisoned local temp directory (leftover unreadable sibling entries under
+  `%TEMP%\pytest-of-<user>` on the machine this audit ran on) can produce
+  dozens of spurious `PermissionError` failures, and recommends
+  `--basetemp` on a full run before treating a high failure count as a
+  regression.
+- **Non-portable hardcoded path removed.**
+  `scripts/generate_realistic_map_network.py` set a macOS/Linux-style
+  `/private/tmp/...` `MPLCONFIGDIR` default; replaced with
+  `tempfile.gettempdir()`.
+- **Large non-LFS binaries — decision: accept, do not rewrite history.**
+  `results/workstreams/point_vs_set_estimation_v1*/`,
+  `results/workstreams/point_estimation_model_validation_v1/`, and
+  `results/workstreams/s2_research_final_locked_evaluation_20260907/`
+  together hold roughly 980MB of `.npy`/`.csv.gz` evidence committed as
+  plain Git blobs rather than LFS objects, inflating `.git` to ~3.8GB. All
+  commits at and before `cbe9635` (current HEAD at the time of this audit)
+  predate this rule. Not rewritten: the branch is already pushed to
+  `origin/s2-research-final`, no blob exceeds GitHub's hard size limit, the
+  data is byte-correct regardless of storage backend, and a history rewrite
+  this close to submission risks the evidence-preservation guarantees the
+  `s2-research-final` merge itself protected, for a purely operational
+  payoff — and would force anyone else's clone to be redone. `.gitattributes`
+  now routes matching future files under these three paths through LFS so
+  the gap does not grow further. Flagged to Tharun as a heads-up (his clone
+  is affected by the existing blobs regardless of any future rewrite), not
+  as a blocking research decision. Candidate for a post-submission history
+  rewrite if repository size becomes a practical problem.
+
+**Both remaining gate items were investigated and written up as diagnostics.
+Kevin's decision, given the two findings below: close out k=3 now and write
+the network-redesign, point-vs-set, and final packed-network sections of
+`PROJECT_GUIDE.md`/`README.md`; hold only the point-estimation-model-
+validation section until Tharun rules on the 185-field delta, since that is
+the section actually exposed to that open number.**
+
+- **`phase6_merge` 185-field delta — still open, blocks the point-
+  estimation-model-validation section only.** Not reproducible from retained
+  evidence. Four independent comparison methodologies against the original
+  Phase 6 tables all found genuine differences in the same broad area (a few
+  hundred to several thousand fields, depending on which columns and tables
+  are included) but none matches "185 fields, largest absolute delta
+  0.238484848484848" exactly, and no comparison script or output backing
+  that specific number is retained anywhere in the repository. Not shown to
+  be wrong — shown to be currently unverifiable. Full writeup:
+  `results/workstreams/s2_research_final_locked_evaluation_20260907/phase6_merge_delta_diagnostic.md`.
+- **`OPERATING_KS`/k=3 — closed out.** `OPERATING_KS` changed from
+  `(1, 5, 10)` to `(1, 3, 5, 10)` in commit `0bc29a5` (2026-08-20), 51
+  minutes after the constant and its guarding test were first introduced, in
+  the same working session the whole figure suite was authored in — reading
+  as a figure-design decision made once, not a later selective edit. The
+  regression test guarding the constant then silently disagreed with it (and
+  would have failed if run) for about two and a half weeks until the
+  `s2-research-final` merge commit (`c3c1ddf`) quietly updated the test to
+  match, with no note; that silent-drift *process* gap is flagged separately
+  in `docs/REPOSITORY_MAINTENANCE.md` as a standing-rule candidate, since it
+  is the second instance of this exact pattern on this branch (the other
+  being the NETWORK_REDESIGN test-pass-count finding above). The content
+  question is resolved: `OPERATING_KS` is a denser reporting sweep across the
+  coverage-burden trade-off curve, additive only and applied uniformly
+  across `dfig05`/`FIGURE_04`/`PFIGURE_04` — it does not alter any existing
+  k's reported value. Full writeup:
+  `results/workstreams/point_vs_set_estimation_v1/operating_ks_k3_diagnostic.md`.

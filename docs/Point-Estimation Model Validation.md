@@ -2393,6 +2393,18 @@ Nonlinear generation and nonlinear inversion with no noise.
 
 This is the integrated regression version of the Phase 3 correctness gate.
 
+> **▸ Implementation note (blindspot-pass addition, 2026-09-07).** `NN0`'s
+> `cell_method_summary.csv` row carries two accuracy-shaped columns that
+> diverge by 9 points at full scale: `raw_exact_accuracy = 0.8445` versus
+> `top_1_recall = 0.9342`. This is not a bug — `raw_exact_accuracy` scores
+> the seeded, tie-broken `predicted_node` (`experiment_matrix.py:994-1025`),
+> while `top_1_recall` only asks whether the true node achieves rank 1 in
+> the objective ordering, ties included. `NN0` has the highest structural-tie
+> rate of any cell (29.5% `structural_equivalent` cases), so the gap is
+> largest here specifically. `analysis/RESULTS.md`'s `NL0` vs `NN0` headline
+> comparison (line 167) correctly uses `raw_exact_accuracy`; any future
+> citation of this cell should do the same, not `top_1_recall`.
+
 ---
 
 # 77. Meaning of `NNN`
@@ -3354,7 +3366,7 @@ The historical NNLS/BVLS `N3` conclusion should be withdrawn.
 > | `N1` | ridge | 0.1993 | 0.1985 | −0.0008 | −0.4% |
 > | `N2` nonlinear clean | lasso | 0.2738 | 0.2713 | −0.0025 | −0.9% |
 > | `N2` | nearest signature | 0.5199 | 0.5166 | −0.0033 | −0.6% |
-> | `N2` | **nnls_bvls** | **0.3302** | **0.2558** | **−0.0745** | **−22.6%** |
+> | `N2` | **nnls_bvls** | **0.3302** | **0.2558** | **−0.0745** | **−22.5%** |
 > | `N2` | oracle | 0.2504 | 0.2507 | +0.0003 | +0.1% |
 > | `N2` | ridge | 0.2541 | 0.2534 | −0.0007 | −0.3% |
 > | `N3` clean linear | lasso | 0.3366 | 0.3343 | −0.0022 | −0.7% |
@@ -3363,7 +3375,7 @@ The historical NNLS/BVLS `N3` conclusion should be withdrawn.
 > | `N3` | oracle | 0.8548 | 0.8404 | −0.0144 | −1.7% |
 > | `N3` | ridge | 0.2738 | 0.2728 | −0.0010 | −0.4% |
 >
-> On `N1` every estimator's change is under 3% relative — the "largely stable" claim is fully supported there. On `N2` four estimators move by under 1% while NNLS/BVLS moves by **22.6%** — nearly a quarter of its accuracy was itself a Jacobian artefact, not a `N3`-only phenomenon. The corrected reading: *the historical NNLS/BVLS interpretation is unsound across every arm that inverts through the contaminated Jacobian (both `N2` and `N3`), while the noisy `N1` arm and all four other estimators are essentially unaffected by the correction.*
+> On `N1` every estimator's change is under 3% relative — the "largely stable" claim is fully supported there. On `N2` four estimators move by under 1% while NNLS/BVLS moves by **22.5%** — nearly a quarter of its accuracy was itself a Jacobian artefact, not a `N3`-only phenomenon. The corrected reading: *the historical NNLS/BVLS interpretation is unsound across every arm that inverts through the contaminated Jacobian (both `N2` and `N3`), while the noisy `N1` arm and all four other estimators are essentially unaffected by the correction.*
 
 ---
 
@@ -3373,11 +3385,16 @@ The correction is not a rejection of the entire historical workstream.
 
 Nearest Signature changes only minimally.
 
-The nonlinear-truth and noisy historical arms also remain largely stable.
+The noisy (`N1`) historical arm remains largely stable for every estimator,
+including NNLS/BVLS. The nonlinear-truth arms do not remain uniformly
+stable: `N2` is largely stable for four of the five estimators, but not for
+NNLS/BVLS, whose `N2` accuracy is itself substantially inflated by the same
+contaminated-Jacobian mechanism as `N3` (§115's correction above) — both
+arms invert through `A`, so both carry the artefact.
 
 Thus the more defensible conclusion is:
 
-> The historical clean-linear NNLS/BVLS interpretation was invalid, while the main nonlinear/noisy conclusions and the strength of Nearest Signature largely survive.
+> The historical NNLS/BVLS interpretation is invalid across both arms that invert through the contaminated Jacobian (`N2` and `N3`), while the noisy `N1` arm and the main nonlinear/noisy conclusions for the other four estimators, including the strength of Nearest Signature, largely survive.
 
 ---
 
@@ -4142,13 +4159,13 @@ A concise report-level narrative could follow this sequence:
 12. Under noise, nonlinear inversion retains a meaningful 13.6-point degeneracy-aware advantage.
 13. Both methods are near-perfect on clearly separable leaks.
 14. The difficult cases are dominated by structural ambiguity and noise-limited observability.
-15. The historical NNLS/BVLS clean-linear interpretation must be withdrawn.
+15. The historical NNLS/BVLS interpretation must be withdrawn across both arms that invert through the contaminated Jacobian — nonlinear-clean (`N2`) as well as clean-linear (`N3`) — not the clean-linear arm alone.
 
 ---
 
 # 138. One-paragraph final conclusion
 
-This workstream independently validated the hydraulic sensitivity construction, the point-estimation algorithms, the structural identifiability limits of the sensor network, and a standalone exhaustive nonlinear estimator before comparing model performance. Six structural equivalence classes containing 13 of 44 candidate nodes were shown to be fundamentally indistinguishable under the current sensor configuration. A legacy hydraulic tolerance used when constructing the sensitivity matrix was found to introduce false numerical separability, substantially inflating historical clean-linear NNLS/BVLS performance. Correctness analysis further showed that NNLS/BVLS poor localisation is largely a consequence of non-unique optimal solution faces rather than solver failure. In the final paired eight-cell experiment, Nearest Signature was the strongest linear point estimator under nonlinear noisy truth, while exhaustive nonlinear one-sparse inversion improved degeneracy-aware accuracy from 0.4433 to 0.5789 under identical noisy observations. Measurement noise caused a larger localisation penalty than hydraulic linearisation for the leading estimator, despite linearisation producing the larger raw sensor-space error. The nonlinear advantage was concentrated on noise-equivalent and structurally ambiguous candidates, while both methods exceeded 0.98 accuracy on the five clearly separable candidates. The overall conclusion is therefore that full nonlinear inversion meaningfully improves difficult-case localisation, but the remaining realistic performance limit is primarily caused by sparse-sensor observability and measurement noise rather than by failure to model easily distinguishable leaks.
+This workstream independently validated the hydraulic sensitivity construction, the point-estimation algorithms, the structural identifiability limits of the sensor network, and a standalone exhaustive nonlinear estimator before comparing model performance. Six structural equivalence classes containing 13 of 44 candidate nodes were shown to be fundamentally indistinguishable under the current sensor configuration. A legacy hydraulic tolerance used when constructing the sensitivity matrix was found to introduce false numerical separability, substantially inflating historical NNLS/BVLS performance across every arm that inverts through it — clean-linear (`N3`, −62.1% corrected) most severely, but also nonlinear-clean (`N2`, −22.5% corrected), not the clean-linear arm alone. Correctness analysis further showed that NNLS/BVLS poor localisation is largely a consequence of non-unique optimal solution faces rather than solver failure. In the final paired eight-cell experiment, Nearest Signature was the strongest linear point estimator under nonlinear noisy truth, while exhaustive nonlinear one-sparse inversion improved degeneracy-aware accuracy from 0.4433 to 0.5789 under identical noisy observations. Measurement noise caused a larger localisation penalty than hydraulic linearisation for the leading estimator, despite linearisation producing the larger raw sensor-space error. The nonlinear advantage was concentrated on noise-equivalent and structurally ambiguous candidates, while both methods exceeded 0.98 accuracy on the five clearly separable candidates. The overall conclusion is therefore that full nonlinear inversion meaningfully improves difficult-case localisation, but the remaining realistic performance limit is primarily caused by sparse-sensor observability and measurement noise rather than by failure to model easily distinguishable leaks.
 
 ---
 

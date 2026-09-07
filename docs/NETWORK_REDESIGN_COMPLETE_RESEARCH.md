@@ -1754,9 +1754,9 @@ repository failures from regressions introduced by this workstream.
 | Python | 3.12.10 |
 | pytest | 8.0.2 |
 | Ruff | 0.15.20 |
-| New Phase-9 tests | 17 passed |
-| Combined Phase-8 / Exact / Sensitivity / Map / Phase-9 regression | 169 passed |
-| Full pytest excluding the known unrelated collection error | 570 passed, 21 pre-existing evidence-path failures, 11 skipped |
+| New Phase-9 tests | 20 passed |
+| Combined Phase-8 / Exact / Sensitivity / Map / Phase-9 regression | 189 passed |
+| Full pytest excluding the known unrelated collection error | 707 passed, 7 pre-existing evidence-path failures, 0 skipped |
 | Targeted Ruff on workstream changes | PASS |
 | Python compilation checks | PASS |
 | Determinism checks | PASS |
@@ -1769,6 +1769,23 @@ Repository-wide Ruff still contains historical violations outside the new
 workstream files, and the broader suite retains unrelated evidence-path and
 collection issues. They are recorded separately rather than silently repaired
 during a network-design experiment.
+
+The three test-count rows above were re-run and corrected on 2026-09-07
+against `s2-research-final` HEAD (`cbe9635`), using the exact commands in
+§14.3 with an explicit `--basetemp` (the default `%TEMP%\pytest-of-User` on
+this machine accumulates unreadable sibling entries from prior sessions and
+otherwise reports spurious `PermissionError`s — see §15.1 note below and
+`docs/REPRODUCTION.md`). The originally recorded "17 passed" / "169 passed"
+did not reproduce (live rerun of the unchanged §14.3 test files gives 20 and
+189); those two rows were corrected, not just refreshed. The full-suite row
+was also refreshed rather than corrected: the six Phase-8/9 test files
+themselves are unchanged since this workstream's own commits, but the branch
+has since merged in the point-estimation-model-validation workstream (five
+additional test files, 162 passing tests) and other evidence, so the original
+570/21/11 snapshot predates that merge and is expected to differ from a
+current run, not wrong at the time it was written. The 7 remaining failures
+are unchanged in kind from the originally reported 21 (frozen-source-hash and
+evidence-path checks pre-dating this workstream); none are new.
 
 ## 16. Limitations and conclusions that are not supported
 
