@@ -1379,3 +1379,37 @@ the stated project objective and was not implemented.
   Its companion `NETWORK_REDESIGN_CLOSEOUT.csv` is the final report-ready
   Parent/Exact/Map table. The `heuristic_reduced/` directory contains only an
   inactive explanatory README; no Phase 10 scientific output exists.
+
+## 2026-09-07 — S2 final integration and locked Phase 6 evaluation
+
+**Integration**
+
+`s2-research-final` was created directly from `main` and merged the network
+exact-reduction and point-estimation validation workstreams. During integration,
+3,893 inherited deletion paths were restored from `main`; frozen research
+evidence remains present and was not rewritten. The integrated source commit
+for the locked run is `c3c1ddfa34b3c5e7dd9d5a8eda793c4fa6494800`.
+
+**Single authorized locked run**
+
+The post-merge evaluation was invoked exactly once on 2026-09-07, starting at
+13:06:48 +12:00 and completing at 16:55:16 +12:00 (13,706.6 seconds):
+
+`python scripts/benchmarks/run_point_estimation_matrix.py --full --output-root results/workstreams/s2_research_final_locked_evaluation_20260907 --phase phase6_merge --workers 24`
+
+It generated 1,227,600 raw rows across 2,325 work units and 167,501,799
+hydraulic evaluations. The run manifest records a 45-node network, 12 sensors,
+44 candidates, and passing noise-pairing, case-identity, tie-RNG, and
+parameter-mismatch controls. The retained compressed raw result is
+`results/workstreams/s2_research_final_locked_evaluation_20260907/titahi_bay_gloaming_hill_n45_sensors12/raw/phase6_merge/point_estimation_matrix_raw.csv.gz`
+with SHA-256
+`BC649BF310AB245A3359CEBFF3245BB7219B68FA6A87E65EDEC9071B000EF725`.
+
+**Delta handling**
+
+The rerun summary differs from the earlier Phase 6 output in 185 selected
+summary fields (largest absolute delta 0.238484848484848). These deltas are
+retained for follow-up review and were not incorporated into existing headline
+claims, result indices, or correction records. In particular, the standing
+`k=4` versus `k=10` support-size question remains unresolved and unchanged by
+this integration.
