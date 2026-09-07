@@ -6,6 +6,7 @@
 operational
 
 **Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
+(`network_design: map_reduced`; see "Network designs" below)
 
 **Evidence current through:** sensor-placement rejection pilot v2, 2026-08-02;
 solver–placement generalisation preregistration, 2026-08-04
@@ -108,6 +109,90 @@ supporting diagnostics. Residual norm is never a sufficient localisation claim.
 | Node-sensor density scaling grid | `results/next_phase/node_sensor_density_scaling_v1/` | Densification tier closeout (10 sizes x 10 seeds, 2,200 attempts): flow-derived convergence and B-eligible cell certification. Large-scale tier deferred |
 | Sensor-placement rejection pilot | `results/current/sensor_placement_rejection_pilot_v2/` | n45/12 only, 12 sensors, independent noise. Five placement objectives vs the condition-number heuristic and a 30-layout random ensemble, on 6/6/12 partitioned states with clustered-bootstrap intervals. No objective passed; both coherence variants rejected, log-det identical to the existing heuristic. Gates the full sweep |
 | Solver–placement generalisation pilot | `results/current/solver_placement_generalisation_pilot_v1/` | Run 2026-08-10 under its verified frozen protocol. Fresh n45/12 and n60/12 states; every retained placement crossed with NNLS/BVLS and amplitude-adjusted nearest-signature inversion. Solver main effect `+0.209` within-two-hop on both networks; `nearest_competitor` × solver interaction replicates; `greedy_condition` is a trade-off on the adverse-tail safeguard. Both datasets sit on the 10-state feasibility floor. Threshold rule not yet ratified. Does not select a placement objective |
+
+### Network designs
+
+Generated network packages carry a `network_design` identity in their
+`metadata.json` (extended by `scripts/generate_realistic_map_network.py
+--network-design`), so a network's provenance and its outputs stay
+attributable without relying on node/sensor counts alone:
+
+- `map_reduced`: the network above, under `data/current/`. The current
+  map/topology-driven reduction methodology, unchanged and reproducible;
+  every retained evidence table in this guide was produced against it.
+- `parent`: the canonical parent network at
+  `data/network_design/titahi_bay_gloaming_hill/parent/`. Built by
+  `scripts/network_design/build_parent_network.py` from the frozen raw-GIS
+  snapshot `data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/`.
+  770 nodes, 869 pipes, connected, 100 independent loops, 39,569.62 m of
+  water main; stable `PN####`/`PP####` identities; full source-record
+  provenance and a closed cleaning/exclusion audit. It carries **no** demands,
+  sensors or leak candidates and **no** hydraulic reduction. See its
+  `DATASET_CARD.md`.
+
+- `map_reduced` (controlled arm): `data/network_design/titahi_bay_gloaming_hill/
+  map_reduced/`. The same map-reduction methodology, unchanged, applied to the
+  canonical parent instead of a GIS fetch. 45 nodes, 61 pipes, 12 sensors, 10
+  leak candidates; hydraulic solve converges (residual 2.69e-13, 188
+  iterations). Every reduced node resolves to exactly one `PN####` and every
+  reduced pipe to an ordered, contiguity-validated `PN####`/`PP####` parent
+  path. Built by `scripts/network_design/build_map_reduced_controlled.py`.
+- `parent_experiment`: `data/network_design/titahi_bay_gloaming_hill/
+  parent_experiment/`. The controlled experiment lifted into parent
+  coordinates: 45 comparison anchors, 44 experimental-demand nodes, 12 sensors,
+  9 leak-candidate nodes, 45 protected nodes with all applicable protection
+  reasons recorded. Demand totals reconcile exactly with the controlled arm.
+- `exact_reduced`: `data/network_design/titahi_bay_gloaming_hill/
+  exact_reduced/`. An exact steady-state reduction with 179 nodes and 259
+  pipes. Across all 336 controlled states, retained-node heads match Parent to
+  a maximum 2.60e-18 m. Its sensitivity signatures and ambiguity structure
+  match Parent to numerical precision.
+- `localisation_validation`: `data/network_design/titahi_bay_gloaming_hill/
+  localisation_validation/`. Completed Phase 8 evidence using canonical-parent
+  nonlinear truth, shared noise, five established estimators, and parent-node
+  scoring. Exact matches Parent for every estimator. Map effects are
+  estimator-dependent: noisy Top-1 gaps span -0.533 to +0.059.
+- `phase9_decision`: `data/network_design/titahi_bay_gloaming_hill/
+  phase9_decision/`. Completed exact-sufficiency closeout. A matched 40-solve
+  benchmark measured medians of 44.739 s (Parent), 0.589 s (Exact), and 0.242 s
+  (Map), or observed Parent/arm speed-ups of 75.95x and 184.84x. Exact passes
+  the hydraulic-to-localisation closeout and is operationally manageable.
+  Outcome A stops at Exact; Phase 10 was not implemented.
+
+- Workstream closeout index:
+  `data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`.
+  This compact manifest links the frozen source and every Phase 2-9 package by
+  dataset identity and manifest SHA-256. `NETWORK_REDESIGN_CLOSEOUT.csv` is the
+  reusable Parent/Exact/Map summary table; neither file duplicates large
+  arrays.
+
+The scientific architecture is one canonical `parent` with two named
+reductions built from it: `map_reduced` and `exact_reduced`. Phase 9 recommends
+`exact_reduced` for downstream controlled work. `heuristic_reduced/` remains a
+labelled, inactive placeholder because no scientific or computational need for
+Phase 10 was demonstrated.
+
+All three reduction arms share one hydraulic parent, whose solver-facing graph
+carries exactly one hydraulic representative per endpoint pair.
+Representative-only parallel handling is a canonical-parent modelling
+assumption for the core experiment; `exact_reduced` must not adopt
+parallel-aware physics while `map_reduced` uses representative-only physics.
+Non-representative parallel records stay fully retained in parent provenance.
+
+The `data/current/` n45/s12 baseline and the parent tree are **separate
+experimental arms**. The n45/s12 package was produced from an uncommitted
+historical GIS fetch: the frozen snapshot reproduces every raw/pre-reduction
+statistic recorded in its `metadata.json` exactly, but is not a proven
+byte-exact ancestor of its 45-node/12-sensor selection. It is therefore
+prior-project continuity/reference evidence, and is **not** the parent of the
+controlled `map_reduced` arm. Only the parent tree's own reductions may be used
+for strictly controlled reduction-method comparisons.
+`data/network_design/` replaces the former `data/redesigned/` scaffold, which
+held a README only and never produced a generated artifact.
+`scripts/generate_realistic_map_network.py` is scientifically unchanged; the
+controlled arm calls its existing functions directly, and the only edit made to
+it in this workstream is an additive provenance record of the ordered path
+behind each reduced edge.
 
 `data/previous_generated/`, `results/previous_generated/`, and the archive trees
 are historical evidence. They must not silently replace current inputs or be
@@ -369,6 +454,11 @@ materially fragile at `1e-8 m`. See
    1e-3 to 5e-2 m3/s it is 1x to 72x that network's total consumer demand
    (~0.70 L/s), does not converge for a large share of candidates, and exceeds
    90% linearisation error.
+13. Treat the Option B network-redesign sequence as closed at Exact unless a
+    new concrete workflow breaches the fixed Phase 9 manageability criterion.
+    Phase 9 selected Outcome A after a matched Parent/Exact/Map forward
+    benchmark and the complete hydraulic-to-localisation closeout. Do not start
+    heuristic reduction merely to obtain a smaller node count.
 
 ## Detailed records
 
@@ -376,6 +466,8 @@ materially fragile at `1e-8 m`. See
 - Dated decisions and failed attempts: `RESEARCH_LOG.md`.
 - Comprehensive long-form reference: `COMPLETE_DOCUMENTATION.md`.
 - Combined validation overview: `VALIDATION_CONTRACTS.md`.
+- Future discussion, paper, and presentation figure standard:
+  `FIGURE_GUIDE.md`.
 - Exact protocols, closeouts, baseline freeze, and schemas:
   `archive/frozen_validation/`.
 - Historical audits and narrative sources: `archive/`.

@@ -1,0 +1,208 @@
+{
+  "source": "existing Phase 8 metric tables only; no estimator was rerun",
+  "noisy_top1": {
+    "parent": 0.3021200764256319,
+    "map": 0.3611625514403292,
+    "delta": 0.05904247501469734
+  },
+  "no_noise_top1": {
+    "parent": 0.8888888888888888,
+    "map": 0.4444444444444444,
+    "delta": -0.4444444444444444
+  },
+  "candidate_direction_counts": {
+    "improved": 4,
+    "deteriorated": 5,
+    "unchanged": 0
+  },
+  "candidate_concentration": {
+    "improving_locations": [
+      {
+        "true_candidate_ids": "C2",
+        "true_parent_node_id": "PN0048",
+        "top1_delta_map_minus_parent": 0.5519179894179894
+      },
+      {
+        "true_candidate_ids": "C6;C9",
+        "true_parent_node_id": "PN0466",
+        "top1_delta_map_minus_parent": 0.31402116402116403
+      },
+      {
+        "true_candidate_ids": "C7",
+        "true_parent_node_id": "PN0344",
+        "top1_delta_map_minus_parent": 0.17585978835978844
+      },
+      {
+        "true_candidate_ids": "C8",
+        "true_parent_node_id": "PN0019",
+        "top1_delta_map_minus_parent": 0.45929232804232806
+      }
+    ],
+    "deteriorating_locations": [
+      {
+        "true_candidate_ids": "C1",
+        "true_parent_node_id": "PN0399",
+        "top1_delta_map_minus_parent": -0.0006613756613756001
+      },
+      {
+        "true_candidate_ids": "C3",
+        "true_parent_node_id": "PN0609",
+        "top1_delta_map_minus_parent": -0.12466931216931215
+      },
+      {
+        "true_candidate_ids": "C4",
+        "true_parent_node_id": "PN0192",
+        "top1_delta_map_minus_parent": -0.2558201058201059
+      },
+      {
+        "true_candidate_ids": "C5",
+        "true_parent_node_id": "PN0520",
+        "top1_delta_map_minus_parent": -0.26775793650793656
+      },
+      {
+        "true_candidate_ids": "C10",
+        "true_parent_node_id": "PN0061",
+        "top1_delta_map_minus_parent": -0.32080026455026456
+      }
+    ],
+    "sum_positive_candidate_deltas": 1.50109126984127,
+    "sum_negative_candidate_deltas": -0.9697089947089947,
+    "interpretation": "the pooled gain is concentrated in C2, C8, C6/C9 and C7 rather than broad across locations"
+  },
+  "state_direction_counts": {
+    "improved": 253,
+    "deteriorated": 83,
+    "unchanged": 0
+  },
+  "state_delta_distribution": {
+    "min": -0.1913580246913581,
+    "p25": 0.0012345679012346067,
+    "median": 0.09814814814814815,
+    "p75": 0.14104938271604944,
+    "max": 0.18765432098765428
+  },
+  "c2_c8_cross_confusion_rate": {
+    "exact_reduced": 0.0,
+    "map_reduced": 0.0005621693121693,
+    "parent": 0.0
+  },
+  "c2_c8_cross_confusion_rate_all_estimators": {
+    "exact_reduced": 0.00011243386243384816,
+    "map_reduced": 0.007394179894179881,
+    "parent": 0.00011243386243384816
+  },
+  "c1": {
+    "parent_top1": 0.0006613756613756001,
+    "map_top1": 0.0
+  },
+  "top_k": {
+    "3": {
+      "parent": 0.5695326278659611,
+      "map_reduced": 0.5730599647266313
+    },
+    "5": {
+      "parent": 0.786526308054086,
+      "map_reduced": 0.7011757789535568
+    }
+  },
+  "physical_distance": {
+    "parent": {
+      "median_of_candidate_median_parent_distance_m": 963.9099731445312,
+      "p90_of_candidate_p90_parent_distance_m": 2391.5419921875
+    },
+    "map_reduced": {
+      "median_of_candidate_median_parent_distance_m": 254.8300018310547,
+      "p90_of_candidate_p90_parent_distance_m": 2080.7060302734385
+    }
+  },
+  "coefficient_calibration": {
+    "parent": {
+      "median_of_candidate_median_absolute_error_m3s": 6.436534372839146e-05,
+      "median_of_candidate_median_relative_error": 0.7698818386667313,
+      "median_truth_location_coefficient_m3s": 0.0001187234766173,
+      "median_total_coefficient_mass_m3s": 0.0006586415720669,
+      "median_incorrect_coefficient_mass_m3s": 0.0005433029561249
+    },
+    "map_reduced": {
+      "median_of_candidate_median_absolute_error_m3s": 6.371264816686017e-05,
+      "median_of_candidate_median_relative_error": 0.9573594370157296,
+      "median_truth_location_coefficient_m3s": 2.678739308671736e-06,
+      "median_total_coefficient_mass_m3s": 2.1356946478905867e-05,
+      "median_incorrect_coefficient_mass_m3s": 1.5371039323513954e-05
+    }
+  },
+  "candidate_summary": [
+    {
+      "true_location_index": 0,
+      "true_parent_node_id": "PN0399",
+      "true_candidate_ids": "C1",
+      "top1_parent": 0.0006613756613756001,
+      "top1_map": 0.0,
+      "top1_delta_map_minus_parent": -0.0006613756613756001
+    },
+    {
+      "true_location_index": 1,
+      "true_parent_node_id": "PN0048",
+      "true_candidate_ids": "C2",
+      "top1_parent": 0.40529100529100526,
+      "top1_map": 0.9572089947089948,
+      "top1_delta_map_minus_parent": 0.5519179894179894
+    },
+    {
+      "true_location_index": 2,
+      "true_parent_node_id": "PN0609",
+      "true_candidate_ids": "C3",
+      "top1_parent": 0.3022156084656084,
+      "top1_map": 0.17754629629629626,
+      "top1_delta_map_minus_parent": -0.12466931216931215
+    },
+    {
+      "true_location_index": 3,
+      "true_parent_node_id": "PN0192",
+      "true_candidate_ids": "C4",
+      "top1_parent": 0.34629629629629627,
+      "top1_map": 0.09047619047619043,
+      "top1_delta_map_minus_parent": -0.2558201058201059
+    },
+    {
+      "true_location_index": 4,
+      "true_parent_node_id": "PN0520",
+      "true_candidate_ids": "C5",
+      "top1_parent": 0.371031746031746,
+      "top1_map": 0.10327380952380948,
+      "top1_delta_map_minus_parent": -0.26775793650793656
+    },
+    {
+      "true_location_index": 5,
+      "true_parent_node_id": "PN0466",
+      "true_candidate_ids": "C6;C9",
+      "top1_parent": 0.30644841269841266,
+      "top1_map": 0.6204695767195767,
+      "top1_delta_map_minus_parent": 0.31402116402116403
+    },
+    {
+      "true_location_index": 6,
+      "true_parent_node_id": "PN0344",
+      "true_candidate_ids": "C7",
+      "top1_parent": 0.230324074074074,
+      "top1_map": 0.40618386243386245,
+      "top1_delta_map_minus_parent": 0.17585978835978844
+    },
+    {
+      "true_location_index": 7,
+      "true_parent_node_id": "PN0019",
+      "true_candidate_ids": "C8",
+      "top1_parent": 0.435813492063492,
+      "top1_map": 0.8951058201058201,
+      "top1_delta_map_minus_parent": 0.45929232804232806
+    },
+    {
+      "true_location_index": 8,
+      "true_parent_node_id": "PN0061",
+      "true_candidate_ids": "C10",
+      "top1_parent": 0.32099867724867726,
+      "top1_map": 0.00019841269841266613,
+      "top1_delta_map_minus_parent": -0.32080026455026456
+    }
+  ]
+}

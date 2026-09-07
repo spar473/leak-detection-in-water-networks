@@ -1,0 +1,7682 @@
+[
+  {
+    "exact_reduced_pipe_id": "ER0001",
+    "from_parent_node_id": "PN0000",
+    "to_parent_node_id": "PN0438",
+    "equivalent_hazen_williams_r_si": 100.66590259043883,
+    "provenance_tree": {
+      "op": "series",
+      "r": 100.66590259043883,
+      "length_m": 5.02,
+      "via_parent_node_ids": [
+        "PN0436",
+        "PN0437"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 29.64861108541279,
+          "length_m": 1.61,
+          "parent_pipe_id": "PP0001",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 37.73969677039466,
+          "length_m": 1.99,
+          "parent_pipe_id": "PP0494",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 33.27759473463139,
+          "length_m": 1.42,
+          "parent_pipe_id": "PP0495",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0002",
+    "from_parent_node_id": "PN0013",
+    "to_parent_node_id": "PN0051",
+    "equivalent_hazen_williams_r_si": 29866.276568191806,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 29866.276568191806,
+      "length_m": 234.95,
+      "parent_pipe_id": "PP0016",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0003",
+    "from_parent_node_id": "PN0013",
+    "to_parent_node_id": "PN0106",
+    "equivalent_hazen_williams_r_si": 754.0555263679313,
+    "provenance_tree": {
+      "op": "series",
+      "r": 754.0555263679313,
+      "length_m": 299.65,
+      "via_parent_node_ids": [
+        "PN0025",
+        "PN0105"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 113.0686887195187,
+          "length_m": 47.41,
+          "parent_pipe_id": "PP0015",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 636.1903020855927,
+          "length_m": 250.26,
+          "parent_pipe_id": "PP0029",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4.7965355628198205,
+          "length_m": 1.98,
+          "parent_pipe_id": "PP0123",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0004",
+    "from_parent_node_id": "PN0019",
+    "to_parent_node_id": "PN0044",
+    "equivalent_hazen_williams_r_si": 152362.07012074214,
+    "provenance_tree": {
+      "op": "series",
+      "r": 152362.07012074214,
+      "length_m": 147.96,
+      "via_parent_node_ids": [
+        "PN0026"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 137627.60140753665,
+          "length_m": 39.79,
+          "parent_pipe_id": "PP0024",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 14734.46871320549,
+          "length_m": 108.17,
+          "parent_pipe_id": "PP0030",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0005",
+    "from_parent_node_id": "PN0030",
+    "to_parent_node_id": "PN0053",
+    "equivalent_hazen_williams_r_si": 6969.821139634609,
+    "provenance_tree": {
+      "op": "series",
+      "r": 6969.821139634609,
+      "length_m": 84.67,
+      "via_parent_node_ids": [
+        "PN0052"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 6878.132743246614,
+          "length_m": 83.66,
+          "parent_pipe_id": "PP0037",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 91.68839638799481,
+          "length_m": 1.01,
+          "parent_pipe_id": "PP0062",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0006",
+    "from_parent_node_id": "PN0030",
+    "to_parent_node_id": "PN0071",
+    "equivalent_hazen_williams_r_si": 37850.015633558134,
+    "provenance_tree": {
+      "op": "series",
+      "r": 37850.015633558134,
+      "length_m": 454.34000000000003,
+      "via_parent_node_ids": [
+        "PN0018",
+        "PN0011",
+        "PN0010",
+        "PN0008",
+        "PN0022",
+        "PN0029",
+        "PN0069"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 10162.690560025092,
+          "length_m": 123.79,
+          "parent_pipe_id": "PP0022",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3372.629406803422,
+          "length_m": 41.28,
+          "parent_pipe_id": "PP0013",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 103.06468466233262,
+          "length_m": 1.19,
+          "parent_pipe_id": "PP0012",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2432.2026002730595,
+          "length_m": 29.65,
+          "parent_pipe_id": "PP0009",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 7743.432074154674,
+          "length_m": 83.51,
+          "parent_pipe_id": "PP0010",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 6575.610240696049,
+          "length_m": 82.76,
+          "parent_pipe_id": "PP0026",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 7363.694145508358,
+          "length_m": 91.1,
+          "parent_pipe_id": "PP0034",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 96.6919214351452,
+          "length_m": 1.06,
+          "parent_pipe_id": "PP0080",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0007",
+    "from_parent_node_id": "PN0044",
+    "to_parent_node_id": "PN0061",
+    "equivalent_hazen_williams_r_si": 12072.1871263871,
+    "provenance_tree": {
+      "op": "series",
+      "r": 12072.1871263871,
+      "length_m": 138.5,
+      "via_parent_node_ids": [
+        "PN0036",
+        "PN0037",
+        "PN0039",
+        "PN0040"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 93.68991406448622,
+          "length_m": 36.81,
+          "parent_pipe_id": "PP0042",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 124.00824435786402,
+          "length_m": 1.04,
+          "parent_pipe_id": "PP0041",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 983.44827657305,
+          "length_m": 8.29,
+          "parent_pipe_id": "PP0044",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 524.5931861681152,
+          "length_m": 5.99,
+          "parent_pipe_id": "PP0046",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10346.447505223585,
+          "length_m": 86.37,
+          "parent_pipe_id": "PP0047",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0008",
+    "from_parent_node_id": "PN0044",
+    "to_parent_node_id": "PN0083",
+    "equivalent_hazen_williams_r_si": 181.40212713637075,
+    "provenance_tree": {
+      "op": "series",
+      "r": 181.40212713637075,
+      "length_m": 81.89999999999999,
+      "via_parent_node_ids": [
+        "PN0080"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 177.74464200227496,
+          "length_m": 80.3,
+          "parent_pipe_id": "PP0052",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3.657485134095807,
+          "length_m": 1.6,
+          "parent_pipe_id": "PP0093",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0009",
+    "from_parent_node_id": "PN0048",
+    "to_parent_node_id": "PN0104",
+    "equivalent_hazen_williams_r_si": 280322.9945305851,
+    "provenance_tree": {
+      "op": "series",
+      "r": 280322.9945305851,
+      "length_m": 177.29,
+      "via_parent_node_ids": [
+        "PN0063",
+        "PN0065",
+        "PN0089"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 29742.624388616852,
+          "length_m": 7.56,
+          "parent_pipe_id": "PP0057",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10194.718329694619,
+          "length_m": 4.11,
+          "parent_pipe_id": "PP0074",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 238576.5486251525,
+          "length_m": 65.33,
+          "parent_pipe_id": "PP0075",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1809.1031871211796,
+          "length_m": 100.29,
+          "parent_pipe_id": "PP0103",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0010",
+    "from_parent_node_id": "PN0051",
+    "to_parent_node_id": "PN0085",
+    "equivalent_hazen_williams_r_si": 8111.116602611158,
+    "provenance_tree": {
+      "op": "series",
+      "r": 8111.116602611158,
+      "length_m": 62.15,
+      "via_parent_node_ids": [
+        "PN0084"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 7976.77942010991,
+          "length_m": 61.05,
+          "parent_pipe_id": "PP0061",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 134.33718250124818,
+          "length_m": 1.1,
+          "parent_pipe_id": "PP0097",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0011",
+    "from_parent_node_id": "PN0053",
+    "to_parent_node_id": "PN0071",
+    "equivalent_hazen_williams_r_si": 31526.572247915625,
+    "provenance_tree": {
+      "op": "series",
+      "r": 31526.572247915625,
+      "length_m": 262.09000000000003,
+      "via_parent_node_ids": [
+        "PN0056",
+        "PN0060",
+        "PN0077",
+        "PN0070"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 86.9649611234265,
+          "length_m": 0.95,
+          "parent_pipe_id": "PP0064",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 96.82038354813125,
+          "length_m": 1.04,
+          "parent_pipe_id": "PP0067",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 26010.74694424329,
+          "length_m": 216.58,
+          "parent_pipe_id": "PP0070",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5227.77498295466,
+          "length_m": 42.36,
+          "parent_pipe_id": "PP0082",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 104.26497604611889,
+          "length_m": 1.16,
+          "parent_pipe_id": "PP0081",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0012",
+    "from_parent_node_id": "PN0053",
+    "to_parent_node_id": "PN0192",
+    "equivalent_hazen_williams_r_si": 44567.23171308292,
+    "provenance_tree": {
+      "op": "series",
+      "r": 44567.23171308292,
+      "length_m": 367.3,
+      "via_parent_node_ids": [
+        "PN0054",
+        "PN0057",
+        "PN0058"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 54.35752152810202,
+          "length_m": 0.6,
+          "parent_pipe_id": "PP0063",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 99.41985515883238,
+          "length_m": 1.24,
+          "parent_pipe_id": "PP0065",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 80.63629914441849,
+          "length_m": 1.01,
+          "parent_pipe_id": "PP0068",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 44332.81803725156,
+          "length_m": 364.45,
+          "parent_pipe_id": "PP0069",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0013",
+    "from_parent_node_id": "PN0061",
+    "to_parent_node_id": "PN0104",
+    "equivalent_hazen_williams_r_si": 47344.25112124012,
+    "provenance_tree": {
+      "op": "series",
+      "r": 47344.25112124012,
+      "length_m": 416.91,
+      "via_parent_node_ids": [
+        "PN0028",
+        "PN0027",
+        "PN0103"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 10050.556274190172,
+          "length_m": 87.11,
+          "parent_pipe_id": "PP0033",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 120.73187973270525,
+          "length_m": 1.0,
+          "parent_pipe_id": "PP0031",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 37022.74172202375,
+          "length_m": 327.69,
+          "parent_pipe_id": "PP0032",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 150.22124529350071,
+          "length_m": 1.11,
+          "parent_pipe_id": "PP0121",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0014",
+    "from_parent_node_id": "PN0061",
+    "to_parent_node_id": "PN0119",
+    "equivalent_hazen_williams_r_si": 36149.19920770642,
+    "provenance_tree": {
+      "op": "series",
+      "r": 36149.19920770642,
+      "length_m": 308.79,
+      "via_parent_node_ids": [
+        "PN0112"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 17772.554145862443,
+          "length_m": 148.08,
+          "parent_pipe_id": "PP0072",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 18376.645061843978,
+          "length_m": 160.71,
+          "parent_pipe_id": "PP0132",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0015",
+    "from_parent_node_id": "PN0066",
+    "to_parent_node_id": "PN0067",
+    "equivalent_hazen_williams_r_si": 33729.4179490543,
+    "provenance_tree": {
+      "op": "series",
+      "r": 33729.4179490543,
+      "length_m": 286.92,
+      "via_parent_node_ids": [
+        "PN0047",
+        "PN0055"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 26781.613616272472,
+          "length_m": 226.66,
+          "parent_pipe_id": "PP0056",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1735.2802162779114,
+          "length_m": 14.19,
+          "parent_pipe_id": "PP0055",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5212.524116503916,
+          "length_m": 46.07,
+          "parent_pipe_id": "PP0066",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0016",
+    "from_parent_node_id": "PN0066",
+    "to_parent_node_id": "PN0210",
+    "equivalent_hazen_williams_r_si": 54431.174480232585,
+    "provenance_tree": {
+      "op": "series",
+      "r": 54431.174480232585,
+      "length_m": 419.05,
+      "via_parent_node_ids": [
+        "PN0111"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 20146.571029995008,
+          "length_m": 153.55,
+          "parent_pipe_id": "PP0076",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 34284.60345023758,
+          "length_m": 265.5,
+          "parent_pipe_id": "PP0130",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0017",
+    "from_parent_node_id": "PN0067",
+    "to_parent_node_id": "PN0097",
+    "equivalent_hazen_williams_r_si": 548431.0838435959,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 548431.0838435959,
+      "length_m": 137.32,
+      "parent_pipe_id": "PP0077",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0018",
+    "from_parent_node_id": "PN0067",
+    "to_parent_node_id": "PN0098",
+    "equivalent_hazen_williams_r_si": 14759.662787584122,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 14759.662787584122,
+      "length_m": 119.38,
+      "parent_pipe_id": "PP0078",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0019",
+    "from_parent_node_id": "PN0071",
+    "to_parent_node_id": "PN0082",
+    "equivalent_hazen_williams_r_si": 12189.596356877018,
+    "provenance_tree": {
+      "op": "series",
+      "r": 12189.596356877018,
+      "length_m": 91.71,
+      "via_parent_node_ids": [
+        "PN0072",
+        "PN0073",
+        "PN0074",
+        "PN0075",
+        "PN0081"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 31.07399072857511,
+          "length_m": 0.36,
+          "parent_pipe_id": "PP0083",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 80.02059533867822,
+          "length_m": 1.0,
+          "parent_pipe_id": "PP0084",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 153.2704429781632,
+          "length_m": 1.92,
+          "parent_pipe_id": "PP0085",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 155.83305060463442,
+          "length_m": 1.19,
+          "parent_pipe_id": "PP0087",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 11603.29706501383,
+          "length_m": 86.05,
+          "parent_pipe_id": "PP0088",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 166.10121221313628,
+          "length_m": 1.19,
+          "parent_pipe_id": "PP0094",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0020",
+    "from_parent_node_id": "PN0078",
+    "to_parent_node_id": "PN0083",
+    "equivalent_hazen_williams_r_si": 97.56935350559587,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 97.56935350559587,
+      "length_m": 41.53,
+      "parent_pipe_id": "PP0090",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0021",
+    "from_parent_node_id": "PN0078",
+    "to_parent_node_id": "PN0085",
+    "equivalent_hazen_williams_r_si": 141.91931313418291,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 141.91931313418291,
+      "length_m": 51.78,
+      "parent_pipe_id": "PP0091",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0022",
+    "from_parent_node_id": "PN0078",
+    "to_parent_node_id": "PN0123",
+    "equivalent_hazen_williams_r_si": 14345.04039989478,
+    "provenance_tree": {
+      "op": "series",
+      "r": 14345.04039989478,
+      "length_m": 124.41,
+      "via_parent_node_ids": [
+        "PN0079"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 192.562698421186,
+          "length_m": 1.6,
+          "parent_pipe_id": "PP0089",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 14152.477701473594,
+          "length_m": 122.81,
+          "parent_pipe_id": "PP0092",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0023",
+    "from_parent_node_id": "PN0082",
+    "to_parent_node_id": "PN0102",
+    "equivalent_hazen_williams_r_si": 779.5111130444777,
+    "provenance_tree": {
+      "op": "series",
+      "r": 779.5111130444777,
+      "length_m": 47.0,
+      "via_parent_node_ids": [
+        "PN0101"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 759.6578622821158,
+          "length_m": 45.81,
+          "parent_pipe_id": "PP0095",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 19.853250762361906,
+          "length_m": 1.19,
+          "parent_pipe_id": "PP0118",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0024",
+    "from_parent_node_id": "PN0083",
+    "to_parent_node_id": "PN0234",
+    "equivalent_hazen_williams_r_si": 45314.328946519556,
+    "provenance_tree": {
+      "op": "series",
+      "r": 45314.328946519556,
+      "length_m": 400.92,
+      "via_parent_node_ids": [
+        "PN0090",
+        "PN0095",
+        "PN0147",
+        "PN0188",
+        "PN0232"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 97.93273986751461,
+          "length_m": 36.78,
+          "parent_pipe_id": "PP0096",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 848.0746954603419,
+          "length_m": 7.27,
+          "parent_pipe_id": "PP0105",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 16576.262542731678,
+          "length_m": 147.84,
+          "parent_pipe_id": "PP0112",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10526.997080387588,
+          "length_m": 78.86,
+          "parent_pipe_id": "PP0170",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 16932.096134853713,
+          "length_m": 127.41,
+          "parent_pipe_id": "PP0212",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 332.96575321872217,
+          "length_m": 2.76,
+          "parent_pipe_id": "PP0262",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0025",
+    "from_parent_node_id": "PN0085",
+    "to_parent_node_id": "PN0106",
+    "equivalent_hazen_williams_r_si": 334.1214338876625,
+    "provenance_tree": {
+      "op": "series",
+      "r": 334.1214338876625,
+      "length_m": 143.57999999999998,
+      "via_parent_node_ids": [
+        "PN0091",
+        "PN0094"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 125.29539837533717,
+          "length_m": 45.61,
+          "parent_pipe_id": "PP0098",
+          "orient": 1
+        },
+        {
+          "op": "parallel",
+          "r": 5.802815797234613,
+          "length_m": 18.23,
+          "members": [
+            {
+              "op": "series",
+              "r": 15.790778379289272,
+              "length_m": 8.75,
+              "via_parent_node_ids": [
+                "PN0092"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 12.861713802998187,
+                  "length_m": 7.07,
+                  "parent_pipe_id": "PP0106",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 2.929064576291085,
+                  "length_m": 1.68,
+                  "parent_pipe_id": "PP0108",
+                  "orient": 1
+                }
+              ]
+            },
+            {
+              "op": "series",
+              "r": 29.245126545450027,
+              "length_m": 9.48,
+              "via_parent_node_ids": [
+                "PN0093"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 15.760247800374724,
+                  "length_m": 5.04,
+                  "parent_pipe_id": "PP0107",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 13.484878745075305,
+                  "length_m": 4.44,
+                  "parent_pipe_id": "PP0110",
+                  "orient": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 203.02321971509068,
+          "length_m": 79.74,
+          "parent_pipe_id": "PP0111",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0026",
+    "from_parent_node_id": "PN0097",
+    "to_parent_node_id": "PN0098",
+    "equivalent_hazen_williams_r_si": 27636.164738271047,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 27636.164738271047,
+      "length_m": 8.33,
+      "parent_pipe_id": "PP0113",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0027",
+    "from_parent_node_id": "PN0097",
+    "to_parent_node_id": "PN0116",
+    "equivalent_hazen_williams_r_si": 337144.84698755067,
+    "provenance_tree": {
+      "op": "series",
+      "r": 337144.84698755067,
+      "length_m": 83.79,
+      "via_parent_node_ids": [
+        "PN0099",
+        "PN0117"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 24204.87264415983,
+          "length_m": 6.43,
+          "parent_pipe_id": "PP0114",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 301417.6273956782,
+          "length_m": 74.4,
+          "parent_pipe_id": "PP0117",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 11522.34694771265,
+          "length_m": 2.96,
+          "parent_pipe_id": "PP0136",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0028",
+    "from_parent_node_id": "PN0098",
+    "to_parent_node_id": "PN0116",
+    "equivalent_hazen_williams_r_si": 8334.96426431921,
+    "provenance_tree": {
+      "op": "series",
+      "r": 8334.96426431921,
+      "length_m": 68.13,
+      "via_parent_node_ids": [
+        "PN0113"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 7811.255363021438,
+          "length_m": 64.42,
+          "parent_pipe_id": "PP0115",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 523.7089012977706,
+          "length_m": 3.71,
+          "parent_pipe_id": "PP0133",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0029",
+    "from_parent_node_id": "PN0102",
+    "to_parent_node_id": "PN0107",
+    "equivalent_hazen_williams_r_si": 275.18011398079915,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 275.18011398079915,
+      "length_m": 102.8,
+      "parent_pipe_id": "PP0119",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0030",
+    "from_parent_node_id": "PN0102",
+    "to_parent_node_id": "PN0183",
+    "equivalent_hazen_williams_r_si": 355.0519538113046,
+    "provenance_tree": {
+      "op": "series",
+      "r": 355.0519538113046,
+      "length_m": 162.75,
+      "via_parent_node_ids": [
+        "PN0176"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 326.38208440004524,
+          "length_m": 147.12,
+          "parent_pipe_id": "PP0120",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 28.669869411259377,
+          "length_m": 15.63,
+          "parent_pipe_id": "PP0199",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0031",
+    "from_parent_node_id": "PN0104",
+    "to_parent_node_id": "PN0119",
+    "equivalent_hazen_williams_r_si": 6991.077075335812,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 6991.077075335812,
+      "length_m": 55.53,
+      "parent_pipe_id": "PP0122",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0032",
+    "from_parent_node_id": "PN0106",
+    "to_parent_node_id": "PN0107",
+    "equivalent_hazen_williams_r_si": 117.79227533186764,
+    "provenance_tree": {
+      "op": "series",
+      "r": 117.79227533186764,
+      "length_m": 50.96,
+      "via_parent_node_ids": [
+        "PN0108"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2.2217267935335316,
+          "length_m": 1.02,
+          "parent_pipe_id": "PP0124",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 115.57054853833411,
+          "length_m": 49.94,
+          "parent_pipe_id": "PP0125",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0033",
+    "from_parent_node_id": "PN0107",
+    "to_parent_node_id": "PN0123",
+    "equivalent_hazen_williams_r_si": 39891.18249031564,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 39891.18249031564,
+      "length_m": 340.84,
+      "parent_pipe_id": "PP0126",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0034",
+    "from_parent_node_id": "PN0116",
+    "to_parent_node_id": "PN0129",
+    "equivalent_hazen_williams_r_si": 4498.19712459694,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 4498.19712459694,
+      "length_m": 39.11,
+      "parent_pipe_id": "PP0137",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0035",
+    "from_parent_node_id": "PN0123",
+    "to_parent_node_id": "PN0295",
+    "equivalent_hazen_williams_r_si": 35869.9403238381,
+    "provenance_tree": {
+      "op": "series",
+      "r": 35869.9403238381,
+      "length_m": 863.3100000000001,
+      "via_parent_node_ids": [
+        "PN0186",
+        "PN0250",
+        "PN0263",
+        "PN0292"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 9418.149292228294,
+          "length_m": 103.63,
+          "parent_pipe_id": "PP0144",
+          "orient": 1
+        },
+        {
+          "op": "parallel",
+          "r": 11789.299168242085,
+          "length_m": 646.2,
+          "members": [
+            {
+              "op": "series",
+              "r": 39476.66872213463,
+              "length_m": 320.72999999999996,
+              "via_parent_node_ids": [
+                "PN0203",
+                "PN0223",
+                "PN0249"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 23696.569651659127,
+                  "length_m": 203.45,
+                  "parent_pipe_id": "PP0209",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 7750.716089648983,
+                  "length_m": 58.35,
+                  "parent_pipe_id": "PP0229",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 7857.549591812085,
+                  "length_m": 57.69,
+                  "parent_pipe_id": "PP0250",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 171.8333890144339,
+                  "length_m": 1.24,
+                  "parent_pipe_id": "PP0281",
+                  "orient": 1
+                }
+              ]
+            },
+            {
+              "op": "series",
+              "r": 46029.12154816236,
+              "length_m": 325.47,
+              "via_parent_node_ids": [
+                "PN0252"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 45833.11760389281,
+                  "length_m": 324.05,
+                  "parent_pipe_id": "PP0210",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 196.00394426954776,
+                  "length_m": 1.42,
+                  "parent_pipe_id": "PP0282",
+                  "orient": -1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8176.194004763402,
+          "length_m": 64.37,
+          "parent_pipe_id": "PP0283",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 6210.166438061387,
+          "length_m": 46.65,
+          "parent_pipe_id": "PP0297",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 276.13142054293303,
+          "length_m": 2.46,
+          "parent_pipe_id": "PP0333",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0036",
+    "from_parent_node_id": "PN0129",
+    "to_parent_node_id": "PN0154",
+    "equivalent_hazen_williams_r_si": 613.5127383683849,
+    "provenance_tree": {
+      "op": "series",
+      "r": 613.5127383683849,
+      "length_m": 35.43,
+      "via_parent_node_ids": [
+        "PN0130"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 41.77799290056958,
+          "length_m": 2.55,
+          "parent_pipe_id": "PP0150",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 571.7347454678154,
+          "length_m": 32.88,
+          "parent_pipe_id": "PP0152",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0037",
+    "from_parent_node_id": "PN0129",
+    "to_parent_node_id": "PN0206",
+    "equivalent_hazen_williams_r_si": 36150.3001667281,
+    "provenance_tree": {
+      "op": "series",
+      "r": 36150.3001667281,
+      "length_m": 759.4100000000001,
+      "via_parent_node_ids": [
+        "PN0133",
+        "PN0142",
+        "PN0144",
+        "PN0155",
+        "PN0187",
+        "PN0199"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1262.0969170537473,
+          "length_m": 11.14,
+          "parent_pipe_id": "PP0151",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3403.687891801033,
+          "length_m": 28.18,
+          "parent_pipe_id": "PP0155",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 393.26867989607786,
+          "length_m": 3.5,
+          "parent_pipe_id": "PP0164",
+          "orient": 1
+        },
+        {
+          "op": "parallel",
+          "r": 8156.721660137819,
+          "length_m": 528.73,
+          "members": [
+            {
+              "op": "parent_pipe",
+              "r": 9427.232157489012,
+              "length_m": 83.08,
+              "parent_pipe_id": "PP0166",
+              "orient": 1
+            },
+            {
+              "op": "series",
+              "r": 983770.880176162,
+              "length_m": 445.65,
+              "via_parent_node_ids": [
+                "PN0143",
+                "PN0088",
+                "PN0086",
+                "PN0153"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 3880.8997983479544,
+                  "length_m": 1.02,
+                  "parent_pipe_id": "PP0165",
+                  "orient": -1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 826089.6501807753,
+                  "length_m": 241.71,
+                  "parent_pipe_id": "PP0102",
+                  "orient": -1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 133583.81337708453,
+                  "length_m": 40.81,
+                  "parent_pipe_id": "PP0099",
+                  "orient": -1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 20072.026669401723,
+                  "length_m": 161.04,
+                  "parent_pipe_id": "PP0100",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 144.4901505524181,
+                  "length_m": 1.07,
+                  "parent_pipe_id": "PP0175",
+                  "orient": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8510.845987480852,
+          "length_m": 75.9,
+          "parent_pipe_id": "PP0177",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 11902.895756118498,
+          "length_m": 91.79,
+          "parent_pipe_id": "PP0211",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2520.7832742400683,
+          "length_m": 20.17,
+          "parent_pipe_id": "PP0225",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0038",
+    "from_parent_node_id": "PN0154",
+    "to_parent_node_id": "PN0224",
+    "equivalent_hazen_williams_r_si": 3511.124242062327,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 3511.124242062327,
+      "length_m": 185.96,
+      "parent_pipe_id": "PP0176",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0039",
+    "from_parent_node_id": "PN0154",
+    "to_parent_node_id": "PN0228",
+    "equivalent_hazen_williams_r_si": 653730.1315028316,
+    "provenance_tree": {
+      "op": "series",
+      "r": 653730.1315028316,
+      "length_m": 205.37,
+      "via_parent_node_ids": [
+        "PN0149",
+        "PN0150",
+        "PN0225"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1291.0206360299533,
+          "length_m": 9.26,
+          "parent_pipe_id": "PP0173",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 9551.07337174766,
+          "length_m": 2.52,
+          "parent_pipe_id": "PP0172",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 624089.7016367337,
+          "length_m": 188.49,
+          "parent_pipe_id": "PP0174",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 18798.3358583202,
+          "length_m": 5.1,
+          "parent_pipe_id": "PP0254",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0040",
+    "from_parent_node_id": "PN0183",
+    "to_parent_node_id": "PN0192",
+    "equivalent_hazen_williams_r_si": 534.0262901050302,
+    "provenance_tree": {
+      "op": "series",
+      "r": 534.0262901050302,
+      "length_m": 236.5,
+      "via_parent_node_ids": [
+        "PN0184"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2.4247932984879172,
+          "length_m": 1.11,
+          "parent_pipe_id": "PP0205",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 531.6014968065423,
+          "length_m": 235.39,
+          "parent_pipe_id": "PP0207",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0041",
+    "from_parent_node_id": "PN0183",
+    "to_parent_node_id": "PN0230",
+    "equivalent_hazen_williams_r_si": 404.8417383637345,
+    "provenance_tree": {
+      "op": "series",
+      "r": 404.8417383637345,
+      "length_m": 150.16,
+      "via_parent_node_ids": [
+        "PN0185"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 4.587907210016236,
+          "length_m": 1.74,
+          "parent_pipe_id": "PP0206",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 400.2538311537183,
+          "length_m": 148.42,
+          "parent_pipe_id": "PP0208",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0042",
+    "from_parent_node_id": "PN0192",
+    "to_parent_node_id": "PN0208",
+    "equivalent_hazen_williams_r_si": 218.44796508795352,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 218.44796508795352,
+      "length_m": 92.26,
+      "parent_pipe_id": "PP0215",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0043",
+    "from_parent_node_id": "PN0206",
+    "to_parent_node_id": "PN0207",
+    "equivalent_hazen_williams_r_si": 709.5381015105391,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 709.5381015105391,
+      "length_m": 5.25,
+      "parent_pipe_id": "PP0231",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0044",
+    "from_parent_node_id": "PN0206",
+    "to_parent_node_id": "PN0211",
+    "equivalent_hazen_williams_r_si": 436244.13802877313,
+    "provenance_tree": {
+      "op": "series",
+      "r": 436244.13802877313,
+      "length_m": 214.36,
+      "via_parent_node_ids": [
+        "PN0195",
+        "PN0196"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1680.9029063939056,
+          "length_m": 88.71,
+          "parent_pipe_id": "PP0220",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 160763.72099148596,
+          "length_m": 45.5,
+          "parent_pipe_id": "PP0219",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 273799.5141308933,
+          "length_m": 80.15,
+          "parent_pipe_id": "PP0222",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0045",
+    "from_parent_node_id": "PN0207",
+    "to_parent_node_id": "PN0211",
+    "equivalent_hazen_williams_r_si": 37332.6681118429,
+    "provenance_tree": {
+      "op": "series",
+      "r": 37332.6681118429,
+      "length_m": 9.33,
+      "via_parent_node_ids": [
+        "PN0209"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 29990.605210856134,
+          "length_m": 7.54,
+          "parent_pipe_id": "PP0232",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 7342.062900986763,
+          "length_m": 1.79,
+          "parent_pipe_id": "PP0236",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0046",
+    "from_parent_node_id": "PN0207",
+    "to_parent_node_id": "PN0236",
+    "equivalent_hazen_williams_r_si": 10033.954017618053,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 10033.954017618053,
+      "length_m": 74.75,
+      "parent_pipe_id": "PP0233",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0047",
+    "from_parent_node_id": "PN0208",
+    "to_parent_node_id": "PN0210",
+    "equivalent_hazen_williams_r_si": 6.330116187218155,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 6.330116187218155,
+      "length_m": 2.58,
+      "parent_pipe_id": "PP0234",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0048",
+    "from_parent_node_id": "PN0208",
+    "to_parent_node_id": "PN0279",
+    "equivalent_hazen_williams_r_si": 369908.77555720834,
+    "provenance_tree": {
+      "op": "series",
+      "r": 369908.77555720834,
+      "length_m": 146.93,
+      "via_parent_node_ids": [
+        "PN0215"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 17217.380275749245,
+          "length_m": 7.81,
+          "parent_pipe_id": "PP0235",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 352691.3952814591,
+          "length_m": 139.12,
+          "parent_pipe_id": "PP0243",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0049",
+    "from_parent_node_id": "PN0210",
+    "to_parent_node_id": "PN0267",
+    "equivalent_hazen_williams_r_si": 378.6897464016366,
+    "provenance_tree": {
+      "op": "series",
+      "r": 378.6897464016366,
+      "length_m": 147.79999999999998,
+      "via_parent_node_ids": [
+        "PN0216",
+        "PN0265"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 35.10108917972743,
+          "length_m": 15.77,
+          "parent_pipe_id": "PP0237",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 341.51077424225093,
+          "length_m": 129.88,
+          "parent_pipe_id": "PP0244",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2.077882979658269,
+          "length_m": 2.15,
+          "parent_pipe_id": "PP0299",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0050",
+    "from_parent_node_id": "PN0211",
+    "to_parent_node_id": "PN0236",
+    "equivalent_hazen_williams_r_si": 303891.02723392705,
+    "provenance_tree": {
+      "op": "series",
+      "r": 303891.02723392705,
+      "length_m": 84.11999999999999,
+      "via_parent_node_ids": [
+        "PN0212",
+        "PN0227"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 4239.242125629939,
+          "length_m": 1.07,
+          "parent_pipe_id": "PP0238",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 132747.91432109344,
+          "length_m": 37.8,
+          "parent_pipe_id": "PP0240",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 166903.87078720366,
+          "length_m": 45.25,
+          "parent_pipe_id": "PP0255",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0051",
+    "from_parent_node_id": "PN0224",
+    "to_parent_node_id": "PN0228",
+    "equivalent_hazen_williams_r_si": 35424.754573108665,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 35424.754573108665,
+      "length_m": 9.63,
+      "parent_pipe_id": "PP0251",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0052",
+    "from_parent_node_id": "PN0224",
+    "to_parent_node_id": "PN0268",
+    "equivalent_hazen_williams_r_si": 2800.0565481955437,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2800.0565481955437,
+      "length_m": 165.99,
+      "via_parent_node_ids": [
+        "PN0253",
+        "PN0269"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1199.2089915525924,
+          "length_m": 73.33,
+          "parent_pipe_id": "PP0252",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1475.3326120181985,
+          "length_m": 91.3,
+          "parent_pipe_id": "PP0285",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 125.51494462475281,
+          "length_m": 1.36,
+          "parent_pipe_id": "PP0303",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0053",
+    "from_parent_node_id": "PN0228",
+    "to_parent_node_id": "PN0291",
+    "equivalent_hazen_williams_r_si": 643042.7878940813,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 643042.7878940813,
+      "length_m": 174.95,
+      "parent_pipe_id": "PP0257",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0054",
+    "from_parent_node_id": "PN0230",
+    "to_parent_node_id": "PN0275",
+    "equivalent_hazen_williams_r_si": 28139.67198721432,
+    "provenance_tree": {
+      "op": "series",
+      "r": 28139.67198721432,
+      "length_m": 195.84,
+      "via_parent_node_ids": [
+        "PN0231",
+        "PN0245",
+        "PN0260"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 21.932459278346023,
+          "length_m": 1.99,
+          "parent_pipe_id": "PP0259",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 851.4381795852893,
+          "length_m": 77.17,
+          "parent_pipe_id": "PP0261",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 437.81305106057783,
+          "length_m": 34.33,
+          "parent_pipe_id": "PP0277",
+          "orient": 1
+        },
+        {
+          "op": "parallel",
+          "r": 26828.488297290107,
+          "length_m": 82.35,
+          "members": [
+            {
+              "op": "series",
+              "r": 121939.35940516909,
+              "length_m": 51.089999999999996,
+              "via_parent_node_ids": [
+                "PN0261",
+                "PN0285"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 7558.225044922716,
+                  "length_m": 3.03,
+                  "parent_pipe_id": "PP0292",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 86959.04534788252,
+                  "length_m": 36.73,
+                  "parent_pipe_id": "PP0294",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 27422.08901236385,
+                  "length_m": 11.33,
+                  "parent_pipe_id": "PP0313",
+                  "orient": -1
+                }
+              ]
+            },
+            {
+              "op": "series",
+              "r": 78911.69847138975,
+              "length_m": 31.26,
+              "via_parent_node_ids": [
+                "PN0262"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 6133.572014027045,
+                  "length_m": 2.71,
+                  "parent_pipe_id": "PP0293",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 72778.12645736271,
+                  "length_m": 28.55,
+                  "parent_pipe_id": "PP0295",
+                  "orient": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0055",
+    "from_parent_node_id": "PN0230",
+    "to_parent_node_id": "PN0277",
+    "equivalent_hazen_williams_r_si": 199.72508020678646,
+    "provenance_tree": {
+      "op": "series",
+      "r": 199.72508020678646,
+      "length_m": 85.46000000000001,
+      "via_parent_node_ids": [
+        "PN0241",
+        "PN0251"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 58.64840428817013,
+          "length_m": 23.82,
+          "parent_pipe_id": "PP0260",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 26.4000993698601,
+          "length_m": 11.37,
+          "parent_pipe_id": "PP0271",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 114.67657654875624,
+          "length_m": 50.27,
+          "parent_pipe_id": "PP0284",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0056",
+    "from_parent_node_id": "PN0234",
+    "to_parent_node_id": "PN0315",
+    "equivalent_hazen_williams_r_si": 3743.46860020013,
+    "provenance_tree": {
+      "op": "series",
+      "r": 3743.46860020013,
+      "length_m": 209.91000000000003,
+      "via_parent_node_ids": [
+        "PN0259"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1605.4515633148312,
+          "length_m": 85.37,
+          "parent_pipe_id": "PP0265",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2138.0170368852987,
+          "length_m": 124.54,
+          "parent_pipe_id": "PP0291",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0057",
+    "from_parent_node_id": "PN0234",
+    "to_parent_node_id": "PN0340",
+    "equivalent_hazen_williams_r_si": 41012.65485424845,
+    "provenance_tree": {
+      "op": "series",
+      "r": 41012.65485424845,
+      "length_m": 341.94,
+      "via_parent_node_ids": [
+        "PN0229",
+        "PN0217",
+        "PN0213",
+        "PN0221"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2103.660711993289,
+          "length_m": 15.94,
+          "parent_pipe_id": "PP0258",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 7926.334407148365,
+          "length_m": 67.78,
+          "parent_pipe_id": "PP0245",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4641.56480702668,
+          "length_m": 41.36,
+          "parent_pipe_id": "PP0241",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5971.283623841247,
+          "length_m": 43.5,
+          "parent_pipe_id": "PP0242",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 20369.81130423887,
+          "length_m": 173.36,
+          "parent_pipe_id": "PP0248",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0058",
+    "from_parent_node_id": "PN0236",
+    "to_parent_node_id": "PN0247",
+    "equivalent_hazen_williams_r_si": 4715.376463639511,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 4715.376463639511,
+      "length_m": 33.95,
+      "parent_pipe_id": "PP0267",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0059",
+    "from_parent_node_id": "PN0247",
+    "to_parent_node_id": "PN0290",
+    "equivalent_hazen_williams_r_si": 8561.885078128435,
+    "provenance_tree": {
+      "op": "series",
+      "r": 8561.885078128435,
+      "length_m": 65.58,
+      "via_parent_node_ids": [
+        "PN0274"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 7404.3877795929775,
+          "length_m": 56.06,
+          "parent_pipe_id": "PP0279",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1157.497298535458,
+          "length_m": 9.52,
+          "parent_pipe_id": "PP0312",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0060",
+    "from_parent_node_id": "PN0247",
+    "to_parent_node_id": "PN0344",
+    "equivalent_hazen_williams_r_si": 39333.21898851161,
+    "provenance_tree": {
+      "op": "series",
+      "r": 39333.21898851161,
+      "length_m": 292.53,
+      "via_parent_node_ids": [
+        "PN0235",
+        "PN0233",
+        "PN0239",
+        "PN0345"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 3283.4393447076754,
+          "length_m": 28.46,
+          "parent_pipe_id": "PP0266",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 589.0994803038616,
+          "length_m": 4.53,
+          "parent_pipe_id": "PP0263",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3982.354360083553,
+          "length_m": 34.11,
+          "parent_pipe_id": "PP0264",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 29006.58094984652,
+          "length_m": 207.17,
+          "parent_pipe_id": "PP0270",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2471.744853570001,
+          "length_m": 18.26,
+          "parent_pipe_id": "PP0388",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0061",
+    "from_parent_node_id": "PN0267",
+    "to_parent_node_id": "PN0294",
+    "equivalent_hazen_williams_r_si": 27.227769185729485,
+    "provenance_tree": {
+      "op": "series",
+      "r": 27.227769185729485,
+      "length_m": 12.780000000000001,
+      "via_parent_node_ids": [
+        "PN0276"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 3.7855141460215815,
+          "length_m": 3.9,
+          "parent_pipe_id": "PP0301",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 23.442255039707902,
+          "length_m": 8.88,
+          "parent_pipe_id": "PP0315",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0062",
+    "from_parent_node_id": "PN0267",
+    "to_parent_node_id": "PN0319",
+    "equivalent_hazen_williams_r_si": 94.394846634248,
+    "provenance_tree": {
+      "op": "series",
+      "r": 94.394846634248,
+      "length_m": 114.88,
+      "via_parent_node_ids": [
+        "PN0289",
+        "PN0299",
+        "PN0302",
+        "PN0313",
+        "PN0318"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 22.898887413992245,
+          "length_m": 24.05,
+          "parent_pipe_id": "PP0302",
+          "orient": 1
+        },
+        {
+          "op": "parallel",
+          "r": 5.584218473597924,
+          "length_m": 17.73,
+          "members": [
+            {
+              "op": "series",
+              "r": 15.06716541945083,
+              "length_m": 8.39,
+              "via_parent_node_ids": [
+                "PN0296"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 12.486118718344597,
+                  "length_m": 6.81,
+                  "parent_pipe_id": "PP0330",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 2.581046701106234,
+                  "length_m": 1.58,
+                  "parent_pipe_id": "PP0338",
+                  "orient": 1
+                }
+              ]
+            },
+            {
+              "op": "series",
+              "r": 28.481335940609103,
+              "length_m": 9.34,
+              "via_parent_node_ids": [
+                "PN0297"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 11.377629925375658,
+                  "length_m": 3.79,
+                  "parent_pipe_id": "PP0331",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 17.103706015233445,
+                  "length_m": 5.55,
+                  "parent_pipe_id": "PP0339",
+                  "orient": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10.755644520322896,
+          "length_m": 12.53,
+          "parent_pipe_id": "PP0340",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 45.65932913062355,
+          "length_m": 49.96,
+          "parent_pipe_id": "PP0343",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8.460209290587228,
+          "length_m": 9.55,
+          "parent_pipe_id": "PP0352",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1.0365578051241506,
+          "length_m": 1.06,
+          "parent_pipe_id": "PP0358",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0063",
+    "from_parent_node_id": "PN0268",
+    "to_parent_node_id": "PN0271",
+    "equivalent_hazen_williams_r_si": 312.7936131873871,
+    "provenance_tree": {
+      "op": "series",
+      "r": 312.7936131873871,
+      "length_m": 11.43,
+      "via_parent_node_ids": [
+        "PN0270"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 114.88593115306783,
+          "length_m": 1.44,
+          "parent_pipe_id": "PP0304",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 197.9076820343193,
+          "length_m": 9.99,
+          "parent_pipe_id": "PP0306",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0064",
+    "from_parent_node_id": "PN0268",
+    "to_parent_node_id": "PN0291",
+    "equivalent_hazen_williams_r_si": 26563.083579861224,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 26563.083579861224,
+      "length_m": 10.31,
+      "parent_pipe_id": "PP0305",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0065",
+    "from_parent_node_id": "PN0271",
+    "to_parent_node_id": "PN0288",
+    "equivalent_hazen_williams_r_si": 34531.21732425356,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 34531.21732425356,
+      "length_m": 8.76,
+      "parent_pipe_id": "PP0308",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0066",
+    "from_parent_node_id": "PN0271",
+    "to_parent_node_id": "PN0290",
+    "equivalent_hazen_williams_r_si": 1190.2396479570843,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1190.2396479570843,
+      "length_m": 71.63,
+      "via_parent_node_ids": [
+        "PN0282"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 997.1661764641433,
+          "length_m": 59.68,
+          "parent_pipe_id": "PP0307",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 193.07347149294108,
+          "length_m": 11.95,
+          "parent_pipe_id": "PP0323",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0067",
+    "from_parent_node_id": "PN0277",
+    "to_parent_node_id": "PN0295",
+    "equivalent_hazen_williams_r_si": 18.658931670106103,
+    "provenance_tree": {
+      "op": "series",
+      "r": 18.658931670106103,
+      "length_m": 8.1,
+      "via_parent_node_ids": [
+        "PN0280"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1.5878793942787,
+          "length_m": 0.73,
+          "parent_pipe_id": "PP0316",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 17.0710522758274,
+          "length_m": 7.37,
+          "parent_pipe_id": "PP0321",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0068",
+    "from_parent_node_id": "PN0277",
+    "to_parent_node_id": "PN0354",
+    "equivalent_hazen_williams_r_si": 12004.033523780841,
+    "provenance_tree": {
+      "op": "series",
+      "r": 12004.033523780841,
+      "length_m": 174.54999999999998,
+      "via_parent_node_ids": [
+        "PN0304",
+        "PN0314",
+        "PN0323",
+        "PN0326",
+        "PN0336"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 506.9596681322703,
+          "length_m": 41.16,
+          "parent_pipe_id": "PP0317",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 648.2925701976029,
+          "length_m": 49.37,
+          "parent_pipe_id": "PP0344",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3926.3911953009274,
+          "length_m": 30.74,
+          "parent_pipe_id": "PP0353",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 365.1438737322728,
+          "length_m": 2.88,
+          "parent_pipe_id": "PP0366",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1141.8792840758815,
+          "length_m": 9.3,
+          "parent_pipe_id": "PP0371",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5415.366932341887,
+          "length_m": 41.1,
+          "parent_pipe_id": "PP0380",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0069",
+    "from_parent_node_id": "PN0279",
+    "to_parent_node_id": "PN0294",
+    "equivalent_hazen_williams_r_si": 1526.0021432268018,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1526.0021432268018,
+      "length_m": 15.88,
+      "parent_pipe_id": "PP0319",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0070",
+    "from_parent_node_id": "PN0279",
+    "to_parent_node_id": "PN0403",
+    "equivalent_hazen_williams_r_si": 475456.5818033127,
+    "provenance_tree": {
+      "op": "series",
+      "r": 475456.5818033127,
+      "length_m": 185.42999999999998,
+      "via_parent_node_ids": [
+        "PN0396"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 451810.4668603303,
+          "length_m": 176.26,
+          "parent_pipe_id": "PP0320",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 23646.11494298236,
+          "length_m": 9.17,
+          "parent_pipe_id": "PP0448",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0071",
+    "from_parent_node_id": "PN0283",
+    "to_parent_node_id": "PN0311",
+    "equivalent_hazen_williams_r_si": 44393.9317103162,
+    "provenance_tree": {
+      "op": "series",
+      "r": 44393.9317103162,
+      "length_m": 442.06,
+      "via_parent_node_ids": [
+        "PN0278",
+        "PN0266",
+        "PN0242",
+        "PN0244",
+        "PN0256",
+        "PN0257"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 272.1626499556822,
+          "length_m": 3.35,
+          "parent_pipe_id": "PP0318",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 925.4402343802136,
+          "length_m": 11.36,
+          "parent_pipe_id": "PP0300",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 29819.721948063467,
+          "length_m": 317.42,
+          "parent_pipe_id": "PP0274",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 213.97509974436488,
+          "length_m": 2.34,
+          "parent_pipe_id": "PP0272",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1600.5786868508892,
+          "length_m": 17.8,
+          "parent_pipe_id": "PP0276",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1480.2801212057968,
+          "length_m": 10.62,
+          "parent_pipe_id": "PP0287",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10081.772970115786,
+          "length_m": 79.17,
+          "parent_pipe_id": "PP0289",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0072",
+    "from_parent_node_id": "PN0283",
+    "to_parent_node_id": "PN0349",
+    "equivalent_hazen_williams_r_si": 16629.618170701568,
+    "provenance_tree": {
+      "op": "series",
+      "r": 16629.618170701568,
+      "length_m": 179.89,
+      "via_parent_node_ids": [
+        "PN0272"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 461.07541035497457,
+          "length_m": 4.98,
+          "parent_pipe_id": "PP0309",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 16168.542760346594,
+          "length_m": 174.91,
+          "parent_pipe_id": "PP0310",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0073",
+    "from_parent_node_id": "PN0283",
+    "to_parent_node_id": "PN0431",
+    "equivalent_hazen_williams_r_si": 20806.20833292521,
+    "provenance_tree": {
+      "op": "series",
+      "r": 20806.20833292521,
+      "length_m": 230.85999999999999,
+      "via_parent_node_ids": [
+        "PN0338",
+        "PN0351",
+        "PN0363",
+        "PN0430"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 6829.717598723172,
+          "length_m": 80.96,
+          "parent_pipe_id": "PP0324",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2511.412580333874,
+          "length_m": 26.53,
+          "parent_pipe_id": "PP0382",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1298.0704882551881,
+          "length_m": 14.74,
+          "parent_pipe_id": "PP0395",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10035.226028075307,
+          "length_m": 107.19,
+          "parent_pipe_id": "PP0412",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 131.781637537668,
+          "length_m": 1.44,
+          "parent_pipe_id": "PP0488",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0074",
+    "from_parent_node_id": "PN0288",
+    "to_parent_node_id": "PN0291",
+    "equivalent_hazen_williams_r_si": 42391.77650804589,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 42391.77650804589,
+      "length_m": 11.34,
+      "parent_pipe_id": "PP0328",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0075",
+    "from_parent_node_id": "PN0288",
+    "to_parent_node_id": "PN0342",
+    "equivalent_hazen_williams_r_si": 472672.5360221479,
+    "provenance_tree": {
+      "op": "series",
+      "r": 472672.5360221479,
+      "length_m": 136.88,
+      "via_parent_node_ids": [
+        "PN0293"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 3327.4862111285765,
+          "length_m": 0.97,
+          "parent_pipe_id": "PP0329",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 469345.04981101933,
+          "length_m": 135.91,
+          "parent_pipe_id": "PP0335",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0076",
+    "from_parent_node_id": "PN0290",
+    "to_parent_node_id": "PN0344",
+    "equivalent_hazen_williams_r_si": 1514.5080432576415,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1514.5080432576415,
+      "length_m": 81.24,
+      "parent_pipe_id": "PP0332",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0077",
+    "from_parent_node_id": "PN0294",
+    "to_parent_node_id": "PN0412",
+    "equivalent_hazen_williams_r_si": 584.567503822562,
+    "provenance_tree": {
+      "op": "series",
+      "r": 584.567503822562,
+      "length_m": 186.44,
+      "via_parent_node_ids": [
+        "PN0369",
+        "PN0375"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 239.70198613596352,
+          "length_m": 110.73,
+          "parent_pipe_id": "PP0336",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 38.78739647579098,
+          "length_m": 8.58,
+          "parent_pipe_id": "PP0419",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 306.07812121080747,
+          "length_m": 67.13,
+          "parent_pipe_id": "PP0425",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0078",
+    "from_parent_node_id": "PN0295",
+    "to_parent_node_id": "PN0325",
+    "equivalent_hazen_williams_r_si": 910.6308366732013,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 910.6308366732013,
+      "length_m": 54.79,
+      "parent_pipe_id": "PP0337",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0079",
+    "from_parent_node_id": "PN0311",
+    "to_parent_node_id": "PN0399",
+    "equivalent_hazen_williams_r_si": 20019.88540874071,
+    "provenance_tree": {
+      "op": "series",
+      "r": 20019.88540874071,
+      "length_m": 393.25,
+      "via_parent_node_ids": [
+        "PN0383",
+        "PN0393"
+      ],
+      "members": [
+        {
+          "op": "parallel",
+          "r": 15926.522491723525,
+          "length_m": 359.52,
+          "members": [
+            {
+              "op": "parent_pipe",
+              "r": 20822.002722913043,
+              "length_m": 176.05,
+              "parent_pipe_id": "PP0350",
+              "orient": 1
+            },
+            {
+              "op": "series",
+              "r": 652096.7380139508,
+              "length_m": 183.47,
+              "via_parent_node_ids": [
+                "PN0312",
+                "PN0387",
+                "PN0384"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 4544.288181307965,
+                  "length_m": 1.29,
+                  "parent_pipe_id": "PP0349",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 620379.6499304677,
+                  "length_m": 174.44,
+                  "parent_pipe_id": "PP0351",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 23452.128332255423,
+                  "length_m": 6.63,
+                  "parent_pipe_id": "PP0435",
+                  "orient": -1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 3720.671569919607,
+                  "length_m": 1.11,
+                  "parent_pipe_id": "PP0433",
+                  "orient": -1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2593.616335362801,
+          "length_m": 21.93,
+          "parent_pipe_id": "PP0434",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1499.7465816543831,
+          "length_m": 11.8,
+          "parent_pipe_id": "PP0446",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0080",
+    "from_parent_node_id": "PN0315",
+    "to_parent_node_id": "PN0370",
+    "equivalent_hazen_williams_r_si": 2966.7627358913187,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2966.7627358913187,
+      "length_m": 162.21,
+      "via_parent_node_ids": [
+        "PN0316",
+        "PN0368"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 16.64376044897307,
+          "length_m": 3.5,
+          "parent_pipe_id": "PP0354",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2933.6013464001717,
+          "length_m": 157.65,
+          "parent_pipe_id": "PP0356",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 16.51762904217388,
+          "length_m": 1.06,
+          "parent_pipe_id": "PP0417",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0081",
+    "from_parent_node_id": "PN0319",
+    "to_parent_node_id": "PN0335",
+    "equivalent_hazen_williams_r_si": 199.3230938821532,
+    "provenance_tree": {
+      "op": "series",
+      "r": 199.3230938821532,
+      "length_m": 17.759999999999998,
+      "via_parent_node_ids": [
+        "PN0324",
+        "PN0327"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 89.21189017920852,
+          "length_m": 8.11,
+          "parent_pipe_id": "PP0359",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 16.406804507048665,
+          "length_m": 1.33,
+          "parent_pipe_id": "PP0367",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 93.704399195896,
+          "length_m": 8.32,
+          "parent_pipe_id": "PP0372",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0082",
+    "from_parent_node_id": "PN0319",
+    "to_parent_node_id": "PN0349",
+    "equivalent_hazen_williams_r_si": 82.2495088774085,
+    "provenance_tree": {
+      "op": "series",
+      "r": 82.2495088774085,
+      "length_m": 92.94,
+      "via_parent_node_ids": [
+        "PN0339",
+        "PN0348"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 38.95768954233461,
+          "length_m": 43.21,
+          "parent_pipe_id": "PP0360",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 39.498797006487145,
+          "length_m": 45.49,
+          "parent_pipe_id": "PP0383",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3.7930223285867477,
+          "length_m": 4.24,
+          "parent_pipe_id": "PP0392",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0083",
+    "from_parent_node_id": "PN0325",
+    "to_parent_node_id": "PN0354",
+    "equivalent_hazen_williams_r_si": 2951.1017328052467,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2951.1017328052467,
+      "length_m": 169.22,
+      "via_parent_node_ids": [
+        "PN0331",
+        "PN0357",
+        "PN0372"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 53.6918465502088,
+          "length_m": 3.14,
+          "parent_pipe_id": "PP0368",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1301.237858945349,
+          "length_m": 72.93,
+          "parent_pipe_id": "PP0374",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 354.1098536232144,
+          "length_m": 19.89,
+          "parent_pipe_id": "PP0404",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1242.0621736864744,
+          "length_m": 73.26,
+          "parent_pipe_id": "PP0400",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0084",
+    "from_parent_node_id": "PN0325",
+    "to_parent_node_id": "PN0370",
+    "equivalent_hazen_williams_r_si": 1208.9756127275116,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1208.9756127275116,
+      "length_m": 92.81,
+      "via_parent_node_ids": [
+        "PN0346",
+        "PN0358",
+        "PN0361",
+        "PN0365"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 538.0384686119843,
+          "length_m": 41.69,
+          "parent_pipe_id": "PP0369",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 455.1411610547462,
+          "length_m": 38.64,
+          "parent_pipe_id": "PP0390",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 15.50144958960596,
+          "length_m": 1.31,
+          "parent_pipe_id": "PP0405",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 54.77063188147003,
+          "length_m": 2.9,
+          "parent_pipe_id": "PP0408",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 145.5239015897051,
+          "length_m": 8.27,
+          "parent_pipe_id": "PP0415",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0085",
+    "from_parent_node_id": "PN0332",
+    "to_parent_node_id": "PN0335",
+    "equivalent_hazen_williams_r_si": 5514.4872902828265,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 5514.4872902828265,
+      "length_m": 6.5,
+      "parent_pipe_id": "PP0376",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0086",
+    "from_parent_node_id": "PN0332",
+    "to_parent_node_id": "PN0356",
+    "equivalent_hazen_williams_r_si": 38115.6907138415,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 38115.6907138415,
+      "length_m": 46.77,
+      "parent_pipe_id": "PP0377",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0087",
+    "from_parent_node_id": "PN0335",
+    "to_parent_node_id": "PN0360",
+    "equivalent_hazen_williams_r_si": 524.4694719075284,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 524.4694719075284,
+      "length_m": 47.95,
+      "parent_pipe_id": "PP0379",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0088",
+    "from_parent_node_id": "PN0342",
+    "to_parent_node_id": "PN0344",
+    "equivalent_hazen_williams_r_si": 37486.08095663227,
+    "provenance_tree": {
+      "op": "series",
+      "r": 37486.08095663227,
+      "length_m": 9.86,
+      "via_parent_node_ids": [
+        "PN0343"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 29092.97991250784,
+          "length_m": 7.54,
+          "parent_pipe_id": "PP0385",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8393.101044124436,
+          "length_m": 2.32,
+          "parent_pipe_id": "PP0387",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0089",
+    "from_parent_node_id": "PN0342",
+    "to_parent_node_id": "PN0399",
+    "equivalent_hazen_williams_r_si": 457999.0434211773,
+    "provenance_tree": {
+      "op": "series",
+      "r": 457999.0434211773,
+      "length_m": 136.85999999999999,
+      "via_parent_node_ids": [
+        "PN0347",
+        "PN0395"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 8188.849224002549,
+          "length_m": 2.05,
+          "parent_pipe_id": "PP0386",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 422384.44390697853,
+          "length_m": 126.55,
+          "parent_pipe_id": "PP0391",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 27425.750290196236,
+          "length_m": 8.26,
+          "parent_pipe_id": "PP0447",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0090",
+    "from_parent_node_id": "PN0344",
+    "to_parent_node_id": "PN0409",
+    "equivalent_hazen_williams_r_si": 2818.1402389481214,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2818.1402389481214,
+      "length_m": 146.72000000000003,
+      "via_parent_node_ids": [
+        "PN0389"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1554.19565177765,
+          "length_m": 81.93,
+          "parent_pipe_id": "PP0389",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1263.9445871704713,
+          "length_m": 64.79,
+          "parent_pipe_id": "PP0441",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0091",
+    "from_parent_node_id": "PN0349",
+    "to_parent_node_id": "PN0378",
+    "equivalent_hazen_williams_r_si": 53.27122896848294,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 53.27122896848294,
+      "length_m": 55.06,
+      "parent_pipe_id": "PP0393",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0092",
+    "from_parent_node_id": "PN0354",
+    "to_parent_node_id": "PN0403",
+    "equivalent_hazen_williams_r_si": 12809.709948625534,
+    "provenance_tree": {
+      "op": "series",
+      "r": 12809.709948625534,
+      "length_m": 150.43,
+      "via_parent_node_ids": [
+        "PN0364",
+        "PN0385",
+        "PN0400"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 820.8336436180853,
+          "length_m": 9.69,
+          "parent_pipe_id": "PP0399",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5603.279204588678,
+          "length_m": 70.72,
+          "parent_pipe_id": "PP0414",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5630.995954737439,
+          "length_m": 61.84,
+          "parent_pipe_id": "PP0437",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 754.601145681331,
+          "length_m": 8.18,
+          "parent_pipe_id": "PP0452",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0093",
+    "from_parent_node_id": "PN0356",
+    "to_parent_node_id": "PN0360",
+    "equivalent_hazen_williams_r_si": 5388.317680937634,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 5388.317680937634,
+      "length_m": 6.54,
+      "parent_pipe_id": "PP0402",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0094",
+    "from_parent_node_id": "PN0356",
+    "to_parent_node_id": "PN0404",
+    "equivalent_hazen_williams_r_si": 68942.29459491423,
+    "provenance_tree": {
+      "op": "series",
+      "r": 68942.29459491423,
+      "length_m": 85.91000000000001,
+      "via_parent_node_ids": [
+        "PN0401"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 62096.81415048312,
+          "length_m": 76.65,
+          "parent_pipe_id": "PP0403",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 6845.480444431111,
+          "length_m": 9.26,
+          "parent_pipe_id": "PP0453",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0095",
+    "from_parent_node_id": "PN0360",
+    "to_parent_node_id": "PN0404",
+    "equivalent_hazen_williams_r_si": 888.1509676974831,
+    "provenance_tree": {
+      "op": "series",
+      "r": 888.1509676974831,
+      "length_m": 75.27000000000001,
+      "via_parent_node_ids": [
+        "PN0382"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 441.5969348410155,
+          "length_m": 34.52,
+          "parent_pipe_id": "PP0407",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 446.55403285646764,
+          "length_m": 40.75,
+          "parent_pipe_id": "PP0432",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0096",
+    "from_parent_node_id": "PN0370",
+    "to_parent_node_id": "PN0421",
+    "equivalent_hazen_williams_r_si": 1580.4519365655772,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1580.4519365655772,
+      "length_m": 92.29,
+      "parent_pipe_id": "PP0420",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0097",
+    "from_parent_node_id": "PN0378",
+    "to_parent_node_id": "PN0391",
+    "equivalent_hazen_williams_r_si": 26.67375400595308,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 26.67375400595308,
+      "length_m": 28.87,
+      "parent_pipe_id": "PP0429",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0098",
+    "from_parent_node_id": "PN0378",
+    "to_parent_node_id": "PN0419",
+    "equivalent_hazen_williams_r_si": 207122.101502185,
+    "provenance_tree": {
+      "op": "series",
+      "r": 207122.101502185,
+      "length_m": 82.02000000000001,
+      "via_parent_node_ids": [
+        "PN0377"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 26052.53469723228,
+          "length_m": 11.48,
+          "parent_pipe_id": "PP0426",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 181069.56680495272,
+          "length_m": 70.54,
+          "parent_pipe_id": "PP0427",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0099",
+    "from_parent_node_id": "PN0378",
+    "to_parent_node_id": "PN0482",
+    "equivalent_hazen_williams_r_si": 25563.97102492445,
+    "provenance_tree": {
+      "op": "series",
+      "r": 25563.97102492445,
+      "length_m": 208.48999999999998,
+      "via_parent_node_ids": [
+        "PN0381"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1101.8888799629885,
+          "length_m": 12.76,
+          "parent_pipe_id": "PP0428",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 24462.08214496146,
+          "length_m": 195.73,
+          "parent_pipe_id": "PP0431",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0100",
+    "from_parent_node_id": "PN0391",
+    "to_parent_node_id": "PN0422",
+    "equivalent_hazen_williams_r_si": 30.301717683017493,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 30.301717683017493,
+      "length_m": 35.05,
+      "parent_pipe_id": "PP0443",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0101",
+    "from_parent_node_id": "PN0391",
+    "to_parent_node_id": "PN0443",
+    "equivalent_hazen_williams_r_si": 185707.96863983368,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 185707.96863983368,
+      "length_m": 72.68,
+      "parent_pipe_id": "PP0444",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0102",
+    "from_parent_node_id": "PN0399",
+    "to_parent_node_id": "PN0409",
+    "equivalent_hazen_williams_r_si": 1132.886882486399,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1132.886882486399,
+      "length_m": 9.7,
+      "parent_pipe_id": "PP0450",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0103",
+    "from_parent_node_id": "PN0399",
+    "to_parent_node_id": "PN0466",
+    "equivalent_hazen_williams_r_si": 384932.83223507553,
+    "provenance_tree": {
+      "op": "series",
+      "r": 384932.83223507553,
+      "length_m": 111.34,
+      "via_parent_node_ids": [
+        "PN0410",
+        "PN0458"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 61771.68711448144,
+          "length_m": 17.17,
+          "parent_pipe_id": "PP0451",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 299373.05552668805,
+          "length_m": 87.22,
+          "parent_pipe_id": "PP0464",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 23788.089593906025,
+          "length_m": 6.95,
+          "parent_pipe_id": "PP0518",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0104",
+    "from_parent_node_id": "PN0403",
+    "to_parent_node_id": "PN0408",
+    "equivalent_hazen_williams_r_si": 588.1354301857281,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 588.1354301857281,
+      "length_m": 4.4,
+      "parent_pipe_id": "PP0456",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0105",
+    "from_parent_node_id": "PN0404",
+    "to_parent_node_id": "PN0445",
+    "equivalent_hazen_williams_r_si": 684.3135677328341,
+    "provenance_tree": {
+      "op": "series",
+      "r": 684.3135677328341,
+      "length_m": 61.71,
+      "via_parent_node_ids": [
+        "PN0434"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 550.6479049582657,
+          "length_m": 50.46,
+          "parent_pipe_id": "PP0457",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 133.66566277456846,
+          "length_m": 11.25,
+          "parent_pipe_id": "PP0492",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0106",
+    "from_parent_node_id": "PN0408",
+    "to_parent_node_id": "PN0412",
+    "equivalent_hazen_williams_r_si": 1292.694157832152,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1292.694157832152,
+      "length_m": 9.98,
+      "parent_pipe_id": "PP0461",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0107",
+    "from_parent_node_id": "PN0408",
+    "to_parent_node_id": "PN0515",
+    "equivalent_hazen_williams_r_si": 593101.210144462,
+    "provenance_tree": {
+      "op": "series",
+      "r": 593101.210144462,
+      "length_m": 245.71,
+      "via_parent_node_ids": [
+        "PN0418",
+        "PN0510"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 32023.093638745475,
+          "length_m": 12.24,
+          "parent_pipe_id": "PP0462",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 542795.923396806,
+          "length_m": 226.08,
+          "parent_pipe_id": "PP0475",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 18282.19310891049,
+          "length_m": 7.39,
+          "parent_pipe_id": "PP0580",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0108",
+    "from_parent_node_id": "PN0409",
+    "to_parent_node_id": "PN0416",
+    "equivalent_hazen_williams_r_si": 235.02869871840693,
+    "provenance_tree": {
+      "op": "series",
+      "r": 235.02869871840693,
+      "length_m": 14.559999999999999,
+      "via_parent_node_ids": [
+        "PN0411"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 89.71076032211865,
+          "length_m": 5.3,
+          "parent_pipe_id": "PP0463",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 145.31793839628827,
+          "length_m": 9.26,
+          "parent_pipe_id": "PP0465",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0109",
+    "from_parent_node_id": "PN0412",
+    "to_parent_node_id": "PN0445",
+    "equivalent_hazen_williams_r_si": 13607.874386313188,
+    "provenance_tree": {
+      "op": "series",
+      "r": 13607.874386313188,
+      "length_m": 106.22,
+      "via_parent_node_ids": [
+        "PN0417",
+        "PN0429",
+        "PN0439"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1677.9168906962523,
+          "length_m": 13.73,
+          "parent_pipe_id": "PP0466",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5793.651309459494,
+          "length_m": 42.93,
+          "parent_pipe_id": "PP0474",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4775.433460268099,
+          "length_m": 34.29,
+          "parent_pipe_id": "PP0487",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1360.872725889343,
+          "length_m": 15.27,
+          "parent_pipe_id": "PP0497",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0110",
+    "from_parent_node_id": "PN0412",
+    "to_parent_node_id": "PN0520",
+    "equivalent_hazen_williams_r_si": 977.5935234030816,
+    "provenance_tree": {
+      "op": "series",
+      "r": 977.5935234030816,
+      "length_m": 245.13,
+      "via_parent_node_ids": [
+        "PN0425",
+        "PN0509"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 81.53614145508433,
+          "length_m": 18.96,
+          "parent_pipe_id": "PP0467",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 836.2456533204215,
+          "length_m": 211.89,
+          "parent_pipe_id": "PP0484",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 59.811728627575754,
+          "length_m": 14.28,
+          "parent_pipe_id": "PP0579",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0111",
+    "from_parent_node_id": "PN0416",
+    "to_parent_node_id": "PN0438",
+    "equivalent_hazen_williams_r_si": 165.92080535397074,
+    "provenance_tree": {
+      "op": "series",
+      "r": 165.92080535397074,
+      "length_m": 43.18,
+      "via_parent_node_ids": [
+        "PN0435"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 164.63372042805437,
+          "length_m": 42.8,
+          "parent_pipe_id": "PP0472",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1.2870849259163624,
+          "length_m": 0.38,
+          "parent_pipe_id": "PP0493",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0112",
+    "from_parent_node_id": "PN0416",
+    "to_parent_node_id": "PN0464",
+    "equivalent_hazen_williams_r_si": 338.2018059403416,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 338.2018059403416,
+      "length_m": 84.77,
+      "parent_pipe_id": "PP0473",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0113",
+    "from_parent_node_id": "PN0419",
+    "to_parent_node_id": "PN0422",
+    "equivalent_hazen_williams_r_si": 26869.4914191973,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 26869.4914191973,
+      "length_m": 12.09,
+      "parent_pipe_id": "PP0476",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0114",
+    "from_parent_node_id": "PN0419",
+    "to_parent_node_id": "PN0447",
+    "equivalent_hazen_williams_r_si": 137726.92275128956,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 137726.92275128956,
+      "length_m": 55.66,
+      "parent_pipe_id": "PP0477",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0115",
+    "from_parent_node_id": "PN0421",
+    "to_parent_node_id": "PN0475",
+    "equivalent_hazen_williams_r_si": 1916.4717214641964,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1916.4717214641964,
+      "length_m": 102.11,
+      "parent_pipe_id": "PP0480",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0116",
+    "from_parent_node_id": "PN0422",
+    "to_parent_node_id": "PN0442",
+    "equivalent_hazen_williams_r_si": 31.338997597496757,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 31.338997597496757,
+      "length_m": 36.34,
+      "parent_pipe_id": "PP0481",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0117",
+    "from_parent_node_id": "PN0431",
+    "to_parent_node_id": "PN0438",
+    "equivalent_hazen_williams_r_si": 1559.3732109781565,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1559.3732109781565,
+      "length_m": 535.25,
+      "via_parent_node_ids": [
+        "PN0427",
+        "PN0415",
+        "PN0407",
+        "PN0402",
+        "PN0440"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 35.754055711373695,
+          "length_m": 16.35,
+          "parent_pipe_id": "PP0485",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 197.52229752243832,
+          "length_m": 78.04,
+          "parent_pipe_id": "PP0471",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 182.68002873628558,
+          "length_m": 43.59,
+          "parent_pipe_id": "PP0460",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 17.109625665355868,
+          "length_m": 6.25,
+          "parent_pipe_id": "PP0454",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1121.4802517115,
+          "length_m": 389.52,
+          "parent_pipe_id": "PP0455",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4.826951631203235,
+          "length_m": 1.5,
+          "parent_pipe_id": "PP0496",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0118",
+    "from_parent_node_id": "PN0431",
+    "to_parent_node_id": "PN0455",
+    "equivalent_hazen_williams_r_si": 336.7713009713365,
+    "provenance_tree": {
+      "op": "series",
+      "r": 336.7713009713365,
+      "length_m": 149.82,
+      "via_parent_node_ids": [
+        "PN0453",
+        "PN0451"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 87.1043978471741,
+          "length_m": 33.33,
+          "parent_pipe_id": "PP0489",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 237.46141317779083,
+          "length_m": 103.66,
+          "parent_pipe_id": "PP0510",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 12.205489946371568,
+          "length_m": 12.83,
+          "parent_pipe_id": "PP0511",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0119",
+    "from_parent_node_id": "PN0442",
+    "to_parent_node_id": "PN0443",
+    "equivalent_hazen_williams_r_si": 3779.880315206951,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 3779.880315206951,
+      "length_m": 1.53,
+      "parent_pipe_id": "PP0499",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0120",
+    "from_parent_node_id": "PN0442",
+    "to_parent_node_id": "PN0447",
+    "equivalent_hazen_williams_r_si": 7.49233358328538,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 7.49233358328538,
+      "length_m": 7.94,
+      "parent_pipe_id": "PP0500",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0121",
+    "from_parent_node_id": "PN0443",
+    "to_parent_node_id": "PN0479",
+    "equivalent_hazen_williams_r_si": 155673.88218140346,
+    "provenance_tree": {
+      "op": "series",
+      "r": 155673.88218140346,
+      "length_m": 63.78,
+      "via_parent_node_ids": [
+        "PN0462"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 67224.9145236619,
+          "length_m": 29.03,
+          "parent_pipe_id": "PP0501",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 88448.96765774158,
+          "length_m": 34.75,
+          "parent_pipe_id": "PP0520",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0122",
+    "from_parent_node_id": "PN0445",
+    "to_parent_node_id": "PN0446",
+    "equivalent_hazen_williams_r_si": 68.33350360699819,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 68.33350360699819,
+      "length_m": 5.17,
+      "parent_pipe_id": "PP0503",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0123",
+    "from_parent_node_id": "PN0446",
+    "to_parent_node_id": "PN0471",
+    "equivalent_hazen_williams_r_si": 497.46806562302226,
+    "provenance_tree": {
+      "op": "series",
+      "r": 497.46806562302226,
+      "length_m": 37.92,
+      "via_parent_node_ids": [
+        "PN0454"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 136.5741327007774,
+          "length_m": 10.53,
+          "parent_pipe_id": "PP0505",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 360.89393292224486,
+          "length_m": 27.39,
+          "parent_pipe_id": "PP0514",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0124",
+    "from_parent_node_id": "PN0446",
+    "to_parent_node_id": "PN0553",
+    "equivalent_hazen_williams_r_si": 28088.20849599341,
+    "provenance_tree": {
+      "op": "series",
+      "r": 28088.20849599341,
+      "length_m": 317.5,
+      "via_parent_node_ids": [
+        "PN0448",
+        "PN0450",
+        "PN0484",
+        "PN0523",
+        "PN0549",
+        "PN0550"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 672.6201786202104,
+          "length_m": 8.24,
+          "parent_pipe_id": "PP0504",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 183.558854928391,
+          "length_m": 2.29,
+          "parent_pipe_id": "PP0507",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 9993.287785459404,
+          "length_m": 107.04,
+          "parent_pipe_id": "PP0509",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8506.09722539003,
+          "length_m": 96.72,
+          "parent_pipe_id": "PP0549",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8483.577706587701,
+          "length_m": 92.01,
+          "parent_pipe_id": "PP0595",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 137.48491598006513,
+          "length_m": 1.52,
+          "parent_pipe_id": "PP0626",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 111.58182902760804,
+          "length_m": 9.68,
+          "parent_pipe_id": "PP0627",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0125",
+    "from_parent_node_id": "PN0447",
+    "to_parent_node_id": "PN0455",
+    "equivalent_hazen_williams_r_si": 8.824610067113362,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 8.824610067113362,
+      "length_m": 9.09,
+      "parent_pipe_id": "PP0506",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0126",
+    "from_parent_node_id": "PN0455",
+    "to_parent_node_id": "PN0468",
+    "equivalent_hazen_williams_r_si": 15.14881837692882,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 15.14881837692882,
+      "length_m": 16.44,
+      "parent_pipe_id": "PP0515",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0127",
+    "from_parent_node_id": "PN0464",
+    "to_parent_node_id": "PN0466",
+    "equivalent_hazen_williams_r_si": 40.16531435828821,
+    "provenance_tree": {
+      "op": "series",
+      "r": 40.16531435828821,
+      "length_m": 8.780000000000001,
+      "via_parent_node_ids": [
+        "PN0465"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 20.02263057728102,
+          "length_m": 4.17,
+          "parent_pipe_id": "PP0521",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 20.142683781007186,
+          "length_m": 4.61,
+          "parent_pipe_id": "PP0523",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0128",
+    "from_parent_node_id": "PN0464",
+    "to_parent_node_id": "PN0527",
+    "equivalent_hazen_williams_r_si": 3246.911943861816,
+    "provenance_tree": {
+      "op": "series",
+      "r": 3246.911943861816,
+      "length_m": 170.09,
+      "via_parent_node_ids": [
+        "PN0467"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 37.65160590478151,
+          "length_m": 2.36,
+          "parent_pipe_id": "PP0522",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3209.260337957034,
+          "length_m": 167.73,
+          "parent_pipe_id": "PP0526",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0129",
+    "from_parent_node_id": "PN0466",
+    "to_parent_node_id": "PN0472",
+    "equivalent_hazen_williams_r_si": 34676.00795816436,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 34676.00795816436,
+      "length_m": 10.08,
+      "parent_pipe_id": "PP0524",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0130",
+    "from_parent_node_id": "PN0466",
+    "to_parent_node_id": "PN0489",
+    "equivalent_hazen_williams_r_si": 11023.770313188563,
+    "provenance_tree": {
+      "op": "series",
+      "r": 11023.770313188563,
+      "length_m": 159.52,
+      "via_parent_node_ids": [
+        "PN0473",
+        "PN0476"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 297.55168259273773,
+          "length_m": 67.85,
+          "parent_pipe_id": "PP0525",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1974.1277061545165,
+          "length_m": 15.55,
+          "parent_pipe_id": "PP0535",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8752.090924441309,
+          "length_m": 76.12,
+          "parent_pipe_id": "PP0539",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0131",
+    "from_parent_node_id": "PN0468",
+    "to_parent_node_id": "PN0478",
+    "equivalent_hazen_williams_r_si": 27.354063159978548,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 27.354063159978548,
+      "length_m": 29.33,
+      "parent_pipe_id": "PP0527",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0132",
+    "from_parent_node_id": "PN0468",
+    "to_parent_node_id": "PN0506",
+    "equivalent_hazen_williams_r_si": 349561.2332630793,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 349561.2332630793,
+      "length_m": 136.48,
+      "parent_pipe_id": "PP0528",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0133",
+    "from_parent_node_id": "PN0471",
+    "to_parent_node_id": "PN0488",
+    "equivalent_hazen_williams_r_si": 64278.47681540645,
+    "provenance_tree": {
+      "op": "series",
+      "r": 64278.47681540645,
+      "length_m": 81.58,
+      "via_parent_node_ids": [
+        "PN0470"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 8682.166543386029,
+          "length_m": 10.55,
+          "parent_pipe_id": "PP0530",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 55596.31027202042,
+          "length_m": 71.03,
+          "parent_pipe_id": "PP0531",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0134",
+    "from_parent_node_id": "PN0471",
+    "to_parent_node_id": "PN0493",
+    "equivalent_hazen_williams_r_si": 865.4306461076758,
+    "provenance_tree": {
+      "op": "series",
+      "r": 865.4306461076758,
+      "length_m": 72.58,
+      "via_parent_node_ids": [
+        "PN0485",
+        "PN0486"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 648.3964905055786,
+          "length_m": 55.0,
+          "parent_pipe_id": "PP0532",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 24.17421981743716,
+          "length_m": 2.12,
+          "parent_pipe_id": "PP0550",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 192.85993578465997,
+          "length_m": 15.46,
+          "parent_pipe_id": "PP0552",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0135",
+    "from_parent_node_id": "PN0472",
+    "to_parent_node_id": "PN0494",
+    "equivalent_hazen_williams_r_si": 567357.8543168947,
+    "provenance_tree": {
+      "op": "series",
+      "r": 567357.8543168947,
+      "length_m": 155.59,
+      "via_parent_node_ids": [
+        "PN0490"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 521047.4751759143,
+          "length_m": 143.97,
+          "parent_pipe_id": "PP0534",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 46310.37914098033,
+          "length_m": 11.62,
+          "parent_pipe_id": "PP0558",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0136",
+    "from_parent_node_id": "PN0472",
+    "to_parent_node_id": "PN0526",
+    "equivalent_hazen_williams_r_si": 650136.8343150538,
+    "provenance_tree": {
+      "op": "series",
+      "r": 650136.8343150538,
+      "length_m": 157.92999999999998,
+      "via_parent_node_ids": [
+        "PN0474"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 30211.327442195496,
+          "length_m": 8.23,
+          "parent_pipe_id": "PP0533",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 619925.5068728583,
+          "length_m": 149.7,
+          "parent_pipe_id": "PP0536",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0137",
+    "from_parent_node_id": "PN0475",
+    "to_parent_node_id": "PN0515",
+    "equivalent_hazen_williams_r_si": 3069.1877915093105,
+    "provenance_tree": {
+      "op": "series",
+      "r": 3069.1877915093105,
+      "length_m": 179.20000000000002,
+      "via_parent_node_ids": [
+        "PN0512"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2898.359903913924,
+          "length_m": 170.49,
+          "parent_pipe_id": "PP0538",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 170.8278875953864,
+          "length_m": 8.71,
+          "parent_pipe_id": "PP0582",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0138",
+    "from_parent_node_id": "PN0475",
+    "to_parent_node_id": "PN0557",
+    "equivalent_hazen_williams_r_si": 54818.17270270942,
+    "provenance_tree": {
+      "op": "series",
+      "r": 54818.17270270942,
+      "length_m": 435.71,
+      "via_parent_node_ids": [
+        "PN0477",
+        "PN0495",
+        "PN0533",
+        "PN0531",
+        "PN0559",
+        "PN0558"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1878.4468194824726,
+          "length_m": 13.52,
+          "parent_pipe_id": "PP0537",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10585.322164499079,
+          "length_m": 91.61,
+          "parent_pipe_id": "PP0540",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 13104.34652203094,
+          "length_m": 109.74,
+          "parent_pipe_id": "PP0563",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8097.220225226298,
+          "length_m": 60.98,
+          "parent_pipe_id": "PP0605",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 12474.809468684014,
+          "length_m": 90.02,
+          "parent_pipe_id": "PP0606",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 6621.490256395388,
+          "length_m": 51.96,
+          "parent_pipe_id": "PP0637",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2056.5372463912263,
+          "length_m": 17.88,
+          "parent_pipe_id": "PP0635",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0139",
+    "from_parent_node_id": "PN0478",
+    "to_parent_node_id": "PN0479",
+    "equivalent_hazen_williams_r_si": 3613.3578303039367,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 3613.3578303039367,
+      "length_m": 1.47,
+      "parent_pipe_id": "PP0541",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0140",
+    "from_parent_node_id": "PN0478",
+    "to_parent_node_id": "PN0506",
+    "equivalent_hazen_williams_r_si": 80.142019229823,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 80.142019229823,
+      "length_m": 82.1,
+      "parent_pipe_id": "PP0542",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0141",
+    "from_parent_node_id": "PN0479",
+    "to_parent_node_id": "PN0508",
+    "equivalent_hazen_williams_r_si": 197670.54758466163,
+    "provenance_tree": {
+      "op": "series",
+      "r": 197670.54758466163,
+      "length_m": 87.85,
+      "via_parent_node_ids": [
+        "PN0502"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 144130.84160957413,
+          "length_m": 64.46,
+          "parent_pipe_id": "PP0543",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 53539.70597508751,
+          "length_m": 23.39,
+          "parent_pipe_id": "PP0570",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0142",
+    "from_parent_node_id": "PN0482",
+    "to_parent_node_id": "PN0499",
+    "equivalent_hazen_williams_r_si": 5391.572815457322,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 5391.572815457322,
+      "length_m": 37.75,
+      "parent_pipe_id": "PP0546",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0143",
+    "from_parent_node_id": "PN0482",
+    "to_parent_node_id": "PN0504",
+    "equivalent_hazen_williams_r_si": 86419.1234122003,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 86419.1234122003,
+      "length_m": 118.78,
+      "parent_pipe_id": "PP0547",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0144",
+    "from_parent_node_id": "PN0488",
+    "to_parent_node_id": "PN0493",
+    "equivalent_hazen_williams_r_si": 8182.861550541388,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 8182.861550541388,
+      "length_m": 10.27,
+      "parent_pipe_id": "PP0553",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0145",
+    "from_parent_node_id": "PN0488",
+    "to_parent_node_id": "PN0513",
+    "equivalent_hazen_williams_r_si": 59481.654830350206,
+    "provenance_tree": {
+      "op": "series",
+      "r": 59481.654830350206,
+      "length_m": 79.39,
+      "via_parent_node_ids": [
+        "PN0511"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 51003.59754970408,
+          "length_m": 68.45,
+          "parent_pipe_id": "PP0554",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8478.057280646126,
+          "length_m": 10.94,
+          "parent_pipe_id": "PP0581",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0146",
+    "from_parent_node_id": "PN0489",
+    "to_parent_node_id": "PN0494",
+    "equivalent_hazen_williams_r_si": 1240.615616924351,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1240.615616924351,
+      "length_m": 8.8,
+      "parent_pipe_id": "PP0556",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0147",
+    "from_parent_node_id": "PN0489",
+    "to_parent_node_id": "PN0542",
+    "equivalent_hazen_williams_r_si": 22080.45764960048,
+    "provenance_tree": {
+      "op": "series",
+      "r": 22080.45764960048,
+      "length_m": 271.07,
+      "via_parent_node_ids": [
+        "PN0491",
+        "PN0497",
+        "PN0518",
+        "PN0541"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 498.7162362554775,
+          "length_m": 4.24,
+          "parent_pipe_id": "PP0555",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2406.3814045877893,
+          "length_m": 20.07,
+          "parent_pipe_id": "PP0559",
+          "orient": 1
+        },
+        {
+          "op": "parallel",
+          "r": 7582.202398046286,
+          "length_m": 161.99,
+          "members": [
+            {
+              "op": "parent_pipe",
+              "r": 9852.288351071455,
+              "length_m": 74.41,
+              "parent_pipe_id": "PP0564",
+              "orient": 1
+            },
+            {
+              "op": "series",
+              "r": 323057.77698643954,
+              "length_m": 87.58,
+              "via_parent_node_ids": [
+                "PN0521"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 282536.90356939967,
+                  "length_m": 77.13,
+                  "parent_pipe_id": "PP0565",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 40520.873417039846,
+                  "length_m": 10.45,
+                  "parent_pipe_id": "PP0589",
+                  "orient": -1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 11472.962291883723,
+          "length_m": 83.72,
+          "parent_pipe_id": "PP0590",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 120.1953188272054,
+          "length_m": 1.05,
+          "parent_pipe_id": "PP0616",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0148",
+    "from_parent_node_id": "PN0493",
+    "to_parent_node_id": "PN0513",
+    "equivalent_hazen_williams_r_si": 778.4926736024587,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 778.4926736024587,
+      "length_m": 67.08,
+      "parent_pipe_id": "PP0560",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0149",
+    "from_parent_node_id": "PN0494",
+    "to_parent_node_id": "PN0505",
+    "equivalent_hazen_williams_r_si": 4241.418637413183,
+    "provenance_tree": {
+      "op": "series",
+      "r": 4241.418637413183,
+      "length_m": 33.58,
+      "via_parent_node_ids": [
+        "PN0498"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1581.0851822388447,
+          "length_m": 11.35,
+          "parent_pipe_id": "PP0561",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2660.3334551743383,
+          "length_m": 22.23,
+          "parent_pipe_id": "PP0566",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0150",
+    "from_parent_node_id": "PN0499",
+    "to_parent_node_id": "PN0504",
+    "equivalent_hazen_williams_r_si": 1517.2795890102834,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1517.2795890102834,
+      "length_m": 12.57,
+      "parent_pipe_id": "PP0568",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0151",
+    "from_parent_node_id": "PN0504",
+    "to_parent_node_id": "PN0653",
+    "equivalent_hazen_williams_r_si": 51453.65629298901,
+    "provenance_tree": {
+      "op": "series",
+      "r": 51453.65629298901,
+      "length_m": 433.3,
+      "via_parent_node_ids": [
+        "PN0540",
+        "PN0563",
+        "PN0590",
+        "PN0617",
+        "PN0619",
+        "PN0620",
+        "PN0648",
+        "PN0649"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 10678.261934876968,
+          "length_m": 91.79,
+          "parent_pipe_id": "PP0572",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 9026.407140355977,
+          "length_m": 80.51,
+          "parent_pipe_id": "PP0615",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 13008.5576303401,
+          "length_m": 97.3,
+          "parent_pipe_id": "PP0643",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 9068.910958328692,
+          "length_m": 78.22,
+          "parent_pipe_id": "PP0671",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 195.11930617922457,
+          "length_m": 2.48,
+          "parent_pipe_id": "PP0705",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 309.6103543414461,
+          "length_m": 2.76,
+          "parent_pipe_id": "PP0707",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8420.039792723725,
+          "length_m": 71.83,
+          "parent_pipe_id": "PP0708",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 385.2438497265613,
+          "length_m": 4.09,
+          "parent_pipe_id": "PP0738",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 361.5053261163211,
+          "length_m": 4.32,
+          "parent_pipe_id": "PP0739",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0152",
+    "from_parent_node_id": "PN0505",
+    "to_parent_node_id": "PN0543",
+    "equivalent_hazen_williams_r_si": 15769.380749965097,
+    "provenance_tree": {
+      "op": "series",
+      "r": 15769.380749965097,
+      "length_m": 120.43,
+      "via_parent_node_ids": [
+        "PN0516"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 4887.863848239194,
+          "length_m": 38.59,
+          "parent_pipe_id": "PP0573",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10881.516901725903,
+          "length_m": 81.84,
+          "parent_pipe_id": "PP0586",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0153",
+    "from_parent_node_id": "PN0505",
+    "to_parent_node_id": "PN0544",
+    "equivalent_hazen_williams_r_si": 498502.0274854036,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 498502.0274854036,
+      "length_m": 125.25,
+      "parent_pipe_id": "PP0574",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0154",
+    "from_parent_node_id": "PN0506",
+    "to_parent_node_id": "PN0507",
+    "equivalent_hazen_williams_r_si": 5.306615129764852,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 5.306615129764852,
+      "length_m": 5.72,
+      "parent_pipe_id": "PP0575",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0155",
+    "from_parent_node_id": "PN0507",
+    "to_parent_node_id": "PN0508",
+    "equivalent_hazen_williams_r_si": 4027.9686466520443,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 4027.9686466520443,
+      "length_m": 1.64,
+      "parent_pipe_id": "PP0576",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0156",
+    "from_parent_node_id": "PN0507",
+    "to_parent_node_id": "PN0519",
+    "equivalent_hazen_williams_r_si": 20.650723092689304,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 20.650723092689304,
+      "length_m": 22.06,
+      "parent_pipe_id": "PP0577",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0157",
+    "from_parent_node_id": "PN0508",
+    "to_parent_node_id": "PN0532",
+    "equivalent_hazen_williams_r_si": 140199.70503264584,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 140199.70503264584,
+      "length_m": 62.96,
+      "parent_pipe_id": "PP0578",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0158",
+    "from_parent_node_id": "PN0513",
+    "to_parent_node_id": "PN0537",
+    "equivalent_hazen_williams_r_si": 702.5231093372655,
+    "provenance_tree": {
+      "op": "series",
+      "r": 702.5231093372655,
+      "length_m": 62.49,
+      "via_parent_node_ids": [
+        "PN0534",
+        "PN0535"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 585.4394177285358,
+          "length_m": 52.14,
+          "parent_pipe_id": "PP0583",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 15.462223760512675,
+          "length_m": 1.36,
+          "parent_pipe_id": "PP0608",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 101.62146784821705,
+          "length_m": 8.99,
+          "parent_pipe_id": "PP0609",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0159",
+    "from_parent_node_id": "PN0515",
+    "to_parent_node_id": "PN0520",
+    "equivalent_hazen_williams_r_si": 167.23025925217144,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 167.23025925217144,
+      "length_m": 9.73,
+      "parent_pipe_id": "PP0585",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0160",
+    "from_parent_node_id": "PN0519",
+    "to_parent_node_id": "PN0528",
+    "equivalent_hazen_williams_r_si": 25.135954957435064,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 25.135954957435064,
+      "length_m": 24.39,
+      "parent_pipe_id": "PP0591",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0161",
+    "from_parent_node_id": "PN0519",
+    "to_parent_node_id": "PN0542",
+    "equivalent_hazen_williams_r_si": 30166.191187665794,
+    "provenance_tree": {
+      "op": "series",
+      "r": 30166.191187665794,
+      "length_m": 249.9,
+      "via_parent_node_ids": [
+        "PN0517"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1326.7677593984893,
+          "length_m": 16.53,
+          "parent_pipe_id": "PP0587",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 28839.423428267306,
+          "length_m": 233.37,
+          "parent_pipe_id": "PP0588",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0162",
+    "from_parent_node_id": "PN0520",
+    "to_parent_node_id": "PN0537",
+    "equivalent_hazen_williams_r_si": 12188.472256031882,
+    "provenance_tree": {
+      "op": "series",
+      "r": 12188.472256031882,
+      "length_m": 105.95,
+      "via_parent_node_ids": [
+        "PN0522",
+        "PN0536"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 665.6318328585437,
+          "length_m": 5.9,
+          "parent_pipe_id": "PP0592",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 9258.977897251005,
+          "length_m": 82.33,
+          "parent_pipe_id": "PP0594",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2263.8625259223336,
+          "length_m": 17.72,
+          "parent_pipe_id": "PP0610",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0163",
+    "from_parent_node_id": "PN0520",
+    "to_parent_node_id": "PN0557",
+    "equivalent_hazen_williams_r_si": 1920.0507816927047,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1920.0507816927047,
+      "length_m": 113.79,
+      "via_parent_node_ids": [
+        "PN0524"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 306.8067720752604,
+          "length_m": 16.14,
+          "parent_pipe_id": "PP0593",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1613.2440096174444,
+          "length_m": 97.65,
+          "parent_pipe_id": "PP0596",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0164",
+    "from_parent_node_id": "PN0526",
+    "to_parent_node_id": "PN0527",
+    "equivalent_hazen_williams_r_si": 33701.81258222611,
+    "provenance_tree": {
+      "op": "series",
+      "r": 33701.81258222611,
+      "length_m": 9.07,
+      "via_parent_node_ids": [
+        "PN0525"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 16378.726315689624,
+          "length_m": 4.68,
+          "parent_pipe_id": "PP0597",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 17323.086266536488,
+          "length_m": 4.39,
+          "parent_pipe_id": "PP0598",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0165",
+    "from_parent_node_id": "PN0526",
+    "to_parent_node_id": "PN0578",
+    "equivalent_hazen_williams_r_si": 503908.1965958739,
+    "provenance_tree": {
+      "op": "series",
+      "r": 503908.1965958739,
+      "length_m": 144.24,
+      "via_parent_node_ids": [
+        "PN0530",
+        "PN0572"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 21870.279720840208,
+          "length_m": 5.76,
+          "parent_pipe_id": "PP0599",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 447560.88550463604,
+          "length_m": 129.09,
+          "parent_pipe_id": "PP0604",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 34477.03137039764,
+          "length_m": 9.39,
+          "parent_pipe_id": "PP0654",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0166",
+    "from_parent_node_id": "PN0527",
+    "to_parent_node_id": "PN0576",
+    "equivalent_hazen_williams_r_si": 2281.2030152145226,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2281.2030152145226,
+      "length_m": 143.84,
+      "via_parent_node_ids": [
+        "PN0529",
+        "PN0575"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 79.29145499304204,
+          "length_m": 4.66,
+          "parent_pipe_id": "PP0600",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2162.4064408760546,
+          "length_m": 136.88,
+          "parent_pipe_id": "PP0603",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 39.50511934542589,
+          "length_m": 2.3,
+          "parent_pipe_id": "PP0657",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0167",
+    "from_parent_node_id": "PN0528",
+    "to_parent_node_id": "PN0532",
+    "equivalent_hazen_williams_r_si": 13.56797621399731,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 13.56797621399731,
+      "length_m": 13.85,
+      "parent_pipe_id": "PP0601",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0168",
+    "from_parent_node_id": "PN0528",
+    "to_parent_node_id": "PN0547",
+    "equivalent_hazen_williams_r_si": 159362.07902954117,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 159362.07902954117,
+      "length_m": 73.57,
+      "parent_pipe_id": "PP0602",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0169",
+    "from_parent_node_id": "PN0532",
+    "to_parent_node_id": "PN0538",
+    "equivalent_hazen_williams_r_si": 10.942581701887883,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 10.942581701887883,
+      "length_m": 12.34,
+      "parent_pipe_id": "PP0607",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0170",
+    "from_parent_node_id": "PN0537",
+    "to_parent_node_id": "PN0553",
+    "equivalent_hazen_williams_r_si": 12220.143194781853,
+    "provenance_tree": {
+      "op": "series",
+      "r": 12220.143194781853,
+      "length_m": 101.43,
+      "via_parent_node_ids": [
+        "PN0539",
+        "PN0551",
+        "PN0552"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 298.2770259634674,
+          "length_m": 2.52,
+          "parent_pipe_id": "PP0611",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 11451.73298372319,
+          "length_m": 92.54,
+          "parent_pipe_id": "PP0614",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 433.68170440709173,
+          "length_m": 3.39,
+          "parent_pipe_id": "PP0628",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 36.45148068810272,
+          "length_m": 2.98,
+          "parent_pipe_id": "PP0629",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0171",
+    "from_parent_node_id": "PN0538",
+    "to_parent_node_id": "PN0548",
+    "equivalent_hazen_williams_r_si": 35.81768903608827,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 35.81768903608827,
+      "length_m": 35.26,
+      "parent_pipe_id": "PP0612",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0172",
+    "from_parent_node_id": "PN0538",
+    "to_parent_node_id": "PN0611",
+    "equivalent_hazen_williams_r_si": 882902.112468172,
+    "provenance_tree": {
+      "op": "series",
+      "r": 882902.112468172,
+      "length_m": 226.36999999999998,
+      "via_parent_node_ids": [
+        "PN0580",
+        "PN0608"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 500131.7801229342,
+          "length_m": 127.07,
+          "parent_pipe_id": "PP0613",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 382378.9054244839,
+          "length_m": 94.41,
+          "parent_pipe_id": "PP0662",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 391.42692075388646,
+          "length_m": 4.89,
+          "parent_pipe_id": "PP0692",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0173",
+    "from_parent_node_id": "PN0542",
+    "to_parent_node_id": "PN0636",
+    "equivalent_hazen_williams_r_si": 39717.68807311898,
+    "provenance_tree": {
+      "op": "series",
+      "r": 39717.68807311898,
+      "length_m": 463.39000000000004,
+      "via_parent_node_ids": [
+        "PN0561",
+        "PN0592",
+        "PN0594",
+        "PN0624"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 10358.905430643304,
+          "length_m": 92.18,
+          "parent_pipe_id": "PP0617",
+          "orient": 1
+        },
+        {
+          "op": "parallel",
+          "r": 12811.555406786674,
+          "length_m": 246.52,
+          "members": [
+            {
+              "op": "parent_pipe",
+              "r": 14196.564537623442,
+              "length_m": 117.97,
+              "parent_pipe_id": "PP0641",
+              "orient": 1
+            },
+            {
+              "op": "series",
+              "r": 2860253.68483822,
+              "length_m": 128.55,
+              "via_parent_node_ids": [
+                "PN0562",
+                "PN0573",
+                "PN0588",
+                "PN0591"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 294188.85094064404,
+                  "length_m": 13.34,
+                  "parent_pipe_id": "PP0640",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 853850.6021112517,
+                  "length_m": 39.63,
+                  "parent_pipe_id": "PP0642",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 1381503.6316635911,
+                  "length_m": 60.44,
+                  "parent_pipe_id": "PP0655",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 202445.28542261678,
+                  "length_m": 9.08,
+                  "parent_pipe_id": "PP0669",
+                  "orient": 1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 128265.31470011621,
+                  "length_m": 6.06,
+                  "parent_pipe_id": "PP0672",
+                  "orient": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 363.7635833152521,
+          "length_m": 2.95,
+          "parent_pipe_id": "PP0673",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 11412.303229481395,
+          "length_m": 85.39,
+          "parent_pipe_id": "PP0675",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4771.160422892357,
+          "length_m": 36.35,
+          "parent_pipe_id": "PP0713",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0174",
+    "from_parent_node_id": "PN0543",
+    "to_parent_node_id": "PN0544",
+    "equivalent_hazen_williams_r_si": 1098.6686031256274,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1098.6686031256274,
+      "length_m": 7.8,
+      "parent_pipe_id": "PP0618",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0175",
+    "from_parent_node_id": "PN0543",
+    "to_parent_node_id": "PN0578",
+    "equivalent_hazen_williams_r_si": 22169.224491968984,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 22169.224491968984,
+      "length_m": 166.21,
+      "parent_pipe_id": "PP0619",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0176",
+    "from_parent_node_id": "PN0544",
+    "to_parent_node_id": "PN0576",
+    "equivalent_hazen_williams_r_si": 681937.0029183174,
+    "provenance_tree": {
+      "op": "series",
+      "r": 681937.0029183174,
+      "length_m": 195.41,
+      "via_parent_node_ids": [
+        "PN0546",
+        "PN0564",
+        "PN0583",
+        "PN0582"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 5194.931445983797,
+          "length_m": 1.58,
+          "parent_pipe_id": "PP0621",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 205365.4736940843,
+          "length_m": 58.95,
+          "parent_pipe_id": "PP0622",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 449115.05815219745,
+          "length_m": 119.79,
+          "parent_pipe_id": "PP0645",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 22108.145086069868,
+          "length_m": 5.88,
+          "parent_pipe_id": "PP0664",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 153.39453998204462,
+          "length_m": 9.21,
+          "parent_pipe_id": "PP0660",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0177",
+    "from_parent_node_id": "PN0547",
+    "to_parent_node_id": "PN0548",
+    "equivalent_hazen_williams_r_si": 30144.801626771667,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 30144.801626771667,
+      "length_m": 13.51,
+      "parent_pipe_id": "PP0623",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0178",
+    "from_parent_node_id": "PN0547",
+    "to_parent_node_id": "PN0570",
+    "equivalent_hazen_williams_r_si": 171654.5718464445,
+    "provenance_tree": {
+      "op": "series",
+      "r": 171654.5718464445,
+      "length_m": 74.67999999999999,
+      "via_parent_node_ids": [
+        "PN0568"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 157631.55263160175,
+          "length_m": 68.58,
+          "parent_pipe_id": "PP0624",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 14023.019214842758,
+          "length_m": 6.1,
+          "parent_pipe_id": "PP0650",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0179",
+    "from_parent_node_id": "PN0548",
+    "to_parent_node_id": "PN0571",
+    "equivalent_hazen_williams_r_si": 76.34574285553305,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 76.34574285553305,
+      "length_m": 74.88,
+      "parent_pipe_id": "PP0625",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0180",
+    "from_parent_node_id": "PN0553",
+    "to_parent_node_id": "PN0567",
+    "equivalent_hazen_williams_r_si": 1059.9425059014004,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1059.9425059014004,
+      "length_m": 94.33,
+      "via_parent_node_ids": [
+        "PN0554",
+        "PN0555"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 117.9464067970079,
+          "length_m": 10.59,
+          "parent_pipe_id": "PP0630",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 18.68373146305653,
+          "length_m": 1.48,
+          "parent_pipe_id": "PP0632",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 923.312367641336,
+          "length_m": 82.26,
+          "parent_pipe_id": "PP0633",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0181",
+    "from_parent_node_id": "PN0553",
+    "to_parent_node_id": "PN0585",
+    "equivalent_hazen_williams_r_si": 13631.782237746136,
+    "provenance_tree": {
+      "op": "series",
+      "r": 13631.782237746136,
+      "length_m": 114.28,
+      "via_parent_node_ids": [
+        "PN0556",
+        "PN0560"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 130.9758905679362,
+          "length_m": 11.15,
+          "parent_pipe_id": "PP0631",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1165.2748025342457,
+          "length_m": 10.16,
+          "parent_pipe_id": "PP0634",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 12335.531544643954,
+          "length_m": 92.97,
+          "parent_pipe_id": "PP0639",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0182",
+    "from_parent_node_id": "PN0557",
+    "to_parent_node_id": "PN0607",
+    "equivalent_hazen_williams_r_si": 2803.41455575255,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2803.41455575255,
+      "length_m": 155.01000000000002,
+      "via_parent_node_ids": [
+        "PN0602"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2601.2185792353807,
+          "length_m": 142.55,
+          "parent_pipe_id": "PP0636",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 202.19597651716904,
+          "length_m": 12.46,
+          "parent_pipe_id": "PP0686",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0183",
+    "from_parent_node_id": "PN0567",
+    "to_parent_node_id": "PN0600",
+    "equivalent_hazen_williams_r_si": 1390.2101670328543,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1390.2101670328543,
+      "length_m": 107.78,
+      "via_parent_node_ids": [
+        "PN0581"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 394.2622973979114,
+          "length_m": 31.04,
+          "parent_pipe_id": "PP0647",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 995.9478696349428,
+          "length_m": 76.74,
+          "parent_pipe_id": "PP0663",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0184",
+    "from_parent_node_id": "PN0567",
+    "to_parent_node_id": "PN0603",
+    "equivalent_hazen_williams_r_si": 85237.92153664114,
+    "provenance_tree": {
+      "op": "series",
+      "r": 85237.92153664114,
+      "length_m": 113.54,
+      "via_parent_node_ids": [
+        "PN0599"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 80536.83828965324,
+          "length_m": 107.51,
+          "parent_pipe_id": "PP0648",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4701.083246987897,
+          "length_m": 6.03,
+          "parent_pipe_id": "PP0682",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0185",
+    "from_parent_node_id": "PN0570",
+    "to_parent_node_id": "PN0571",
+    "equivalent_hazen_williams_r_si": 27809.39054661684,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 27809.39054661684,
+      "length_m": 12.2,
+      "parent_pipe_id": "PP0651",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0186",
+    "from_parent_node_id": "PN0570",
+    "to_parent_node_id": "PN0595",
+    "equivalent_hazen_williams_r_si": 187059.51970835566,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 187059.51970835566,
+      "length_m": 85.74,
+      "parent_pipe_id": "PP0652",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0187",
+    "from_parent_node_id": "PN0571",
+    "to_parent_node_id": "PN0596",
+    "equivalent_hazen_williams_r_si": 71.34297242246593,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 71.34297242246593,
+      "length_m": 83.71,
+      "parent_pipe_id": "PP0653",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0188",
+    "from_parent_node_id": "PN0576",
+    "to_parent_node_id": "PN0578",
+    "equivalent_hazen_williams_r_si": 1220.6457334860331,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1220.6457334860331,
+      "length_m": 9.51,
+      "via_parent_node_ids": [
+        "PN0577"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 500.862453519771,
+          "length_m": 4.39,
+          "parent_pipe_id": "PP0658",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 719.7832799662622,
+          "length_m": 5.12,
+          "parent_pipe_id": "PP0661",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0189",
+    "from_parent_node_id": "PN0585",
+    "to_parent_node_id": "PN0597",
+    "equivalent_hazen_williams_r_si": 14194.84938284234,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 14194.84938284234,
+      "length_m": 114.61,
+      "parent_pipe_id": "PP0667",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0190",
+    "from_parent_node_id": "PN0585",
+    "to_parent_node_id": "PN0679",
+    "equivalent_hazen_williams_r_si": 30290.8150906588,
+    "provenance_tree": {
+      "op": "series",
+      "r": 30290.8150906588,
+      "length_m": 257.63,
+      "via_parent_node_ids": [
+        "PN0589",
+        "PN0662",
+        "PN0665"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2891.8835559061063,
+          "length_m": 20.75,
+          "parent_pipe_id": "PP0666",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 19762.735166529714,
+          "length_m": 170.91,
+          "parent_pipe_id": "PP0670",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1818.203527316014,
+          "length_m": 14.25,
+          "parent_pipe_id": "PP0752",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5817.992840906969,
+          "length_m": 51.72,
+          "parent_pipe_id": "PP0755",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0191",
+    "from_parent_node_id": "PN0595",
+    "to_parent_node_id": "PN0596",
+    "equivalent_hazen_williams_r_si": 27634.564926754592,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 27634.564926754592,
+      "length_m": 12.4,
+      "parent_pipe_id": "PP0676",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0192",
+    "from_parent_node_id": "PN0595",
+    "to_parent_node_id": "PN0630",
+    "equivalent_hazen_williams_r_si": 232935.52304498843,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 232935.52304498843,
+      "length_m": 101.45,
+      "parent_pipe_id": "PP0677",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0193",
+    "from_parent_node_id": "PN0596",
+    "to_parent_node_id": "PN0610",
+    "equivalent_hazen_williams_r_si": 29.90449544907655,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 29.90449544907655,
+      "length_m": 30.2,
+      "parent_pipe_id": "PP0678",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0194",
+    "from_parent_node_id": "PN0597",
+    "to_parent_node_id": "PN0607",
+    "equivalent_hazen_williams_r_si": 7159.450410601076,
+    "provenance_tree": {
+      "op": "series",
+      "r": 7159.450410601076,
+      "length_m": 55.99,
+      "via_parent_node_ids": [
+        "PN0606"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 5602.248610391589,
+          "length_m": 44.7,
+          "parent_pipe_id": "PP0680",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1557.2018002094874,
+          "length_m": 11.29,
+          "parent_pipe_id": "PP0690",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0195",
+    "from_parent_node_id": "PN0597",
+    "to_parent_node_id": "PN0680",
+    "equivalent_hazen_williams_r_si": 19311.006061844953,
+    "provenance_tree": {
+      "op": "series",
+      "r": 19311.006061844953,
+      "length_m": 213.37,
+      "via_parent_node_ids": [
+        "PN0605",
+        "PN0675"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2070.0022666580467,
+          "length_m": 16.72,
+          "parent_pipe_id": "PP0679",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 14758.061821623765,
+          "length_m": 166.85,
+          "parent_pipe_id": "PP0689",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2482.941973563142,
+          "length_m": 29.8,
+          "parent_pipe_id": "PP0764",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0196",
+    "from_parent_node_id": "PN0600",
+    "to_parent_node_id": "PN0603",
+    "equivalent_hazen_williams_r_si": 7510.822444362052,
+    "provenance_tree": {
+      "op": "series",
+      "r": 7510.822444362052,
+      "length_m": 8.93,
+      "via_parent_node_ids": [
+        "PN0601"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 6150.710932126245,
+          "length_m": 7.24,
+          "parent_pipe_id": "PP0683",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1360.111512235807,
+          "length_m": 1.69,
+          "parent_pipe_id": "PP0685",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0197",
+    "from_parent_node_id": "PN0600",
+    "to_parent_node_id": "PN0629",
+    "equivalent_hazen_williams_r_si": 1245.136122050285,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1245.136122050285,
+      "length_m": 96.12,
+      "parent_pipe_id": "PP0684",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0198",
+    "from_parent_node_id": "PN0603",
+    "to_parent_node_id": "PN0629",
+    "equivalent_hazen_williams_r_si": 81536.43355453869,
+    "provenance_tree": {
+      "op": "series",
+      "r": 81536.43355453869,
+      "length_m": 104.02,
+      "via_parent_node_ids": [
+        "PN0631"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 76746.33332443712,
+          "length_m": 97.49,
+          "parent_pipe_id": "PP0687",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4790.100230101562,
+          "length_m": 6.53,
+          "parent_pipe_id": "PP0717",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0199",
+    "from_parent_node_id": "PN0607",
+    "to_parent_node_id": "PN0609",
+    "equivalent_hazen_williams_r_si": 176.2913200785432,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 176.2913200785432,
+      "length_m": 10.98,
+      "parent_pipe_id": "PP0691",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0200",
+    "from_parent_node_id": "PN0609",
+    "to_parent_node_id": "PN0615",
+    "equivalent_hazen_williams_r_si": 842.121890052161,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 842.121890052161,
+      "length_m": 44.24,
+      "parent_pipe_id": "PP0693",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0201",
+    "from_parent_node_id": "PN0610",
+    "to_parent_node_id": "PN0611",
+    "equivalent_hazen_williams_r_si": 40.76576430549439,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 40.76576430549439,
+      "length_m": 3.15,
+      "parent_pipe_id": "PP0694",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0202",
+    "from_parent_node_id": "PN0610",
+    "to_parent_node_id": "PN0630",
+    "equivalent_hazen_williams_r_si": 68.73747725921856,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 68.73747725921856,
+      "length_m": 72.42,
+      "parent_pipe_id": "PP0695",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0203",
+    "from_parent_node_id": "PN0611",
+    "to_parent_node_id": "PN0612",
+    "equivalent_hazen_williams_r_si": 93.60162299654183,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 93.60162299654183,
+      "length_m": 7.33,
+      "parent_pipe_id": "PP0696",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0204",
+    "from_parent_node_id": "PN0612",
+    "to_parent_node_id": "PN0653",
+    "equivalent_hazen_williams_r_si": 2262.8295170279735,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2262.8295170279735,
+      "length_m": 175.43,
+      "via_parent_node_ids": [
+        "PN0613",
+        "PN0628",
+        "PN0659",
+        "PN0660"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 15.935803684677946,
+          "length_m": 1.3,
+          "parent_pipe_id": "PP0697",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1026.3339323108053,
+          "length_m": 78.08,
+          "parent_pipe_id": "PP0699",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1107.745031039147,
+          "length_m": 85.89,
+          "parent_pipe_id": "PP0716",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 15.196698542039728,
+          "length_m": 1.31,
+          "parent_pipe_id": "PP0751",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 97.61805145130366,
+          "length_m": 8.85,
+          "parent_pipe_id": "PP0744",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0205",
+    "from_parent_node_id": "PN0612",
+    "to_parent_node_id": "PN0683",
+    "equivalent_hazen_williams_r_si": 629195.1860895617,
+    "provenance_tree": {
+      "op": "series",
+      "r": 629195.1860895617,
+      "length_m": 196.8,
+      "via_parent_node_ids": [
+        "PN0614"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 905.3153337577721,
+          "length_m": 10.83,
+          "parent_pipe_id": "PP0698",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 628289.8707558039,
+          "length_m": 185.97,
+          "parent_pipe_id": "PP0700",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0206",
+    "from_parent_node_id": "PN0615",
+    "to_parent_node_id": "PN0692",
+    "equivalent_hazen_williams_r_si": 4429.570397079454,
+    "provenance_tree": {
+      "op": "series",
+      "r": 4429.570397079454,
+      "length_m": 208.98999999999998,
+      "via_parent_node_ids": [
+        "PN0621",
+        "PN0622",
+        "PN0684",
+        "PN0686"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2238.0401951827125,
+          "length_m": 15.89,
+          "parent_pipe_id": "PP0701",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 15.167390183504622,
+          "length_m": 1.33,
+          "parent_pipe_id": "PP0709",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1915.161366106109,
+          "length_m": 169.01,
+          "parent_pipe_id": "PP0710",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 11.397774236197218,
+          "length_m": 1.0,
+          "parent_pipe_id": "PP0777",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 249.80367137093032,
+          "length_m": 21.76,
+          "parent_pipe_id": "PP0779",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0207",
+    "from_parent_node_id": "PN0615",
+    "to_parent_node_id": "PN0700",
+    "equivalent_hazen_williams_r_si": 26888.986882198024,
+    "provenance_tree": {
+      "op": "series",
+      "r": 26888.986882198024,
+      "length_m": 318.49,
+      "via_parent_node_ids": [
+        "PN0632",
+        "PN0635",
+        "PN0671",
+        "PN0678"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 2203.2113623291025,
+          "length_m": 121.67,
+          "parent_pipe_id": "PP0702",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 819.3044150539359,
+          "length_m": 6.97,
+          "parent_pipe_id": "PP0721",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 7300.814994878338,
+          "length_m": 64.87,
+          "parent_pipe_id": "PP0724",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3795.4570213608736,
+          "length_m": 28.1,
+          "parent_pipe_id": "PP0761",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 12770.199088575773,
+          "length_m": 96.88,
+          "parent_pipe_id": "PP0766",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0208",
+    "from_parent_node_id": "PN0626",
+    "to_parent_node_id": "PN0645",
+    "equivalent_hazen_williams_r_si": 31931.995537384213,
+    "provenance_tree": {
+      "op": "series",
+      "r": 31931.995537384213,
+      "length_m": 251.9,
+      "via_parent_node_ids": [
+        "PN0623",
+        "PN0625",
+        "PN0641",
+        "PN0643"
+      ],
+      "members": [
+        {
+          "op": "parallel",
+          "r": 18662.338052014464,
+          "length_m": 152.93,
+          "members": [
+            {
+              "op": "parent_pipe",
+              "r": 27814.42001842279,
+              "length_m": 7.76,
+              "parent_pipe_id": "PP0712",
+              "orient": -1
+            },
+            {
+              "op": "series",
+              "r": 389616.26562143635,
+              "length_m": 145.17000000000002,
+              "via_parent_node_ids": [
+                "PN0616"
+              ],
+              "members": [
+                {
+                  "op": "parent_pipe",
+                  "r": 383981.28726981673,
+                  "length_m": 102.86,
+                  "parent_pipe_id": "PP0704",
+                  "orient": -1
+                },
+                {
+                  "op": "parent_pipe",
+                  "r": 5634.978351619637,
+                  "length_m": 42.31,
+                  "parent_pipe_id": "PP0703",
+                  "orient": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "parent_pipe",
+          "r": 187.6250727714016,
+          "length_m": 1.59,
+          "parent_pipe_id": "PP0711",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 8070.100408411868,
+          "length_m": 56.89,
+          "parent_pipe_id": "PP0714",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1236.8722600477472,
+          "length_m": 9.52,
+          "parent_pipe_id": "PP0731",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3775.0597441387317,
+          "length_m": 30.97,
+          "parent_pipe_id": "PP0733",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0209",
+    "from_parent_node_id": "PN0629",
+    "to_parent_node_id": "PN0638",
+    "equivalent_hazen_williams_r_si": 216.8018044108478,
+    "provenance_tree": {
+      "op": "series",
+      "r": 216.8018044108478,
+      "length_m": 17.389999999999997,
+      "via_parent_node_ids": [
+        "PN0637"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 203.1386236659263,
+          "length_m": 16.24,
+          "parent_pipe_id": "PP0718",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 13.663180744921515,
+          "length_m": 1.15,
+          "parent_pipe_id": "PP0727",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0210",
+    "from_parent_node_id": "PN0630",
+    "to_parent_node_id": "PN0656",
+    "equivalent_hazen_williams_r_si": 698.6249323369221,
+    "provenance_tree": {
+      "op": "series",
+      "r": 698.6249323369221,
+      "length_m": 45.97,
+      "via_parent_node_ids": [
+        "PN0633"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1.415184537877311,
+          "length_m": 1.4,
+          "parent_pipe_id": "PP0719",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 697.2097477990449,
+          "length_m": 44.57,
+          "parent_pipe_id": "PP0722",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0211",
+    "from_parent_node_id": "PN0636",
+    "to_parent_node_id": "PN0645",
+    "equivalent_hazen_williams_r_si": 2570.1201719205014,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 2570.1201719205014,
+      "length_m": 18.77,
+      "parent_pipe_id": "PP0726",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0212",
+    "from_parent_node_id": "PN0636",
+    "to_parent_node_id": "PN0650",
+    "equivalent_hazen_williams_r_si": 377934.73414754856,
+    "provenance_tree": {
+      "op": "series",
+      "r": 377934.73414754856,
+      "length_m": 96.48,
+      "via_parent_node_ids": [
+        "PN0642"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 81570.42123524044,
+          "length_m": 22.31,
+          "parent_pipe_id": "PP0725",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 296364.3129123081,
+          "length_m": 74.17,
+          "parent_pipe_id": "PP0732",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0213",
+    "from_parent_node_id": "PN0638",
+    "to_parent_node_id": "PN0653",
+    "equivalent_hazen_williams_r_si": 1209.9280822684784,
+    "provenance_tree": {
+      "op": "series",
+      "r": 1209.9280822684784,
+      "length_m": 96.22,
+      "via_parent_node_ids": [
+        "PN0651",
+        "PN0652"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 733.6791341828101,
+          "length_m": 55.19,
+          "parent_pipe_id": "PP0728",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 407.2301850110994,
+          "length_m": 35.27,
+          "parent_pipe_id": "PP0741",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 69.01876307456885,
+          "length_m": 5.76,
+          "parent_pipe_id": "PP0743",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0214",
+    "from_parent_node_id": "PN0638",
+    "to_parent_node_id": "PN0654",
+    "equivalent_hazen_williams_r_si": 5135.664112805681,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 5135.664112805681,
+      "length_m": 62.24,
+      "parent_pipe_id": "PP0729",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0215",
+    "from_parent_node_id": "PN0645",
+    "to_parent_node_id": "PN0650",
+    "equivalent_hazen_williams_r_si": 9777.721454779097,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 9777.721454779097,
+      "length_m": 84.71,
+      "parent_pipe_id": "PP0735",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0216",
+    "from_parent_node_id": "PN0650",
+    "to_parent_node_id": "PN0656",
+    "equivalent_hazen_williams_r_si": 5090.845573242447,
+    "provenance_tree": {
+      "op": "series",
+      "r": 5090.845573242447,
+      "length_m": 38.71,
+      "via_parent_node_ids": [
+        "PN0655"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 3571.0737709026575,
+          "length_m": 27.99,
+          "parent_pipe_id": "PP0740",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1519.7718023397897,
+          "length_m": 10.72,
+          "parent_pipe_id": "PP0747",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0217",
+    "from_parent_node_id": "PN0656",
+    "to_parent_node_id": "PN0685",
+    "equivalent_hazen_williams_r_si": 1567.1993073496928,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1567.1993073496928,
+      "length_m": 89.79,
+      "parent_pipe_id": "PP0748",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0218",
+    "from_parent_node_id": "PN0666",
+    "to_parent_node_id": "PN0713",
+    "equivalent_hazen_williams_r_si": 24135.69630468034,
+    "provenance_tree": {
+      "op": "series",
+      "r": 24135.69630468034,
+      "length_m": 198.54999999999998,
+      "via_parent_node_ids": [
+        "PN0711"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 21722.517921497834,
+          "length_m": 179.07,
+          "parent_pipe_id": "PP0757",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2413.1783831825046,
+          "length_m": 19.48,
+          "parent_pipe_id": "PP0808",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0219",
+    "from_parent_node_id": "PN0679",
+    "to_parent_node_id": "PN0716",
+    "equivalent_hazen_williams_r_si": 17818.458842985045,
+    "provenance_tree": {
+      "op": "series",
+      "r": 17818.458842985045,
+      "length_m": 153.39,
+      "via_parent_node_ids": [
+        "PN0715"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 15880.866197434978,
+          "length_m": 138.04,
+          "parent_pipe_id": "PP0767",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1937.592645550066,
+          "length_m": 15.35,
+          "parent_pipe_id": "PP0812",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0220",
+    "from_parent_node_id": "PN0679",
+    "to_parent_node_id": "PN0717",
+    "equivalent_hazen_williams_r_si": 401164.70068029675,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 401164.70068029675,
+      "length_m": 165.68,
+      "parent_pipe_id": "PP0768",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0221",
+    "from_parent_node_id": "PN0680",
+    "to_parent_node_id": "PN0695",
+    "equivalent_hazen_williams_r_si": 9692.924061821559,
+    "provenance_tree": {
+      "op": "series",
+      "r": 9692.924061821559,
+      "length_m": 109.17999999999999,
+      "via_parent_node_ids": [
+        "PN0691",
+        "PN0694"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 8270.795124066271,
+          "length_m": 95.61,
+          "parent_pipe_id": "PP0770",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 803.0328475440646,
+          "length_m": 6.97,
+          "parent_pipe_id": "PP0784",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 619.0960902112233,
+          "length_m": 6.6,
+          "parent_pipe_id": "PP0788",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0222",
+    "from_parent_node_id": "PN0680",
+    "to_parent_node_id": "PN0743",
+    "equivalent_hazen_williams_r_si": 26868.59305558075,
+    "provenance_tree": {
+      "op": "series",
+      "r": 26868.59305558075,
+      "length_m": 300.49,
+      "via_parent_node_ids": [
+        "PN0689",
+        "PN0746",
+        "PN0745",
+        "PN0744"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1689.7015179631485,
+          "length_m": 19.79,
+          "parent_pipe_id": "PP0769",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 19575.967765750895,
+          "length_m": 224.27,
+          "parent_pipe_id": "PP0782",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1166.1022526479624,
+          "length_m": 12.78,
+          "parent_pipe_id": "PP0849",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4285.769827989443,
+          "length_m": 34.93,
+          "parent_pipe_id": "PP0848",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 151.05169122930153,
+          "length_m": 8.72,
+          "parent_pipe_id": "PP0845",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0223",
+    "from_parent_node_id": "PN0681",
+    "to_parent_node_id": "PN0683",
+    "equivalent_hazen_williams_r_si": 4590.437502031873,
+    "provenance_tree": {
+      "op": "series",
+      "r": 4590.437502031873,
+      "length_m": 39.36,
+      "via_parent_node_ids": [
+        "PN0682"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 3652.884379311266,
+          "length_m": 31.25,
+          "parent_pipe_id": "PP0771",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 937.5531227206068,
+          "length_m": 8.11,
+          "parent_pipe_id": "PP0774",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0224",
+    "from_parent_node_id": "PN0681",
+    "to_parent_node_id": "PN0706",
+    "equivalent_hazen_williams_r_si": 466151.01453129295,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 466151.01453129295,
+      "length_m": 138.87,
+      "parent_pipe_id": "PP0772",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0225",
+    "from_parent_node_id": "PN0681",
+    "to_parent_node_id": "PN0708",
+    "equivalent_hazen_williams_r_si": 15278.013857585012,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 15278.013857585012,
+      "length_m": 114.98,
+      "parent_pipe_id": "PP0773",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0226",
+    "from_parent_node_id": "PN0683",
+    "to_parent_node_id": "PN0685",
+    "equivalent_hazen_williams_r_si": 1017.4024081326664,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1017.4024081326664,
+      "length_m": 8.49,
+      "parent_pipe_id": "PP0775",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0227",
+    "from_parent_node_id": "PN0683",
+    "to_parent_node_id": "PN0718",
+    "equivalent_hazen_williams_r_si": 460382.98935506854,
+    "provenance_tree": {
+      "op": "series",
+      "r": 460382.98935506854,
+      "length_m": 140.29,
+      "via_parent_node_ids": [
+        "PN0687"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 14620.769066678766,
+          "length_m": 3.79,
+          "parent_pipe_id": "PP0776",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 445762.22028838977,
+          "length_m": 136.5,
+          "parent_pipe_id": "PP0780",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0228",
+    "from_parent_node_id": "PN0685",
+    "to_parent_node_id": "PN0720",
+    "equivalent_hazen_williams_r_si": 2304.326024711255,
+    "provenance_tree": {
+      "op": "series",
+      "r": 2304.326024711255,
+      "length_m": 140.82,
+      "via_parent_node_ids": [
+        "PN0688"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 59.7264417477031,
+          "length_m": 3.59,
+          "parent_pipe_id": "PP0778",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2244.5995829635517,
+          "length_m": 137.23,
+          "parent_pipe_id": "PP0781",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0229",
+    "from_parent_node_id": "PN0692",
+    "to_parent_node_id": "PN0695",
+    "equivalent_hazen_williams_r_si": 53.14870454942456,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 53.14870454942456,
+      "length_m": 4.13,
+      "parent_pipe_id": "PP0786",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0230",
+    "from_parent_node_id": "PN0692",
+    "to_parent_node_id": "PN0700",
+    "equivalent_hazen_williams_r_si": 14050.492964802563,
+    "provenance_tree": {
+      "op": "series",
+      "r": 14050.492964802563,
+      "length_m": 108.55,
+      "via_parent_node_ids": [
+        "PN0693",
+        "PN0696",
+        "PN0699"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 502.6159344446538,
+          "length_m": 6.05,
+          "parent_pipe_id": "PP0785",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 383.0827551251346,
+          "length_m": 4.87,
+          "parent_pipe_id": "PP0787",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 13017.41956358354,
+          "length_m": 96.55,
+          "parent_pipe_id": "PP0790",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 147.37471164923318,
+          "length_m": 1.08,
+          "parent_pipe_id": "PP0793",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0231",
+    "from_parent_node_id": "PN0695",
+    "to_parent_node_id": "PN0723",
+    "equivalent_hazen_williams_r_si": 15480.591035286112,
+    "provenance_tree": {
+      "op": "series",
+      "r": 15480.591035286112,
+      "length_m": 268.75,
+      "via_parent_node_ids": [
+        "PN0697",
+        "PN0698",
+        "PN0714",
+        "PN0727",
+        "PN0730",
+        "PN0728",
+        "PN0724"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 110.43458488849959,
+          "length_m": 9.0,
+          "parent_pipe_id": "PP0789",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 13.82801910432576,
+          "length_m": 1.08,
+          "parent_pipe_id": "PP0791",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 962.4505767342447,
+          "length_m": 72.49,
+          "parent_pipe_id": "PP0792",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 923.2725320811031,
+          "length_m": 80.12,
+          "parent_pipe_id": "PP0811",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 27.638653787993277,
+          "length_m": 2.43,
+          "parent_pipe_id": "PP0827",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1256.0229503584417,
+          "length_m": 10.24,
+          "parent_pipe_id": "PP0828",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 10979.48496122107,
+          "length_m": 84.75,
+          "parent_pipe_id": "PP0824",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1207.4587571104346,
+          "length_m": 8.64,
+          "parent_pipe_id": "PP0821",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0232",
+    "from_parent_node_id": "PN0700",
+    "to_parent_node_id": "PN0713",
+    "equivalent_hazen_williams_r_si": 14633.44601695647,
+    "provenance_tree": {
+      "op": "series",
+      "r": 14633.44601695647,
+      "length_m": 111.02,
+      "via_parent_node_ids": [
+        "PN0701"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 578.4580273301094,
+          "length_m": 4.39,
+          "parent_pipe_id": "PP0794",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 14054.987989626361,
+          "length_m": 106.63,
+          "parent_pipe_id": "PP0796",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0233",
+    "from_parent_node_id": "PN0700",
+    "to_parent_node_id": "PN0723",
+    "equivalent_hazen_williams_r_si": 15003.81058165932,
+    "provenance_tree": {
+      "op": "series",
+      "r": 15003.81058165932,
+      "length_m": 107.13999999999999,
+      "via_parent_node_ids": [
+        "PN0705",
+        "PN0722"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1158.165224150451,
+          "length_m": 8.19,
+          "parent_pipe_id": "PP0795",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 13421.453877734677,
+          "length_m": 95.32,
+          "parent_pipe_id": "PP0800",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 424.19147977419084,
+          "length_m": 3.63,
+          "parent_pipe_id": "PP0820",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0234",
+    "from_parent_node_id": "PN0706",
+    "to_parent_node_id": "PN0708",
+    "equivalent_hazen_williams_r_si": 42250.01365814482,
+    "provenance_tree": {
+      "op": "series",
+      "r": 42250.01365814482,
+      "length_m": 10.99,
+      "via_parent_node_ids": [
+        "PN0707"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 38279.75028592022,
+          "length_m": 9.85,
+          "parent_pipe_id": "PP0801",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 3970.263372224599,
+          "length_m": 1.14,
+          "parent_pipe_id": "PP0803",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0235",
+    "from_parent_node_id": "PN0706",
+    "to_parent_node_id": "PN0725",
+    "equivalent_hazen_williams_r_si": 521895.5253564988,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 521895.5253564988,
+      "length_m": 145.19,
+      "parent_pipe_id": "PP0802",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0236",
+    "from_parent_node_id": "PN0708",
+    "to_parent_node_id": "PN0725",
+    "equivalent_hazen_williams_r_si": 17475.777396567526,
+    "provenance_tree": {
+      "op": "series",
+      "r": 17475.777396567526,
+      "length_m": 144.45,
+      "via_parent_node_ids": [
+        "PN0709"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 194.1621041609345,
+          "length_m": 1.39,
+          "parent_pipe_id": "PP0804",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 17281.61529240659,
+          "length_m": 143.06,
+          "parent_pipe_id": "PP0805",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0237",
+    "from_parent_node_id": "PN0713",
+    "to_parent_node_id": "PN0723",
+    "equivalent_hazen_williams_r_si": 26002.678382010108,
+    "provenance_tree": {
+      "op": "series",
+      "r": 26002.678382010108,
+      "length_m": 211.85,
+      "via_parent_node_ids": [
+        "PN0726",
+        "PN0734",
+        "PN0736",
+        "PN0741",
+        "PN0740"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 8968.828481989487,
+          "length_m": 79.55,
+          "parent_pipe_id": "PP0809",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1535.5983188606517,
+          "length_m": 12.85,
+          "parent_pipe_id": "PP0826",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 370.11442317335735,
+          "length_m": 3.26,
+          "parent_pipe_id": "PP0835",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1839.8460341265209,
+          "length_m": 13.03,
+          "parent_pipe_id": "PP0837",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 568.2818930017368,
+          "length_m": 4.03,
+          "parent_pipe_id": "PP0842",
+          "orient": -1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 12720.009230858355,
+          "length_m": 99.13,
+          "parent_pipe_id": "PP0822",
+          "orient": -1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0238",
+    "from_parent_node_id": "PN0716",
+    "to_parent_node_id": "PN0717",
+    "equivalent_hazen_williams_r_si": 21586.1341483314,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 21586.1341483314,
+      "length_m": 8.36,
+      "parent_pipe_id": "PP0813",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0239",
+    "from_parent_node_id": "PN0716",
+    "to_parent_node_id": "PN0738",
+    "equivalent_hazen_williams_r_si": 16906.65010645908,
+    "provenance_tree": {
+      "op": "series",
+      "r": 16906.65010645908,
+      "length_m": 144.97,
+      "via_parent_node_ids": [
+        "PN0737"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 16626.163773804776,
+          "length_m": 142.63,
+          "parent_pipe_id": "PP0814",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 280.4863326543058,
+          "length_m": 2.34,
+          "parent_pipe_id": "PP0838",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0240",
+    "from_parent_node_id": "PN0717",
+    "to_parent_node_id": "PN0747",
+    "equivalent_hazen_williams_r_si": 425229.948874983,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 425229.948874983,
+      "length_m": 181.06,
+      "parent_pipe_id": "PP0815",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0241",
+    "from_parent_node_id": "PN0718",
+    "to_parent_node_id": "PN0720",
+    "equivalent_hazen_williams_r_si": 39225.13095289254,
+    "provenance_tree": {
+      "op": "series",
+      "r": 39225.13095289254,
+      "length_m": 10.74,
+      "via_parent_node_ids": [
+        "PN0719"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 34141.30119104876,
+          "length_m": 9.22,
+          "parent_pipe_id": "PP0816",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 5083.82976184378,
+          "length_m": 1.52,
+          "parent_pipe_id": "PP0818",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0242",
+    "from_parent_node_id": "PN0718",
+    "to_parent_node_id": "PN0752",
+    "equivalent_hazen_williams_r_si": 785050.4849289282,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 785050.4849289282,
+      "length_m": 219.86,
+      "parent_pipe_id": "PP0817",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0243",
+    "from_parent_node_id": "PN0720",
+    "to_parent_node_id": "PN0729",
+    "equivalent_hazen_williams_r_si": 948.9016050944946,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 948.9016050944946,
+      "length_m": 51.08,
+      "parent_pipe_id": "PP0819",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0244",
+    "from_parent_node_id": "PN0725",
+    "to_parent_node_id": "PN0738",
+    "equivalent_hazen_williams_r_si": 4449.557950707247,
+    "provenance_tree": {
+      "op": "series",
+      "r": 4449.557950707247,
+      "length_m": 37.99,
+      "via_parent_node_ids": [
+        "PN0735"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 3408.1788721587973,
+          "length_m": 29.84,
+          "parent_pipe_id": "PP0825",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 1041.3790785484503,
+          "length_m": 8.15,
+          "parent_pipe_id": "PP0836",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0245",
+    "from_parent_node_id": "PN0729",
+    "to_parent_node_id": "PN0739",
+    "equivalent_hazen_williams_r_si": 3301.8776221739445,
+    "provenance_tree": {
+      "op": "series",
+      "r": 3301.8776221739445,
+      "length_m": 40.77,
+      "via_parent_node_ids": [
+        "PN0731",
+        "PN0732"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 281.77131328188267,
+          "length_m": 16.13,
+          "parent_pipe_id": "PP0829",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 22.11133188772205,
+          "length_m": 1.38,
+          "parent_pipe_id": "PP0832",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2997.99497700434,
+          "length_m": 23.26,
+          "parent_pipe_id": "PP0833",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0246",
+    "from_parent_node_id": "PN0729",
+    "to_parent_node_id": "PN0752",
+    "equivalent_hazen_williams_r_si": 3293.6692343827285,
+    "provenance_tree": {
+      "op": "series",
+      "r": 3293.6692343827285,
+      "length_m": 172.77,
+      "via_parent_node_ids": [
+        "PN0733",
+        "PN0750",
+        "PN0751"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 142.34668847832103,
+          "length_m": 8.96,
+          "parent_pipe_id": "PP0830",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 2628.7129913807744,
+          "length_m": 134.74,
+          "parent_pipe_id": "PP0834",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 346.3766937214789,
+          "length_m": 18.47,
+          "parent_pipe_id": "PP0855",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 176.2328608021543,
+          "length_m": 10.6,
+          "parent_pipe_id": "PP0856",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0247",
+    "from_parent_node_id": "PN0738",
+    "to_parent_node_id": "PN0747",
+    "equivalent_hazen_williams_r_si": 3634.7609483768224,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 3634.7609483768224,
+      "length_m": 30.54,
+      "parent_pipe_id": "PP0839",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0248",
+    "from_parent_node_id": "PN0739",
+    "to_parent_node_id": "PN0765",
+    "equivalent_hazen_williams_r_si": 533946.9816671127,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 533946.9816671127,
+      "length_m": 242.56,
+      "parent_pipe_id": "PP0841",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0249",
+    "from_parent_node_id": "PN0739",
+    "to_parent_node_id": "PN0767",
+    "equivalent_hazen_williams_r_si": 30095.210204626055,
+    "provenance_tree": {
+      "op": "series",
+      "r": 30095.210204626055,
+      "length_m": 257.19,
+      "via_parent_node_ids": [
+        "PN0762"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 16119.03107941991,
+          "length_m": 141.85,
+          "parent_pipe_id": "PP0840",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 13976.179125206147,
+          "length_m": 115.34,
+          "parent_pipe_id": "PP0867",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0250",
+    "from_parent_node_id": "PN0743",
+    "to_parent_node_id": "PN0748",
+    "equivalent_hazen_williams_r_si": 1573.8998801756734,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1573.8998801756734,
+      "length_m": 88.6,
+      "parent_pipe_id": "PP0846",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0251",
+    "from_parent_node_id": "PN0743",
+    "to_parent_node_id": "PN0755",
+    "equivalent_hazen_williams_r_si": 172437.8500367324,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 172437.8500367324,
+      "length_m": 219.33,
+      "parent_pipe_id": "PP0847",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0252",
+    "from_parent_node_id": "PN0747",
+    "to_parent_node_id": "PN0756",
+    "equivalent_hazen_williams_r_si": 7251.529025633169,
+    "provenance_tree": {
+      "op": "series",
+      "r": 7251.529025633169,
+      "length_m": 57.66,
+      "via_parent_node_ids": [
+        "PN0753"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 7216.867478973246,
+          "length_m": 55.8,
+          "parent_pipe_id": "PP0851",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 34.661546659923545,
+          "length_m": 1.86,
+          "parent_pipe_id": "PP0858",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0253",
+    "from_parent_node_id": "PN0748",
+    "to_parent_node_id": "PN0755",
+    "equivalent_hazen_williams_r_si": 1680.6745255244202,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 1680.6745255244202,
+      "length_m": 108.15,
+      "parent_pipe_id": "PP0853",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0254",
+    "from_parent_node_id": "PN0748",
+    "to_parent_node_id": "PN0760",
+    "equivalent_hazen_williams_r_si": 6535.976669983926,
+    "provenance_tree": {
+      "op": "series",
+      "r": 6535.976669983926,
+      "length_m": 53.66,
+      "via_parent_node_ids": [
+        "PN0749"
+      ],
+      "members": [
+        {
+          "op": "parent_pipe",
+          "r": 1809.172893324379,
+          "length_m": 12.69,
+          "parent_pipe_id": "PP0852",
+          "orient": 1
+        },
+        {
+          "op": "parent_pipe",
+          "r": 4726.803776659546,
+          "length_m": 40.97,
+          "parent_pipe_id": "PP0854",
+          "orient": 1
+        }
+      ]
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0255",
+    "from_parent_node_id": "PN0752",
+    "to_parent_node_id": "PN0756",
+    "equivalent_hazen_williams_r_si": 526.3379664358506,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 526.3379664358506,
+      "length_m": 33.41,
+      "parent_pipe_id": "PP0857",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0256",
+    "from_parent_node_id": "PN0755",
+    "to_parent_node_id": "PN0756",
+    "equivalent_hazen_williams_r_si": 624.7156947207949,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 624.7156947207949,
+      "length_m": 38.56,
+      "parent_pipe_id": "PP0861",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0257",
+    "from_parent_node_id": "PN0760",
+    "to_parent_node_id": "PN0765",
+    "equivalent_hazen_williams_r_si": 801266.7332093251,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 801266.7332093251,
+      "length_m": 232.58,
+      "parent_pipe_id": "PP0864",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0258",
+    "from_parent_node_id": "PN0760",
+    "to_parent_node_id": "PN0767",
+    "equivalent_hazen_williams_r_si": 31866.09752963524,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 31866.09752963524,
+      "length_m": 237.34,
+      "parent_pipe_id": "PP0865",
+      "orient": 1
+    }
+  },
+  {
+    "exact_reduced_pipe_id": "ER0259",
+    "from_parent_node_id": "PN0765",
+    "to_parent_node_id": "PN0767",
+    "equivalent_hazen_williams_r_si": 20672.526955566602,
+    "provenance_tree": {
+      "op": "parent_pipe",
+      "r": 20672.526955566602,
+      "length_m": 8.45,
+      "parent_pipe_id": "PP0869",
+      "orient": 1
+    }
+  }
+]

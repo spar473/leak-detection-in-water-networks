@@ -1,0 +1,136 @@
+{
+  "parent_dataset_id": "titahi_bay_gloaming_hill_parent_v1",
+  "nodes": 770,
+  "pipes": 869,
+  "connected": true,
+  "independent_loops": 100,
+  "degree_histogram": {
+    "1": 123,
+    "2": 350,
+    "3": 273,
+    "4": 24
+  },
+  "degree_1_nodes": 123,
+  "degree_2_nodes": 350,
+  "degree_3_plus_nodes": 297,
+  "max_degree": 4,
+  "total_pipe_length_m": 39569.62,
+  "pipe_length_m": {
+    "min": 0.33,
+    "p50": 16.24,
+    "mean": 45.535,
+    "max": 389.52
+  },
+  "diameter_mm_histogram": {
+    "20": 58,
+    "25": 18,
+    "32": 22,
+    "40": 20,
+    "50": 159,
+    "63": 26,
+    "75": 2,
+    "100": 315,
+    "110": 1,
+    "150": 139,
+    "180": 3,
+    "200": 29,
+    "225": 43,
+    "250": 34
+  },
+  "material_histogram": {
+    "AC": 457,
+    "uPVC": 85,
+    "PE100": 82,
+    "PE80": 77,
+    "CU": 47,
+    "UPVC": 34,
+    "DICL": 21,
+    "HDPE": 15,
+    "PVC": 14,
+    "STCL": 13,
+    "CI": 10,
+    "MPVC": 10,
+    "DI": 3,
+    "BUTYL": 1
+  },
+  "role_histogram": {
+    "distribution": 530,
+    "local_service_proxy": 305,
+    "trunk": 34
+  },
+  "install_year": {
+    "min": 1936,
+    "p50": 1979,
+    "max": 2026
+  },
+  "source_record_count_mapped_into_parent": 872,
+  "parallel_bundles_in_parent": 3,
+  "attribute_coverage_parent_pipes": {
+    "pipe_count": 869,
+    "length": {
+      "real": 869,
+      "imputed": 0,
+      "real_fraction": 1.0
+    },
+    "diameter": {
+      "real": 869,
+      "imputed": 0,
+      "real_fraction": 1.0
+    },
+    "material": {
+      "real": 835,
+      "imputed": 34,
+      "real_fraction": 0.960875
+    },
+    "install_year": {
+      "real": 373,
+      "imputed": 496,
+      "real_fraction": 0.429229
+    },
+    "roughness": {
+      "real": 0,
+      "imputed": 869,
+      "real_fraction": 0.0
+    }
+  },
+  "attribute_coverage_parent_source_records": {
+    "record_count": 872,
+    "diameter": {
+      "real": 872,
+      "imputed": 0,
+      "real_fraction": 1.0
+    },
+    "material": {
+      "real": 838,
+      "imputed": 34,
+      "real_fraction": 0.961009
+    },
+    "install_year": {
+      "real": 376,
+      "imputed": 496,
+      "real_fraction": 0.431193
+    }
+  },
+  "attribute_sources_all_retained_source_records": {
+    "length_m": {
+      "real": 2732,
+      "computed": 0
+    },
+    "diameter_mm": {
+      "real": 2718,
+      "imputed": 14
+    },
+    "material": {
+      "real": 2125,
+      "imputed": 607
+    },
+    "install_year": {
+      "real": 1068,
+      "imputed": 1664
+    },
+    "geometry": {
+      "real": 2732,
+      "imputed": 0
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "parent_nodes": 770,
+  "parent_pipes": 869,
+  "protected_nodes": 45,
+  "initial_exact_eligibility_counts": {
+    "junction_degree_3_plus": 253,
+    "protected": 45,
+    "zero_demand_degree_1_candidate": 122,
+    "zero_demand_degree_2_candidate": 350
+  },
+  "initial_eligible_degree_1": 122,
+  "initial_eligible_degree_2": 350,
+  "dead_end_nodes_removed": 230,
+  "series_nodes_contracted": 361,
+  "inert_loops_removed": 0,
+  "uncertain_loops_retained": 0,
+  "reduction_created_parallel_combinations": 19,
+  "self_returning_branches_detected": 3,
+  "dead_end_tree_appendages_detected": 32,
+  "exact_reduced_nodes": 179,
+  "exact_reduced_hydraulic_edges": 259,
+  "node_reduction_percent": 76.7532,
+  "edge_reduction_percent": 70.1956,
+  "total_exact_operations": 610,
+  "operations_by_type": {
+    "contract_series": 361,
+    "merge_parallel": 19,
+    "prune_dead_end": 230
+  },
+  "parent_pipes_per_reduced_edge": {
+    "min": 1,
+    "median": 2.0,
+    "p90": 5.0,
+    "max": 12
+  },
+  "parent_pipe_conservation": {
+    "represented_by_reduced_edges": 608,
+    "removed_as_provably_zero_flow": 261,
+    "total": 869,
+    "parent_pipe_count": 869,
+    "no_parent_pipe_lost": true
+  },
+  "parent_node_conservation": {
+    "retained": 179,
+    "removed": 591,
+    "total": 770,
+    "parent_node_count": 770,
+    "no_parent_node_lost": true
+  },
+  "final_node_status_counts": {
+    "removed_by_contract_series": 361,
+    "removed_by_prune_dead_end": 230,
+    "retained_protected": 45,
+    "retained_unprotected_junction_degree_3_plus": 134
+  },
+  "why_remaining_unprotected_nodes_could_not_be_removed": {
+    "retained_unprotected_junction_degree_3_plus": 134
+  },
+  "irreducibility_reason": "every retained unprotected node is a junction of degree 3 or more. Eliminating one would require a star-mesh (Y-delta) transform, which is exact only for a LINEAR head-loss law. At n = 1.852 the transformed branch resistances depend on the flow split, so no single flow-independent r_eq exists and no exact operation is available. Removing them would be an approximation and is out of scope here."
+}

@@ -1,0 +1,65 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_exact_reduced_v1",
+  "files": {
+    "exact_reduced_anchor_heads.csv": {
+      "sha256": "f6da7382eadea5bc75fa2661eb207cdf1f8c60cccaa56ab0d0fcaa5b87e4e6eb",
+      "bytes": 326939
+    },
+    "exact_reduced_edge_provenance.json": {
+      "sha256": "58ceaf5534a70378600d7b79c4e4ce9857326e3c3b1f84a397874d528b0cc300",
+      "bytes": 190668
+    },
+    "exact_reduced_network.json": {
+      "sha256": "0a70886385ff297d152185ace2bcaa8e199e5948bbeea5aafc6e8f4e092e1f44",
+      "bytes": 188244
+    },
+    "exact_reduced_node_parent_crosswalk.csv": {
+      "sha256": "51d58966fb16bc930b601e3af145ddea6228efc397a6bd56e5c02558c5d1211b",
+      "bytes": 9790
+    },
+    "exact_reduced_nodes.csv": {
+      "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a",
+      "bytes": 24695
+    },
+    "exact_reduced_pipes.csv": {
+      "sha256": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7",
+      "bytes": 81595
+    },
+    "exact_reduced_state_convergence.csv": {
+      "sha256": "76f19432dd1f27b287175b763b61ae7987e58711717dd1fd42d63c52ba18808d",
+      "bytes": 19041
+    },
+    "exact_reduction_eligibility.csv": {
+      "sha256": "38f73812586efe9d6902ff01737dcf5c6a6f2d514df1041546054582ae1e2fa8",
+      "bytes": 62585
+    },
+    "exact_reduction_operations.json": {
+      "sha256": "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63",
+      "bytes": 425813
+    },
+    "hydraulic_exactness_validation.json": {
+      "sha256": "1b67dd645ca3ec0b100d5a0449f80a20a91d0dd6103414a1f1c15aef5f839489",
+      "bytes": 7402
+    },
+    "inert_appendage_report.json": {
+      "sha256": "72c89573c1b390beebaadde6d81d0fed162baf7455a8a83e27245d939d5d4fb9",
+      "bytes": 53976
+    },
+    "leak_candidate_records.csv": {
+      "sha256": "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb",
+      "bytes": 219
+    },
+    "reduction_statistics.json": {
+      "sha256": "90a16563f001bec47b0ed97ffd34891b8ba2c87342bf8f2de1636e114dde66f8",
+      "bytes": 2090
+    },
+    "removed_parent_pipes.csv": {
+      "sha256": "11fa1cbf685c73021c6f9dd034389b42fb0cbc31a009d322c0d75419e6e077ab",
+      "bytes": 10857
+    },
+    "sensor_nodes.csv": {
+      "sha256": "c8c68f4a8ac93ef4ad631d19b77b98152ed4d2eedfe9ef06002f685dad394e86",
+      "bytes": 212
+    }
+  }
+}

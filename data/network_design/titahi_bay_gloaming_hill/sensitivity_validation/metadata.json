@@ -1,0 +1,15 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_sensitivity_validation_v1",
+  "generated_at": "2026-08-27T02:12:57+00:00",
+  "generator": "scripts/network_design/build_sensitivity_validation.py",
+  "python": "3.12.12",
+  "numpy": "2.0.0",
+  "derives_from": {
+    "parent": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+    "parent_experiment": "0882cbef0fe42372e75e294d0557e39e08d4c98b1326d9d6e02f61ae5e57d2d7",
+    "map_reduced": "daa5e334b4a27e1550e93584157adbd2d6a205c2aa9213f21e478ffbbb79fc52",
+    "exact_reduced": "cd485d90ec6f8ed8b1caa284e841756fc5eb4479a9769c8c210130d9b9666aa9",
+    "parent_hydraulic": "62d303749b4cdac53460da8569d7c99be3239c04dde4eb6a60cf142f513e872a"
+  },
+  "source_snapshot_id": "map_backed_titahi_bay_20260613"
+}

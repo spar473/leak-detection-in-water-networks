@@ -84,6 +84,21 @@ The canonical network is the 45-node, 12-sensor Titahi Bay / Gloaming Hill
 folder. Its normal scenario input is `scenario_2leaks/`. Dataset cards and
 metadata inside each folder define the generated assumptions.
 
+The Option B network-reduction study is a separate experimental arm:
+
+- `data/network_design/titahi_bay_gloaming_hill/parent/` — canonical parent;
+- `data/network_design/titahi_bay_gloaming_hill/map_reduced/` — controlled arm;
+- `data/network_design/titahi_bay_gloaming_hill/parent_experiment/` — shared
+  experimental roles in parent coordinates.
+
+It is built from the frozen raw-GIS snapshot
+`data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/`, which is used
+here as an immutable, checksum-verified *source* rather than as a substitute
+dataset. That snapshot reproduces every raw/pre-reduction statistic in the
+n45/s12 `metadata.json` exactly, but is not a proven byte-exact ancestor of that
+dataset's 45-node/12-sensor selection, so the parent's reductions and the
+n45/s12 baseline must not be presented as the same lineage.
+
 Do not use `data/previous_generated/` or `data/archive/` as a silent replacement
 for a current dataset. Do not overwrite a historical sensitivity matrix when a
 fresh computation differs; write a versioned artifact and retain both hashes.
@@ -169,6 +184,164 @@ python data/real_life_like/generate_scenario_from_real.py \
   --epsilon 1e-5 \
   --seed 20260606
 ```
+
+## Rebuild the canonical parent network
+
+The Option B parent network is a checked-in generated artifact. Rebuild and
+verify it with:
+
+```bash
+python scripts/network_design/build_parent_network.py --determinism-check
+```
+
+It reads only the frozen raw-GIS snapshot
+`data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/` (never a live
+ArcGIS service), sha256-verifies every layer file against that snapshot's
+`PROVENANCE.md`, and rewrites
+`data/network_design/titahi_bay_gloaming_hill/parent/` in place. The build is
+deterministic: `--determinism-check` performs a second independent build and
+asserts byte-identical artefacts and identical `PN####`/`PP####` identities.
+`--dry-run` validates without writing.
+
+The snapshot is immutable. Do not modify or overwrite it, and do not point the
+builder at `data/current/**/raw_gis/` (which `.gitignore` excludes by design).
+
+Contract tests: `pytest tests/test_canonical_parent_network.py`.
+
+## Rebuild the controlled map_reduced arm
+
+The controlled comparator and the shared parent-coordinate experimental roles
+are rebuilt together:
+
+```bash
+python scripts/network_design/build_map_reduced_controlled.py --determinism-check
+```
+
+Its only graph input is `data/network_design/titahi_bay_gloaming_hill/parent/`,
+whose package is re-verified against its own `MANIFEST.json` before anything is
+produced. No GIS reconstruction and no live ArcGIS access occur. It writes
+`map_reduced/` (controlled network, crosswalks, hydraulic validation) and
+`parent_experiment/` (roles in parent coordinates). `--dry-run` validates
+without writing.
+
+The reduction and experiment stages call the existing
+`generate_realistic_map_network` functions directly, so scientific behaviour is
+unchanged. This arm is **not** an attempt to reproduce
+`data/current/titahi_bay_gloaming_hill_n45_sensors12/`, which is a separate
+historical arm from an uncommitted GIS fetch and must not be treated as this
+dataset's parent.
+
+Contract tests: `pytest tests/test_controlled_map_reduced_arm.py`.
+
+## Reproduce the Option B exact, sensitivity, and Phase 8 localisation arms
+
+These commands are the authoritative build order for the remaining controlled
+Option B evidence. They write the named generated packages in place. Do not run
+them casually over retained evidence: first verify the current manifests and
+use a clean worktree or an explicitly authorized regeneration workflow.
+
+```bash
+python scripts/network_design/build_exact_reduced.py --determinism-check
+pytest tests/test_exact_network_reduction.py
+python scripts/network_design/build_sensitivity_validation.py --determinism-check
+pytest tests/test_sensitivity_preservation.py
+```
+
+Phase 8 is deliberately staged so its preregistration and numerical gates exist
+before the full nonlinear run:
+
+```bash
+python scripts/network_design/build_localisation_validation.py --stage preregister
+pytest tests/test_localisation_validation.py
+python scripts/network_design/build_localisation_validation.py --stage gates
+python scripts/network_design/build_localisation_validation.py --stage full
+python scripts/network_design/build_localisation_validation.py --stage finalize
+python scripts/network_design/build_localisation_validation.py --stage determinism-check
+```
+
+The full stage checkpoints canonical-parent truth by state and reuses validated
+gate states, but remains expensive: the retained run performed 9,072 nonlinear
+leak scenarios before inverse estimation. Do not change the preregistration
+between stages. `--stage all` is available for a deliberate fresh end-to-end
+build, but the explicit sequence above makes the frozen-before-results boundary
+auditable.
+
+The Phase 8 output is
+`data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
+Verify `MANIFEST.json`, `gate_results.json`, `determinism_check.json`, and
+`validation_summary.json` before citing results. The package uses nonlinear
+Parent truth and shared noise for all arms; it does not provide the optional
+within-arm nonlinear runtime comparison.
+
+Phase 9 closes that runtime gap with a small matched benchmark and then builds
+the decision package from frozen evidence. Run the stages in this order so the
+criteria exist before timing:
+
+```bash
+python scripts/network_design/build_phase9_decision.py criteria
+python scripts/network_design/build_phase9_decision.py benchmark --repetitions 3
+python scripts/network_design/build_phase9_decision.py finalize
+python scripts/network_design/build_phase9_decision.py determinism-check
+python scripts/network_design/build_phase9_decision.py manifest
+python scripts/network_design/build_phase9_decision.py workstream-closeout
+pytest tests/test_phase9_decision.py
+```
+
+The benchmark covers the reference/base state and controlled states 195
+(minimum demand), 34 (median demand), and 114 (peak demand), using one baseline
+plus all nine unique 10%-leak locations. It does not rerun Phase 8 or rebuild a
+sensitivity tensor. The output is
+`data/network_design/titahi_bay_gloaming_hill/phase9_decision/`. Outcome A is
+the generated result: stop at Exact; do not run Phase 10.
+
+`artifact.json` is the canonical portable-report input. Creating `report.html`
+also requires Node.js and the Data Analytics report packager. Node.js is not a
+declared project dependency and was unavailable for the retained build, so
+`REPORT_BUILD_STATUS.json` records the blocker and `README.md` is the readable
+report. Do not replace the packager with hand-written HTML.
+
+## Option B verification-first reproduction path
+
+Use this ten-step map when auditing the completed workstream. Verification of
+retained manifests and contract tests is normally sufficient; the regeneration
+commands above are only for a deliberate clean rebuild. One builder can produce
+more than one package, as noted below.
+
+1. Verify the frozen source snapshot without writing:
+   `python -c "from scripts.network_design.source_snapshot import verify_snapshot; assert verify_snapshot()['all_files_match_expected']"`.
+2. Verify Parent with `pytest tests/test_canonical_parent_network.py`; rebuild
+   only when authorised with
+   `python scripts/network_design/build_parent_network.py --determinism-check`.
+3. Build/verify controlled Map with
+   `python scripts/network_design/build_map_reduced_controlled.py --determinism-check`
+   and `pytest tests/test_controlled_map_reduced_arm.py`.
+4. The same controlled-Map command creates `parent_experiment/`; its manifest
+   and role crosswalks are covered by the same contract test.
+5. `python scripts/network_design/build_exact_reduced.py --determinism-check`
+   creates the retained `parent_hydraulic/` case.
+6. The same exact builder creates `exact_reduced/`.
+7. The same exact builder creates `hydraulic_comparison/`; verify all three
+   outputs with `pytest tests/test_exact_network_reduction.py`.
+8. Build/verify sensitivity with
+   `python scripts/network_design/build_sensitivity_validation.py --determinism-check`
+   and `pytest tests/test_sensitivity_preservation.py`.
+9. Run localisation only through the preregister/gates/full/finalize sequence
+   shown above, then verify with `pytest tests/test_localisation_validation.py`.
+   The retained full stage is expensive and should not be rerun merely to read
+   its already-manifested results.
+10. Inspect `phase9_decision/decision_summary.json`, verify with
+    `pytest tests/test_phase9_decision.py`, and regenerate only the compact
+    repository index with
+    `python scripts/network_design/build_phase9_decision.py workstream-closeout`.
+
+The final index is
+`data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`;
+the companion `NETWORK_REDESIGN_CLOSEOUT.csv` is the report-ready comparison.
+A clone with Git LFS materialised contains the frozen GIS, small manifests and
+summaries, and the four large Phase 8 arrays needed for full audit. The
+`truth_observations_checkpoint.npz` file is a retained frozen restart aid, not a
+source of final reported values. Future equivalent checkpoints should remain
+local-only unless a frozen manifest explicitly requires them.
 
 ## Current benchmark commands
 
@@ -441,8 +614,9 @@ or any solver.
 - Persist failed cases and convergence denominators.
 - Record network, sensitivity, protocol, and selection hashes when a phase
   contract requires them.
-- Keep result reports and figure guides beside the corresponding machine-
-  readable artifacts.
+- Use `FIGURE_GUIDE.md` for the shared discussion, paper, and presentation
+  design/QA standard. Keep each result-specific figure guide and manifest beside
+  the corresponding machine-readable artifacts.
 - Use `VALIDATION_CONTRACTS.md` for the schema overview and
   `archive/frozen_validation/RESULT_SCHEMAS.md` for exact CSV/JSON fields.
 

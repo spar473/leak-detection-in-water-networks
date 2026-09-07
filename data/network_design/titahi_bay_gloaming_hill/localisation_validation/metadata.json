@@ -1,0 +1,112 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_localisation_validation_v1",
+  "generated_at": "2026-08-27T19:09:58+00:00",
+  "generator": "scripts/network_design/build_localisation_validation.py",
+  "python": "3.12.10",
+  "numpy": "2.0.0",
+  "derives_from": {
+    "parent": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+    "parent_experiment": "0882cbef0fe42372e75e294d0557e39e08d4c98b1326d9d6e02f61ae5e57d2d7",
+    "parent_hydraulic": "62d303749b4cdac53460da8569d7c99be3239c04dde4eb6a60cf142f513e872a",
+    "exact_reduced": "cd485d90ec6f8ed8b1caa284e841756fc5eb4479a9769c8c210130d9b9666aa9",
+    "map_reduced": "daa5e334b4a27e1550e93584157adbd2d6a205c2aa9213f21e478ffbbb79fc52",
+    "sensitivity_validation": "429f2254bf366e2d25a185b4e892d7281147469fd297922bf69245248ef00a8d"
+  },
+  "preregistration_sha256": "2f9973cd6448b6ee2550920bc9512dd0e7b07f14a3cae3894ca862c10f0e93b4",
+  "truth_generator": "canonical parent nonlinear hydraulic simulation",
+  "inverse_arms": [
+    "parent",
+    "exact_reduced",
+    "map_reduced"
+  ],
+  "estimators": {
+    "nearest_signature": {
+      "source": "scripts/research_pipeline/pilot_evaluation.py::localise_nearest_signature",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "max(alpha>=0) variance explained by each whitened candidate signature",
+      "point_score": "profiled-amplitude signature score; higher is better",
+      "magnitude_estimate": null
+    },
+    "ridge": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_ridge",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "min ||A x-y||_2^2 + alpha ||x||_2^2; score=|x|",
+      "hyperparameter": {
+        "ridge_alpha_relative": 0.0001
+      },
+      "magnitude_estimate": "absolute coefficient; duplicate-location coefficients summed"
+    },
+    "lasso": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_lasso_repaired",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "min (1/(2m))||A x-y||_2^2 + alpha 1^T x subject to x>=0",
+      "hyperparameter": {
+        "lasso_alpha": 1e-06,
+        "solver_variant": "repaired"
+      },
+      "magnitude_estimate": "non-negative coefficient; duplicate-location coefficients summed"
+    },
+    "nnls_bvls": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_nnls_bvls_exact",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "min ||A x-y||_2 subject to x>=0, solved by BVLS",
+      "magnitude_estimate": "non-negative coefficient; duplicate-location coefficients summed"
+    },
+    "oracle_ml": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_oracle_ml",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "known-magnitude argmin_j ||y-q a_j||_2^2",
+      "interpretation": "non-deployable reference, not a guaranteed upper bound",
+      "magnitude_estimate": null
+    }
+  },
+  "score_config": {
+    "noise_sd_m": 0.0001,
+    "ridge_alpha_relative": 0.0001,
+    "ridge_alpha_basis": "fraction of trace(A_S^T A_S) / n_candidates",
+    "lasso_alpha": 1e-06,
+    "lasso_max_iter": 50000,
+    "lasso_tol": 1e-07,
+    "lasso_non_negative": true,
+    "ridge_non_negative": false,
+    "column_scaling": "raw",
+    "column_scaling_note": "'raw' penalises every column equally in physical units; 'unit' fits on unit-norm columns and unscales the coefficients afterwards, giving the penalised estimators the scale-invariance nearest-signature has by construction. Applies to nnls_bvls, ridge and lasso only: nearest-signature is already scale-free and the matched filter is defined on physical magnitude.",
+    "solver_variant": "repaired",
+    "solver_variant_note": "NNLS via BVLS on [0, inf) for every row -- identical feasible set and identical objective, no fallback branch, so the estimator label is true of every solve. LASSO via a LARS-warm-started Lawson-Hanson active-set solve of the penalised normal equations, using a rank-revealing pseudo-inverse on the active block; identical objective to the coordinate-descent route, solved to the KKT conditions instead of to an iteration cap.",
+    "lasso_active_set_rounds": 200,
+    "lasso_rcond": 1e-12,
+    "kkt_tolerance": 1e-06
+  },
+  "candidate_equivalence": {
+    "raw_records_retained": true,
+    "primary_key": "parent_node_id",
+    "duplicate_class": {
+      "PN0466": [
+        "C6",
+        "C9"
+      ]
+    },
+    "coefficient_aggregation": "sum scores/coefficients at the same parent node",
+    "fit_score_aggregation": "maximum (most favourable) higher-is-better score at the same parent node",
+    "primary_macro_average": "equal weight over 9 unique parent locations",
+    "raw_exact_record": "secondary compatibility metric; PN0466 observation expanded analytically over C6/C9"
+  },
+  "noise": [
+    {
+      "id": "no_noise",
+      "sd_m": 0.0,
+      "replicates": 1
+    },
+    {
+      "id": "sensor_noise_0p1mm",
+      "sd_m": 0.0001,
+      "replicates": 30
+    }
+  ],
+  "seeds": {
+    "study": 20260814,
+    "tiebreak": 20260815
+  },
+  "upstream_sensitivity_tensors_reused": true,
+  "historical_data_current_package_modified": false
+}

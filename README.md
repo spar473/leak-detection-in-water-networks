@@ -218,6 +218,9 @@ failure.
   approaches.
 - `docs/COMPLETE_DOCUMENTATION.md` — intentionally comprehensive long-form
   reference retained alongside the concise guides.
+- `docs/FIGURE_GUIDE.md` — optional specialist design and QA standard for new
+  discussion, paper, report, and presentation figures; it is not a scientific
+  evidence authority.
 - `docs/VALIDATION_CONTRACTS.md` — single combined validation overview and map
   to exact archived protocols, closeouts, freezes, and schemas.
 - `docs/REPOSITORY_MAINTENANCE.md` — detailed cleanup, Git safety, evidence,

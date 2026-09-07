@@ -1,0 +1,111 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_map_reduced_controlled_v1",
+  "network_design": "map_reduced",
+  "arm": "controlled",
+  "study_area": "Titahi Bay / Gloaming Hill, Porirua, New Zealand",
+  "generator": "scripts/network_design/build_map_reduced_controlled.py",
+  "generated_at": "2026-08-26T00:53:08+00:00",
+  "provenance": {
+    "source_snapshot_id": "map_backed_titahi_bay_20260613",
+    "source_snapshot_all_files_match_expected": true,
+    "parent_dataset_id": "titahi_bay_gloaming_hill_parent_v1",
+    "parent_dir": "data/network_design/titahi_bay_gloaming_hill/parent",
+    "parent_manifest_sha256": "583fa34b928c45679af548629b6ecfe77fb59421447d40e1eb2e2c08b89d6dcf",
+    "parent_network_json_sha256": "7faaa436cce364e060a8baa60c8165314ff4b6ea2dfc26151d75c8a54d6514d3",
+    "parent_nodes": 770,
+    "parent_pipes": 869,
+    "graph_input": "The canonical parent network is the ONLY graph input. No GIS reconstruction and no live ArcGIS access occurred in this build.",
+    "not_derived_from": "data/current/titahi_bay_gloaming_hill_n45_sensors12/ is NOT the parent of this dataset. That package was produced from an uncommitted historical GIS fetch and is prior-project continuity evidence only."
+  },
+  "reduction": {
+    "method_id": "map_reduction_farthest_point_mst_path_aggregation",
+    "method_version": "1.0.0",
+    "implementation": "generate_realistic_map_network.reduce_asset_graph_if_needed, called unmodified: farthest-point retained-node selection, shortest-path reconnection, minimum spanning tree, additional-edge selection by ascending path length, and the existing path property aggregation.",
+    "scientific_behaviour_changed": false,
+    "provenance_only_change": "attrs_from_path additionally records path_node_indices, path_parent_node_ids and path_parent_pipe_ids. No aggregated value is affected and no existing output column changed.",
+    "target_nodes": 45,
+    "target_pipes": null,
+    "resolved_target_pipes": 61,
+    "seed": 20260606,
+    "identity_carriage": "parent_node_id travels as a node attribute through reduce_asset_graph_if_needed's node copy and relabel_nodes, so the 0..44 relabelling never loses parent identity. No geometric matching."
+  },
+  "hydraulic_parent_semantics": {
+    "parallel_handling": "representative_only",
+    "statement": "The canonical parent's solver-facing graph carries exactly one hydraulic representative per endpoint pair. This representative-only parallel handling is a CANONICAL-PARENT MODELLING ASSUMPTION for the core controlled experiment, and it is shared identically by map_reduced, exact_reduced and heuristic_reduced. exact_reduced must not use parallel-aware physics while map_reduced uses representative-only physics.",
+    "parallel_bundles_in_parent": 3,
+    "pp0197_note": "PP0197's representative is unchanged. It is deliberately NOT switched to the 250 mm source record, because changing it would alter the shared hydraulic parent underneath every arm.",
+    "records_retained": "Non-representative parallel records remain fully retained in the parent's parent_pipe_source_records.csv provenance layer.",
+    "future_work": "A parallel-aware hydraulic-parent sensitivity study may be possible later. It is not implemented here."
+  },
+  "experimental_configuration": {
+    "seed": 20260606,
+    "target_nodes": 45,
+    "target_pipes": null,
+    "sensor_count": 12,
+    "population_equivalent": 270,
+    "days": 14,
+    "leak_candidate_count": 10,
+    "true_leak_count": 2,
+    "target_leakage_fraction": 0.08,
+    "candidate_leak_rate_min_lps": 0.002,
+    "candidate_leak_rate_max_lps": 0.08,
+    "candidate_leak_rate_median_lps": 0.018
+  },
+  "experimental_stage": {
+    "implementation": "generate_realistic_map_network.choose_sensor_nodes, build_nodes_dataframe, build_pipes_dataframe, generate_demand_timeseries and generate_leak_tables, called in the generator's own order with the same seed and configuration.",
+    "redesigned": false,
+    "rng_note": "The shared RNG stream starts fresh at seed 20260606 because the raw-GIS ingestion draws occur during parent construction rather than in this script. This is deterministic and is the documented reason the controlled arm does not reproduce the historical n45/s12 selection -- reproducing it is explicitly not the goal."
+  },
+  "experimental_role_definition_version": "1.0.0",
+  "demand_semantics": "These are EXPERIMENTAL CONTROL demands derived from the controlled map_reduced experimental design. They are not a claim about the real spatial distribution of water demand in Titahi Bay / Gloaming Hill. experimental_demand = 0 means no load was assigned to that parent node under this controlled synthetic experiment; it does NOT mean the true physical demand there is zero.",
+  "historical_baseline_comparison": {
+    "available": true,
+    "relationship": "Distinct datasets. The historical package was produced from an uncommitted live GIS fetch and is prior-project continuity evidence; the controlled arm descends from the frozen canonical parent. Neither is the other's parent, and no geometric matching between them was used to define any controlled role.",
+    "nodes": {
+      "historical": 45,
+      "controlled": 45
+    },
+    "pipes": {
+      "historical": 61,
+      "controlled": 61
+    },
+    "sensors": {
+      "historical": 12,
+      "controlled": 12
+    },
+    "leak_candidates": {
+      "historical": 12,
+      "controlled": 10
+    },
+    "distinct_leak_candidate_nodes": {
+      "historical": 10,
+      "controlled": 9
+    },
+    "exact_coordinate_overlap": {
+      "retained_nodes": 42,
+      "retained_nodes_historical_only": 3,
+      "retained_nodes_controlled_only": 3,
+      "sensor_locations": 11,
+      "leak_candidate_locations": 4
+    },
+    "source_asset_id": {
+      "historical": "PCC_PWRS261",
+      "controlled": "PCC_PWRS261"
+    },
+    "leak_candidate_count_difference_note": "The historical package was generated with 12 leak candidates; the controlled arm uses the generator's default of 10, which is the count specified for this control. This is a configuration difference between two distinct datasets, not a discrepancy to be reconciled.",
+    "caveat": "Node INDICES are meaningless across the two arms: each arm relabels its own retained nodes 0..44 independently, so an index collision carries no information and is not evidence of a shared node. Only the coordinate overlap counts above are meaningful, and even those are documentation only -- no geometric matching between the arms was used to define any controlled role."
+  },
+  "not_implemented_here": [
+    "degree-2 contraction",
+    "series resistance equivalence",
+    "dead-end pruning",
+    "parallel-aware parent hydraulics",
+    "heuristic skeletonisation",
+    "sensor re-optimisation",
+    "demand redistribution",
+    "new leak-candidate selection",
+    "sensitivity matrices",
+    "inverse estimators"
+  ],
+  "disclaimer": "Research network from public PCC/Wellington Water GIS where available. Public GIS shows expected asset locations only and is not suitable for construction or operational use without field verification."
+}

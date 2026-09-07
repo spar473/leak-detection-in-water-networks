@@ -1,0 +1,57 @@
+{
+  "parent_dataset_id": "titahi_bay_gloaming_hill_parent_v1",
+  "files": {
+    "parent_nodes.csv": {
+      "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+      "bytes": 113101
+    },
+    "parent_pipes.csv": {
+      "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+      "bytes": 410034
+    },
+    "parent_pipe_source_records.csv": {
+      "sha256": "d1893e315f0e9fcc0c1c141131befc4f52165dfb26aff0021d9bdea7f3590c80",
+      "bytes": 343898
+    },
+    "excluded_source_records.csv": {
+      "sha256": "3992883775b7a5374b3bf330adf9207eb2b2f9132b5aa095ba5b69b02929c4ec",
+      "bytes": 630850
+    },
+    "parallel_record_audit.csv": {
+      "sha256": "d4eb476504aae00d6a72a6082976c76e247a9f56bace9b7c28abd3a09c42173f",
+      "bytes": 6040
+    },
+    "component_audit.csv": {
+      "sha256": "a97b4a99543a29057af539470fece57167250a640331af339e3b5dd750e62011",
+      "bytes": 321303
+    },
+    "parent_node_roles.csv": {
+      "sha256": "9098ffeb1586fc76034df214093bcd92e9148991d95f37ff855877b4e478d2db",
+      "bytes": 198094
+    },
+    "parent_network.json": {
+      "sha256": "7faaa436cce364e060a8baa60c8165314ff4b6ea2dfc26151d75c8a54d6514d3",
+      "bytes": 1106920
+    },
+    "network_statistics.json": {
+      "sha256": "9a3b5db0cd57b3df1c3f58337aa42dfecd435a352f5a66ffe799df6eb1b52a4f",
+      "bytes": 2497
+    },
+    "source_snapshot.json": {
+      "sha256": "348f42b69fa07b8dcec71fd9c62ee1c7634a87eed3f77a17e50745a3e8baec28",
+      "bytes": 2025
+    },
+    "component_audit_summary.json": {
+      "sha256": "f908a31e676c361d86a95aba668a18ccedb7e8d72fe95b9762f199e2b4079cd1",
+      "bytes": 4924
+    },
+    "validation_summary.json": {
+      "sha256": "97b1526fe8b20a90a67c832c69205deecd2ec9d6ee5e3e5b2d631ba1fea17b49",
+      "bytes": 4271
+    },
+    "metadata.json": {
+      "sha256": "326c7d01ecef297cdb918b758f2790c5867949282d19522f19ed7298cb972b63",
+      "bytes": 20630
+    }
+  }
+}

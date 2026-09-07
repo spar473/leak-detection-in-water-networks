@@ -1,0 +1,166 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_localisation_validation_v1",
+  "phase": 8,
+  "status": "preregistered_before_localisation_results",
+  "scientific_question": "Do controlled network-representation differences materially change actual leak localisation?",
+  "primary_truth": {
+    "generator": "canonical parent nonlinear HydraulicSolver solves",
+    "observation": "leak-state sensor heads minus no-leak sensor heads",
+    "inverse_arms": [
+      "parent",
+      "exact_reduced",
+      "map_reduced"
+    ],
+    "same_observation_across_arms": true,
+    "same_noise_vector_across_arms": true
+  },
+  "scope": {
+    "controlled_states": 336,
+    "reference_state": "base (gates/reporting only, excluded from full-state aggregates)",
+    "unique_candidate_locations": 9,
+    "raw_candidate_records": 10,
+    "sensors": 12,
+    "single_leak_only": true,
+    "magnitude_fractions_of_state_total_consumption": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "noise_conditions": [
+      {
+        "id": "no_noise",
+        "sd_m": 0.0,
+        "replicates": 1
+      },
+      {
+        "id": "sensor_noise_0p1mm",
+        "sd_m": 0.0001,
+        "replicates": 30
+      }
+    ],
+    "study_seed": 20260814,
+    "tiebreak_seed": 20260815
+  },
+  "estimators": {
+    "nearest_signature": {
+      "source": "scripts/research_pipeline/pilot_evaluation.py::localise_nearest_signature",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "max(alpha>=0) variance explained by each whitened candidate signature",
+      "point_score": "profiled-amplitude signature score; higher is better",
+      "magnitude_estimate": null
+    },
+    "ridge": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_ridge",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "min ||A x-y||_2^2 + alpha ||x||_2^2; score=|x|",
+      "hyperparameter": {
+        "ridge_alpha_relative": 0.0001
+      },
+      "magnitude_estimate": "absolute coefficient; duplicate-location coefficients summed"
+    },
+    "lasso": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_lasso_repaired",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "min (1/(2m))||A x-y||_2^2 + alpha 1^T x subject to x>=0",
+      "hyperparameter": {
+        "lasso_alpha": 1e-06,
+        "solver_variant": "repaired"
+      },
+      "magnitude_estimate": "non-negative coefficient; duplicate-location coefficients summed"
+    },
+    "nnls_bvls": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_nnls_bvls_exact",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "min ||A x-y||_2 subject to x>=0, solved by BVLS",
+      "magnitude_estimate": "non-negative coefficient; duplicate-location coefficients summed"
+    },
+    "oracle_ml": {
+      "source": "scripts/research_pipeline/point_set_estimation.py::_score_oracle_ml",
+      "adapter": "scripts/research_pipeline/point_set_estimation.py::score_vectors_with_diagnostics",
+      "definition": "known-magnitude argmin_j ||y-q a_j||_2^2",
+      "interpretation": "non-deployable reference, not a guaranteed upper bound",
+      "magnitude_estimate": null
+    }
+  },
+  "score_config": {
+    "noise_sd_m": 0.0001,
+    "ridge_alpha_relative": 0.0001,
+    "ridge_alpha_basis": "fraction of trace(A_S^T A_S) / n_candidates",
+    "lasso_alpha": 1e-06,
+    "lasso_max_iter": 50000,
+    "lasso_tol": 1e-07,
+    "lasso_non_negative": true,
+    "ridge_non_negative": false,
+    "column_scaling": "raw",
+    "column_scaling_note": "'raw' penalises every column equally in physical units; 'unit' fits on unit-norm columns and unscales the coefficients afterwards, giving the penalised estimators the scale-invariance nearest-signature has by construction. Applies to nnls_bvls, ridge and lasso only: nearest-signature is already scale-free and the matched filter is defined on physical magnitude.",
+    "solver_variant": "repaired",
+    "solver_variant_note": "NNLS via BVLS on [0, inf) for every row -- identical feasible set and identical objective, no fallback branch, so the estimator label is true of every solve. LASSO via a LARS-warm-started Lawson-Hanson active-set solve of the penalised normal equations, using a rank-revealing pseudo-inverse on the active block; identical objective to the coordinate-descent route, solved to the KKT conditions instead of to an iteration cap.",
+    "lasso_active_set_rounds": 200,
+    "lasso_rcond": 1e-12,
+    "kkt_tolerance": 1e-06
+  },
+  "hyperparameter_policy": "Reuse the repaired raw-column settings frozen by the established point-vs-set workstream; no Phase-8 truth is used for tuning and the same parameter values apply to all inverse arms.",
+  "candidate_equivalence": {
+    "raw_records_retained": true,
+    "primary_key": "parent_node_id",
+    "duplicate_class": {
+      "PN0466": [
+        "C6",
+        "C9"
+      ]
+    },
+    "coefficient_aggregation": "sum scores/coefficients at the same parent node",
+    "fit_score_aggregation": "maximum (most favourable) higher-is-better score at the same parent node",
+    "primary_macro_average": "equal weight over 9 unique parent locations",
+    "raw_exact_record": "secondary compatibility metric; PN0466 observation expanded analytically over C6/C9"
+  },
+  "ranking_and_sets": {
+    "ranking": "existing seeded-uniform point-vs-set tie policy extended to its declared near-tie rtol; ties are never resolved by candidate index, lexical id, or dictionary order",
+    "rank_rtol": 1e-09,
+    "rank_atol": 1e-12,
+    "fixed_top_k": [
+      1,
+      3,
+      5
+    ],
+    "support_threshold": 1e-12
+  },
+  "distance": {
+    "graph": "canonical parent",
+    "primary": "shortest parent pipe-path length in metres",
+    "secondary": "canonical parent hop count"
+  },
+  "gates": {
+    "A": "reference-state exact-linear estimator/alignment sanity",
+    "B": "reference-state nonlinear parent truth, no noise, every unique location and magnitude",
+    "C": {
+      "description": "stratified controlled-state Parent/Exact regression",
+      "state_ids": [
+        195,
+        34,
+        46,
+        126,
+        114
+      ]
+    },
+    "stop_policy": "do not run the full sweep if A-C do not pass",
+    "continuous_score_rtol": 2e-08,
+    "continuous_score_atol": 2e-10
+  },
+  "hypotheses": {
+    "H1": "Parent and Exact-reduced localisation should be identical or numerically equivalent.",
+    "H2": "Nearest Signature may degrade less on Map-reduced than amplitude-sensitive estimators.",
+    "H3": "Ridge, LASSO, NNLS and known-magnitude Oracle MF may be more affected by Map norm distortion.",
+    "H4": "Map-reduced C1 / PN0399 should be particularly difficult because its signature is near-unobservable.",
+    "H5": "Map reduction should introduce substantial C2 / C8 confusion.",
+    "H6": "Any Map localisation degradation should persist across the operating range, not only state 114."
+  },
+  "not_in_scope": [
+    "heuristic skeletonisation",
+    "sensor optimisation",
+    "candidate or demand redesign",
+    "multi-leak localisation",
+    "column-normalised inverse variants",
+    "new estimator families"
+  ]
+}

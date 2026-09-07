@@ -1,0 +1,151 @@
+{
+  "all_checks_passed": true,
+  "checks_run": 24,
+  "checks_failed": [],
+  "checks": [
+    {
+      "check": "source_snapshot_hashes_match",
+      "passed": true,
+      "detail": "5 files verified against PROVENANCE.md sha256"
+    },
+    {
+      "check": "raw_graph_statistics_match_canonical_generator",
+      "passed": true,
+      "detail": "raw nodes=4547 edges=2710 (expected 4547 / 2710)"
+    },
+    {
+      "check": "study_component_statistics_match_canonical_generator",
+      "passed": true,
+      "detail": "parent nodes=770 pipes=869 (expected 770 / 869)"
+    },
+    {
+      "check": "parent_node_ids_unique",
+      "passed": true,
+      "detail": "770 unique of 770"
+    },
+    {
+      "check": "parent_pipe_ids_unique",
+      "passed": true,
+      "detail": "869 unique of 869"
+    },
+    {
+      "check": "coordinate_keys_unique",
+      "passed": true,
+      "detail": "770 unique of 770"
+    },
+    {
+      "check": "all_pipes_reference_valid_parent_nodes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_self_loop_pipes_in_parent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source_asset_provenance_resolvable",
+      "passed": true,
+      "detail": "872 source records cover all 869 parent pipes"
+    },
+    {
+      "check": "every_parent_pipe_has_exactly_one_hydraulic_representative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "parent_network_connected",
+      "passed": true,
+      "detail": "required while the 770-node component scope is selected"
+    },
+    {
+      "check": "source_node_present_and_protected",
+      "passed": true,
+      "detail": "source=PN0000 asset=PCC_PWRS261 degree=1 protected=True"
+    },
+    {
+      "check": "degree_1_source_is_not_classified_removable",
+      "passed": true,
+      "detail": "PCC_PWRS261 has degree 1 and is protected regardless"
+    },
+    {
+      "check": "no_node_declared_exact_reduction_eligible",
+      "passed": true,
+      "detail": "hydraulic eligibility deliberately undetermined at parent stage"
+    },
+    {
+      "check": "attribute_real_imputed_counts_reconcile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attribute_sources_match_checked_in_canonical_metadata",
+      "passed": true,
+      "detail": "matches data/current/titahi_bay_gloaming_hill_n45_sensors12/metadata.json"
+    },
+    {
+      "check": "cleaning_exclusions_reconcile_with_source_record_count",
+      "passed": true,
+      "detail": "872 mapped + 2286 excluded == 3158 raw line-part records"
+    },
+    {
+      "check": "no_excluded_record_lacks_a_reason",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every_exclusion_reason_maps_to_a_documented_cleaning_rule",
+      "passed": true,
+      "detail": "reasons=['outside_selected_study_component', 'snapped_self_loop_within_snap_tolerance'] rules=['CR-1', 'CR-3']"
+    },
+    {
+      "check": "no_excluded_record_lacks_geometry",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "positive_lengths_and_diameters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_parent_demands_invented",
+      "passed": true,
+      "detail": "parent carries no demand vector and no zero-demand placeholder"
+    },
+    {
+      "check": "no_parent_sensors_or_leak_candidates_invented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "parallel_records_retained_not_dropped",
+      "passed": true,
+      "detail": "3 extra parallel records retained in-parent"
+    }
+  ],
+  "deterministic_regeneration": {
+    "second_build_performed": true,
+    "artefacts_compared": [
+      "component_audit.csv",
+      "component_audit_summary.json",
+      "excluded_source_records.csv",
+      "network_statistics.json",
+      "parallel_record_audit.csv",
+      "parent_network.json",
+      "parent_node_roles.csv",
+      "parent_nodes.csv",
+      "parent_pipe_source_records.csv",
+      "parent_pipes.csv",
+      "source_snapshot.json",
+      "validation_summary.json"
+    ],
+    "artefacts_differing": [],
+    "identical": true,
+    "parent_node_ids_identical": true,
+    "parent_pipe_ids_identical": true,
+    "excluded_from_comparison": [
+      "metadata.json (carries generated_at timestamp)"
+    ]
+  }
+}

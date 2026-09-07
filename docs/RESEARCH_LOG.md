@@ -1044,3 +1044,338 @@ to discard, not which to crown.
   coupling is now the only replicated interaction in the evidence base.
 - Evidence: `results/current/solver_placement_generalisation_pilot_v1/`, report
   `solver_placement_pilot_v1_report.md`.
+
+## 2026-08-26 — Canonical parent network for the Option B reduction study
+
+**Purpose**
+
+Build the common, provenance-preserving parent representation that
+`map_reduced`, `exact_reduced` and `heuristic_reduced` must all descend from,
+so reduction methods can later be compared without confounding them with
+different source assumptions. Deliberately **no** hydraulic reduction: no
+degree-2 contraction, parallel equivalence, dead-end pruning, demand
+aggregation, sensor mapping or leak-candidate mapping.
+
+**Source and experimental arms**
+
+- Built only from the frozen snapshot `map_backed_titahi_bay_20260613`
+  (`data/previous_generated/.../raw_gis/`), sha256-verified against its own
+  `PROVENANCE.md` on every build. No live GIS fetch.
+- The snapshot reproduces every raw/pre-reduction statistic in the checked-in
+  n45/s12 `metadata.json` exactly, but is **not** a proven byte-exact ancestor
+  of that dataset's 45-node/12-sensor selection. The two are therefore kept as
+  separate arms: `data/current/...n45_sensors12/` remains the historical
+  project baseline, and only the parent tree's own reductions are eligible for
+  strictly controlled reduction-method comparisons.
+
+**Pre-parent topology audit**
+
+- *Parallel records.* 22 endpoint pairs carry more than one source record (2
+  each). **None is a byte or geometry duplicate** — all 22 have distinct
+  geometry, distinct asset IDs and distinct attribute payloads. Ten differ in
+  GIS diameter, material or install year (distinct physical parallel records);
+  twelve differ only in geometry and asset ID (undetermined). Three fall inside
+  the study component, and all three differ in diameter: 150/100 mm STCL,
+  250/50 mm PE100+PE80, and 250/180 mm PE100. The existing generator keeps only
+  the shorter record, which for `PP0197` would discard the 250 mm record in
+  favour of a 180 mm one — a materially different Hazen-Williams resistance,
+  since `r ∝ D^-4.87`. The parent now retains **all** records under one
+  `parent_pipe_id`; nothing is dropped.
+- *Snapped self-loops.* All 426 records whose endpoints collapse to one node
+  are sub-tolerance geometry fragments: median geometric length 0.49 m, max
+  1.37 m, 423 of 426 under 1 m, total 215.71 m. All 426 have **distinct**
+  geometries and **distinct** asset IDs, so they are short real connector
+  segments (valve spool pieces, hydrant tees, short crossings), not repeated
+  geometry. 188 land on parent nodes (144 distinct nodes) totalling 108.05 m —
+  0.273% of the parent's 39,569.62 m. 194 create isolated raw nodes and are the
+  sole cause of all 194 singleton components. Cleaning rule **CR-1** excludes
+  them: their head difference is identically zero so they can carry no flow;
+  they remove no connectivity (merging endpoints can only add it); and giving
+  them distinct endpoints would fabricate a sub-tolerance node split producing
+  pathological near-zero-length resistances. Every one is retained in
+  `excluded_source_records.csv` with geometry and attributes.
+
+**Component-selection verdict: A**
+
+The 770-node component remains justified as the parent study network; no
+fragment is merged. 1841 of the raw graph's edges lie outside it, but 1807 are
+under 50 mm with a mean length of 4.6 m — property service laterals — against a
+study component whose median diameter is 100 mm and mean pipe length 45.5 m.
+Only 21 discarded edges are ≥100 mm, in 12 components. Of the 169 multi-node
+components within 5 m of the study component, only 4 contain any pipe ≥50 mm.
+
+Two source/boundary assets were found outside the study component and both are
+recorded rather than merged:
+
+- The **Gloaming Hill reservoir's own outlet manifold** (`PCC_PWRS261`) is a
+  separate 7-node / 7-edge cluster of 150–250 mm CI/DI pipe, 18.55 m from the
+  study component across a stretch the public GIS does not digitise. The
+  canonical source node sits at a *Dead End* fitting 9.76 m from the tank. The
+  manifold is **upstream of the fixed-head source boundary**, so under this
+  project's single-source fixed-head model it is hydraulically inert; merging it
+  would require fabricating a connector asset that does not exist in the source.
+- The **Tuna Terrace reservoir** (`PCC_PWRS263`) cluster is only 1.52 m from the
+  study component but belongs to the **Pikarere** DMA. Merging it would
+  introduce a second source and change the stated single-source research scope.
+
+This is a defensibility verdict for the stated research scope, not a claim that
+the public GIS is complete or that the study component is the true DMA extent.
+
+**Parent identities and provenance**
+
+- `parent_node_id` `PN0000`–`PN0769` (source at index 0, remainder ordered by
+  latitude then longitude) and `parent_pipe_id` `PP0001`–`PP0869` (ordered by
+  node-index pair). Both deterministic for this frozen snapshot and independent
+  of any reduced-network numbering. A `coordinate_key` (lat_lon at 7 dp) gives a
+  numbering-independent cross-check. Wellington Water asset IDs are kept in
+  separate columns and never overloaded as parent identities. Stability is
+  claimed only within this frozen source, not across future live fetches.
+- Record accounting closes exactly: 3158 raw line-part records = 872 mapped into
+  the parent + 426 excluded (CR-1) + 1860 excluded (CR-3, outside the study
+  component).
+
+**Outcome**
+
+770 nodes, 869 pipes, connected, 100 independent loops, 39,569.62 m of water
+main. Attribute coverage: length and diameter 100% real, material 96.1% real,
+install year 42.9% real, Hazen-Williams C 100% imputed from material profile.
+Only the source/boundary node is protected; `PN0000` has **degree 1** and is
+protected regardless, and every node's `hydraulic_reduction_eligibility` is
+`undetermined_parent_roles_not_yet_defined` because parent demand/sensor/leak
+roles do not exist yet. No demands, sensors or leak candidates were invented,
+and zero demand was deliberately not assigned as a placeholder.
+
+24 package validation checks pass; two independent builds from the frozen source
+produce byte-identical artefacts and identical identities. The full regression
+suite is unchanged against its pre-change baseline in this environment (25
+failed / 380 passed / 11 skipped before; 25 failed / 397 passed / 11 skipped
+after — byte-identical failure set, plus 17 new parent contract tests).
+
+- Evidence: `data/network_design/titahi_bay_gloaming_hill/parent/`, dataset card
+  `DATASET_CARD.md`, builder `scripts/network_design/build_parent_network.py`,
+  contract tests `tests/test_canonical_parent_network.py`.
+
+## 2026-08-26 — Controlled map_reduced arm and shared parent-coordinate roles
+
+**Purpose**
+
+Build the CONTROL experiment for the Option B reduction study: the existing
+map-reduction methodology applied to the frozen canonical parent, plus the
+shared experimental roles expressed in parent coordinates so every later arm
+faces the same spatial support. Deliberately stops before any exact hydraulic
+contraction.
+
+**Locked hydraulic parent semantics**
+
+The canonical parent's solver-facing graph carries exactly one hydraulic
+representative per endpoint pair. That representative-only parallel handling is
+recorded as a **canonical-parent modelling assumption for the core experiment**
+and is shared identically by `map_reduced`, `exact_reduced` and
+`heuristic_reduced`. `PP0197`'s representative was deliberately **not** switched
+to its 250 mm alternate record: changing it would move the shared hydraulic
+parent underneath every arm and would let `exact_reduced` use parallel-aware
+physics while `map_reduced` used representative-only physics. The
+non-representative records remain fully retained in parent provenance, and a
+parallel-aware sensitivity study is left as possible future work.
+
+**Controlled arm**
+
+45 nodes / 61 pipes / 12 sensors / 10 leak candidates on 9 distinct nodes;
+0.721273 L/s total base demand; hydraulic solve converges at residual
+2.69e-13 in 188 iterations. The canonical parent is the only graph input and is
+re-verified against its own `MANIFEST.json` before anything is produced; no GIS
+reconstruction and no live ArcGIS access occur.
+
+Scientific behaviour is unchanged because every step calls the existing
+generator functions directly — `reduce_asset_graph_if_needed`,
+`choose_sensor_nodes`, `build_nodes_dataframe`, `build_pipes_dataframe`,
+`generate_demand_timeseries`, `generate_leak_tables` — in the generator's own
+order at seed 20260606 with the historical package's configuration. The single
+edit to the generator is additive: `attrs_from_path` now also records the
+ordered path (`path_node_indices`, `path_parent_node_ids`,
+`path_parent_pipe_ids`). No aggregated value changes and every existing output
+column is untouched, because all consumers read edge attributes by explicit key.
+
+**Parent identity carried, not inferred**
+
+`parent_node_id` travels as a node attribute through the reducer's node copy and
+through `relabel_nodes`, so the 0..44 relabelling never loses it. All 45 reduced
+nodes resolve to exactly one `PN####` with no duplicates, and all 61 reduced
+pipes carry an ordered parent path whose contiguity, endpoint agreement,
+`PP####` resolution and summed length are validated against the canonical
+parent. Nothing is matched geometrically.
+
+**Shared roles in parent coordinates**
+
+Roles were lifted through the crosswalk only: 45 comparison anchors, 44
+experimental-demand nodes, 12 sensors, 9 leak-candidate nodes (10 candidate
+records; `PN0466` carries two), 1 source/boundary. The protected set is exactly
+the union of those roles — **45 protected, 725 not protected** — and every
+applicable reason is recorded rather than only the first. No node is marked
+exact-reduction eligible; all 770 record
+`exact_reduction_eligibility = not_yet_determined_next_phase`. Topological class
+is carried through from the parent package unchanged and kept separate.
+
+**Demand semantics**
+
+The lifted demands are **experimental control demands**, not a claim about real
+water demand in Titahi Bay / Gloaming Hill. `experimental_demand = 0` on 726
+parent nodes means no load was assigned under this controlled synthetic
+experiment, not that true physical demand is zero. Totals reconcile exactly:
+0.721273 L/s in both arms with 0.0 difference, and 0.0 maximum absolute
+difference across all 336 demand states.
+
+**Relationship to the historical n45/s12 package**
+
+Distinct datasets, and deliberately not forced to match. The historical package
+came from an uncommitted live GIS fetch and remains prior-project continuity
+evidence; it is not the controlled arm's parent. The controlled arm's shared RNG
+stream starts fresh because the raw-GIS ingestion draws now happen during parent
+construction — the documented reason the two selections differ. Descriptively:
+45/45 nodes, 61/61 pipes, 12/12 sensors, 12 vs 10 leak candidates, and by exact
+coordinate 42 of 45 retained nodes, 11 of 12 sensor locations and 4
+leak-candidate locations coincide. Node indices are meaningless across arms
+since each relabels 0..44 independently. All of this is documentation only; no
+geometric matching was used to define any controlled role.
+
+**Outcome**
+
+32 package validation checks pass; two probe builds with a pinned timestamp
+produce byte-identical artefacts across every file, including `metadata.json`
+and `network.json`. The canonical parent package, `data/current/**` and the
+frozen raw GIS are unchanged.
+
+- Evidence: `data/network_design/titahi_bay_gloaming_hill/map_reduced/` and
+  `.../parent_experiment/`, builder
+  `scripts/network_design/build_map_reduced_controlled.py`, contract tests
+  `tests/test_controlled_map_reduced_arm.py`.
+
+## 2026-08-28 — Controlled leak-localisation estimator validation (Phase 8)
+
+**Question and frozen protocol**
+
+Test whether network representation alone changes leak localisation when every
+arm receives exactly the same canonical-parent nonlinear truth and noise. The
+preregistration was written before gates or results and is retained as
+`localisation_validation/PREREGISTRATION.json` with SHA-256
+`2F9973CD6448B6EE2550920BC9512DD0E7B07F14A3CAE3894CA862C10F0E93B4`.
+The five existing estimators were NNLS/BVLS, nearest signature, Ridge, LASSO,
+and the known-magnitude Oracle matched filter. Ridge and LASSO kept the frozen
+raw-column settings of relative alpha `1e-4` and alpha `1e-6`; no column
+normalisation or estimator redesign was introduced.
+
+**Scope and gates**
+
+- 336 controlled demand states; 9 unique parent locations and 10 raw candidate
+  records; 12 sensors.
+- Single leaks at 5%, 10%, and 20% of each state's total controlled
+  consumption.
+- No-noise observations plus 30 replicates of 0.1 mm Gaussian sensor noise,
+  generated once and shared across Parent, Exact, and Map.
+- 9,072 canonical-parent nonlinear leak scenarios, 281,232 primary
+  unique-location observations, and 4,218,480 raw estimator rows.
+- Gates A, B, and C passed; the full Parent/Exact equivalence audit passed.
+
+NNLS and LASSO sometimes split coefficients differently across raw duplicate
+records C6/C9, both at `PN0466`. Singleton scores, duplicate-class totals,
+unique-location rankings, supports, and metrics matched. Treating the arbitrary
+duplicate allocation as a raw-rank failure would have contradicted the frozen
+equivalence-aware primary estimand, so the raw mismatch is retained as audit
+evidence rather than promoted into an artificial gate failure.
+
+**Headline unique-location Top-1 at 0.1 mm noise**
+
+| Estimator | Parent | Exact | Map | Map minus Parent |
+| --- | ---: | ---: | ---: | ---: |
+| NNLS/BVLS | 0.529 | 0.529 | 0.327 | -0.202 |
+| Nearest signature | 0.598 | 0.598 | 0.436 | -0.162 |
+| Ridge | 0.302 | 0.302 | 0.361 | +0.059 |
+| LASSO | 0.531 | 0.531 | 0.326 | -0.206 |
+| Oracle matched filter | 0.666 | 0.666 | 0.133 | -0.533 |
+
+H2 (nearest signature is most robust) was not supported because Ridge improved
+more. H3 (all amplitude-sensitive methods degrade under Map) was not supported
+because Ridge improved. H4 was supported: Map C1 Top-1 was 0.118 versus 0.341
+for the other locations. H5 was supported: Map C2/C8 cross-confusion was
+0.00739 versus 0.000112 for Parent. H6 was supported: Map was below Parent in
+1,427 of 1,680 state-estimator rows.
+
+**Runtime, determinism, and boundary**
+
+Parent truth generation took 10,552.1 measured seconds and the inverse stage
+took 785.7 seconds. The retained raw arrays have the declared shapes and finite
+sample checks, every solver arm reports zero fallbacks and zero unconverged
+cases, and the independent determinism check passed for noise plus the base and
+five selected truth states. The optional within-arm nonlinear diagnostic was
+deferred because it would require 18,144 additional non-primary solves; inverse
+runtime is not a substitute because every inverse matrix is 12 x 10.
+
+At the Phase 8 boundary this evidence supplied decision inputs but made no
+heuristic-reduction go/no-go decision. It did not modify the canonical parent,
+the controlled Map/Exact arms, frozen protocols, or `data/current/**`. The
+Phase 9 entry below records the subsequent Outcome A decision.
+
+- Evidence:
+  `data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
+- Builder: `scripts/network_design/build_localisation_validation.py`.
+- Shared methods: `scripts/network_design/localisation_validation.py`.
+- Contract tests: `tests/test_localisation_validation.py`.
+
+## 2026-08-28 — Exact-sufficiency closeout (Phase 9)
+
+**Decision criteria and evidence gap**
+
+The fidelity, runtime/manageability, complexity, and research-value criteria
+were written to `phase9_decision/DECISION_CRITERIA.json` before the supplemental
+benchmark. All eight upstream evidence manifests verified. Phase 8 had measured
+canonical-Parent truth generation (10,552.1 s for 9,072 scenarios) and inverse
+evaluation, but its 12 x 10 inverse timings could not answer the hydraulic
+network-speed question and it had no matched Exact/Map truth timing.
+
+**Small matched benchmark**
+
+Phase 9 reused the frozen arm loaders and changed no scientific input. It timed
+base plus states 195 (minimum demand), 34 (upper-middle/median demand), and 114
+(peak demand), with one baseline and nine unique-location 10%-leak solves per
+state. Three repetitions used a monotonic wall clock, one unmeasured warm-up per
+arm, and deterministic arm-order rotation. Median 40-solve suite times were
+44.739 s for Parent, 0.589 s for Exact, and 0.242 s for Map: observed speed-ups
+of 75.95x and 184.84x relative to Parent. These are empirical ratios, not
+asymptotic claims. An Exact 337 x 11-solve planning projection is 54.2 s; it is
+not a measured full sweep.
+
+**Scientific closeout and Ridge interpretation**
+
+Exact passes hydraulic, sensitivity, ambiguity, deduplicated rank, primary
+point and shortlist/set localisation, magnitude, state, and noise checks.
+Secondary raw-record LASSO/NNLS summaries can differ because coefficient mass
+between C6 and C9 at the same Parent node is non-identifiable; primary
+unique-location rankings and metrics match.
+
+Ridge's noisy Map-minus-Parent Top-1 gain (+0.059) is not broad: C2, C8,
+C6/C9, and C7 improve while C1, C3, C4, C5, and C10 deteriorate. Across states,
+253 improve and 83 deteriorate, but no-noise Top-1 falls from 0.889 to 0.444,
+Top-5 under noise falls from 0.787 to 0.701, and median relative coefficient
+error worsens from 0.770 to 0.957. Physical-distance summaries improve, showing
+that different metrics can move in different directions. The evidence supports
+an estimator-dependent interaction with the misspecified matrix but does not
+isolate one causal mechanism.
+
+**Decision**
+
+Outcome A: stop at exact reduction. The 179-node `exact_reduced` arm is the
+recommended representation for downstream controlled work. No remaining
+workflow is materially blocked, and the approximation, objective-selection,
+ordering/search, validation, and reporting burden of a new heuristic arm is not
+justified. Phase 10 is neither scientifically nor computationally necessary for
+the stated project objective and was not implemented.
+
+- Evidence: `data/network_design/titahi_bay_gloaming_hill/phase9_decision/`.
+- Builder: `scripts/network_design/build_phase9_decision.py`.
+- Pure helpers: `scripts/network_design/phase9_decision.py`.
+- Contract tests: `tests/test_phase9_decision.py`.
+- Workstream index:
+  `data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`.
+  Its companion `NETWORK_REDESIGN_CLOSEOUT.csv` is the final report-ready
+  Parent/Exact/Map table. The `heuristic_reduced/` directory contains only an
+  inactive explanatory README; no Phase 10 scientific output exists.

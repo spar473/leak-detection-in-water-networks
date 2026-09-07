@@ -1,0 +1,103 @@
+{
+  "total_components": 1939,
+  "study_component_rank": 0,
+  "study_component_nodes": 770,
+  "study_component_edges": 869,
+  "study_component_pipe_length_m": 39569.62,
+  "discarded_components": 1938,
+  "discarded_nodes": 3777,
+  "discarded_edges": 1841,
+  "discarded_pipe_length_m": 8429.41,
+  "singleton_components": 194,
+  "multi_node_discarded_components": 1744,
+  "discarded_edges_by_diameter_class": {
+    "under_50_mm": 1807,
+    "50_to_under_100_mm": 13,
+    "100_mm_and_over": 21
+  },
+  "multi_node_discarded_within_gap_m": {
+    "1.0": 1,
+    "2.0": 49,
+    "5.0": 169,
+    "10.0": 329,
+    "25.0": 806,
+    "50.0": 1341,
+    "100.0": 1686
+  },
+  "components_with_a_distribution_main_100mm_plus": 12,
+  "reservoir_assets": [
+    {
+      "asset_id": "PCC_PWRS261",
+      "dma_zone": "Gloaming_Hill",
+      "alias": "Gloaming Hill",
+      "lon": 174.84980009789086,
+      "lat": -41.10738446209887
+    },
+    {
+      "asset_id": "PCC_PWRS263",
+      "dma_zone": "Pikarere",
+      "alias": "Tuna Terrace",
+      "lon": 174.82801986483312,
+      "lat": -41.11142952363543
+    }
+  ],
+  "selection_verdict": {
+    "verdict": "A",
+    "verdict_text": "The 770-node component remains justified as the parent study network. No fragment is merged.",
+    "evidence": {
+      "discarded_edge_scale": {
+        "study_component_median_diameter_mm": 100.0,
+        "study_component_edges": 869,
+        "study_component_pipe_length_m": 39569.62,
+        "study_component_mean_pipe_length_m": 45.535,
+        "discarded_edges": 1841,
+        "discarded_pipe_length_m": 8429.41,
+        "discarded_mean_pipe_length_m": 4.579,
+        "discarded_edges_by_diameter_class": {
+          "under_50_mm": 1807,
+          "50_to_under_100_mm": 13,
+          "100_mm_and_over": 21
+        }
+      },
+      "near_miss_check": {
+        "multi_node_components_within_5m": 169,
+        "of_those_with_any_pipe_50mm_or_more": 4,
+        "of_those_with_any_pipe_100mm_or_more": 1,
+        "interpretation": "The near-miss population is overwhelmingly 20-25 mm property laterals whose main-side endpoint was digitised one to five metres off the main; that is a service connection, not a missing distribution main."
+      },
+      "components_reviewed_individually": 12,
+      "source_boundary_assets_found_outside_the_study_component": [
+        {
+          "component_rank": 1,
+          "nodes": 7,
+          "edges": 7,
+          "max_diameter_mm": 250.0,
+          "total_pipe_length_m": 21.71,
+          "reservoir_asset_id": "PCC_PWRS261",
+          "reservoir_dma": "Gloaming_Hill",
+          "reservoir_distance_m": 8.95,
+          "min_gap_to_study_component_m": 18.554
+        },
+        {
+          "component_rank": 11,
+          "nodes": 3,
+          "edges": 3,
+          "max_diameter_mm": 150.0,
+          "total_pipe_length_m": 6.12,
+          "reservoir_asset_id": "PCC_PWRS263",
+          "reservoir_dma": "Pikarere",
+          "reservoir_distance_m": 8.952,
+          "min_gap_to_study_component_m": 1.517
+        }
+      ]
+    },
+    "reasoning": [
+      "The Gloaming Hill reservoir's own outlet manifold is a separate 7-node / 7-edge component of 150-250 mm CI/DI pipe, 18.55 m from the study component across a stretch that the public GIS simply does not digitise. It sits UPSTREAM of the fixed-head source boundary, so under this project's single-source fixed-head model it is hydraulically inert; merging it would require fabricating a connector asset that does not exist in the source data. Recorded, not merged.",
+      "The second reservoir cluster (PCC_PWRS263, Tuna Terrace) belongs to the Pikarere DMA, not Titahi Bay / Gloaming Hill. Merging it would introduce a second source and change the stated single-source research scope.",
+      "Apart from those two reservoir clusters, every remaining component containing a >= 100 mm main is a one- or two-pipe fragment of at most ~210 m, all at least 11 m from the study component (most far further, up to 115 m). None is within snapping distance of a study-component main, and none carries a source, boundary or control asset. Only 21 of the 1841 discarded edges are 100 mm or larger.",
+      "The remaining discarded population is service-connection scale: 1807 of 1841 discarded edges are under 50 mm, with a mean length of ~4.6 m, against a study component whose median diameter is 100 mm and whose mean pipe length is ~45.5 m. Of the 169 multi-node components lying within 5 m of the study component, only 4 contain any pipe of 50 mm or more.",
+      "The 194 singleton components exist only because a sub-tolerance self-loop record created an isolated node (cleaning rule CR-1); they contain no surviving pipe at all."
+    ],
+    "not_claimed": "This is a defensibility verdict for the stated single-source Titahi Bay / Gloaming Hill research scope, not a claim that the public GIS is complete or that the study component is the true physical DMA extent."
+  }
+}

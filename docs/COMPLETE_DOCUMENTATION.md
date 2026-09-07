@@ -1,6 +1,7 @@
 # P4P Water Leak Localisation: Complete Documentation
 
-> **Current scope and freshness (audited 2026-07-22):** This is the
+> **Current scope and freshness (audited 2026-07-22; navigation updated
+> 2026-08-28):** This is the
 > intentionally comprehensive repository reference. The audit covered the
 > tracked project source, tests, configuration, canonical documentation, data
 > layout, result layout, frozen validation packages, and closed research
@@ -15,8 +16,9 @@
 > explicitly historical; they must not override the current reference. For a
 > concise orientation start with `PROJECT_GUIDE.md`; for executable commands
 > use `REPRODUCTION.md`; for dated decisions and failed approaches use
-> `RESEARCH_LOG.md`; and for frozen gates use `VALIDATION_CONTRACTS.md`. The
-> July 2 branch snapshot remains at `archive/COMPLETE_DOCUMENTATION.md`.
+> `RESEARCH_LOG.md`; for frozen gates use `VALIDATION_CONTRACTS.md`; and for
+> future figure design and QA use `FIGURE_GUIDE.md`. The July 2 branch snapshot
+> remains at `archive/COMPLETE_DOCUMENTATION.md`.
 
 ## Current-reference contents
 
@@ -63,7 +65,10 @@ Canonical evidence locations are:
 - `results/workstreams/epanet_large_network_closure_v2/`;
 - `results/workstreams/epanet_datum_and_fragility_validation_v1/`;
 - `results/current/titahi_bay_gloaming_hill_n45_sensors12/` for the canonical
-  nonlinear and ML benchmark track.
+  nonlinear and ML benchmark track;
+- `data/network_design/titahi_bay_gloaming_hill/` for the controlled Option B
+  Parent, Map, Exact, hydraulic, sensitivity, Phase 8 localisation, and Phase 9
+  exact-sufficiency closeout evidence.
 
 ### Sensor-placement follow-on status
 
@@ -191,6 +196,66 @@ perturbation stress materially degraded Top-1 from `1e-8 m` in every network
 size. These workstreams close the matched-equation algebraic and numerical
 sensitivity questions only; they do not revise frozen Phase 3, provide
 independent nonlinear truth, or support operational claims.
+
+### Option B controlled network-reduction evidence
+
+The Option B workstream uses one 770-node, 869-pipe canonical parent and shared
+parent-coordinate sensors, demands, leak candidates, and comparison anchors.
+The controlled Map arm has 45 nodes and 61 pipes; the analytically exact arm
+has 179 nodes and 259 pipes. Across 336 demand states, Exact retained-node
+heads match Parent within 2.60e-18 m and its sensitivity signatures and
+ambiguity structure match to numerical precision. Map reaches 0.3819 m maximum
+anchor-head error and materially changes the sensitivity geometry.
+
+Phase 8 completes the corresponding inverse test. For each of 9,072 single-leak
+scenarios, canonical-parent nonlinear truth and the same noise realization are
+fed to Parent, Exact, and Map inverse representations. The design covers nine
+unique candidate locations (10 raw records), three state-relative magnitudes,
+no noise and 30 replicates of 0.1 mm noise, and five established estimators.
+All gates and the full Parent/Exact equivalence audit pass. Under 0.1 mm noise,
+Exact Top-1 equals Parent for every estimator; Map-minus-Parent ranges from
+-0.533 to +0.059. The effect is estimator-dependent: Ridge improves while
+NNLS, nearest signature, LASSO, and the known-magnitude Oracle matched filter
+degrade. C1 near-unobservability, C2/C8 cross-confusion, and across-state Map
+degradation diagnostics are supported; the preregistered nearest-signature and
+uniform amplitude-sensitive degradation expectations are not.
+
+C6/C9 are duplicate physical candidates at `PN0466`. NNLS and LASSO may divide
+their raw coefficients differently, but singleton scores, summed duplicate
+mass, unique-location rankings, supports, and metrics match across Parent and
+Exact. Phase 8 retains the raw mismatch while making physical-location scoring
+primary. Evidence and its manifest are under
+`data/network_design/titahi_bay_gloaming_hill/localisation_validation/`.
+
+Phase 9 closed the remaining decision gap without rerunning the scientific
+experiment. Criteria were fixed before a small matched forward benchmark over
+base, minimum-demand state 195, median-demand state 34, and peak-demand state
+114. Each repeated arm suite contained one baseline and nine unique-location
+10%-leak solves per state. Median 40-solve wall times were 44.739 s for Parent,
+0.589 s for Exact, and 0.242 s for Map, corresponding to observed Parent/arm
+speed-ups of 75.95x and 184.84x. Exact's all-five-estimator Phase 8 inverse time
+is 163.6 s, and its 337 x 11-solve planning projection is 54.2 s. The latter is
+an empirical median-solve projection, not a measured full sweep or an
+asymptotic claim.
+
+The exact closeout passes across hydraulics, sensitivity, ambiguity,
+deduplicated rank, primary point and set localisation, magnitude, state, and
+noise metrics. Ridge's noisy Map Top-1 gain is concentrated in four locations;
+five locations deteriorate, no-noise performance and noisy Top-5 worsen, and
+relative coefficient calibration worsens. The evidence does not establish one
+causal mechanism or make Map a better representation.
+
+The resulting **Outcome A** stops at Exact. The 179-node analytically exact
+reduction is the recommended representation for downstream controlled work;
+Phase 10 heuristic skeletonisation is neither scientifically nor
+computationally necessary for the stated objective and was not implemented.
+The compact evidence and manifest are under
+`data/network_design/titahi_bay_gloaming_hill/phase9_decision/`.
+The repository-level closeout index is
+`data/network_design/titahi_bay_gloaming_hill/NETWORK_REDESIGN_MANIFEST.json`,
+with the report-ready comparison in `NETWORK_REDESIGN_CLOSEOUT.csv`. The final
+methods summary, Phase 0-10 status, and consolidated limitations register are
+maintained in `docs/network_redesign_option_b_design_note.md`.
 
 ### Current nonlinear and ML evidence summary
 
@@ -884,9 +949,11 @@ The active reading path is:
 3. `docs/REPRODUCTION.md` for environments, safe output rules, and exact
    commands;
 4. `docs/RESEARCH_LOG.md` for chronology, failures, and decisions;
-5. this comprehensive document; and
+5. this comprehensive document;
 6. optional `docs/VALIDATION_CONTRACTS.md` when exact validation mapping is
-   needed.
+   needed; and
+7. optional `docs/FIGURE_GUIDE.md` when designing or reviewing a new discussion,
+   paper, report, or presentation figure.
 
 `docs/REPOSITORY_MAINTENANCE.md` is operational infrastructure loaded through
 root `AGENTS.md`. `docs/reports/EPANET_MATCHED_EQUATION_VALIDATION_REPORT.md`
@@ -1963,6 +2030,11 @@ The normal reader-facing path is now exactly `README.md`, `PROJECT_GUIDE.md`,
 `VALIDATION_CONTRACTS.md` is the one optional active validation guide. It
 combines the shared evidence rules, phase sequence, gate meanings, outcomes, and
 an exact map to the archived authorities.
+
+On 2026-08-18, `FIGURE_GUIDE.md` was added as a separate optional specialist
+design and QA guide for future figures. It does not alter this scientific
+authority chain and cannot supersede retained evidence, a protocol, or a
+result-specific figure guide/manifest.
 
 The source protocols and closeouts were moved rather than deleted. Their names
 and contents remain unchanged under `docs/archive/frozen_validation/`, and that
@@ -3816,6 +3888,7 @@ P4P/
 |   |-- REPRODUCTION.md
 |   |-- RESEARCH_LOG.md
 |   |-- COMPLETE_DOCUMENTATION.md
+|   |-- FIGURE_GUIDE.md
 |   |-- VALIDATION_CONTRACTS.md
 |   |-- REPOSITORY_MAINTENANCE.md
 |   `-- archive/

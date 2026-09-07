@@ -1,0 +1,10 @@
+order,criterion,evidence,exact_result,implication
+1,Hydraulic fidelity,336 controlled states,max retained-node difference 2.60e-18 m; PASS,preserved to numerical precision
+2,Sensitivity fidelity,337 states,max A-entry difference 1.085e-13; PASS,preserved to numerical precision
+3,Localisation fidelity,"5 estimators; point, set, magnitude, state, noise",primary location-aware metrics match; magnitude deltas are numerical,no measured inverse-task information loss
+4,Node reduction,770 to 179,76.75% fewer nodes,substantial exact simplification already achieved
+5,Edge reduction,869 to 259,70.20% fewer hydraulic edges,substantial exact simplification already achieved
+6,Runtime reduction,"matched 40-solve suite, 3 repetitions",75.95x Parent/Exact observed speed-up,meets the pre-fixed runtime rule
+7,Remaining workflow cost,measured suite plus planning projection,Exact suite median 0.59 s; projected full 337x11 solve workload 54.2 s,operationally manageable
+8,Additional heuristic complexity,methodological assessment,"new approximation, objective, ordering, search, arm and validation burden",not justified without a blocked workflow
+9,Scientific need,stated sparse-sensing localisation objective,smallest possible network is not required,Phase 10 adds no necessary project answer

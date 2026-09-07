@@ -1,0 +1,196 @@
+{
+  "all_checks_passed": true,
+  "checks_run": 32,
+  "checks_failed": [],
+  "checks": [
+    {
+      "check": "controlled_network_has_target_node_count",
+      "passed": true,
+      "detail": "45 nodes (target 45)"
+    },
+    {
+      "check": "controlled_network_is_connected",
+      "passed": true,
+      "detail": "61 pipes"
+    },
+    {
+      "check": "controlled_network_source_is_node_zero",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sensor_count_matches_target",
+      "passed": true,
+      "detail": "12 sensors"
+    },
+    {
+      "check": "leak_candidate_count_matches_target",
+      "passed": true,
+      "detail": "10 candidates"
+    },
+    {
+      "check": "no_sensor_is_the_source_node",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every_reduced_node_maps_to_exactly_one_parent_id",
+      "passed": true,
+      "detail": "45 mappings"
+    },
+    {
+      "check": "no_duplicate_reduced_to_parent_mapping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all_mapped_parent_ids_exist_in_the_canonical_parent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "parent_identity_was_carried_not_inferred",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every_reduced_edge_has_a_contiguous_valid_parent_path",
+      "passed": true,
+      "detail": "61 paths verified"
+    },
+    {
+      "check": "every_referenced_parent_pipe_id_exists",
+      "passed": true,
+      "detail": "282 distinct PP#### referenced by 61 reduced pipes"
+    },
+    {
+      "check": "aggregated_path_length_matches_parent_path_length",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reduced_edge_count_matches_crosswalk",
+      "passed": true,
+      "detail": "61 rows / 61 pipes"
+    },
+    {
+      "check": "all_sensors_map_exactly_to_parent_ids",
+      "passed": true,
+      "detail": "12 sensor parent nodes"
+    },
+    {
+      "check": "all_leak_candidates_map_exactly_to_parent_ids",
+      "passed": true,
+      "detail": "10 candidates on 9 parent nodes"
+    },
+    {
+      "check": "no_nearest_coordinate_mapping_was_required",
+      "passed": true,
+      "detail": "all roles descend from carried parent_node_id values"
+    },
+    {
+      "check": "base_demand_totals_reconcile",
+      "passed": true,
+      "detail": "map_reduced 0.721273 lps vs parent lift 0.721273 lps"
+    },
+    {
+      "check": "per_state_demand_totals_reconcile",
+      "passed": true,
+      "detail": "336 states, max abs difference 0.000e+00 lps"
+    },
+    {
+      "check": "every_controlled_reduced_node_is_a_comparison_anchor",
+      "passed": true,
+      "detail": "45 anchors"
+    },
+    {
+      "check": "anchor_set_equals_the_crosswalk_parent_set",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source_present_and_protected",
+      "passed": true,
+      "detail": "PN0000 reasons=source_boundary|comparison_anchor"
+    },
+    {
+      "check": "all_sensor_nodes_protected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all_leak_candidate_nodes_protected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all_experimental_demand_nodes_protected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all_comparison_anchors_protected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "protected_set_is_exactly_the_union_of_declared_roles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_node_marked_exact_reduction_eligible",
+      "passed": true,
+      "detail": "hydraulic eligibility deferred to the next phase"
+    },
+    {
+      "check": "topological_class_kept_separate_and_populated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_live_gis_access",
+      "passed": true,
+      "detail": "the canonical parent package is the only graph input; no network calls are made"
+    },
+    {
+      "check": "canonical_parent_package_matches_its_manifest",
+      "passed": true,
+      "detail": "re-verified during load; a mismatch raises before any output is produced"
+    },
+    {
+      "check": "representative_only_parallel_semantics_preserved",
+      "passed": true,
+      "detail": "the shared hydraulic parent is unchanged for every arm"
+    }
+  ],
+  "deterministic_regeneration": {
+    "second_build_performed": true,
+    "artefacts_compared": [
+      "demand_timeseries.csv",
+      "leak_candidates.csv",
+      "leak_events.csv",
+      "map_reduced_edge_parent_paths.csv",
+      "map_reduced_node_parent_crosswalk.csv",
+      "metadata.json",
+      "network.json",
+      "nodes.csv",
+      "parent_experiment_definition.json",
+      "parent_experimental_demand_timeseries.csv",
+      "parent_experimental_roles.csv",
+      "pipes.csv",
+      "sensor_nodes.csv",
+      "validation_summary.json"
+    ],
+    "artefacts_differing": [],
+    "identical": true,
+    "node_crosswalk_identical": true,
+    "edge_crosswalk_identical": true,
+    "sensor_nodes_identical": true,
+    "parent_node_id_mapping_identical": true,
+    "comparison_method": "Both probe builds pin generated_at, so every artefact -- including metadata.json and network.json, which embeds the metadata block -- is compared byte-for-byte. Nothing is excluded from the comparison.",
+    "pinned_value": {
+      "generated_at": "1970-01-01T00:00:00+00:00"
+    }
+  }
+}

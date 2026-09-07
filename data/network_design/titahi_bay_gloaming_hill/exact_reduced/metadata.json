@@ -1,0 +1,28 @@
+{
+  "dataset_id": "titahi_bay_gloaming_hill_exact_reduced_v1",
+  "generated_at": "2026-08-26T12:16:07+00:00",
+  "generator": "scripts/network_design/build_exact_reduced.py",
+  "python": "3.12.10",
+  "numpy": "2.0.0",
+  "derives_from": {
+    "parent_manifest_sha256": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+    "parent_experiment_manifest_sha256": "0882cbef0fe42372e75e294d0557e39e08d4c98b1326d9d6e02f61ae5e57d2d7",
+    "map_reduced_manifest_sha256": "daa5e334b4a27e1550e93584157adbd2d6a205c2aa9213f21e478ffbbb79fc52",
+    "source_snapshot_id": "map_backed_titahi_bay_20260613"
+  },
+  "not_implemented_here": [
+    "sensitivity matrices",
+    "cosine/signature comparisons",
+    "ambiguity matrices",
+    "singular-value analysis",
+    "Nearest Signature",
+    "Ridge",
+    "LASSO",
+    "NNLS",
+    "Oracle MF",
+    "heuristic skeletonisation",
+    "sensor optimisation",
+    "new demands",
+    "new leak candidates"
+  ]
+}

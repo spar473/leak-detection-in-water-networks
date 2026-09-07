@@ -1,0 +1,49 @@
+{
+  "source_snapshot_id": "map_backed_titahi_bay_20260613",
+  "snapshot_dir": "C:\\Users\\spar473\\Downloads\\P4P\\data\\previous_generated\\map_backed_titahi_bay_20260613\\raw_gis",
+  "arcgis_service_url": "https://gis.wellingtonwater.co.nz/server1/rest/services/Councils/PCC_3_Waters_Underground_Services/MapServer",
+  "files": {
+    "water_fittings_nodes.geojson": {
+      "present": true,
+      "sha256": "8fcf500853257f9221840fb0e784425cd37f6aa4f16e138078de702765a3e35e",
+      "sha256_expected": "8fcf500853257f9221840fb0e784425cd37f6aa4f16e138078de702765a3e35e",
+      "bytes": 955067,
+      "bytes_expected": 955067,
+      "matches_expected": true
+    },
+    "water_hydrants.geojson": {
+      "present": true,
+      "sha256": "c3f959b9c8b6cde48d5a42382934f445ff5179f543094051192eb5c00b5a39a0",
+      "sha256_expected": "c3f959b9c8b6cde48d5a42382934f445ff5179f543094051192eb5c00b5a39a0",
+      "bytes": 289513,
+      "bytes_expected": 289513,
+      "matches_expected": true
+    },
+    "water_pipes.geojson": {
+      "present": true,
+      "sha256": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+      "sha256_expected": "a73a8df25d5a3b43f1d6a86b1cfeffa72f20c1cf540f39e7de1b8ea9787b0e2d",
+      "bytes": 4911518,
+      "bytes_expected": 4911518,
+      "matches_expected": true
+    },
+    "water_reservoirs_tanks.geojson": {
+      "present": true,
+      "sha256": "56e089f65c72394fdad5da1a5514b4167a4ee72c09b01dcf2fed938065d25e25",
+      "sha256_expected": "56e089f65c72394fdad5da1a5514b4167a4ee72c09b01dcf2fed938065d25e25",
+      "bytes": 3152,
+      "bytes_expected": 3152,
+      "matches_expected": true
+    },
+    "water_valves.geojson": {
+      "present": true,
+      "sha256": "9556e4014197e6042f3999b91c087f7f9ab1404702b3f8825fbd092aaea76160",
+      "sha256_expected": "9556e4014197e6042f3999b91c087f7f9ab1404702b3f8825fbd092aaea76160",
+      "bytes": 3177311,
+      "bytes_expected": 3177311,
+      "matches_expected": true
+    }
+  },
+  "all_files_match_expected": true,
+  "problems": []
+}
