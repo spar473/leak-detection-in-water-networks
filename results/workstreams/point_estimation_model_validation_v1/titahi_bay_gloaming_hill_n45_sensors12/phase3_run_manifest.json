@@ -1,0 +1,95 @@
+{
+  "study": "point_estimation_model_validation_v1 / phase_3_nonlinear_estimator",
+  "dataset": "titahi_bay_gloaming_hill_n45_sensors12",
+  "cell": "NN0 -- nonlinear generation and nonlinear inversion, no noise, no mismatch",
+  "estimator": "exhaustive per-candidate argmin_{0 <= q <= q_max} ||y - f_NL(q e_j)||^2",
+  "max_magnitude_multiple_of_total_demand": 10.0,
+  "max_magnitude_m3s": 0.00699227,
+  "max_magnitude_justification": "measured: max continuity residual over all candidates is <= 9.5e-14 up to 10x total consumer demand, 8.2e-4 at 20x and 6.7e-3 at 50x where solves begin to fail. The bound is 50x the largest magnitude the study uses, so it constrains nothing physical while keeping every objective evaluation inside the forward model's validated domain.",
+  "candidate_search": "all 44 candidates fitted; no shortlist, no top-k, no pre-screen",
+  "linear_model_role": "starting value only, computed for every candidate; never a filter",
+  "forward_model": {
+    "scheme": "forward",
+    "epsilon": 1e-05,
+    "root_tolerance": 1e-14,
+    "solver_tolerance": 0.001,
+    "changed_in_this_phase": "nothing"
+  },
+  "parameter_mismatch": "disabled -- this study never constructs TruthParameters",
+  "hydraulic_convergence_note": "Two readings are recorded and they disagree at the validated tolerance. The solver flag is 'result.success and residual < tolerance'; at root_tolerance = 1e-14 MINPACK hybr returns 'xtol is too small, no further improvement is possible' on a large fraction of solves whose continuity residual is ~5e-17, six orders inside the 1e-3 tolerance. n_hydraulic_flag_failures counts that artefact; n_hydraulic_residual_failures counts solves that are actually unconverged.",
+  "nonlinear_tie_tolerance": 1e-09,
+  "nonlinear_tie_tolerance_source": "Phase 2A numerical reproducibility floor (3.5e-10) x ~3",
+  "inner_xtol": 1e-15,
+  "inner_ftol": 1e-15,
+  "magnitude_fractions": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "headline_magnitude_fraction": 0.1,
+  "scan_multipliers": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "dense_scan_points": 121,
+  "local_minimum_tolerance": 1e-09,
+  "tiebreak_seed": 20260815,
+  "structural_raw_accuracy_ceiling": 0.8409090909090909,
+  "identifiability_tiers": {
+    "noise_equivalent": 26,
+    "structural_equivalent": 13,
+    "separable": 5
+  },
+  "representative_cases": [
+    {
+      "true_node": 4,
+      "candidate_node": 4,
+      "role": "easy singleton (true node)"
+    },
+    {
+      "true_node": 1,
+      "candidate_node": 1,
+      "role": "structural class (true node)"
+    },
+    {
+      "true_node": 1,
+      "candidate_node": 5,
+      "role": "structural class (twin)"
+    },
+    {
+      "true_node": 42,
+      "candidate_node": 42,
+      "role": "noise-equivalent pair (true node)"
+    },
+    {
+      "true_node": 42,
+      "candidate_node": 33,
+      "role": "noise-equivalent pair (partner)"
+    },
+    {
+      "true_node": 23,
+      "candidate_node": 23,
+      "role": "low observability (weakest column)"
+    },
+    {
+      "true_node": 42,
+      "candidate_node": 40,
+      "role": "tightest correct margin (runner-up)"
+    }
+  ],
+  "linear_estimators_modified": "none",
+  "git_commit": "5cf9590f180f2bc4554f41c4c7816f1ead7c6adc",
+  "python": "3.12.10",
+  "numpy": "2.0.0",
+  "runtime_seconds": 577.4
+}

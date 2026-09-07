@@ -1,0 +1,5 @@
+population,regime,linear_cell,nonlinear_cell,metric,direction,n_paired_cases,nearest_signature,nonlinear_one_sparse,delta,mean_paired_delta,ci_estimand,ci_low,ci_high
+all_states,clean,NL0,NN0,raw_exact_accuracy,higher_is_better,3300,0.5851515151515152,0.8445454545454546,0.2593939393939394,0.2593939393939394,mean paired difference,0.2433333333333333,0.2766742424242424
+all_states,clean,NL0,NN0,degeneracy_aware_accuracy,higher_is_better,3300,0.6312121212121212,1.0,0.3687878787878788,0.3687878787878788,mean paired difference,0.3527272727272727,0.3857575757575757
+all_states,noisy,NLN,NNN,raw_exact_accuracy,higher_is_better,99000,0.3874444444444444,0.4772828282828283,0.0898383838383838,0.0898383838383838,mean paired difference,0.0872020202020202,0.0926262626262626
+all_states,noisy,NLN,NNN,degeneracy_aware_accuracy,higher_is_better,99000,0.4432727272727272,0.5788585858585859,0.1355858585858586,0.1355858585858586,mean paired difference,0.1329290404040404,0.1382123737373737

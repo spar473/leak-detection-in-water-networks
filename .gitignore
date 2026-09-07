@@ -167,6 +167,14 @@ results/**/*.db-journal
 !results/workstreams/
 !results/workstreams/numerically_verified_topology_prior_replication_v1/
 !results/workstreams/numerically_verified_topology_prior_replication_v1/**
+
+# Point-estimation model-validation workstream. Its correctness gates are only
+# meaningful as a whole package: the manifest records the tolerances a result was
+# produced under, and the figures are the evidence for the gate verdicts. Keeping
+# the tables while dropping the manifest and figures would leave numbers with no
+# recoverable provenance, so this workstream is versioned in full.
+!results/workstreams/point_estimation_model_validation_v1/
+!results/workstreams/point_estimation_model_validation_v1/**
 **/archive/
 **/archive/**
 **/*archive*/

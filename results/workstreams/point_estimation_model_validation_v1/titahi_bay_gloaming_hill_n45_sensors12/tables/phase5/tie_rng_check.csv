@@ -1,0 +1,7 @@
+method,reproducible_for_same_case,differs_across_true_node,differs_across_replicate,cell_id_in_key
+nearest_signature,True,True,True,False
+oracle_ml,True,True,True,False
+nnls_bvls,True,True,True,False
+ridge,True,True,True,False
+lasso,True,True,True,False
+nonlinear_one_sparse,True,True,True,False

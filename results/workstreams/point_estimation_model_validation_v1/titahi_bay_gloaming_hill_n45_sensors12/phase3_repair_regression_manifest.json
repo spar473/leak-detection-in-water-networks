@@ -1,0 +1,50 @@
+{
+ "study": "point_estimation_model_validation_v1 / phase_3_repair_regression",
+ "dataset": "titahi_bay_gloaming_hill_n45_sensors12",
+ "purpose": "confirm the Phase 3 NN0 headline conclusions survive the Phase 4/5 repairs: the relative hydraulic acceptability criterion, the neutral-start refit, the bounded fallback for boundary optima, and the HydraulicProbe baseline acceptance repair",
+ "phase3_tables_modified": false,
+ "python": "3.12.10",
+ "n_headline_metrics_compared": 52,
+ "n_headline_metrics_changed": 0,
+ "changed_metrics": [],
+ "metric_tolerance": 1e-12,
+ "repair_activity": {
+  "n_fits": 5808,
+  "n_inversions": 132,
+  "relative_continuity_tolerance": 1e-09,
+  "n_fits_failing_the_relative_criterion": 4,
+  "n_refits_attempted": 4,
+  "n_refits_kept": 1,
+  "n_fits_using_the_bounded_fallback": 0,
+  "n_fits_still_unacceptable_after_the_refit": 4,
+  "max_relative_continuity": 0.009404545443114556,
+  "n_absolute_criterion_failures": 0,
+  "n_flag_failures": 34449,
+  "n_fits_at_upper_bound": 250
+ },
+ "case_comparison": {
+  "n_cases": 132,
+  "predicted_node_identical": 132,
+  "exact_correct_identical": 132,
+  "degeneracy_aware_identical": 132,
+  "tie_sets_identical": 132,
+  "true_node_rank_identical": 132,
+  "true_node_in_tie_set_identical": 132,
+  "best_relative_residual_max_abs_change": 1.6155871338926322e-27,
+  "true_node_relative_residual_max_abs_change": 1.6155871338926322e-27,
+  "true_node_q_hat_max_abs_change": 9.996344030316351e-17,
+  "margin_to_next_distinguishable_max_abs_change": 9.974659986866641e-17
+ },
+ "fit_comparison": {
+  "n_fits": 5808,
+  "n_fits_moved": 0,
+  "moved_fraction": 0.0,
+  "n_moved_on_a_true_node_fit": 0,
+  "n_moved_inside_a_winning_tie_block": 0,
+  "best_rank_among_moved_phase3": -1,
+  "best_rank_among_moved_repaired": -1,
+  "moved_nodes": "",
+  "max_relative_residual_improvement": 0.0
+ },
+ "runtime_seconds": 94.4
+}

@@ -195,10 +195,10 @@ def test_declared_sources_all_exist_in_the_retained_packages() -> None:
 
 
 def test_operating_point_values_come_from_the_retained_curve() -> None:
-    """The k=1/5/10 table is read, never transcribed."""
+    """The k=1/3/5/10 table is read, never transcribed."""
     evidence = synthesis.load_evidence()
     table = synthesis.operating_point_table(evidence)
-    assert list(synthesis.OPERATING_KS) == [1, 5, 10]
+    assert list(synthesis.OPERATING_KS) == [1, 3, 5, 10]
     for method in synthesis.OPERATING_ORDER:
         coverages = [table.loc[(method, k), "coverage"] for k in synthesis.OPERATING_KS]
         burdens = [

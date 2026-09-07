@@ -1,0 +1,4 @@
+state_id,partition,demand_period,demand_multiplier,total_demand_m3s,min_column_norm,max_column_norm,frozen_design_usable,frozen_design_failure_reason,baseline_flag_converged,baseline_residual,baseline_solver_message,baseline_accepted_by_residual,jacobian_max_continuity_residual,jacobian_n_solves_over_tolerance,jacobian_n_flag_failures,jacobian_n_solves,jacobian_recomputation_max_abs_difference
+base,base,base,1.0,0.000699227,0.08296541886821632,1133.0014842173052,True,,True,6.428471849891787e-17,The solution converged.,True,6.834098987672926e-16,0,21,45,0.0
+design_00,design,low,0.7,0.0004824898898390834,0.061761592389011175,841.8842068274657,True,,True,5.266071595715766e-16,The solution converged.,True,1.2695160406858003e-16,0,18,45,0.0
+design_02,design,high,1.3,0.0009287276765492722,0.10147127300733592,1422.059446650182,True,,True,1.0317877737094083e-16,The solution converged.,True,2.0153946193130975e-15,0,8,45,0.0
