@@ -1,9 +1,9 @@
 {
   "study": "exploratory nonlinear-vs-linear packed-network comparison",
   "evidence_class": "exploratory_post_merge",
-  "git_commit": "09b4e546f9cfa4243c94ee44f0e39e256d2460f6",
-  "generated_at_utc": "2026-09-07T10:03:38+00:00",
-  "runtime_seconds": 1972.1641367999837,
+  "git_commit": "6a6fde3d65fe5ca3a4e3b74059e5ca1fd5fc2e3e",
+  "generated_at_utc": "2026-09-09T09:01:42+00:00",
+  "runtime_seconds": 9480.485745599959,
   "states": [
     195,
     34,
@@ -21,6 +21,33 @@
   ],
   "noise_sd_m": 0.0001,
   "noise_replicates": 3,
+  "noise_levels_mm": [
+    {
+      "sigma_mm": 0.05,
+      "sigma_m": 5e-05,
+      "provenance": "exploratory_generated"
+    },
+    {
+      "sigma_mm": 0.1,
+      "sigma_m": 0.0001,
+      "provenance": "retained_phase8"
+    },
+    {
+      "sigma_mm": 0.2,
+      "sigma_m": 0.0002,
+      "provenance": "exploratory_generated"
+    },
+    {
+      "sigma_mm": 0.5,
+      "sigma_m": 0.0005,
+      "provenance": "exploratory_generated"
+    },
+    {
+      "sigma_mm": 1.0,
+      "sigma_m": 0.001,
+      "provenance": "exploratory_generated"
+    }
+  ],
   "seed": 20260907,
   "truth_network": {
     "dataset_id": "titahi_bay_gloaming_hill_parent_v1",

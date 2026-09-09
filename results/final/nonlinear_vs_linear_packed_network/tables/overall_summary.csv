@@ -1,5 +1,13 @@
 method,method_label,noise_condition,n_cases,exact_location_accuracy,within_1_hop_accuracy,median_graph_distance_hops,median_relative_magnitude_error
 linear_nearest_signature,Linear nearest signature,clean,81,1.0,1.0,0.0,0.10197813732128769
+linear_nearest_signature,Linear nearest signature,sensor_noise_0p05mm,243,0.6790123456790124,0.6790123456790124,0.0,0.2699501896715338
 linear_nearest_signature,Linear nearest signature,sensor_noise_0p1mm,243,0.6296296296296297,0.6296296296296297,0.0,0.44954403105803037
+linear_nearest_signature,Linear nearest signature,sensor_noise_0p2mm,243,0.51440329218107,0.51440329218107,0.0,0.6200223126664428
+linear_nearest_signature,Linear nearest signature,sensor_noise_0p5mm,243,0.3868312757201646,0.3868312757201646,6.0,0.7574073789536088
+linear_nearest_signature,Linear nearest signature,sensor_noise_1mm,243,0.3497942386831276,0.3497942386831276,10.0,1.0
 nonlinear_one_sparse,Nonlinear one-sparse,clean,81,1.0,1.0,0.0,1.775838316079867e-15
+nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_0p05mm,243,0.6872427983539094,0.6872427983539094,0.0,0.048061305197362715
 nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_0p1mm,243,0.6255144032921811,0.6255144032921811,0.0,0.09106779671706614
+nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_0p2mm,243,0.4897119341563786,0.4897119341563786,3.0,0.17847113207446216
+nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_0p5mm,243,0.3868312757201646,0.3868312757201646,7.0,0.37764559087041116
+nonlinear_one_sparse,Nonlinear one-sparse,sensor_noise_1mm,243,0.35390946502057613,0.35390946502057613,10.0,0.6429769856520795

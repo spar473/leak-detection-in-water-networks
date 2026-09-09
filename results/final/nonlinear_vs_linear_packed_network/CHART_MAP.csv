@@ -3,3 +3,5 @@ fig01_accuracy,"How does exact-location accuracy differ by estimator, magnitude 
 fig02_paired_state_delta,Does the paired nonlinear-minus-linear difference persist across demand states?,diverging horizontal bar,sources/fig02_paired_state_source.csv
 fig03_magnitude_recovery,How closely does each estimator recover the leak magnitude?,faceted scatter with equality reference,sources/fig03_magnitude_source.csv
 fig04_packed_network,Which packed-parent nodes are retained by the exact nonlinear representation?,network map,sources/fig04_network_nodes_source.csv; sources/fig04_network_edges_source.csv
+fig05_worked_example,What does one estimator success/failure actually look like on the network?,"annotated network map, small multiples",sources/fig05_worked_example_source.csv
+fig06_parent_network_map,"Where is the packed parent network, physically, and what does it look like on the ground?",geo-referenced network map,sources/fig04_network_nodes_source.csv; sources/fig06_basemap_status.json
