@@ -48,16 +48,15 @@ from generate_realistic_map_network import (  # noqa: E402
     lonlat_to_web_mercator,
     padded_square_extent,
 )
-from network_design import localisation_validation as lv  # noqa: E402
 from network_design.build_localisation_validation import (  # noqa: E402
-    SCORE_CONFIG,
-    STUDY_SEED,
-    TIEBREAK_SEED,
     load_context,
-    state_seed,
 )
-from network_design.build_sensitivity_validation import make_presolve  # noqa: E402
 from research_pipeline import nonlinear_estimation as nle  # noqa: E402
+from research_pipeline.packed_probes import ExactPackedProbe
+from research_pipeline.packed_comparison import (
+    stable_rng, extra_noise_vector, noise_condition_id, live_linear_order,
+    unique_sensitivity, load_retained_arrays,
+)
 from visual_reports.p4p_figure_style import (  # noqa: E402
     P4P,
     apply_p4p_style,
@@ -115,14 +114,8 @@ def git_commit() -> str:
     return result.stdout.strip()
 
 
-def stable_rng(*keys: object) -> np.random.Generator:
-    payload = ":".join([str(RUN_SEED), *(str(key) for key in keys)]).encode("utf-8")
-    seed = int.from_bytes(hashlib.sha256(payload).digest()[:8], "little", signed=False)
-    return np.random.default_rng(seed)
 
 
-def noise_condition_id(sigma_mm: float) -> str:
-    return f"sensor_noise_{sigma_mm:g}mm".replace(".", "p")
 
 
 def noise_condition_label(sigma_mm: float) -> str:
@@ -145,87 +138,14 @@ def noise_scope_footer() -> str:
     )
 
 
-def extra_noise_vector(state_id: int, scenario: int, replicate: int, sigma_mm: float, n_sensors: int) -> np.ndarray:
-    """Fresh synthetic sensor noise for an exploratory level beyond the retained 0.1 mm draws.
-
-    Not part of the frozen Phase-8 ``noise_realizations.npy``; drawn from this
-    script's own seed stream (tagged so it can never collide with the existing
-    tie-break draws keyed on plain ``(state_id, scenario, replicate)``).
-    """
-    rng = stable_rng(state_id, scenario, replicate, "extra_sensor_noise_mm", sigma_mm)
-    return rng.normal(0.0, sigma_mm / 1000.0, size=n_sensors)
 
 
-def live_linear_order(
-    context: object,
-    raw_matrix: np.ndarray,
-    observation: np.ndarray,
-    state_id: int,
-    scenario: int,
-    replicate: int,
-    sigma_mm: float,
-    scenario_count: int,
-) -> np.ndarray:
-    """Nearest-signature location order for a noise level with no retained order.
-
-    Reuses the exact Phase-8 chain (``score_estimator`` -> ``aggregate_scores``
-    -> ``tolerance_rank_order``) so the observation is the only new ingredient.
-    This was verified to reproduce ``unique_location_order.npy`` exactly for
-    the clean and 0.1 mm conditions before being trusted for the new ones.
-    """
-    label = f"{state_id}_extra_noise_{sigma_mm:g}mm"
-    row_index = replicate * scenario_count + scenario
-    base = state_seed(label, STUDY_SEED + 9)
-    key = np.asarray([np.uint64(base) * np.uint64(100000) + np.uint64(row_index)], dtype=np.uint64)
-    priority = lv.tie_priorities(key, context.equivalence.n_locations, TIEBREAK_SEED)
-    scores, _ = lv.score_estimator("nearest_signature", raw_matrix, observation[None, :], SCORE_CONFIG, None)
-    location_scores = context.equivalence.aggregate_scores(scores, "nearest_signature")
-    order, _, _ = lv.tolerance_rank_order(location_scores, priority)
-    return order[0].astype(int)
 
 
-class ExactPackedProbe:
-    """Warm-started exact-reduced probe for one packed-parent demand state."""
-
-    def __init__(self, arm: object, demands: np.ndarray, sensor_nodes: list[int]):
-        self.arm = arm
-        self.solver = arm.solver
-        self.demands = np.asarray(demands, dtype=float)
-        self.sensor_nodes = [int(node) for node in sensor_nodes]
-        initial = make_presolve(arm)(self.demands, None, None)
-        baseline = self.solver.solve(self.demands, leaks=None, initial_heads=initial)
-        if not float(baseline["residual"]) < float(self.solver.tolerance):
-            raise RuntimeError(f"exact baseline residual is unacceptable: {baseline['residual']}")
-        self.baseline_heads = np.asarray(baseline["heads"], dtype=float)
-        self.baseline_record = baseline
-
-    def full_heads(self, node: int, magnitude: float) -> tuple[np.ndarray, dict]:
-        leaks = np.zeros(self.solver.num_nodes, dtype=float)
-        leaks[int(node)] = float(magnitude)
-        solution = self.solver.solve(
-            self.demands, leaks=leaks, initial_heads=self.baseline_heads
-        )
-        residual = float(solution.get("residual", np.inf))
-        scale = max(float(np.sum(self.demands)), np.finfo(float).tiny)
-        if not np.isfinite(residual) or residual / scale >= nle.RELATIVE_CONTINUITY_TOLERANCE:
-            initial = make_presolve(self.arm)(self.demands, leaks, self.baseline_heads)
-            solution = self.solver.solve(self.demands, leaks=leaks, initial_heads=initial)
-        heads = np.asarray(solution["heads"], dtype=float)
-        return heads - self.baseline_heads, solution
 
 
-def load_retained_arrays() -> dict[str, np.ndarray]:
-    with np.load(EVIDENCE / "truth_observations.npz", allow_pickle=False) as stored:
-        arrays = {name: np.asarray(stored[name]) for name in stored.files}
-    arrays["noise"] = np.load(EVIDENCE / "noise_realizations.npy", mmap_mode="r")
-    arrays["linear_order"] = np.load(EVIDENCE / "unique_location_order.npy", mmap_mode="r")
-    return arrays
 
 
-def unique_sensitivity(context: object, state_position: int) -> np.ndarray:
-    record_matrix = np.asarray(context.sensitivities["exact_reduced"][state_position + 1])
-    columns = [records[0] for records in context.equivalence.location_to_records]
-    return record_matrix[:, columns]
 
 
 def true_rank(order: np.ndarray, true_location: int) -> int:

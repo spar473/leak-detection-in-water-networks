@@ -1,0 +1,36 @@
+{
+  "artifact": "scoped exception: two replicate-1 cells, nonlinear estimator only",
+  "authorization": "explicit named exception to the Stage-2 pre-declaration; not a grid resumption",
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "generated_at_utc": "2026-09-12T01:59:36.291130+00:00",
+  "cells": [
+    {
+      "case_id": "s195_PN0399_f0.05",
+      "sigma_mm": 1.0,
+      "replicate": 1,
+      "estimator": "nonlinear_one_sparse"
+    },
+    {
+      "case_id": "s195_PN0019_f0.10",
+      "sigma_mm": 0.5,
+      "replicate": 1,
+      "estimator": "nonlinear_one_sparse"
+    }
+  ],
+  "solver_tolerance_profile": "operational",
+  "solver_profile_values": {
+    "tolerance": 1e-06,
+    "root_tolerance": 1e-12
+  },
+  "code_configuration": "post-fix: CountingSolver on the search probe, strict winner re-verification",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "threadpool_limits": 1
+  },
+  "output_sha256": {
+    "exception_cells.csv": "8e64c96da9610dacf02625ec307168020c8f4103a5a2e0eb6eda3fbae5eecc6e"
+  },
+  "not_part_of": "results/representation/E2_pilot/case_results.csv (1296-row replicate-0 pilot)"
+}

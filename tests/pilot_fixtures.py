@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 from research_pipeline.pilot_masks import build_default_masks
+from research_pipeline.toy_networks import toy_water_network as toy_water_network
 
 # Rows are candidate sensor sites, columns are candidate leak nodes.
 #
@@ -69,25 +70,3 @@ def toy_multi_state_matrices(num_states: int = 6, spread: float = 0.05) -> list[
         state = TOY_SENSITIVITY_MATRIX * factor
         states.append(state)
     return states
-
-
-def toy_water_network():
-    """A tiny connected WaterNetwork usable by the hydraulic solver.
-
-    Node 0 is the fixed source/reference node. The topology is a 5-node ring so
-    the graph is connected and has a cycle, which keeps the head solve
-    non-degenerate.
-    """
-    from core.network import WaterNetwork
-
-    num_nodes = 5
-    nodes = np.arange(num_nodes)
-    edges = np.array([[i, (i + 1) % num_nodes] for i in range(num_nodes)], dtype=int)
-    demands = np.array([0.0, 0.004, 0.003, 0.005, 0.004], dtype=float)
-    demands[0] = -float(np.sum(demands[1:]))
-    params = {
-        "roughness": np.full(len(edges), 130.0),
-        "diameter": np.full(len(edges), 250.0),
-        "length": np.array([800.0, 950.0, 1100.0, 900.0, 1000.0], dtype=float),
-    }
-    return WaterNetwork(nodes, edges, demands, params)

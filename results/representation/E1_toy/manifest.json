@@ -1,0 +1,507 @@
+{
+  "PREDECLARATION_COMMIT": null,
+  "clarifications": {
+    "commits": "User prohibited commits; declaration and dirty source hashes identify this run.",
+    "determinism": "Scientific columns only; timing and run metadata vary.",
+    "n_solver_calls_total": "HydraulicSolver.solve invocations per estimator, including retries and final verification; shared setup/truth calls recorded separately. Newton presolve is an initial-head calculation.",
+    "precision": "User confirmed: exclude failing 0.01 cases; stop for 0.05-0.20.",
+    "regression": "User approved original/extracted objectives plus stored predictions; no historical objectives exist."
+  },
+  "code_commit": "55987b46b5157da1d67f124aaa44ffb639ad0435",
+  "code_provenance": {
+    "commit": "55987b46b5157da1d67f124aaa44ffb639ad0435",
+    "dirty": true,
+    "source_sha256": {
+      "forward-model-refined/core/__init__.py": "491aad7feaa8963813d4dec47b5db3acfc7b508b3119b17dca34d6927c89a4e4",
+      "forward-model-refined/core/hydraulics.py": "55caaebfbab6f0b61d31e0e02a4b070dd90632995c6e8c3921fa623d28b9931d",
+      "forward-model-refined/core/network.py": "b0ababd904149eea0da1b0ad16e044c7f53d527dc9c1b88d0afe20d38842640d",
+      "forward-model-refined/core/sensitivity.py": "da7305801566c410fd476c70523b165f598a18d4e0ad476264353dcd6ef2290c",
+      "forward-model-refined/core/solver.py": "7d848589e3bbe7903f0613d19d85cbf20a2dd0d8db7cae67317b60fe5047a34c",
+      "forward-model-refined/simulation/__init__.py": "90a741de1236746efdf39fa41c0493d603011d375a9df31101091fa0ede21992",
+      "forward-model-refined/simulation/measurement.py": "508487ebca1698cc535e1daef8c12af7ff2b4e51d85cf56a7572b5ef4a609c07",
+      "forward-model-refined/utils/__init__.py": "26f3c0cd821d8cbba5fa094b605d51d7d6ee9d90ffde05d904d8aa43687a79f7",
+      "forward-model-refined/utils/loaders.py": "17d5c17b23d3b1f1387dcad12acd63d502d9a61604c7f82292512c4058f6dc8a",
+      "forward-model-refined/utils/plotting.py": "483af294a0f02f6b8d0e8a6224f634faa1eaf2979acbe29c02bcc8bb11e5ffdc",
+      "forward-model-refined/utils/plotting_research.py": "98eaf3d91dd4fe23d5730f5a99101645050ef48668b8da7ba2691da149648d01",
+      "scripts/analyse_verified_topology_prior_replication.py": "05229d8d4d9c7268140ffbca692ef4866394ec9d47736dbafee68f2e1cf4fcaa",
+      "scripts/audit_invalidated_vs_corrected_topology_prior.py": "bc5dd0913e3bcaeea83205f48ef65f57270a0e96dbcae99230e065dfd0985fa9",
+      "scripts/audit_phase0_py312_reproduction.py": "261151ba72f083a330af6db46c55144e9e261c36cde0c6772c6542323ccf3e9a",
+      "scripts/audit_phase2_reproduction.py": "f507d359a6421b7b63043c7da49921e2e700f27090298764ab31f5241cc4107d",
+      "scripts/audit_phase3_reproduction.py": "51759833cf4a0dee7ce34355aaea3628e20288692e169a99876115caf7a65850",
+      "scripts/audit_phase4_reproduction.py": "4eef302e56f8abdc011510b98ab32394d664c23728080a6f3129d2704d53cfc9",
+      "scripts/audit_topology_prior_freeze.py": "9812acc60fead96e56832d5fb5e44429f3aef549f66757dd663edcae43298687",
+      "scripts/benchmarks/__init__.py": "d550118599c89802871c260f6df6d438642f028d95decf6b846f73833671bd1f",
+      "scripts/benchmarks/analyse_error_decomposition.py": "c2287ac816800299e9f17028a7053ecbe2f81df2dc088a250f6dd16bbc6457e8",
+      "scripts/benchmarks/analyse_point_estimation_matrix.py": "ac9d4ca15f28bc1d66edea437175e36ccf1c3b5d4b15b854cddbd98f827bf2db",
+      "scripts/benchmarks/analyse_point_vs_set_estimation.py": "6a315d935fe22d184e2fef5a510428c802711fb3056e0b9f7cdd5c60f2371156",
+      "scripts/benchmarks/analyse_scoring_confound.py": "dbab32facbc608ef07124449055893d141748defa7ceb5c1abb6c4daa94ad166",
+      "scripts/benchmarks/analyse_solver_repair.py": "46a4e6b3184878bb468498bcf8b9a6970fa5a439a7d158dc592b840c21e698e2",
+      "scripts/benchmarks/audit_bvls_fallback.py": "d4d3f832df29c9185c40e65853a07d07a240ba099ae804b27a6711da33e4791e",
+      "scripts/benchmarks/create_expanded_sensor_density_visuals.py": "2e5329a5c487e761a5ab940ade5eca4e8ca905e7d2fb823bc2e995b0df5b581a",
+      "scripts/benchmarks/create_fair_sensor_placement_benchmark.py": "29f984db2fe78ba309d1a5e5636cfa23b0bbbdeb993a5ab75fb129ba999b754d",
+      "scripts/benchmarks/create_sensor_density_full_scenario_grid_visuals.py": "ad9fe6b84df4fd02dfd2fe33a2ece5e0aa4d7ca70e254f5688e6735ec878b937",
+      "scripts/benchmarks/create_stabilized_sensor_placement_visuals.py": "064cbec7b4fcab482c2ca15718098e50ceabd010a57402a7d4bf3a4ab5466c22",
+      "scripts/benchmarks/run_error_decomposition_arms.py": "6b6577c9de098a4077dccc4bdfccf323a22329e7b546ec1e224bcbf5b7f8d33d",
+      "scripts/benchmarks/run_error_decomposition_validated_jacobian.py": "1aaadb75a625b68886f39f9bede9895dc051cc81f1919e659d4eb47ab16bc9bc",
+      "scripts/benchmarks/run_estimator_correctness_gates.py": "be806b32263f6c2a91cf5a42d0971ed90ab648cf37caa84ce03d0e6b8eeaa4d2",
+      "scripts/benchmarks/run_expanded_sensor_density_benchmark.py": "6f262a4c3a9fba357d2d24da6e97abff1ab14a80af953e1b1c97f6d4da1d1b26",
+      "scripts/benchmarks/run_final_packed_network_comparison.py": "aa9b535a4b6ba1bd4ae197c5acef64251f8fa004ad4a2ddb67830dd218a84412",
+      "scripts/benchmarks/run_fixed_network_sensor_sweep.py": "a0a853ebca3403545ff729fabd9ea7d3bd9fa38d267682f9717522b4068f1f6f",
+      "scripts/benchmarks/run_nonlinear_estimator_validation.py": "1f10c0f3c65fa0d2a5234d5368fa6d1ed0acd1af4d6ddaefc6544f2bfe031512",
+      "scripts/benchmarks/run_phase3_repair_regression.py": "d724f2b38ee31f05cb9a26155aebe4e5072cfdde211ea9ad5eaeefdeef052380",
+      "scripts/benchmarks/run_point_estimation_matrix.py": "db8a4e9f484f95eb0ed8ae9b41bdf56438e90315d863a7125aa0bd962e9990c5",
+      "scripts/benchmarks/run_point_vs_set_estimation.py": "a9c3e1886249aef751cd6bac4ba9e67a3fdc57b58f6fa1802b245fd4c4b17bc1",
+      "scripts/benchmarks/run_rank_sweep_40node_networks.py": "5437bbb2fb79016fb2571762df9385e69749863e02354409533966000d5d059f",
+      "scripts/benchmarks/run_rejection_pilot.py": "b7067e761ce559032f098a41d8a84486db0d6e04e870c74118d11c67cf6b9e89",
+      "scripts/benchmarks/run_sensitivity_validation.py": "9be47dae06b2fc63e5a1810c85aecf90a08ae9161a2454645bab6f5ed4bb1bb3",
+      "scripts/benchmarks/run_sensor_density_full_scenario_grid.py": "ed51b476c0e7e02fc24eb2891bedc9099cbfe72f138fadb09c6a8692beb11192",
+      "scripts/benchmarks/run_solver_placement_pilot.py": "6e010e36383cb72baffc610bc44d7a53d3a8be0dafc8c9f4155d9d8f4d901535",
+      "scripts/benchmarks/watch_point_estimation_matrix.py": "0a1ef93bbb5d80e262bf592c530334cd39127c0f44dba34c77bf756b66ed4829",
+      "scripts/benchmarks/write_bvls_audit.py": "27d439aed57ccacb810fa64e1dd8977fb6164d9fcf22e91bb780023f6c32d29a",
+      "scripts/benchmarks/write_literature_comparability.py": "8f3836a6e3f8c422eec059f36f69177e26fdba214dad0a28f8cff45fd21c96e6",
+      "scripts/benchmarks/write_point_vs_set_report.py": "c88e3568e85299a58be88e1fe74a51e482a5700ebfcca559b18d5cdfb8a259ed",
+      "scripts/benchmarks/write_rejection_pilot_report.py": "3340f8f51a29a14ee418f99dcdd9485e3ddca201191a4265b2b1eccafecb3091",
+      "scripts/benchmarks/write_solver_placement_pilot_report.py": "3b7b1679251d0d0c5b360871128b3ef14a4a5eb1de015f2905b3dc03eb16d9e4",
+      "scripts/build_epanet_large_network_closure_figures.py": "cae00135ef36b2909ceb867e73e284ec0f15c61b2067dc266f02ff3bb1660d3f",
+      "scripts/build_epanet_large_network_closure_v2_figures.py": "4275a06c3a81f3f98122c29f566e2727057c84bf66f924a0293b07fed0051931",
+      "scripts/build_evaluation_protocol.py": "c4c1943cc4f2aa635530631d851253dd88777fcbbe89ea6c7cbca803136ca8d4",
+      "scripts/build_methodology_deep_dive.py": "73e2f79584b34f4f872c2f471d025a2b68cbac26e3e35737ff30597e62c805ee",
+      "scripts/build_next_phase_research_outputs.py": "79fecb23474c95756992b45876d7d54b0929994fcd181d31dc1aaedcf12231fe",
+      "scripts/build_phase1_ambiguity_supplement.py": "e432b551cd07167d2ff6ecb35803e9897b52e7fb2e9ad5117d9236de11002e80",
+      "scripts/build_phase1_publication_figures.py": "90f33b61e385a0ba15336ffa1966b2b2a4573cb550f49064d074eb8e76470959",
+      "scripts/build_phase2_publication_figures.py": "3218356c3f0f3be37234c6be792c57d1001365d0ec088d745c11521d6ae3991c",
+      "scripts/build_phase3_publication_figures.py": "9def46b08a9b7c9ecf7b952eb50d15f91fc39d76d3a9bcd3ecaa1ae00e326617",
+      "scripts/build_phase4_evidence.py": "537bb32031b92e5a9387b5ada57bb3ad649da663b5d6dd6c50e14f70cc173c7b",
+      "scripts/build_topology_prior_completion_supplement.py": "59731940abd0f12d3980ac1e045bc33b0716b4ab2d71f757a90258849eb26c1d",
+      "scripts/build_topology_prior_replication_reports.py": "4079cc96330f61392e16f538deb9c3d186855c574f0e17f52484da1e4027f20a",
+      "scripts/build_validation_improvements.py": "3c0343257a61fe27c9c016150745f08737e83ee557dbc9e204729914c6ab38b5",
+      "scripts/compare_lasso_ridge_classification.py": "e956d6d485669ae98d711d61ac450bd40d399543f55fa8904205d67af06d5b2d",
+      "scripts/create_inverse_diagnostics_presentation_plots.py": "bfae3aa60ad9f220e5e625f4d3d1fb5cf75f0f4f9abc92181a458a202c11e139",
+      "scripts/diagnostics/analyze_ambiguity_families.py": "1f09a922bf95b1ffa6d53d5d5bfa851843d7eb02df5746b64c508e829d191d7a",
+      "scripts/diagnostics/analyze_effective_network.py": "4805eed07b561e9dae21e66cb85f0a5d9f6c0e5d1732c7c4e6f89424cf393a43",
+      "scripts/diagnostics/analyze_ols_instability.py": "a493585d9686ffd12a5351a89a2a1cf6711604dfae65a01b63419d585f0f93c0",
+      "scripts/diagnostics/analyze_regional_refinement_v2.py": "d8fe93fd1c43039b5b5943c8979dc3a6d94ec840b0c9e1aa8e23b1c9ec492b7c",
+      "scripts/diagnostics/analyze_sensitivity_correlation.py": "6031ad248126d5d328e6d686d1b5bba7f5da0e391c0b84d0bb5b834fe521896b",
+      "scripts/diagnostics/analyze_sensitivity_epsilon_stability.py": "939d07ecdf25c94dffb57bf344b2389764634a6328df2d62d31d42daaff52e72",
+      "scripts/diagnostics/analyze_topology_vs_error.py": "537610cccc6a0076c2af2f52b02eff7267dc5844528a6e75744b26c1439ad9c5",
+      "scripts/epanet_datum_and_fragility_validation.py": "262a1acd3c10379f206b7758192820899ae2295829cb566a100e57312745700a",
+      "scripts/epanet_large_network_closure.py": "7a18e6bee6b94a9b4d7ed979bca8808f05041120f71c17efee07de7dc89bfcc8",
+      "scripts/epanet_large_network_closure_v2.py": "b6d37fefbe80babfbc0d9c2a8cc009fff533b19a714133e9f012277ed04c5599",
+      "scripts/evaluate_generated_scenarios.py": "952cc9234ff90898b1ac645447067614a934397e69a1fa617563873090cf0b9f",
+      "scripts/generate_core_dataset.py": "4f728a5fa475279fd3c9d45e8820447ab772f9d1d7fb77bae20058e58385af60",
+      "scripts/generate_real_life_like_network.py": "3ca91731a4a4697e75fb587f3941daa76c1362675ab99a04c0a732c7cd245ca1",
+      "scripts/generate_realistic_map_network.py": "39ed1418898bd8b180d2d3fb09dc6587df99add6906dc7d80d0881e26db21838",
+      "scripts/network_design/__init__.py": "13923a6f448006abcc3595cc783328151edf48b362708bb7428155fe1b171ffd",
+      "scripts/network_design/build_exact_reduced.py": "e9cd1ed33bbeeab959208c873044b65d9e35e61779c37308d4d02cb48860e0aa",
+      "scripts/network_design/build_localisation_validation.py": "2f17f7e5337003aecc679ffae147e502d415577f4fd35b3e1a2ca38155af4835",
+      "scripts/network_design/build_map_reduced_controlled.py": "253ba71ba595a9fe9f31db3fa9449a74e01b88773a82ee78f2c32c2f6b6f460e",
+      "scripts/network_design/build_parent_network.py": "d1ca5dca60e923f83b8791593a525a6dfb33ad325e588c0cebd99c45c076d104",
+      "scripts/network_design/build_phase9_decision.py": "59a6ccedeb4d44ee079ad75c2eb7766295b2b5c9267dbea093ad08956baaa9e7",
+      "scripts/network_design/build_sensitivity_validation.py": "08e4307176df1823672cfbdacea3a4b5e7a290b0d499076c725efbe24b7f1802",
+      "scripts/network_design/exact_reduction.py": "58e5a6729c7d7c28984fd3d567e2398cad919552af53a8e322fbbe98388f4c65",
+      "scripts/network_design/localisation_validation.py": "997a9aeb341b01090d9278d415c86f76b752f64126566365d9bc690fc23eca57",
+      "scripts/network_design/parent_graph.py": "7f4d0e62d10199a155d52ba2000012acb4e1a27fb7119f5a0d6a2d205a8efaba",
+      "scripts/network_design/parent_hydraulics.py": "71e8596dc5b20c35ed1bc4e375af9ddea3f1c9394321bffb337361432ad08e0d",
+      "scripts/network_design/phase9_decision.py": "46db4ce16a1c448e7358e2077d3843a8d834296c786c2f7e58b485ac4f28768e",
+      "scripts/network_design/sensitivity_validation.py": "5e406907aca81dabdedd157117dafef7f235d31913f072e9af85f7c5db022cfd",
+      "scripts/network_design/source_snapshot.py": "4846eb6e1dda22744035e795f4e6c64fb72d4725c03b5b10cc5e96ed967a5a27",
+      "scripts/network_generator.py": "919d8b99596b5ffa8cd689810545ec91f70d23cd0510881fc19240be76551e7f",
+      "scripts/probe_large_scale_intervention.py": "582bcad093229c6ab6c5e21efba1e0c0f89a4f3cf63ad4358eb404982eaa2f98",
+      "scripts/project_paths.py": "a459ecaca84513bf9a6da4ba88b199b77114f3a0cd2ebc4fa65f94ae95b50e59",
+      "scripts/representation_study/__init__.py": "25d082a9ad9eb3a8c95b3b9f718b7655a23ae7f2ab6960189e8119f9a0c53bc8",
+      "scripts/representation_study/arms.py": "10a83e579ff1e9a641e78a782e02d7fc9b0340ea54b7d7ca6248c7c23f06b746",
+      "scripts/representation_study/cli.py": "64d707632feac0b606df50eea6f00880c4966cbaff18a8b4449cae33d9e13765",
+      "scripts/representation_study/config.py": "c8850a995daba73157eb1e0de256d2576e5b1f57f9529737a2d3a8714246a47d",
+      "scripts/representation_study/estimators.py": "ec4e5b313485d23760023f626af2b038d04092c98693b51ad82d913978831c16",
+      "scripts/representation_study/experiments/__init__.py": "14200dded34a0a4c2a6c351df8d5bd47cd168a7634d2e20cebaca5c8e8e1e860",
+      "scripts/representation_study/experiments/e1_toy.py": "69e7f2a1c539ab710c841c9fd40e75266137026d77e0ffa1c46cfb41117219d1",
+      "scripts/representation_study/experiments/e2_same_network.py": "2144fe02768eee1e4b12996c3a9e0388a0a52cd332ff510e36472110049b3bc3",
+      "scripts/representation_study/gates.py": "b5ef9d1bf44990d96921677176379860b4bceb95ebab4eae7b6965bdc4f0b2bb",
+      "scripts/representation_study/grid.py": "c64502592ddeaca3ad46d81f825ea19e97aef4c28b1a49377fba1c4f76824245",
+      "scripts/representation_study/manifest.py": "3aa5bf22216b6db3d5a74ea5513b506393fd420f9bbb151ee33c71d1e9b97c5b",
+      "scripts/representation_study/noise.py": "d75b237751454aee0ec46fbd3758cbaf99e5e9b35f6e8985c157ec4fecf6e954",
+      "scripts/representation_study/precision.py": "87cc106d498926b4203c9dd2c1f46131275b27d642a74e734d64e52c022c0cbe",
+      "scripts/representation_study/probes.py": "d6ddca6c902b6893d4facb6d5034b3ccf2994c5e768def8853568c8c4922dee5",
+      "scripts/representation_study/results.py": "17191d6f4f36f5dfe55c4bebfc06f2b9ae1f112bf73ee3d4baa149d6c715a2d2",
+      "scripts/reproduce_current_baseline.py": "b11be6035e6731b063998692f7b25a2fa60d977dd373f81b40c7f74885e4877b",
+      "scripts/research_pipeline/__init__.py": "bfaaf5a5d11572bfcc404ac570dcbffff885695e62bfd3fda252222777c7257c",
+      "scripts/research_pipeline/benchmark.py": "ebe269f44bc6cff1e4978909c535af9d566fc1e575203ad56305c9cd2d1451ae",
+      "scripts/research_pipeline/benchmark_realism.py": "98259191ee06c992f119f906aab1bff8d6e03b0b7acd2886a0f64af5bbf0490d",
+      "scripts/research_pipeline/common.py": "2d85874bd67aa80c1cc5d96a68ed511a3a960243660b418e54c207ecd64cb83e",
+      "scripts/research_pipeline/diagnostics.py": "5dfa6a4f96c06e5ecfb35bf018feea446ac5cb0651a5bb8fff1e938420d15610",
+      "scripts/research_pipeline/effective_network.py": "8c596d8b318f149a9d758c48940fb5f5c5ebb1288e8980719e562b000e8ad71c",
+      "scripts/research_pipeline/effective_network_deep_analysis.py": "85de76bbe9b8e2f3306a8b7b418113b91378cceef8795d9c77648e061c75a99e",
+      "scripts/research_pipeline/estimator_matrix_support.py": "dc953bbb6a8e6cfef301da690798b9afc532f768218e535d55eeef48adf5670a",
+      "scripts/research_pipeline/estimator_validation.py": "76062e634e3def55887784e3598aa8fed18d9809ca48020090725aa5e1d9b1f9",
+      "scripts/research_pipeline/experiment_matrix.py": "a78e8958c7375f069e7afeb2ea44fcc17a1b4ccddfb93bf835fdca2104d0eff3",
+      "scripts/research_pipeline/fair_sensor_placement.py": "becd815a81fff70d103ea6d14914dd84c4aab3db0f23178ab22084de941f50aa",
+      "scripts/research_pipeline/graph_structured_inverse.py": "80e9aa5af6a78fc889566dc27f09abca6faeb0b3c438850a3ac6d2a81ce4826e",
+      "scripts/research_pipeline/hierarchical_bootstrap.py": "0528d38b656c71f37edd88d6b5346a22efcf415404f9cc8271231a7c225b86de",
+      "scripts/research_pipeline/inverse_solvers.py": "d407445276397e7e225f106524e94cdb678a2a16fc49148888cc3adc8019debd",
+      "scripts/research_pipeline/legacy_scenario_evaluator.py": "734a698482ffba18cc5bd4f3ce0304f88b9f62bcc13b3d1e022a2e39eb97fd68",
+      "scripts/research_pipeline/maintenance_strategy.py": "bde929417d258cf37f1a1e87ff443482a1f9f70b106ab4a6cad797712666e676",
+      "scripts/research_pipeline/model_mismatch.py": "07aeff3c35b7387c283e9a2b7a0246ca6102c9e7442e380ecea15054f5b123d7",
+      "scripts/research_pipeline/model_validation.py": "6ffbd8a1014478e3ce3c543a2a911d68140d94748f6054de2ac06e85e5710c5c",
+      "scripts/research_pipeline/node_importance.py": "186544e187569a1a24ecbe14c164f315ba6e408f1e138e23fc864aba080d1293",
+      "scripts/research_pipeline/nonlinear_estimation.py": "78d675b0248f992e62b300e7dfb2d1cf55364edff5b2955c8c36a268f179da22",
+      "scripts/research_pipeline/nonlinear_refinement.py": "2ecd93e519e89ed36b2c1ad634124532be41673696714c664cf79caff097d0fc",
+      "scripts/research_pipeline/ols_instability_analysis.py": "e1c6ab3b00892c8392ae9113ac778e0e682d463f344489c0b8258f881505c277",
+      "scripts/research_pipeline/packed_comparison.py": "180595c1ef1cf7bb1a4da63a81070afddcbc614dfb9e4ed1b41b8ae42df2b151",
+      "scripts/research_pipeline/packed_probes.py": "0989ccfb83e457148ef4cfe600c20fc5c6cbeff160a1e4d5c8847cd4e5cb11b0",
+      "scripts/research_pipeline/pca_signature_analysis.py": "5ee554a1dbc86667e0dbcc3aea633fb92bbf4c69bab21a1456fb17548d74f1df",
+      "scripts/research_pipeline/pilot_evaluation.py": "17ada1ed5a58faea45b0c4a60dfcc625f9013be0ada1bdd4a007bd02331c29e3",
+      "scripts/research_pipeline/pilot_masks.py": "b4eabba3a97106ba0aa893fbffcd906f4978aaab0a94d8e3c067e2268b9703ff",
+      "scripts/research_pipeline/pilot_objectives.py": "d00642d72c7d93194e08dc4138143acc1141c79444b0e98ba6a3d0a531d25257",
+      "scripts/research_pipeline/pilot_reporting.py": "435705264677a35034bcf3600b42e8c88795e16f5368b554e05f57c1867e19c8",
+      "scripts/research_pipeline/pilot_solver_contrasts.py": "1b814adf4e1a86b6df0b8e19c5e1bba278c8cbdbd8c5af4ab0e9320edc711b44",
+      "scripts/research_pipeline/pilot_state_generator.py": "c84b5099d61cdd26839928b2b0403306e568d2040ca1371ed75407e15078a30c",
+      "scripts/research_pipeline/point_set_estimation.py": "87fc78da90113624edf232e6b1ec166e0fac7bda4f09a72d9f2e0a082f7a20d3",
+      "scripts/research_pipeline/regional_search.py": "6464cf2ff9c9cdb20b3212317496db2fd35e2c7607e77e72c50c92078d57c0bf",
+      "scripts/research_pipeline/research_analysis.py": "ec3d6927e7f37a928681f54d02307574e2ad73a8be894d463d67a07c8294b5b9",
+      "scripts/research_pipeline/sensor_placement.py": "5870bedd81331d9914bb4aa7b4eef819d8e8db38a06f78a1182207a10228cf14",
+      "scripts/research_pipeline/stacked_reranker.py": "15f0f91a24e9e1cea45b510d91007c2960fcb8d12ef687c2a0e4305e36640da1",
+      "scripts/research_pipeline/topology_localisation_analysis.py": "ef387de8160f43b128cb89871b879e96ccc0ae7956ff6f9b6a120138a5b6dfd1",
+      "scripts/research_pipeline/toy_networks.py": "19e1e45b5d4a483023d97a694137cdb3e02cc2fbf165c8e524091164365e874a",
+      "scripts/research_pipeline/verified_topology_metrics.py": "d57bf1dc4cdd92507818266ac2cb3a8159867bdc261c355d4ac62fb24f5b85e1",
+      "scripts/research_pipeline/verified_topology_prior.py": "5e16afdd4e898f3143c52b623745ac3135992718b2d4e9ce5c647c8ca34b36e6",
+      "scripts/research_pipeline/visualisation.py": "24bbd27ef852fd6d3b4a83ba48557d9ca382ee4af60005d3dcaff67a13fb5f3b",
+      "scripts/run_canonical_benchmark.py": "9f2c559d79929576af2293b5b5261a9101f8112634d55e081b675ec3e714dd9f",
+      "scripts/run_defensible_inverse_workflow.py": "ca171630c01b90a60a50fdb861d5fa373a73c889217389428ed7f5579f1cbad0",
+      "scripts/run_epanet_large_network_closure.py": "fca73d3bec395d24cda54e4a174cc0a8c4e4e4a740923f09f914e56107fd553a",
+      "scripts/run_epanet_large_network_closure_v2.py": "57aa1084c105601174d27365d85fcbeee0490b457a14a23f8da6967bfc70e90e",
+      "scripts/run_full_experiment.py": "3793f7337066c1e0372b48b763ee9f3f835800378de017b94a7dae4fc5971067",
+      "scripts/run_inverse_diagnostics.py": "00a90e01992d6c09facd9819f2152c7bdeb540535b9dd5c88e5a7060eead611d",
+      "scripts/run_node_sensor_density_scaling.py": "c52a7769291670693ec5d93a0fbe064e7f748c8f337b28898fb91103bc3643a8",
+      "scripts/run_node_sensor_density_scaling_pilot.py": "4dd3c2e28284dba444bc97468e10f9fce4d2650bd87da2c2be97d67f7fad87a1",
+      "scripts/run_nonlinear_refinement_benchmark.py": "8099b15523575086e3e6f361ca362c077387f40ac1a83588a66a26752d084075",
+      "scripts/run_optuna_tuning.py": "0746948040cbeb99122d07b92cfb38385ee14a2d4c7e224fe80fd0237811045e",
+      "scripts/run_pca_signature_analysis.py": "e330430b7c0ad390a2e199ddbe20a159974adbcbb7d304705d53396abf86e2f5",
+      "scripts/run_phase2_numerical_stability.py": "62d44aef55edbd1ba0f838ff8635d1c14b35c099b7b12755e7f342406be87036",
+      "scripts/run_phase3_cross_seed_validation.py": "d2059983271f45b95e378ecedc74049e1c466128e0ecfcc84b5b2a31c21082b0",
+      "scripts/run_phase4_graph_structured_inverse.py": "5646888591f995fb741b4160fa53171fcf00e866b12e3599b3dd62c6dab11896",
+      "scripts/run_research_analysis_suite.py": "9d65306561f427ad5a642f6d898e62da94e1f83a2581de2d9180645c617b1bcc",
+      "scripts/run_robustness_experiment.py": "bf9ed79f0fe85ff3c73a1a64b8e13c07a415e503c9c33ab4489ba91b632c49b3",
+      "scripts/run_stacked_reranker_benchmark.py": "0de9c1560c421ef35ca5220ad9be15975ae88f22b4f417b4ce815c5526d3d651",
+      "scripts/run_topology_prior_sensitivity_robustness.py": "989c93d56095dc62dbc0e133a9b19d88f31c0d0a61ae9abebd12f361ee4ebf21",
+      "scripts/run_topology_prior_solver_validation.py": "b4f35a5a64606648614a5023d29c36892b21bab1714a7588a8be5c83017cf3c5",
+      "scripts/run_verified_topology_prior_replication.py": "f162142e1f13891a10511424fbcd712f6e0ebf735c49477af9c41b96b9a1e879",
+      "scripts/validate_external_hydraulics.py": "b434eb4d0817ac1b8c2a595f74878b4bcb146ac9b4be61721c717664cb3f9840",
+      "scripts/validate_external_inverse_localisation.py": "654246ca2cc81a00751c72a84d06bedb8507ac6a4ea20ba22108ed487871c8e8",
+      "scripts/validate_external_leak_sensitivity.py": "414ad23052f640a1c174f110b42501683542eed6d2368bae4234462efafb84f3",
+      "scripts/validate_regional_refinement.py": "cb75c13e78b09e1a50edf13cf5b053c51ad5c5e5e23ed1beac7d000704195088",
+      "scripts/visual_reports/create_engineering_metric_visual_summary.py": "de4c6d8f835bc8764b7de3dd9329eff1b3e86b0a797f0af910f688aa9274c6ba",
+      "scripts/visual_reports/create_estimator_correctness_figures.py": "e7581b3fb602e2ab6bd83102f8f4a08933ec0368961f4b6a0a719a9047b5a509",
+      "scripts/visual_reports/create_nonlinear_estimator_figures.py": "e9579cae09413f38b1cd499fc0459175e4a36a9f54e1b6840a2c79699f629454",
+      "scripts/visual_reports/create_point_estimation_matrix_figures.py": "af4ebd835214af72181a86a24b4bb66aa1b84864b80ad7c590c598eeeb95e83e",
+      "scripts/visual_reports/create_point_vs_set_figures.py": "f8f8d427bd7884482d52f1cf1f281369da310e0df17e977f2507381aa7343a1b",
+      "scripts/visual_reports/create_point_vs_set_synthesis_figures.py": "015e65ea22856d7f04e3b2218b04335717743b4617ed11049886644291802867",
+      "scripts/visual_reports/create_rejection_pilot_figures.py": "0db365345d4b17c20d04597aefc98305a9df845bfa19f08a978e57146a2845fe",
+      "scripts/visual_reports/create_sensitivity_validation_figures.py": "c90aa8ffccf3a180646d5e75ae59828b1c4309974602f9e1fc93c92a8335bd39",
+      "scripts/visual_reports/create_sensor_density_engineering_metric_visuals.py": "dcd7fb119414be1552f998b9b6a3b332da5e5def76c5c79533978f6f12ef507f",
+      "scripts/visual_reports/p4p_figure_style.py": "10196dc1de5a1bcec9da0596ef9b6d4ee35280897aa28e4fb414dded8246fead"
+    }
+  },
+  "config": {
+    "bootstrap_resamples": 10000,
+    "candidate_ids": [
+      "PN0399",
+      "PN0048",
+      "PN0609",
+      "PN0192",
+      "PN0520",
+      "PN0466",
+      "PN0344",
+      "PN0019",
+      "PN0061"
+    ],
+    "confidence_level": 0.95,
+    "continuity_rtol": 1e-12,
+    "e1_magnitude_error": 1e-06,
+    "epsilon": 1e-05,
+    "equivalence_head_atol": 1e-09,
+    "equivalence_margin": 0.05,
+    "finite_difference_method": "forward",
+    "linear_noise_sd": 0.0001,
+    "linear_tie_seed": 20260815,
+    "magnitudes": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "max_magnitude_fraction": 0.3,
+    "noise_mm": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "nonlinear_tie_tolerance": 1e-09,
+    "packed_seed": 20260907,
+    "precision_factor": 1000.0,
+    "predeclaration_sha256": "6119f048e48885edb3b318f9e34ffa15ded182981fc7b1ffa77e75c224883010",
+    "replicates": 3,
+    "retained_magnitudes": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "retained_noise_mm": 0.1,
+    "root_tolerance": 1e-12,
+    "sensor_cosine_margin": 1e-06,
+    "sensor_ids": [
+      "PN0019",
+      "PN0048",
+      "PN0082",
+      "PN0097",
+      "PN0332",
+      "PN0340",
+      "PN0466",
+      "PN0520",
+      "PN0626",
+      "PN0654",
+      "PN0666",
+      "PN0743"
+    ],
+    "states": [
+      195,
+      34,
+      114
+    ],
+    "study_seed": 20260814,
+    "tolerance": 1e-06,
+    "toy_candidates": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "toy_magnitudes": [
+      0.05,
+      0.1,
+      0.2
+    ]
+  },
+  "experiment": "E1",
+  "gate_results": {
+    "e1_method": {
+      "gate": "e1_method",
+      "passed": true,
+      "results": {
+        "linear_nearest_signature": {
+          "correct": 12,
+          "magnitude_failures": [],
+          "trials": 12,
+          "wrong": []
+        },
+        "nonlinear_one_sparse": {
+          "correct": 12,
+          "magnitude_failures": [],
+          "trials": 12,
+          "wrong": []
+        }
+      }
+    },
+    "e1_sensors": {
+      "gate": "e1_sensors",
+      "passed": true,
+      "tried": [
+        {
+          "max_abs_cosine": 0.999999999979819,
+          "sensors": [
+            1,
+            2
+          ]
+        },
+        {
+          "max_abs_cosine": 0.999999999326386,
+          "sensors": [
+            1,
+            3
+          ]
+        },
+        {
+          "max_abs_cosine": 0.9894340537223465,
+          "sensors": [
+            1,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "input_sha256": {
+    "docs/STAGE1_PREDECLARATION.md": "6119f048e48885edb3b318f9e34ffa15ded182981fc7b1ffa77e75c224883010",
+    "requirements-dev.txt": "c51790a696e71ffe33b60400d9f1b2a00780d25a6a0ebefd91483c5df29c4098",
+    "requirements-external-validation.lock.txt": "6b9e91812da51c582d06f481ab953ea7aaaa681dbc8dfbd5aa471edbdf0668e0",
+    "requirements-lock.txt": "ccbb433e158bb7c102de9ae855df0b5ba8472e7aa20ca1e921f3d9fe732331ff",
+    "requirements.lock.txt": "ee2f6016ef3be56594fe83202745499a7fdf874afde7a889b018444533cd110a",
+    "requirements.txt": "097edd93c1e66da82629e68fc7c91839cf3b78942106694854125ee702469dd8"
+  },
+  "inversion_arm": "toy",
+  "noise_arrays": {
+    "s0_1_f0.05|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_1_f0.10|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_1_f0.20|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_2_f0.05|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_2_f0.10|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_2_f0.20|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_3_f0.05|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_3_f0.10|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_3_f0.20|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_4_f0.05|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_4_f0.10|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    },
+    "s0_4_f0.20|0|-1": {
+      "dtype": "<f8",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "shape": [
+        2
+      ]
+    }
+  },
+  "output_sha256": {
+    "case_results.csv": "54481ce6b20e470f4de5d41848e9635e7c1fe616d4f4f73623a2e1f2cf352579"
+  },
+  "package_versions": {
+    "matplotlib": "3.9.0",
+    "networkx": "3.6.1",
+    "numpy": "2.0.0",
+    "pandas": "2.2.2",
+    "scipy": "1.14.0"
+  },
+  "predeclaration_sha256": "6119f048e48885edb3b318f9e34ffa15ded182981fc7b1ffa77e75c224883010",
+  "python_version": "3.12.10",
+  "run_segments": [
+    {
+      "commit": "55987b46b5157da1d67f124aaa44ffb639ad0435",
+      "ended_at": "2026-09-11T13:14:07.559577+00:00",
+      "replicates": [
+        -1
+      ],
+      "started_at": "2026-09-11T13:14:07.346469+00:00",
+      "status": "complete",
+      "wall_clock_seconds": 0.3744836999103427,
+      "worker_count": 1
+    }
+  ],
+  "schema_version": 1,
+  "seeds": {
+    "linear_ties": 20260815,
+    "packed": 20260907,
+    "study": 20260814
+  },
+  "sensitivity_sha256": "a393ddc1a03a61bfec74de3107f64b1bda1af406a5233dfa7184c040148bb368",
+  "sensitivity_shape": [
+    2,
+    4
+  ],
+  "sensor_selection": [
+    {
+      "max_abs_cosine": 0.999999999979819,
+      "sensors": [
+        1,
+        2
+      ]
+    },
+    {
+      "max_abs_cosine": 0.999999999326386,
+      "sensors": [
+        1,
+        3
+      ]
+    },
+    {
+      "max_abs_cosine": 0.9894340537223465,
+      "sensors": [
+        1,
+        4
+      ]
+    }
+  ],
+  "sensors": [
+    1,
+    4
+  ],
+  "solver_calls": {
+    "inversion_including_baseline": 883,
+    "matrix_and_sensor_selection": 6,
+    "truth": 13
+  },
+  "solver_tolerances": {
+    "asserted_each_solve": true,
+    "root_tolerance": 1e-12,
+    "tolerance": 1e-06
+  },
+  "status": "complete",
+  "total_consumption_m3s": 0.016,
+  "truth_arm": "toy",
+  "worker_count": 1
+}
