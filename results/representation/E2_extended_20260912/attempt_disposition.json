@@ -1,0 +1,22 @@
+{
+  "status": "aborted_environment_mismatch",
+  "reason": "Agent launched extension with repository .venv instead of the retained pilot system-Python environment; generated rows are excluded from study summaries. No retained source was modified.",
+  "reused_pilot_rows": 1296,
+  "new_partial_rows": 260,
+  "actual_attempt_versions": {
+    "numpy": "2.0.0",
+    "scipy": "1.14.0",
+    "pandas": "2.2.2",
+    "matplotlib": "3.9.0",
+    "networkx": "3.6.1"
+  },
+  "pilot_versions": {
+    "matplotlib": "3.11.1",
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1"
+  },
+  "pilot_prefix_rows_unchanged": true,
+  "no_further_resume_without_review": true
+}

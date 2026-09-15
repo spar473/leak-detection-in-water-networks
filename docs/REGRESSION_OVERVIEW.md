@@ -1,5 +1,11 @@
 # Regression Work Overview
 
+> Historical integration snapshot: the branch/commit and results below describe
+> 2026-07-22. For the integrated `s2-research-final` tree and the completed
+> 2026-09-12 representation follow-up, use `PROJECT_GUIDE.md`, `REPRODUCTION.md`,
+> and `RESEARCH_LOG.md`. This dated overview does not supersede later numerical
+> corrections or claim that every current test passes.
+
 **Branch:** `Regression`  
 **Document date:** 2026-07-22  
 **Integration commit:** `8b835d81b73af52f92dcc2f060e26559f26b2a80`  

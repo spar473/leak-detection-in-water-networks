@@ -40,6 +40,32 @@ appendix. The `D`-prefixed subsections belong to the deep dive in item 8.
 
 ## Current research update
 
+### 2026-09-12 representation follow-up and documentation reconciliation
+
+The current integrated branch is `s2-research-final`; the original audit dates
+in the opening scope box and the implementation deep dive remain historical
+snapshots. The controlled representation study now has completed E1-E4 results:
+the toy passes 12/12 per estimator, E2/E3 pass retained noiseless recovery at
+81/81, and E3 passes the full paired equivalence check. E4 has 54/81 retained
+noiseless recovery per estimator. The three arms each contain 3,456 rows.
+
+The current interpretation and complete denominator-labelled comparison are in
+`PROJECT_GUIDE.md` under "Representation-study follow-up (2026-09-12)";
+commands and environment provenance are in `REPRODUCTION.md`. These follow-up
+rows do not replace the locked point-estimation matrix, the final packed-network
+package, or the original Option B full-state evidence.
+
+The structural staircase is complete, while Stage-1 E5's hydraulic/rung sweep
+is not. Post-hoc signature-family accuracy is not a reduction-node mapping.
+Completed run manifests retain historical wording about solver-call accounting;
+the precise correction is in
+`results/representation/audit_20260912/metadata_clarifications.json`.
+New PDF/SVG/350-dpi PNG assets, source tables, and captions are indexed in
+`results/representation/publication_20260912/figure_catalog.json`.
+They are manuscript candidates, not approved new headline claims.
+
+### Earlier research-update record
+
 Since the implementation snapshot below, the repository has added a grouped
 calibration/test protocol, independent EPANET equation and sensitivity checks,
 a controlled hydraulic numerical-stability study, cross-seed generalisation,

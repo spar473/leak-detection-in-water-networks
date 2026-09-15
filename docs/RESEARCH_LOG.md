@@ -8,6 +8,10 @@ remain the numerical authority; `VALIDATION_CONTRACTS.md` is their combined
 active guide. This document explains how those artifacts relate and why the
 repository is in its current state.
 
+Latest follow-up: see the 2026-09-12 representation execution and blindspot-audit
+entry at the end of this log. Historical counts and branch names below remain
+dated records, not statements about the current checkout.
+
 ## 2026-04-30 — Initial forward/inverse prototype
 
 **Purpose and implementation boundary**
@@ -1552,3 +1556,100 @@ the section actually exposed to that open number.**
   across `dfig05`/`FIGURE_04`/`PFIGURE_04` — it does not alter any existing
   k's reported value. Full writeup:
   `results/workstreams/point_vs_set_estimation_v1/operating_ks_k3_diagnostic.md`.
+
+
+## 2026-09-12 - Representation execution and blindspot audit
+
+**Executed scope and provenance**
+
+E1-E4 completed on `s2-research-final`, source HEAD
+`d176f7c465571ed03884227adfb0fd51ba0dde32` plus recorded working-tree hashes.
+There was no staging, commit, or push. The user's execution brief requested
+Phases 1-3, followed by a broad document/results audit and paper figures.
+
+- Both toy estimators recovered 12/12 locations. E2 is 179-to-179, including
+  the original 1,296-row pilot prefix; the pilot was already the same-network
+  baseline, despite the initial brief's suggestion that it had not started.
+- The first extension attempt used a different numerical environment and was
+  stopped after 260 additional rows. Those rows remain in the unchanged aborted
+  `results/representation/E2_extended_20260912/case_results.csv` and separately
+  in `results/representation/execution_20260912/excluded_extension_rows.csv`
+  (SHA-256 `acc738e7073f8c4e725301268d8a41e0270ef93233024e489f8b5a624495ee67`).
+  They are excluded from all completed-study results.
+- The user approved `e3_equivalence` and `resume_environment_changed`. The
+  replacement `E2_matched_20260912/` used the pilot's CPython 3.12.10,
+  NumPy 2.5.1 / SciPy 1.18.1 environment and retained its original rows exactly.
+- E2, E3, and E4 each contain 3,456 rows, with 108 cases, two estimators,
+  one noiseless observation and three replicates at five positive noise levels.
+  All arms share candidate identities, 12 sensors, and paired noise hashes.
+- E2/E3 recover 81/81 retained noiseless cases per estimator; E4 recovers
+  54/81. E3 passes 3,456 paired equivalence comparisons, with no mismatch
+  outside permitted mutual ties and clean-signal error at most
+  `4.163336342344337e-17 m`. The full results and denominator-labelled metrics
+  are in `PROJECT_GUIDE.md`; source hashes are in
+  `results/representation/execution_20260912/phase2_completion_audit.json`.
+- The staircase plots all 610 retained structural operations and keeps Map
+  outside the exact ladder. Crosswalks explicitly cover all 770 Parent nodes
+  for each comparison. The broader predeclared E5 hydraulic/rung sweep remains
+  unexecuted; the narrower execution brief did not request that sweep.
+- Phase 3 postprocessed saved rows only. Parent pipe-path distance, Top-3,
+  supplementary Top-5, existing cosine-0.98 signature families, magnitude error,
+  and runtime are saved. Signature families are post-hoc diagnostics, not
+  reduction-node clusters. Candidate headline claims remain labelled as such.
+
+**Blindspot findings and supported corrections**
+
+The audit inventoried all 232 tracked Markdown documents and scanned explicit
+local Markdown links and literal repository paths. Active guides and the
+representation result chain were reviewed in depth; historical appendices and
+other workstream reports were sampled, not independently revalidated claim by
+claim. Existing reports/protocols and Stage-0 inventory remain historical
+snapshots. Missing local-only archive paths are not silently reconstructed.
+
+Independent recomputation of all 10,368 E2/E3/E4 rows found no missing or
+repeated keys, noise-pairing discrepancies, or exact/Top-3 scoring disagreements.
+Graph distances recomputed directly from Parent pipes and magnitude summaries
+agree within floating-point rounding. The audit is reproducible with
+`scripts/representation_study/audit_execution.py`; its JSON/CSV evidence is
+under `results/representation/audit_20260912/`.
+
+Two metadata statements were overbroad: inner `CountingSolver` calls are not
+individually gated, and `n_solver_calls_total` counts search-probe calls without
+separate winning-fit verifier calls. Completed manifests were preserved;
+`metadata_clarifications.json` records the correction. Future manifest wording
+is corrected. Winning-fit checks, numerical thresholds, and acceptance rules
+are unchanged. Per-trial elapsed runtime includes verification but carries host-
+load effects, so these data are not a controlled cross-arm speedup benchmark.
+
+The fresh `e2-precision` CLI route previously tried to read a required cache
+before generating one. It now calls the existing precision routine into its
+own `E2/` package, keeping the E2 inverse manifest separate. Tests verify fresh
+routing and gate-failure recording without rerunning numerical experiments.
+
+Documentation now distinguishes the historical n45 benchmark from controlled
+Map, incorporates completed E1-E4 results, records the excluded attempt, labels
+historical S2/Regression scope, and provides executable fresh-run and read-only
+postprocessing commands. No frozen protocol or result report was rewritten.
+
+Nine additional paper candidates cover confusion matrices, distance and signed-
+magnitude ECDFs, noise-by-magnitude heatmaps, state variation, projected spatial
+accuracy, and SNR. They reuse design ideas from the packed-network and point-vs-
+set figure folders, retain P4P styling, and export PDF/SVG/350-dpi PNG with
+on-disk source tables, full captions, and hashes under
+`results/representation/publication_20260912/`. They are manuscript candidates,
+not journal-final assets or new pre-registered claims.
+
+**Verification and unresolved boundaries**
+
+Targeted CLI/gate/cross-runner tests: 10 passed. Full audit suite: 751 passed,
+7 failed (missing WNTR, missing EPANET v1 evidence, and existing frozen Phase-2/3
+source mismatches), compared with 749 passed / the same seven failures before
+the two new routing tests. No recorded assertion was changed to hide failures.
+The current test log is `results/representation/audit_20260912/full_pytest.log`.
+
+The older k=4/k=10 operating-point inconsistency, unverifiable exact 185-field
+locked Phase-6 delta claim, unratified solver-placement thresholds, and deferred
+large-scale tier remain open. This audit neither chooses a new threshold nor
+reruns any locked partition to settle them. All protected file hashes recorded
+at representation-session start remain unchanged. Full audit coverage and
+remaining findings are recorded beside the audit outputs.

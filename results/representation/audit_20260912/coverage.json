@@ -1,0 +1,1337 @@
+{
+  "version": 1,
+  "artifact": {
+    "identity": "representation blindspot audit",
+    "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+    "view": "Current guides, E1-E4 evidence, nine new paper candidates"
+  },
+  "categories": [
+    {
+      "id": "usefulness",
+      "label": "Usefulness and completeness",
+      "applicable": true,
+      "assessment": "Nine diagnostic figures cover complementary questions; E5 is explicitly outside this completed brief."
+    },
+    {
+      "id": "clarity",
+      "label": "Analytical clarity",
+      "applicable": true,
+      "assessment": "Eleven current documents refreshed; historical statements retain dates and caveats."
+    },
+    {
+      "id": "visual",
+      "label": "Visual consistency",
+      "applicable": true,
+      "assessment": "All nine PNGs inspected; PDF/SVG structurally checked, independent vector rendering unavailable."
+    },
+    {
+      "id": "authority",
+      "label": "Source authority",
+      "applicable": true,
+      "assessment": "All three E2-E4 inputs complete, paired, and checksummed."
+    },
+    {
+      "id": "values",
+      "label": "Value accuracy",
+      "applicable": true,
+      "assessment": "All trial scoring independently reconciled; figure source-table totals and Wilson bounds checked."
+    },
+    {
+      "id": "agreement",
+      "label": "Within-figure agreement",
+      "applicable": true,
+      "assessment": "Labels, scales, captions, and plotted values reviewed in nine figures."
+    },
+    {
+      "id": "sources",
+      "label": "Complete source details",
+      "applicable": true,
+      "assessment": "Nine source/hash/caption records; each plotted table exists on disk."
+    },
+    {
+      "id": "cross",
+      "label": "Cross-document consistency",
+      "applicable": true,
+      "assessment": "Current guides reconciled; entire historical narrative not recertified."
+    },
+    {
+      "id": "quality",
+      "label": "Data-quality controls",
+      "applicable": true,
+      "assessment": "Three complete arms; no missing/duplicate keys or noise mismatches."
+    },
+    {
+      "id": "conclusions",
+      "label": "Conclusion support",
+      "applicable": true,
+      "assessment": "Current-study claims scoped; older k=4/k=10 and exact 185-field claims remain unresolved."
+    }
+  ],
+  "units": [
+    {
+      "id": "E2",
+      "label": "E2 saved results",
+      "kind": "component",
+      "revision": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+      "categories": {
+        "authority": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06"
+            }
+          ],
+          "findings": []
+        },
+        "values": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06"
+            }
+          ],
+          "findings": []
+        },
+        "quality": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "E3",
+      "label": "E3 saved results",
+      "kind": "component",
+      "revision": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+      "categories": {
+        "authority": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c"
+            }
+          ],
+          "findings": []
+        },
+        "values": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c"
+            }
+          ],
+          "findings": []
+        },
+        "quality": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "E4",
+      "label": "E4 saved results",
+      "kind": "component",
+      "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+      "categories": {
+        "authority": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+            }
+          ],
+          "findings": []
+        },
+        "values": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+            }
+          ],
+          "findings": []
+        },
+        "quality": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig01_confusion_linear",
+      "label": "pfig01_confusion_linear",
+      "kind": "component",
+      "revision": "9b21a8ef54ab83f1805181fbf8daa26b6e3ee058a005877555493294cb5bbd6c",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_linear.json"
+              ],
+              "revision": "9b21a8ef54ab83f1805181fbf8daa26b6e3ee058a005877555493294cb5bbd6c"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_linear.json"
+              ],
+              "revision": "9b21a8ef54ab83f1805181fbf8daa26b6e3ee058a005877555493294cb5bbd6c"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_linear.json"
+              ],
+              "revision": "9b21a8ef54ab83f1805181fbf8daa26b6e3ee058a005877555493294cb5bbd6c"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_linear.json"
+              ],
+              "revision": "9b21a8ef54ab83f1805181fbf8daa26b6e3ee058a005877555493294cb5bbd6c"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig01_confusion_nonlinear",
+      "label": "pfig01_confusion_nonlinear",
+      "kind": "component",
+      "revision": "f3d9bf1055c934d0d3c3f3678c8ef9eb3a143c781c43be6a478bc0ef9ff69375",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_nonlinear.json"
+              ],
+              "revision": "f3d9bf1055c934d0d3c3f3678c8ef9eb3a143c781c43be6a478bc0ef9ff69375"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_nonlinear.json"
+              ],
+              "revision": "f3d9bf1055c934d0d3c3f3678c8ef9eb3a143c781c43be6a478bc0ef9ff69375"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_nonlinear.json"
+              ],
+              "revision": "f3d9bf1055c934d0d3c3f3678c8ef9eb3a143c781c43be6a478bc0ef9ff69375"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig01_confusion_nonlinear.json"
+              ],
+              "revision": "f3d9bf1055c934d0d3c3f3678c8ef9eb3a143c781c43be6a478bc0ef9ff69375"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig02_distance_ecdf",
+      "label": "pfig02_distance_ecdf",
+      "kind": "component",
+      "revision": "5614325018969dbbd984feb9f3d61a4da170e79aa3673815d03872521c140cb4",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_distance_ecdf.json"
+              ],
+              "revision": "5614325018969dbbd984feb9f3d61a4da170e79aa3673815d03872521c140cb4"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_distance_ecdf.json"
+              ],
+              "revision": "5614325018969dbbd984feb9f3d61a4da170e79aa3673815d03872521c140cb4"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_distance_ecdf.json"
+              ],
+              "revision": "5614325018969dbbd984feb9f3d61a4da170e79aa3673815d03872521c140cb4"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_distance_ecdf.json"
+              ],
+              "revision": "5614325018969dbbd984feb9f3d61a4da170e79aa3673815d03872521c140cb4"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig02_magnitude_error_ecdf",
+      "label": "pfig02_magnitude_error_ecdf",
+      "kind": "component",
+      "revision": "d5b91d12aa453af89d763a6b0899d55c14ef4a02818216cbeb97f8b781bee417",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_magnitude_error_ecdf.json"
+              ],
+              "revision": "d5b91d12aa453af89d763a6b0899d55c14ef4a02818216cbeb97f8b781bee417"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_magnitude_error_ecdf.json"
+              ],
+              "revision": "d5b91d12aa453af89d763a6b0899d55c14ef4a02818216cbeb97f8b781bee417"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_magnitude_error_ecdf.json"
+              ],
+              "revision": "d5b91d12aa453af89d763a6b0899d55c14ef4a02818216cbeb97f8b781bee417"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig02_magnitude_error_ecdf.json"
+              ],
+              "revision": "d5b91d12aa453af89d763a6b0899d55c14ef4a02818216cbeb97f8b781bee417"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig03_regimes_linear",
+      "label": "pfig03_regimes_linear",
+      "kind": "component",
+      "revision": "84d27d6de2ed30e5bae155b3d5a3a27067a764385d64543f300781b245de425d",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_linear.json"
+              ],
+              "revision": "84d27d6de2ed30e5bae155b3d5a3a27067a764385d64543f300781b245de425d"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_linear.json"
+              ],
+              "revision": "84d27d6de2ed30e5bae155b3d5a3a27067a764385d64543f300781b245de425d"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_linear.json"
+              ],
+              "revision": "84d27d6de2ed30e5bae155b3d5a3a27067a764385d64543f300781b245de425d"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_linear.json"
+              ],
+              "revision": "84d27d6de2ed30e5bae155b3d5a3a27067a764385d64543f300781b245de425d"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig03_regimes_nonlinear",
+      "label": "pfig03_regimes_nonlinear",
+      "kind": "component",
+      "revision": "84fec02798c0fe6a07961c6eaecd31fdb9d2670e1e295a22c7b28efd9edb02d5",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_nonlinear.json"
+              ],
+              "revision": "84fec02798c0fe6a07961c6eaecd31fdb9d2670e1e295a22c7b28efd9edb02d5"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_nonlinear.json"
+              ],
+              "revision": "84fec02798c0fe6a07961c6eaecd31fdb9d2670e1e295a22c7b28efd9edb02d5"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_nonlinear.json"
+              ],
+              "revision": "84fec02798c0fe6a07961c6eaecd31fdb9d2670e1e295a22c7b28efd9edb02d5"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig03_regimes_nonlinear.json"
+              ],
+              "revision": "84fec02798c0fe6a07961c6eaecd31fdb9d2670e1e295a22c7b28efd9edb02d5"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig04_state_accuracy",
+      "label": "pfig04_state_accuracy",
+      "kind": "component",
+      "revision": "9be25fba65a1d9bf2ad3173adfd5808e4e73a085b5938fe142eeb4504baa06cd",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig04_state_accuracy.json"
+              ],
+              "revision": "9be25fba65a1d9bf2ad3173adfd5808e4e73a085b5938fe142eeb4504baa06cd"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig04_state_accuracy.json"
+              ],
+              "revision": "9be25fba65a1d9bf2ad3173adfd5808e4e73a085b5938fe142eeb4504baa06cd"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig04_state_accuracy.json"
+              ],
+              "revision": "9be25fba65a1d9bf2ad3173adfd5808e4e73a085b5938fe142eeb4504baa06cd"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig04_state_accuracy.json"
+              ],
+              "revision": "9be25fba65a1d9bf2ad3173adfd5808e4e73a085b5938fe142eeb4504baa06cd"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig05_spatial_accuracy",
+      "label": "pfig05_spatial_accuracy",
+      "kind": "component",
+      "revision": "294b25287d15decce6581600a9922ac005e6d1e40569c143f3669e581d241a12",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig05_spatial_accuracy.json"
+              ],
+              "revision": "294b25287d15decce6581600a9922ac005e6d1e40569c143f3669e581d241a12"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig05_spatial_accuracy.json"
+              ],
+              "revision": "294b25287d15decce6581600a9922ac005e6d1e40569c143f3669e581d241a12"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig05_spatial_accuracy.json"
+              ],
+              "revision": "294b25287d15decce6581600a9922ac005e6d1e40569c143f3669e581d241a12"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig05_spatial_accuracy.json"
+              ],
+              "revision": "294b25287d15decce6581600a9922ac005e6d1e40569c143f3669e581d241a12"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "pfig06_snr_accuracy",
+      "label": "pfig06_snr_accuracy",
+      "kind": "component",
+      "revision": "4d519f4a1a008607c7e7e05aa4d998d234ca192e124f64d9fa15eeff057c3c30",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig06_snr_accuracy.json"
+              ],
+              "revision": "4d519f4a1a008607c7e7e05aa4d998d234ca192e124f64d9fa15eeff057c3c30"
+            }
+          ],
+          "findings": []
+        },
+        "visual": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig06_snr_accuracy.json"
+              ],
+              "revision": "4d519f4a1a008607c7e7e05aa4d998d234ca192e124f64d9fa15eeff057c3c30"
+            }
+          ],
+          "findings": []
+        },
+        "agreement": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig06_snr_accuracy.json"
+              ],
+              "revision": "4d519f4a1a008607c7e7e05aa4d998d234ca192e124f64d9fa15eeff057c3c30"
+            }
+          ],
+          "findings": []
+        },
+        "sources": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/representation/audit_20260912/figure_verification.json",
+                "results\\representation\\publication_20260912\\pfig06_snr_accuracy.json"
+              ],
+              "revision": "4d519f4a1a008607c7e7e05aa4d998d234ca192e124f64d9fa15eeff057c3c30"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "README.md",
+      "label": "README.md",
+      "kind": "component",
+      "revision": "e6084887f5a9ab94dcbdfc226b35b621dc6b99a0a10d91117812fedbd969e7d3",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "README.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "e6084887f5a9ab94dcbdfc226b35b621dc6b99a0a10d91117812fedbd969e7d3"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "README.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "e6084887f5a9ab94dcbdfc226b35b621dc6b99a0a10d91117812fedbd969e7d3"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "data/README.md",
+      "label": "data/README.md",
+      "kind": "component",
+      "revision": "7af7f16d728c654803cd431e335f610363c2844e70a03ce2cffe906eb4a6046e",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "data/README.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "7af7f16d728c654803cd431e335f610363c2844e70a03ce2cffe906eb4a6046e"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "data/README.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "7af7f16d728c654803cd431e335f610363c2844e70a03ce2cffe906eb4a6046e"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/COMPLETE_DOCUMENTATION.md",
+      "label": "docs/COMPLETE_DOCUMENTATION.md",
+      "kind": "component",
+      "revision": "224611838d63168da00cef8131e5d2b0fa0138f9cd6c2aa7615a3604a442b0ff",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/COMPLETE_DOCUMENTATION.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "224611838d63168da00cef8131e5d2b0fa0138f9cd6c2aa7615a3604a442b0ff"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/COMPLETE_DOCUMENTATION.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "224611838d63168da00cef8131e5d2b0fa0138f9cd6c2aa7615a3604a442b0ff"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/FIGURE_GUIDE.md",
+      "label": "docs/FIGURE_GUIDE.md",
+      "kind": "component",
+      "revision": "15e26ceb57a2f54f80b975319c60c6bf72f24d372bd1de060b1f6b846f7d241e",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/FIGURE_GUIDE.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "15e26ceb57a2f54f80b975319c60c6bf72f24d372bd1de060b1f6b846f7d241e"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/FIGURE_GUIDE.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "15e26ceb57a2f54f80b975319c60c6bf72f24d372bd1de060b1f6b846f7d241e"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/PROJECT_GUIDE.md",
+      "label": "docs/PROJECT_GUIDE.md",
+      "kind": "component",
+      "revision": "9a3f06c23537604ed315854f445c87c190713551ac3581b91cd1eda88b42399f",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/PROJECT_GUIDE.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "9a3f06c23537604ed315854f445c87c190713551ac3581b91cd1eda88b42399f"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/PROJECT_GUIDE.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "9a3f06c23537604ed315854f445c87c190713551ac3581b91cd1eda88b42399f"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/REGRESSION_OVERVIEW.md",
+      "label": "docs/REGRESSION_OVERVIEW.md",
+      "kind": "component",
+      "revision": "18c8ed121cd0d72b33438f666d9cacd0b59ed2ea63dfa99bd586cec1bfacda33",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/REGRESSION_OVERVIEW.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "18c8ed121cd0d72b33438f666d9cacd0b59ed2ea63dfa99bd586cec1bfacda33"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/REGRESSION_OVERVIEW.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "18c8ed121cd0d72b33438f666d9cacd0b59ed2ea63dfa99bd586cec1bfacda33"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/REPRODUCTION.md",
+      "label": "docs/REPRODUCTION.md",
+      "kind": "component",
+      "revision": "294f57150077871b37a8e01d86383d572d46bf4f292ff8b1ef811311c59ff243",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/REPRODUCTION.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "294f57150077871b37a8e01d86383d572d46bf4f292ff8b1ef811311c59ff243"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/REPRODUCTION.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "294f57150077871b37a8e01d86383d572d46bf4f292ff8b1ef811311c59ff243"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/RESEARCH_LOG.md",
+      "label": "docs/RESEARCH_LOG.md",
+      "kind": "component",
+      "revision": "57d7a84ce70871e3618c945b5ab9be87a34a6a15ddeef341785b6c903ab4a118",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/RESEARCH_LOG.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "57d7a84ce70871e3618c945b5ab9be87a34a6a15ddeef341785b6c903ab4a118"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/RESEARCH_LOG.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "57d7a84ce70871e3618c945b5ab9be87a34a6a15ddeef341785b6c903ab4a118"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/S2_RESEARCH_SCOPE.md",
+      "label": "docs/S2_RESEARCH_SCOPE.md",
+      "kind": "component",
+      "revision": "5a802fdc972e03a4037a340d2f3c2a578dc3309ec5c0457e5430598f49999767",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/S2_RESEARCH_SCOPE.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "5a802fdc972e03a4037a340d2f3c2a578dc3309ec5c0457e5430598f49999767"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/S2_RESEARCH_SCOPE.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "5a802fdc972e03a4037a340d2f3c2a578dc3309ec5c0457e5430598f49999767"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "docs/VALIDATION_CONTRACTS.md",
+      "label": "docs/VALIDATION_CONTRACTS.md",
+      "kind": "component",
+      "revision": "665171f19be9187b7d7582bfb71017a9c4b587a1de6eacd982d9e1d483e230b8",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/VALIDATION_CONTRACTS.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "665171f19be9187b7d7582bfb71017a9c4b587a1de6eacd982d9e1d483e230b8"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/VALIDATION_CONTRACTS.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "665171f19be9187b7d7582bfb71017a9c4b587a1de6eacd982d9e1d483e230b8"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "results/README.md",
+      "label": "results/README.md",
+      "kind": "component",
+      "revision": "56065b35ff634a3de70570a529afa378a216f006db0c65b04bd616614184a6b7",
+      "categories": {
+        "clarity": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/README.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "56065b35ff634a3de70570a529afa378a216f006db0c65b04bd616614184a6b7"
+            }
+          ],
+          "findings": []
+        },
+        "cross": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "results/README.md",
+                "results/representation/audit_20260912/document_inventory.csv"
+              ],
+              "revision": "56065b35ff634a3de70570a529afa378a216f006db0c65b04bd616614184a6b7"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "E3 equivalence",
+      "label": "E3 equivalence",
+      "kind": "claim",
+      "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/PROJECT_GUIDE.md",
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "Map contrast conditional scope",
+      "label": "Map contrast conditional scope",
+      "kind": "claim",
+      "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/PROJECT_GUIDE.md",
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "Magnitude and state variation",
+      "label": "Magnitude and state variation",
+      "kind": "claim",
+      "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/PROJECT_GUIDE.md",
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "Unexecuted E5 boundary",
+      "label": "Unexecuted E5 boundary",
+      "kind": "claim",
+      "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "passed",
+              "evidence": [
+                "docs/PROJECT_GUIDE.md",
+                "results/representation/audit_20260912/audit_results.json"
+              ],
+              "revision": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "phase6_delta",
+      "label": "Exact historical claim of 185 changed fields remains unverifiable from retained comparison evidence.",
+      "kind": "claim",
+      "revision": "historical-diagnostic-unchanged",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "failed",
+              "evidence": [
+                "results/workstreams/s2_research_final_locked_evaluation_20260907/phase6_merge_delta_diagnostic.md"
+              ],
+              "revision": "historical-diagnostic-unchanged"
+            }
+          ],
+          "findings": [
+            {
+              "id": "phase6_delta",
+              "status": "open",
+              "checkIds": [
+                "scoped-review"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "operating_point",
+      "label": "Older dfig01 mixes k=4 and k=10 as the headline operating point.",
+      "kind": "claim",
+      "revision": "historical-diagnostic-unchanged",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "scoped-review",
+              "state": "failed",
+              "evidence": [
+                "results/workstreams/point_vs_set_estimation_v1/dfig01_operating_point_diagnostic.md"
+              ],
+              "revision": "historical-diagnostic-unchanged"
+            }
+          ],
+          "findings": [
+            {
+              "id": "operating_point",
+              "status": "open",
+              "checkIds": [
+                "scoped-review"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "completeness": "Partial for whole-project historical semantic review; complete scoped current-row checks",
+  "limits": [
+    "All 232 tracked Markdown files inventoried; historical appendix/report claims sampled.",
+    "PDF/SVG not independently rendered; journal final-size proof pending.",
+    "Node runtime unavailable; coverage JSON retained without running summarize-coverage.mjs."
+  ]
+}

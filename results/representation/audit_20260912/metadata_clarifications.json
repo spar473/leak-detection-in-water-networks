@@ -1,0 +1,14 @@
+{
+  "applies_to": [
+    "results\\representation\\E2_matched_20260912",
+    "results\\representation\\execution_20260912\\comparison\\E3",
+    "results\\representation\\execution_20260912\\comparison\\E4"
+  ],
+  "asserted_each_solve": "Historical true is overbroad: CountingSolver checks tolerance at construction; inner search calls are counted, not individually gated. Truth and reported nonlinear winners use CheckedSolver.",
+  "clusters": "Post-hoc confusable signature families, not parent-to-reduced node aggregates. All crosswalks remain 1:1.",
+  "historical_manifests_unchanged": true,
+  "n_solver_calls_total": "The CSV counts calls through the search probe. A separate verifier is not included. Per-case run-segment accounting records separate verification calls; do not cite CSV totals as total compute.",
+  "runtime_seconds": "Elapsed estimator time includes winning-fit verification. It is not isolated CPU time; pilot and extension have different host load. No cross-arm speedup claim is supported by these timings alone.",
+  "scope": "E1-E4 plus structural staircase completed under the execution brief. Predeclared E5 hydraulic/rung sweep remains unexecuted.",
+  "uncertainty": "Wilson intervals are marginal descriptive intervals. Case-bootstrap intervals condition on these three selected states and nine locations; they are not evidence of transfer to new networks or states."
+}

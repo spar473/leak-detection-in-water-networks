@@ -1,5 +1,25 @@
 # S2 Research Branch Scope
 
+## Current integrated scope (2026-09-12)
+
+The checked-out feature branch is `s2-research-final`. The omissions described
+below belong to the earlier S2 branch snapshot: the final integration restored
+historical evidence, protocols, reports, and CI files. They are present on this
+branch and must be preserved. The historical scope below is retained for
+provenance, not as a description of the current directory tree.
+
+Completed follow-up work includes representation E1-E4, the structural reduction
+staircase, and metrics derived from saved trials. The separate predeclared E5
+hydraulic/rung sweep remains unexecuted. Current evidence and outstanding
+decisions are indexed in `PROJECT_GUIDE.md` and `RESEARCH_LOG.md`.
+Use `results/representation/publication_20260912/` for candidate paper assets;
+use each source package's own manifest for numerical authority.
+
+The standing fixed-partition and evidence-preservation rules below still apply.
+No staging, commit, or push has been performed in the current execution/audit.
+
+## Historical branch snapshot
+
 This branch is a focused research workspace derived from the integrated `main` baseline.
 
 ## Intended use

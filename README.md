@@ -115,6 +115,14 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
 
 ## Current evidence in brief
 
+- The 2026-09-12 representation follow-up completed E1-E4 with linear nearest
+  signature and nonlinear one-sparse estimation. Parent-to-Exact matched the
+  Exact-to-Exact baseline across the approved equivalence check; Parent-to-Map
+  is the approximation-cost counterfactual. The study has three selected demand
+  states, nine candidate locations, 12 sensors, and three noisy replicates.
+  It is separate from the locked point-estimation evaluation. Results, scope
+  limits, and the excluded environment-mismatch attempt are documented in
+  `docs/PROJECT_GUIDE.md` and `docs/REPRODUCTION.md`.
 - Phase 0 showed that calibration-selected graph-primary settings did not
   consistently beat residual-minimum selection on untouched test scenarios.
 - Phase 1 found close agreement with EPANET 2.2 under matched simplified
@@ -175,6 +183,7 @@ its byte-preserved protocol and closeout in the documentation archive.
 | `tests/` | Unit, integration, schema, and scientific regression tests |
 | `data/current/` | Active canonical datasets and sensor-density grid |
 | `results/current/` | Current benchmark and analysis outputs |
+| `results/representation/` | Representation-study results, audit, and candidate paper figures; see `results/README.md` |
 | `results/next_phase/` | Frozen Phase 0-4 evidence packages and retained attempts |
 | `data/archive/`, `results/archive/` | Historical evidence not used for new claims |
 

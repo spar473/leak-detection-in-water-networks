@@ -75,6 +75,30 @@ not make every plotted value publication-ready.
 
 ### Related evidence-specific guides
 
+The 2026-09-12 representation follow-up adds a paper-format example suite at
+[publication_20260912](../results/representation/publication_20260912/figure_catalog.json).
+It uses the existing P4P paper profile: vector PDF, editable SVG, and 350-dpi
+PNG, with source tables and full manuscript-caption candidates in `captions.csv`.
+The suite is designed from saved rows, rather than shrinking the discussion
+dashboard. Its varied forms answer distinct questions:
+
+| Question | Candidate asset | Reading caveat |
+| --- | --- | --- |
+| Which locations are confused? | `pfig01_confusion_linear`, `pfig01_confusion_nonlinear` | Row-normalised counts; 27 trials per true location at retained noise/magnitudes |
+| Are mistakes near or far? | `pfig02_distance_ecdf` | Full empirical distribution on the common Parent pipe graph; not a confidence band |
+| Does magnitude error hide bias or extreme tails? | `pfig02_magnitude_error_ecdf` | Signed errors; symmetric-log axis keeps zero and every tail |
+| How do leak size and noise interact? | `pfig03_regimes_linear`, `pfig03_regimes_nonlinear` | 1% leaks are exploratory; clean/noisy denominators differ |
+| Does pooling hide selected-state variation? | `pfig04_state_accuracy` | Three selected states, not independent network replicates |
+| Where are the affected candidate locations? | `pfig05_spatial_accuracy` | Projected Parent topology; representative-only GIS context |
+| How does performance vary with signal-to-noise ratio? | `pfig06_snr_accuracy` | Post-hoc bins; marginal Wilson intervals do not establish state transfer |
+
+Use the original structural staircase and paired-contrast discussion figures
+alongside these assets when those questions matter. Exact/E2 and Parent-to-Exact/E3
+curves overlap where their numerical results coincide; do not offset the data
+to make duplicate curves look different. A figure candidate does not resolve
+the project's open k=4/k=10 or locked Phase-6 delta questions, approve a new
+headline claim, or imply completion of the unexecuted E5 hydraulic/rung sweep.
+
 This guide does not replace the figure guide and manifest beside each result
 package. Useful examples include:
 

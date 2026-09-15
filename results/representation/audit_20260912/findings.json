@@ -1,0 +1,102 @@
+[
+  {
+    "id": "current_docs",
+    "severity": "P1",
+    "status": "fixed",
+    "problem": "Active guides omitted E1-E4 completion; S2 scope and data tree described obsolete pre-merge or unbuilt states.",
+    "remedy": "Updated 11 project/index documents; retained snapshots explicitly distinguished.",
+    "evidence": [
+      "docs/PROJECT_GUIDE.md",
+      "data/README.md",
+      "docs/S2_RESEARCH_SCOPE.md"
+    ]
+  },
+  {
+    "id": "lineage",
+    "severity": "P1",
+    "status": "fixed",
+    "problem": "Canonical-network header conflated historical n45 with controlled Map.",
+    "remedy": "Distinct lineages and node identities now stated in guide and data/reproduction indexes.",
+    "evidence": [
+      "docs/PROJECT_GUIDE.md",
+      "data/README.md"
+    ]
+  },
+  {
+    "id": "call_accounting",
+    "severity": "P1",
+    "status": "fixed_with_historical_sidecar",
+    "problem": "Historical manifests overstate per-call checking and inclusion of separate verifier calls.",
+    "remedy": "Future metadata corrected; completed manifests unchanged with explicit audit sidecar. Do not cite CSV call totals as total compute.",
+    "evidence": [
+      "scripts/representation_study/probes.py",
+      "scripts/representation_study/estimators.py",
+      "results/representation/audit_20260912/metadata_clarifications.json"
+    ]
+  },
+  {
+    "id": "precision_cli",
+    "severity": "P1",
+    "status": "fixed",
+    "problem": "Fresh e2-precision route read a required cache before generating it.",
+    "remedy": "Route calls existing generator into separate E2 package; success/failure routing tests pass.",
+    "evidence": [
+      "scripts/representation_study/cli.py",
+      "tests/test_representation_precision_cli.py",
+      "results/representation/audit_20260912/targeted_tests.log"
+    ]
+  },
+  {
+    "id": "paper_figures",
+    "severity": "P1",
+    "status": "fixed",
+    "problem": "Discussion curves hid location/state/magnitude distribution; paper vector suite absent.",
+    "remedy": "Nine paper candidates, 27 exports, saved source tables, captions, common scales, and hash checks.",
+    "evidence": [
+      "results/representation/publication_20260912/figure_catalog.json",
+      "results/representation/audit_20260912/figure_verification.json"
+    ]
+  },
+  {
+    "id": "phase6_delta",
+    "severity": "P1",
+    "status": "needs_research_decision",
+    "problem": "Exact historical claim of 185 changed fields remains unverifiable from retained comparison evidence.",
+    "remedy": "Keep claim on hold; recover the original comparison script/output or record a reviewed replacement calculation without rerunning locked trials.",
+    "evidence": [
+      "results/workstreams/s2_research_final_locked_evaluation_20260907/phase6_merge_delta_diagnostic.md"
+    ]
+  },
+  {
+    "id": "operating_point",
+    "severity": "P1",
+    "status": "needs_research_decision",
+    "problem": "Older dfig01 mixes k=4 and k=10 as the headline operating point.",
+    "remedy": "Choose and record intended reporting interpretation; preserve frozen figure and create a versioned correction after decision.",
+    "evidence": [
+      "results/workstreams/point_vs_set_estimation_v1/dfig01_operating_point_diagnostic.md"
+    ]
+  },
+  {
+    "id": "legacy_suite",
+    "severity": "P1",
+    "status": "open_existing",
+    "problem": "Seven full-suite failures: missing WNTR/evidence and frozen source mismatches.",
+    "remedy": "Restore exact missing evidence/environment and investigate frozen source provenance under separate authorization; do not rewrite assertions.",
+    "evidence": [
+      "results/representation/audit_20260912/full_pytest.log"
+    ]
+  },
+  {
+    "id": "remaining_scope",
+    "severity": "P2",
+    "status": "explicitly_deferred",
+    "problem": "E5 hydraulic/rung sweep, sensor-count reduction, field transfer and journal-specific layout validation are not completed.",
+    "remedy": "Keep scope limits explicit; future experiments require their own authorized protocol.",
+    "evidence": [
+      "docs/STAGE1_PREDECLARATION.md",
+      "docs/PROJECT_GUIDE.md",
+      "results/representation/publication_20260912/figure_catalog.json"
+    ]
+  }
+]

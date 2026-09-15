@@ -53,7 +53,29 @@ The authoritative verified topology-prior workstream is
 Superseded solver, replication, robustness, and reporting attempts are retained
 under its local `archive/`; `RESULT_INDEX.md` is the current reading path.
 
-## Previous Generated
+## Representation study and paper candidates (2026-09-12)
+
+- `representation/E2_pilot/`: original retained pilot and its archive/exception
+  evidence; unchanged.
+- `representation/E2_extended_20260912/`: aborted environment-mismatch attempt;
+  excluded from completed-study results. Do not pool it with the replacement.
+- `representation/E2_matched_20260912/`: completed replacement E2, preserving
+  the original pilot prefix and adding the missing trials in its environment.
+- `representation/execution_20260912/`: fresh toy verification, E3/E4, structural
+  staircase, explicit node mappings, metrics, hashes, and the separate CSV of
+  all 260 excluded rows. Earlier pilot-only Phase-1 tables in this directory
+  remain snapshots; use `metrics/metrics_by_noise.csv` for the full comparison.
+- `representation/audit_20260912/`: independent saved-row reconciliation,
+  document inventory, solver-accounting clarification, and remaining issues.
+- `representation/publication_20260912/`: candidate paper figures, each as PDF,
+  editable SVG, and 350-dpi PNG. `figure_catalog.json` and `captions.csv` identify
+  source tables, denominators, uncertainty, caveats, and suggested placement.
+
+All study comparisons use the same candidate identities and paired noise.
+Publication candidates do not resolve the older k=4/k=10 operating-point or
+locked Phase-6 delta questions, and they do not complete the unexecuted E5 sweep.
+
+## Previous generated evidence
 
 Use `results/previous_generated/` for older results that are still useful for
 comparison or provenance.

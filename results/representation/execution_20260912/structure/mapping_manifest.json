@@ -1,0 +1,20 @@
+{
+  "description": "All Parent nodes retain explicit indices or blank absence in each arm. No nearest-node or surrogate mapping. All sensors and candidate locations survive unchanged in both reduced representations.",
+  "generator": "scripts\\representation_study\\build_execution_figures.py",
+  "generator_sha256": "eaee407e6406cbbf70e6dfb159b61d230cbf5f6f58c0c04cd77179887726d950",
+  "manual_values_used": false,
+  "no_locked_test_reruns": true,
+  "no_retained_evidence_modifications": true,
+  "output_sha256": {},
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "source_sha256": {
+    "data\\network_design\\titahi_bay_gloaming_hill\\exact_reduced\\exact_reduced_node_parent_crosswalk.csv": "51d58966fb16bc930b601e3af145ddea6228efc397a6bd56e5c02558c5d1211b",
+    "data\\network_design\\titahi_bay_gloaming_hill\\exact_reduced\\exact_reduction_eligibility.csv": "38f73812586efe9d6902ff01737dcf5c6a6f2d514df1041546054582ae1e2fa8",
+    "data\\network_design\\titahi_bay_gloaming_hill\\map_reduced\\map_reduced_node_parent_crosswalk.csv": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5",
+    "data\\network_design\\titahi_bay_gloaming_hill\\parent\\parent_nodes.csv": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+    "results\\representation\\execution_20260912\\structure\\comparison_node_mapping.csv": "db60081ebcfd612d34818a03dbd56685513992fef77d6eb51057dca8a586c279",
+    "results\\representation\\execution_20260912\\structure\\parent_to_reduced_nodes.csv": "a6dc873aedfb27e9e5c75dc32626684f225b12e2367b1414797e2ac483dd1272"
+  },
+  "status": "candidate",
+  "surface": "discussion"
+}

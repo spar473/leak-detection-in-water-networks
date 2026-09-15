@@ -1,0 +1,19 @@
+{
+  "description": "Point estimates and 95% paired case-bootstrap intervals at retained noise and magnitudes; zero line separates direction, not practical significance.",
+  "generator": "scripts\\representation_study\\build_execution_figures.py",
+  "generator_sha256": "eaee407e6406cbbf70e6dfb159b61d230cbf5f6f58c0c04cd77179887726d950",
+  "manual_values_used": false,
+  "no_locked_test_reruns": true,
+  "no_retained_evidence_modifications": true,
+  "output_sha256": {
+    "dfig03_paired_accuracy_contrasts.pdf": "e40f66cba962c92641106f127fab0f7fa8ade8e9daeb1a43e4be24fc5ca81848",
+    "dfig03_paired_accuracy_contrasts.png": "05c167aad3bbf93880745ae187595e7bfdbfcecdba3d76982d4c60b51c6a1927"
+  },
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "source_sha256": {
+    "results\\representation\\execution_20260912\\metrics\\metrics_manifest.json": "a1e81caf6964dee2b085c3b256e1204ed8a080b179bd12e1b73e8098b16d389d",
+    "results\\representation\\execution_20260912\\metrics\\paired_accuracy_contrasts.csv": "7b70df31ee601c062c0d0ba794df62fb8e567621482b1111ea113663d505d9f2"
+  },
+  "status": "candidate",
+  "surface": "discussion"
+}

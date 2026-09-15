@@ -1,0 +1,19 @@
+{
+  "description": "Six descriptive metric curves by arm and estimator; clusters are post-hoc and runtime is observational. No causal claim from point differences; paired uncertainty tables accompany these curves.",
+  "generator": "scripts\\representation_study\\build_execution_figures.py",
+  "generator_sha256": "eaee407e6406cbbf70e6dfb159b61d230cbf5f6f58c0c04cd77179887726d950",
+  "manual_values_used": false,
+  "no_locked_test_reruns": true,
+  "no_retained_evidence_modifications": true,
+  "output_sha256": {
+    "dfig02_metrics_exploratory.pdf": "ca3530a521711c3cda2f4a22ad3bc5f4aac857133ce3f07639aeb37203959b2e",
+    "dfig02_metrics_exploratory.png": "11569c25ec5fdb9b330f63d16e2f37d0a21b34803ada63d121564a655ec1425c"
+  },
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "source_sha256": {
+    "results\\representation\\execution_20260912\\metrics\\metrics_by_noise.csv": "9c5b689ae9e13ac4953b999ea0f17106ce6be0422895ef8983fcf17c8689b249",
+    "results\\representation\\execution_20260912\\metrics\\metrics_manifest.json": "a1e81caf6964dee2b085c3b256e1204ed8a080b179bd12e1b73e8098b16d389d"
+  },
+  "status": "candidate",
+  "surface": "discussion"
+}

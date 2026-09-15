@@ -30,11 +30,19 @@ are developed under `data/network_design/` (below).
   - Higher-detail 60-node public-GIS-backed topology for sensitivity checks.
   - Scenario: `scenario_2leaks/`.
 
-All current datasets use the public Wellington Water / PCC GIS source where
-available, prefer the Gloaming Hill DMA/source context, and bound candidate leak
-rates to the local graph scale.
+The fixed map-backed datasets use the public Wellington Water / PCC GIS source
+where available and prefer the Gloaming Hill DMA/source context. Historical
+absolute leak ranges are not validated operating ranges: the n45 audit found
+some larger than total consumer demand. Controlled follow-up experiments use
+explicit demand fractions and hydraulic checks; see `docs/PROJECT_GUIDE.md`.
 
 ## Network Design
+
+The controlled Parent/Exact/Map construction and Phase-9 decision are complete.
+The 2026-09-12 representation follow-up consumes these packages read-only and
+writes to `results/representation/`. The historical n45/s12 under `data/current/`
+is a separate lineage from the controlled 45-node Map arm; equal dimensions do
+not imply interchangeable node IDs, demands, or sensor/candidate mappings.
 
 `data/network_design/` holds the Option B network-reduction study: one canonical
 `parent` network and the named reductions that must all descend from it. It
@@ -44,31 +52,35 @@ had never produced a generated artifact.
 ```text
 network_design/titahi_bay_gloaming_hill/
     parent/              POPULATED - canonical parent network
-    map_reduced/         placeholder - controlled comparator, not built yet
-    exact_reduced/       placeholder - not built yet
-    heuristic_reduced/   placeholder - not built yet
+    map_reduced/         POPULATED - controlled 45-node / 61-edge comparator
+    exact_reduced/       POPULATED - exact 179-node / 259-edge reduction
+    parent_experiment/   POPULATED - shared demands, sensors, and candidates
+    localisation_validation/  POPULATED - frozen full-state Phase 8 evidence
+    phase9_decision/     POPULATED - Outcome A: stop at Exact
+    heuristic_reduced/   INACTIVE - explanatory placeholder; Phase 10 not built
 ```
 
 `parent/` is the cleaned, provenance-preserving 770-node / 869-pipe water-main
 graph derived from the frozen raw-GIS snapshot
 `data/previous_generated/map_backed_titahi_bay_20260613/raw_gis/`. Regenerate it
-with:
+only in an explicitly authorised rebuild with:
 
 ```bash
 python scripts/network_design/build_parent_network.py --determinism-check
 ```
 
-The parent carries **no** demands, sensors or leak candidates, and no hydraulic
-reduction of any kind. See its `DATASET_CARD.md` for the full contract.
+The Parent geometry package itself carries no experimental demands, sensors,
+or leak candidates. The completed `parent_experiment/` package assigns shared
+roles and controlled demands for the reduction studies. See the Parent's
+`DATASET_CARD.md` and the experiment manifest for the distinct contracts.
 
 The `data/current/` n45/s12 network above and this tree are **separate
 experimental arms**. The frozen snapshot reproduces every raw/pre-reduction
 statistic in the n45/s12 `metadata.json` exactly, but is not a proven byte-exact
 ancestor of that dataset's 45-node/12-sensor selection (see the snapshot's own
 `PROVENANCE.md`). Do not describe the n45/s12 dataset as generated from it, and
-do not populate `map_reduced/` by copying it — that slot is reserved for the
-controlled comparator produced by running the unchanged map-reduction algorithm
-against `parent/`.
+do not replace `map_reduced/` by copying it. The controlled comparator was built
+by applying the existing map-reduction algorithm to `parent/`.
 
 `scripts/generate_realistic_map_network.py --network-design` is unchanged in
 behaviour; its `redesigned` structural placeholder now defaults to

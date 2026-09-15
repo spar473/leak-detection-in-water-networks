@@ -1,0 +1,29 @@
+{
+  "caption": "Synthetic, single-leak study; 12 fixed sensors, nine candidate locations, three selected demand states. Nonlinear estimator, 0.1 mm noise, retained leak fractions; 27 trials per candidate. Circles are candidates and open squares are sensors; symbols can coincide. Edges show Parent topology between retained projected node coordinates, not surveyed pipe geometry. Public GIS context is representative-only, not a field-validated hydraulic model.",
+  "claim_boundary": "New diagnostic summaries are post-hoc; candidate headline claim, not pre-registered.",
+  "generator": "scripts\\representation_study\\build_publication_figures.py",
+  "generator_sha256": "cfdccc263032c74f13f917bc52a2333a0c90fa97f08c156f491f28db4663fa2f",
+  "name": "pfig05_spatial_accuracy",
+  "no_solver_runs": true,
+  "outputs": {
+    "pfig05_spatial_accuracy.pdf": "2e263ffebb0b18e4129f9cfc891c2f8448146c2f66336996091cbae714aef636",
+    "pfig05_spatial_accuracy.png": "294b25287d15decce6581600a9922ac005e6d1e40569c143f3669e581d241a12",
+    "pfig05_spatial_accuracy.svg": "d3a4aa967ec262a88ad4a130cc5214c65aac0211842cef9b6486b2093c9e9f41"
+  },
+  "plotted_table": "results\\representation\\publication_20260912\\tables\\spatial_accuracy.csv",
+  "source_sha256": {
+    "data\\network_design\\titahi_bay_gloaming_hill\\parent\\parent_nodes.csv": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+    "data\\network_design\\titahi_bay_gloaming_hill\\parent\\parent_pipes.csv": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+    "docs\\STAGE1_PREDECLARATION.md": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "results\\representation\\E2_matched_20260912\\case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results\\representation\\execution_20260912\\comparison\\E3\\case_results.csv": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+    "results\\representation\\execution_20260912\\comparison\\E4\\case_results.csv": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+    "results\\representation\\publication_20260912\\tables\\spatial_accuracy.csv": "4cd0eb25a5e9b5eb23f5c2fff8e75cb5f1f034e16146133ec0185fc955dcfb03",
+    "scripts\\representation_study\\config.py": "7012a027d8b016dfd79b0542245dc92d2d16680133c2e6c22aeb69576936c250",
+    "scripts\\representation_study\\summarize_execution.py": "c3351aefc5c0b9183f98907dadddcab563b6fefc008195504a9edaa088c3acef",
+    "scripts\\visual_reports\\p4p_figure_style.py": "10196dc1de5a1bcec9da0596ef9b6d4ee35280897aa28e4fb414dded8246fead"
+  },
+  "status": "candidate, not journal-final",
+  "suggested_placement": "main",
+  "surface": "paper"
+}

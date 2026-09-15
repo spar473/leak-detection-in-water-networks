@@ -89,6 +89,21 @@ point-estimation-model-validation section will be added once written (held
 pending the `phase6_merge` delta
 question — see `docs/RESEARCH_LOG.md`).
 
+## Representation study: execution status, not an amendment
+
+The separate authority is `docs/STAGE1_PREDECLARATION.md`, SHA-256
+`b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d`.
+Its bytes and criteria remain unchanged. On 2026-09-12 the user approved the
+`e3_equivalence` and `resume_environment_changed` implementations. E1-E4 are
+complete; `results/representation/execution_20260912/phase2_completion_audit.json`
+records the arm inventories and hashes. E3 passes at R=1 and R=3; Map recovery
+is a descriptive outcome, not an E2-style noiseless acceptance gate.
+
+The execution brief's structural staircase does not fulfil predeclared E5's
+hydraulic identity and intermediate-rung localisation experiments. E5 remains
+unexecuted. Signature-family accuracy and Top-5 are explicitly post-hoc and do
+not amend the predeclaration's metric list. No locked partition was rerun.
+
 ## Exact archived authorities
 
 These files were moved on 2026-07-19 without changing their contents:

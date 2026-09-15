@@ -62,3 +62,44 @@ def e2_noiseless(rows):
         diagnostics[method] = {"trials": len(group), "correct": len(group) - len(wrong), "wrong": wrong}
     return require(all(d["trials"] == 81 and d["correct"] == 81 for d in diagnostics.values()),
                    "e2_noiseless", results=diagnostics)
+
+
+def e3_equivalence(e2_rows, e3_rows, e2_clean, e3_clean, expected_keys):
+    """Enforce the existing Stage 1 section 3 E3/E2 contract.
+
+    Clean arrays are ordered by the same 108 case IDs and 12 sensor IDs,
+    generated at CONFIG.verification. Rows contain the paired reported grid.
+    expected_keys is the frozen full grid, without the experiment label:
+    (case_id, sigma_mm, replicate, estimator), 3456 keys per arm.
+    """
+    import numpy as np
+
+    def keyed(rows):
+        keys = [(r['case_id'], float(r['sigma_mm']), int(r['replicate']),
+                 r['estimator']) for r in rows]
+        require(len(keys) == len(set(keys)), 'e3_equivalence_duplicates')
+        require(set(keys) == set(expected_keys), 'e3_equivalence_inventory')
+        return dict(zip(keys, rows))
+
+    left, right = keyed(e2_rows), keyed(e3_rows)
+    clean_left, clean_right = np.asarray(e2_clean), np.asarray(e3_clean)
+    require(clean_left.shape == clean_right.shape == (108, 12),
+            'e3_clean_inventory')
+    require(np.isfinite(clean_left).all() and np.isfinite(clean_right).all(),
+            'e3_clean_finite')
+    maximum = float(np.max(np.abs(clean_left - clean_right)))
+    require(maximum <= CONFIG.equivalence_head_atol,
+            'e3_clean_equivalence', maximum_error_m=maximum,
+            threshold_m=CONFIG.equivalence_head_atol)
+    mismatches = []
+    for key in sorted(left):
+        a, b = left[key], right[key]
+        pa, pb = a['predicted_parent_node_id'], b['predicted_parent_node_id']
+        mutual_tie = (pa in json.loads(b['tie_block_ids'])
+                      and pb in json.loads(a['tie_block_ids']))
+        if pa != pb and not mutual_tie:
+            mismatches.append({'key': key, 'e2_prediction': pa,
+                               'e3_prediction': pb})
+    return require(not mismatches, 'e3_prediction_equivalence',
+                   comparisons=len(left), mismatches=mismatches,
+                   maximum_clean_error_m=maximum)

@@ -28,6 +28,25 @@ def main():
         if args.experiment == "e1":
             from representation_study.experiments.e1_toy import run
             result = run(output_root / "E1_toy_verification")
+        elif args.experiment == "e2-precision":
+            from representation_study.arms import study_context
+            from representation_study.experiments.e2_same_network import require_e1
+            from representation_study.manifest import RunManifest, input_hashes
+            from representation_study.precision import run as run_precision
+            context = study_context()
+            output = output_root / "E2"
+            manifest = RunManifest(output, "E2_precision", "exact_reduced", "exact_reduced",
+                                   inputs={**input_hashes(context), **require_e1(output)})
+            try:
+                run_precision(context, output, manifest)
+                manifest.finish("precision_complete")
+            except GateFailure as failure:
+                manifest.finish("gate_failed", failure)
+                raise
+            except BaseException:
+                manifest.finish("interrupted")
+                raise
+            result = manifest.data
         else:
             from representation_study.experiments.e2_same_network import run
             result = run(output_root / "E2_pilot", replicates=args.replicates, workers=args.workers,

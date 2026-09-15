@@ -616,7 +616,78 @@ completion-supplement builder consumes only existing frozen outputs, refuses to
 overwrite a prior supplement, and does not rerun calibration, test, hydraulics,
 or any solver.
 
-## Artifact and schema rules
+## Representation E1-E4 and saved-result audit (2026-09-12)
+
+This study used CPython **3.12.10**, NumPy **2.5.1**, SciPy **1.18.1**,
+pandas **3.0.3**, Matplotlib **3.11.1**, and NetworkX **3.6.1**, matching the
+original E2 pilot. This is a separately recorded study environment; do not
+assume the repository `.venv` or a different benchmark lock reproduces it.
+The manifests record the versions and source hashes actually used. Source edits
+after the run, including audit/reporting edits, can make a resume fail its source
+hash check; that is expected. Use a fresh named output rather than bypassing it.
+
+The completed result roots are:
+
+- `results/representation/E2_matched_20260912/` (E2; original pilot prefix plus
+  the missing trials, all in the pilot environment);
+- `results/representation/execution_20260912/comparison/Parent_truth/` (saved
+  Parent observations, shared by E3 and E4);
+- `results/representation/execution_20260912/comparison/E3/` and `E4/`;
+- `results/representation/execution_20260912/metrics/` (full saved-row summaries).
+
+The aborted `E2_extended_20260912/` package is excluded. Its 260 added rows are
+also stored separately in `execution_20260912/excluded_extension_rows.csv`.
+Do not use the earlier pilot-only Phase-1 tables as the full three-replicate
+baseline. `phase2_completion_audit.json` records all three completed CSV hashes.
+
+From PowerShell at repository root, these commands consume saved results only.
+Replace each `<fresh-...>` placeholder with a new directory under
+`results/representation/`; never point them at retained outputs:
+
+```powershell
+$env:PYTHONPATH='scripts;forward-model-refined;inverse-model'
+$env:MPLCONFIGDIR="$PWD/.pytest_cache/matplotlib"
+$env:MPLBACKEND='Agg'
+python -m representation_study.audit_execution --output results/representation/<fresh-audit>
+python -m representation_study.summarize_execution --sources results/representation/E2_matched_20260912/case_results.csv results/representation/execution_20260912/comparison/E3/case_results.csv results/representation/execution_20260912/comparison/E4/case_results.csv --output results/representation/<fresh-metrics>
+python -m representation_study.build_execution_figures structure --output results/representation/<fresh-structure>
+python -m representation_study.build_publication_figures --output results/representation/<fresh-paper-figures>
+```
+
+The publication builder writes source tables before plotting, then PDF, SVG,
+350-dpi PNG, JSON captions/provenance, and `captions.csv`. It refuses existing
+figure outputs. The nine paper candidates complement the original discussion
+curves; use `docs/FIGURE_GUIDE.md` for layout selection and manuscript caveats.
+
+For a deliberately authorised **fresh scientific run**, the existing stages are
+shown below. These are not audit commands and were not rerun during the blindspot
+pass. The toy and precision packages must be siblings of the fresh E2 package:
+
+```powershell
+python -m representation_study.cli e1 --output-root results/representation/<fresh-study>
+python -m representation_study.cli e2-precision --output-root results/representation/<fresh-study>
+python -m representation_study.cli e2 --replicates 1 --workers 24 --output-root results/representation/<fresh-study>
+python -m representation_study.cli e2 --replicates 3 --workers 24 --output-root results/representation/<fresh-study>
+python -m representation_study.experiments.cross_representation truth --output-root results/representation/<fresh-study>/comparison --e2-output results/representation/<fresh-study>/E2_pilot --workers 24
+python -m representation_study.experiments.cross_representation e3 --output-root results/representation/<fresh-study>/comparison --e2-output results/representation/<fresh-study>/E2_pilot --workers 24
+python -m representation_study.experiments.cross_representation e4 --output-root results/representation/<fresh-study>/comparison --e2-output results/representation/<fresh-study>/E2_pilot --workers 24
+```
+
+The audit repaired the `e2-precision` CLI route to generate the cache in its own
+`E2/` package, using the existing precision routine. The previous route read a
+required cache before generating one. Routing tests cover fresh output and
+failure recording; no tolerance or scientific acceptance criterion changed.
+The original extension reused the verified pilot through `run(..., seed_source=...)`;
+the fresh commands above deliberately generate an independent full grid.
+There is no implemented E5 hydraulic/rung runner in this completed scope.
+
+Latest execution verification was 749 passed / 7 failed; the subsequent audit's
+current log is `results/representation/audit_20260912/full_pytest.log`. The seven
+known failures concern missing WNTR, unavailable EPANET v1 evidence, and frozen
+Phase-2/3 source mismatches. A passing representation subset does not make the
+entire repository suite clean; do not alter frozen expectations to reconcile it.
+
+## Artifact and schema rules (all workstreams)
 
 - Every new result package should record dataset, model, measurement mode,
   evidence class, seed, role, selection method, and source pointers where they

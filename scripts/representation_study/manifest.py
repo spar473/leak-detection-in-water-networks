@@ -68,7 +68,9 @@ class RunManifest:
             "seeds": {"study": CONFIG.study_seed, "linear_ties": CONFIG.linear_tie_seed, "packed": CONFIG.packed_seed},
             "solver_tolerances": {"operational": CONFIG.as_dict()["operational"],
                                   "verification": CONFIG.as_dict()["verification"],
-                                  "asserted_each_solve": True},
+                                  "asserted_each_solve": experiment in {"E1", "E2_precision", "E3_truth"},
+                                  "enforcement": "Truth/winner CheckedSolver checks each call; "
+                                                 "search CountingSolver checks at construction."},
             "config": CONFIG.as_dict(), "input_sha256": inputs or input_hashes(), "noise_arrays": {},
             "package_versions": {p: importlib.metadata.version(p) for p in ("numpy", "scipy", "pandas", "networkx", "matplotlib")},
             "python_version": platform.python_version(), "worker_count": workers,
@@ -79,8 +81,9 @@ class RunManifest:
                 "commits": "User prohibited commits; declaration and dirty source hashes identify this run.",
                 "regression": "User approved original/extracted objectives plus stored predictions; no historical objectives exist.",
                 "n_solver_calls_total": (
-                    "HydraulicSolver.solve invocations per estimator, including retries and final verification; "
-                    "shared setup/truth calls recorded separately. Newton presolve is an initial-head calculation."
+                    "Calls through the estimator search probe only. Separate winning-fit verifier calls are excluded; "
+                    "per-case segment accounting records verification and shared setup/truth calls separately. "
+                    "Newton presolve is an initial-head calculation."
                 ),
             },
         }
@@ -95,6 +98,13 @@ class RunManifest:
                     require(sha256_of(self.path.parent / name) == expected, "resume_output_changed", path=name)
             require(previous["code_provenance"]["source_sha256"] == provenance["source_sha256"], "resume_source_changed")
             require(previous["input_sha256"] == self.data["input_sha256"], "resume_input_changed")
+            require(previous["package_versions"] == self.data["package_versions"]
+                    and previous["python_version"] == self.data["python_version"],
+                    "resume_environment_changed",
+                    expected_packages=previous["package_versions"],
+                    actual_packages=self.data["package_versions"],
+                    expected_python=previous["python_version"],
+                    actual_python=self.data["python_version"])
             self.data.update(previous)
             self.data["status"] = "running"
             self.data["worker_count"] = workers

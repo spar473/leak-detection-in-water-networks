@@ -1,0 +1,202 @@
+{
+  "figures": [
+    {
+      "figure": "pfig01_confusion_linear",
+      "hash_mismatches": [],
+      "png_size": [
+        2527,
+        974
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 519.944839 200.404056",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 519.9001615835 200.375603732 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig01_confusion_nonlinear",
+      "hash_mismatches": [],
+      "png_size": [
+        2527,
+        974
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 519.944839 200.404056",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 519.9001615835 200.375603732 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig02_distance_ecdf",
+      "hash_mismatches": [],
+      "png_size": [
+        2532,
+        1027
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 521.039428 211.43952",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 520.9792177007 211.43952 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig02_magnitude_error_ecdf",
+      "hash_mismatches": [],
+      "png_size": [
+        2532,
+        1027
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 521.03952 211.43952",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 521.03952 211.43952 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig03_regimes_linear",
+      "hash_mismatches": [],
+      "png_size": [
+        2527,
+        957
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 519.951762 197.03952",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 519.978556041 197.03952 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig03_regimes_nonlinear",
+      "hash_mismatches": [],
+      "png_size": [
+        2527,
+        957
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 519.951762 197.03952",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 519.978556041 197.03952 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig04_state_accuracy",
+      "hash_mismatches": [],
+      "png_size": [
+        2532,
+        957
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 521.034233 197.03952",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 520.7423270767 197.03952 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig05_spatial_accuracy",
+      "hash_mismatches": [],
+      "png_size": [
+        2527,
+        972
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 519.966038 200.217613",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 519.867419585 200.195221802 ",
+      "pdf_type3_font": false
+    },
+    {
+      "figure": "pfig06_snr_accuracy",
+      "hash_mismatches": [],
+      "png_size": [
+        2532,
+        1027
+      ],
+      "png_dpi": [
+        350.012,
+        350.012
+      ],
+      "svg_valid": true,
+      "svg_viewBox": "0 0 521.03952 211.43952",
+      "pdf_header_valid": true,
+      "pdf_media_box": " 0 0 521.03952 211.43952 ",
+      "pdf_type3_font": false
+    }
+  ],
+  "table_checks": {
+    "confusion_linear.csv": {
+      "trials_per_arm": {
+        "E2": 243,
+        "E3": 243,
+        "E4": 243
+      },
+      "max_row_sum_percent_error": 1.4210854715202004e-14
+    },
+    "confusion_nonlinear.csv": {
+      "trials_per_arm": {
+        "E2": 243,
+        "E3": 243,
+        "E4": 243
+      },
+      "max_row_sum_percent_error": 1.4210854715202004e-14
+    },
+    "distance_ecdf.csv": {
+      "group_sizes": [
+        243
+      ],
+      "final_percent": [
+        100.0
+      ]
+    },
+    "magnitude_error_ecdf.csv": {
+      "group_sizes": [
+        243
+      ],
+      "final_percent": [
+        100.0
+      ]
+    },
+    "snr_trials": {
+      "('E2', 'linear_nearest_signature')": 1620,
+      "('E2', 'nonlinear_one_sparse')": 1620,
+      "('E3', 'linear_nearest_signature')": 1620,
+      "('E3', 'nonlinear_one_sparse')": 1620,
+      "('E4', 'linear_nearest_signature')": 1620,
+      "('E4', 'nonlinear_one_sparse')": 1620
+    }
+  },
+  "visual_review": "All nine PNGs inspected; corrected shared confusion labels and spatial marker layering.",
+  "pdf_svg_limit": "PDF/SVG structurally checked; no independent PDF/SVG renderer available. Journal-specific final-size proof remains pending.",
+  "maximum_independent_wilson_difference": 2.220446049250313e-16
+}

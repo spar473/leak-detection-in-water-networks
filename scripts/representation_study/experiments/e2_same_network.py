@@ -1,5 +1,7 @@
 """E2 configuration, process scheduling and staged gates over the shared grid."""
+import importlib.metadata
 import json
+import platform
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -15,7 +17,7 @@ from representation_study.grid import run_grid
 from representation_study.manifest import RunManifest, input_hashes
 from representation_study.noise import NoiseBank
 from representation_study.probes import exact_probe
-from representation_study.results import ResultWriter
+from representation_study.results import ResultWriter, read_rows, trial_key
 
 _CONTEXT = None
 _NOISE = None
@@ -71,7 +73,7 @@ def require_e1(output):
             str(directory / "case_results.csv"): sha256_of(directory / "case_results.csv")}
 
 
-def run(output, *, replicates=1, workers=1, precision_only=False, precision_output=None):
+def run(output, *, replicates=1, workers=1, precision_only=False, precision_output=None, seed_source=None):
     verify_predeclaration()
     require(1 <= replicates <= CONFIG.replicates and workers >= 1, "run_settings")
     e1_inputs = require_e1(output)
@@ -81,9 +83,27 @@ def run(output, *, replicates=1, workers=1, precision_only=False, precision_outp
     precision_path = precision_output / "precision_check.csv"
     inputs = {**input_hashes(context), **noise.inputs, **e1_inputs,
               str(precision_path.relative_to(ROOT)): sha256_of(precision_path)}
+    seed_rows, imported = [], None
+    if seed_source is not None:
+        seed_manifest_path = seed_source / "manifest.json"
+        seed_csv = seed_source / "case_results.csv"
+        inherited = json.loads(seed_manifest_path.read_text(encoding="utf-8"))
+        versions = {p: importlib.metadata.version(p) for p in inherited["package_versions"]}
+        require(inherited["package_versions"] == versions and inherited["python_version"] == platform.python_version(),
+                "resume_environment_changed", expected_packages=inherited["package_versions"], actual_packages=versions)
+        require(sha256_of(seed_csv) == inherited["output_sha256"]["case_results.csv"], "resume_output_changed", path=str(seed_csv))
+        require(inherited["predeclaration_sha256"] == CONFIG.predeclaration_sha256, "resume_predeclaration")
+        require(inherited["experiment"] == "E2" and inherited["truth_arm"] == "exact_reduced"
+                and inherited["inversion_arm"] == "exact_reduced", "resume_identity")
+        seed_rows = read_rows(seed_csv)
+        e2_noiseless(seed_rows)
+        inputs.update({str(p.relative_to(ROOT)): sha256_of(p) for p in (seed_manifest_path, seed_csv)})
+        imported = {"source": str(seed_source.relative_to(ROOT)), "rows": len(seed_rows),
+                    "code_provenance": inherited["code_provenance"], "package_versions": versions,
+                    "policy": "New child run imports verified original rows; no inherited trial is recomputed."}
     manifest = RunManifest(output, "E2", "exact_reduced", "exact_reduced", workers=workers,
                            replicates=[] if precision_only else list(range(replicates)), inputs=inputs,
-                           extra={"noise_continuity": noise.continuity,
+                           extra={"imported_pilot": imported, "noise_continuity": noise.continuity,
                                   "precision_diagnostic": {"path": str(precision_path.relative_to(ROOT)),
                                                            "sha256": sha256_of(precision_path),
                                                            "non_blocking": True}})
@@ -99,6 +119,9 @@ def run(output, *, replicates=1, workers=1, precision_only=False, precision_outp
         manifest.data["noise_arrays"].update(noise.hashes)
         manifest.save()
         with ResultWriter(output / "case_results.csv") as writer:
+            for row in seed_rows:
+                if trial_key(row) not in writer.keys:
+                    writer.append(row)
             pool = ProcessPoolExecutor(max_workers=workers, initializer=initialize_worker) if workers > 1 else None
             try:
                 phases = (("noiseless", "verification", [(0.0, -1)]),

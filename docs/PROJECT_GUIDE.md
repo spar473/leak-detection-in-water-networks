@@ -5,11 +5,14 @@
 **Current maturity:** reproducible research prototype; not field validated or
 operational
 
-**Canonical network:** `titahi_bay_gloaming_hill_n45_sensors12`
-(`network_design: map_reduced`; see "Network designs" below)
+**Historical benchmark network:** `titahi_bay_gloaming_hill_n45_sensors12`.
+The controlled representation study instead uses the 770-node Parent and its
+179-node Exact / 45-node Map reductions. The historical n45 benchmark and the
+controlled Map arm are distinct datasets, not interchangeable node mappings.
 
-**Evidence current through:** sensor-placement rejection pilot v2, 2026-08-02;
-solver–placement generalisation preregistration, 2026-08-04
+**Evidence current through:** representation E1-E4 execution and saved-result
+blindspot audit, 2026-09-12. Historical workstreams retain their own dates and
+authority; this update does not resolve the locked Phase-6 delta question.
 
 **Repository structure current through:** 2026-07-19 documentation consolidation
 
@@ -172,7 +175,7 @@ reductions built from it: `map_reduced` and `exact_reduced`. Phase 9 recommends
 labelled, inactive placeholder because no scientific or computational need for
 Phase 10 was demonstrated.
 
-All three reduction arms share one hydraulic parent, whose solver-facing graph
+Parent and both implemented reduction arms share one hydraulic parent, whose solver-facing graph
 carries exactly one hydraulic representative per endpoint pair.
 Representative-only parallel handling is a canonical-parent modelling
 assumption for the core experiment; `exact_reduced` must not adopt
@@ -466,6 +469,62 @@ estimation matrix, and it leaves the k=4/k=10 operating-point question and
 the NNLS/LASSO solver-route split untouched.
 
 - Evidence and figures: `results/final/nonlinear_vs_linear_packed_network/`.
+
+## Representation-study follow-up (2026-09-12)
+
+Both toy estimators recovered 12/12 known locations. The matched-environment
+Exact-to-Exact baseline (E2), Parent-to-Exact (E3), and Parent-to-Map (E4)
+each contain 3,456 rows: two estimators, 108 location/magnitude/state cases,
+one noiseless observation and three replicates at each of five positive noise
+levels. The 1% leak fraction is exploratory; 5%, 10%, and 20% are the retained
+comparison fractions. Sensors remain fixed at 12.
+
+E2 and E3 each recover 81/81 retained noiseless cases for both estimators;
+Map recovers 54/81. The approved E3 equivalence gate passes all 3,456 paired
+comparisons with no prediction mismatch outside permitted mutual ties and a
+maximum verification clean-signal difference of `4.163336342344337e-17 m`.
+This is a new case-specific check, distinct from the historical full-state
+hydraulic-head equivalence number `2.602e-18 m`.
+
+At 0.1 mm noise and retained magnitudes, each arm/estimator has 243 trials:
+
+| Truth / inversion | Estimator | Exact hits | Top-3 hits | Mean Parent distance (m) | Median relative magnitude error |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Exact / Exact | Linear | 153 | 197 | 501.471 | 0.449544 |
+| Exact / Exact | Nonlinear | 152 | 199 | 515.701 | 0.091068 |
+| Parent / Exact | Linear | 153 | 197 | 501.471 | 0.449544 |
+| Parent / Exact | Nonlinear | 152 | 199 | 515.701 | 0.091068 |
+| Parent / Map | Linear | 106 | 181 | 609.614 | 0.986028 |
+| Parent / Map | Nonlinear | 105 | 177 | 591.167 | 0.982961 |
+
+**Candidate headline claim, not pre-registered:** the Map-minus-Exact accuracy
+contrast at this setting is -19.34 percentage points for each estimator, with
+a paired case-bootstrap 95% interval of [-27.57, -11.52] points. These intervals
+condition on three selected states and nine locations; they do not demonstrate
+transfer to new states, networks, or field data. Noise and leak size should be
+read separately, not reduced to one pooled headline.
+
+- Numerical authority: `results/representation/E2_matched_20260912/` and
+  `results/representation/execution_20260912/comparison/E3/`, `E4/`.
+- Saved metrics: `results/representation/execution_20260912/metrics/`.
+  Distance uses the common Parent pipe-path length in metres; Top-3 is the
+  declared rank metric, and Top-5 plus signature-family accuracy are post-hoc.
+  Those families use the existing cosine-0.98 definition, not reduction-node
+  aggregation; the node crosswalks remain 1:1.
+- The 260 excluded environment-mismatch rows are in
+  `results/representation/execution_20260912/excluded_extension_rows.csv` and
+  remain in the aborted `E2_extended_20260912/` package. They are excluded from
+  every completed-study summary. The original 1,296-row pilot prefix is preserved.
+- Solver diagnostics retain 4, 5, and 22 trials with unacceptable candidate
+  fits in E2/E3/E4, including four E4 true-candidate failures. Winning-fit
+  verification passed. These counts are descriptive of this grid, not a
+  general solver-failure rate. Runtime is observational, not a matched speedup
+  benchmark. See `results/representation/audit_20260912/metadata_clarifications.json`.
+- The structural staircase is complete; the broader predeclared **E5 hydraulic
+  and localisation rung sweep remains unexecuted**. Completion of the execution
+  brief's Phases 1-3 must not be cited as completion of every Stage-1 experiment.
+- Candidate paper assets and full captions:
+  `results/representation/publication_20260912/figure_catalog.json`.
 
 ## Limitations that must accompany results
 

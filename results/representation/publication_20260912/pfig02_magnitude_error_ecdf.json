@@ -1,0 +1,27 @@
+{
+  "caption": "Synthetic, single-leak study; 12 fixed sensors, nine candidate locations, three selected demand states. 0.1 mm noise, retained leak fractions, 243 trials per arm/estimator. Signed error is 100(estimate/true \u2212 1); negative means underestimation. Symmetric-log x scale is linear between \u2212100% and +100%; zeros and all tails are retained. Curves are empirical distributions, not confidence intervals. E2/E3 nearly or exactly overlap.",
+  "claim_boundary": "New diagnostic summaries are post-hoc; candidate headline claim, not pre-registered.",
+  "generator": "scripts\\representation_study\\build_publication_figures.py",
+  "generator_sha256": "cfdccc263032c74f13f917bc52a2333a0c90fa97f08c156f491f28db4663fa2f",
+  "name": "pfig02_magnitude_error_ecdf",
+  "no_solver_runs": true,
+  "outputs": {
+    "pfig02_magnitude_error_ecdf.pdf": "8fa13eb81dd4d910587e04cb15dfab46cdb1bc78c3830423210434a9cfd67eb9",
+    "pfig02_magnitude_error_ecdf.png": "d5b91d12aa453af89d763a6b0899d55c14ef4a02818216cbeb97f8b781bee417",
+    "pfig02_magnitude_error_ecdf.svg": "dd79e016821c76f620009c390da8c89c9282ed56c2f358adbb5b2390856d3fd4"
+  },
+  "plotted_table": "results\\representation\\publication_20260912\\tables\\magnitude_error_ecdf.csv",
+  "source_sha256": {
+    "docs\\STAGE1_PREDECLARATION.md": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "results\\representation\\E2_matched_20260912\\case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results\\representation\\execution_20260912\\comparison\\E3\\case_results.csv": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+    "results\\representation\\execution_20260912\\comparison\\E4\\case_results.csv": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+    "results\\representation\\publication_20260912\\tables\\magnitude_error_ecdf.csv": "deb5ff9a4fa6a3d66a76c78a83daf9d90056913723d96403e3da34a6be1567f3",
+    "scripts\\representation_study\\config.py": "7012a027d8b016dfd79b0542245dc92d2d16680133c2e6c22aeb69576936c250",
+    "scripts\\representation_study\\summarize_execution.py": "c3351aefc5c0b9183f98907dadddcab563b6fefc008195504a9edaa088c3acef",
+    "scripts\\visual_reports\\p4p_figure_style.py": "10196dc1de5a1bcec9da0596ef9b6d4ee35280897aa28e4fb414dded8246fead"
+  },
+  "status": "candidate, not journal-final",
+  "suggested_placement": "main",
+  "surface": "paper"
+}

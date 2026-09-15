@@ -1,0 +1,11 @@
+{
+  "sources": {
+    "results\\representation\\execution_20260912\\E1_toy_verification\\case_results.csv": "7030722bf4bf809efccd535c2a4f630ddf22a43d923e4642dff143ad23afb2e8",
+    "results\\representation\\E2_pilot\\case_results.csv": "e9599ed411c801892a29b40c567da5f79811a63e5d04691e28fea242c0e6fc1d"
+  },
+  "output_sha256": "25d845b46cb206e89cdb93ba7f0df07ec1438aad3f48169c9ad44a3f57073bcd",
+  "scope": "Fresh E1 correctness execution and read-only scoring of retained E2 replicate-0 baseline. Aborted mixed-environment extension excluded.",
+  "distance_definition": "Existing Parent pipe-path shortest distance in metres; toy uses its own pipe lengths.",
+  "magnitudes": "retained=0.05,0.10,0.20; exploratory=0.01; never pooled here",
+  "no_new_headline_claim": true
+}

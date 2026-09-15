@@ -1,0 +1,27 @@
+{
+  "caption": "Synthetic, single-leak study; 12 fixed sensors, nine candidate locations, three selected demand states. Linear; 0.1 mm noise and 5/10/20% leak fractions. Each true-location row has 27 trials. Rows sum to 100%; labels shown for cells at least 20%. Identical E2/E3 panels demonstrate the comparison. Counts remain conditional on the fixed candidate set.",
+  "claim_boundary": "New diagnostic summaries are post-hoc; candidate headline claim, not pre-registered.",
+  "generator": "scripts\\representation_study\\build_publication_figures.py",
+  "generator_sha256": "cfdccc263032c74f13f917bc52a2333a0c90fa97f08c156f491f28db4663fa2f",
+  "name": "pfig01_confusion_linear",
+  "no_solver_runs": true,
+  "outputs": {
+    "pfig01_confusion_linear.pdf": "fe71cc2b3310bfacf41e459e02465da4770ff00c35004800ed6f5365f469d72e",
+    "pfig01_confusion_linear.png": "9b21a8ef54ab83f1805181fbf8daa26b6e3ee058a005877555493294cb5bbd6c",
+    "pfig01_confusion_linear.svg": "72da650f2fc7678d5c36e961c6b8cd34eda436a6b4030dd10ef9dd7f17ad0b10"
+  },
+  "plotted_table": "results\\representation\\publication_20260912\\tables\\confusion_linear.csv",
+  "source_sha256": {
+    "docs\\STAGE1_PREDECLARATION.md": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "results\\representation\\E2_matched_20260912\\case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results\\representation\\execution_20260912\\comparison\\E3\\case_results.csv": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+    "results\\representation\\execution_20260912\\comparison\\E4\\case_results.csv": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+    "results\\representation\\publication_20260912\\tables\\confusion_linear.csv": "7f2412eefb8cde9d1929061e7178bb95cde81f750b4d0f65264229809eb1c7c3",
+    "scripts\\representation_study\\config.py": "7012a027d8b016dfd79b0542245dc92d2d16680133c2e6c22aeb69576936c250",
+    "scripts\\representation_study\\summarize_execution.py": "c3351aefc5c0b9183f98907dadddcab563b6fefc008195504a9edaa088c3acef",
+    "scripts\\visual_reports\\p4p_figure_style.py": "10196dc1de5a1bcec9da0596ef9b6d4ee35280897aa28e4fb414dded8246fead"
+  },
+  "status": "candidate, not journal-final",
+  "suggested_placement": "main or supplementary",
+  "surface": "paper"
+}

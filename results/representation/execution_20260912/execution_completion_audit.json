@@ -1,0 +1,105 @@
+{
+  "retained_unchanged": true,
+  "arms": {
+    "E2": {
+      "rows": 3456,
+      "unique_keys": 3456,
+      "replicates": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "noise_mm": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "state_ids": [
+        34,
+        114,
+        195
+      ],
+      "unique_locations": 9,
+      "sha256": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06"
+    },
+    "E3": {
+      "rows": 3456,
+      "unique_keys": 3456,
+      "replicates": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "noise_mm": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "state_ids": [
+        34,
+        114,
+        195
+      ],
+      "unique_locations": 9,
+      "sha256": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c"
+    },
+    "E4": {
+      "rows": 3456,
+      "unique_keys": 3456,
+      "replicates": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "noise_mm": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "state_ids": [
+        34,
+        114,
+        195
+      ],
+      "unique_locations": 9,
+      "sha256": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+    }
+  },
+  "pilot_prefix_preserved": true,
+  "imported_pilot_rows": 1296,
+  "excluded_rows": 260,
+  "excluded_matches_aborted_tail": true,
+  "aborted_attempt_sha256": "5bb0426d92c92221da2b61c0addc1924fb3d81e562178502b0da8e88dc8216e0",
+  "excluded_csv_sha256": "acc738e7073f8c4e725301268d8a41e0270ef93233024e489f8b5a624495ee67",
+  "mapping": {
+    "parent_rows": 770,
+    "exact_present": 179,
+    "map_present": 45,
+    "sensors": 12,
+    "candidates": 9,
+    "sensor_and_candidate_indices_present": true,
+    "comparison_rows": 2310
+  },
+  "metrics": {
+    "rows": 10368,
+    "unique_keys": 10368,
+    "finite_required": true,
+    "balanced_location_denominators": true
+  },
+  "branch": "s2-research-final",
+  "head": "d176f7c465571ed03884227adfb0fd51ba0dde32",
+  "index_empty": true,
+  "figure_and_mapping_manifest_mismatches": []
+}

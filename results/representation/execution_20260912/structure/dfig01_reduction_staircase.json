@@ -1,0 +1,23 @@
+{
+  "description": "Actual 611-prefix graph-size staircase; Map is an off-path approximation-cost counterfactual. Retained head-error numbers are historical evidence, not new E5 sweep results.",
+  "generator": "scripts\\representation_study\\build_execution_figures.py",
+  "generator_sha256": "eaee407e6406cbbf70e6dfb159b61d230cbf5f6f58c0c04cd77179887726d950",
+  "manual_values_used": false,
+  "no_locked_test_reruns": true,
+  "no_retained_evidence_modifications": true,
+  "output_sha256": {
+    "dfig01_reduction_staircase.pdf": "87376a111bfdeb42ef69d15dd66a22336698cea11556462e443536e1e9d95a29",
+    "dfig01_reduction_staircase.png": "fe5b45de948497d4d5a5471326158518f074559b23eb46810a69178c82fea66d"
+  },
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "source_sha256": {
+    "data\\network_design\\titahi_bay_gloaming_hill\\exact_reduced\\exact_reduction_operations.json": "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63",
+    "data\\network_design\\titahi_bay_gloaming_hill\\exact_reduced\\reduction_statistics.json": "90a16563f001bec47b0ed97ffd34891b8ba2c87342bf8f2de1636e114dde66f8",
+    "data\\network_design\\titahi_bay_gloaming_hill\\hydraulic_comparison\\hydraulic_comparison_summary.json": "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019",
+    "data\\network_design\\titahi_bay_gloaming_hill\\map_reduced\\hydraulic_validation.json": "a5ca1ad16b212aa449d076f9bda2e24f5e066ecf3e3490fa3a6e339b3ab44977",
+    "results\\representation\\execution_20260912\\structure\\staircase_arm_values.csv": "85f98b04310176c459c3e4c649cda435f46bda208166522dd2c019b263e2172d",
+    "results\\representation\\execution_20260912\\structure\\staircase_prefixes.csv": "38c2007ac2fdd4b2180638082f4df72b6f3435b66c93a7cee8a271cc18c833bf"
+  },
+  "status": "candidate",
+  "surface": "discussion"
+}

@@ -1,0 +1,113 @@
+{
+  "arms": {
+    "E2": {
+      "duplicate_keys": 0,
+      "missing_keys": 0,
+      "rows": 3456,
+      "sha256": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+      "status": "complete",
+      "unexpected_keys": 0
+    },
+    "E3": {
+      "duplicate_keys": 0,
+      "missing_keys": 0,
+      "rows": 3456,
+      "sha256": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+      "status": "complete",
+      "unexpected_keys": 0
+    },
+    "E4": {
+      "duplicate_keys": 0,
+      "missing_keys": 0,
+      "rows": 3456,
+      "sha256": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+      "status": "complete",
+      "unexpected_keys": 0
+    }
+  },
+  "documents": {
+    "documents": 232,
+    "explicit_local_links": 55,
+    "literal_paths": 1273,
+    "missing_links": 0,
+    "scope": "All tracked Markdown inventoried; current guides and representation evidence reviewed in depth. Historical appendices/reports sampled, not independently revalidated claim by claim.",
+    "unresolved_literal_paths": 108
+  },
+  "exact_flag_disagreements": 0,
+  "maximum_absolute_magnitude_error_discrepancy": 9.999054535747565e-17,
+  "maximum_distance_error_m": 4.547473508864641e-13,
+  "maximum_relative_magnitude_error_discrepancy": 3.7971403799019754e-11,
+  "no_experiment_reruns": true,
+  "no_scientific_gate_changes": true,
+  "noise_hash_disagreements": 0,
+  "nonfinite_required_metrics": 0,
+  "protected_integrity": [
+    {
+      "actual": "e9599ed411c801892a29b40c567da5f79811a63e5d04691e28fea242c0e6fc1d",
+      "expected": "e9599ed411c801892a29b40c567da5f79811a63e5d04691e28fea242c0e6fc1d",
+      "path": "results/representation/E2_pilot/case_results.csv",
+      "unchanged": true
+    },
+    {
+      "actual": "45372803bcecad101fa4b9062b7b83755e49cc2388d9bac611f91d4db385cb65",
+      "expected": "45372803bcecad101fa4b9062b7b83755e49cc2388d9bac611f91d4db385cb65",
+      "path": "results/representation/E2_pilot/archive/case_results.csv",
+      "unchanged": true
+    },
+    {
+      "actual": "8e64c96da9610dacf02625ec307168020c8f4103a5a2e0eb6eda3fbae5eecc6e",
+      "expected": "8e64c96da9610dacf02625ec307168020c8f4103a5a2e0eb6eda3fbae5eecc6e",
+      "path": "results/representation/E2_pilot/exception_replicate1_cells/exception_cells.csv",
+      "unchanged": true
+    },
+    {
+      "actual": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "expected": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "path": "docs/STAGE1_PREDECLARATION.md",
+      "unchanged": true
+    },
+    {
+      "actual": "b00e159b0ddbcd5deb1fd5ca6985a500cc777de401fcf5773a36d465b00d98ae",
+      "expected": "b00e159b0ddbcd5deb1fd5ca6985a500cc777de401fcf5773a36d465b00d98ae",
+      "path": "results/final/nonlinear_vs_linear_packed_network/tables/case_results.csv",
+      "unchanged": true
+    }
+  ],
+  "source_sha256": {
+    "results\\representation\\E2_matched_20260912\\case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results\\representation\\execution_20260912\\comparison\\E3\\case_results.csv": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+    "results\\representation\\execution_20260912\\comparison\\E4\\case_results.csv": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c"
+  },
+  "summary_reconciliation": {
+    "exact": 8.326672684688674e-17,
+    "median_distance_m_audit": 0.0,
+    "median_relative_error": 1.5777218104420236e-30,
+    "p90_distance_m_audit": 2.2737367544323206e-13,
+    "top3": 1.1102230246251565e-16
+  },
+  "top3_rank_disagreements": 0,
+  "toy": {
+    "location_recovery": {
+      "linear_nearest_signature": {
+        "size": 12,
+        "sum": 12
+      },
+      "nonlinear_one_sparse": {
+        "size": 12,
+        "sum": 12
+      }
+    },
+    "nonlinear_max_relative_magnitude_error": 2.439454888092385e-15,
+    "sha256": "7030722bf4bf809efccd535c2a4f630ddf22a43d923e4642dff143ad23afb2e8"
+  },
+  "true_candidate_unacceptable_trials_by_arm": {
+    "E2": 0,
+    "E3": 0,
+    "E4": 4
+  },
+  "unacceptable_fit_trials_by_arm": {
+    "E2": 4,
+    "E3": 5,
+    "E4": 22
+  }
+}
