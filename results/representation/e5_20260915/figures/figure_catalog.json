@@ -1,0 +1,136 @@
+{
+  "figures": [
+    {
+      "name": "efig01_head_error_staircase",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "main",
+      "caption": "Maximum retained-node head error against the 770-node Parent, across all 611 prefixes of the exact reduction sequence, at demand states 0 and 114, on a logarithmic axis. Every exact prefix lies at or below 3.47e-18 m, roughly nine orders of magnitude inside the predeclared 1e-9 m forward-map identity gate and about four orders below one ULP of the head values being compared. The approximate map_reduced arm (45 nodes) is plotted on the same axes as an off-staircase point at 0.382 m, about seventeen orders of magnitude higher; its value is the worst-state maximum over common comparison anchors, read from the existing locked hydraulic comparison and not recomputed here. The six declared localisation rungs are marked on the state-114 series. Prefix 0 is the reference and has identically zero error, so it is excluded from the logarithmic series rather than floored at an invented value. Synthetic single-leak study; 12 fixed sensors.",
+      "claim_boundary": "Supports exactness of the reduction path only. Says nothing about localisation performance, and the map_reduced point is existing E4-era evidence quoted for contrast, not an E5 measurement.",
+      "generator": "scripts\\representation_study\\build_e5_figures.py",
+      "generator_sha256": "808b63ed3cb1eb1121d386dc207a71b21a88f0257631c22e269c98367a58537d",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_20260915\\figures\\tables\\head_error_curve.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig01_head_error_staircase.pdf": "bea25df7d4e9daa01199abf0d2914b4b7bb1adb57d5924720b31d2a8fd004bbe",
+        "efig01_head_error_staircase.svg": "3435d4bd5b4b5a42a7bfbd0fe431b40a2c46d46832a2c35d03b7af8be7234da2",
+        "efig01_head_error_staircase.png": "e9c244080d4665aff9e6df1fb68c73ba426a3adaa2a112ef83e0d0aa7595e51d"
+      },
+      "source_sha256": {
+        "results\\representation\\e5_20260915\\1G_continuous_curve\\prefix_curve.csv": "f9fde43edf6de0b9742c345c45d9c316e7251c2a872e5f33c7214059dc10798a",
+        "results\\representation\\e5_20260915\\1G_continuous_curve\\map_reduced_point.json": "54e8918fe8389adb89cc3eacabcb9724a22148ac98f51879b278f014e94a3f43"
+      }
+    },
+    {
+      "name": "efig02_structural_staircase",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "supplementary",
+      "caption": "Node and edge count against exact-operation prefix, for all 611 prefixes of the 610-operation reduction, with the six declared E5 localisation rungs marked and labelled by their prefix k and graph size. Node count falls 770 to 179 and edge count 869 to 259, both monotonically non-increasing. Operations 1-209 are 209 consecutive dead-end prunes (shaded), which is why the 561-node rung is described as the end of the pure-prune block; thereafter the four exact operations interleave, with 50 maximal same-type runs across the log, so no later phase boundary exists to snapshot at. Counts come from the retained operation log with no re-run. This figure overlaps dfig01_reduction_staircase from the 2026-09-12 execution brief, which plots the same staircase with three checkpoints; the addition here is the six rung positions. Use one or the other in a given document, not both.",
+      "claim_boundary": "Structural only. Carries no hydraulic or localisation claim. Near-duplicate of an existing figure in a locked evidence package, which could not be extended in place.",
+      "generator": "scripts\\representation_study\\build_e5_figures.py",
+      "generator_sha256": "808b63ed3cb1eb1121d386dc207a71b21a88f0257631c22e269c98367a58537d",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_20260915\\figures\\tables\\structural_staircase.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig02_structural_staircase.pdf": "d2e045dfcf66d6febc8c4c4f2f9504c0736e85ad729620f3c1012ef457fe4e00",
+        "efig02_structural_staircase.svg": "a7267290355b6f681c6fe329006a76950caaf996e57d7fa44616ec7e067d6498",
+        "efig02_structural_staircase.png": "44dc7d47278f91845d0f9500e06b96dd4d2d2c23c009418c1bea29c58862a4f3"
+      },
+      "source_sha256": {
+        "results\\representation\\e5_20260915\\1G_continuous_curve\\prefix_curve.csv": "f9fde43edf6de0b9742c345c45d9c316e7251c2a872e5f33c7214059dc10798a"
+      }
+    },
+    {
+      "name": "efig03_speed_vs_accuracy",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "main",
+      "caption": "Cost against accuracy for the linear nearest-signature estimator across the six exact-reduction rungs. Left axis, logarithmic: wall-clock for the complete linear pipeline at that network size (sensitivity-matrix build, clean-truth generation and 1,728 scored trials), falling from 658.2 s at 770 nodes to 4.8 s at 179 nodes, a factor of 137. Right axis: Top-1 macro accuracy, identical at 0.46875 at every rung; the six rungs also agree trial-for-trial, 1,728 of 1,728 identical predicted locations. Only sequential timings are plotted; the nonlinear spot-check per-trial times are excluded because the larger rungs were measured under 24-way concurrency and are not per-network runtimes. Synthetic single-leak study; 12 fixed sensors, nine candidate locations, grid pooled over four magnitudes and six noise levels.",
+      "claim_boundary": "The accuracy level is conditional on this grid and on E5's own noise realisation, which differs from the retained Phase-8 bank used by E2/E3/E4; it must not be differenced against those arms. The timing is a pipeline-cost ratio, not a controlled single-solve benchmark.",
+      "generator": "scripts\\representation_study\\build_e5_figures.py",
+      "generator_sha256": "808b63ed3cb1eb1121d386dc207a71b21a88f0257631c22e269c98367a58537d",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_20260915\\figures\\tables\\speed_vs_accuracy.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig03_speed_vs_accuracy.pdf": "a661ecef5a642217f6736e6c00d0def1512970970f7a22617cf21842d2e6eec8",
+        "efig03_speed_vs_accuracy.svg": "1ff15550a37ef4599dad36272d4cd59d09045a3c86318705a70db6ae0d6f37d2",
+        "efig03_speed_vs_accuracy.png": "a0131ce6359a48141f121b3e35cb4e73e975a7aed845ac8e5331b37675a111ef"
+      },
+      "source_sha256": {
+        "results\\representation\\e5_20260915\\1F_linear\\1F_linear_summary.json": "83f4fdb135768d0d26279b773249ee9458ca77436ad1c989196c1d3fd9050eb9"
+      }
+    },
+    {
+      "name": "efig04_nonlinear_tractability",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "main",
+      "caption": "Completion of the declared nonlinear one-sparse spot-check across the six exact-reduction rungs: nine noiseless trials per rung (9 locations, magnitude 0.10, demand state 114) under a declared 45-minute per-trial wall-clock cap. All nine complete at 179 and 275 and 370 nodes, eight of nine at 466, three of nine at 561, and none of nine at the 770-node Parent, where every trial hit the cap. Timed-out trials are retained in the denominator with the evaluation count they reached and were never retried, tolerance-relaxed or substituted. Mean hydraulic evaluations are annotated: 170 for a completed 179-node trial against 238 reached by a capped Parent-scale trial, so the Parent trials were still searching, not merely slower per evaluation. Every trial that returned a prediction recovered the true location.",
+      "claim_boundary": "Bounds tractability under the 45-minute budget actually tested; it is not a claim that the search fails to converge in principle. Trial counts are the result; per-trial durations are not plotted because the larger rungs ran under concurrency.",
+      "generator": "scripts\\representation_study\\build_e5_figures.py",
+      "generator_sha256": "808b63ed3cb1eb1121d386dc207a71b21a88f0257631c22e269c98367a58537d",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_20260915\\figures\\tables\\nonlinear_tractability.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig04_nonlinear_tractability.pdf": "42958a777cb3adf765940e1c5faa5a3f39812b0d54146f8b31e93792c7514859",
+        "efig04_nonlinear_tractability.svg": "7df4ae920e1caa914d779cf7cc00a64231681ab3674d8ecf67b2cce89db0d72f",
+        "efig04_nonlinear_tractability.png": "fe6461b98421079fd8b5c970ea9c8f2e5bccd50919e325ef81c18b5c06e61259"
+      },
+      "source_sha256": {
+        "results\\representation\\e5_20260915\\1F_nonlinear\\k0_trials.jsonl": "ba32e3a1b8bcdd546e6c9c057f53513de8ffe312f9f92476f315d7dfe7752669",
+        "results\\representation\\e5_20260915\\1F_nonlinear\\k209_trials.jsonl": "2c65ddf63f0a3dc4fd13aa7697a46ef14c2747319b1b74a6f439c8e1b33173d9",
+        "results\\representation\\e5_20260915\\1F_nonlinear\\k312_trials.jsonl": "bf1d67755b0e34b1714230781e3c10f208bd593545cacbca1f5c4f113661108d",
+        "results\\representation\\e5_20260915\\1F_nonlinear\\k413_trials.jsonl": "2f53de196347b856911d3b33cb78c1924b06668e20e66cafc988f1afa0d2f429",
+        "results\\representation\\e5_20260915\\1F_nonlinear\\k512_trials.jsonl": "4e3f039819560c42b82249a6953e500c4c03c25cf8db6fda70f3a694379758a8",
+        "results\\representation\\e5_20260915\\1F_nonlinear\\k610_trials.jsonl": "b7d7a712272bd299a454cadacf04da37463fbe707092546a8ac363eaab2c047f"
+      }
+    },
+    {
+      "name": "efig05_forward_solve_runtime",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "supplementary",
+      "caption": "Wall-clock for a single baseline (no-leak) forward solve at operational tolerance, for every one of the 611 exact-reduction prefixes, at demand states 0 and 114, against retained node count. Cost rises with network size from about 0.015 s at 179 nodes to about 2.0 s at 770 nodes, with the two states essentially indistinguishable (means 0.491 s and 0.490 s). The rise is not smooth: two step discontinuities are visible, near 325 and near 525 nodes, where cost jumps abruptly rather than following the local trend. These steps are reported as observed and are not explained here; they plausibly reflect a change in the solver's iteration count on a stiffer graph, but that was not investigated. The six declared rung positions are marked. Scatter within a node count reflects ordinary timing variation and the fact that several prefixes share a node count, since a parallel merge removes edges but no node. Measured with one other CPU-bound process running on a 28-core machine, so these are indicative rather than controlled benchmark timings.",
+      "claim_boundary": "Indicative timings from a machine that was not otherwise idle. Single-solve cost only; it does not describe estimator cost, which is dominated by the number of solves an estimator needs.",
+      "generator": "scripts\\representation_study\\build_e5_figures.py",
+      "generator_sha256": "808b63ed3cb1eb1121d386dc207a71b21a88f0257631c22e269c98367a58537d",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_20260915\\figures\\tables\\forward_solve_runtime.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig05_forward_solve_runtime.pdf": "242253c388ad010cf458895968bd3978ef449c0241b7ad9a88bf36d26a9d26cd",
+        "efig05_forward_solve_runtime.svg": "e9f9434f8e1a75526a2937d66cff289c67e7532bb8ed4364cacbac3e96738315",
+        "efig05_forward_solve_runtime.png": "6aacfaa1facb36c5917d3992a00ffcb55ef9693e37df8dbeaa7ef3ff76fd8eb0"
+      },
+      "source_sha256": {
+        "results\\representation\\e5_20260915\\1G_continuous_curve\\prefix_curve.csv": "f9fde43edf6de0b9742c345c45d9c316e7251c2a872e5f33c7214059dc10798a"
+      }
+    }
+  ],
+  "surface": "paper",
+  "exports": "PDF + SVG + 350-dpi PNG per figure, with the plotted table beside it",
+  "publication_limit": "Candidate assets for the E5 write-up; not journal-final and not new pre-registered claims.",
+  "provenance": {
+    "evidence_root": "results\\representation\\e5_20260915",
+    "execution_record": "docs/E5_CLOSEOUT.md",
+    "interpretation_note": "docs/E5_INTERPRETATION_NOTE.md",
+    "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "no_solver_runs": true,
+    "no_retained_evidence_modifications": true
+  }
+}

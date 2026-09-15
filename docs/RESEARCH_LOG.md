@@ -1653,3 +1653,130 @@ large-scale tier remain open. This audit neither chooses a new threshold nor
 reruns any locked partition to settle them. All protected file hashes recorded
 at representation-session start remain unchanged. Full audit coverage and
 remaining findings are recorded beside the audit outputs.
+
+## 2026-09-15/16 - Predeclared E5 exact-reduction staircase, Stage 1
+
+E5 was predeclared alongside E1-E4 but the 2026-09-12 execution brief did not
+request it, so four documents recorded it as outstanding. This session executed
+Stage 1 (A-G). It closes a declared gap rather than adding scope: a
+pre-registered experiment run late. `docs/STAGE1_PREDECLARATION.md` was not
+edited; its SHA-256
+`b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d` was verified
+before and after. Evidence is in `results/representation/e5_20260915/`; the
+execution record is `docs/E5_CLOSEOUT.md`. Stage 2 diagnostics are outstanding,
+so E5 is executed, not closed.
+
+**Order of work, and what each stop decided**
+
+- The brief was staged with hard stops, and two of them changed what ran next.
+  Read-only feasibility scoping came first and caught a design error before any
+  code was written: the intended plan assumed the reduction ran as three
+  sequential passes and would have snapshotted at phase boundaries.
+  `ExactReducer.run()` is one repeating loop that re-checks four operations in
+  priority order, so the types interleave throughout - 50 maximal same-type runs
+  across the 610-operation log - and no phase boundary exists. Rungs were
+  therefore resolved by node count, as the predeclaration already specifies.
+- Rung resolution used `node_count(k) = 770 - (prunes + series in the first k
+  operations)`, verified for all 610 steps, reading the existing operation log
+  with no re-run. All six declared targets were hit exactly, and in each case
+  the first prefix reaching the target was already a non-`merge_parallel`
+  prefix, so the interior-rung exclusion never had to skip anything: k = 0, 209,
+  312, 413, 512, 610 for 770, 561, 466, 370, 275, 179 nodes.
+- Implementation was one guard in `ExactReducer.run()`:
+  `stop_after_operations: int | None = None`, 12 insertions and 2 deletions in
+  `scripts/network_design/exact_reduction.py`. Default `None` preserves prior
+  behaviour; `run(stop_after_operations=610)` returns nodes, edges, operations
+  and `final_node_status` identical to `run()`, and the existing 66 tests in
+  `tests/test_exact_network_reduction.py` pass unchanged. Breaking the loop
+  externally and calling private methods was rejected: snapshots had to come
+  from the same machinery that produced the validated 179-node network.
+- A cost probe preceded the full sweep and paid for itself twice. It established
+  by code reading that noise replicates add zero hydraulic solves for the linear
+  estimator, which settled the broad-versus-narrow grid question at no cost, and
+  it surfaced the k=0 nonlinear problem - one trial unfinished at 19+ minutes -
+  before an unbounded overnight run could consume it.
+
+**What ran, and the results**
+
+- Stage 1C wrote six rung packages with node and edge lists and a 770-row
+  parent-to-rung crosswalk each. Per-rung assertions - 9 candidates, 12 sensors
+  and the source alive, 770 crosswalk rows without duplicates - passed at every
+  rung. All candidates and sensors are in the protected set and appear in no
+  removal operation, so there is no candidate-coverage loss anywhere on the
+  exact ladder. That inverted the expected result before anything was solved:
+  E5 became a verification experiment, not a tradeoff curve.
+- Stage 1D, the predeclared forward-map identity gate, passed at all six rungs.
+  Worst case `4.163e-17 m` against the `1e-9 m` threshold over 7,776
+  comparisons; wall-clock 819.6 s. The k=0 value `4.163336342344337e-17 m` is
+  bit-identical to the `maximum_clean_error_m` already recorded by the approved
+  `e3_equivalence` gate, computed there by a different implementation.
+- Stage 1F-a ran the linear broad grid at 1,728 trials per rung, 10,368 total,
+  in 1,165.2 s. Every metric is identical across the six rungs to 12-13
+  significant figures, and joining the per-trial tables on
+  `(case_id, sigma_mm, replicate)` gives 1,728 of 1,728 identical predicted
+  locations at every rung. This follows directly from the gate: the linear
+  estimator scores only against sensor delta-H, so identical delta-H gives
+  identical ranks. Pipeline cost fell 658.2 s to 4.8 s, 137x, measured
+  sequentially, while accuracy did not move.
+- Stage 1G solved all 611 prefixes at demand states 0 and 114 in 637.7 s. Max
+  retained-node head error versus parent is `1.08e-19 m` and `3.47e-18 m` - the
+  same family of quantity as the historical full-state `2.602e-18 m`, not the
+  case-specific sensor-delta-H figure. Exactness therefore holds at every
+  prefix, not only at the six sampled rungs. `map_reduced` sits at `0.382 m` on
+  the same axes, read from existing locked evidence and not recomputed.
+
+**k=0 non-convergence and the retained timeouts**
+
+The nonlinear spot-check completed 9/9 trials at k=610 (mean 9.3 s of estimator
+time), 9/9 at k=512, 9/9 at k=413, 8/9 at k=312, 3/9 at k=209, and **0/9 at
+k=0**, where all nine trials hit a declared 45-minute per-trial cap. Every trial
+that returned a prediction recovered the true location. The defensible wording
+is about the budget tested, not convergence in principle: exhaustive nonlinear
+one-sparse search did not complete within a 45-minute per-trial budget at parent
+scale in 9 of 9 trials. The k=0 timeouts reached 223-249 evaluations against
+170.4 for a completed k=610 trial, so they were still searching, not merely slow
+per evaluation.
+
+Retention discipline held. All 16 timed-out trials stay in the denominator with
+their elapsed time and the evaluation count reached; none was retried, no
+tolerance was lowered, no case or network was substituted, and the unflattering
+magnitude-error mean (6.59 against a median of 0.70) is reported rather than
+smoothed.
+
+**Execution-mode caveat on the nonlinear timings**
+
+k=610, k=512, k=413 and the first three k=312 trials ran sequentially. The
+remaining 24 trials - k=312's last six, all of k=209, all of k=0 - ran 24-way
+concurrent after the sequential runner was stopped, to finish inside a
+requested window. At k=312 the same rung averaged 289.7 s sequential against
+938-2,702 s concurrent, roughly 5x inflation from CPU and cache contention on 28
+logical cores. The sequential rows are usable as per-network runtimes; k=209 and
+k=0 have none. Re-measuring those two sequentially is a Stage 2 item.
+
+**Interpretation decisions and comparability**
+
+E5's text is silent on four points, and the decisions taken are recorded in
+`docs/E5_INTERPRETATION_NOTE.md`, written 2026-09-16 after execution and
+explicitly not presented as pre-registered: gate aggregation (max over all 1,296
+values per rung), the scope of "the full section 2 grid" (broad, 1,728 trials),
+the empty-k edge case (never fired), and the treatment of the budget overrun
+(recorded as a finding, bounded by the declared 45-minute cap).
+
+One comparability limit must travel with every E5 accuracy number. E5
+re-implements the trial loop because `study_context()` knows only the three
+named arms, and it drew its own sigma = 0.1 mm noise from the exploratory
+generator instead of the retained Phase-8 `noise_realizations.npy` bank, with
+linear tie priorities keyed differently from `estimators.linear_priorities()`.
+In the one directly comparable cell - k=610, 0.1 mm, retained magnitudes, 243
+trials - E5 records 143/243 exact hits against the published 153/243. E5's
+absolute accuracy figures are a different noise realisation of the same grid and
+must not be differenced against E2/E3/E4. The invariance finding is unaffected:
+every rung consumed identical noise vectors and identical tie keys.
+
+**Outstanding**
+
+Stage 2 diagnostics are listed in `docs/E5_CLOSEOUT.md` section 8: the magnitude
+relative-error tail, reconciling the Stage 1D and 1G error floors, the state-114
+versus state-0 ratio, and the nonlinear runtime re-measurement. The first could
+still change how a declared metric is reported, so E5 must not be cited as
+closed. No staging, commit, or push was performed in this session.

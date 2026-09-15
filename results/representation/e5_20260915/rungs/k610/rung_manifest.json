@@ -1,0 +1,43 @@
+{
+  "target": 179,
+  "k": 610,
+  "node_count": 179,
+  "edge_count": 259,
+  "operations_applied": 610,
+  "checks": [
+    {
+      "gate": "rung_candidates_alive",
+      "passed": true,
+      "k": 610,
+      "missing": []
+    },
+    {
+      "gate": "rung_sensors_alive",
+      "passed": true,
+      "k": 610,
+      "missing": []
+    },
+    {
+      "gate": "rung_source_alive",
+      "passed": true,
+      "k": 610
+    },
+    {
+      "gate": "rung_crosswalk_row_count",
+      "passed": true,
+      "k": 610,
+      "actual": 770
+    },
+    {
+      "gate": "rung_crosswalk_no_duplicates",
+      "passed": true,
+      "k": 610
+    }
+  ],
+  "all_checks_passed": true,
+  "outputs": [
+    "nodes.csv",
+    "edges.csv",
+    "parent_to_rung_crosswalk.csv"
+  ]
+}

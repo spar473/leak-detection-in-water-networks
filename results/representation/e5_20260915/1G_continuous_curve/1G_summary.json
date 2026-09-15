@@ -1,0 +1,14 @@
+{
+  "n_prefixes": 611,
+  "wall_clock_seconds": 637.6876480001956,
+  "max_head_error_state0_m_over_all_prefixes": 1.0842021724855044e-19,
+  "max_head_error_state114_m_over_all_prefixes": 3.469446951953614e-18,
+  "total_solve_runtime_seconds": 599.3077577902004,
+  "mean_solve_runtime_seconds_per_prefix": 0.9808637607040923,
+  "map_reduced_point": {
+    "num_nodes": 45,
+    "num_edges": 61,
+    "worst_state_max_abs_head_error_m": 0.3819234696722226,
+    "source": "existing locked hydraulic_comparison/hydraulic_comparison_summary.json and map_reduced/hydraulic_validation.json; not recomputed here"
+  }
+}

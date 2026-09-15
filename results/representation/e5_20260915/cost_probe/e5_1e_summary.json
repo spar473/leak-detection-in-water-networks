@@ -1,0 +1,22 @@
+{
+  "stage": "1E",
+  "linear_broad_probe": {
+    "k413": "cost_probe/linear_broad_k413.json",
+    "k610_smoke_test": "cost_probe/linear_broad_k610.json"
+  },
+  "nonlinear_spotcheck_k0": {
+    "status": "aborted",
+    "reason": "single trial (of 9 declared) exceeded 1140s (19 min) with no completion; projected well past the 90-minute budget for this rung alone",
+    "measured": {
+      "sensitivity_matrix_build_seconds": 9.516,
+      "single_trial_wall_clock_seconds": ">=1140 (unfinished, aborted)"
+    },
+    "task_id_aborted": "bwa0qgxxm",
+    "single_leak_solve_timings_at_k0_operational_tolerance_seconds": {
+      "baseline": 0.962,
+      "first_leak_solve_cold": 6.211,
+      "second_leak_solve_warm": 2.682
+    }
+  },
+  "projection_note": "see chat report for the full six-rung 1F cost projection and methodology"
+}

@@ -104,6 +104,33 @@ hydraulic identity and intermediate-rung localisation experiments. E5 remains
 unexecuted. Signature-family accuracy and Top-5 are explicitly post-hoc and do
 not amend the predeclaration's metric list. No locked partition was rerun.
 
+**Update 2026-09-16 — E5 Stage 1 executed; the paragraph above is superseded on
+the execution-status point only.** Predeclared E5 ran on 2026-09-15/16; evidence
+is in `results/representation/e5_20260915/`. The predeclaration's bytes are
+still unchanged and its SHA-256 is still the value recorded above; E5 was
+executed against it, not amended. Where E5's text is silent, four interpretation
+decisions were taken and are recorded separately in
+`docs/E5_INTERPRETATION_NOTE.md` (written 2026-09-16, after execution, and not
+presented as pre-registered). The execution record is `docs/E5_CLOSEOUT.md`.
+
+Gate status. The predeclared forward-map identity gate — sensor ΔH for all 108
+cases matching `k = 610` within 1e-9 m at verification tolerance — **passed at
+all six rungs**, worst case 4.163e-17 m against the 1e-9 m threshold, over
+7,776 comparisons (6 rungs × 108 cases × 12 sensors). The aggregation applied
+is the strictest available reading, max over all 1,296 values per rung, since
+the predeclaration does not specify one; it is decision 1 of the interpretation
+note and is recorded in the gate artifact itself. The k=0 value,
+`4.163336342344337e-17 m`, is bit-identical to the `maximum_clean_error_m`
+already recorded by the approved `e3_equivalence` gate, computed there by a
+different implementation. No new gate was introduced, no threshold was
+relaxed, and no locked partition was rerun. Per-rung structural assertions
+(candidates, sensors and source alive; 770-row crosswalk without duplicates)
+passed at every rung and are recorded in each `rungs/k<k>/rung_manifest.json`.
+
+Stage 1 (A–G) is executed; Stage 2 diagnostics remain outstanding and are
+listed in `docs/E5_CLOSEOUT.md` §8. One of them concerns how a declared metric
+is reported, so E5 must not yet be cited as closed.
+
 ## Exact archived authorities
 
 These files were moved on 2026-07-19 without changing their contents:

@@ -681,9 +681,20 @@ class ExactReducer:
 
     # -- driver -------------------------------------------------------------
 
-    def run(self, max_operations: int = 100_000) -> ExactReductionResult:
-        """Apply exact operations until no further one is available."""
+    def run(
+        self, max_operations: int = 100_000, stop_after_operations: int | None = None
+    ) -> ExactReductionResult:
+        """Apply exact operations until no further one is available.
+
+        ``stop_after_operations``, if given, stops after that many operations
+        have been applied (for inspecting an intermediate checkpoint) instead
+        of running to the fixed point. It does not change what a fixed-point
+        run produces: it only adds an earlier exit from the same loop, which
+        falls through to the same finalisation below.
+        """
         for _ in range(max_operations):
+            if stop_after_operations is not None and len(self.operations) >= stop_after_operations:
+                break
             uid = self._find_inert_self_loop()
             if uid is not None:
                 self._apply_inert_self_loop(uid)

@@ -1,0 +1,19 @@
+{
+  "rung_k": 413,
+  "n_nodes": 370,
+  "n_edges": 456,
+  "n_trials": 1728,
+  "timing_seconds": {
+    "setup": 0.09568639984354377,
+    "sensitivity_matrix_build": 5.117605099920183,
+    "clean_truth_generation": 102.33777390001342,
+    "trial_evaluation": 0.24255979992449284,
+    "total": 107.79362659994513
+  },
+  "solver_calls": {
+    "sensitivity_matrix_build": 33,
+    "clean_truth_generation": 219,
+    "trial_evaluation_n_hydraulic_evaluations": 0
+  },
+  "note": "n_hydraulic_evaluations is defined as 0 for the linear estimator by the existing project convention (estimators.py sets evaluations=0 for method==linear_nearest_signature); the real one-time hydraulic cost for this rung is 33 (sensitivity-matrix build) + 219 (clean-truth generation) solver calls, independent of how many noise trials are scored against them."
+}

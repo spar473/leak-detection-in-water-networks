@@ -1,0 +1,76 @@
+{
+  "gate": "e5_forward_map_identity",
+  "interpretation": "max absolute difference over all 12 sensors x 108 cases (1296 values) per rung, against the k=610 rung, at verification tolerance (tolerance=1e-8, root_tolerance=1e-14)",
+  "tolerance_m": 1e-09,
+  "per_rung": [
+    {
+      "target": 770,
+      "k": 0,
+      "max_abs_diff_m": 4.163336342344337e-17,
+      "worst_case_id": "s114_PN0048_f0.20",
+      "worst_sensor_id": "PN0048",
+      "n_values_checked": 1296,
+      "tolerance_m": 1e-09,
+      "passed": true
+    },
+    {
+      "target": 561,
+      "k": 209,
+      "max_abs_diff_m": 3.5561831257524545e-17,
+      "worst_case_id": "s114_PN0061_f0.20",
+      "worst_sensor_id": "PN0743",
+      "n_values_checked": 1296,
+      "tolerance_m": 1e-09,
+      "passed": true
+    },
+    {
+      "target": 466,
+      "k": 312,
+      "max_abs_diff_m": 3.729655473350135e-17,
+      "worst_case_id": "s114_PN0061_f0.20",
+      "worst_sensor_id": "PN0743",
+      "n_values_checked": 1296,
+      "tolerance_m": 1e-09,
+      "passed": true
+    },
+    {
+      "target": 370,
+      "k": 413,
+      "max_abs_diff_m": 3.5561831257524545e-17,
+      "worst_case_id": "s114_PN0061_f0.20",
+      "worst_sensor_id": "PN0743",
+      "n_values_checked": 1296,
+      "tolerance_m": 1e-09,
+      "passed": true
+    },
+    {
+      "target": 275,
+      "k": 512,
+      "max_abs_diff_m": 3.642919299551295e-17,
+      "worst_case_id": "s114_PN0061_f0.20",
+      "worst_sensor_id": "PN0743",
+      "n_values_checked": 1296,
+      "tolerance_m": 1e-09,
+      "passed": true
+    },
+    {
+      "target": 179,
+      "k": 610,
+      "max_abs_diff_m": 0.0,
+      "worst_case_id": "s114_PN0019_f0.01",
+      "worst_sensor_id": "PN0019",
+      "n_values_checked": 1296,
+      "tolerance_m": 1e-09,
+      "passed": true
+    }
+  ],
+  "overall_max_abs_diff_m": 4.163336342344337e-17,
+  "overall_max_detail": {
+    "k": 0,
+    "abs_diff_m": 4.163336342344337e-17,
+    "case_id": "s114_PN0048_f0.20",
+    "sensor_id": "PN0048"
+  },
+  "all_rungs_passed": true,
+  "wall_clock_seconds": 819.5525617599487
+}
