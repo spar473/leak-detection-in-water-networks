@@ -1,0 +1,15 @@
+{
+  "method": "sequential counterfactual: original E5 result -> retained noise bank with original E5 key -> retained noise bank with E3 key",
+  "original_e5_source": "results/representation/e5_20260915/1F_linear/k610_trials.csv",
+  "original_e5_source_sha256": "13d0c4a9a78578296c7dc7bb17215d274d04914300aed7ca868ffa9344c9e1bf",
+  "original_e5_exact_hits": 143,
+  "retained_bank_original_e5_key_exact_hits": 152,
+  "retained_bank_e3_key_exact_hits": 153,
+  "e3_reference_exact_hits": 153,
+  "trials_changed_by_tie_key_on_retained_bank": 4,
+  "noise_bank_component_hits": 9,
+  "tie_keying_component_hits": 1,
+  "total_recovered_hits": 10,
+  "additivity_check": true,
+  "path_dependence_note": "Components use the stated sequential path; the unavailable original-noise score vectors prevent evaluating the reverse ordering without solving again."
+}

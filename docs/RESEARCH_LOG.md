@@ -1780,3 +1780,71 @@ relative-error tail, reconciling the Stage 1D and 1G error floors, the state-114
 versus state-0 ratio, and the nonlinear runtime re-measurement. The first could
 still change how a declared metric is reported, so E5 must not be cited as
 closed. No staging, commit, or push was performed in this session.
+
+## 2026-09-16 — E5 retained-noise-bank comparability rerun
+
+This entry supersedes only the preceding E5 **linear comparability** caveat.
+The original package at `results/representation/e5_20260915/` remains intact
+historical evidence; the new linear authority is
+`results/representation/e5_rerun_noisebank_20260916/`.
+**Stage 1 (A–G) executed; Stage 2 diagnostics outstanding.**
+
+The rerun started from source HEAD
+`3837559464247e6601c7b1c0a8c240742140a558` on `s2-research-final`, using
+CPython 3.12.10, NumPy 2.5.1, and SciPy 1.18.1. The frozen predeclaration hash
+was unchanged before and after:
+`b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d`.
+The retained noise bank had shape `(336, 30, 27, 12)`, dtype `float32`, and
+SHA-256
+`819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6`.
+The runner validated the complete state/scenario/replicate mapping and all 243
+unique retained trial indices before any solve.
+
+The six rungs then ran sequentially in the declared order. Pooled Top-1 macro
+was `0.4739583333333333`, Top-3 was `0.6643518518518519`, pipe-path distance
+median/p90 was `146.72 / 2362.85 m`, and magnitude relative-error mean/median
+was approximately `6.655812 / 0.703815` at every rung. Rung wall-clock times
+were 450.1, 282.5, 239.8, 148.1, 14.7, and 5.0 seconds from k=0 through k=610,
+a 90.7× endpoint pipeline-cost ratio. All 1,728 trial predictions, flags, and
+ranked decisions were invariant across all six rungs; estimated magnitudes
+differed by at most `7.97e-16` from the k=0 rows.
+
+At k=610, the retained 0.1 mm, retained-magnitude subset reproduces E3:
+243/243 predicted locations, exact flags, Top-3 flags, and distances match;
+both have 153 exact hits and 197 Top-3 hits. The rerun's mean distance is
+`501.4708230452675 m` versus E3's separately reduced
+`501.47082304526754 m`, a one-ULP aggregation-order difference with identical
+trial distances. The classification is **REPRODUCES**.
+
+The original 143-hit result was decomposed without new nonlinear or E1–E4
+solves. Retained noise plus the original E5 tie key yields 152 hits (+9); using
+the E3 tie key then yields 153 (+1). The reverse-order decomposition cannot be
+recovered because the original run did not save candidate scores. The shared
+estimator helper now drives both the E3 production path and E5 rung loop, and
+the rerun saves full candidate scores, near-tie IDs, tie keys, and priorities.
+
+The nonlinear trials were not rerun. Their summary was regenerated from the
+retained JSONL rows with the misleading
+`mean_wall_clock_completed_seconds` key renamed to
+`mean_estimator_internal_seconds_completed`; an automated comparison confirms
+that all other fields and values are unchanged.
+
+A saved-data-only diagnostic tested the two visible `efig05` runtime steps.
+The k=245→246 and k=463→464 transitions are both `contract_series` operations
+inside uninterrupted `contract_series` runs, with state-paired runtime ratios
+0.736/0.789 and 0.417/0.443. The steps therefore do not align with
+operation-family boundaries and are most consistent with solver-internal
+behaviour. No supplementary figure was made; only the existing catalog caption
+was corrected, and the original image bytes were unchanged.
+
+No Stage 2 analysis was begun. No file was staged, committed, or pushed.
+
+Verification used the maintained `.venv`: the E5/representation regression
+subset passed 9/9, changed-file Ruff passed, and `git diff --check` passed. The
+full repository run was 756 passed / 5 failed. Those failures are outside E5:
+two require the intentionally absent EPANET-v1 evidence package, two are the
+recorded frozen Phase-2/3 source-hash mismatches, and one is the existing SciPy
+NNLS iteration-limit failure. The count improves on the documented 7-failure
+baseline because WNTR is available in this environment; no frozen expectation
+was altered. Full-tree Ruff reports the documented legacy surface (621
+findings), while every file changed for this rerun is clean.

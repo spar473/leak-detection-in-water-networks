@@ -1,0 +1,44 @@
+{
+  "source_summary": "results/representation/e5_20260915/1F_nonlinear/1F_nonlinear_summary.json",
+  "source_summary_sha256": "529884d28cb2fb7ae6494d3259b6014f2332e340b3d0fdab2cc8bbcae3f550a9",
+  "source_trial_sha256": {
+    "k0_trials.jsonl": "ba32e3a1b8bcdd546e6c9c057f53513de8ffe312f9f92476f315d7dfe7752669",
+    "k209_trials.jsonl": "2c65ddf63f0a3dc4fd13aa7697a46ef14c2747319b1b74a6f439c8e1b33173d9",
+    "k312_trials.jsonl": "bf1d67755b0e34b1714230781e3c10f208bd593545cacbca1f5c4f113661108d",
+    "k413_trials.jsonl": "2f53de196347b856911d3b33cb78c1924b06668e20e66cafc988f1afa0d2f429",
+    "k512_trials.jsonl": "4e3f039819560c42b82249a6953e500c4c03c25cf8db6fda70f3a694379758a8",
+    "k610_trials.jsonl": "b7d7a712272bd299a454cadacf04da37463fbe707092546a8ac363eaab2c047f"
+  },
+  "renamed_field": {
+    "from": "mean_wall_clock_completed_seconds",
+    "to": "mean_estimator_internal_seconds_completed"
+  },
+  "per_rung_comparison": [
+    {
+      "k": 610,
+      "all_other_fields_byte_for_value_equal": true
+    },
+    {
+      "k": 512,
+      "all_other_fields_byte_for_value_equal": true
+    },
+    {
+      "k": 413,
+      "all_other_fields_byte_for_value_equal": true
+    },
+    {
+      "k": 312,
+      "all_other_fields_byte_for_value_equal": true
+    },
+    {
+      "k": 209,
+      "all_other_fields_byte_for_value_equal": true
+    },
+    {
+      "k": 0,
+      "all_other_fields_byte_for_value_equal": true
+    }
+  ],
+  "all_other_fields_byte_for_value_equal": true,
+  "no_solver_runs": true
+}

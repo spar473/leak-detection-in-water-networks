@@ -17,7 +17,7 @@ from representation_study.results import TrialResult
 METHODS = ("linear_nearest_signature", "nonlinear_one_sparse")
 
 
-def linear_priorities(case, sigma, replicate, width):
+def linear_priority_key(case, sigma, replicate):
     # Preserve packed/Phase-8 keys for retained fractions. New 0.01 cases get a
     # distinct case key while reusing only their matched 0.05 noise vector.
     if sigma in (0.0, CONFIG.retained_noise_mm):
@@ -30,8 +30,52 @@ def linear_priorities(case, sigma, replicate, width):
     if case.fraction == 0.01:
         label += "_magnitude_0p01"
     base = state_seed(label, CONFIG.study_seed + 9)
-    key = np.asarray([np.uint64(base) * np.uint64(100000) + np.uint64(row_index)], dtype=np.uint64)
-    return lv.tie_priorities(key, width, CONFIG.linear_tie_seed)
+    return np.asarray(
+        [np.uint64(base) * np.uint64(100000) + np.uint64(row_index)],
+        dtype=np.uint64,
+    )
+
+
+def linear_priorities(case, sigma, replicate, width):
+    return lv.tie_priorities(
+        linear_priority_key(case, sigma, replicate), width, CONFIG.linear_tie_seed
+    )
+
+
+def linear_nearest_signature_details(
+    *, case, sigma, replicate, observation, matrix, raw_matrix, equivalence,
+    candidate_ids,
+):
+    """Run the production E3 linear scoring and tie-breaking path.
+
+    The returned diagnostics are intentionally richer than ``TrialResult`` so
+    an E5 re-run can retain the complete score vector and replay alternate tie
+    keys without solving again.
+    """
+    require(SCORE_CONFIG.noise_sd == CONFIG.linear_noise_sd, "linear_score_constant")
+    scores, _ = lv.score_estimator(
+        "nearest_signature", raw_matrix, np.asarray(observation)[None, :], SCORE_CONFIG, None
+    )
+    scores = equivalence.aggregate_scores(scores, "nearest_signature")
+    key = linear_priority_key(case, sigma, replicate)
+    priorities = lv.tie_priorities(key, len(candidate_ids), CONFIG.linear_tie_seed)
+    order, _, near_ties = lv.tolerance_rank_order(scores, priorities)
+    order_row = order[0].astype(int)
+    winner = int(order_row[0])
+    q_hat = float(nle.linear_start_magnitudes(matrix, observation)[winner])
+    near_tie_count = int(near_ties[0])
+    return {
+        "winner": winner,
+        "order": order_row,
+        "q_hat": q_hat,
+        "score_vector": np.asarray(scores[0], dtype=float),
+        "tie_priority_key": int(key[0]),
+        "tie_priorities": np.asarray(priorities[0], dtype=float),
+        "near_ties": near_tie_count,
+        "near_tie_candidate_ids": [
+            candidate_ids[int(i)] for i in order_row[:near_tie_count]
+        ],
+    }
 
 
 def estimate_trial(*, method, probe, candidates, candidate_ids, matrix, raw_matrix, equivalence,
@@ -43,16 +87,17 @@ def estimate_trial(*, method, probe, candidates, candidate_ids, matrix, raw_matr
     observation = np.asarray(clean) + noise_vector
     true_location = case.location_index
     if method == METHODS[0]:
-        require(SCORE_CONFIG.noise_sd == CONFIG.linear_noise_sd, "linear_score_constant")
-        scores, _ = lv.score_estimator("nearest_signature", raw_matrix, observation[None, :], SCORE_CONFIG, None)
-        scores = equivalence.aggregate_scores(scores, "nearest_signature")
-        order, _, near_ties = lv.tolerance_rank_order(scores, linear_priorities(case, sigma, replicate, len(candidates)))
-        order = order[0].astype(int)
-        winner = int(order[0])
-        q_hat = float(nle.linear_start_magnitudes(matrix, observation)[winner])
+        details = linear_nearest_signature_details(
+            case=case, sigma=sigma, replicate=replicate,
+            observation=observation, matrix=matrix, raw_matrix=raw_matrix,
+            equivalence=equivalence, candidate_ids=candidate_ids,
+        )
+        order = details["order"]
+        winner = details["winner"]
+        q_hat = details["q_hat"]
         residual = observation - matrix[:, winner] * q_hat
         objective = float(residual @ residual)
-        tied = [candidate_ids[int(i)] for i in order[:int(near_ties[0])]]
+        tied = details["near_tie_candidate_ids"]
         evaluations, unacceptable, continuity = 0, 0, None
         unacceptable_ids, true_unacceptable, fallbacks = [], False, 0
     else:

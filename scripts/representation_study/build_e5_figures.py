@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import sys
+from argparse import ArgumentParser
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -255,7 +256,9 @@ def figure_structural(curve: pd.DataFrame, sources: list[Path]) -> None:
 # ---------------------------------------------------------------------------
 
 
-def figure_speed_accuracy(linear_summary: dict, sources: list[Path]) -> None:
+def figure_speed_accuracy(
+    linear_summary: dict, sources: list[Path], *, reproduces_e3: bool = False
+) -> None:
     rows = sorted(linear_summary["rungs"], key=lambda r: r["n_nodes"])
     frame = pd.DataFrame([{
         "k": r["k"], "n_nodes": r["n_nodes"],
@@ -298,7 +301,16 @@ def figure_speed_accuracy(linear_summary: dict, sources: list[Path]) -> None:
     axis.legend(handles, [h.get_label() for h in handles], loc="lower right", fontsize=8, framealpha=0.95)
     finish_axis(axis, surface="paper", grid_axis="y")
 
-    fig.suptitle("Reduction buys 137x on cost and changes no answer", fontsize=12)
+    parent = frame.loc[frame.n_nodes.idxmax()]
+    exact = frame.loc[frame.n_nodes.idxmin()]
+    speedup = (
+        parent.linear_pipeline_seconds_sequential
+        / exact.linear_pipeline_seconds_sequential
+    )
+    accuracy = float(frame.location_equivalence_top1_macro.iloc[0])
+    fig.suptitle(
+        f"Reduction buys {speedup:.0f}x on cost and changes no answer", fontsize=12
+    )
     fig.text(0.01, -0.02,
              "SYNTHETIC. Sequential linear timings only; nonlinear per-trial times are excluded\n"
              "because the larger rungs were measured under 24-way concurrency. Accuracy is\n"
@@ -313,19 +325,30 @@ def figure_speed_accuracy(linear_summary: dict, sources: list[Path]) -> None:
         caption=(
             "Cost against accuracy for the linear nearest-signature estimator across the six exact-reduction "
             "rungs. Left axis, logarithmic: wall-clock for the complete linear pipeline at that network size "
-            "(sensitivity-matrix build, clean-truth generation and 1,728 scored trials), falling from 658.2 s "
-            "at 770 nodes to 4.8 s at 179 nodes, a factor of 137. Right axis: Top-1 macro accuracy, identical "
-            "at 0.46875 at every rung; the six rungs also agree trial-for-trial, 1,728 of 1,728 identical "
+            "(sensitivity-matrix build, clean-truth generation and 1,728 scored trials), falling from "
+            f"{parent.linear_pipeline_seconds_sequential:.1f} s at 770 nodes to "
+            f"{exact.linear_pipeline_seconds_sequential:.1f} s at 179 nodes, a factor of {speedup:.1f}. "
+            f"Right axis: Top-1 macro accuracy, identical at {accuracy:.8f} at every rung; the six rungs "
+            "also agree trial-for-trial, 1,728 of 1,728 identical "
             "predicted locations. Only sequential timings are plotted; the nonlinear spot-check per-trial "
             "times are excluded because the larger rungs were measured under 24-way concurrency and are not "
             "per-network runtimes. Synthetic single-leak study; 12 fixed sensors, nine candidate locations, "
             "grid pooled over four magnitudes and six noise levels."
         ),
         claim_boundary=(
-            "The accuracy level is conditional on this grid and on E5's own noise realisation, which differs "
-            "from the retained Phase-8 bank used by E2/E3/E4; it must not be differenced against those arms. "
-            "The timing is a pipeline-cost ratio, not a controlled single-solve benchmark."
-        ),
+            (
+                "The k=610 retained 0.1 mm cell reproduces the published E3 linear arm; the pooled accuracy "
+                "shown here spans all four magnitudes and six noise levels and should not be substituted for "
+                "that retained-cell value. "
+            )
+            if reproduces_e3
+            else (
+                "The accuracy level is conditional on this grid and on E5's own noise realisation, which "
+                "differs from the retained Phase-8 bank used by E2/E3/E4; it must not be differenced against "
+                "those arms. "
+            )
+        )
+        + "The timing is a pipeline-cost ratio, not a controlled single-solve benchmark.",
         placement="main",
     )
 
@@ -349,7 +372,15 @@ def figure_nonlinear(nonlinear_rows: dict[int, list[dict]], sources: list[Path])
             "trials_completed": len(completed),
             "trials_timed_out": len(timed_out),
             "mean_evals_completed": float(np.mean([r["n_hydraulic_evaluations"] for r in completed])) if completed else np.nan,
-            "mean_evals_reached_timed_out": float(np.mean([r["n_hydraulic_evaluations_reached"] for r in timed_out])) if timed_out else np.nan,
+            "mean_evals_reached_timed_out": (
+                float(
+                    np.mean(
+                        [r["n_hydraulic_evaluations_reached"] for r in timed_out]
+                    )
+                )
+                if timed_out
+                else np.nan
+            ),
         })
     frame = pd.DataFrame(records).sort_values("n_nodes").reset_index(drop=True)
     table = TABLES / "nonlinear_tractability.csv"
@@ -480,13 +511,57 @@ def figure_runtime(curve: pd.DataFrame, sources: list[Path]) -> None:
     )
 
 
+def write_catalog(evidence_root: Path) -> None:
+    catalog = {
+        "figures": CATALOG,
+        "surface": "paper",
+        "exports": "PDF + SVG + 350-dpi PNG per figure, with the plotted table beside it",
+        "publication_limit": "Candidate assets for the E5 write-up; not journal-final and not new pre-registered claims.",
+        "provenance": {
+            "evidence_root": rel(evidence_root),
+            "execution_record": "docs/E5_CLOSEOUT.md",
+            "interpretation_note": "docs/E5_INTERPRETATION_NOTE.md",
+            "predeclaration_sha256": CONFIG.predeclaration_sha256,
+            "no_solver_runs": True,
+            "no_retained_evidence_modifications": True,
+        },
+    }
+    (OUT / "figure_catalog.json").write_text(
+        json.dumps(catalog, indent=2, sort_keys=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
 def main() -> None:
+    global E5, OUT, TABLES
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--linear-only", action="store_true")
+    parser.add_argument("--evidence-root", type=Path, default=E5)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--reproduces-e3", action="store_true")
+    args = parser.parse_args()
+
+    E5 = args.evidence_root.resolve()
+    OUT = (args.output_dir or (E5 / "figures")).resolve()
+    TABLES = OUT / "tables"
+    CATALOG.clear()
     OUT.mkdir(parents=True, exist_ok=True)
     TABLES.mkdir(parents=True, exist_ok=True)
 
     curve_path = E5 / "1G_continuous_curve" / "prefix_curve.csv"
     map_path = E5 / "1G_continuous_curve" / "map_reduced_point.json"
     linear_path = E5 / "1F_linear" / "1F_linear_summary.json"
+    if args.linear_only:
+        linear_summary = json.loads(linear_path.read_text(encoding="utf-8"))
+        figure_speed_accuracy(
+            linear_summary, [linear_path], reproduces_e3=args.reproduces_e3
+        )
+        write_catalog(E5)
+        for entry in CATALOG:
+            print(f"wrote {entry['name']}: {', '.join(sorted(entry['outputs']))}")
+        return
+
     nonlinear_paths = {r["k"]: E5 / "1F_nonlinear" / f"k{r['k']}_trials.jsonl" for r in RUNGS}
 
     curve = pd.read_csv(curve_path)
@@ -503,23 +578,7 @@ def main() -> None:
     figure_nonlinear(nonlinear_rows, list(nonlinear_paths.values()))
     figure_runtime(curve, [curve_path])
 
-    catalog = {
-        "figures": CATALOG,
-        "surface": "paper",
-        "exports": "PDF + SVG + 350-dpi PNG per figure, with the plotted table beside it",
-        "publication_limit": "Candidate assets for the E5 write-up; not journal-final and not new pre-registered claims.",
-        "provenance": {
-            "evidence_root": rel(E5),
-            "execution_record": "docs/E5_CLOSEOUT.md",
-            "interpretation_note": "docs/E5_INTERPRETATION_NOTE.md",
-            "predeclaration_sha256": CONFIG.predeclaration_sha256,
-            "no_solver_runs": True,
-            "no_retained_evidence_modifications": True,
-        },
-    }
-    (OUT / "figure_catalog.json").write_text(
-        json.dumps(catalog, indent=2, sort_keys=False) + "\n", encoding="utf-8", newline="\n"
-    )
+    write_catalog(E5)
     for entry in CATALOG:
         print(f"wrote {entry['name']}: {', '.join(sorted(entry['outputs']))}")
 

@@ -1,0 +1,76 @@
+{
+  "rungs": [
+    {
+      "target": 179,
+      "k": 610,
+      "trials_completed": 9,
+      "trials_timed_out_or_failed": 0,
+      "mean_estimator_internal_seconds_completed": 9.258439699963978,
+      "total_wall_clock_seconds": 83.32595729967579,
+      "mean_n_hydraulic_evaluations_completed": 170.44444444444446,
+      "location_equivalence_top1_over_completed": 1.0,
+      "top3_recall_over_completed": 1.0,
+      "denominator_note": "9 declared trials; timed-out/failed trials are visible in trials_timed_out_or_failed and are NOT imputed into the accuracy metrics above, which are computed over completed trials only"
+    },
+    {
+      "target": 275,
+      "k": 512,
+      "trials_completed": 9,
+      "trials_timed_out_or_failed": 0,
+      "mean_estimator_internal_seconds_completed": 40.9503959444248,
+      "total_wall_clock_seconds": 368.5535634998232,
+      "mean_n_hydraulic_evaluations_completed": 172.33333333333334,
+      "location_equivalence_top1_over_completed": 1.0,
+      "top3_recall_over_completed": 1.0,
+      "denominator_note": "9 declared trials; timed-out/failed trials are visible in trials_timed_out_or_failed and are NOT imputed into the accuracy metrics above, which are computed over completed trials only"
+    },
+    {
+      "target": 370,
+      "k": 413,
+      "trials_completed": 9,
+      "trials_timed_out_or_failed": 0,
+      "mean_estimator_internal_seconds_completed": 261.58417027779956,
+      "total_wall_clock_seconds": 2354.2575325001962,
+      "mean_n_hydraulic_evaluations_completed": 205.22222222222223,
+      "location_equivalence_top1_over_completed": 1.0,
+      "top3_recall_over_completed": 1.0,
+      "denominator_note": "9 declared trials; timed-out/failed trials are visible in trials_timed_out_or_failed and are NOT imputed into the accuracy metrics above, which are computed over completed trials only"
+    },
+    {
+      "target": 466,
+      "k": 312,
+      "trials_completed": 8,
+      "trials_timed_out_or_failed": 1,
+      "mean_estimator_internal_seconds_completed": 1066.5301288500777,
+      "total_wall_clock_seconds": 11234.334081100766,
+      "mean_n_hydraulic_evaluations_completed": 199.125,
+      "location_equivalence_top1_over_completed": 1.0,
+      "top3_recall_over_completed": 1.0,
+      "denominator_note": "9 declared trials; timed-out/failed trials are visible in trials_timed_out_or_failed and are NOT imputed into the accuracy metrics above, which are computed over completed trials only"
+    },
+    {
+      "target": 561,
+      "k": 209,
+      "trials_completed": 3,
+      "trials_timed_out_or_failed": 6,
+      "mean_estimator_internal_seconds_completed": 1946.2377336664747,
+      "total_wall_clock_seconds": 22051.92209719913,
+      "mean_n_hydraulic_evaluations_completed": 154.33333333333334,
+      "location_equivalence_top1_over_completed": 1.0,
+      "top3_recall_over_completed": 1.0,
+      "denominator_note": "9 declared trials; timed-out/failed trials are visible in trials_timed_out_or_failed and are NOT imputed into the accuracy metrics above, which are computed over completed trials only"
+    },
+    {
+      "target": 770,
+      "k": 0,
+      "trials_completed": 0,
+      "trials_timed_out_or_failed": 9,
+      "mean_estimator_internal_seconds_completed": null,
+      "total_wall_clock_seconds": 24321.41779289907,
+      "mean_n_hydraulic_evaluations_completed": null,
+      "location_equivalence_top1_over_completed": null,
+      "top3_recall_over_completed": null,
+      "denominator_note": "9 declared trials; timed-out/failed trials are visible in trials_timed_out_or_failed and are NOT imputed into the accuracy metrics above, which are computed over completed trials only"
+    }
+  ]
+}

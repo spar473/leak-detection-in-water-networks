@@ -1,0 +1,38 @@
+{
+  "figures": [
+    {
+      "name": "efig03_speed_vs_accuracy",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "main",
+      "caption": "Cost against accuracy for the linear nearest-signature estimator across the six exact-reduction rungs. Left axis, logarithmic: wall-clock for the complete linear pipeline at that network size (sensitivity-matrix build, clean-truth generation and 1,728 scored trials), falling from 450.1 s at 770 nodes to 5.0 s at 179 nodes, a factor of 90.7. Right axis: Top-1 macro accuracy, identical at 0.47395833 at every rung; the six rungs also agree trial-for-trial, 1,728 of 1,728 identical predicted locations. Only sequential timings are plotted; the nonlinear spot-check per-trial times are excluded because the larger rungs were measured under 24-way concurrency and are not per-network runtimes. Synthetic single-leak study; 12 fixed sensors, nine candidate locations, grid pooled over four magnitudes and six noise levels.",
+      "claim_boundary": "The k=610 retained 0.1 mm cell reproduces the published E3 linear arm; the pooled accuracy shown here spans all four magnitudes and six noise levels and should not be substituted for that retained-cell value. The timing is a pipeline-cost ratio, not a controlled single-solve benchmark.",
+      "generator": "scripts\\representation_study\\build_e5_figures.py",
+      "generator_sha256": "047268a957220d351aab095e24bbe8b1cd7b9f92f1d16e7fbb34f8d3c40e69e7",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_rerun_noisebank_20260916\\figures\\tables\\speed_vs_accuracy.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig03_speed_vs_accuracy.pdf": "3f3b44dc5f1ab822e754ade6f129d1719334e5d52c9a803a9ba78192c07a0e3c",
+        "efig03_speed_vs_accuracy.svg": "99f4fcc0943134ddcf0b701c787600b19ce5bb222845a9220883fafcc7704e3f",
+        "efig03_speed_vs_accuracy.png": "1948ed271ad55dd851518f802e1a694d5cf2de239db81c0747cb13d8f2bcd647"
+      },
+      "source_sha256": {
+        "results\\representation\\e5_rerun_noisebank_20260916\\1F_linear\\1F_linear_summary.json": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0"
+      }
+    }
+  ],
+  "surface": "paper",
+  "exports": "PDF + SVG + 350-dpi PNG per figure, with the plotted table beside it",
+  "publication_limit": "Candidate assets for the E5 write-up; not journal-final and not new pre-registered claims.",
+  "provenance": {
+    "evidence_root": "results\\representation\\e5_rerun_noisebank_20260916",
+    "execution_record": "docs/E5_CLOSEOUT.md",
+    "interpretation_note": "docs/E5_INTERPRETATION_NOTE.md",
+    "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "no_solver_runs": true,
+    "no_retained_evidence_modifications": true
+  }
+}

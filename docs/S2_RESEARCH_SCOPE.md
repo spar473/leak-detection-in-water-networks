@@ -13,15 +13,20 @@ staircase, and metrics derived from saved trials. The separate predeclared E5
 hydraulic/rung sweep remains unexecuted. Current evidence and outstanding
 decisions are indexed in `PROJECT_GUIDE.md` and `RESEARCH_LOG.md`.
 
-**Update 2026-09-16.** The E5 sentence above is superseded: E5 Stage 1 (A-G) was
-executed on 2026-09-15/16, adding `results/representation/e5_20260915/` to this
-branch's evidence. Stage 2 diagnostics remain outstanding, so E5 is executed,
-not closed. The execution record is `docs/E5_CLOSEOUT.md` and the interpretation
+**Update 2026-09-16.** The E5 sentence above is superseded: E5 Stage 1 (A–G) was
+executed on 2026-09-15/16. The retained-bank linear authority is
+`results/representation/e5_rerun_noisebank_20260916/`; the original
+`results/representation/e5_20260915/` package remains preserved and is
+superseded only for linear comparability and timing claims.
+**Stage 1 (A–G) executed; Stage 2 diagnostics outstanding.** E5 is therefore executed, not
+closed. The execution record is
+`docs/E5_CLOSEOUT.md` and the interpretation
 decisions taken where the predeclaration is silent are in
 `docs/E5_INTERPRETATION_NOTE.md`. The predeclaration itself was not edited. E5
-wrote only into its own new results directory; no locked partition was rerun and
-no existing evidence package was modified, so the preservation rules below are
-unaffected.
+wrote the rerun into its own new results directory; no E1–E4 or nonlinear solve
+was rerun and no frozen evidence package was overwritten. Only the existing E5
+`efig05` catalog caption was corrected from a saved-data diagnostic; the figure
+bytes are unchanged. The preservation rules below are unaffected.
 Use `results/representation/publication_20260912/` for candidate paper assets;
 use each source package's own manifest for numerical authority.
 

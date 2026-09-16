@@ -1,0 +1,43 @@
+{
+  "classification": "REPRODUCES",
+  "reference_source": "results/representation/execution_20260912/metrics/metrics_by_noise.csv",
+  "reference_source_sha256": "9c5b689ae9e13ac4953b999ea0f17106ce6be0422895ef8983fcf17c8689b249",
+  "trial_reference_source": "results/representation/execution_20260912/comparison/E3/case_results.csv",
+  "trial_reference_source_sha256": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+  "reference_filter": {
+    "experiment": "E3",
+    "estimator": "linear_nearest_signature",
+    "sigma_mm": 0.1,
+    "magnitude_label": "retained"
+  },
+  "reference_metrics": {
+    "n": 243,
+    "exact_hits": 153,
+    "top3_hits": 197,
+    "mean_distance_m": 501.47082304526754
+  },
+  "rerun_k610_metrics": {
+    "n": 243,
+    "exact_hits": 153,
+    "top3_hits": 197,
+    "mean_distance_m": 501.4708230452675
+  },
+  "exact_match_checks": {
+    "n": true,
+    "exact_hits": true,
+    "top3_hits": true,
+    "mean_distance_m": true
+  },
+  "trial_level_identity": {
+    "n_paired": 243,
+    "predicted_locations_identical": 243,
+    "exact_flags_identical": 243,
+    "top3_flags_identical": 243,
+    "distance_values_identical": 243,
+    "max_abs_estimated_magnitude_difference_m3s": 2.0000819576926343e-16
+  },
+  "all_trial_metrics_identical": true,
+  "serialized_mean_distance_delta_m": -5.684341886080802e-14,
+  "serialized_mean_distance_within_one_ulp": true,
+  "floating_reduction_note": "The stored means differ by one binary64 ULP because the identical 243 distance values were reduced in a different row order."
+}

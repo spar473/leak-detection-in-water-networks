@@ -1,0 +1,67 @@
+{
+  "source_head": "3837559464247e6601c7b1c0a8c240742140a558",
+  "branch": "s2-research-final",
+  "start_wall_clock_timestamp": "2026-09-16T12:01:47.626206+12:00",
+  "linear_rerun_end_wall_clock_timestamp": "2026-09-16T12:20:48.070177+12:00",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "platform": "Windows-11-10.0.22621-SP0"
+  },
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "noise_bank": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation/noise_realizations.npy",
+    "sha256": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6",
+    "shape": [
+      336,
+      30,
+      27,
+      12
+    ],
+    "dtype": "float32",
+    "selected_state_positions": {
+      "195": 195,
+      "34": 34,
+      "114": 114
+    },
+    "replicates_used": [
+      0,
+      1,
+      2
+    ],
+    "retained_sigma_mm": 0.1,
+    "unique_retained_trial_mappings": 243,
+    "exploratory_0p01_rule": "reuses the matching 0.05-fraction scenario index, as predeclared"
+  },
+  "execution": {
+    "sequential_rungs": true,
+    "rung_order": [
+      0,
+      209,
+      312,
+      413,
+      512,
+      610
+    ],
+    "trial_loop": "NoiseBank.vector plus estimators.linear_nearest_signature_details, the shared E3 scoring and tie-key path",
+    "candidate_score_order": [
+      "PN0399",
+      "PN0048",
+      "PN0609",
+      "PN0192",
+      "PN0520",
+      "PN0466",
+      "PN0344",
+      "PN0019",
+      "PN0061"
+    ]
+  },
+  "source_sha256": {
+    "scripts/representation_study/build_e5_1f_linear.py": "ee25ffdacb169690d459f777b05243ec1b42764002cdfada2599eae12649c890",
+    "scripts/representation_study/estimators.py": "5cb73a1c623aae79522e62598c1a60e1e93493cbcbb1253e60a1f836f5ef357b",
+    "scripts/representation_study/noise.py": "d75b237751454aee0ec46fbd3758cbaf99e5e9b35f6e8985c157ec4fecf6e954"
+  },
+  "outcome": "DOES NOT REPRODUCE",
+  "all_rungs_invariant": false
+}

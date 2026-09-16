@@ -532,11 +532,15 @@ read separately, not reduced to one pooled headline.
 
 ## E5 exact-reduction staircase (2026-09-16)
 
-Predeclared E5 ran on 2026-09-15/16 and closes the gap recorded above. Stage 1
-(A–G) is executed; Stage 2 diagnostics are outstanding (`docs/E5_CLOSEOUT.md`
-§8), and one concerns how a declared metric is reported, so E5 must not be
-cited as closed. Numerical authority is `results/representation/e5_20260915/`;
-the execution record is `docs/E5_CLOSEOUT.md`, and the four interpretation
+Predeclared E5 ran on 2026-09-15/16 and closes the gap recorded above.
+**Stage 1 (A–G) executed; Stage 2 diagnostics outstanding.** The diagnostics are listed
+in `docs/E5_CLOSEOUT.md` §8, and one concerns how a declared metric is reported,
+so E5 must not be
+cited as closed. Linear numerical authority is
+`results/representation/e5_rerun_noisebank_20260916/`; the original
+`results/representation/e5_20260915/` package is retained but superseded for
+linear comparability and timing claims. The execution record is
+`docs/E5_CLOSEOUT.md`, and the four interpretation
 decisions taken where the predeclaration is silent are in
 `docs/E5_INTERPRETATION_NOTE.md` (written after execution, not pre-registered).
 
@@ -569,26 +573,26 @@ number.
 
 **Localisation is invariant to exact reduction.** Over the broad grid (1,728
 trials per rung, 10,368 total), every localisation metric is identical across
-all six rungs to 12–13 significant figures: Top-1 macro `0.46875`, Top-3
-`0.67303`, parent pipe-path distance median/p90 `146.72 / 2362.85 m`, mean SNR
-`7.596`. Joining the per-trial tables on `(case_id, sigma_mm, replicate)` gives
+all six rungs at the existing 12-significant-figure tolerance: Top-1 macro
+`0.473958`, Top-3 `0.664352`, parent pipe-path distance median/p90
+`146.72 / 2362.85 m`, mean SNR `7.596`, and magnitude relative-error
+mean/median `6.655812 / 0.703815`. Joining the per-trial tables on
+`(case_id, sigma_mm, replicate)` gives
 1,728 of 1,728 identical predicted locations at every rung, with estimated
 magnitude differing by at most `8.0e-16 m³/s`. The nonlinear spot-check
 recovered the true location in every trial that completed (Top-1 and Top-3 both
 `1.000` at k=610, 512, 413, 312 and 209).
 
-**These E5 numbers are not comparable to the E2/E3/E4 table above.** E5 drew its
-own σ = 0.1 mm noise from the exploratory generator rather than reusing the
-retained Phase-8 `noise_realizations.npy` bank, and derived linear tie
-priorities differently. In the one directly comparable cell (k=610, 0.1 mm,
-retained magnitudes, 243 trials) E5 records 143/243 exact hits against the
-published 153/243. E5's absolute accuracy figures are a different noise
-realisation of the same grid and must not be differenced against the published
-arms; the invariance result is unaffected, because every rung consumed
-identical noise vectors. See `docs/E5_CLOSEOUT.md` §5.6.
+**The retained-bank endpoint reproduces E3.** The rerun validates and reuses the
+Phase-8 `noise_realizations.npy` mapping and calls the shared E3 scoring and tie
+path. At k=610, 0.1 mm and retained magnitudes, all 243 predicted locations,
+exact flags, Top-3 flags, and distances equal the published E3 rows: 153/243
+exact and 197/243 Top-3. The original E5 package's 143 hits are explained by
+its old noise mapping (+9 hits when replaced) and tie key (+1 further hit).
+See `docs/E5_CLOSEOUT.md` §5.6.
 
 **Tractability, which is the load-bearing result.** Linear pipeline cost falls
-from 658.2 s at 770 nodes to 4.8 s at 179 nodes, a 137× reduction measured
+from 450.1 s at 770 nodes to 5.0 s at 179 nodes, a 90.7× reduction measured
 sequentially, while accuracy does not move. The nonlinear spot-check completed
 9/9 trials at 179 nodes (mean 9.3 s of estimator time) but **0/9 at 770 nodes**,
 where all nine hit a declared 45-minute per-trial cap. The defensible wording is
@@ -602,15 +606,17 @@ are not per-network runtimes.
 **Exact versus approximate.** Any exact prefix sits at ≤ `3.47e-18 m` head
 error; `map_reduced` sits at `0.382 m` — roughly 17 orders of magnitude apart,
 with the accuracy cost appearing only on the approximate side. E5 did not
-re-measure the Map contrast and cannot be differenced against it.
+rerun Map; because its endpoint reproduces E3, the existing matched E3–E4
+contrast remains the applicable comparison.
 
-E5 is not evidence that localisation works: Top-1 of 0.469 at 12 sensors is far
+E5 is not evidence that localisation works: pooled Top-1 of 0.474 at 12 sensors is far
 short of an operational exact-node claim, and the existing limitations below
 still apply. E5's claim is narrower — whatever the localisation performance is,
 exact reduction does not change it.
 
-- Numerical authority: `results/representation/e5_20260915/`; figures and
-  captions in that directory's `figures/figure_catalog.json`.
+- Linear numerical authority:
+  `results/representation/e5_rerun_noisebank_20260916/`; the original package
+  remains historical evidence for the nonlinear trials and Stage 1 gates.
 
 ## Limitations that must accompany results
 

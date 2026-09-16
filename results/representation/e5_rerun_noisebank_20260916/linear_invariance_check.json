@@ -1,0 +1,59 @@
+{
+  "standard": "aggregate metrics equal to 12 significant figures plus trial-level prediction identity",
+  "trial_checks_against_k0": [
+    {
+      "k": 0,
+      "n_trials": 1728,
+      "identical_predicted_locations": 1728,
+      "identical_exact_flags": 1728,
+      "max_abs_estimated_magnitude_difference_m3s": 0.0
+    },
+    {
+      "k": 209,
+      "n_trials": 1728,
+      "identical_predicted_locations": 1728,
+      "identical_exact_flags": 1728,
+      "max_abs_estimated_magnitude_difference_m3s": 1.0018028073766061e-16
+    },
+    {
+      "k": 312,
+      "n_trials": 1728,
+      "identical_predicted_locations": 1728,
+      "identical_exact_flags": 1728,
+      "max_abs_estimated_magnitude_difference_m3s": 1.9992688060632702e-16
+    },
+    {
+      "k": 413,
+      "n_trials": 1728,
+      "identical_predicted_locations": 1728,
+      "identical_exact_flags": 1728,
+      "max_abs_estimated_magnitude_difference_m3s": 1.0018028073766061e-16
+    },
+    {
+      "k": 512,
+      "n_trials": 1728,
+      "identical_predicted_locations": 1728,
+      "identical_exact_flags": 1728,
+      "max_abs_estimated_magnitude_difference_m3s": 1.0018028073766061e-16
+    },
+    {
+      "k": 610,
+      "n_trials": 1728,
+      "identical_predicted_locations": 1728,
+      "identical_exact_flags": 1728,
+      "max_abs_estimated_magnitude_difference_m3s": 8.000327830770537e-16
+    }
+  ],
+  "metric_checks": {
+    "location_equivalence_top1_macro": true,
+    "top3_recall": true,
+    "pipe_path_distance_m_median": true,
+    "pipe_path_distance_m_p90": true,
+    "hop_distance_median": true,
+    "hop_distance_p90": true,
+    "magnitude_relative_error_mean": true,
+    "magnitude_relative_error_median": true,
+    "snr_mean_noisy_only": true
+  },
+  "all_rungs_invariant": true
+}

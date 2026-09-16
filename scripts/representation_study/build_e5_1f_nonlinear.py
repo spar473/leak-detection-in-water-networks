@@ -24,6 +24,7 @@ import json
 import multiprocessing as mp
 import sys
 import time
+from argparse import ArgumentParser
 from pathlib import Path
 
 import numpy as np
@@ -51,6 +52,70 @@ RUNGS = [
 
 STATE = 114
 FRACTION = 0.10
+
+
+def summarize_rows(rows: list[dict], *, target: int, k: int) -> dict:
+    completed = [r for r in rows if r.get("status") == "completed"]
+    timed_out = [
+        r for r in rows if r.get("status", "").startswith("retained_failure")
+    ]
+    return {
+        "target": target,
+        "k": k,
+        "trials_completed": len(completed),
+        "trials_timed_out_or_failed": len(timed_out),
+        "mean_estimator_internal_seconds_completed": (
+            float(np.mean([r["elapsed_seconds"] for r in completed]))
+            if completed
+            else None
+        ),
+        "total_wall_clock_seconds": float(
+            sum(
+                r.get("elapsed_seconds", r.get("elapsed_seconds_wallclock", 0))
+                for r in rows
+            )
+        ),
+        "mean_n_hydraulic_evaluations_completed": (
+            float(np.mean([r["n_hydraulic_evaluations"] for r in completed]))
+            if completed
+            else None
+        ),
+        "location_equivalence_top1_over_completed": (
+            float(np.mean([r["exact_location_correct"] for r in completed]))
+            if completed
+            else None
+        ),
+        "top3_recall_over_completed": (
+            float(np.mean([r["top3_correct"] for r in completed]))
+            if completed
+            else None
+        ),
+        "denominator_note": (
+            "9 declared trials; timed-out/failed trials are visible in "
+            "trials_timed_out_or_failed and are NOT imputed into the accuracy "
+            "metrics above, which are computed over completed trials only"
+        ),
+    }
+
+
+def write_summary(input_dir: Path, output_path: Path) -> dict:
+    summaries = []
+    for rung in RUNGS:
+        path = input_dir / f"k{rung['k']}_trials.jsonl"
+        rows = [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        summaries.append(summarize_rows(rows, target=rung["target"], k=rung["k"]))
+    payload = {"rungs": summaries}
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(payload, indent=2, sort_keys=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    return payload
 
 
 def _rung_arm(k: int):
@@ -81,6 +146,7 @@ def _rung_arm(k: int):
 
 def _load_candidate_ids_9():
     from network_design.parent_hydraulics import read_csv
+
     from representation_study.config import CONFIG
     rows = read_csv(CANDIDATE_RECORDS_PATH)
     rows.sort(key=lambda r: int(r["leak_candidate_id"][1:]))
@@ -98,9 +164,10 @@ def _worker(k: int, location: str, shared_counter, result_queue) -> None:
     try:
         from core.sensitivity import SensitivityAnalyzer
         from network_design.build_sensitivity_validation import make_presolve
+        from research_pipeline import nonlinear_estimation as nle
+
         from representation_study.config import CONFIG
         from representation_study.probes import exact_probe
-        from research_pipeline import nonlinear_estimation as nle
 
         arm, index_of, n_nodes, n_edges, case, states = _rung_arm(k)
         candidate_ids_9 = _load_candidate_ids_9()
@@ -210,9 +277,8 @@ def run_trial(k: int, location: str) -> dict:
     return result
 
 
-def main() -> None:
+def run_trials() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    from representation_study.config import CONFIG
     candidate_ids_9 = _load_candidate_ids_9()
 
     all_summaries = []
@@ -235,24 +301,27 @@ def main() -> None:
                   flush=True)
 
         rows = [json.loads(line) for line in out_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        completed = [r for r in rows if r.get("status") == "completed"]
-        timed_out = [r for r in rows if r.get("status", "").startswith("retained_failure")]
-        summary = {
-            "target": target, "k": k,
-            "trials_completed": len(completed), "trials_timed_out_or_failed": len(timed_out),
-            "mean_wall_clock_completed_seconds": float(np.mean([r["elapsed_seconds"] for r in completed])) if completed else None,
-            "total_wall_clock_seconds": float(sum(r.get("elapsed_seconds", r.get("elapsed_seconds_wallclock", 0)) for r in rows)),
-            "mean_n_hydraulic_evaluations_completed": float(np.mean([r["n_hydraulic_evaluations"] for r in completed])) if completed else None,
-            "location_equivalence_top1_over_completed": float(np.mean([r["exact_location_correct"] for r in completed])) if completed else None,
-            "top3_recall_over_completed": float(np.mean([r["top3_correct"] for r in completed])) if completed else None,
-            "denominator_note": "9 declared trials; timed-out/failed trials are visible in trials_timed_out_or_failed and are NOT imputed into the accuracy metrics above, which are computed over completed trials only",
-        }
+        summary = summarize_rows(rows, target=target, k=k)
         all_summaries.append(summary)
         print(f"  rung k={k} summary: {summary}", flush=True)
 
     (OUTPUT_DIR / "1F_nonlinear_summary.json").write_text(
         json.dumps({"rungs": all_summaries}, indent=2, sort_keys=False) + "\n", encoding="utf-8", newline="\n"
     )
+
+
+def main() -> None:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--summary-only", action="store_true")
+    parser.add_argument("--input-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.summary_only:
+        output = args.output or (args.input_dir / "1F_nonlinear_summary.json")
+        payload = write_summary(args.input_dir, output)
+        print(json.dumps(payload, indent=2))
+        return
+    run_trials()
 
 
 if __name__ == "__main__":

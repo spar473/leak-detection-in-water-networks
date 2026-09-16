@@ -103,7 +103,7 @@
       "surface": "paper",
       "status": "candidate, not journal-final",
       "suggested_placement": "supplementary",
-      "caption": "Wall-clock for a single baseline (no-leak) forward solve at operational tolerance, for every one of the 611 exact-reduction prefixes, at demand states 0 and 114, against retained node count. Cost rises with network size from about 0.015 s at 179 nodes to about 2.0 s at 770 nodes, with the two states essentially indistinguishable (means 0.491 s and 0.490 s). The rise is not smooth: two step discontinuities are visible, near 325 and near 525 nodes, where cost jumps abruptly rather than following the local trend. These steps are reported as observed and are not explained here; they plausibly reflect a change in the solver's iteration count on a stiffer graph, but that was not investigated. The six declared rung positions are marked. Scatter within a node count reflects ordinary timing variation and the fact that several prefixes share a node count, since a parallel merge removes edges but no node. Measured with one other CPU-bound process running on a 28-core machine, so these are indicative rather than controlled benchmark timings.",
+      "caption": "Wall-clock for a single baseline (no-leak) forward solve at operational tolerance, for every one of the 611 exact-reduction prefixes, at demand states 0 and 114, against retained node count. Cost rises with network size from about 0.015 s at 179 nodes to about 2.0 s at 770 nodes. The two visible step discontinuities occur at prefixes 246 (527 to 526 nodes) and 464 (323 to 322 nodes). Both are contract_series operations inside uninterrupted contract_series runs (prefixes 231-257 and 455-479), so they do not align with operation-type transitions; the pure-prune block ends earlier at k=209 and 561 nodes. The steps are therefore likely solver-internal. Scatter within a node count reflects ordinary timing variation and parallel merges, which remove edges but no node. Measured with one other CPU-bound process running on a 28-core machine, so these are indicative rather than controlled benchmark timings.",
       "claim_boundary": "Indicative timings from a machine that was not otherwise idle. Single-solve cost only; it does not describe estimator cost, which is dominated by the number of solves an estimator needs.",
       "generator": "scripts\\representation_study\\build_e5_figures.py",
       "generator_sha256": "808b63ed3cb1eb1121d386dc207a71b21a88f0257631c22e269c98367a58537d",
@@ -119,7 +119,12 @@
       },
       "source_sha256": {
         "results\\representation\\e5_20260915\\1G_continuous_curve\\prefix_curve.csv": "f9fde43edf6de0b9742c345c45d9c316e7251c2a872e5f33c7214059dc10798a"
-      }
+      },
+      "caption_update_generator": "scripts/representation_study/analyze_e5_runtime_steps.py",
+      "caption_update_generator_sha256": "74d9b59e04570bc39d5bb0276dc09707602059caf07f22fe12b19afe3ca5d908",
+      "runtime_step_diagnostic": "results/representation/e5_rerun_noisebank_20260916/runtime_step_diagnostic.json",
+      "runtime_step_diagnostic_sha256": "b747e127b326fe6c7eb76393eee39990a6299c690ca34aa5bad2b06b09ca7aa2",
+      "figure_outputs_unchanged": true
     }
   ],
   "surface": "paper",

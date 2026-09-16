@@ -1,0 +1,55 @@
+{
+  "hypothesis": "runtime steps near 525 and 325 nodes align with operation-type transitions, including the end of the pure-prune block at k=209",
+  "method": "within fixed node-count windows around the two visible steps, select the largest adjacent joint log-runtime change shared by states 0 and 114; compare that exact prefix with the retained operation log",
+  "steps": [
+    {
+      "before_prefix": 245,
+      "after_prefix": 246,
+      "before_node_count": 527,
+      "after_node_count": 526,
+      "state0_runtime_ratio_after_over_before": 0.7361345587174171,
+      "state114_runtime_ratio_after_over_before": 0.7890487481152093,
+      "previous_operation": "contract_series",
+      "current_operation": "contract_series",
+      "operation_type_changed_at_step": false,
+      "containing_operation_run": {
+        "start_prefix": 231,
+        "end_prefix": 257,
+        "operation": "contract_series",
+        "start_node_count": 542,
+        "end_node_count": 515
+      }
+    },
+    {
+      "before_prefix": 463,
+      "after_prefix": 464,
+      "before_node_count": 323,
+      "after_node_count": 322,
+      "state0_runtime_ratio_after_over_before": 0.41701192506143053,
+      "state114_runtime_ratio_after_over_before": 0.44299369340698147,
+      "previous_operation": "contract_series",
+      "current_operation": "contract_series",
+      "operation_type_changed_at_step": false,
+      "containing_operation_run": {
+        "start_prefix": 455,
+        "end_prefix": 479,
+        "operation": "contract_series",
+        "start_node_count": 332,
+        "end_node_count": 307
+      }
+    }
+  ],
+  "pure_prune_boundary": {
+    "end_prefix": 209,
+    "end_node_count": 561,
+    "next_prefix": 210,
+    "next_operation": "contract_series"
+  },
+  "verdict": "DO_NOT_ALIGN",
+  "interpretation": "Both discontinuities occur inside uninterrupted contract_series runs, not at operation-type transitions; they are therefore likely solver-internal.",
+  "sources": {
+    "results/representation/e5_20260915/1G_continuous_curve/prefix_curve.csv": "f9fde43edf6de0b9742c345c45d9c316e7251c2a872e5f33c7214059dc10798a",
+    "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduction_operations.json": "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63"
+  },
+  "no_solver_runs": true
+}

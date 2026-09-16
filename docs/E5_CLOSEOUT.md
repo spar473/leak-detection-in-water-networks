@@ -3,8 +3,9 @@
 **Status:** Stage 1 (A–G) executed; Stage 2 diagnostics outstanding.
 **Date:** 2026-09-16
 **Branch:** `s2-research-final`
-**Source HEAD at execution:** `acfce01988fa55f4a3a7dceca379fdf0aa2cca19` ("Complete representation E1-E4 execution and audit")
-**Evidence root:** `results/representation/e5_20260915/`
+**Source HEAD at retained-bank rerun:** `3837559464247e6601c7b1c0a8c240742140a558`
+**Authoritative linear evidence root:** `results/representation/e5_rerun_noisebank_20260916/`
+**Original evidence root (retained, superseded for linear comparability):** `results/representation/e5_20260915/`
 **Predeclaration:** `docs/STAGE1_PREDECLARATION.md`, SHA-256 `b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d` (verified unchanged at execution time)
 
 > **Scope of this document.** This is the design rationale, execution record, and
@@ -17,6 +18,14 @@
 > **Status is not "E5 complete."** Stage 1 (A–G) ran and produced the artifacts
 > recorded here. The Stage 2 diagnostics in §8 are unresolved, and open item 1
 > could still change how a §4 metric is reported.
+
+> **Comparability correction (2026-09-16).** The original linear sweep is
+> preserved unchanged, but is superseded for accuracy and timing claims by the
+> retained-noise-bank rerun. The rerun uses the exact E3 noise mapping and the
+> shared E3 scoring/tie path. Its `k = 610` rung reproduces the published E3 arm,
+> and all six rungs remain trial-for-trial invariant. The original 10-hit gap is
+> attributable to the old run's noise mapping (+9 hits after replacement) and
+> tie key (+1 additional hit).
 
 ---
 
@@ -61,15 +70,12 @@ E5 supplies the missing interior of an existing sequence:
 | E3 | parent (770) | `exact_reduced` (179) | exact reduction, endpoint only |
 | E4 | parent (770) | `map_reduced` (45) | approximate reduction |
 
-**Implementation note on E5's truth arm.** As executed, each rung is *both* the
-truth network and the inversion network — the clean sensor signature for a case
-is solved on the rung itself
-(`build_e5_1f_linear.py:run_rung`, `exact_probe(arm, ..., role="truth")`), not
-on the 770-node parent. E5 is therefore an E2-style self-truth design applied
-at six network sizes, and what it measures is whether *that* quantity is
-invariant to reduction depth. The distinction is numerically immaterial here
-because §6.2 shows parent and rung sensor ΔH agree to 4.163e-17 m, but the
-design as run is self-truth and must be described that way.
+Each rung serves as both truth and inversion network, making E5 an E2-style
+self-truth experiment repeated at six reduction depths. This is not a weaker
+test than parent-truth inversion here: the §6.2 gate shows that each rung's
+sensor ΔH matches the parent within 4.163e-17 m, so both constructions supply
+the same observation vector to numerical precision. That gate licenses the
+self-truth equivalence; it does not change the design as executed.
 
 ---
 
@@ -243,12 +249,10 @@ corresponding run.
 | 3 | Empty edge case — no k satisfying the interior-rung rule | Nearest valid k below target, deviation logged in the manifest | Never fired. All six targets were hit exactly. |
 | 4 | Compute budget | §7 budgeted ≈1 h for curve + 6 rungs; actual cost several hours | Recorded as a finding, not an excuse. The estimate predates any measurement of nonlinear cost at parent scale; measuring it is part of what E5 was for. Cost is concentrated entirely in nonlinear at k=0 and k=209. |
 
-> **Caveat on decision 2's "direct comparability."** The grid *shape* matches
-> E2/E3/E4, and rung-to-rung comparability within E5 is exact. Trial-level
-> comparability to the published E2/E3/E4 numbers does **not** hold, because
-> E5 drew its own noise (§5.6). Decision 2's reasoning is unaffected — it was
-> a decision about grid shape — but the comparability claim must be read as
-> "same grid", not "same trials".
+The retained-bank rerun makes decision 2's direct-comparability statement
+literal: the `k = 610`, 0.1 mm retained-magnitude cell uses the same 243 noise
+mappings and the same linear tie path as E3, and reproduces all E3 trial
+decisions and metrics (§5.6 and §6.3).
 
 The note required above is `docs/E5_INTERPRETATION_NOTE.md`, dated 2026-09-16.
 
@@ -381,44 +385,62 @@ Every E5 script builds a rung the same way (`build_e5_rungs.build_rung`,
    in `parent_hydraulics.py:56-57`, which are the *operational* profile despite
    the constant's name).
 
-### 5.6 Deviations from the production runner (important for comparability)
+### 5.6 Shared production noise and trial path
 
-E5's linear sweep re-implements the trial loop rather than calling
-`cross_representation.py`, because `study_context()` only knows the three named
-arms (`parent`, `exact_reduced`, `map_reduced`) and has no arm for an arbitrary
-prefix. Two deviations follow, and both must be stated wherever E5's absolute
-linear numbers appear:
+The retained-bank rerun removes both deviations in the original E5 linear
+sweep. Before any solve, it validates the complete
+`noise_realizations.npy` shape `(336, 30, 27, 12)`, state ordering, scenario
+mapping, replicate range, sigma, and all 243 unique retained-trial mappings.
+The bank SHA-256 is
+`819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6`.
+The predeclared 0.01-magnitude cases reuse the matching 0.05-fraction scenario;
+all other exploratory sigma levels retain the shared E3 generator rule.
 
-1. **Noise draws.** E5 generates every σ > 0 vector with
-   `research_pipeline.packed_comparison.extra_noise_vector(state, scenario,
-   replicate, sigma, 12)`. Production uses that generator only for the
-   *exploratory* levels and uses the retained Phase-8 draw
-   (`noise_realizations.npy`, SHA-256 `819943fd…ddcf6`) for σ = 0.1 mm. E5
-   therefore does **not** reuse the retained 0.1 mm noise bank.
-2. **Linear tie priorities.** E5 derives the tie key from
-   `stable_rng(state, "linear_tie", scenario, sigma, replicate)`; production
-   uses `estimators.linear_priorities()`, keyed on
-   `state_seed(label, CONFIG.study_seed + 9)` with the Phase-8 row indexing.
+`estimators.linear_nearest_signature_details()` now holds the production
+nearest-signature scoring, ordering, near-tie, and tie-priority path. Both E3's
+`estimate_trial()` and the E5 rung loop call that helper. The E5 runner records
+the full candidate-score vector, near-tie candidate IDs, tie key, and priority
+vector on every row, making the decision path inspectable without changing the
+estimator.
 
-**Measured consequence.** At k=610, σ = 0.1 mm, retained magnitudes (the
-directly comparable 243-trial cell), E5 records 143/243 = 0.588 exact hits,
-against the published E2/E3 value of 153/243 = 0.630; top-3 194 vs 197; mean
-parent distance 525.918 m vs 501.471 m; median relative magnitude error 0.470
-vs 0.450.
+At `k = 610`, σ = 0.1 mm and the retained magnitudes, direct row joining against
+E3 gives 243/243 identical predicted locations, exact flags, Top-3 flags, and
+distance values. E5 and E3 both have 153 exact hits, 197 Top-3 hits, and mean
+distance 501.4708230452675 m; E3's separately reduced summary prints
+501.47082304526754 m, a one-ULP aggregation-order difference. This is
+classified **REPRODUCES**.
 
-This does **not** affect E5's finding. The E5 question is invariance across
-rungs, and every rung consumed the identical noise vectors and identical tie
-keys, so the cross-rung comparison is exact (§6.3). What it means is that
-**E5's absolute linear accuracy numbers are a different noise realisation of
-the same design and must not be quoted as E2/E3/E4 numbers, or differenced
-against them.** Removing the deviation would require standing up a production
-arm for each prefix; it was not attempted.
+The preserved original package recorded 143 hits. A sequential re-score shows
+that substituting the retained noise bank while retaining the original E5 tie
+key gives 152 hits (+9), and then substituting the E3 tie key gives 153 (+1).
+Four retained-bank trial predictions change between the two tie keys. This is a
+path-dependent decomposition; the reverse order is unavailable because the
+original run did not retain candidate scores and no extra hydraulic rerun was
+authorised.
 
 ### 5.7 Artifacts
 
-Artifact SHA-256 values, sizes, and write times (local system time, from the
-filesystem; these are completion times, since no process start time is recorded
-inside the artifacts):
+The authoritative rerun artifacts are under
+`results/representation/e5_rerun_noisebank_20260916/`. The package-level
+`manifest.json` records every artifact and source SHA-256, the full environment,
+the unchanged predeclaration hash, timestamps, branch, and source HEAD.
+
+| Rerun artifact | SHA-256 | Role |
+| --- | --- | --- |
+| `manifest.json` | `bfdc7bc9742692f7e0a150fda94c67df54cb8230df9e1386bd82f7b554a0bac6` | package inventory and provenance |
+| `1F_linear/1F_linear_summary.json` | `cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0` | six-rung metrics and sequential timings |
+| `e3_reference_comparison.json` | `c64c977ab64d65707cef782d2b9e9ebc142050af3ceeea9dd4a69460182c270f` | 243-trial E3 identity proof |
+| `linear_invariance_check.json` | `e50096da68d51feca06b8b2c27174709b3e32d9e02e7b6e85763df173a452de4` | 1,728-trial cross-rung identity proof |
+| `gap_attribution.json` | `7451f68b62847d97e88142aabd9d713c4e16327df972a23de859d2f5f8d31273` | original 10-hit gap decomposition |
+| `1F_nonlinear/1F_nonlinear_summary.json` | `e97122bd19eda4a86dfe3bcb5198c1fe3db5a7b26cf4c4299fafe2e539b4a751` | corrected field name, original values |
+| `1F_nonlinear/nonlinear_summary_verification.json` | `db1d270039235fa026117e937cd6395d6c63e1ec897c4510339239c04d6a59c8` | rename-only proof |
+| `runtime_step_diagnostic.json` | `b747e127b326fe6c7eb76393eee39990a6299c690ca34aa5bad2b06b09ca7aa2` | `efig05` step test |
+| `figures/efig03_speed_vs_accuracy.png` | `1948ed271ad55dd851518f802e1a694d5cf2de239db81c0747cb13d8f2bcd647` | corrected retained-bank figure |
+
+The following table inventories the **original retained package**. Its files
+were not overwritten; its linear accuracy and timing claims are superseded by
+the rerun above. Artifact SHA-256 values, sizes, and write times are local
+filesystem completion times:
 
 | Path (under `results/representation/e5_20260915/`) | SHA-256 | Bytes | Written |
 | --- | --- | ---: | --- |
@@ -469,24 +491,31 @@ inside the artifacts):
 | `1G_continuous_curve/map_reduced_point.json` | `54e8918fe8389adb89cc3eacabcb9724a22148ac98f51879b278f014e94a3f43` | 248 | 2026-09-16 00:48:57 |
 | `1G_continuous_curve/1G_summary.json` | `aaa253ca03570e627757a83901c0817928cfbd798cbfbea73b6b74e60016ce9a` | 607 | 2026-09-16 00:48:57 |
 
-Figures are written to `results/representation/e5_20260915/figures/` and are
-catalogued with their own hashes in that directory's `figure_catalog.json`.
+Original figures remain in `results/representation/e5_20260915/figures/` and
+are catalogued with their own hashes there. Only the existing `efig05` catalog
+caption was corrected after the saved runtime-step diagnostic; its image bytes
+were unchanged. The regenerated linear figure and catalog are in the rerun
+root.
 
 ### 5.8 Scripts
 
-Eight new scripts, all under `scripts/representation_study/`, plus the one
-modified module:
+The retained-bank rerun modifies the original E5 runners and estimator helper
+and adds two evidence-only finalizers. Hashes below are those sealed in the
+rerun manifest:
 
 | File | SHA-256 | Role |
 | --- | --- | --- |
 | `build_e5_rungs.py` | `e79f7a095a8157ee7c75e8402fda72cc458af548e7ec5a855b7c8e428bf8ea1c` | Stage 1C — rung node/edge lists, crosswalks, per-rung gates |
 | `e5_forward_map_gate.py` | `fdcc7005f2f80f498e827dafdc31a551ee3cbc772c466a88b542ecbc54615a0e` | Stage 1D — forward-map identity gate |
 | `e5_cost_probe.py` | `91eee2f0f38aaf04b0537ee983ff585bc33126132fad9dae9503a02aeef1b44a` | Stage 1E — linear broad-grid and nonlinear cost probes |
-| `build_e5_1f_linear.py` | `1b551006fffb691da2ab6f907f3c874f18c6a220a02a30494dbd5426b46d13bc` | Stage 1F-a — linear sweep, six rungs |
-| `build_e5_1f_nonlinear.py` | `fd98f95cb145c4b6b4c3f3b70c0e6219420b4a8eed8b87a9280fc334dbe4e920` | Stage 1F-b — nonlinear spot-check worker + sequential runner |
-| `run_e5_1f_nonlinear_parallel.py` | `d22bc37635651be9f5e4dcb1be14d2ef414e8aa37489c211c0713906b20a891c` | Stage 1F-b — concurrent orchestrator over the same worker |
+| `build_e5_1f_linear.py` | `715c055a77a691779af4a847733224aa212f6a664e9c3b82c10992c0867675d2` | retained-bank linear rerun, six sequential rungs |
+| `estimators.py` | `5cb73a1c623aae79522e62598c1a60e1e93493cbcbb1253e60a1f836f5ef357b` | shared E3/E5 scoring and tie path |
+| `build_e5_1f_nonlinear.py` | `1695aa3a469ab7e22383117b05a4c8ac3079444340db71890a144992370b71c2` | nonlinear worker plus summary-only corrected export |
+| `run_e5_1f_nonlinear_parallel.py` | `552213ee8f02a348990715fdd1a3cef3bd0778a09534e0d4c010d36fa41e311e` | concurrent orchestrator using the shared summary writer |
 | `build_e5_1g_curve.py` | `0566aeb2d4eff29c6f420790091c7860504a387c1bdce7eb3f45e933319dd0bf` | Stage 1G — 611-prefix continuous curve |
-| `build_e5_figures.py` | `808b63ed3cb1eb1121d386dc207a71b21a88f0257631c22e269c98367a58537d` | Figures; reads artifacts only, no solver runs |
+| `build_e5_figures.py` | `047268a957220d351aab095e24bbe8b1cd7b9f92f1d16e7fbb34f8d3c40e69e7` | parameterised retained-bank linear figure export |
+| `analyze_e5_runtime_steps.py` | `74d9b59e04570bc39d5bb0276dc09707602059caf07f22fe12b19afe3ca5d908` | saved-data-only `efig05` diagnostic |
+| `finalize_e5_rerun.py` | `ba8f0e996de6f6588d36b6f3c18c2a3c929d1758a05c2fa8c5ed7425be2a6154` | comparison refresh, nonlinear rename proof, manifest |
 | `scripts/network_design/exact_reduction.py` | `1576dfc1dc567f7cde26b02f8747b3358ac69e52840bab7c93bbbefa32d7fd70` | modified (§5.1) |
 
 Script hashes are recorded as at the time of writing. `build_e5_figures.py`
@@ -560,48 +589,47 @@ re-implementation, not a coincidence of two unrelated measurements.
 
 ### 6.3 Linear sweep (Stage 1F-a)
 
-Broad grid, 1,728 trials per rung, 10,368 total. One sequential process,
-rungs in the order k=0, 209, 312, 413, 512, 610. Wall-clock 1,165.2 s.
+Broad grid, 1,728 trials per rung, 10,368 total. The retained-bank rerun used
+one sequential process, with rungs in the order k=0, 209, 312, 413, 512, 610.
+Total measured rung time was 1,140.1 s.
 
 | k | Nodes | Top-1 macro | Top-3 recall | Dist. med/p90 (m) | Hops med/p90 | Mag. rel. err. mean/median | Rung wall-clock |
 | ---: | ---: | ---: | ---: | --- | --- | --- | ---: |
-| 0 | 770 | 0.46875 | 0.67303 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.5853 / 0.6976 | 658.2 s |
-| 209 | 561 | 0.46875 | 0.67303 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.5853 / 0.6976 | 232.0 s |
-| 312 | 466 | 0.46875 | 0.67303 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.5853 / 0.6976 | 145.0 s |
-| 413 | 370 | 0.46875 | 0.67303 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.5853 / 0.6976 | 110.6 s |
-| 512 | 275 | 0.46875 | 0.67303 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.5853 / 0.6976 | 14.4 s |
-| 610 | 179 | 0.46875 | 0.67303 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.5853 / 0.6976 | 4.8 s |
+| 0 | 770 | 0.473958 | 0.664352 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.6558 / 0.7038 | 450.1 s |
+| 209 | 561 | 0.473958 | 0.664352 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.6558 / 0.7038 | 282.5 s |
+| 312 | 466 | 0.473958 | 0.664352 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.6558 / 0.7038 | 239.8 s |
+| 413 | 370 | 0.473958 | 0.664352 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.6558 / 0.7038 | 148.1 s |
+| 512 | 275 | 0.473958 | 0.664352 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.6558 / 0.7038 | 14.7 s |
+| 610 | 179 | 0.473958 | 0.664352 | 146.72 / 2362.85 | 3.0 / 35.0 | 6.6558 / 0.7038 | 5.0 s |
 
 `n_hydraulic_evaluations = 0` at every rung (project convention for the linear
 estimator: `estimators.py:56` sets `evaluations = 0` on that branch). SNR =
 7.596 mean over noisy trials at every rung. Metrics are pooled over all four
-magnitudes including the exploratory 0.01 and over all six σ levels; they are
-not comparable to the 0.1 mm retained-magnitude cells published for E2/E3/E4
-(§5.6).
+magnitudes including the exploratory 0.01 and over all six σ levels. The
+retained 0.1 mm, retained-magnitude subset is directly comparable to E3.
 
-Metrics agree to 12–13 significant figures; raw
-`magnitude_relative_error_mean` reads
-`6.585325596229695 / 804 / 885 / 847 / 771 / 723` across the six rungs,
-differing only in noise-floor digits.
+Metrics agree at the existing 12-significant-figure tolerance; the pooled
+`magnitude_relative_error_mean` is approximately 6.655812 and its median is
+approximately 0.703815 at every rung.
 
 **Stronger than the aggregates.** Joining the six per-trial CSVs on
 `(case_id, sigma_mm, replicate)` gives **1,728/1,728 identical
 `predicted_location` values and identical `exact_location_correct` flags at
 every rung**, with `estimated_magnitude_m3s` differing by at most 8.0e-16 m³/s.
 The aggregate agreement is not a coincidence of pooled statistics; every
-individual trial decides identically.
+individual trial decides identically. At `k = 610`, the 243 retained E3 trials
+also match E3 trial-for-trial: 153 exact hits, 197 Top-3 hits, and all decision
+and distance fields identical.
 
 **Mechanism.** This is the direct consequence of §6.2. The linear estimator
 scores purely against sensor ΔH (`lv.score_estimator("nearest_signature", …)`
 plus `nle.linear_start_magnitudes`); identical ΔH produces identical scores,
 ranks, and predictions. It is not a coincidence and not a bug.
 
-**Speedup:** 658.2 s → 4.8 s, **137×**. This is the cost of the whole linear
+**Speedup:** 450.1 s → 5.0 s, **90.7×**. This is the cost of the whole linear
 pipeline at that network size (sensitivity-matrix build + clean-truth
-generation + 1,728 scored trials), not a single forward solve; at k=0 it
-decomposes as 51.3 s matrix build, 606.1 s truth generation, 0.7 s trial
-evaluation. It was measured sequentially and is usable as a runtime result,
-with the caveat in §6.7.
+generation + 1,728 scored trials), not a single forward solve. It was measured
+sequentially and is usable as a runtime result.
 
 ### 6.4 Nonlinear spot-check (Stage 1F-b)
 
@@ -653,10 +681,11 @@ nonlinear sequentially (Stage 2 Part D).
 `elapsed_seconds_wallclock` is the full subprocess lifetime including the rung
 rebuild and sensitivity-matrix build (typically 1.6–45 s more). For a
 timed-out trial, `elapsed_seconds` is the parent-observed wall-clock at
-termination (~2,702 s) and there is no `elapsed_seconds_wallclock`. The summary
-field `mean_wall_clock_completed_seconds` is computed from `elapsed_seconds`
-and therefore holds estimator-internal time despite its name; the table above
-labels it accordingly.
+termination (~2,702 s) and there is no `elapsed_seconds_wallclock`. The
+regenerated summary names the completed-trial mean
+`mean_estimator_internal_seconds_completed`, matching the value it contains.
+`nonlinear_summary_verification.json` confirms that this key rename is the only
+change from the original summary; all other fields and values are unchanged.
 
 **k=0 non-convergence.** Double-confirmed: one Stage 1E trial unfinished at
 19+ minutes, then 9 of 9 trials at the 45-minute cap. The defensible wording is
@@ -710,6 +739,16 @@ Forward-solve runtime (single baseline solve, operational tolerance): mean
 0.015 s at 179 nodes to 2.02 / 2.10 s at 770 nodes, scaling smoothly with node
 count.
 
+**`efig05` runtime-step diagnostic.** The apparent drops at k=245→246 and
+k=463→464 do **not** align with operation-family boundaries. Both transitions
+are `contract_series` operations inside uninterrupted `contract_series` runs
+(k=231–257 and k=455–479). After/before runtime ratios are 0.736/0.789 for
+states 0/114 at the first step and 0.417/0.443 at the second. The steps are
+therefore most consistent with solver-internal behaviour, not a reduction
+operation-type change. Per the diagnostic decision rule, no supplementary
+figure was created; the existing `efig05` caption was corrected and its image
+bytes were left unchanged.
+
 ### 6.6 Exact vs approximate
 
 | | Exact reduction (any prefix) | `map_reduced` |
@@ -733,8 +772,9 @@ a Map-minus-Exact contrast of **−19.34 percentage points for each estimator**,
 95% paired case-bootstrap interval [−27.57, −11.52]. That number is
 **conditional on one cell** — 0.1 mm noise and retained magnitudes, 243 trials
 per arm/estimator — and is flagged there as a *candidate headline claim, not
-pre-registered*. It is quoted here as existing E4 context only. E5 did not
-measure it, did not reproduce it, and cannot be differenced against it (§5.6).
+pre-registered*. It is quoted here as existing E4 context. The rerun reproduces
+the E3 endpoint cell, so that matched E3–E4 contrast is now valid comparison
+context; E5 did not rerun or alter E4.
 
 ### 6.7 Execution timeline and concurrency
 
@@ -747,11 +787,13 @@ measure it, did not reproduce it, and cannot be differenced against it (§5.6).
 | 1F-a linear | 2026-09-16 00:23:22 – 00:31:49 | overlapped 1F-b's sequential runner (one competing process on 28 cores) |
 | 1G curve | 2026-09-16 ~00:38:19 – 00:48:57 | overlapped 1F-b's sequential runner (one competing process) |
 | 1F-b nonlinear (concurrent part) | 2026-09-16 ~01:19 – 02:04:00 | 24 concurrent workers; batch wall-clock 2,702 s |
+| retained-bank 1F-a rerun | 2026-09-16 12:01:47 – 12:20:48 | sequential rungs; no nonlinear runner or Stage 2 workload active |
 
 1F-a's and 1G's timings were taken with exactly one other CPU-bound process
 running on a 28-core machine. That is a far weaker perturbation than 1F-b's
-24-way batch, but it is not zero, and it is why §6.3's 137× is described as a
-pipeline-cost ratio rather than a controlled benchmark.
+24-way batch; those original timings are superseded. The §6.3 retained-bank
+timings were collected sequentially with no nonlinear runner active. The 90.7×
+value remains a pipeline-cost ratio rather than a microbenchmark.
 
 ---
 
@@ -760,10 +802,11 @@ pipeline-cost ratio rather than a controlled benchmark.
 1. **Exactness holds at every prefix, not only at checkpoints.** 611 prefixes ×
    2 states, max 3.47e-18 m; and 7,776 sensor-ΔH comparisons at six rungs, max
    4.163e-17 m against a 1e-9 m gate.
-2. **Localisation is invariant to exact reduction.** Linear predictions
-   identical trial-for-trial across all six rungs (1,728/1,728 at each), with
-   aggregate metrics matching to 12–13 significant figures; nonlinear top-1 =
-   1.000 at every rung that completed.
+2. **Localisation is invariant to exact reduction.** E5's k = 610 rung
+   reproduces the published E3 arm exactly, and linear
+   localisation metrics are invariant across all six rungs of the exact reduction path.
+   Predictions are identical trial-for-trial across the rungs (1,728/1,728 at
+   each); nonlinear top-1 = 1.000 at every rung that completed.
 3. **Exact reduction is what makes nonlinear localisation tractable.** Seconds
    at 179 nodes; 0 of 9 trials completing within a 45-minute budget at 770.
 4. **Exact and approximate reduction are not a matter of degree.** ~1e-18 m
@@ -790,9 +833,9 @@ runnable at all" is a reason the work mattered.
 
 *(Added after the draft, same spirit as the four above:)*
 
-- **E5's absolute linear accuracy numbers are not E2/E3/E4 numbers.** They are
-  a different noise realisation of the same grid (§5.6) and must not be
-  differenced against the published arms.
+- **The pooled broad-grid number is not the retained 0.1 mm cell.** Quote the
+  243-trial matched subset when comparing with E3/E4; quote the 1,728-trial
+  pooled metric only for the declared broad-grid result.
 
 ---
 
@@ -800,12 +843,12 @@ runnable at all" is a reason the work mattered.
 
 | # | Item | Why it matters | Status |
 | --- | --- | --- | --- |
-| 1 | **Magnitude relative error tail.** Mean 6.59 vs median 0.70 in §6.3. | The mean is a statement about the worst tail reported as a central tendency. Needs a described cause before write-up. Check: concentration at high σ; concentration in wrong-location trials; whether the denominator (true magnitude) goes small or the numerator large; whether relative error is unbounded by construction. Also confirm the same tail exists in E2/E3/E4, so it reads as an estimator property rather than something E5 introduced. **Do not exclude, winsorise, clip or reweight** — retention discipline applies. | Stage 2 Part A |
+| 1 | **Magnitude relative error tail.** Mean 6.66 vs median 0.70 in §6.3. | The mean is a statement about the worst tail reported as a central tendency. Needs a described cause before write-up. Check: concentration at high σ; concentration in wrong-location trials; whether the denominator (true magnitude) goes small or the numerator large; whether relative error is unbounded by construction. Also confirm the same tail exists in E2/E3/E4, so it reads as an estimator property rather than something E5 introduced. **Do not exclude, winsorise, clip or reweight** — retention discipline applies. | Stage 2 Part A |
 | 2 | **Reconcile 1D (4.163e-17 m) against 1G (3.47e-18 m).** | The two tables sit adjacent in the report; a ~100× difference invites a question. Hypothesis: different quantities. 1D is sensor ΔH (a difference of differences) at 12 sensors under leak scenarios vs k=610; 1G is absolute retained-node head at two demand states vs k=0. Supporting evidence already in `PROJECT_GUIDE.md`: it distinguishes the case-specific check `4.163336342344337e-17 m` from the historical full-state hydraulic-head equivalence number `2.602e-18 m` — 1D lands on the first floor, 1G on the second. Needs one line of confirmation. | Stage 2 Part B |
 | 3 | **State 114 ≈ 16× state 0 head error.** | Only visible pattern in the 1G data. If the mean absolute head magnitude ratio between states is also ~16×, this is constant relative error and closes cleanly. | Stage 2 Part B |
 | 4 | **Nonlinear runtime contamination.** | Runtime is a declared §4 metric and speedup is half the research question. Either re-measure the four completed rungs sequentially, or label §6.4 timings as concurrent wall-clock and rely on §6.3. A sequential re-run must also confirm top-1 stays at 1.000 — if it moves, results depend on execution mode, which outranks the timing issue entirely. | Stage 2 Parts C–D |
 | 5 | **Interpretation note.** | §4's four decisions must be committed as a separate dated note before write-up, never as an edit to the frozen predeclaration. | Written 2026-09-16: `docs/E5_INTERPRETATION_NOTE.md` |
-| 6 | **Update the four status documents.** | `VALIDATION_CONTRACTS.md`, `PROJECT_GUIDE.md`, `RESEARCH_LOG.md`, `S2_RESEARCH_SCOPE.md` all record E5 as unexecuted. Each should point at `results/representation/e5_20260915/`. | Updated 2026-09-16 |
+| 6 | **Update the status documents.** | `PROJECT_GUIDE.md`, `RESEARCH_LOG.md`, and `S2_RESEARCH_SCOPE.md` identify the retained-bank rerun as the linear authority; `VALIDATION_CONTRACTS.md` remains unchanged because it contains no obsolete noise-comparability caveat. | Updated 2026-09-16 |
 
 > Item 4 is partly answered by §6.4 as corrected: k=610, k=512 and k=413 *are*
 > clean sequential measurements, and k=312 has three. Only k=209 and k=0 lack
@@ -927,14 +970,17 @@ Non-zero exit: the script raises `SystemExit` if `all_rungs_passed` is false.
 
 ### 11.5 `1F_linear/k<k>_trials.csv` — per-trial rows
 
-22 columns, one row per trial (1,728 per rung):
+The retained-bank rerun keeps the original columns and adds decision-audit
+fields. There is one row per trial (1,728 per rung):
 
 `rung_k`, `rung_target`, `case_id`, `state`, `true_location`,
 `true_location_index`, `magnitude_fraction`, `sigma_mm`, `replicate`,
 `predicted_location`, `predicted_location_index`, `exact_location_correct`,
 `top3_correct`, `true_magnitude_m3s`, `estimated_magnitude_m3s`,
 `absolute_magnitude_error_m3s`, `relative_magnitude_error`, `hop_distance`,
-`pipe_path_distance_m`, `runtime_seconds`, `n_hydraulic_evaluations`, `snr`.
+`pipe_path_distance_m`, `runtime_seconds`, `n_hydraulic_evaluations`, `snr`,
+`near_ties`, `candidate_scores_json`, `near_tie_candidate_ids_json`,
+`tie_priority_key`, `tie_priorities_json`.
 
 `replicate` is `−1` for the noiseless condition; `snr` is empty for σ = 0
 (undefined); `n_hydraulic_evaluations` is always 0.
@@ -948,7 +994,7 @@ Non-zero exit: the script raises `SystemExit` if `all_rungs_passed` is false.
 | `target`, `k` | int | Rung identity |
 | `trials_completed` | int | Rows with `status == "completed"` |
 | `trials_timed_out_or_failed` | int | Rows with `status` starting `retained_failure` |
-| `mean_wall_clock_completed_seconds` | float or null | Mean of `elapsed_seconds` over completed rows — **estimator-internal time**, see §6.4 |
+| `mean_estimator_internal_seconds_completed` | float or null | Mean of `elapsed_seconds` over completed rows — estimator-internal time, see §6.4 |
 | `total_wall_clock_seconds` | float | Sum of `elapsed_seconds` over all rows, completed and timed out |
 | `mean_n_hydraulic_evaluations_completed` | float or null | Mean over completed rows only |
 | `location_equivalence_top1_over_completed` | float or null | Over completed rows only |
@@ -1017,11 +1063,12 @@ error exactly 0.0 at both states by construction — it is the reference.
 
 ## 12. Reproduction
 
-Run from the repository root on `s2-research-final` at HEAD
-`acfce01988fa55f4a3a7dceca379fdf0aa2cca19`, with the §5.9 environment. Each
-stage writes only into `results/representation/e5_20260915/`. **Nothing below
-needs to be re-run to use the recorded results**; these are the commands that
-produced them.
+The retained-bank rerun was made from `s2-research-final` at source HEAD
+`3837559464247e6601c7b1c0a8c240742140a558`, with the §5.9 environment. Its
+linear runner writes only into
+`results/representation/e5_rerun_noisebank_20260916/`. The original Stage 1
+commands below are retained for provenance; they are not required to use the
+recorded results.
 
 ```bash
 # Stage 1C — rung packages (~2 s)
@@ -1038,8 +1085,12 @@ python scripts/representation_study/e5_cost_probe.py linear --k 413
 #   aborted deliberately in the recorded run (see cost_probe/e5_1e_summary.json).
 python scripts/representation_study/e5_cost_probe.py nonlinear --k 0
 
-# Stage 1F-a — linear sweep, six rungs (~20 min)
+# Retained-bank Stage 1F-a rerun — linear sweep, six rungs (~19 min)
 python scripts/representation_study/build_e5_1f_linear.py
+
+# Saved-artifact diagnostics/finalization; neither command runs a solver
+python scripts/representation_study/analyze_e5_runtime_steps.py
+python scripts/representation_study/finalize_e5_rerun.py
 
 # Stage 1F-b — nonlinear spot-check
 #   Sequential (per-network timings; many hours, k=0 will consume 9 x 45 min):

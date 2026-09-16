@@ -1,0 +1,98 @@
+{
+  "source_head": "3837559464247e6601c7b1c0a8c240742140a558",
+  "branch": "s2-research-final",
+  "start_wall_clock_timestamp": "2026-09-16T12:01:47.626206+12:00",
+  "linear_rerun_end_wall_clock_timestamp": "2026-09-16T12:20:48.070177+12:00",
+  "finalization_end_wall_clock_timestamp": "2026-09-16T12:27:04.831291+12:00",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "platform": "Windows-11-10.0.22621-SP0"
+  },
+  "predeclaration_sha256_start": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "predeclaration_sha256_end": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "noise_bank": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation/noise_realizations.npy",
+    "sha256": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6",
+    "shape": [
+      336,
+      30,
+      27,
+      12
+    ],
+    "dtype": "float32",
+    "selected_state_positions": {
+      "195": 195,
+      "34": 34,
+      "114": 114
+    },
+    "replicates_used": [
+      0,
+      1,
+      2
+    ],
+    "retained_sigma_mm": 0.1,
+    "unique_retained_trial_mappings": 243,
+    "exploratory_0p01_rule": "reuses the matching 0.05-fraction scenario index, as predeclared"
+  },
+  "execution": {
+    "sequential_rungs": true,
+    "rung_order": [
+      0,
+      209,
+      312,
+      413,
+      512,
+      610
+    ],
+    "trial_loop": "NoiseBank.vector plus estimators.linear_nearest_signature_details, the shared E3 scoring and tie-key path",
+    "candidate_score_order": [
+      "PN0399",
+      "PN0048",
+      "PN0609",
+      "PN0192",
+      "PN0520",
+      "PN0466",
+      "PN0344",
+      "PN0019",
+      "PN0061"
+    ]
+  },
+  "outcome": "REPRODUCES",
+  "all_rungs_invariant": true,
+  "nonlinear_summary_rename_only_verified": true,
+  "source_sha256": {
+    "scripts/representation_study/build_e5_1f_linear.py": "715c055a77a691779af4a847733224aa212f6a664e9c3b82c10992c0867675d2",
+    "scripts/representation_study/estimators.py": "5cb73a1c623aae79522e62598c1a60e1e93493cbcbb1253e60a1f836f5ef357b",
+    "scripts/representation_study/noise.py": "d75b237751454aee0ec46fbd3758cbaf99e5e9b35f6e8985c157ec4fecf6e954",
+    "scripts/representation_study/build_e5_1f_nonlinear.py": "1695aa3a469ab7e22383117b05a4c8ac3079444340db71890a144992370b71c2",
+    "scripts/representation_study/run_e5_1f_nonlinear_parallel.py": "552213ee8f02a348990715fdd1a3cef3bd0778a09534e0d4c010d36fa41e311e",
+    "scripts/representation_study/build_e5_figures.py": "047268a957220d351aab095e24bbe8b1cd7b9f92f1d16e7fbb34f8d3c40e69e7",
+    "scripts/representation_study/analyze_e5_runtime_steps.py": "74d9b59e04570bc39d5bb0276dc09707602059caf07f22fe12b19afe3ca5d908",
+    "scripts/representation_study/finalize_e5_rerun.py": "ba8f0e996de6f6588d36b6f3c18c2a3c929d1758a05c2fa8c5ed7425be2a6154"
+  },
+  "artifact_sha256": {
+    "1F_linear/1F_linear_summary.json": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0",
+    "1F_linear/k0_trials.csv": "8f56e0482c0dc1864a4fbcf04b35a5b53e4f8061f1a8318c946db9e2cdb78fa8",
+    "1F_linear/k209_trials.csv": "9b54c6fcc86f4a4a3040663d1fcd78a91b4e4103c5e75c9084072f4653a809e8",
+    "1F_linear/k312_trials.csv": "a8c318f7070e10c8e9ff8308844b518382c20ca9001ae911aa0da99d68d84eb0",
+    "1F_linear/k413_trials.csv": "c4dc2642ab4b5894272462aeceb5e98fd15cd933a9a4dad6899fe47b51c02309",
+    "1F_linear/k512_trials.csv": "6be4578a11fc3bf030cf6c7cb10179aa7b718c3ef00ab9553e757c87f0163fa1",
+    "1F_linear/k610_trials.csv": "bbfe31710250711d5d6fff18005255570072ecd1327a09ace0b3b1b208ebad09",
+    "1F_nonlinear/1F_nonlinear_summary.json": "e97122bd19eda4a86dfe3bcb5198c1fe3db5a7b26cf4c4299fafe2e539b4a751",
+    "1F_nonlinear/nonlinear_summary_verification.json": "db1d270039235fa026117e937cd6395d6c63e1ec897c4510339239c04d6a59c8",
+    "e3_reference_comparison.json": "c64c977ab64d65707cef782d2b9e9ebc142050af3ceeea9dd4a69460182c270f",
+    "figures/efig03_speed_vs_accuracy.pdf": "3f3b44dc5f1ab822e754ade6f129d1719334e5d52c9a803a9ba78192c07a0e3c",
+    "figures/efig03_speed_vs_accuracy.png": "1948ed271ad55dd851518f802e1a694d5cf2de239db81c0747cb13d8f2bcd647",
+    "figures/efig03_speed_vs_accuracy.svg": "99f4fcc0943134ddcf0b701c787600b19ce5bb222845a9220883fafcc7704e3f",
+    "figures/figure_catalog.json": "c91ce0002fd10589fb6e59d1ee73e56dd9d6b9584bbc5efefb44abe1f1cc8d2f",
+    "figures/tables/speed_vs_accuracy.csv": "816f0fde0ff93e13e5ec4b9e001bf452124edae494adca40b113133278df6076",
+    "gap_attribution.json": "7451f68b62847d97e88142aabd9d713c4e16327df972a23de859d2f5f8d31273",
+    "linear_invariance_check.json": "e50096da68d51feca06b8b2c27174709b3e32d9e02e7b6e85763df173a452de4",
+    "run_metadata.json": "b385b1cccab3ee68c23a047bfaa3dfc39e3bc3f4faa4369edbf8754e836d1cf9",
+    "runtime_step_diagnostic.json": "b747e127b326fe6c7eb76393eee39990a6299c690ca34aa5bad2b06b09ca7aa2"
+  },
+  "git_head_at_finalization": "3837559464247e6601c7b1c0a8c240742140a558",
+  "no_solver_runs_during_finalization": true
+}
