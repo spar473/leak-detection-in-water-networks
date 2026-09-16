@@ -30,6 +30,7 @@ bytes are unchanged. The preservation rules below are unaffected.
 **Stage 2 status update (2026-09-16): partially complete.** Item A is resolved;
 Item B remains unresolved because its required one-time k=0 re-measurement was
 `NOT_CLEAN`.
+**Final E5 status (2026-09-16): E5 complete (Stage 1 A–G and Stage 2 executed).**
 Use `results/representation/publication_20260912/` for candidate paper assets;
 use each source package's own manifest for numerical authority.
 

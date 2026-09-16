@@ -1881,3 +1881,55 @@ the tail, E4's is more severe, and E5 k=610 matches E3 trial-for-trial, rejectin
 exact reduction as the cause. Saved sensitivity matrices support weak-column
 compensation specifically in the tail. Item A is resolved; Stage 2 is partially
 complete and E5 remains not closed.
+
+## 2026-09-16 — E5 final read-only checks and closeout
+
+Four saved-artifact checks completed without a hydraulic solve or experiment
+rerun. New JSON evidence is under
+`results/representation/e5_closeout_20260916/`; the Stage 1, retained-bank, and
+Stage 2 packages remain unchanged.
+
+- **CPU attribution:** `UNDETERMINABLE`. The retained telemetry contains 89
+  system-wide CPU samples, including the 13 samples at or above 25%, but no
+  runner/worker per-process CPU. The run also did not record OMP, MKL,
+  OpenBLAS, or NumExpr thread variables or the BLAS backend. No residual CPU
+  attribution is possible. The recorded Stage 2 outcome remains `NOT_CLEAN`.
+- **Magnitude designation:** `PREDECLARED_EXPLORATORY`.
+  `STAGE1_PREDECLARATION.md` lines 62–63 explicitly distinguish retained 5%,
+  10%, and 20% magnitudes from the exploratory 1% level. Decision 5's full
+  1,728-trial mean/median/IQR remains the headline (`6.655812 / 0.703815 /
+  1.356619`). The separately labelled 1,296-trial predeclared headline subset
+  is `2.363293 / 0.615738 / 1.038528`.
+- **State 195:** `WEAK_SIGNAL`. It contributes 124/173 top-decile trials. Its
+  mean linear signature scale is 19.6% of state 34 and 5.27% of state 114; at
+  10% magnitude and 0.1 mm noise the mean expected-L2 SNR is 0.622, compared
+  with 3.172 and 11.805. The evidence includes baseline sensor heads, total
+  demand, all candidate sensitivity norms, and the full magnitude/noise grid.
+- **E4 magnitude bias:** `MIXED`, dominated by collapse toward zero. E4's
+  median `q_hat/q_true` is 0.0411; 61.1% are below 0.1, 63.6% below 0.5, 11.5%
+  exactly zero, and 25.9% exceed 2. E3's median ratio is 1.229 and 8.68% are
+  below 0.1. E4's median relative error near one chiefly reflects collapsed
+  estimates, while its large mean is driven by the opposite overestimation
+  tail.
+
+Claim 3's artifact checks all passed. The 179-node run completed 9/9 correctly
+at mean estimator time 9.2584 s; the original contended parent run completed
+0/9; the later sequential check completed two correctly in 866.1 s and
+1951.7 s, while the third timed out after 663 evaluations. The completed
+parent-to-179-node time ratios are 93.6× and 210.8×, within the approved
+“roughly two orders of magnitude” range.
+
+The superseded claim was: “Exact reduction is what makes nonlinear
+localisation tractable. Seconds at 179 nodes; 0 of 9 trials completing within a
+45-minute budget at 770.” It was replaced in `docs/E5_CLOSEOUT.md` §7 by the
+approved wording beginning “Exact reduction substantially lowers the cost of
+exhaustive nonlinear one-sparse inversion without changing its answer.” The
+cause is that the original parent 0/9 result was collected under 24-way
+contention, while the later sequential check—although still `NOT_CLEAN`—showed
+that two of three parent trials completed correctly. No project-wide numbered
+corrections-and-retractions register exists in the tracked tree or Git path
+history, so no register was created and no numbered entry was invented.
+
+E5 is now complete: Stage 1 A–G and Stage 2 were executed. A clean parent-scale
+runtime was not established and is not required for the revised claim. The
+frozen predeclaration and all retained evidence packages remain unchanged.

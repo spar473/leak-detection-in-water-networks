@@ -1,0 +1,64 @@
+{
+  "check": "Approved Claim 3 numerical verification",
+  "started_at": "2026-09-16T20:56:08.620968+12:00",
+  "completed_at": "2026-09-16T20:56:08.620968+12:00",
+  "approved_wording": "Exact reduction substantially lowers the cost of exhaustive nonlinear one-sparse inversion without changing its answer. At 179 nodes, all nine trials completed correctly, with a mean estimator time of 9.3 s. At the 770-node parent, the original nine trials ran under 24-way contention and none finished within the 45-minute cap. A later sequential check of three trials, which did not meet the clean-machine criterion, completed two correctly in 866 s and 1,952 s; the third reached the cap after 663 evaluations. Parent-scale nonlinear inversion is therefore feasible in the tested setup, but roughly two orders of magnitude more expensive. A clean parent-scale runtime was not established.",
+  "checks": [
+    {
+      "claim": "9/9 completed correctly at 179 nodes",
+      "artifact_value": "9/9 completed; 9/9 exact",
+      "passed": true
+    },
+    {
+      "claim": "mean estimator time 9.3 s",
+      "artifact_value": 9.258439699963978,
+      "passed": true
+    },
+    {
+      "claim": "original k=0 completed 0/9 under 24-way contention",
+      "artifact_value": {
+        "completed": 0,
+        "timeouts": 9
+      },
+      "passed": true
+    },
+    {
+      "claim": "sequential completions at 866 s and 1,952 s",
+      "artifact_value": [
+        866.131770899985,
+        1951.65221369965
+      ],
+      "passed": true
+    },
+    {
+      "claim": "third trial reached cap after 663 evaluations",
+      "artifact_value": {
+        "status": "retained_failure_timeout",
+        "evaluations": 663,
+        "timeout_seconds": 2700
+      },
+      "passed": true
+    },
+    {
+      "claim": "completed parent trials are roughly two orders more expensive",
+      "artifact_value": {
+        "ratios_to_179_node_mean": [
+          93.55051163786862,
+          210.79709723737182
+        ],
+        "required_range": [
+          50.0,
+          500.0
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "sources": {
+    "results/representation/e5_20260915/1F_nonlinear/k610_trials.jsonl": "b7d7a712272bd299a454cadacf04da37463fbe707092546a8ac363eaab2c047f",
+    "results/representation/e5_20260915/1F_nonlinear/k0_trials.jsonl": "ba32e3a1b8bcdd546e6c9c057f53513de8ffe312f9f92476f315d7dfe7752669",
+    "results/representation/e5_stage2_20260916/k0_nonlinear_sequential_summary.json": "08157b331661c29bc3a461d7ae451009af8cf6a5f61376405d11a0a88d3e05b9",
+    "results/representation/e5_stage2_20260916/contention_classification.json": "5a732b2f9611d7283351875410419adc8f0bebfa05ef2825065ba77f63beff31"
+  }
+}

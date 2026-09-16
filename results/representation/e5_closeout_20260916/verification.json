@@ -1,0 +1,111 @@
+{
+  "started_at": "2026-09-16T21:02:14.551485+12:00",
+  "completed_at": "2026-09-16T21:03:13.286722+12:00",
+  "results": [
+    {
+      "name": "e5_and_representation_pytest",
+      "command": [
+        "C:\\Users\\User\\Documents\\P4P\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests\\test_e5_rerun.py",
+        "tests\\test_exact_network_reduction.py",
+        "tests\\test_representation_approved_gates.py",
+        "tests\\test_representation_config.py",
+        "tests\\test_representation_cross_runner.py",
+        "tests\\test_representation_determinism.py",
+        "tests\\test_representation_e1.py",
+        "tests\\test_representation_gates.py",
+        "tests\\test_representation_grid.py",
+        "tests\\test_representation_noise.py",
+        "tests\\test_representation_precision_cli.py",
+        "tests\\test_representation_results.py"
+      ],
+      "started_at": "2026-09-16T21:02:14.551485+12:00",
+      "completed_at": "2026-09-16T21:03:13.099734+12:00",
+      "return_code": 0,
+      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.10, pytest-8.0.2, pluggy-1.6.0\nrootdir: C:\\Users\\User\\Documents\\P4P\nconfigfile: pyproject.toml\nplugins: anyio-4.14.2\ncollected 107 items\n\ntests\\test_e5_rerun.py ...                                               [  2%]\ntests\\test_exact_network_reduction.py .................................. [ 34%]\n..................................                                       [ 66%]\ntests\\test_representation_approved_gates.py ......                       [ 71%]\ntests\\test_representation_config.py ..                                   [ 73%]\ntests\\test_representation_cross_runner.py ..                             [ 75%]\ntests\\test_representation_determinism.py ..                              [ 77%]\ntests\\test_representation_e1.py .                                        [ 78%]\ntests\\test_representation_gates.py ............                          [ 89%]\ntests\\test_representation_grid.py ..                                     [ 91%]\ntests\\test_representation_noise.py ....                                  [ 95%]\ntests\\test_representation_precision_cli.py ..                            [ 97%]\ntests\\test_representation_results.py ...                                 [100%]\n\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:64\n  C:\\Users\\User\\Documents\\P4P\\.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'\n    prop = Group((name + Suppress(\"=\") + comma_separated(value)) | oneOf(_CONSTANTS))\n\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85\n  C:\\Users\\User\\Documents\\P4P\\.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'\n    parse = parser.parseString(pattern)\n\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89\n.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89\n  C:\\Users\\User\\Documents\\P4P\\.venv\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'\n    parser.resetCache()\n\n.venv\\Lib\\site-packages\\matplotlib\\_mathtext.py:45\n  C:\\Users\\User\\Documents\\P4P\\.venv\\Lib\\site-packages\\matplotlib\\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'\n    ParserElement.enablePackrat()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n====================== 107 passed, 14 warnings in 58.20s ======================\n",
+      "stderr": ""
+    },
+    {
+      "name": "ruff_changed_python_files",
+      "command": [
+        "C:\\Users\\User\\Documents\\P4P\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "scripts\\representation_study\\build_e5_closeout_checks.py",
+        "scripts\\representation_study\\finalize_e5_closeout.py",
+        "scripts\\representation_study\\verify_e5_closeout.py"
+      ],
+      "started_at": "2026-09-16T21:03:13.099734+12:00",
+      "completed_at": "2026-09-16T21:03:13.149736+12:00",
+      "return_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "name": "git_diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at": "2026-09-16T21:03:13.149736+12:00",
+      "completed_at": "2026-09-16T21:03:13.199714+12:00",
+      "return_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "git_staged_files",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "started_at": "2026-09-16T21:03:13.199714+12:00",
+      "completed_at": "2026-09-16T21:03:13.219696+12:00",
+      "return_code": 0,
+      "stdout": "",
+      "stderr": "warning: unable to access 'C:\\Users\\User/.config/git/ignore': Permission denied\n"
+    },
+    {
+      "name": "protected_result_roots_diff",
+      "command": [
+        "git",
+        "diff",
+        "--name-only",
+        "--",
+        "results/representation/e5_20260915",
+        "results/representation/e5_rerun_noisebank_20260916",
+        "results/representation/e5_stage2_20260916"
+      ],
+      "started_at": "2026-09-16T21:03:13.219696+12:00",
+      "completed_at": "2026-09-16T21:03:13.239708+12:00",
+      "return_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "git_status",
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "started_at": "2026-09-16T21:03:13.239708+12:00",
+      "completed_at": "2026-09-16T21:03:13.286722+12:00",
+      "return_code": 0,
+      "stdout": "## s2-research-final...origin/s2-research-final\n M docs/E5_CLOSEOUT.md\n M docs/E5_INTERPRETATION_NOTE.md\n M docs/PROJECT_GUIDE.md\n M docs/RESEARCH_LOG.md\n M docs/S2_RESEARCH_SCOPE.md\n M docs/VALIDATION_CONTRACTS.md\n?? .pytest-tmp-e5-full/\n?? .pytest-tmp-e5-rerun-final/\n?? .pytest-tmp-e5-rerun-targeted/\n?? .pytest-tmp-phase9-closeout/\n?? results/representation/e5_closeout_20260916/\n?? scripts/representation_study/build_e5_closeout_checks.py\n?? scripts/representation_study/finalize_e5_closeout.py\n?? scripts/representation_study/verify_e5_closeout.py\n",
+      "stderr": "warning: unable to access 'C:\\Users\\User/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\User/.config/git/ignore': Permission denied\n"
+    }
+  ],
+  "all_commands_passed": true,
+  "staged_file_count": 0,
+  "protected_result_roots_diff_count": 0,
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "predeclaration_matches_expected": true
+}

@@ -1,0 +1,131 @@
+{
+  "check": "Was the NOT_CLEAN trigger self-load?",
+  "started_at": "2026-09-16T20:56:08.534661+12:00",
+  "completed_at": "2026-09-16T20:56:08.534661+12:00",
+  "stage2_outcome_retained": "NOT_CLEAN",
+  "stage2_outcome_changed": false,
+  "telemetry": {
+    "scope": "system-wide CPU utilisation only",
+    "normalisation": "psutil.cpu_percent system-wide percentage on a 0-100 scale across all 28 logical CPUs; it is not a 0-2800 summed-core scale",
+    "logical_cpu_count": 28,
+    "total_samples": 89,
+    "threshold_percent": 25.0,
+    "flagged_sample_count": 13,
+    "sample_fields": [
+      "external_python_experiment_processes",
+      "logical_cpu_count",
+      "python_process_count",
+      "system_cpu_percent",
+      "timestamp",
+      "trial_location"
+    ],
+    "runner_or_worker_cpu_recorded": false,
+    "flagged_samples": [
+      {
+        "timestamp": "2026-09-16T19:46:36.537129+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 35.7,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T19:49:35.815336+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 31.6,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T19:51:06.111448+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 32.9,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T19:52:41.459655+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 36.0,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T19:54:13.881069+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 35.0,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T19:55:50.049944+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 31.0,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T19:57:26.791150+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 29.3,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T20:05:05.262725+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 37.5,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T20:06:34.857155+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 40.1,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T20:09:50.426606+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 38.2,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T20:11:16.065530+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 37.8,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T20:12:45.916151+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 38.7,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      },
+      {
+        "timestamp": "2026-09-16T20:14:19.613646+12:00",
+        "trial_location": "PN0609",
+        "system_cpu_percent": 34.8,
+        "runner_cpu_percent": null,
+        "residual_system_minus_runner_percent": null
+      }
+    ]
+  },
+  "classification": "UNDETERMINABLE",
+  "classification_reason": "The retained samples contain system-wide utilisation but no runner/worker per-process CPU measurement. Residual load cannot be computed and is not estimated from timings, process counts, or thread counts.",
+  "threading_configuration_during_run": {
+    "OMP_NUM_THREADS": "not recorded",
+    "MKL_NUM_THREADS": "not recorded",
+    "OPENBLAS_NUM_THREADS": "not recorded",
+    "NUMEXPR_NUM_THREADS": "not recorded",
+    "BLAS_backend": "not recorded",
+    "reason": "Neither the JSONL, sequential summary, run log, nor Stage 2 manifest records thread environment variables or NumPy BLAS configuration."
+  },
+  "sources": {
+    "results/representation/e5_stage2_20260916/k0_nonlinear_sequential.jsonl": "399554ed7065c74ae94af33ff91874a35568f5c4e708f2f0b4fbb00dc303df46",
+    "results/representation/e5_stage2_20260916/k0_nonlinear_sequential_summary.json": "08157b331661c29bc3a461d7ae451009af8cf6a5f61376405d11a0a88d3e05b9"
+  }
+}

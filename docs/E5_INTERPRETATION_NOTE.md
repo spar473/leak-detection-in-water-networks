@@ -205,7 +205,11 @@ diagnosis from changing the already-declared headline after the aggregate
 mean and median were seen.
 
 **Fired / outcome:** Yes. The unconditional mean, median, and IQR remain the
-headline; the completed decomposition is secondary and descriptive.
+headline; the completed decomposition is secondary and descriptive. Final
+Check 2 classified the 1% magnitude as `PREDECLARED_EXPLORATORY` from
+`STAGE1_PREDECLARATION.md` lines 62–63, so a separately labelled 1,296-trial
+predeclared headline subset is reported alongside the 1,728-trial headline in
+`results/representation/e5_closeout_20260916/tail_predeclared_subset.json`.
 
 ---
 

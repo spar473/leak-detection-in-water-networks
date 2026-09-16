@@ -137,6 +137,13 @@ remains unresolved because the required one-time sequential re-measurement was
 classified `NOT_CLEAN`. E5 therefore remains not closed; the Stage 2 evidence
 is under `results/representation/e5_stage2_20260916/`.
 
+**Final E5 closeout update (2026-09-16).** The preceding Stage 2 status is
+superseded on closure only. Final read-only checks retain the `NOT_CLEAN` label,
+establish that its self-load attribution is undeterminable, and verify the
+revised claim without requiring a clean parent-scale runtime. E5 is complete
+(Stage 1 A–G and Stage 2 executed); final evidence is under
+`results/representation/e5_closeout_20260916/`.
+
 ## Exact archived authorities
 
 These files were moved on 2026-07-19 without changing their contents:

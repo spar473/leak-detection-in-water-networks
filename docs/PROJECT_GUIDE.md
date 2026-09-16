@@ -552,6 +552,14 @@ sequential re-measurement produced two completions and one timeout, but repeated
 high system-CPU samples require the precommitted `NOT_CLEAN` classification;
 that tractability item remains unresolved and E5 is not closed.
 
+**Final E5 status (2026-09-16): complete — Stage 1 A–G and Stage 2 executed.**
+Exact reduction preserves the answer and substantially lowers observed
+exhaustive nonlinear cost: the two completed parent trials were 93.6× and
+210.8× the 179-node mean, while the third reached the cap; a clean parent-scale
+runtime was not established. E4 magnitude recovery is mixed and asymmetric:
+most fitted magnitudes collapse toward zero, while a substantial overestimation
+tail drives its extreme mean error.
+
 The six rungs resolved from the 610-operation log with no re-run, using
 `node_count(k) = 770 − (prunes + series in the first k operations)`. All six
 declared targets were hit exactly and none required skipping a

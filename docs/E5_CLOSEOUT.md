@@ -1,7 +1,7 @@
 # E5 Close-Out — Exact Reduction Staircase
 
-**Status:** Stage 2 partially complete — Item A resolved; Item B remains
-unresolved because the required sequential re-measurement was `NOT_CLEAN`.
+**Status:** E5 complete (Stage 1 A–G and Stage 2 executed).
+**Clean parent-scale nonlinear runtime not established and not required for the revised claim 3.**
 **Date:** 2026-09-16
 **Branch:** `s2-research-final`
 **Source HEAD at retained-bank rerun:** `3837559464247e6601c7b1c0a8c240742140a558`
@@ -819,8 +819,19 @@ remains a pipeline-cost ratio rather than a microbenchmark.
    localisation metrics are invariant across all six rungs of the exact reduction path.
    Predictions are identical trial-for-trial across the rungs (1,728/1,728 at
    each); nonlinear top-1 = 1.000 at every rung that completed.
-3. **Exact reduction is what makes nonlinear localisation tractable.** Seconds
-   at 179 nodes; 0 of 9 trials completing within a 45-minute budget at 770.
+3. Exact reduction substantially lowers the cost of exhaustive nonlinear
+   one-sparse inversion without changing its answer. At 179 nodes, all nine
+   trials completed correctly, with a mean estimator time of 9.3 s. At the
+   770-node parent, the original nine trials ran under 24-way contention and
+   none finished within the 45-minute cap. A later sequential check of three
+   trials, which did not meet the clean-machine criterion, completed two
+   correctly in 866 s and 1,952 s; the third reached the cap after 663
+   evaluations. Parent-scale nonlinear inversion is therefore feasible in the
+   tested setup, but roughly two orders of magnitude more expensive. A clean
+   parent-scale runtime was not established.
+
+   *Revised 2026-09-16 after Stage 2 diagnostics; superseded wording and reason
+   recorded in `docs/RESEARCH_LOG.md`.*
 4. **Exact and approximate reduction are not a matter of degree.** ~1e-18 m
    against 0.382 m, with accuracy cost appearing only on the approximate side.
 
@@ -855,16 +866,20 @@ runnable at all" is a reason the work mattered.
 
 | # | Item | Why it matters | Status |
 | --- | --- | --- | --- |
-| 1 | **Magnitude relative error tail.** Mean 6.66 vs median 0.70 in §6.3. | The mean is a statement about the worst tail reported as a central tendency. Needs a described cause before write-up. Check: concentration at high σ; concentration in wrong-location trials; whether the denominator (true magnitude) goes small or the numerator large; whether relative error is unbounded by construction. Also confirm the same tail exists in E2/E3/E4, so it reads as an estimator property rather than something E5 introduced. **Do not exclude, winsorise, clip or reweight** — retention discipline applies. | **Resolved 2026-09-16.** See Stage 2 diagnostics and `results/representation/e5_stage2_20260916/tail_summary.json`. |
-| 2 | **Reconcile 1D (4.163e-17 m) against 1G (3.47e-18 m).** | The two tables sit adjacent in the report; a ~100× difference invites a question. Hypothesis: different quantities. 1D is sensor ΔH (a difference of differences) at 12 sensors under leak scenarios vs k=610; 1G is absolute retained-node head at two demand states vs k=0. Supporting evidence already in `PROJECT_GUIDE.md`: it distinguishes the case-specific check `4.163336342344337e-17 m` from the historical full-state hydraulic-head equivalence number `2.602e-18 m` — 1D lands on the first floor, 1G on the second. Needs one line of confirmation. | Stage 2 Part B |
-| 3 | **State 114 ≈ 16× state 0 head error.** | Only visible pattern in the 1G data. If the mean absolute head magnitude ratio between states is also ~16×, this is constant relative error and closes cleanly. | Stage 2 Part B |
-| 4 | **Nonlinear runtime contamination.** | Runtime is a declared §4 metric and speedup is half the research question. Either re-measure the four completed rungs sequentially, or label §6.4 timings as concurrent wall-clock and rely on §6.3. A sequential re-run must also confirm top-1 stays at 1.000 — if it moves, results depend on execution mode, which outranks the timing issue entirely. | **Partly resolved 2026-09-16.** All original k=0 and k=209 trials were `CONTENDED`; the required three-trial k=0 sequential re-measurement produced two completions and one timeout, but its precommitted outcome is `NOT_CLEAN`. See Stage 2 diagnostics. |
+| 1 | **Magnitude relative error tail.** Mean 6.66 vs median 0.70 in §6.3. | The mean is a statement about the worst tail reported as a central tendency. Needs a described cause before write-up. Check: concentration at high σ; concentration in wrong-location trials; whether the denominator (true magnitude) goes small or the numerator large; whether relative error is unbounded by construction. Also confirm the same tail exists in E2/E3/E4, so it reads as an estimator property rather than something E5 introduced. **Do not exclude, winsorise, clip or reweight** — retention discipline applies. | **Resolved 2026-09-16.** See Stage 2 diagnostics, `results/representation/e5_stage2_20260916/tail_summary.json`, and the final Checks 2–4 under `results/representation/e5_closeout_20260916/`. |
+| 2 | **Reconcile 1D (4.163e-17 m) against 1G (3.47e-18 m).** | The two tables sit adjacent in the report; a ~100× difference invites a question. Hypothesis: different quantities. 1D is sensor ΔH (a difference of differences) at 12 sensors under leak scenarios vs k=610; 1G is absolute retained-node head at two demand states vs k=0. Supporting evidence already in `PROJECT_GUIDE.md`: it distinguishes the case-specific check `4.163336342344337e-17 m` from the historical full-state hydraulic-head equivalence number `2.602e-18 m` — 1D lands on the first floor, 1G on the second. Needs one line of confirmation. | **Resolved 2026-09-16.** They are different quantities and comparison sets; see `e5_forward_map_gate.json` and `1G_continuous_curve/1G_summary.json`. |
+| 3 | **State 114 ≈ 16× state 0 head error.** | Only visible pattern in the 1G data. If the mean absolute head magnitude ratio between states is also ~16×, this is constant relative error and closes cleanly. | **Resolved 2026-09-16 as numerical context, not a proportionality claim.** Mean absolute retained-anchor head is 13.48× larger at state 114, while the machine-scale maximum error is 32× larger; both remain ≤3.47e-18 m. See `parent_anchor_heads.csv` and `1G_summary.json`. |
+| 4 | **Nonlinear runtime contamination.** | Runtime is a declared §4 metric and speedup is half the research question. Either re-measure the four completed rungs sequentially, or label §6.4 timings as concurrent wall-clock and rely on §6.3. A sequential re-run must also confirm top-1 stays at 1.000 — if it moves, results depend on execution mode, which outranks the timing issue entirely. | **Resolved for the revised claim 3 on 2026-09-16.** The original k=0 run was `CONTENDED`; the sequential check remains `NOT_CLEAN` and does not establish clean runtime, but its two correct completions establish feasibility and bound observed relative cost. See `claim3_verification.json` and `cpu_attribution.json`. |
 | 5 | **Interpretation note.** | §4's four decisions must be committed as a separate dated note before write-up, never as an edit to the frozen predeclaration. | Written 2026-09-16: `docs/E5_INTERPRETATION_NOTE.md` |
 | 6 | **Update the status documents.** | `PROJECT_GUIDE.md`, `RESEARCH_LOG.md`, and `S2_RESEARCH_SCOPE.md` identify the retained-bank rerun as the linear authority; `VALIDATION_CONTRACTS.md` remains unchanged because it contains no obsolete noise-comparability caveat. | Updated 2026-09-16 |
 
 > Item 4 is partly answered by §6.4 as corrected: k=610, k=512 and k=413 *are*
 > clean sequential measurements, and k=312 has three. Only k=209 and k=0 lack
 > any sequential timing. The item remains open for those two.
+
+> **Final closeout (2026-09-16):** the historical note above remains true about
+> clean timing coverage, but a clean parent-scale runtime is not required for
+> revised claim 3. The retained `NOT_CLEAN` label is unchanged.
 
 ## 8A. Stage 2 diagnostics
 
@@ -900,6 +915,41 @@ but 13 system-CPU samples reached at least 25%; under the precommitted rule the
 outcome is `NOT_CLEAN`, and no second rerun is permitted. Evidence is in
 `contention_classification.json`, `k0_nonlinear_sequential.jsonl`, and
 `k0_nonlinear_sequential_summary.json`.
+
+**Final read-only Checks 1–4 (2026-09-16).** Check 1 found that the retained 89
+CPU samples record system-wide utilisation only. They do not contain runner or
+worker CPU, and neither thread environment variables nor the BLAS backend were
+recorded. Attribution of the 13 flagged samples is therefore `UNDETERMINABLE`;
+the Stage 2 outcome remains `NOT_CLEAN`. See
+`results/representation/e5_closeout_20260916/cpu_attribution.json`.
+
+Check 2 is `PREDECLARED_EXPLORATORY`: `STAGE1_PREDECLARATION.md` lines 62–63
+label 5%, 10%, and 20% retained and 1% exploratory. The unconditional
+1,728-trial headline remains mean `6.655812`, median `0.703815`, IQR `1.356619`.
+The separately labelled 1,296-trial predeclared headline subset has mean
+`2.363293`, median `0.615738`, and IQR `1.038528`. See
+`magnitude_level_designation.json` and `tail_predeclared_subset.json`.
+
+Check 3 is `WEAK_SIGNAL`. State 195 supplies 124/173 top-decile trials. Its
+mean linear signature scale is 19.6% of state 34 and 5.27% of state 114; at a
+10% leak and 0.1 mm noise its mean expected-L2 SNR is `0.622`, versus `3.172`
+and `11.805`. Baseline sensor-head, demand, sensitivity-norm, candidate, and
+all magnitude/noise comparisons are in `state195_diagnostic.json`.
+
+Check 4 is `MIXED`, with underestimation dominant. In E4, median
+`q_hat/q_true` is `0.0411`; `61.1%` of trials are below `0.1`, `63.6%` below
+`0.5`, and `11.5%` exactly zero, while `25.9%` exceed `2`. Thus the median
+relative error near one chiefly reflects collapsed estimates, but a substantial
+overestimation tail drives the much larger mean. E3's median ratio is `1.229`,
+with `8.68%` below `0.1`. See `e4_magnitude_bias.json`.
+
+The approved claim 3 wording passed every artifact check: k=610 completed 9/9
+correctly with mean estimator time `9.2584 s`; original contended k=0 completed
+0/9; sequential k=0 completed correctly in `866.1 s` and `1951.7 s`, with one
+timeout after 663 evaluations. The completed parent-to-k610 ratios are `93.6×`
+and `210.8×`, supporting “roughly two orders of magnitude.” See
+`claim3_verification.json`. These final checks close E5 without relabelling the
+Stage 2 result or claiming a clean parent-scale runtime.
 
 ---
 

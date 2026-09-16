@@ -1,0 +1,39 @@
+{
+  "check": "Predeclared retained-magnitude subset",
+  "generated_at": "2026-09-16T20:56:08.545158+12:00",
+  "label": "predeclared headline subset (per STAGE1_PREDECLARATION.md L62-L63)",
+  "selection": "magnitude_fraction in {0.05, 0.10, 0.20}; no other filter",
+  "headline_all_trials": {
+    "n": 1728,
+    "minimum": 2.251245896293732e-05,
+    "q1": 0.17944072954785878,
+    "median": 0.7038148510009896,
+    "q3": 1.5360600422845747,
+    "iqr": 1.3566193127367159,
+    "mean": 6.6558121080485355,
+    "p90": 8.164923621617016,
+    "p95": 20.725957046201508,
+    "p99": 101.35504546665722,
+    "maximum": 1173.9695256562145
+  },
+  "predeclared_headline_subset": {
+    "n": 1296,
+    "minimum": 2.251245896293732e-05,
+    "q1": 0.15319752722934366,
+    "median": 0.6157383018641753,
+    "q3": 1.1917255671371336,
+    "iqr": 1.0385280399077899,
+    "mean": 2.3632926214248045,
+    "p90": 3.7724890456511657,
+    "p95": 7.890500153710986,
+    "p99": 42.96752814757857,
+    "maximum": 235.1868320746414
+  },
+  "row_accounting": {
+    "all_trials": 1728,
+    "subset_trials": 1296,
+    "exploratory_1_percent_trials": 432,
+    "accounting_closes": true
+  },
+  "source_sha256": "bbfe31710250711d5d6fff18005255570072ecd1327a09ace0b3b1b208ebad09"
+}

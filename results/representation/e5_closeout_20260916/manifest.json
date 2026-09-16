@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-09-16T21:03:22.491013+12:00",
+  "source": {
+    "head": "aa995d39342b1c3df42c0769eced3e8fa7aa242d",
+    "branch": "s2-research-final"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "numpy": "2.0.0",
+    "scipy": "1.14.0",
+    "pandas": "2.2.2",
+    "platform": "Windows-11-10.0.22621-SP0"
+  },
+  "predeclaration": {
+    "path": "docs/STAGE1_PREDECLARATION.md",
+    "sha256_at_start": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "sha256_at_end": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "unchanged": true
+  },
+  "check_timing": {
+    "check_1_cpu_attribution": {
+      "started_at": "2026-09-16T20:56:08.534661+12:00",
+      "completed_at": "2026-09-16T20:56:08.534661+12:00"
+    },
+    "check_2_magnitude_designation": {
+      "started_at": "2026-09-16T20:56:08.535658+12:00",
+      "completed_at": "2026-09-16T20:56:08.543657+12:00"
+    },
+    "check_3_state195": {
+      "started_at": "2026-09-16T20:56:08.545158+12:00",
+      "completed_at": "2026-09-16T20:56:08.565713+12:00"
+    },
+    "check_4_e4_bias": {
+      "started_at": "2026-09-16T20:56:08.568704+12:00",
+      "completed_at": "2026-09-16T20:56:08.617430+12:00"
+    },
+    "claim_3_verification": {
+      "started_at": "2026-09-16T20:56:08.620968+12:00",
+      "completed_at": "2026-09-16T20:56:08.620968+12:00"
+    },
+    "verification": {
+      "started_at": "2026-09-16T21:02:14.551485+12:00",
+      "completed_at": "2026-09-16T21:03:13.286722+12:00"
+    }
+  },
+  "verdicts": {
+    "cpu_attribution": "UNDETERMINABLE",
+    "magnitude_level_designation": "PREDECLARED_EXPLORATORY",
+    "state195": "WEAK_SIGNAL",
+    "e4_magnitude_bias": "MIXED",
+    "claim3_verified": true,
+    "corrections_register": "NOT_FOUND"
+  },
+  "artifact_sha256": {
+    "results/representation/e5_closeout_20260916/claim3_verification.json": "cd86da4dbdf397ad359ac6b0763e001e5676649f6ca473d8be02e1c3bb57e1ca",
+    "results/representation/e5_closeout_20260916/corrections_register_search.json": "e64e979afe1e5da71e5b1b5e0d81700ec909b61140f5e2169dc6cb228b72f5bd",
+    "results/representation/e5_closeout_20260916/cpu_attribution.json": "8ca3b4def710b22502e34d1aaa1e42f0650b518f6a4e35559060a01e90f4c6a2",
+    "results/representation/e5_closeout_20260916/e4_magnitude_bias.json": "f073bf170f1c3b5f875312fff91bdc637616afc47f047de7ea2914213bab6aa3",
+    "results/representation/e5_closeout_20260916/magnitude_level_designation.json": "901350fcd69afc771cde9cff9a2fe6502598d723a587430d30c39ab7db4bfa03",
+    "results/representation/e5_closeout_20260916/state195_diagnostic.json": "8633eb7b9ca2da4d4f73cd875234b17fbd3d28e85e0ae425029b21b1c879a16d",
+    "results/representation/e5_closeout_20260916/tail_predeclared_subset.json": "a4ff3b978c1a6d49c84a096ae6c1a83893ee83773fdeb8a5258faa7712a3c1a0",
+    "results/representation/e5_closeout_20260916/verification.json": "4aee199e70ee89bb017727d6e5c650c1b0b6f85212ef25a94082599a65828927"
+  },
+  "script_sha256": {
+    "scripts/representation_study/build_e5_closeout_checks.py": "85203e70b6a7625ddbeea53ea9998ba7b1eae6e7f4da1c270e67331ac3366021",
+    "scripts/representation_study/verify_e5_closeout.py": "a14684ba3ae25a4ece4bdddc641e04540aa16070607d82a94ac56a63a6e5aad4",
+    "scripts/representation_study/finalize_e5_closeout.py": "2b99b4a2ddd1fe94ddb1d3b49c22fcbee5f30f425ecff144c28148f560c4b48c"
+  },
+  "documentation_sha256": {
+    "docs/E5_CLOSEOUT.md": "79d3d4dc03cb4743799be98a503ec49c5593b9adcd971ea1b1fc196306f29437",
+    "docs/E5_INTERPRETATION_NOTE.md": "8ac27e9648f3fdb718e11f3a15c3380e0f07782a64fefb001135d38dccbaba79",
+    "docs/RESEARCH_LOG.md": "0cdcedf9854ae0d66766096a620863e36dabd6bbc97bfea129b87f43c92ab72b",
+    "docs/PROJECT_GUIDE.md": "625b46b2369c44f2a9cec1f79eb9af9bfe3f1f216792b1c96c0ce45b5bba2db9",
+    "docs/S2_RESEARCH_SCOPE.md": "144671f43bef05d9e9a237ecafa031b39a08e0458286018642ec735a697329e7",
+    "docs/VALIDATION_CONTRACTS.md": "8fa9c095efac0e1bf645b19fb093d2ea612975e9ff66af13d1027e73bd6a8688"
+  },
+  "verification": {
+    "all_commands_passed": true,
+    "staged_file_count": 0,
+    "protected_result_roots_diff_count": 0,
+    "predeclaration_matches_expected": true
+  },
+  "manifest_self_hash_note": "manifest.json cannot include its own SHA-256 without recursion; all other new closeout artifacts are hashed above."
+}

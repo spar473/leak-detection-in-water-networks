@@ -1,0 +1,26 @@
+{
+  "check": "Is the 1% magnitude level predeclared as exploratory?",
+  "started_at": "2026-09-16T20:56:08.535658+12:00",
+  "completed_at": "2026-09-16T20:56:08.543657+12:00",
+  "classification": "PREDECLARED_EXPLORATORY",
+  "governing_text": [
+    {
+      "path": "docs/STAGE1_PREDECLARATION.md",
+      "line": 62,
+      "text": "| Magnitudes (fraction of state total consumption) | 0.05, 0.10, 0.20 | Retained |"
+    },
+    {
+      "path": "docs/STAGE1_PREDECLARATION.md",
+      "line": 63,
+      "text": "| | 0.01 | **Exploratory**, new |"
+    },
+    {
+      "path": "docs/STAGE1_PREDECLARATION.md",
+      "line": 124,
+      "text": "- The 0.01 noiseless result is reported, not gated."
+    }
+  ],
+  "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+  "reporting_consequence": "Decision 5's all-1,728-trial mean, median, and IQR remain the headline. The retained-magnitude subset is reported alongside and never instead.",
+  "source": "results/representation/e5_rerun_noisebank_20260916/1F_linear/k610_trials.csv"
+}
