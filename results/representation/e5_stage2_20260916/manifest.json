@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-09-16T20:21:03.593718+12:00",
+  "source": {
+    "head": "087d8c906cb306e45bece53f232938c6d5eb4e86",
+    "branch": "s2-research-final"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "numpy": "2.0.0",
+    "scipy": "1.14.0",
+    "platform": "Windows-11-10.0.22621-SP0"
+  },
+  "predeclaration": {
+    "path": "docs/STAGE1_PREDECLARATION.md",
+    "sha256_at_start": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "sha256_at_end": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "unchanged": true
+  },
+  "decisions": {
+    "decision_5": {
+      "recorded_at_local": "2026-09-16T18:35:43.4608619+12:00",
+      "recorded_at_utc": "2026-09-16T06:35:43.4608619Z",
+      "file_last_write_local": "2026-09-16T18:35:34.8329313+12:00",
+      "file_last_write_utc": "2026-09-16T06:35:34.8329313Z",
+      "sha256_immediately_after_decisions_5_and_6": "7e9f87971fe74b6b2982add1f6382d8be067ca26eedb38cc95850c9428eae568",
+      "title": "Magnitude-error reporting rule (Stage 2)"
+    },
+    "decision_6": {
+      "recorded_at_local": "2026-09-16T18:35:43.4608619+12:00",
+      "recorded_at_utc": "2026-09-16T06:35:43.4608619Z",
+      "file_last_write_local": "2026-09-16T18:35:34.8329313+12:00",
+      "file_last_write_utc": "2026-09-16T06:35:34.8329313Z",
+      "sha256_immediately_after_decisions_5_and_6": "7e9f87971fe74b6b2982add1f6382d8be067ca26eedb38cc95850c9428eae568",
+      "title": "Contention classification rule (Stage 2)"
+    },
+    "interpretation_note_final_sha256": "2b41eeeed6b36e254d0d013a88cf5e7b6cf47e254dd528e305323da803743e36",
+    "item_a_output_ordering": {
+      "results/representation/e5_stage2_20260916/tail_source.json": {
+        "last_write_local": "2026-09-16T18:53:20.149706+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/tail_numerator_denominator.json": {
+        "last_write_local": "2026-09-16T18:53:20.149706+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/tail_stratification.csv": {
+        "last_write_local": "2026-09-16T18:53:20.151523+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/tail_cross_arm.csv": {
+        "last_write_local": "2026-09-16T18:53:20.151523+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/tail_summary.json": {
+        "last_write_local": "2026-09-16T18:53:21.038823+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.pdf": {
+        "last_write_local": "2026-09-16T18:53:20.596974+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.svg": {
+        "last_write_local": "2026-09-16T18:53:20.766448+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.png": {
+        "last_write_local": "2026-09-16T18:53:21.017476+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/figures/tables/relative_magnitude_error_by_location_outcome.csv": {
+        "last_write_local": "2026-09-16T18:53:20.158799+12:00",
+        "postdates_decision_5": true
+      },
+      "results/representation/e5_stage2_20260916/figures/figure_catalog.json": {
+        "last_write_local": "2026-09-16T18:53:21.037821+12:00",
+        "postdates_decision_5": true
+      }
+    },
+    "all_item_a_outputs_postdate_decision_5": true
+  },
+  "phase_timing": {
+    "phase_1_decisions": {
+      "started_at": "2026-09-16T18:35:34.8329313+12:00",
+      "completed_at": "2026-09-16T18:35:43.4608619+12:00"
+    },
+    "phase_2_contention_and_remeasurement": {
+      "started_at": "2026-09-16T18:39:10.6603801+12:00",
+      "measurement_started_at": "2026-09-16T18:41:10.262500+12:00",
+      "completed_at": "2026-09-16T20:14:21.082664+12:00"
+    },
+    "phase_3_tail_analysis": {
+      "started_at": "2026-09-16T18:53:19.717001+12:00",
+      "completed_at": "2026-09-16T18:53:21.038822+12:00"
+    },
+    "phase_4_documentation": {
+      "started_at": "2026-09-16T20:17:20.7494766+12:00",
+      "completed_at": "2026-09-16T20:19:35.922130+12:00"
+    },
+    "verification": {
+      "started_at": "2026-09-16T20:19:53.189085+12:00",
+      "completed_at": "2026-09-16T20:20:55.834759+12:00"
+    }
+  },
+  "item_b_outcome": "NOT_CLEAN",
+  "artifact_sha256": {
+    "results/representation/e5_stage2_20260916/contention_classification.json": "5a732b2f9611d7283351875410419adc8f0bebfa05ef2825065ba77f63beff31",
+    "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.pdf": "e54edeb09cb805e1cbcebf29937cfcd0e12dda8f6d1257f631d2c92620636a55",
+    "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.png": "476f1723ad0d91fe95913e17ee3f5a7652fde5eb419b0cf27936fc6f994f789f",
+    "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.svg": "72f42515f6574d6862a8db3153a0da719764661cfb66b90858342eb1bcf23ba1",
+    "results/representation/e5_stage2_20260916/figures/figure_catalog.json": "0e7e2a1c5cdb41819561217e7a702ea29aee634d38522189ba077297fae9046e",
+    "results/representation/e5_stage2_20260916/figures/tables/relative_magnitude_error_by_location_outcome.csv": "d58736e79134e1d19116c2cc87b405293166f9e4125ca9793494f0cea7696409",
+    "results/representation/e5_stage2_20260916/k0_nonlinear_sequential.jsonl": "399554ed7065c74ae94af33ff91874a35568f5c4e708f2f0b4fbb00dc303df46",
+    "results/representation/e5_stage2_20260916/k0_nonlinear_sequential_run.log": "4e3051c733db11ca31581f7880fc36a5ad4e311c4e5104ffca26767c6c479655",
+    "results/representation/e5_stage2_20260916/k0_nonlinear_sequential_summary.json": "08157b331661c29bc3a461d7ae451009af8cf6a5f61376405d11a0a88d3e05b9",
+    "results/representation/e5_stage2_20260916/tail_cross_arm.csv": "d654c3d58da117f61fad42bcc5661521f1ed6d4b21ea034bdb5cf84b134a0cc4",
+    "results/representation/e5_stage2_20260916/tail_numerator_denominator.json": "4eb4df01858d5e56d7c8a66fb63b0347eee59107a036d6e7b13547312bf6ec5c",
+    "results/representation/e5_stage2_20260916/tail_source.json": "91a0b660cfbb1f02213e0d846be6d5c27aa0697505ea133f0bf41f68c2c290cc",
+    "results/representation/e5_stage2_20260916/tail_stratification.csv": "5f44a283ebba5573c32224610c3816070855054622aa21b08db82da46b8f56a4",
+    "results/representation/e5_stage2_20260916/tail_summary.json": "db1864e759277573c313d033dc16a5a1254c01e296da1c4c8dada4da0f88b0af",
+    "results/representation/e5_stage2_20260916/verification.json": "f37385b9d74560f83f121e02d750ee7e1e71329b8a37b87955dc80e611eb5327"
+  },
+  "source_script_sha256": {
+    "scripts/representation_study/build_e5_stage2_tail.py": "9be2f07ac1ac63c50239f553ffd21b7b22ffff94053fe92e61fd9849973a5f38",
+    "scripts/representation_study/run_e5_stage2_k0_sequential.py": "d40e2025d0b35f3c94a86469fc64b1d91af8e754a21fbbbd4b3d8cd6d3c83a5a",
+    "scripts/representation_study/verify_e5_stage2.py": "e7f38b979e6054effbe850586235eb823924a30a8816a84f4c0edbdc312fa7bd",
+    "scripts/representation_study/finalize_e5_stage2.py": "2d626bf9eafdac5a72c89454c0bde70a0aca844a8a6e69cea0b108dbcb462272",
+    "scripts/representation_study/build_e5_1f_nonlinear.py": "1695aa3a469ab7e22383117b05a4c8ac3079444340db71890a144992370b71c2",
+    "scripts/representation_study/run_e5_1f_nonlinear_parallel.py": "552213ee8f02a348990715fdd1a3cef3bd0778a09534e0d4c010d36fa41e311e",
+    "scripts/representation_study/build_e5_1f_linear.py": "715c055a77a691779af4a847733224aa212f6a664e9c3b82c10992c0867675d2",
+    "scripts/visual_reports/p4p_figure_style.py": "10196dc1de5a1bcec9da0596ef9b6d4ee35280897aa28e4fb414dded8246fead"
+  },
+  "measurement_source_note": {
+    "sequential_wrapper_execution_sha256": "fb6f951a2b21cd2fd0b264fe40c27bd2dc5cb03d141ce0ba4356395de29affc1",
+    "sequential_wrapper_final_sha256": "d40e2025d0b35f3c94a86469fc64b1d91af8e754a21fbbbd4b3d8cd6d3c83a5a",
+    "difference": "Only the derived summary field for timed-out trials changed from the parent-observed elapsed value to null estimator-internal time; the unchanged Stage 1 worker produced every measurement."
+  },
+  "source_evidence_sha256": {
+    "results/representation/e5_20260915/1F_linear/k610_trials.csv": "13d0c4a9a78578296c7dc7bb17215d274d04914300aed7ca868ffa9344c9e1bf",
+    "results/representation/e5_rerun_noisebank_20260916/1F_linear/k610_trials.csv": "bbfe31710250711d5d6fff18005255570072ecd1327a09ace0b3b1b208ebad09",
+    "results/representation/E2_matched_20260912/case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results/representation/execution_20260912/comparison/E3/case_results.csv": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c",
+    "results/representation/execution_20260912/comparison/E4/case_results.csv": "4b445c9d563f25c0f29031a49943b5d4f7ffe778e84993e3d236f5e37871052c",
+    "results/representation/e5_20260915/1F_nonlinear/k0_trials.jsonl": "ba32e3a1b8bcdd546e6c9c057f53513de8ffe312f9f92476f315d7dfe7752669",
+    "results/representation/e5_20260915/1F_nonlinear/k209_trials.jsonl": "2c65ddf63f0a3dc4fd13aa7697a46ef14c2747319b1b74a6f439c8e1b33173d9",
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_exact_reduced.npy": "15559b8186ef2456e343cca61079430d1988e6331ee5292c4e0ae232194fcac9",
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/state_index.csv": "23ced5a4833e1fc921fdd877ff7213ad45024f3ce53e8e1a2e128130396b5312",
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/candidate_columns.csv": "b64e01d2dae2879f3ba3928f9c5a388498eef941fb5592695f1cfd9686908e66"
+  },
+  "documentation_sha256": {
+    "docs/E5_CLOSEOUT.md": "3b7659e39f30e2a890751ffa32c03323b6d050182dd5c14508f572e3862b2564",
+    "docs/E5_INTERPRETATION_NOTE.md": "2b41eeeed6b36e254d0d013a88cf5e7b6cf47e254dd528e305323da803743e36",
+    "docs/RESEARCH_LOG.md": "9a56ed597f5e88686e788bfab62932d59248a2ab2da8aac276c36acf570aea40",
+    "docs/PROJECT_GUIDE.md": "b3649c7158caa295f3b86e3479ccf6fc793c1db6ff1aae4f56a501a9be1f7656",
+    "docs/S2_RESEARCH_SCOPE.md": "49a265ccd5d3f4274550754494ba16f0075d098ed8486000b7b1efa68eead7f2",
+    "docs/VALIDATION_CONTRACTS.md": "43140057da3127fdf13b2d4df79d4710d2ae5fa17752186620151b3880c5c2cb"
+  },
+  "verification": {
+    "all_commands_passed": true,
+    "staged_file_count": 0,
+    "commands": [
+      {
+        "name": "e5_and_representation_pytest",
+        "command": [
+          "C:\\Users\\User\\Documents\\P4P\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests\\test_e5_rerun.py",
+          "tests\\test_exact_network_reduction.py",
+          "tests\\test_representation_approved_gates.py",
+          "tests\\test_representation_config.py",
+          "tests\\test_representation_cross_runner.py",
+          "tests\\test_representation_determinism.py",
+          "tests\\test_representation_e1.py",
+          "tests\\test_representation_gates.py",
+          "tests\\test_representation_grid.py",
+          "tests\\test_representation_noise.py",
+          "tests\\test_representation_precision_cli.py",
+          "tests\\test_representation_results.py"
+        ],
+        "return_code": 0
+      },
+      {
+        "name": "ruff_changed_python_files",
+        "command": [
+          "C:\\Users\\User\\Documents\\P4P\\.venv\\Scripts\\python.exe",
+          "-m",
+          "ruff",
+          "check",
+          "scripts\\representation_study\\build_e5_stage2_tail.py",
+          "scripts\\representation_study\\finalize_e5_stage2.py",
+          "scripts\\representation_study\\run_e5_stage2_k0_sequential.py",
+          "scripts\\representation_study\\verify_e5_stage2.py"
+        ],
+        "return_code": 0
+      },
+      {
+        "name": "git_diff_check",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "return_code": 0
+      },
+      {
+        "name": "git_staged_files",
+        "command": [
+          "git",
+          "diff",
+          "--cached",
+          "--name-only"
+        ],
+        "return_code": 0
+      },
+      {
+        "name": "git_status",
+        "command": [
+          "git",
+          "status",
+          "--short",
+          "--branch"
+        ],
+        "return_code": 0
+      }
+    ]
+  },
+  "manifest_self_hash_note": "manifest.json cannot include its own SHA-256 without recursion; all other new Stage 2 artifacts are hashed above."
+}

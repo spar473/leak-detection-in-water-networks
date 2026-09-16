@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-09-16T18:53:19.797860+12:00",
+  "source": "results/representation/e5_rerun_noisebank_20260916/1F_linear/k610_trials.csv",
+  "absolute_error_m3s": {
+    "n": 1728,
+    "minimum": 1.6326620563855176e-09,
+    "q1": 7.470358810885414e-06,
+    "median": 2.5071567107280777e-05,
+    "q3": 7.703614566679719e-05,
+    "iqr": 6.956578685591177e-05,
+    "mean": 9.419200834856835e-05,
+    "p90": 0.00022763867819399985,
+    "p95": 0.00045202768018685495,
+    "p99": 0.0009789333453034173,
+    "maximum": 0.0030274777739056
+  },
+  "true_magnitude_m3s": {
+    "n": 1728,
+    "minimum": 2.57453e-06,
+    "q1": 1.40965525e-05,
+    "median": 4.291645e-05,
+    "q3": 8.873425e-05,
+    "iqr": 7.46376975e-05,
+    "mean": 7.184252999999999e-05,
+    "p90": 0.0001450452,
+    "p95": 0.0002900904,
+    "p99": 0.0002900904,
+    "maximum": 0.0002900904
+  },
+  "relative_error": {
+    "n": 1728,
+    "minimum": 2.251245896293732e-05,
+    "q1": 0.17944072954785878,
+    "median": 0.7038148510009896,
+    "q3": 1.5360600422845747,
+    "iqr": 1.3566193127367159,
+    "mean": 6.6558121080485355,
+    "p90": 8.164923621617016,
+    "p95": 20.725957046201508,
+    "p99": 101.35504546665722,
+    "maximum": 1173.9695256562145
+  },
+  "top_tail_contribution": {
+    "top_1_percent": {
+      "n": 18,
+      "rounding": "ceil(n * share)",
+      "share_of_total_relative_error_sum_and_mean": 0.49679299927317483,
+      "minimum_relative_error_in_selected_set": 103.37241708174255
+    },
+    "top_5_percent": {
+      "n": 87,
+      "rounding": "ceil(n * share)",
+      "share_of_total_relative_error_sum_and_mean": 0.7668767857993918,
+      "minimum_relative_error_in_selected_set": 20.90876184188639
+    },
+    "top_10_percent": {
+      "n": 173,
+      "rounding": "ceil(n * share)",
+      "share_of_total_relative_error_sum_and_mean": 0.8610535014554959,
+      "minimum_relative_error_in_selected_set": 8.193021236653506
+    }
+  },
+  "top_decile_driver_categories": {
+    "n": 173,
+    "large_absolute_error_definition": "absolute_magnitude_error_m3s >= full-distribution 90th percentile",
+    "large_absolute_error_threshold_m3s": 0.00022763867819399985,
+    "small_true_magnitude_definition": "true_magnitude_m3s <= full-distribution 10th percentile",
+    "small_true_magnitude_threshold_m3s": 6.86846e-06,
+    "counts": {
+      "both_large_absolute_error_and_small_true_magnitude": 24,
+      "large_absolute_error_only": 52,
+      "small_true_magnitude_only": 75,
+      "neither_threshold": 22
+    }
+  }
+}

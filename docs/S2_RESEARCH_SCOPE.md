@@ -27,6 +27,9 @@ wrote the rerun into its own new results directory; no E1–E4 or nonlinear solv
 was rerun and no frozen evidence package was overwritten. Only the existing E5
 `efig05` catalog caption was corrected from a saved-data diagnostic; the figure
 bytes are unchanged. The preservation rules below are unaffected.
+**Stage 2 status update (2026-09-16): partially complete.** Item A is resolved;
+Item B remains unresolved because its required one-time k=0 re-measurement was
+`NOT_CLEAN`.
 Use `results/representation/publication_20260912/` for candidate paper assets;
 use each source package's own manifest for numerical authority.
 

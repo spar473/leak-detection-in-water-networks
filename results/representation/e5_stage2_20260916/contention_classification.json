@@ -1,0 +1,159 @@
+{
+  "classification_rule": {
+    "clean": "Recorded evidence shows no other CPU-bound experiment process overlapped the trial execution window.",
+    "contended": "Any overlap with another experiment runner, including another 1F-b rung or parallel worker.",
+    "undeterminable": "Timestamp or process evidence is insufficient; treated as contended."
+  },
+  "classification_timestamp": "2026-09-16T18:39:10.6603801+12:00",
+  "source_run": "results/representation/e5_20260915/1F_nonlinear",
+  "batch_evidence": {
+    "execution_mode": "24-way concurrent",
+    "overlap_window": {
+      "start": "2026-09-16T01:19:00+12:00",
+      "end": "2026-09-16T02:04:00+12:00",
+      "precision": "minute-approximate as recorded in the closeout timeline"
+    },
+    "evidence_sources": [
+      "docs/E5_CLOSEOUT.md section 6.4 (all k=209 and k=0 trials ran 24-way concurrent)",
+      "docs/E5_CLOSEOUT.md section 6.7 execution timeline",
+      "scripts/representation_study/run_e5_1f_nonlinear_parallel.py (MAX_CONCURRENT = 24 orchestration)",
+      "results/representation/e5_20260915/1F_nonlinear/k209_trials.jsonl",
+      "results/representation/e5_20260915/1F_nonlinear/k0_trials.jsonl"
+    ],
+    "reasoning_boundary": "Classification uses the recorded concurrent execution mode, not runtime magnitude."
+  },
+  "trials": [
+    {
+      "k": 0,
+      "location": "PN0399",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 1; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0048",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 2; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0609",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 3; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0192",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 4; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0520",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 5; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0466",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 6; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0344",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 7; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0019",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 8; 24-worker parallel runner"
+    },
+    {
+      "k": 0,
+      "location": "PN0061",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k0_trials.jsonl row 9; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0048",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 1; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0019",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 2; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0192",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 3; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0399",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 4; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0609",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 5; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0520",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 6; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0466",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 7; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0344",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 8; 24-worker parallel runner"
+    },
+    {
+      "k": 209,
+      "location": "PN0061",
+      "classification": "CONTENDED",
+      "overlap_window": "2026-09-16T01:19:00+12:00/2026-09-16T02:04:00+12:00",
+      "evidence_source": "E5_CLOSEOUT sections 6.4 and 6.7; k209_trials.jsonl row 9; 24-worker parallel runner"
+    }
+  ],
+  "counts": {
+    "CLEAN": 0,
+    "CONTENDED": 18,
+    "UNDETERMINABLE": 0
+  },
+  "compute_decision": "Remeasure the first three k=0 trials in original manifest order, sequentially as the sole experiment workload. Do not remeasure k=209."
+}

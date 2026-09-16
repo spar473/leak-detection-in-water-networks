@@ -1,6 +1,7 @@
 # E5 Close-Out — Exact Reduction Staircase
 
-**Status:** Stage 1 (A–G) executed; Stage 2 diagnostics outstanding.
+**Status:** Stage 2 partially complete — Item A resolved; Item B remains
+unresolved because the required sequential re-measurement was `NOT_CLEAN`.
 **Date:** 2026-09-16
 **Branch:** `s2-research-final`
 **Source HEAD at retained-bank rerun:** `3837559464247e6601c7b1c0a8c240742140a558`
@@ -18,6 +19,12 @@
 > **Status is not "E5 complete."** Stage 1 (A–G) ran and produced the artifacts
 > recorded here. The Stage 2 diagnostics in §8 are unresolved, and open item 1
 > could still change how a §4 metric is reported.
+
+> **Stage 2 update (2026-09-16).** The magnitude-error diagnosis is complete and
+> fixes the reporting rule without changing the headline metric. The k=0
+> re-measurement ran once as required, but repeated high system-CPU samples make
+> its outcome `NOT_CLEAN`. Item B therefore remains unresolved and E5 is not
+> closed.
 
 > **Comparability correction (2026-09-16).** The original linear sweep is
 > preserved unchanged, but is superseded for accuracy and timing claims by the
@@ -848,16 +855,51 @@ runnable at all" is a reason the work mattered.
 
 | # | Item | Why it matters | Status |
 | --- | --- | --- | --- |
-| 1 | **Magnitude relative error tail.** Mean 6.66 vs median 0.70 in §6.3. | The mean is a statement about the worst tail reported as a central tendency. Needs a described cause before write-up. Check: concentration at high σ; concentration in wrong-location trials; whether the denominator (true magnitude) goes small or the numerator large; whether relative error is unbounded by construction. Also confirm the same tail exists in E2/E3/E4, so it reads as an estimator property rather than something E5 introduced. **Do not exclude, winsorise, clip or reweight** — retention discipline applies. | Stage 2 Part A |
+| 1 | **Magnitude relative error tail.** Mean 6.66 vs median 0.70 in §6.3. | The mean is a statement about the worst tail reported as a central tendency. Needs a described cause before write-up. Check: concentration at high σ; concentration in wrong-location trials; whether the denominator (true magnitude) goes small or the numerator large; whether relative error is unbounded by construction. Also confirm the same tail exists in E2/E3/E4, so it reads as an estimator property rather than something E5 introduced. **Do not exclude, winsorise, clip or reweight** — retention discipline applies. | **Resolved 2026-09-16.** See Stage 2 diagnostics and `results/representation/e5_stage2_20260916/tail_summary.json`. |
 | 2 | **Reconcile 1D (4.163e-17 m) against 1G (3.47e-18 m).** | The two tables sit adjacent in the report; a ~100× difference invites a question. Hypothesis: different quantities. 1D is sensor ΔH (a difference of differences) at 12 sensors under leak scenarios vs k=610; 1G is absolute retained-node head at two demand states vs k=0. Supporting evidence already in `PROJECT_GUIDE.md`: it distinguishes the case-specific check `4.163336342344337e-17 m` from the historical full-state hydraulic-head equivalence number `2.602e-18 m` — 1D lands on the first floor, 1G on the second. Needs one line of confirmation. | Stage 2 Part B |
 | 3 | **State 114 ≈ 16× state 0 head error.** | Only visible pattern in the 1G data. If the mean absolute head magnitude ratio between states is also ~16×, this is constant relative error and closes cleanly. | Stage 2 Part B |
-| 4 | **Nonlinear runtime contamination.** | Runtime is a declared §4 metric and speedup is half the research question. Either re-measure the four completed rungs sequentially, or label §6.4 timings as concurrent wall-clock and rely on §6.3. A sequential re-run must also confirm top-1 stays at 1.000 — if it moves, results depend on execution mode, which outranks the timing issue entirely. | Stage 2 Parts C–D |
+| 4 | **Nonlinear runtime contamination.** | Runtime is a declared §4 metric and speedup is half the research question. Either re-measure the four completed rungs sequentially, or label §6.4 timings as concurrent wall-clock and rely on §6.3. A sequential re-run must also confirm top-1 stays at 1.000 — if it moves, results depend on execution mode, which outranks the timing issue entirely. | **Partly resolved 2026-09-16.** All original k=0 and k=209 trials were `CONTENDED`; the required three-trial k=0 sequential re-measurement produced two completions and one timeout, but its precommitted outcome is `NOT_CLEAN`. See Stage 2 diagnostics. |
 | 5 | **Interpretation note.** | §4's four decisions must be committed as a separate dated note before write-up, never as an edit to the frozen predeclaration. | Written 2026-09-16: `docs/E5_INTERPRETATION_NOTE.md` |
 | 6 | **Update the status documents.** | `PROJECT_GUIDE.md`, `RESEARCH_LOG.md`, and `S2_RESEARCH_SCOPE.md` identify the retained-bank rerun as the linear authority; `VALIDATION_CONTRACTS.md` remains unchanged because it contains no obsolete noise-comparability caveat. | Updated 2026-09-16 |
 
 > Item 4 is partly answered by §6.4 as corrected: k=610, k=512 and k=413 *are*
 > clean sequential measurements, and k=312 has three. Only k=209 and k=0 lack
 > any sequential timing. The item remains open for those two.
+
+## 8A. Stage 2 diagnostics
+
+Stage 2 ran in the required order: Decisions 5 and 6 were written first, the
+existing nonlinear timeline was classified, the conditional k=0 re-measurement
+started, and the saved-artifact magnitude analysis ran while that measurement
+continued. Evidence is under
+`results/representation/e5_stage2_20260916/`.
+
+**Item A — magnitude-error tail (resolved).** The retained-bank k=610 result
+keeps its unconditional headline over all 1,728 retained trials: mean
+`6.655812`, median `0.703815`, and IQR `1.356619`. The highest-error 10% supplies
+`86.1%` of the total relative-error sum. Its members are jointly concentrated
+in wrong-location (`69.9%`), high-noise (`64.7%` at 0.5 or 1.0 mm), and
+smallest-magnitude (`63.0%` at the exploratory 1% level) trials. Within that
+decile, `43.9%` cross the full-sample p90 absolute-error threshold and `57.2%`
+cross the full-sample p10 true-magnitude threshold, so both numerator and
+denominator contribute. E2, E3, and E5 have the same tail; E4's is more severe.
+E5 k=610 matches E3 trial-for-trial. The tail is therefore not an exact-
+reduction artifact. Sensitivity-column ratios support weak-column compensation
+specifically in the tail, not universally. Full evidence is in
+`tail_source.json`, `tail_numerator_denominator.json`,
+`tail_stratification.csv`, `tail_cross_arm.csv`, and `tail_summary.json`.
+
+**Item B — k=0 nonlinear tractability (unresolved).** Existing execution
+records classify all nine k=0 and all nine k=209 Stage 1 trials as `CONTENDED`:
+they ran in the same 24-way window. The first three k=0 trials in manifest order
+were then measured once, sequentially, with the unchanged worker and 45-minute
+cap. PN0399 completed in `1951.7 s` estimator time (252 evaluations), PN0048
+completed in `866.1 s` (97 evaluations), and PN0609 timed out after `2732.6 s`
+wall time and 663 evaluations. No other Python experiment process was observed,
+but 13 system-CPU samples reached at least 25%; under the precommitted rule the
+outcome is `NOT_CLEAN`, and no second rerun is permitted. Evidence is in
+`contention_classification.json`, `k0_nonlinear_sequential.jsonl`, and
+`k0_nonlinear_sequential_summary.json`.
 
 ---
 

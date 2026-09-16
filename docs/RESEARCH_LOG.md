@@ -1852,3 +1852,32 @@ NNLS iteration-limit failure. The count improves on the documented 7-failure
 baseline because WNTR is available in this environment; no frozen expectation
 was altered. Full-tree Ruff reports the documented legacy surface (621
 findings), while every file changed for this rerun is clean.
+
+## 2026-09-16 — E5 Stage 2 tail diagnosis and k=0 tractability check
+
+Stage 2 followed the required order. Decisions 5 and 6 were first appended to
+`docs/E5_INTERPRETATION_NOTE.md`; the existing Stage 1 timeline was then
+classified before any conditional compute, and the saved-artifact tail analysis
+ran only after the required k=0 sequential measurement had started. All new
+evidence is under `results/representation/e5_stage2_20260916/`; no existing E5
+artifact or frozen authority was changed.
+
+The Stage 1 nonlinear timeline classifies every one of the nine k=0 and nine
+k=209 trials as `CONTENDED`, because they overlapped the recorded 24-way run.
+The first three k=0 trials in original manifest order were therefore measured
+once, strictly sequentially, with the unchanged worker and 45-minute cap.
+PN0399 completed in 1951.7 s estimator time (252 evaluations), PN0048 completed
+in 866.1 s (97 evaluations), and PN0609 timed out after 2732.6 s wall time and
+663 evaluations. No other Python experiment process was observed, but 13
+system-CPU samples reached at least 25%; the precommitted outcome is
+`NOT_CLEAN`. It was not rerun. Item B remains unresolved.
+
+The magnitude analysis retained all 1,728 k=610 trials and preserved the
+unconditional headline: mean 6.655812, median 0.703815, IQR 1.356619. The top
+decile contributes 86.1% of the total relative-error sum and is jointly
+concentrated in wrong-location, high-noise, and smallest-magnitude cases; both
+large absolute error and small true magnitude contribute. E2, E3, and E5 share
+the tail, E4's is more severe, and E5 k=610 matches E3 trial-for-trial, rejecting
+exact reduction as the cause. Saved sensitivity matrices support weak-column
+compensation specifically in the tail. Item A is resolved; Stage 2 is partially
+complete and E5 remains not closed.

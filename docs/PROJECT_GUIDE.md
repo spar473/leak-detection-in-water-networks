@@ -544,6 +544,14 @@ linear comparability and timing claims. The execution record is
 decisions taken where the predeclaration is silent are in
 `docs/E5_INTERPRETATION_NOTE.md` (written after execution, not pre-registered).
 
+**Stage 2 update (2026-09-16): partially complete.** The magnitude-error tail
+is resolved: it is jointly associated with wrong location, high noise, small
+true magnitude, and large absolute error; it is present in E2/E3/E5 and more
+severe in E4, so it is not an exact-reduction artifact. The required k=0
+sequential re-measurement produced two completions and one timeout, but repeated
+high system-CPU samples require the precommitted `NOT_CLEAN` classification;
+that tractability item remains unresolved and E5 is not closed.
+
 The six rungs resolved from the 610-operation log with no re-run, using
 `node_count(k) = 770 − (prunes + series in the first k operations)`. All six
 declared targets were hit exactly and none required skipping a

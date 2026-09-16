@@ -131,6 +131,12 @@ Stage 1 (A–G) is executed; Stage 2 diagnostics remain outstanding and are
 listed in `docs/E5_CLOSEOUT.md` §8. One of them concerns how a declared metric
 is reported, so E5 must not yet be cited as closed.
 
+**Stage 2 update (2026-09-16).** The magnitude-error reporting item is resolved
+without redefining the unconditional headline metric. The k=0 tractability item
+remains unresolved because the required one-time sequential re-measurement was
+classified `NOT_CLEAN`. E5 therefore remains not closed; the Stage 2 evidence
+is under `results/representation/e5_stage2_20260916/`.
+
 ## Exact archived authorities
 
 These files were moved on 2026-07-19 without changing their contents:

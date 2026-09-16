@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-09-16T18:53:19.786988+12:00",
+  "pinned_source_of_rounded_6_59_and_0_70": {
+    "run": "results/representation/e5_20260915",
+    "arm": "E5 exact-reduction rung k=610 (179 nodes); all rungs agree",
+    "estimator": "linear_nearest_signature",
+    "trial_set": "All 1,728 broad-grid trials: 3 demand states x 9 locations x 4 magnitudes x (1 noiseless + 3 replicates x 5 positive noise levels).",
+    "file": "results/representation/e5_20260915/1F_linear/k610_trials.csv",
+    "computation": "pandas Series.mean() and Series.median() over the retained relative_magnitude_error column; 6.5853255962 and 0.6975950547 round to 6.59 and 0.70."
+  },
+  "relative_error_definition": {
+    "formula": "abs(estimated_magnitude_m3s - true_magnitude_m3s) / true_magnitude_m3s",
+    "code": "scripts/representation_study/build_e5_1f_linear.py:300-301",
+    "summary_code": "scripts/representation_study/build_e5_1f_linear.py:334-335"
+  },
+  "headline_comparison": {
+    "original": {
+      "n": 1728,
+      "minimum": 2.251245896293732e-05,
+      "q1": 0.17420001706612728,
+      "median": 0.6975950546925163,
+      "q3": 1.589384569095066,
+      "iqr": 1.4151845520289388,
+      "mean": 6.585325596229723,
+      "p90": 7.563726408536445,
+      "p95": 19.721229816391993,
+      "p99": 101.35504546665722,
+      "maximum": 1173.9695256562145
+    },
+    "retained_noise_bank_rerun": {
+      "n": 1728,
+      "minimum": 2.251245896293732e-05,
+      "q1": 0.17944072954785878,
+      "median": 0.7038148510009896,
+      "q3": 1.5360600422845747,
+      "iqr": 1.3566193127367159,
+      "mean": 6.6558121080485355,
+      "p90": 8.164923621617016,
+      "p95": 20.725957046201508,
+      "p99": 101.35504546665722,
+      "maximum": 1173.9695256562145
+    }
+  },
+  "handling": {
+    "existing_computation": "The linear runner writes one row for every designed trial and calls mean/median directly on the full column; it has no exclusion, failure, timeout, weighting, clipping or imputation branch.",
+    "linear_trials_failed_or_timed_out": 0,
+    "undefined_relative_errors": 0,
+    "nonlinear_timeouts_relevant_to_this_metric": false,
+    "validation": {
+      "original": {
+        "source": "results\\representation\\e5_20260915\\1F_linear\\k610_trials.csv",
+        "n_rows": 1728,
+        "zero_true_magnitude_count": 0,
+        "nonfinite_true_magnitude_count": 0,
+        "nonfinite_estimate_count": 0,
+        "nonfinite_relative_error_count": 0,
+        "maximum_recomputation_discrepancy": 3.660716174636036e-11
+      },
+      "rerun": {
+        "source": "results\\representation\\e5_rerun_noisebank_20260916\\1F_linear\\k610_trials.csv",
+        "n_rows": 1728,
+        "zero_true_magnitude_count": 0,
+        "nonfinite_true_magnitude_count": 0,
+        "nonfinite_estimate_count": 0,
+        "nonfinite_relative_error_count": 0,
+        "maximum_recomputation_discrepancy": 3.660716174636036e-11
+      },
+      "E2": {
+        "source": "results\\representation\\E2_matched_20260912\\case_results.csv",
+        "n_rows": 1728,
+        "zero_true_magnitude_count": 0,
+        "nonfinite_true_magnitude_count": 0,
+        "nonfinite_estimate_count": 0,
+        "nonfinite_relative_error_count": 0,
+        "maximum_recomputation_discrepancy": 3.794298208958935e-11
+      },
+      "E3": {
+        "source": "results\\representation\\execution_20260912\\comparison\\E3\\case_results.csv",
+        "n_rows": 1728,
+        "zero_true_magnitude_count": 0,
+        "nonfinite_true_magnitude_count": 0,
+        "nonfinite_estimate_count": 0,
+        "nonfinite_relative_error_count": 0,
+        "maximum_recomputation_discrepancy": 3.7971403799019754e-11
+      },
+      "E4": {
+        "source": "results\\representation\\execution_20260912\\comparison\\E4\\case_results.csv",
+        "n_rows": 1728,
+        "zero_true_magnitude_count": 0,
+        "nonfinite_true_magnitude_count": 0,
+        "nonfinite_estimate_count": 0,
+        "nonfinite_relative_error_count": 0,
+        "maximum_recomputation_discrepancy": 3.728928277269006e-11
+      }
+    }
+  },
+  "e5_k610_vs_e3_trial_match": {
+    "n_trials": 1728,
+    "classification": "MATCH",
+    "predicted_location_mismatches": 0,
+    "exact_flag_mismatches": 0,
+    "top3_flag_mismatches": 0,
+    "maximum_estimated_magnitude_difference_m3s": 7.000693427738902e-16,
+    "maximum_relative_error_difference": 1.5234036254696548e-11,
+    "maximum_distance_difference_m": 0.0
+  }
+}

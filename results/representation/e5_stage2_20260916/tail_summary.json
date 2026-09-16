@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-09-16T18:53:20.147520+12:00",
+  "phase_timing": {
+    "started_at": "2026-09-16T18:53:19.717001+12:00",
+    "completed_at": "2026-09-16T18:53:21.038822+12:00"
+  },
+  "headline_reporting_rule": "Unconditional mean, median and IQR remain primary; all decomposition is secondary and descriptive.",
+  "headline": {
+    "n": 1728,
+    "minimum": 2.251245896293732e-05,
+    "q1": 0.17944072954785878,
+    "median": 0.7038148510009896,
+    "q3": 1.5360600422845747,
+    "iqr": 1.3566193127367159,
+    "mean": 6.6558121080485355,
+    "p90": 8.164923621617016,
+    "p95": 20.725957046201508,
+    "p99": 101.35504546665722,
+    "maximum": 1173.9695256562145
+  },
+  "plain_language_verdict": "The tail is jointly concentrated in wrong-location, high-noise and smallest-magnitude trials. Wrong-location trials have mean relative error 13.13 versus 2.26 for exact hits and make up 69.9% of the highest-error decile; 0.5/1.0 mm trials make up 64.7%, and the exploratory 1% magnitude makes up 63.0%. Within that decile, 43.9% cross the full-sample large-absolute-error threshold and 57.2% cross the small-true-magnitude threshold, so neither numerator nor denominator alone explains the tail. The same tail appears in E2/E3/E5 and is more severe in E4, rejecting exact reduction as its cause. Weak-column compensation is concentrated in the tail rather than universal across all wrong-location trials.",
+  "hypotheses": {
+    "high_noise_concentration": {
+      "status": "supported",
+      "share_of_top_decile_at_0_5_or_1_0_mm": 0.6473988439306358,
+      "clean_top_decile_count": 0
+    },
+    "wrong_location": {
+      "status": "supported",
+      "evidence": {
+        "wrong_location_mean": 13.128827990200291,
+        "exact_hit_mean": 2.2641362766495243,
+        "wrong_location_share_of_top_decile": 0.6994219653179191
+      }
+    },
+    "large_absolute_error": {
+      "status": "supported",
+      "share_of_top_decile_crossing_threshold": 0.4393063583815029
+    },
+    "small_true_magnitude": {
+      "status": "supported",
+      "share_of_top_decile_crossing_threshold": 0.5722543352601156,
+      "share_of_top_decile_at_exploratory_1_percent_magnitude": 0.630057803468208
+    },
+    "weak_column_compensation": {
+      "status": "supported_for_the_tail",
+      "all_wrong_location_median_ratio": 0.44756405431552865,
+      "all_wrong_location_ratio_above_one_share": 0.38620689655172413,
+      "top_decile_wrong_location_median_ratio": 3.5498150898273972,
+      "top_decile_wrong_location_ratio_above_one_share": 0.8512396694214877,
+      "spearman_ratio_vs_relative_error_within_wrong_locations": 0.5604956894209014,
+      "all_wrong_location_ratio_iqr": 3.297649595938815,
+      "interpretation": "A ratio above one means the selected wrong column is weaker than the true column, so a larger fitted magnitude is needed to match the observation. The overall wrong-location median is below one, but the top-decile wrong-location subset is predominantly above one and the ratio rises with error. This is descriptive association, not a causal test."
+    },
+    "exact_reduction_artifact": {
+      "status": "rejected",
+      "evidence": "E5 k=610 matches E3 trial-for-trial; E2, E3 and E5 have the same tail metrics, while E4 also has a tail with a larger mean."
+    }
+  },
+  "sensitivity_ratio_source": {
+    "available_without_new_solves": true,
+    "definition": "L2 norm(true sensitivity column) / L2 norm(predicted column)",
+    "matrix": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_exact_reduced.npy",
+    "state_index": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/state_index.csv",
+    "candidate_columns": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/candidate_columns.csv",
+    "duplicate_node_handling": "The first retained raw column is used for PN0466; C6 and C9 share the same parent node and sensitivity column."
+  },
+  "cross_arm": {
+    "tail_presence_rule": "Tail present when mean/median >= 2 and the highest-error 10% of trials contribute at least 50% of the total relative-error sum.",
+    "overall_rows": [
+      {
+        "arm": "E2",
+        "estimator": "linear_nearest_signature",
+        "location_outcome": "all",
+        "n": 1728,
+        "mean_relative_error": 6.6558121080485755,
+        "median_relative_error": 0.7038148510009834,
+        "q1_relative_error": 0.17944072954785942,
+        "q3_relative_error": 1.5360600422845612,
+        "iqr_relative_error": 1.3566193127367017,
+        "top_decile_count": 173,
+        "top_decile_contribution_to_arm_mean": 0.8610535014554951,
+        "mean_to_median_ratio": 9.45676565162345,
+        "tail_present": true
+      },
+      {
+        "arm": "E3",
+        "estimator": "linear_nearest_signature",
+        "location_outcome": "all",
+        "n": 1728,
+        "mean_relative_error": 6.655812108048597,
+        "median_relative_error": 0.7038148510004101,
+        "q1_relative_error": 0.1794407295477249,
+        "q3_relative_error": 1.5360600422845672,
+        "iqr_relative_error": 1.3566193127368422,
+        "top_decile_count": 173,
+        "top_decile_contribution_to_arm_mean": 0.8610535014554936,
+        "mean_to_median_ratio": 9.456765651631184,
+        "tail_present": true
+      },
+      {
+        "arm": "E4",
+        "estimator": "linear_nearest_signature",
+        "location_outcome": "all",
+        "n": 1728,
+        "mean_relative_error": 42.48271295808558,
+        "median_relative_error": 0.9878588597825152,
+        "q1_relative_error": 0.960918463865291,
+        "q3_relative_error": 1.310965646415216,
+        "iqr_relative_error": 0.35004718254992495,
+        "top_decile_count": 173,
+        "top_decile_contribution_to_arm_mean": 0.9582792924101153,
+        "mean_to_median_ratio": 43.004840759780684,
+        "tail_present": true
+      },
+      {
+        "arm": "E5_k610_rerun",
+        "estimator": "linear_nearest_signature",
+        "location_outcome": "all",
+        "n": 1728,
+        "mean_relative_error": 6.6558121080485355,
+        "median_relative_error": 0.7038148510009896,
+        "q1_relative_error": 0.17944072954785878,
+        "q3_relative_error": 1.5360600422845747,
+        "iqr_relative_error": 1.3566193127367159,
+        "top_decile_count": 173,
+        "top_decile_contribution_to_arm_mean": 0.8610535014554955,
+        "mean_to_median_ratio": 9.456765651623309,
+        "tail_present": true
+      }
+    ]
+  },
+  "e5_k610_vs_e3_trial_match": {
+    "n_trials": 1728,
+    "classification": "MATCH",
+    "predicted_location_mismatches": 0,
+    "exact_flag_mismatches": 0,
+    "top3_flag_mismatches": 0,
+    "maximum_estimated_magnitude_difference_m3s": 7.000693427738902e-16,
+    "maximum_relative_error_difference": 1.5234036254696548e-11,
+    "maximum_distance_difference_m": 0.0
+  },
+  "figure": {
+    "catalog": "results/representation/e5_stage2_20260916/figures/figure_catalog.json",
+    "table": "results/representation/e5_stage2_20260916/figures/tables/relative_magnitude_error_by_location_outcome.csv",
+    "outputs": [
+      "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.pdf",
+      "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.svg",
+      "results/representation/e5_stage2_20260916/figures/e5s2fig01_magnitude_tail_by_location_outcome.png"
+    ]
+  }
+}

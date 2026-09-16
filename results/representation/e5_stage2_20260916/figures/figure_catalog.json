@@ -1,0 +1,26 @@
+{
+  "figures": [
+    {
+      "name": "e5s2fig01_magnitude_tail_by_location_outcome",
+      "surface": "paper",
+      "status": "supplementary diagnostic",
+      "caption": "Synthetic single-leak study; linear nearest-signature estimator, 12 fixed sensors, nine candidate locations, three selected demand states, four leak fractions and six noise levels. All 1,728 retained E5 k=610 trials are shown on a logarithmic relative-error axis and split by exact hit, Top-3 but not exact, and wrong location. Black segments mark outcome medians; the unconditional mean (6.6558) and median (0.7038) remain the headline metrics. No observation is excluded, clipped, winsorised, reweighted or re-binned.",
+      "claim_boundary": "Post-hoc Stage 2 descriptive decomposition. It explains the retained headline distribution but does not redefine the metric, establish field performance, or turn a conditional stratum into the primary result.",
+      "generator": "scripts/representation_study/build_e5_stage2_tail.py",
+      "generator_sha256": "9be2f07ac1ac63c50239f553ffd21b7b22ffff94053fe92e61fd9849973a5f38",
+      "plotted_table": "results/representation/e5_stage2_20260916/figures/tables/relative_magnitude_error_by_location_outcome.csv",
+      "all_trials_shown": true,
+      "log_y_axis": true,
+      "outputs": {
+        "e5s2fig01_magnitude_tail_by_location_outcome.pdf": "e54edeb09cb805e1cbcebf29937cfcd0e12dda8f6d1257f631d2c92620636a55",
+        "e5s2fig01_magnitude_tail_by_location_outcome.svg": "72f42515f6574d6862a8db3153a0da719764661cfb66b90858342eb1bcf23ba1",
+        "e5s2fig01_magnitude_tail_by_location_outcome.png": "476f1723ad0d91fe95913e17ee3f5a7652fde5eb419b0cf27936fc6f994f789f"
+      },
+      "source_sha256": {
+        "results/representation/e5_rerun_noisebank_20260916/1F_linear/k610_trials.csv": "bbfe31710250711d5d6fff18005255570072ecd1327a09ace0b3b1b208ebad09",
+        "scripts/representation_study/build_e5_stage2_tail.py": "9be2f07ac1ac63c50239f553ffd21b7b22ffff94053fe92e61fd9849973a5f38",
+        "results/representation/e5_stage2_20260916/figures/tables/relative_magnitude_error_by_location_outcome.csv": "d58736e79134e1d19116c2cc87b405293166f9e4125ca9793494f0cea7696409"
+      }
+    }
+  ]
+}

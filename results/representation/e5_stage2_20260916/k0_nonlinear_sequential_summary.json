@@ -1,0 +1,122 @@
+{
+  "source_stage1_trials": "results/representation/e5_20260915/1F_nonlinear/k0_trials.jsonl",
+  "selection_rule": "First 3 k=0 trials in original 1F-b manifest order.",
+  "selected_locations": [
+    "PN0399",
+    "PN0048",
+    "PN0609"
+  ],
+  "execution": "Strictly sequential, one trial subprocess at a time.",
+  "timeout_seconds_per_trial": 2700,
+  "estimator_configuration": {
+    "k": 0,
+    "noise_sigma": 0.0,
+    "state": 114,
+    "magnitude_fraction": 0.1,
+    "epsilon": 1e-05,
+    "finite_difference_method": "forward",
+    "worker": "build_e5_1f_nonlinear._worker (unchanged)"
+  },
+  "precheck": {
+    "timestamp": "2026-09-16T18:41:10.262500+12:00",
+    "python_processes": [
+      {
+        "pid": 7448,
+        "ppid": 27020,
+        "name": "python.exe",
+        "command_line": [
+          "C:\\Users\\User\\Documents\\P4P\\.venv\\Scripts\\python.exe",
+          "scripts\\representation_study\\run_e5_stage2_k0_sequential.py"
+        ]
+      },
+      {
+        "pid": 22916,
+        "ppid": 35960,
+        "name": "python.exe",
+        "command_line": [
+          "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-m",
+          "ipykernel_launcher",
+          "--f=c:\\Users\\User\\AppData\\Roaming\\jupyter\\runtime\\kernel-v344c58ba56eea0ade87224105eaa1bc2f27c47d7a.json"
+        ]
+      },
+      {
+        "pid": 27688,
+        "ppid": 7448,
+        "name": "python.exe",
+        "command_line": [
+          "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "scripts\\representation_study\\run_e5_stage2_k0_sequential.py"
+        ]
+      },
+      {
+        "pid": 39292,
+        "ppid": 35960,
+        "name": "python.exe",
+        "command_line": [
+          "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "c:\\Users\\User\\.vscode\\extensions\\ms-toolsai.jupyter-2025.9.1-win32-x64\\pythonFiles\\vscode_datascience_helpers\\kernel_interrupt_daemon.py",
+          "--ppid",
+          "35960"
+        ]
+      }
+    ],
+    "other_python_experiment_processes": [],
+    "confirmed_no_other_python_experiment_processes": true
+  },
+  "cleanliness": {
+    "clean_conditions": false,
+    "external_experiment_process_observations": [],
+    "external_load_threshold_percent": 25.0,
+    "high_load_sample_count": 13,
+    "high_load_rule": "Two or more one-minute samples at or above 25% total CPU are treated as external load; one isolated sample is retained but not decisive."
+  },
+  "outcome_classification": "NOT_CLEAN",
+  "outcome_definitions": {
+    "ALL_TIMEOUT_CLEAN": "All 3 time out under clean conditions; Claim 3 evidence at k=0 is confirmed on uncontended measurement.",
+    "SOME_COMPLETE_CLEAN": "At least one completes under clean conditions; Claim 3 must be reworded from intractability to relative cost.",
+    "NOT_CLEAN": "External workload appeared or CPU samples show external load."
+  },
+  "trials": [
+    {
+      "location": "PN0399",
+      "status": "completed",
+      "estimator_internal_seconds": 1951.65221369965,
+      "wall_seconds": 1971.9488955000415,
+      "hydraulic_evaluations": 252,
+      "predicted_location": "PN0399",
+      "q_hat": 0.00014504520000000002,
+      "true_magnitude_m3s": 0.00014504520000000002,
+      "trial_started_at": "2026-09-16T18:41:10.287547+12:00",
+      "trial_ended_at": "2026-09-16T19:14:02.881138+12:00",
+      "cpu_sample_count": 34
+    },
+    {
+      "location": "PN0048",
+      "status": "completed",
+      "estimator_internal_seconds": 866.131770899985,
+      "wall_seconds": 883.7123537999578,
+      "hydraulic_evaluations": 97,
+      "predicted_location": "PN0048",
+      "q_hat": 0.00014504520000000002,
+      "true_magnitude_m3s": 0.00014504520000000002,
+      "trial_started_at": "2026-09-16T19:14:02.884724+12:00",
+      "trial_ended_at": "2026-09-16T19:28:47.233425+12:00",
+      "cpu_sample_count": 16
+    },
+    {
+      "location": "PN0609",
+      "status": "retained_failure_timeout",
+      "estimator_internal_seconds": null,
+      "wall_seconds": 2732.597642400302,
+      "hydraulic_evaluations": 663,
+      "predicted_location": null,
+      "q_hat": null,
+      "true_magnitude_m3s": null,
+      "trial_started_at": "2026-09-16T19:28:47.233425+12:00",
+      "trial_ended_at": "2026-09-16T20:14:21.082664+12:00",
+      "cpu_sample_count": 39
+    }
+  ],
+  "summary_label_correction": "Postprocessed from the retained JSONL only: estimator-internal time is unavailable for a killed timeout and is therefore null; wall time remains the parent-observed elapsed value. No trial was rerun."
+}

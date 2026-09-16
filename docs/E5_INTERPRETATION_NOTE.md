@@ -186,6 +186,59 @@ was retried, no tolerance was lowered, and no case was substituted.
 
 ---
 
+## Decision 5 — Magnitude-error reporting rule (Stage 2)
+
+**Decided by the author:** 2026-09-16, after the aggregate relative-magnitude-
+error mean (6.59) and median (0.70) were known, but before any stratified or
+decomposed Stage 2 result existed.
+
+**Decision.** The headline magnitude metrics remain the mean, median, and IQR
+of relative magnitude error over all retained trials. The decomposition,
+including the correct-location versus wrong-location comparison, is secondary
+and descriptive: it may explain the tail, but it does not redefine the metric
+or replace an unconditional headline with a conditional result, regardless of
+what the decomposition shows.
+
+**Status.** This is a Stage 2 reporting rule, not a predeclaration amendment.
+It does not claim pre-registration. Its purpose is to prevent the tail
+diagnosis from changing the already-declared headline after the aggregate
+mean and median were seen.
+
+**Fired / outcome:** Yes. The unconditional mean, median, and IQR remain the
+headline; the completed decomposition is secondary and descriptive.
+
+---
+
+## Decision 6 — Contention classification rule (Stage 2)
+
+**Decided by the author:** 2026-09-16, before the Stage 2 execution-timeline
+evidence was inspected for classification.
+
+**Decision.** For each nonlinear trial at `k = 0` and `k = 209` in the Stage 1
+1F-b run:
+
+- **CLEAN:** recorded evidence shows that no other CPU-bound experiment process
+  overlapped the trial's execution window.
+- **CONTENDED:** any overlap occurred with another experiment runner, including
+  other 1F-b rungs, 1F-a linear, 1G, or parallel workers.
+- **UNDETERMINABLE:** timestamps or process records are insufficient. This is
+  treated as **CONTENDED** for the Stage 2 compute decision.
+
+Only existing evidence may be used: artifact write times, run metadata, the
+execution-timeline table in `E5_CLOSEOUT.md`, `RESEARCH_LOG.md` entries, and
+runner logs. Runtime magnitude alone is not classification evidence.
+
+**Status.** This is a Stage 2 classification rule, not a predeclaration
+amendment, and it does not claim pre-registration. Its fired/outcome line will
+be added after the classification and any required sequential re-measurement
+are complete.
+
+**Fired / outcome:** Yes. All nine k=0 and all nine k=209 trials were
+`CONTENDED`. The required one-time sequential k=0 re-measurement was
+`NOT_CLEAN`, so Item B remains unresolved and was not rerun.
+
+---
+
 ## Summary
 
 | # | Gap | Decision | Stage governed | Fired? |
