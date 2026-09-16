@@ -1718,6 +1718,10 @@ so E5 is executed, not closed.
   estimator scores only against sensor delta-H, so identical delta-H gives
   identical ranks. Pipeline cost fell 658.2 s to 4.8 s, 137x, measured
   sequentially, while accuracy did not move.
+  [2026-09-16] The k=0 end of this timing (658.2 s) is superseded by the
+  retained-noise-bank rerun's 450.1 s (90.7x overall) — this run's k=0
+  overlapped the 1F-b sequential runner as a competing process, while the
+  rerun was the sole workload; see E5_CLOSEOUT.md §6.3.1.
 - Stage 1G solved all 611 prefixes at demand states 0 and 114 in 637.7 s. Max
   retained-node head error versus parent is `1.08e-19 m` and `3.47e-18 m` - the
   same family of quantity as the historical full-state `2.602e-18 m`, not the

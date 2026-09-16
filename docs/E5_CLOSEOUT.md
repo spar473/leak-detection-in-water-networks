@@ -791,9 +791,14 @@ context; E5 did not rerun or alter E4.
 
 1F-a's and 1G's timings were taken with exactly one other CPU-bound process
 running on a 28-core machine. That is a far weaker perturbation than 1F-b's
-24-way batch; those original timings are superseded. The §6.3 retained-bank
-timings were collected sequentially with no nonlinear runner active. The 90.7×
-value remains a pipeline-cost ratio rather than a microbenchmark.
+24-way batch; those original timings are superseded — 1F-a's k=0 total was
+658.2 s (137×) in the original run versus 450.1 s (90.7×) in the
+retained-bank rerun, and the ~1.46× gap is attributable to that single
+competing process (the sensitivity-matrix-build and clean-truth-generation
+code is byte-identical between the two runs); see the contention precedent
+at RESEARCH_LOG.md:1719 and :1751-1752. The §6.3 retained-bank timings were
+collected sequentially with no nonlinear runner active. The 90.7× value
+remains a pipeline-cost ratio rather than a microbenchmark.
 
 ---
 
