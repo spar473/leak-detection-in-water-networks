@@ -1,0 +1,349 @@
+{
+  "figure_suite": "e1_e5_cross_study_figures_v1_paper",
+  "surface": "paper",
+  "status": "candidate",
+  "suite_claim_boundary": "Coordinated synthetic evidence from distinct experiments. Absolute accuracy is never pooled across the E3/E4 selected-state study and the historical 45-node workstreams.",
+  "design_contract": {
+    "guide": "docs/FIGURE_GUIDE.md",
+    "background": "#FFFFFF",
+    "palette": "P4P mid-year conference palette",
+    "formats": [
+      "pdf",
+      "svg",
+      "png"
+    ],
+    "png_dpi": 350,
+    "paper_title_policy": "neutral"
+  },
+  "no_hydraulic_or_inversion_rerun": true,
+  "no_retained_evidence_modification": true,
+  "generator": {
+    "path": "scripts/visual_reports/create_e1_e5_cross_study_figures.py",
+    "sha256": "c6c3679724ae2636ebeacb785dfa1d23b02c5671dc7903a62fe95f2ce5557316"
+  },
+  "style": {
+    "path": "scripts/visual_reports/p4p_figure_style.py",
+    "sha256": "10196dc1de5a1bcec9da0596ef9b6d4ee35280897aa28e4fb414dded8246fead"
+  },
+  "retained_sources": [
+    {
+      "key": "e3_cases",
+      "path": "results/representation/execution_20260912/comparison/E3/case_results.csv",
+      "sha256": "3a3287a6d43a8a10a2f4e9d7ee070ab9bbd5df643de22c54b42d38d9db49eb9c"
+    },
+    {
+      "key": "representation_contrasts",
+      "path": "results/representation/execution_20260912/metrics/paired_accuracy_contrasts.csv",
+      "sha256": "7b70df31ee601c062c0d0ba794df62fb8e567621482b1111ea113663d505d9f2"
+    },
+    {
+      "key": "model_fidelity",
+      "path": "results/workstreams/point_estimation_model_validation_v1/titahi_bay_gloaming_hill_n45_sensors12/plots/nonlinear_comparison/p6_fig03_one_sparse_comparison_source.csv",
+      "sha256": "8e570208d8863cb104ea0cf336d626c351ea2661302e60e64f0779f27253f0a2"
+    },
+    {
+      "key": "point_set_curve",
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/coverage_burden_curve.csv",
+      "sha256": "267bf8a976ca27852b123f623a1cd14ec47e5f78a7b8e26bc1f3e58ce62d190d"
+    },
+    {
+      "key": "point_set_summary",
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/headline_summary_table.csv",
+      "sha256": "31bceca50759aa6d6dc3f296f5fc707bfa24339982fdd6b29fc4c4226dfec88e"
+    },
+    {
+      "key": "e5_scaling",
+      "path": "results/representation/e5_rerun_noisebank_20260916/figures/tables/speed_vs_accuracy.csv",
+      "sha256": "816f0fde0ff93e13e5ec4b9e001bf452124edae494adca40b113133278df6076"
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "FIG01",
+      "status": "candidate",
+      "analytical_question": "How do linear and nonlinear point estimates change with leak magnitude and noise, including the saved 1% cases?",
+      "supported_takeaway": "Both estimators degrade similarly as noise rises; 1% cases are available but explicitly exploratory.",
+      "claim_boundary": "Three selected Parent states and nine candidates; 1% is exploratory and no field-performance claim is supported.",
+      "display_evidence_labels": [
+        "SYNTHETIC | E3 CANDIDATE; 1% EXPLORATORY"
+      ],
+      "denominators": "Per method and magnitude: clean n=27; each noisy condition n=81.",
+      "uncertainty": "No interval plotted; bars are descriptive proportions from all retained rows in each displayed cell.",
+      "alt_text": "Six grouped-bar panels compare linear nearest-signature and nonlinear one-sparse exact-location accuracy at four leak magnitudes and six noise levels. Both methods are nearly coincident; accuracy falls as noise rises and improves as leak magnitude rises. The 1% groups are banded.",
+      "qualifications": [
+        "Three selected Parent states and nine candidates; 1% is exploratory and no field-performance claim is supported."
+      ],
+      "source_data": {
+        "path": "results/representation/e1_e5_cross_study_figures_v1/source_data/fig01_accuracy_by_noise_source.csv",
+        "sha256": "0518d3136871b6a2865e5554784a1545cc0db3e2ea0d993703498852a1822535",
+        "rows": 48
+      },
+      "outputs": [
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig01_accuracy_with_1pct.pdf",
+          "format": "pdf"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig01_accuracy_with_1pct.svg",
+          "format": "svg"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig01_accuracy_with_1pct.png",
+          "format": "png",
+          "pixel_dimensions": [
+            2482,
+            1695
+          ],
+          "dpi": 350
+        }
+      ],
+      "manual_values_used": false
+    },
+    {
+      "figure_id": "FIG02",
+      "status": "candidate",
+      "analytical_question": "What accuracy is lost when inversion uses the approximate Map reduction rather than the Exact reduction?",
+      "supported_takeaway": "Map reduction has a negative paired accuracy contrast across all retained noise levels for both methods.",
+      "claim_boundary": "Paired case-bootstrap intervals are candidate evidence and do not establish network-transfer performance.",
+      "display_evidence_labels": [
+        "SYNTHETIC | PAIRED CANDIDATE CONTRAST"
+      ],
+      "denominators": "n=81 paired Parent-truth cases per method and noise level, pooled over retained 5%, 10%, and 20% magnitudes.",
+      "uncertainty": "95% paired case-bootstrap intervals read from the retained contrast table.",
+      "alt_text": "Horizontal point-and-interval chart of E4 Map minus E3 Exact top-1 accuracy. All twelve method-by-noise contrasts are negative; the largest penalty is about 33 percentage points without noise.",
+      "qualifications": [
+        "Paired case-bootstrap intervals are candidate evidence and do not establish network-transfer performance."
+      ],
+      "source_data": {
+        "path": "results/representation/e1_e5_cross_study_figures_v1/source_data/fig02_representation_penalty_source.csv",
+        "sha256": "e6c03b9fffb555a0ceea1b812084040fdc5d69db7a996ecbffc4294df492099c",
+        "rows": 12
+      },
+      "outputs": [
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig02_representation_penalty.pdf",
+          "format": "pdf"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig02_representation_penalty.svg",
+          "format": "svg"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig02_representation_penalty.png",
+          "format": "png",
+          "pixel_dimensions": [
+            2424,
+            1099
+          ],
+          "dpi": 350
+        }
+      ],
+      "manual_values_used": false
+    },
+    {
+      "figure_id": "FIG03",
+      "status": "candidate",
+      "analytical_question": "Does full nonlinear inversion improve the otherwise matched one-leak estimator in the historical validation experiment?",
+      "supported_takeaway": "Nonlinear one-sparse improves both exact-node and structural-class-aware accuracy in clean and noisy arms.",
+      "claim_boundary": "A separate 45-node, 44-candidate experiment; absolute levels must not be pooled with E3/E4.",
+      "display_evidence_labels": [
+        "SYNTHETIC | HISTORICAL MODEL-VALIDATION STUDY"
+      ],
+      "denominators": "Paired cases: clean n=3,300 and noisy n=99,000 for each displayed metric.",
+      "uncertainty": "95% paired bootstrap intervals for the nonlinear-minus-linear accuracy delta.",
+      "alt_text": "Two grouped-bar panels compare matched linear and nonlinear one-leak estimators for exact-node and structural-class-aware accuracy. Nonlinear accuracy is higher in clean and noisy regimes, with paired delta intervals printed inside each bar group.",
+      "qualifications": [
+        "A separate 45-node, 44-candidate experiment; absolute levels must not be pooled with E3/E4."
+      ],
+      "source_data": {
+        "path": "results/representation/e1_e5_cross_study_figures_v1/source_data/fig03_model_fidelity_source.csv",
+        "sha256": "11660d6cc8abb44b84205d77b856fd996d388975ea6549383866f463cfc4f83e",
+        "rows": 4
+      },
+      "outputs": [
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig03_model_fidelity_validation.pdf",
+          "format": "pdf"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig03_model_fidelity_validation.svg",
+          "format": "svg"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig03_model_fidelity_validation.png",
+          "format": "png",
+          "pixel_dimensions": [
+            2510,
+            1160
+          ],
+          "dpi": 350
+        }
+      ],
+      "manual_values_used": false
+    },
+    {
+      "figure_id": "FIG04",
+      "status": "candidate",
+      "analytical_question": "How much coverage is gained by returning a candidate set, and what survey burden accompanies it?",
+      "supported_takeaway": "Candidate sets increase coverage monotonically while increasing the incident-pipe survey burden.",
+      "claim_boundary": "Nearest signature only; original v1 burden routes, which were not recomputed after later solver repairs.",
+      "display_evidence_labels": [
+        "SYNTHETIC | HISTORICAL LOCKED TEST"
+      ],
+      "denominators": "n=42,840 locked-test rows for nearest signature at every reported k.",
+      "uncertainty": "No interval plotted; the curve is a descriptive census of the retained locked-test rows.",
+      "alt_text": "Two line charts show nearest-signature true-node coverage rising from 32 percent at k=1 toward 100 percent at large candidate sets, while mean incident-pipe survey burden rises from under one kilometre to more than seventeen kilometres.",
+      "qualifications": [
+        "Nearest signature only; original v1 burden routes, which were not recomputed after later solver repairs."
+      ],
+      "source_data": {
+        "path": "results/representation/e1_e5_cross_study_figures_v1/source_data/fig04_point_set_operating_curve_source.csv",
+        "sha256": "9a73e9eafa24571fbd3b6ec096a2104ffda926a8a57373bfe59315b933d1833c",
+        "rows": 44
+      },
+      "outputs": [
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig04_point_set_tradeoff.pdf",
+          "format": "pdf"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig04_point_set_tradeoff.svg",
+          "format": "svg"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig04_point_set_tradeoff.png",
+          "format": "png",
+          "pixel_dimensions": [
+            2486,
+            1125
+          ],
+          "dpi": 350
+        }
+      ],
+      "manual_values_used": false
+    },
+    {
+      "figure_id": "FIG05",
+      "status": "candidate",
+      "analytical_question": "What does the E5 exact-reduction ladder change in runtime and localisation accuracy?",
+      "supported_takeaway": "The 179-node exact equivalent is about 90.7x faster sequentially than 770 nodes with identical saved linear predictions.",
+      "claim_boundary": "Sequential timings are observational; accuracy equivalence is specific to the retained E5 cases.",
+      "display_evidence_labels": [
+        "SYNTHETIC | E5 RETAINED EXACT-REDUCTION LADDER"
+      ],
+      "denominators": "1,728 paired linear predictions per exact-equivalent rung; six rungs from 770 to 179 nodes.",
+      "uncertainty": "No inferential interval; timings are observed sequential totals and accuracies are retained paired summaries.",
+      "alt_text": "A runtime line falls from 450 seconds at 770 nodes to about 5 seconds at 179 nodes, labelled 90.7 times faster. A companion panel shows flat Top-1 and Top-3 accuracy lines across all six exact-equivalent rungs.",
+      "qualifications": [
+        "Sequential timings are observational; accuracy equivalence is specific to the retained E5 cases."
+      ],
+      "source_data": {
+        "path": "results/representation/e1_e5_cross_study_figures_v1/source_data/fig05_e5_scaling_source.csv",
+        "sha256": "e74c1d137055c48ad4cc54545d3602f83a79b4b965094d1ef836aa015c3947e7",
+        "rows": 6
+      },
+      "outputs": [
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig05_e5_speed_accuracy.pdf",
+          "format": "pdf"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig05_e5_speed_accuracy.svg",
+          "format": "svg"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig05_e5_speed_accuracy.png",
+          "format": "png",
+          "pixel_dimensions": [
+            2425,
+            1125
+          ],
+          "dpi": 350
+        }
+      ],
+      "manual_values_used": false
+    },
+    {
+      "figure_id": "FIG06",
+      "status": "candidate",
+      "analytical_question": "What coverage is gained by returning three candidates instead of one in each available study?",
+      "supported_takeaway": "Returning three ranked candidates raises coverage in both studies, while the different candidate universes prevent pooled level claims.",
+      "claim_boundary": "Faceted descriptive coordination only: E3 has 9 candidates and n=243 per method; the historical locked test has 44 candidates and n=42,840.",
+      "display_evidence_labels": [
+        "SYNTHETIC | DISTINCT STUDIES; NOT POOLED"
+      ],
+      "denominators": "E3: n=243 per method at retained magnitudes and 0.1 mm noise. Historical n45: n=42,840 nearest-signature locked-test rows.",
+      "uncertainty": "No interval plotted; each panel is a descriptive census of its retained rows.",
+      "alt_text": "Two separate slope charts coordinate point-to-set evidence without pooling studies. In the nine-candidate E3 panel, linear and nonlinear coverage rises from roughly 63 percent at k=1 to roughly 81 to 82 percent at k=3. In the 44-candidate historical panel, nearest-signature coverage rises from 32 percent at k=1 to 63 percent at k=3.",
+      "qualifications": [
+        "Faceted descriptive coordination only: E3 has 9 candidates and n=243 per method; the historical locked test has 44 candidates and n=42,840."
+      ],
+      "source_data": {
+        "path": "results/representation/e1_e5_cross_study_figures_v1/source_data/fig06_cross_dataset_point_set_source.csv",
+        "sha256": "91e31332fe757c3815dcb7e8e4f6e411be7c58360a4436824f911b68e02aad23",
+        "rows": 6
+      },
+      "outputs": [
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig06_cross_dataset_point_set.pdf",
+          "format": "pdf"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig06_cross_dataset_point_set.svg",
+          "format": "svg"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig06_cross_dataset_point_set.png",
+          "format": "png",
+          "pixel_dimensions": [
+            2431,
+            1194
+          ],
+          "dpi": 350
+        }
+      ],
+      "manual_values_used": false
+    },
+    {
+      "figure_id": "FIG07",
+      "status": "candidate",
+      "analytical_question": "How much does a three-location set improve on a point estimate across E3 magnitude and noise conditions?",
+      "supported_takeaway": "Top-3 coverage consistently exceeds Top-1 coverage, especially once sensor noise makes exact point localisation difficult.",
+      "claim_boundary": "Three selected Parent states and nine candidates; 1% and all noise levels except 0.1 mm are exploratory.",
+      "display_evidence_labels": [
+        "SYNTHETIC | E3 SAVED CASES; 1% EXPLORATORY"
+      ],
+      "denominators": "Per method and magnitude: clean n=27; each noisy condition n=81.",
+      "uncertainty": "No interval plotted; lines are descriptive proportions from all retained rows in each displayed cell.",
+      "alt_text": "Six panels by sensor-noise level compare Top-1 point coverage with Top-3 candidate-set coverage for linear nearest signature and nonlinear one-sparse estimation across 1, 5, 10 and 20 percent leak magnitudes. Open dashed Top-3 lines generally sit above filled solid Top-1 lines.",
+      "qualifications": [
+        "Three selected Parent states and nine candidates; 1% and all noise levels except 0.1 mm are exploratory."
+      ],
+      "source_data": {
+        "path": "results/representation/e1_e5_cross_study_figures_v1/source_data/fig07_packed_topk_by_noise_source.csv",
+        "sha256": "e1be4a4e8ccae3aa99de539723df2d52f04cbcaacd8fb16f330dbb131f1c11f5",
+        "rows": 48
+      },
+      "outputs": [
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig07_packed_topk_by_noise.pdf",
+          "format": "pdf"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig07_packed_topk_by_noise.svg",
+          "format": "svg"
+        },
+        {
+          "path": "results/representation/e1_e5_cross_study_figures_v1/figures/paper/fig07_packed_topk_by_noise.png",
+          "format": "png",
+          "pixel_dimensions": [
+            2464,
+            1700
+          ],
+          "dpi": 350
+        }
+      ],
+      "manual_values_used": false
+    }
+  ]
+}

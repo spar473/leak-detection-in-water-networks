@@ -1,0 +1,7 @@
+dataset_id,dataset_label,evidence_scope,method,method_label,k,candidate_universe,candidate_fraction,coverage,n_cases,mean_survey_length_m
+e3_parent_to_exact,E3 Parent truth / Exact inversion,"retained 5%, 10%, 20%; 0.1 mm noise",linear_nearest_signature,Linear nearest signature,1,9,0.1111111111111111,0.6296296296296297,243,
+e3_parent_to_exact,E3 Parent truth / Exact inversion,"retained 5%, 10%, 20%; 0.1 mm noise",linear_nearest_signature,Linear nearest signature,3,9,0.3333333333333333,0.8106995884773662,243,
+e3_parent_to_exact,E3 Parent truth / Exact inversion,"retained 5%, 10%, 20%; 0.1 mm noise",nonlinear_one_sparse,Nonlinear one-sparse,1,9,0.1111111111111111,0.6255144032921811,243,
+e3_parent_to_exact,E3 Parent truth / Exact inversion,"retained 5%, 10%, 20%; 0.1 mm noise",nonlinear_one_sparse,Nonlinear one-sparse,3,9,0.3333333333333333,0.8189300411522634,243,
+historical_n45_locked_test,Historical n45 locked test,locked test; original v1 routes,linear_nearest_signature,Linear nearest signature,1,44,0.022727272727272728,0.322875816993464,42840,756.3281204481792
+historical_n45_locked_test,Historical n45 locked test,locked test; original v1 routes,linear_nearest_signature,Linear nearest signature,3,44,0.06818181818181818,0.6278244631185808,42840,1760.2926316526612

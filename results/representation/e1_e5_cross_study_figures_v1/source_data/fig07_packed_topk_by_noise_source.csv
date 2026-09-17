@@ -1,0 +1,49 @@
+method,method_label,noise_sd_mm,magnitude_fraction,n_cases,top1_coverage,top3_coverage,top3_gain,magnitude_status
+linear_nearest_signature,Linear nearest signature,0.0,0.01,27,1.0,1.0,0.0,exploratory
+nonlinear_one_sparse,Nonlinear one-sparse,0.0,0.01,27,1.0,1.0,0.0,exploratory
+linear_nearest_signature,Linear nearest signature,0.0,0.05,27,1.0,1.0,0.0,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.0,0.05,27,1.0,1.0,0.0,retained
+linear_nearest_signature,Linear nearest signature,0.0,0.1,27,1.0,1.0,0.0,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.0,0.1,27,1.0,1.0,0.0,retained
+linear_nearest_signature,Linear nearest signature,0.0,0.2,27,1.0,1.0,0.0,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.0,0.2,27,1.0,1.0,0.0,retained
+linear_nearest_signature,Linear nearest signature,0.05,0.01,81,0.30864197530864196,0.5802469135802469,0.271604938271605,exploratory
+nonlinear_one_sparse,Nonlinear one-sparse,0.05,0.01,81,0.2962962962962963,0.5679012345679012,0.2716049382716049,exploratory
+linear_nearest_signature,Linear nearest signature,0.05,0.05,81,0.5925925925925926,0.8024691358024691,0.2098765432098766,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.05,0.05,81,0.6049382716049383,0.8024691358024691,0.19753086419753085,retained
+linear_nearest_signature,Linear nearest signature,0.05,0.1,81,0.6666666666666666,0.8888888888888888,0.2222222222222222,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.05,0.1,81,0.6666666666666666,0.8888888888888888,0.2222222222222222,retained
+linear_nearest_signature,Linear nearest signature,0.05,0.2,81,0.7777777777777778,0.9382716049382716,0.16049382716049376,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.05,0.2,81,0.7901234567901234,0.9629629629629629,0.1728395061728395,retained
+linear_nearest_signature,Linear nearest signature,0.1,0.01,81,0.2839506172839506,0.4567901234567901,0.1728395061728395,exploratory
+nonlinear_one_sparse,Nonlinear one-sparse,0.1,0.01,81,0.2716049382716049,0.4567901234567901,0.18518518518518517,exploratory
+linear_nearest_signature,Linear nearest signature,0.1,0.05,81,0.5432098765432098,0.7160493827160493,0.1728395061728395,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.1,0.05,81,0.5061728395061729,0.7160493827160493,0.20987654320987648,retained
+linear_nearest_signature,Linear nearest signature,0.1,0.1,81,0.5802469135802469,0.8395061728395061,0.2592592592592592,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.1,0.1,81,0.5925925925925926,0.8395061728395061,0.24691358024691357,retained
+linear_nearest_signature,Linear nearest signature,0.1,0.2,81,0.7654320987654321,0.8765432098765432,0.11111111111111116,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.1,0.2,81,0.7777777777777778,0.9012345679012346,0.12345679012345678,retained
+linear_nearest_signature,Linear nearest signature,0.2,0.01,81,0.16049382716049382,0.4074074074074074,0.24691358024691357,exploratory
+nonlinear_one_sparse,Nonlinear one-sparse,0.2,0.01,81,0.16049382716049382,0.4567901234567901,0.2962962962962963,exploratory
+linear_nearest_signature,Linear nearest signature,0.2,0.05,81,0.37037037037037035,0.6172839506172839,0.24691358024691357,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.2,0.05,81,0.3333333333333333,0.6049382716049383,0.271604938271605,retained
+linear_nearest_signature,Linear nearest signature,0.2,0.1,81,0.48148148148148145,0.7037037037037037,0.22222222222222227,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.2,0.1,81,0.4691358024691358,0.7407407407407407,0.2716049382716049,retained
+linear_nearest_signature,Linear nearest signature,0.2,0.2,81,0.691358024691358,0.8148148148148148,0.12345679012345678,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.2,0.2,81,0.6666666666666666,0.8518518518518519,0.18518518518518523,retained
+linear_nearest_signature,Linear nearest signature,0.5,0.01,81,0.18518518518518517,0.41975308641975306,0.2345679012345679,exploratory
+nonlinear_one_sparse,Nonlinear one-sparse,0.5,0.01,81,0.18518518518518517,0.38271604938271603,0.19753086419753085,exploratory
+linear_nearest_signature,Linear nearest signature,0.5,0.05,81,0.24691358024691357,0.49382716049382713,0.24691358024691357,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.5,0.05,81,0.25925925925925924,0.49382716049382713,0.2345679012345679,retained
+linear_nearest_signature,Linear nearest signature,0.5,0.1,81,0.4074074074074074,0.6296296296296297,0.22222222222222227,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.5,0.1,81,0.41975308641975306,0.6666666666666666,0.24691358024691357,retained
+linear_nearest_signature,Linear nearest signature,0.5,0.2,81,0.5061728395061729,0.7407407407407407,0.23456790123456783,retained
+nonlinear_one_sparse,Nonlinear one-sparse,0.5,0.2,81,0.48148148148148145,0.7407407407407407,0.25925925925925924,retained
+linear_nearest_signature,Linear nearest signature,1.0,0.01,81,0.16049382716049382,0.345679012345679,0.18518518518518517,exploratory
+nonlinear_one_sparse,Nonlinear one-sparse,1.0,0.01,81,0.13580246913580246,0.35802469135802467,0.2222222222222222,exploratory
+linear_nearest_signature,Linear nearest signature,1.0,0.05,81,0.24691358024691357,0.37037037037037035,0.12345679012345678,retained
+nonlinear_one_sparse,Nonlinear one-sparse,1.0,0.05,81,0.2345679012345679,0.41975308641975306,0.18518518518518517,retained
+linear_nearest_signature,Linear nearest signature,1.0,0.1,81,0.345679012345679,0.5185185185185185,0.1728395061728395,retained
+nonlinear_one_sparse,Nonlinear one-sparse,1.0,0.1,81,0.3333333333333333,0.5185185185185185,0.18518518518518517,retained
+linear_nearest_signature,Linear nearest signature,1.0,0.2,81,0.4567901234567901,0.6790123456790124,0.22222222222222227,retained
+nonlinear_one_sparse,Nonlinear one-sparse,1.0,0.2,81,0.49382716049382713,0.7283950617283951,0.23456790123456794,retained
