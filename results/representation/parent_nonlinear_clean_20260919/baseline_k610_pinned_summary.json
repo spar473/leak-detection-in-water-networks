@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-09-19T16:03:22+12:00",
+  "k": 610,
+  "target_nodes": 179,
+  "blas_threads_pinned": true,
+  "purpose": "Like-for-like baseline for the pinned parent-scale run. The retained 9.258 s/trial figure for this rung was measured UNPINNED.",
+  "n_completed": 9,
+  "n_declared": 9,
+  "mean_estimator_internal_seconds": 8.652780055534095,
+  "mean_wallclock_seconds": 10.007769699984541,
+  "mean_evals": 172.11111111111111,
+  "mean_solver_calls": 196.44444444444446,
+  "retained_unpinned_mean_seconds": 9.258439699963978
+}
