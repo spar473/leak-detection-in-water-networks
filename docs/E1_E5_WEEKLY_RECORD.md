@@ -274,6 +274,17 @@ truth generation + 1,728 trials), measured sequentially.
 
 ### 5.5 Results — nonlinear spot-check (the load-bearing finding)
 
+> **Superseded 2026-09-21.** The "0 of 9 at Parent scale" result below, and the
+> reading built on it, are withdrawn. All six rungs were re-measured
+> sequentially, BLAS-pinned and **uncapped**: 9/9 complete at every rung
+> including the 770-node Parent, 54/54 clean, 54/54 correct, mean 1366.0 s per
+> Parent trial. Exact reduction lowers the *cost* of nonlinear inversion by
+> ~140× per trial; it is not what makes the method usable, because the method
+> completes unreduced. The mechanism is a warm start that fails at a threshold
+> between 275 and 370 nodes, not a search that fails to converge. See
+> `results/representation/e5_rungs_clean_20260921/` and the 2026-09-21
+> `docs/RESEARCH_LOG.md` entry. The original text is kept below unaltered.
+
 9 trials per rung (noiseless, one per candidate location). At 179 nodes: 9/9
 completed correctly, mean 9.3 seconds each. **At the 770-node Parent scale:
 0 of 9 trials finished within a declared 45-minute-per-trial cap.** This is

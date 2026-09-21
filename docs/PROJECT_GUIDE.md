@@ -560,6 +560,16 @@ runtime was not established. E4 magnitude recovery is mixed and asymmetric:
 most fitted magnitudes collapse toward zero, while a substantial overestimation
 tail drives its extreme mean error.
 
+**Runtime-ladder update (2026-09-21): the tractability item is now closed.**
+A clean parent-scale runtime was established on 2026-09-19 (9/9, mean 1366.0 s)
+and the remaining four rungs were filled on 2026-09-21, giving 9/9 clean,
+correct trials at all six rungs under one consistent protocol — sequential,
+BLAS-pinned, uncapped, per-trial cleanliness. The per-trial parent-to-179-node
+ratio is 140×, and the mechanism behind it is a warm start that fails at a
+threshold between 275 and 370 nodes rather than degrading with size. Package:
+`results/representation/e5_rungs_clean_20260921/`, which supersedes efig03 and
+efig04 of the 2026-09-15 figure set and adds efig06.
+
 The six rungs resolved from the 610-operation log with no re-run, using
 `node_count(k) = 770 − (prunes + series in the first k operations)`. All six
 declared targets were hit exactly and none required skipping a
@@ -607,17 +617,30 @@ exact and 197/243 Top-3. The original E5 package's 143 hits are explained by
 its old noise mapping (+9 hits when replaced) and tie key (+1 further hit).
 See `docs/E5_CLOSEOUT.md` §5.6.
 
-**Tractability, which is the load-bearing result.** Linear pipeline cost falls
-from 450.1 s at 770 nodes to 5.0 s at 179 nodes, a 90.7× reduction measured
-sequentially, while accuracy does not move. The nonlinear spot-check completed
-9/9 trials at 179 nodes (mean 9.3 s of estimator time) but **0/9 at 770 nodes**,
-where all nine hit a declared 45-minute per-trial cap. The defensible wording is
-about the budget tested, not convergence in principle: exhaustive nonlinear
-one-sparse search did not complete within a 45-minute per-trial budget at parent
-scale in 9 of 9 trials. Timed-out trials are retained in the denominator with
-the evaluation count they reached; none was retried or substituted. Nonlinear
-per-trial times at k=312, 209 and 0 were measured under 24-way concurrency and
-are not per-network runtimes.
+**Cost, which is the load-bearing result.** Linear pipeline cost falls from
+450.1 s at 770 nodes to 5.0 s at 179 nodes, a 90.7× reduction measured
+sequentially, while accuracy does not move. The nonlinear spot-check completes
+**9/9 trials at every one of the six rungs, including the 770-node Parent**,
+and all 54 trials recover the true location (2026-09-21, strictly sequential,
+BLAS pinned, no per-trial cap, per-trial cleanliness). Mean estimator time runs
+9.77 s at 179 nodes to 1366.01 s at 770, a 140× per-trial ratio. Every trial is
+retained in the denominator; none was retried, tolerance-relaxed or substituted.
+
+The earlier statement that the search "did not complete within a 45-minute
+per-trial budget at parent scale in 9 of 9 trials" is **superseded**: that
+result came from trials running 24-at-a-time on a 20-core machine under a cap,
+and is a property of that execution protocol, not of the estimator. Clean
+sequential per-network nonlinear times now exist at every rung, so the earlier
+caveat that "per-trial times at k=312, 209 and 0 were measured under 24-way
+concurrency and are not per-network runtimes" no longer applies.
+
+Evaluation counts are flat across the ladder (172–223 per trial, no trend), so
+the whole of the 140× is per-evaluation cost, not extra search. The mechanism is
+a warm start that fails at a **threshold between 275 and 370 nodes** — sporadic
+and node-specific below (8.9% of calls at 179, 15.6% at 275), universal and
+magnitude-independent above (100% at 370 and every rung beyond). See
+`results/representation/e5_rungs_clean_20260921/` and the 2026-09-21
+`docs/RESEARCH_LOG.md` entry.
 
 **Exact versus approximate.** Any exact prefix sits at ≤ `3.47e-18 m` head
 error; `map_reduced` sits at `0.382 m` — roughly 17 orders of magnitude apart,

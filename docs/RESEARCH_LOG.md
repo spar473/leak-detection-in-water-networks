@@ -1741,6 +1741,14 @@ scale in 9 of 9 trials. The k=0 timeouts reached 223-249 evaluations against
 170.4 for a completed k=610 trial, so they were still searching, not merely slow
 per evaluation.
 
+> **Superseded 2026-09-21.** Both claims in this paragraph are withdrawn. Every
+> rung was re-measured sequentially, BLAS-pinned, with no cap: **9/9 complete at
+> all six rungs**, 54/54 clean, 54/54 correct. The completion figures above were
+> artefacts of a 45-minute cap applied to trials running 24-at-a-time on a
+> 20-core machine. The "still searching" inference compared two non-equivalent
+> counters (kept-fit residual calls vs. all solver calls); evaluation counts are
+> in fact flat across the ladder, 172–223. See the 2026-09-21 entry.
+
 Retention discipline held. All 16 timed-out trials stay in the denominator with
 their elapsed time and the evaluation count reached; none was retried, no
 tolerance was lowered, no case or network was substituted, and the unflattering
@@ -1933,3 +1941,79 @@ history, so no register was created and no numbered entry was invented.
 E5 is now complete: Stage 1 A–G and Stage 2 were executed. A clean parent-scale
 runtime was not established and is not required for the revised claim. The
 frozen predeclaration and all retained evidence packages remain unchanged.
+
+## 2026-09-21 — Multi-rung nonlinear runtime audit: the ladder is filled, and
+## the parent-scale tractability claim is withdrawn
+
+**What was run.** All five previously unaudited rungs (561, 466, 370, 275, 179)
+were re-measured under the current protocol: strictly sequential one trial at a
+time, BLAS pinned to one thread via shell environment, **no timeout at any
+rung**, per-trial CPU-sample cleanliness classification, both evaluation
+counters recorded and labelled separately, every trial retained in the
+denominator. 2 h 40 min total on an Intel i7-14700K. The 770-node parent rung
+was already clean from 2026-09-19 and was not re-run.
+
+Runner: `scripts/representation_study/run_rung_nonlinear_clean.py`, a
+rung-generalised sibling of `run_k0_parent_clean.py`. The latter is left
+byte-for-byte unchanged (sha256 `c005392c…`) because its hash is recorded in the
+retained k=0 manifest. Validated before use by reproducing the retained k=610
+results bit-identically — same eval counts, same solver calls, same `q_hat` to
+the last bit, same predictions.
+
+**Result: 54/54 trials completed, 54/54 clean, 54/54 recovered the true
+location.** Nothing timed out, because nothing was capped.
+
+| nodes | k | mean estimator | evals | solver calls | calls/eval | s/eval |
+|------:|--:|---------------:|------:|-------------:|-----------:|-------:|
+| 179 | 610 | 9.77 s | 172.1 | 196.4 | 1.14× | 0.057 |
+| 275 | 512 | 23.81 s | 172.9 | 217.2 | 1.26× | 0.138 |
+| 370 | 413 | 231.30 s | 207.1 | 527.4 | 2.55× | 1.117 |
+| 466 | 312 | 283.61 s | 208.6 | 502.3 | 2.41× | 1.360 |
+| 561 | 209 | 497.96 s | 223.1 | 557.1 | 2.50× | 2.232 |
+| 770 | 0 | 1366.01 s | 212.2 | 666.1 | 3.14× | 6.437 |
+
+**Withdrawn.** The claim "exhaustive nonlinear one-sparse search did not
+complete within a 45-minute per-trial budget at parent scale in 9 of 9 trials"
+was true of the run it described but is not a property of the estimator. Run
+uncapped and uncontended, all nine parent trials complete in a mean of 22 m 46 s.
+The budget-bounded wording was the correct hedge on the evidence then available;
+it is now simply superseded. Also withdrawn: the inference that capped parent
+trials were "still searching, not merely slow per evaluation". That compared
+kept-fit residual calls against all-solver-calls — two different quantities.
+Evaluation counts are flat across the whole ladder (172–223, no trend against
+node count), so the entire 140× parent-scale per-trial cost is per-evaluation
+cost, not search effort. This is the same counter conflation already recorded
+against E5 closeout §6.4.
+
+**New finding — the warm start fails at a threshold, not gradually.** The
+baseline-head warm start in `full_heads` changes character between **275 and
+370 nodes**. Below it the failure is sporadic and node-specific: 8.9% of calls
+at 179 nodes, 15.6% at 275, confined to a few candidates and scattered across
+magnitudes. Above it it is universal and magnitude-independent: 100% at every
+candidate and every leak magnitude from 0.01 to 0.30 of total demand, at 370
+nodes and every rung beyond. Two independent lines of evidence agree on the
+boundary — a read-only probe replicating `full_heads`' control flow over a
+9-candidate × 5-magnitude grid per rung, and the production runs' own two
+counters, where solver calls per kept evaluation steps 1.26× → 2.55× across the
+identical gap. The second needs no probe at all. The six rungs bracket the
+threshold to 275–370 nodes but do not resolve where inside that interval it
+falls.
+
+One earlier reading is retracted: a first probe sampling only the true magnitude
+suggested 370 nodes cost more per call than 466. Across the full magnitude grid
+and in the production runs no such inversion survives; cost per kept evaluation
+is monotone in node count at every rung.
+
+**Figures.** `results/representation/e5_rungs_clean_20260921/figures/` supersedes
+efig03 and efig04 and adds efig06. The 2026-09-15 versions are left in place as
+the record of what was originally reported; nothing in
+`results/representation/e5_20260915/` was modified. efig01, efig02 and efig05
+are built from the forward-solve prefix curve, not the rung trials, and are
+unaffected.
+
+**Unchanged.** The 243-trial locked evaluation partition, the frozen
+predeclaration (`b4ce5b62…`), and every retained evidence package. The two
+deferred defects — `--pin-blas` being a no-op, and the pre-registration gate
+counting its own output directory — remain unfixed by agreement; the new runner
+works around the first by recording the observed thread environment rather than
+the flag value.

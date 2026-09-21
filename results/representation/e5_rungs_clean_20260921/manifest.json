@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-09-21T21:31:00+12:00",
+  "package": "E5 rung-ladder figures rebuilt on the clean nonlinear dataset",
+  "supersedes": {
+    "path": "results/representation/e5_20260915/figures",
+    "figures": [
+      "efig03_speed_vs_accuracy",
+      "efig04_nonlinear_tractability"
+    ],
+    "left_in_place": true,
+    "why": [
+      "efig04 as built on 2026-09-15 reported 0/9 trials completing at 770 nodes, 3/9 at",
+      "561 and 8/9 at 466, and concluded the nonlinear one-sparse search 'stops being",
+      "tractable before Parent scale'. Every one of those failures was a 45-minute",
+      "wall-clock cap applied to trials running 24-at-a-time on a 20-core machine.",
+      "Re-run strictly sequentially, BLAS-pinned, with no cap, all 9 complete at all 6",
+      "rungs and all 54 recover the true location. The figure's conclusion was an",
+      "artefact of its execution protocol.",
+      "That figure also annotated 170 evals for a completed 179-node trial against 238",
+      "'reached' by a capped Parent trial and inferred the Parent trials were 'still",
+      "searching'. Those are two different counters (kept-fit residual calls vs all",
+      "solver calls); the inference does not follow. Evaluation counts are in fact flat",
+      "across the ladder (172-223).",
+      "efig03's plotted values are unchanged. Only its claim boundary moved: it",
+      "previously justified omitting nonlinear times because the larger rungs 'were",
+      "measured under 24-way concurrency and are not per-network runtimes'. Clean",
+      "sequential per-network times now exist at every rung, so that is now a scope",
+      "choice rather than a data limitation."
+    ]
+  },
+  "not_superseded": {
+    "figures": [
+      "efig01_head_error_staircase",
+      "efig02_structural_staircase",
+      "efig05_forward_solve_runtime"
+    ],
+    "why": "Built from 1G_continuous_curve/prefix_curve.csv, not from the nonlinear rung trials. Unaffected by this dataset."
+  },
+  "execution_protocol": {
+    "mode": "strictly sequential, one trial subprocess at a time",
+    "timeout_seconds_per_trial": null,
+    "blas_threads_pinned": true,
+    "blas_mechanism": "shell environment variables; the --pin-blas flag is a known no-op",
+    "cleanliness": "per-trial CPU sampling, never pooled across trials",
+    "denominator_rule": "All 9 declared trials retained at every rung; none dropped or imputed",
+    "machine": "Intel Core i7-14700K, 20 physical / 28 logical cores"
+  },
+  "results": {
+    "trials_declared": 54,
+    "trials_completed": 54,
+    "trials_clean": 54,
+    "top1_over_completed": 1.0
+  },
+  "source": {
+    "head": "46785685d31d6e2fde3dd4dbd8c1f0e2734263ba",
+    "branch": "s2-research-final",
+    "status_porcelain": "?? results/representation/e5_rungs_clean_20260921/\n?? results/representation/rung179_nonlinear_clean_20260921/\n?? results/representation/rung275_nonlinear_clean_20260921/\n?? results/representation/rung370_nonlinear_clean_20260921/\n?? results/representation/rung466_nonlinear_clean_20260921/\n?? results/representation/rung561_nonlinear_clean_20260921/\n?? scripts/representation_study/build_e5_rungs_clean_figures.py\n?? scripts/representation_study/run_rung_nonlinear_clean.py"
+  },
+  "input_artefacts": {
+    "results/representation/parent_nonlinear_clean_20260919/k0_trials.jsonl": "980fed586ee9452697c593bedbb7229e6b12cf1ed372d8a2280726f3b108dcab",
+    "results/representation/rung561_nonlinear_clean_20260921/k209_trials.jsonl": "1ff76888e063ef7ea096175bcd962021a20c9aca9ff769e3a300068e9ccca322",
+    "results/representation/rung466_nonlinear_clean_20260921/k312_trials.jsonl": "18533302aff5e56ddfb379dd27c2067a1d6e845516334b664ac351f0d3ccb0f9",
+    "results/representation/rung370_nonlinear_clean_20260921/k413_trials.jsonl": "f537c90eb02b27b460ffe80b147b93a69e6f3f9bff6e0def1f1758dc6b444728",
+    "results/representation/rung275_nonlinear_clean_20260921/k512_trials.jsonl": "6228ee466ffb3ac044d027d03cc554c0351c91440499fc96adb34743b91f476a",
+    "results/representation/rung179_nonlinear_clean_20260921/k610_trials.jsonl": "235297bd4eb83e9a82cd71db96239c7dbe59596c132e3da608aae62efde8b32e"
+  },
+  "probe_artefact": {
+    "warm_start_retry_probe.json": "a54f9292ec42b73dd04be4d6eb519e3e371c15f9965b26bf41e9c6f21182ab79"
+  },
+  "generator": "scripts/representation_study/build_e5_rungs_clean_figures.py",
+  "generator_sha256": "9adaa269bac2e436637955462364a00c40e50ed829a312fa5a9f4eeece747123",
+  "no_solver_runs_in_figure_build": true,
+  "no_retained_evidence_modifications": true
+}

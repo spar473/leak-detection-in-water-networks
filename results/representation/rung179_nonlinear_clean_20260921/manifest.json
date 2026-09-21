@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-09-21T12:36:37.835162+12:00",
+  "run_scope": {
+    "cell": "E5 Stage 1F-b nonlinear spot-check, k=610 (179-node) rung ONLY",
+    "k": 610,
+    "target_nodes": 179,
+    "locations": [
+      "PN0399",
+      "PN0048",
+      "PN0609",
+      "PN0192",
+      "PN0520",
+      "PN0466",
+      "PN0344",
+      "PN0019",
+      "PN0061"
+    ],
+    "n_trials": 9,
+    "state": 114,
+    "magnitude_fraction": 0.1,
+    "noise_sigma": 0.0,
+    "not_in_scope": "The 243-trial locked evaluation partition is untouched. This is a one-off diagnostic/production run for the k=610 cell only."
+  },
+  "execution": {
+    "mode": "strictly sequential, one trial subprocess at a time",
+    "timeout_seconds_per_trial": null,
+    "timeout_note": "No cap. The 45-minute cap in build_e5_1f_nonlinear.TRIAL_TIMEOUT_SECONDS is deliberately not applied here.",
+    "poll_seconds": 60.0,
+    "blas_threads_pinned": true,
+    "blas_thread_env_observed": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "pin_blas_flag_passed": false,
+    "blas_note": "blas_threads_pinned reports the ACTUAL thread environment of this process, read from os.environ at manifest time - not the --pin-blas flag. The flag is a known no-op (it registers in argparse but never sets the thread variables); it is recorded separately as pin_blas_flag_passed and must not be used to infer thread policy. This run pins BLAS to 1 thread via shell environment variables, matching the clean k=0 parent run of 2026-09-19."
+  },
+  "estimator_configuration": {
+    "worker": "build_e5_1f_nonlinear._worker (unchanged, imported)",
+    "epsilon": 1e-05,
+    "finite_difference_method": "forward",
+    "solver_profile": "operational",
+    "tolerance": 1e-06,
+    "root_tolerance": 1e-12,
+    "max_magnitude_fraction": 0.3,
+    "nonlinear_tie_tolerance": 1e-09
+  },
+  "seeds": {
+    "study_seed": 20260814,
+    "linear_tie_seed": 20260815,
+    "packed_seed": 20260907,
+    "note": "This cell is noiseless and the estimator is deterministic given the network and observation; seeds are recorded for completeness."
+  },
+  "source": {
+    "head": "46785685d31d6e2fde3dd4dbd8c1f0e2734263ba",
+    "branch": "s2-research-final",
+    "status_porcelain": "?? scripts/representation_study/run_rung_nonlinear_clean.py"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "executable": "C:\\Users\\User\\Documents\\P4P\\.venv\\Scripts\\python.exe",
+    "numpy": "2.0.0",
+    "scipy": "1.14.0",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "logical_cpu_count": 28,
+    "physical_cpu_count": 20,
+    "lock_file": "requirements-lock.txt"
+  },
+  "predeclaration": {
+    "path": "docs/STAGE1_PREDECLARATION.md",
+    "sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+    "config_declared_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d"
+  },
+  "input_artefacts": {
+    "leak_candidate_records.csv": "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb"
+  },
+  "script_sha256": "5aba4c281ca3be9a2e6db1b72b85edd0955be8ad9aa8376521e259efd2e938eb",
+  "worker_script_sha256": "1695aa3a469ab7e22383117b05a4c8ac3079444340db71890a144992370b71c2",
+  "denominator_rule": "All 9 declared trials are retained. A non-converging or failed trial stays in the denominator and is never dropped or imputed."
+}

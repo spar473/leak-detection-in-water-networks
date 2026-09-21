@@ -1,0 +1,88 @@
+{
+  "figures": [
+    {
+      "name": "efig03_speed_vs_accuracy",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "main",
+      "caption": "Cost against accuracy for the linear nearest-signature estimator across the six exact-reduction rungs. Left axis, logarithmic: wall-clock for the complete linear pipeline at that network size (sensitivity-matrix build, clean-truth generation and 1,728 scored trials), falling from 450.1 s at 770 nodes to 5.0 s at 179 nodes, a factor of 90.7. Right axis: Top-1 macro accuracy, identical at 0.47395833 at every rung; the six rungs also agree trial-for-trial, 1,728 of 1,728 identical predicted locations. Nonlinear per-trial times are not overlaid here because the two arms differ by three orders of magnitude and by protocol; they are reported in efig04 and efig06. Synthetic single-leak study; 12 fixed sensors, nine candidate locations, grid pooled over four magnitudes and six noise levels.",
+      "claim_boundary": "The k=610 retained 0.1 mm cell reproduces the published E3 linear arm; the pooled accuracy shown here spans all four magnitudes and six noise levels and should not be substituted for that retained-cell value. The timing is a pipeline-cost ratio, not a controlled single-solve benchmark. The earlier version of this figure justified omitting the nonlinear times by saying the larger rungs 'were measured under 24-way concurrency and are not per-network runtimes'. That defect no longer applies: clean sequential per-network nonlinear times now exist at all six rungs. The omission here is a scope choice, not a data limitation.",
+      "generator": "scripts\\representation_study\\build_e5_rungs_clean_figures.py",
+      "generator_sha256": "9adaa269bac2e436637955462364a00c40e50ed829a312fa5a9f4eeece747123",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_rungs_clean_20260921\\figures\\tables\\speed_vs_accuracy.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig03_speed_vs_accuracy.pdf": "d25a43514c76ff374c39e453aa0d452524d4aae66fa059a0f6aedae8e1eb8270",
+        "efig03_speed_vs_accuracy.svg": "a2052ed1a5ee02fb88b676b699de2b5098b8f52cb7fd42b16f4eeea86cb060e9",
+        "efig03_speed_vs_accuracy.png": "a8ebffb775ca833d082e6499cd8b25b13d4924850db7026904add7c065abbb47"
+      },
+      "source_sha256": {
+        "results\\representation\\e5_20260915\\1F_linear\\1F_linear_summary.json": "83f4fdb135768d0d26279b773249ee9458ca77436ad1c989196c1d3fd9050eb9"
+      },
+      "supersedes": "results/representation/e5_20260915/figures/efig03_speed_vs_accuracy",
+      "superseded_version_left_in_place": true
+    },
+    {
+      "name": "efig04_nonlinear_tractability",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "main",
+      "caption": "Completion of the declared nonlinear one-sparse spot-check across the six exact-reduction rungs: nine noiseless trials per rung (9 locations, magnitude 0.10, demand state 114), run strictly sequentially with BLAS pinned to one thread and no per-trial wall-clock cap. All nine trials complete at all six rungs, including the 770-node Parent, and all 54 recover the true location. Mean hydraulic evaluations are annotated and are flat across the ladder (172 at 179 nodes to 223 at 561, no trend against node count), so the growth in wall-clock is per-evaluation cost rather than additional search effort - see efig06. Every trial is retained in the denominator; none was retried, tolerance-relaxed or substituted.",
+      "claim_boundary": "This figure reports completion under the declared cell, not a general tractability guarantee: one demand state, one magnitude, nine candidate locations, noiseless. It supersedes the 2026-09-15 version of efig04, which reported 0 of 9 completing at 770 nodes and inferred that Parent trials were 'still searching'. Both claims were artefacts of that run's protocol - a 45-minute cap applied to trials executing 24-at-a-time on a 20-core machine - and the 'still searching' inference additionally compared two non-equivalent counters. The superseded figure is left in place at results/representation/e5_20260915/figures/ as the record of what was originally reported.",
+      "generator": "scripts\\representation_study\\build_e5_rungs_clean_figures.py",
+      "generator_sha256": "9adaa269bac2e436637955462364a00c40e50ed829a312fa5a9f4eeece747123",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_rungs_clean_20260921\\figures\\tables\\nonlinear_tractability.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig04_nonlinear_tractability.pdf": "b840ab26ec957d9e825d64b1b6f8d38ce319034882e047a83d40aa1d7a130b17",
+        "efig04_nonlinear_tractability.svg": "3d6b0a8406f89587090637277ed0dcafa065128cdc9c4eec1af7c2982c4ba0d9",
+        "efig04_nonlinear_tractability.png": "46c6e3d2dca183c1e1c058fae580a42f8b018767f52e78860a325c917315d00c"
+      },
+      "source_sha256": {
+        "results\\representation\\parent_nonlinear_clean_20260919\\k0_trials.jsonl": "980fed586ee9452697c593bedbb7229e6b12cf1ed372d8a2280726f3b108dcab",
+        "results\\representation\\rung561_nonlinear_clean_20260921\\k209_trials.jsonl": "1ff76888e063ef7ea096175bcd962021a20c9aca9ff769e3a300068e9ccca322",
+        "results\\representation\\rung466_nonlinear_clean_20260921\\k312_trials.jsonl": "18533302aff5e56ddfb379dd27c2067a1d6e845516334b664ac351f0d3ccb0f9",
+        "results\\representation\\rung370_nonlinear_clean_20260921\\k413_trials.jsonl": "f537c90eb02b27b460ffe80b147b93a69e6f3f9bff6e0def1f1758dc6b444728",
+        "results\\representation\\rung275_nonlinear_clean_20260921\\k512_trials.jsonl": "6228ee466ffb3ac044d027d03cc554c0351c91440499fc96adb34743b91f476a",
+        "results\\representation\\rung179_nonlinear_clean_20260921\\k610_trials.jsonl": "235297bd4eb83e9a82cd71db96239c7dbe59596c132e3da608aae62efde8b32e"
+      },
+      "supersedes": "results/representation/e5_20260915/figures/efig04_nonlinear_tractability",
+      "superseded_version_left_in_place": true
+    },
+    {
+      "name": "efig06_warm_start_threshold",
+      "surface": "paper",
+      "status": "candidate, not journal-final",
+      "suggested_placement": "main",
+      "caption": "Where the nonlinear cost actually goes. Left, solid: the fraction of full_heads calls whose baseline-head warm start misses the relative-continuity tolerance and falls through to the make_presolve fallback, measured over a 9-candidate x 5-magnitude grid per rung. The transition is a threshold between 275 and 370 nodes, not a gradual degradation: below it the failure is sporadic and node-specific (9% at 179 nodes, 16% at 275, confined to a few candidates and scattered across magnitudes), while above it it is universal and magnitude-independent (100% at every candidate and every magnitude from 0.01 to 0.30 of total demand, at 370 nodes and every rung beyond). Left, dashed: the same boundary recovered from the production runs alone, with no probe - solver calls per kept evaluation steps from 1.26x to 2.55x across the identical gap, each evaluation going from roughly one solve to two. Right: estimator seconds per kept evaluation, rising monotonically from 0.057 s at 179 nodes to 6.437 s at 770. Because evaluation counts are flat across the ladder (efig04), this per-evaluation term accounts for the whole of the 140x parent-scale per-trial cost.",
+      "claim_boundary": "The retry rate is probe-measured, not recorded by the production estimator, which counts solves but not which of them took the fallback; the probe replicates full_heads' control flow read-only and is deterministic, but it samples a five-point magnitude grid where the estimator's optimiser sweeps continuously. The solver-calls-per-evaluation series carries no such caveat and is the primary evidence for the threshold location. The threshold is bracketed to the interval 275-370 nodes; these six rungs do not resolve where inside that interval it falls. Per-evaluation seconds are machine-specific (Intel i7-14700K, BLAS pinned to one thread, sequential) and are a cost ratio across rungs, not a portable benchmark.",
+      "generator": "scripts\\representation_study\\build_e5_rungs_clean_figures.py",
+      "generator_sha256": "9adaa269bac2e436637955462364a00c40e50ed829a312fa5a9f4eeece747123",
+      "predeclaration_sha256": "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d",
+      "plotted_table": "results\\representation\\e5_rungs_clean_20260921\\figures\\tables\\warm_start_threshold.csv",
+      "no_solver_runs": true,
+      "manual_values_used": false,
+      "no_retained_evidence_modifications": true,
+      "outputs": {
+        "efig06_warm_start_threshold.pdf": "afbfb3fd4479c5f690a8f0abda7caf3795a6fe2bfceac0a4ae6cd7fbec155332",
+        "efig06_warm_start_threshold.svg": "0ebd09132935a09298b4778f5dd724b3b37b1b7beb4c0cdaef2e9ac92987ac49",
+        "efig06_warm_start_threshold.png": "592a5fb4ab60616e56f30ae6e59661d44ac68b7f5ad82f91afbaf5974db914fa"
+      },
+      "source_sha256": {
+        "results\\representation\\parent_nonlinear_clean_20260919\\k0_trials.jsonl": "980fed586ee9452697c593bedbb7229e6b12cf1ed372d8a2280726f3b108dcab",
+        "results\\representation\\rung561_nonlinear_clean_20260921\\k209_trials.jsonl": "1ff76888e063ef7ea096175bcd962021a20c9aca9ff769e3a300068e9ccca322",
+        "results\\representation\\rung466_nonlinear_clean_20260921\\k312_trials.jsonl": "18533302aff5e56ddfb379dd27c2067a1d6e845516334b664ac351f0d3ccb0f9",
+        "results\\representation\\rung370_nonlinear_clean_20260921\\k413_trials.jsonl": "f537c90eb02b27b460ffe80b147b93a69e6f3f9bff6e0def1f1758dc6b444728",
+        "results\\representation\\rung275_nonlinear_clean_20260921\\k512_trials.jsonl": "6228ee466ffb3ac044d027d03cc554c0351c91440499fc96adb34743b91f476a",
+        "results\\representation\\rung179_nonlinear_clean_20260921\\k610_trials.jsonl": "235297bd4eb83e9a82cd71db96239c7dbe59596c132e3da608aae62efde8b32e",
+        "results\\representation\\e5_rungs_clean_20260921\\warm_start_retry_probe.json": "a54f9292ec42b73dd04be4d6eb519e3e371c15f9965b26bf41e9c6f21182ab79"
+      }
+    }
+  ]
+}

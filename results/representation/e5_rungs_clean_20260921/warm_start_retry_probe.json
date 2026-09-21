@@ -1,0 +1,196 @@
+{
+  "what_this_is": "Warm-start retry rate per rung, measured by a READ-ONLY probe that replicates ExactPackedProbe.full_heads' control flow inline (scripts/research_pipeline/packed_probes.py lines 32-35) so the make_presolve fallback branch is directly observable. No solver, optimiser or estimator code was modified or monkeypatched.",
+  "why_it_is_needed": "The production worker records solver_calls_total_reached but not WHICH solves took the fallback, so the retry rate is not recoverable from the trial JSONL alone.",
+  "grid": "9 declared candidates x 5 leak magnitudes (0.01, 0.05, 0.10, 0.20, 0.30 of total consumer demand); 0.10 is the true value, 0.30 is CONFIG.max_magnitude_fraction",
+  "determinism": "Deterministic and exactly repeatable; repeated calls on a node reproduce.",
+  "blas_threads_pinned": true,
+  "measured_at": "2026-09-21",
+  "rungs": [
+    {
+      "k": 610,
+      "n_nodes": 179,
+      "n_edges": 259,
+      "n_probe_calls": 45,
+      "n_retried": 4,
+      "retry_rate": 0.08888888888888889,
+      "retry_by_magnitude_fraction": {
+        "0.01": 0.0,
+        "0.05": 0.1111111111111111,
+        "0.1": 0.3333333333333333,
+        "0.2": 0.0,
+        "0.3": 0.0
+      },
+      "retry_count_by_node_index": {
+        "2": 1,
+        "5": 1,
+        "8": 0,
+        "28": 2,
+        "60": 0,
+        "68": 0,
+        "87": 0,
+        "108": 0,
+        "134": 0
+      },
+      "mean_seconds_per_full_heads_call": 0.03529174545441161,
+      "mean_warm_start_seconds": 0.03396776364057918,
+      "mean_fallback_seconds": 0.0013239818138324401,
+      "mean_warm_start_nfev": 952.5454545454545,
+      "mean_fallback_nfev": 182.0
+    },
+    {
+      "k": 512,
+      "n_nodes": 275,
+      "n_edges": 357,
+      "n_probe_calls": 45,
+      "n_retried": 7,
+      "retry_rate": 0.15555555555555556,
+      "retry_by_magnitude_fraction": {
+        "0.01": 0.1111111111111111,
+        "0.05": 0.0,
+        "0.1": 0.4444444444444444,
+        "0.2": 0.1111111111111111,
+        "0.3": 0.1111111111111111
+      },
+      "retry_count_by_node_index": {
+        "2": 1,
+        "5": 2,
+        "8": 1,
+        "28": 1,
+        "60": 0,
+        "68": 0,
+        "87": 0,
+        "108": 0,
+        "154": 2
+      },
+      "mean_seconds_per_full_heads_call": 0.11959582959852097,
+      "mean_warm_start_seconds": 0.1151718341385607,
+      "mean_fallback_seconds": 0.004423995459960265,
+      "mean_warm_start_nfev": 1723.3636363636363,
+      "mean_fallback_nfev": 278.0
+    },
+    {
+      "k": 413,
+      "n_nodes": 370,
+      "n_edges": 456,
+      "n_probe_calls": 45,
+      "n_retried": 45,
+      "retry_rate": 1.0,
+      "retry_by_magnitude_fraction": {
+        "0.01": 1.0,
+        "0.05": 1.0,
+        "0.1": 1.0,
+        "0.2": 1.0,
+        "0.3": 1.0
+      },
+      "retry_count_by_node_index": {
+        "2": 5,
+        "5": 5,
+        "8": 5,
+        "28": 5,
+        "60": 5,
+        "76": 5,
+        "129": 5,
+        "172": 5,
+        "249": 5
+      },
+      "mean_seconds_per_full_heads_call": 0.9516849635825069,
+      "mean_warm_start_seconds": 0.8111829544862055,
+      "mean_fallback_seconds": 0.14050200909630142,
+      "mean_warm_start_nfev": 2834.6136363636365,
+      "mean_fallback_nfev": 373.0
+    },
+    {
+      "k": 312,
+      "n_nodes": 466,
+      "n_edges": 557,
+      "n_probe_calls": 45,
+      "n_retried": 45,
+      "retry_rate": 1.0,
+      "retry_by_magnitude_fraction": {
+        "0.01": 1.0,
+        "0.05": 1.0,
+        "0.1": 1.0,
+        "0.2": 1.0,
+        "0.3": 1.0
+      },
+      "retry_count_by_node_index": {
+        "2": 5,
+        "5": 5,
+        "8": 5,
+        "30": 5,
+        "133": 5,
+        "172": 5,
+        "225": 5,
+        "268": 5,
+        "345": 5
+      },
+      "mean_seconds_per_full_heads_call": 1.141910690930672,
+      "mean_warm_start_seconds": 0.8910799954636869,
+      "mean_fallback_seconds": 0.25083069546698505,
+      "mean_warm_start_nfev": 2005.5,
+      "mean_fallback_nfev": 469.0
+    },
+    {
+      "k": 209,
+      "n_nodes": 561,
+      "n_edges": 660,
+      "n_probe_calls": 45,
+      "n_retried": 45,
+      "retry_rate": 1.0,
+      "retry_by_magnitude_fraction": {
+        "0.01": 1.0,
+        "0.05": 1.0,
+        "0.1": 1.0,
+        "0.2": 1.0,
+        "0.3": 1.0
+      },
+      "retry_count_by_node_index": {
+        "9": 5,
+        "26": 5,
+        "36": 5,
+        "125": 5,
+        "228": 5,
+        "267": 5,
+        "320": 5,
+        "363": 5,
+        "440": 5
+      },
+      "mean_seconds_per_full_heads_call": 1.7315877022496848,
+      "mean_warm_start_seconds": 1.3068096658998085,
+      "mean_fallback_seconds": 0.4247780363498764,
+      "mean_warm_start_nfev": 2047.4545454545455,
+      "mean_fallback_nfev": 564.0
+    },
+    {
+      "k": 0,
+      "n_nodes": 770,
+      "n_edges": 869,
+      "n_probe_calls": 45,
+      "n_retried": 45,
+      "retry_rate": 1.0,
+      "retry_by_magnitude_fraction": {
+        "0.01": 1.0,
+        "0.05": 1.0,
+        "0.1": 1.0,
+        "0.2": 1.0,
+        "0.3": 1.0
+      },
+      "retry_count_by_node_index": {
+        "19": 5,
+        "48": 5,
+        "61": 5,
+        "192": 5,
+        "344": 5,
+        "399": 5,
+        "466": 5,
+        "520": 5,
+        "609": 5
+      },
+      "mean_seconds_per_full_heads_call": 3.5837145932018757,
+      "mean_warm_start_seconds": 2.6337152636419474,
+      "mean_fallback_seconds": 0.9499993295599283,
+      "mean_warm_start_nfev": 2316.7045454545455,
+      "mean_fallback_nfev": 773.0
+    }
+  ]
+}
