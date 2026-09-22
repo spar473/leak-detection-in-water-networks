@@ -1,0 +1,6 @@
+posthoc,pool_size,contrast,difference,ci_low,ci_high,confidence,resamples_B,seed,n_states,clustering
+True,9,linear_nearest_signature - nonlinear_one_sparse,0.0030864197530864335,-0.010802469135802406,0.020852623456790054,0.95,2000,20260802,3,"state_id -> case_id -> (sigma_mm, replicate)"
+True,20,linear_nearest_signature - nonlinear_one_sparse,-0.008904320987654313,-0.023072916666666544,0.00839853395061725,0.95,2000,20260802,3,"state_id -> case_id -> (sigma_mm, replicate)"
+True,45,linear_nearest_signature - nonlinear_one_sparse,-0.03203703703703714,-0.06469328703703701,-0.0014324845679012691,0.95,2000,20260802,3,"state_id -> case_id -> (sigma_mm, replicate)"
+True,90,linear_nearest_signature - nonlinear_one_sparse,-0.04970679012345686,-0.0936886574074074,-0.013687885802469107,0.95,2000,20260802,3,"state_id -> case_id -> (sigma_mm, replicate)"
+True,178,linear_nearest_signature - nonlinear_one_sparse,-0.06095679012345678,-0.11651234567901231,-0.019290123456790126,0.95,2000,20260802,3,"state_id -> case_id -> (sigma_mm, replicate)"

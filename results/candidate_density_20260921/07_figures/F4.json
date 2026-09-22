@@ -1,0 +1,53 @@
+{
+  "aggregation": "declared macro coverage and mean Parent incident-pipe burden",
+  "caption_draft": "Top-k coverage declines with pool size even as mean survey burden at fixed k becomes smaller, a post-hoc sign that the selected nodes cluster more tightly in larger pools. Curves connect k=1-10 and symbols distinguish the five candidate pools. Burden is Parent incident-pipe length and the candidate universe is exact_reduced.",
+  "figure_id": "F4",
+  "filters": "headline magnitudes; k\u2264min(10,P)",
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/figures.py",
+    "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+  },
+  "n_per_plotted_point": "1296 trials per endpoint point; 50-chain summaries at P20/P45/P90",
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_report.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_report.png",
+      "pixel_dimensions": [
+        2004,
+        2001
+      ]
+    },
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_slides.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_slides.png",
+      "pixel_dimensions": [
+        2530,
+        2062
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/candidate_density_20260921/06_tables/set_coverage_burden.csv",
+      "sha256": "a8768c90e802c9d49adf68feee45ba5eed2919668a160a9f23820d83256c451c"
+    },
+    {
+      "path": "results/candidate_density_20260921/06_tables/set_coverage_burden_curve.csv",
+      "sha256": "5b92e92fa7e6d17795a4a591ae90eca71f02effdf480af5646e487f58f86d4a2"
+    }
+  ],
+  "status": "declared metrics + post-hoc interpretation",
+  "uncertainty": "curves show declared means; chain uncertainty retained in source tables"
+}

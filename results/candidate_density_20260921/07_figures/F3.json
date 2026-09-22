@@ -1,0 +1,57 @@
+{
+  "aggregation": "mean over states/magnitudes for separability and over retained trial rows for accuracy",
+  "caption_draft": "Larger pools place more candidates inside the true node's separability set, and accuracy falls as that set grows. The pre-declared Spearman associations use 45 pool-by-location points and are confounded with P; the fitted y=cP overlay is explicitly post-hoc. Headline magnitudes only.",
+  "figure_id": "F3",
+  "filters": "headline magnitudes; 45 pool\u00d7truth-location points",
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/figures.py",
+    "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+  },
+  "n_per_plotted_point": "45 points per estimator; nine truth locations at five pools",
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F3_mechanism_report.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F3_mechanism_report.png",
+      "pixel_dimensions": [
+        2015,
+        1356
+      ]
+    },
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F3_mechanism_slides.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F3_mechanism_slides.png",
+      "pixel_dimensions": [
+        2622,
+        1384
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/candidate_density_20260921/06_tables/structural_separability_sets.csv",
+      "sha256": "938216bd07705ab3e1c80c9f1f43f928d3c105a8295c85de6860848735b1a75d"
+    },
+    {
+      "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+    },
+    {
+      "path": "results/candidate_density_20260921/06_tables/h2_separability_spearman.json",
+      "sha256": "aa95a86f5ea0044e5ffcdf6fd981822470fe34e974528d2b1d2ebf10c8773485"
+    }
+  ],
+  "status": "declared + labelled post-hoc overlay",
+  "uncertainty": "descriptive; no inferential interval"
+}

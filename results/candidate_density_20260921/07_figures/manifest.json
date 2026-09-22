@@ -1,0 +1,745 @@
+{
+  "commit": "608f1afec5f440fb5c7f00e5d4036031e4a9b386",
+  "design_contract": {
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "palette": "UoA/P4P tokens: Navy and Blue estimator identities; canonical White-Azure-Navy ordered pool ramp",
+    "png_dpi": 300,
+    "report_titles": "caption carries message; no figure-level supertitle",
+    "slide_titles": "assertion-style figure title",
+    "surfaces": [
+      "report",
+      "slides"
+    ]
+  },
+  "environment": {
+    "matplotlib": "3.11.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "python_executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "python_version": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "figures": [
+    {
+      "aggregation": "declared table means; P20/45/90 p5-p95 across 50 chains; endpoint state/case/replicate bootstrap; chance canonicalised to protocol-exact 1/P after source validation within 1e-15",
+      "caption_draft": "Top-1 accuracy decreases as the exact-reduced candidate pool expands, while its advantage over 1/P chance increases. Lines are the two fixed estimators; shading is the 5th-95th percentile across 50 nested chains and endpoint bars are 95% state-case-replicate bootstrap intervals. Headline magnitudes only; nine truth sites and 12 sensors are fixed.",
+      "figure_id": "F1",
+      "filters": "headline magnitudes 0.05/0.10/0.20; macro top-1 over nine truth locations",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/F1.json",
+      "metadata_sha256": "848db90c91517b0f33b2dd0b07b2ca6ca468e43e4494cb3c72dbaaddc7ef12b8",
+      "n_per_plotted_point": "1296 trials per estimator at endpoint rungs; 50 chains at P20/P45/P90",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F1_accuracy_vs_pool_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F1_accuracy_vs_pool_report.png",
+          "pixel_dimensions": [
+            2004,
+            1370
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F1_accuracy_vs_pool_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F1_accuracy_vs_pool_slides.png",
+          "pixel_dimensions": [
+            2532,
+            1403
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/06_tables/point_top1_accuracy.csv",
+          "sha256": "b34833aa9e449c181f81c3cc68dea3172bf415387ca7850778b8d012b34c8673"
+        },
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        }
+      ],
+      "status": "declared",
+      "uncertainty": "5th-95th chain percentiles at P20/45/90; 95% hierarchical bootstrap CIs at P9/P178 (B=2000, seed=20260802)"
+    },
+    {
+      "aggregation": "pre-declared paired hierarchical bootstrap",
+      "caption_draft": "Both estimators lose more than the pre-declared 0.05 margin when the pool expands from 9 to 178, so H1 is supported. Points are paired differences and bars are 95% hierarchical bootstrap intervals; the grey band is the +/-0.05 equivalence region. Inference has only three top-level demand-state clusters.",
+      "figure_id": "F2",
+      "filters": "headline magnitudes; paired P178 minus P9 contrast",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/F2.json",
+      "metadata_sha256": "067d005dd71bf1859d5dc7b59c6447bd551c2e1edc7af8ecb567df6ea5af6d93",
+      "n_per_plotted_point": "1296 paired trials per pool and estimator; 3 top-level state clusters",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_report.png",
+          "pixel_dimensions": [
+            2300,
+            1040
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_slides.png",
+          "pixel_dimensions": [
+            3018,
+            1068
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/06_tables/primary_claim.json",
+          "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+        }
+      ],
+      "status": "confirmatory",
+      "uncertainty": "95% CI, B=2000, seed=20260802, clustered state\u2192case\u2192(sigma, replicate)"
+    },
+    {
+      "aggregation": "mean over states/magnitudes for separability and over retained trial rows for accuracy",
+      "caption_draft": "Larger pools place more candidates inside the true node's separability set, and accuracy falls as that set grows. The pre-declared Spearman associations use 45 pool-by-location points and are confounded with P; the fitted y=cP overlay is explicitly post-hoc. Headline magnitudes only.",
+      "figure_id": "F3",
+      "filters": "headline magnitudes; 45 pool\u00d7truth-location points",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/F3.json",
+      "metadata_sha256": "8c25119b781eba4f55ea57ca0532928d8d34a7b4fc668533aacd72317cbd98fa",
+      "n_per_plotted_point": "45 points per estimator; nine truth locations at five pools",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F3_mechanism_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F3_mechanism_report.png",
+          "pixel_dimensions": [
+            2015,
+            1356
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F3_mechanism_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F3_mechanism_slides.png",
+          "pixel_dimensions": [
+            2622,
+            1384
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/06_tables/structural_separability_sets.csv",
+          "sha256": "938216bd07705ab3e1c80c9f1f43f928d3c105a8295c85de6860848735b1a75d"
+        },
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        },
+        {
+          "path": "results/candidate_density_20260921/06_tables/h2_separability_spearman.json",
+          "sha256": "aa95a86f5ea0044e5ffcdf6fd981822470fe34e974528d2b1d2ebf10c8773485"
+        }
+      ],
+      "status": "declared + labelled post-hoc overlay",
+      "uncertainty": "descriptive; no inferential interval"
+    },
+    {
+      "aggregation": "declared macro coverage and mean Parent incident-pipe burden",
+      "caption_draft": "Top-k coverage declines with pool size even as mean survey burden at fixed k becomes smaller, a post-hoc sign that the selected nodes cluster more tightly in larger pools. Curves connect k=1-10 and symbols distinguish the five candidate pools. Burden is Parent incident-pipe length and the candidate universe is exact_reduced.",
+      "figure_id": "F4",
+      "filters": "headline magnitudes; k\u2264min(10,P)",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/F4.json",
+      "metadata_sha256": "a23e936d7503fe5cc235d600438a96ff40d7a91872daa3874d7ee939a9c11716",
+      "n_per_plotted_point": "1296 trials per endpoint point; 50-chain summaries at P20/P45/P90",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_report.png",
+          "pixel_dimensions": [
+            2004,
+            2001
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F4_set_estimation_slides.png",
+          "pixel_dimensions": [
+            2530,
+            2062
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/06_tables/set_coverage_burden.csv",
+          "sha256": "a8768c90e802c9d49adf68feee45ba5eed2919668a160a9f23820d83256c451c"
+        },
+        {
+          "path": "results/candidate_density_20260921/06_tables/set_coverage_burden_curve.csv",
+          "sha256": "5b92e92fa7e6d17795a4a591ae90eca71f02effdf480af5646e487f58f86d4a2"
+        }
+      ],
+      "status": "declared metrics + post-hoc interpretation",
+      "uncertainty": "curves show declared means; chain uncertainty retained in source tables"
+    },
+    {
+      "aggregation": "empirical CDF over retained endpoint rows or 50 chain-derived rows",
+      "caption_draft": "Distance-error distributions shift right as the candidate pool expands, with nonlinear one-sparse retaining a smaller upper tail at P=178. Symbols mark each curve's median and p90; the ECDF uses all retained headline rows. No winning fit failed its gate.",
+      "figure_id": "F5",
+      "filters": "headline magnitudes; all retained rows with finite Parent pipe-path distance",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/F5.json",
+      "metadata_sha256": "ce3ae21d0b329509f48faaa8fd292e4a5496ff2f036fd89fa39a5375a924fd52",
+      "n_per_plotted_point": "1296 rows per endpoint estimator; 64800 chain-derived rows per intermediate rung and estimator",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_report.png",
+          "pixel_dimensions": [
+            2015,
+            1363
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_slides.png",
+          "pixel_dimensions": [
+            2560,
+            1403
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        },
+        {
+          "path": "results/candidate_density_20260921/06_tables/point_distance_error.csv",
+          "sha256": "88e77149ca7c6041df36780cb0f002e95d16c5b3ce7aef7ed6ece8daa464a942"
+        }
+      ],
+      "status": "declared",
+      "uncertainty": "distributional display; median and p90 markers"
+    },
+    {
+      "aggregation": "mean correctness over retained rows at each condition",
+      "caption_draft": "Accuracy generally falls with pool size across retained magnitudes and noise levels rather than being driven by one condition. The 1% magnitude panel is greyed and labelled exploratory; heatmaps pool only the declared 5%, 10% and 20% magnitudes. Cells are retained-row means.",
+      "figure_id": "F6",
+      "filters": "magnitude-specific panels; heatmaps pool headline magnitudes and retain sigma levels",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/F6.json",
+      "metadata_sha256": "e130c9ca84b4f7e2e6f689bb9adae958474e7eafc7012c780c903962ed19ff12",
+      "n_per_plotted_point": "condition-dependent; all retained slice rows, 50 chains at intermediate pools",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F6_conditions_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F6_conditions_report.png",
+          "pixel_dimensions": [
+            2038,
+            2001
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F6_conditions_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F6_conditions_slides.png",
+          "pixel_dimensions": [
+            2615,
+            2062
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        }
+      ],
+      "status": "declared; 0.01 exploratory",
+      "uncertainty": "descriptive cell and line means"
+    },
+    {
+      "aggregation": "median and interquartile range over retained rows",
+      "caption_draft": "Relative magnitude-error medians change less systematically than localisation accuracy as the pool expands. Lines show retained-row medians and ribbons show Q1-Q3, not confidence intervals. Headline magnitudes only; intermediate rungs include 50 chain-derived versions of each trial.",
+      "figure_id": "F7",
+      "filters": "headline magnitudes; finite relative magnitude errors",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/F7.json",
+      "metadata_sha256": "74e1edb455dea1500a79aa7d4c4b0eb1da0881a1def6c9416ee75af9f2a0dc91",
+      "n_per_plotted_point": "1296 endpoint rows and 64800 chain-derived intermediate rows per estimator",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_report.png",
+          "pixel_dimensions": [
+            2004,
+            1099
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_slides.png",
+          "pixel_dimensions": [
+            2564,
+            1187
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        },
+        {
+          "path": "results/candidate_density_20260921/06_tables/point_magnitude_error.csv",
+          "sha256": "d156295cca9f71dbd40e27528f1ff36fc3ebf2953e2dd6aa576c0857997897bf"
+        }
+      ],
+      "status": "declared",
+      "uncertainty": "IQR ribbon (Q1\u2013Q3), not a confidence interval"
+    },
+    {
+      "aggregation": "one top-1 value per chain and estimator",
+      "caption_draft": "The distributions across 50 competitor chains are narrow relative to the systematic decline across P=20, 45 and 90. Each point is one pre-generated nested chain and boxes summarise its distribution. Headline magnitudes only.",
+      "figure_id": "S1",
+      "filters": "headline magnitudes; P20/P45/P90",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/S1.json",
+      "metadata_sha256": "635a23c534b0c85bbe5a8a97ee255488f72edb8322873f7e42f6bd5529095fc8",
+      "n_per_plotted_point": "50 chains per pool and estimator",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_report.png",
+          "pixel_dimensions": [
+            2046,
+            1363
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_slides.png",
+          "pixel_dimensions": [
+            2564,
+            1403
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/06_tables/point_top1_per_chain.csv",
+          "sha256": "83591d12427684832e99dbb5d7995e7b78ac60c3f858feb4d6c09925a312d515"
+        }
+      ],
+      "status": "declared diagnostic",
+      "uncertainty": "all 50 chains plus boxplot quartiles"
+    },
+    {
+      "aggregation": "retained-row mean per truth location and macro mean over locations",
+      "caption_draft": "Truth-location accuracy is heterogeneous, but the bold macro trajectory falls with P for both estimators. Thin lines are the nine fixed Parent truth nodes and labels identify the lowest and highest P=178 endpoints. Intermediate rungs average over 50 chains.",
+      "figure_id": "S2",
+      "filters": "headline magnitudes; grouped by true Parent node",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/S2.json",
+      "metadata_sha256": "6b7d360d49b58b62fe28abc062da79fd50cefd9ae9b05328ee4b5157d0d84986",
+      "n_per_plotted_point": "nine truth-location trajectories per estimator",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S2_location_heterogeneity_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S2_location_heterogeneity_report.png",
+          "pixel_dimensions": [
+            2004,
+            1363
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S2_location_heterogeneity_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S2_location_heterogeneity_slides.png",
+          "pixel_dimensions": [
+            2532,
+            1403
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        }
+      ],
+      "status": "declared diagnostic",
+      "uncertainty": "descriptive trajectories"
+    },
+    {
+      "aggregation": "declared diagnostic counts/rates; partial ties=tied minus all-tied",
+      "caption_draft": "Unacceptable nonlinear fits were rare, non-winning, and never affected a selected winner; the declared low-demand group is actually 45 of 134 zero-demand candidates chosen by node-ID tie-break. Partial ties appear at intermediate rungs whereas endpoint ties are full-pool ties. Both panels are labelled post-hoc diagnostics.",
+      "figure_id": "S3",
+      "filters": "all magnitudes for diagnostics; declared low-demand stratum intersected with each pool",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/S3.json",
+      "metadata_sha256": "7bddd540410d7e78b27a6a6d2249d9013ae62ff1e8eec9e1ac2c611964ca3c82",
+      "n_per_plotted_point": "1728 nonlinear trials per rung; candidate fits vary with P",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S3_diagnostics_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S3_diagnostics_report.png",
+          "pixel_dimensions": [
+            2046,
+            1308
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S3_diagnostics_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S3_diagnostics_slides.png",
+          "pixel_dimensions": [
+            2653,
+            1403
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/06_tables/diagnostic_unacceptable_fits.csv",
+          "sha256": "442a4bd37abb06e12ad016b1941f6f47716f42b3d6ac97e90762f7a88c3badd4"
+        },
+        {
+          "path": "results/candidate_density_20260921/06_tables/diagnostic_ties_and_gate_failures.csv",
+          "sha256": "af954f6f5372aea91b4be729ed1e0a5da709339f896cd17536387c9b7716aa95"
+        },
+        {
+          "path": "results/candidate_density_20260921/06_tables/diagnostic_low_demand_definition.json",
+          "sha256": "df7ccd395c8f1e046659c6e950318463b8e56110dbc838668626011823e7b37a"
+        }
+      ],
+      "status": "post-hoc diagnostic",
+      "uncertainty": "means shown; source tables retain chain p5-p95"
+    },
+    {
+      "aggregation": "paired hierarchical bootstrap; per-state means; ranked residual partial correlation",
+      "caption_draft": "The nonlinear estimator increasingly outperforms linear as P grows, all state-specific endpoint changes remain negative, and the separability association persists after rank-based control for log P. Paired contrast bars use the same 2,000-resample state-case-replicate bootstrap as H1. Every panel is post-hoc and does not alter the confirmatory claim.",
+      "figure_id": "S4",
+      "filters": "headline magnitudes; paired estimator rows; endpoint state splits; 45 mechanism points",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/S4.json",
+      "metadata_sha256": "bdf17655779d72b03ff2e87acb77464c9eb5bc2eaea2d8b4582af197ed2c8cd4",
+      "n_per_plotted_point": "1296 trial identities per pool; three states; 45 mechanism points per estimator",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S4_posthoc_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S4_posthoc_report.png",
+          "pixel_dimensions": [
+            2079,
+            1416
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S4_posthoc_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S4_posthoc_slides.png",
+          "pixel_dimensions": [
+            2910,
+            1403
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        },
+        {
+          "path": "results/candidate_density_20260921/06_tables/structural_separability_sets.csv",
+          "sha256": "938216bd07705ab3e1c80c9f1f43f928d3c105a8295c85de6860848735b1a75d"
+        }
+      ],
+      "status": "post-hoc",
+      "uncertainty": "contrast 95% CI, B=2000, seed=20260802; other panels descriptive"
+    },
+    {
+      "aggregation": "none beyond deterministic example selection and top-five truncation",
+      "caption_draft": "Chain 0 spreads added competitors across the Parent network, while the deterministic illustrative trial's P=178 top-five set occupies less incident-pipe length than its P=9 counterpart. Sensors, truth sites and pool memberships come from retained network and chain files. The trial is the first stable-sorted linear headline row and is labelled post-hoc, not selected for effect size.",
+      "figure_id": "S5",
+      "filters": "chain 0 P20/P45; first stable-sorted linear headline trial at P9/P178",
+      "generator": {
+        "path": "scripts/representation_study/candidate_density/figures.py",
+        "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+      },
+      "metadata_path": "results/candidate_density_20260921/07_figures/S5.json",
+      "metadata_sha256": "efb475e0d308026a7aaef8ea0ff262c03b181567f39e669ca61221cb5ce82643",
+      "n_per_plotted_point": "770 Parent nodes, 12 sensors, nine truth sites; one labelled post-hoc example trial",
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S5_spatial_report.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S5_spatial_report.png",
+          "pixel_dimensions": [
+            1750,
+            1771
+          ]
+        },
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_20260921/07_figures/S5_spatial_slides.pdf",
+          "vector": true
+        },
+        {
+          "dpi": 300,
+          "format": "png",
+          "path": "results/candidate_density_20260921/07_figures/S5_spatial_slides.png",
+          "pixel_dimensions": [
+            3011,
+            1775
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "results/candidate_density_20260921/03_pilot/chains.json",
+          "sha256": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+          "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+          "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/sensor_nodes.csv",
+          "sha256": "c8c68f4a8ac93ef4ad631d19b77b98152ed4d2eedfe9ef06002f685dad394e86"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/leak_candidate_records.csv",
+          "sha256": "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb"
+        },
+        {
+          "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        }
+      ],
+      "status": "post-hoc illustrative",
+      "uncertainty": "illustrative only; no interval"
+    }
+  ],
+  "generated_from_retained_evidence_only": true,
+  "no_inference_or_hydraulic_rerun": true,
+  "posthoc_data": [
+    {
+      "path": "results/candidate_density_20260921/07_figures/posthoc_data/linear_nonlinear_top1_contrast.csv",
+      "posthoc": true,
+      "rows": 5,
+      "sha256": "ec97e2372f6cb6ebc72f01caeb07d67a9f08959e8f226cd0e8c0477d3f871c6e"
+    },
+    {
+      "path": "results/candidate_density_20260921/07_figures/posthoc_data/per_state_endpoint_deltas.csv",
+      "posthoc": true,
+      "rows": 6,
+      "sha256": "3143d4054674a0d8261169d2c493bfb5401681a0ec217a11385047d5d07548b3"
+    },
+    {
+      "path": "results/candidate_density_20260921/07_figures/posthoc_data/partial_spearman.csv",
+      "posthoc": true,
+      "rows": 2,
+      "sha256": "5a95042d82e41aed492797b94f203f2f2d13af5b4e7db3ddcf7904fbaa656ec3"
+    },
+    {
+      "path": "results/candidate_density_20260921/07_figures/posthoc_data/separability_fraction.csv",
+      "posthoc": true,
+      "rows": 5,
+      "sha256": "e4567d7b6678245ed521dbdc6e88f94b323f8317ee24978cf29b79f3580b58cf"
+    },
+    {
+      "path": "results/candidate_density_20260921/07_figures/posthoc_data/spatial_example_trial.csv",
+      "posthoc": true,
+      "rows": 2,
+      "sha256": "905b5426e7d7164392b6b652a9c55cb12e63cfc1ee7e878e094638c7ca7bdd55"
+    }
+  ],
+  "protocol_documents": [
+    {
+      "path": "docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+      "sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c"
+    },
+    {
+      "path": "docs/CANDIDATE_DENSITY_ADDENDUM_01.md",
+      "sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e"
+    },
+    {
+      "path": "docs/CANDIDATE_DENSITY_ADDENDUM_02.md",
+      "sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578"
+    }
+  ],
+  "schema_version": 1,
+  "suite": "candidate_density_20260921_figures"
+}

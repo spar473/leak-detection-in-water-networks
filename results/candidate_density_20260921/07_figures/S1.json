@@ -1,0 +1,49 @@
+{
+  "aggregation": "one top-1 value per chain and estimator",
+  "caption_draft": "The distributions across 50 competitor chains are narrow relative to the systematic decline across P=20, 45 and 90. Each point is one pre-generated nested chain and boxes summarise its distribution. Headline magnitudes only.",
+  "figure_id": "S1",
+  "filters": "headline magnitudes; P20/P45/P90",
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/figures.py",
+    "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+  },
+  "n_per_plotted_point": "50 chains per pool and estimator",
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_report.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_report.png",
+      "pixel_dimensions": [
+        2046,
+        1363
+      ]
+    },
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_slides.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/S1_chain_variability_slides.png",
+      "pixel_dimensions": [
+        2564,
+        1403
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/candidate_density_20260921/06_tables/point_top1_per_chain.csv",
+      "sha256": "83591d12427684832e99dbb5d7995e7b78ac60c3f858feb4d6c09925a312d515"
+    }
+  ],
+  "status": "declared diagnostic",
+  "uncertainty": "all 50 chains plus boxplot quartiles"
+}
