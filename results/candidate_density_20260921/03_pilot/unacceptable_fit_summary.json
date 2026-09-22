@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "all": {
+      "fits": 19224,
+      "rate": 0.0,
+      "unacceptable": 0
+    },
+    "low_demand": {
+      "fits": 4860,
+      "rate": 0.0,
+      "unacceptable": 0
+    },
+    "other": {
+      "fits": 14364,
+      "rate": 0.0,
+      "unacceptable": 0
+    }
+  },
+  "low_demand_definition": {
+    "count": 45,
+    "definition": "lowest ceil(P/4) candidates by (state-114 demand, node ID)",
+    "maximum_selected_demand_m3s": 0.0,
+    "selected_node_ids": [
+      "PN0044",
+      "PN0053",
+      "PN0067",
+      "PN0071",
+      "PN0078",
+      "PN0083",
+      "PN0085",
+      "PN0098",
+      "PN0102",
+      "PN0104",
+      "PN0106",
+      "PN0107",
+      "PN0116",
+      "PN0129",
+      "PN0154",
+      "PN0206",
+      "PN0207",
+      "PN0208",
+      "PN0210",
+      "PN0224",
+      "PN0228",
+      "PN0230",
+      "PN0236",
+      "PN0247",
+      "PN0267",
+      "PN0268",
+      "PN0271",
+      "PN0277",
+      "PN0279",
+      "PN0283",
+      "PN0288",
+      "PN0290",
+      "PN0291",
+      "PN0294",
+      "PN0295",
+      "PN0319",
+      "PN0325",
+      "PN0335",
+      "PN0342",
+      "PN0349",
+      "PN0354",
+      "PN0356",
+      "PN0360",
+      "PN0370",
+      "PN0391"
+    ]
+  }
+}

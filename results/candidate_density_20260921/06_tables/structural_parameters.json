@@ -1,0 +1,12 @@
+{
+  "distance": "point_set_estimation.separability_matrix (amplitude-adjusted)",
+  "family_linkage": "single, descriptive only",
+  "family_threshold": 0.98,
+  "noise_basis": "retained noise level, equal to the repository sensor-noise constant",
+  "noise_sd_m": 0.0001,
+  "noise_sd_mm": 0.1,
+  "separability_alpha": 0.05,
+  "separability_critical_distance": 3.2897072539029457,
+  "tensor_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+  "whitening": "pilot_objectives.whiten_columns with isotropic noise variance"
+}

@@ -1,0 +1,16 @@
+{
+  "all_tied_anchor_rows": 102,
+  "contest_flip_max": 30,
+  "contest_flip_min": 5,
+  "focus": {
+    "case_id": "s114_PN0019_f0.01",
+    "contest_flips": 17,
+    "pairwise_contests": 36,
+    "priorities_width9": "[1,4,2,0,3,7,5,6,8]",
+    "replicate": 1,
+    "sigma_mm": 1.0,
+    "tie_priority_key": 296697980200048,
+    "truth_priorities_width178": "[50,49,143,114,135,155,61,98,81]"
+  },
+  "known_defect": "linear priority permutation depends on pool width"
+}

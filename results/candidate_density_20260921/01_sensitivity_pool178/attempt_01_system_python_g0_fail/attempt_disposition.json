@@ -1,0 +1,10 @@
+{
+  "addendum_01_sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+  "addendum_02_sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+  "disposition": "g0_fail_environment_drift",
+  "excluded_from_analysis_tables_and_figures": true,
+  "predeclaration_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+  "reason": "The tensor was built under system Python 3.12.10, NumPy 2.5.1 and SciPy 1.18.1 rather than the retained tensor environment.",
+  "source_attempt_status": "g0_fail",
+  "source_attempt_tensor_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b"
+}

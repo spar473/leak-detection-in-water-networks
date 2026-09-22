@@ -211,3 +211,10 @@ Thumbs.db
 !results/representation/
 !results/representation/**/*.csv
 !results/representation/**/*.json
+
+# Candidate-density study: reviewable CSV/JSON evidence. Without these the
+# results/**/*.csv and results/**/*.json rules above silently exclude every
+# manifest, gate summary and metric table this study produces.
+!results/candidate_density_*/
+!results/candidate_density_*/**/*.csv
+!results/candidate_density_*/**/*.json

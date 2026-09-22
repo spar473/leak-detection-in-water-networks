@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-09-22T02:05:52.411475+00:00",
+  "conclusion": "The two frozen-source tests fail against the historical Phase 2 and Phase 3 freeze hashes. The drift is pre-existing: core/ is unchanged from the study base commit afbf25c5, the last commit touching core/solver.py or core/sensitivity.py predates it, and the Stage 1 pilot reproduced E2_matched_20260912 with 0 hard mismatches under these same sources. The failures therefore do not affect this study.",
+  "core_unchanged_since_base_commit": {
+    "base_commit": "afbf25c56071c32d4cc5fb0e793854851c1316d7",
+    "git_diff_stat": "",
+    "head": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+    "unchanged": true
+  },
+  "current_sha256": {
+    "forward-model-refined/core/sensitivity.py": "da7305801566c410fd476c70523b165f598a18d4e0ad476264353dcd6ef2290c",
+    "forward-model-refined/core/solver.py": "7d848589e3bbe7903f0613d19d85cbf20a2dd0d8db7cae67317b60fe5047a34c"
+  },
+  "files_referenced": [
+    "forward-model-refined/core/solver.py",
+    "forward-model-refined/core/sensitivity.py"
+  ],
+  "findings": {
+    "phase2": {
+      "detail": [
+        "Frozen Phase 2 source mismatch:",
+        "scripts/generate_realistic_map_network.py: expected 925ddcfb943a753d5d5af7bceb7f238f89816444396ce68eb4fe3959147558e0, found 39ed1418898bd8b180d2d3fb09dc6587df99add6906dc7d80d0881e26db21838",
+        "forward-model-refined/core/solver.py: expected bb863322df76d3c4e4b829c72608e61aa048ce5e863f2bca2a4b79525cb1a73f, found 7d848589e3bbe7903f0613d19d85cbf20a2dd0d8db7cae67317b60fe5047a34c",
+        "GIS snapshot listing: expected 7c5fee66377133f6a8e626e818950fd9253b8a8a43207d3c60e820596b28d675, found 9814949cf34a323b85668afc6846c32a66a75d3616d6d5733f62cd8d0c162022"
+      ],
+      "failing": true
+    },
+    "phase3": {
+      "detail": [
+        "Frozen Phase 3 source mismatch:",
+        "scripts/generate_realistic_map_network.py: expected 925ddcfb943a753d5d5af7bceb7f238f89816444396ce68eb4fe3959147558e0, found 39ed1418898bd8b180d2d3fb09dc6587df99add6906dc7d80d0881e26db21838",
+        "forward-model-refined/core/solver.py: expected bb863322df76d3c4e4b829c72608e61aa048ce5e863f2bca2a4b79525cb1a73f, found 7d848589e3bbe7903f0613d19d85cbf20a2dd0d8db7cae67317b60fe5047a34c",
+        "forward-model-refined/core/sensitivity.py: expected e464561b6edb95dbb6c2504fc0008d785f75ba04a4d92cfadd10d085e2b24837, found da7305801566c410fd476c70523b165f598a18d4e0ad476264353dcd6ef2290c"
+      ],
+      "failing": true
+    }
+  },
+  "last_commit_touching_core_files": "dce2c560013db3e3d8f9535f807be9b322af4ebe add canonical parent, exact reduction, and sensitivity validation",
+  "pilot_g1_reproduced_anchor": {
+    "available": true,
+    "comparisons": 216,
+    "hard_untied_mismatches": [],
+    "passed": true
+  },
+  "tests": [
+    "tests/test_phase2_numerical_stability.py::test_frozen_phase2_sources_match_preregistration",
+    "tests/test_phase3_cross_seed_validation.py::test_phase3_sources_and_protocol_are_frozen"
+  ]
+}

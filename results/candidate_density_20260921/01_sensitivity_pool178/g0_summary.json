@@ -1,0 +1,23 @@
+{
+  "G0a": {
+    "attempt_01_tensor_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "comparisons": 534,
+    "fresh_tensor_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "maximum_absolute_difference": 0.0,
+    "passed": true
+  },
+  "G0b": {
+    "comparisons": 27,
+    "maximum_absolute_difference": 2.602362769721367e-13,
+    "maximum_relative_max_abs_difference": 1.399000836035556e-13,
+    "passed": true,
+    "threshold": 1e-10
+  },
+  "passed": true,
+  "tensor_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+  "tensor_shape": [
+    3,
+    12,
+    178
+  ]
+}

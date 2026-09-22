@@ -1,0 +1,375 @@
+{
+  "addendum_01_commit": null,
+  "addendum_01_sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+  "addendum_02_commit": null,
+  "addendum_02_sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+  "blas_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "code_commit": "afbf25c56071c32d4cc5fb0e793854851c1316d7",
+  "code_provenance": {
+    "commit": "afbf25c56071c32d4cc5fb0e793854851c1316d7",
+    "dirty": true,
+    "dirty_tree": [
+      "?? .pytest-tmp-e5-full/",
+      "?? .pytest-tmp-e5-rerun-final/",
+      "?? .pytest-tmp-e5-rerun-targeted/",
+      "?? .pytest-tmp-phase9-closeout/",
+      "?? docs/CANDIDATE_DENSITY_ADDENDUM_01.md",
+      "?? docs/CANDIDATE_DENSITY_ADDENDUM_02.md",
+      "?? docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+      "?? results/candidate_density_20260921/",
+      "?? scripts/representation_study/candidate_density/",
+      "?? tests/test_candidate_density_stage1.py"
+    ],
+    "source_sha256": {
+      "scripts/representation_study/candidate_density/__init__.py": "de50645dec351c55688cbb329532a09218154e47a173d1fa3a847bde7e026f5c",
+      "scripts/representation_study/candidate_density/chains.py": "0318bc7f6c55466bc364615f553728dff81201144060b798df7c92c755a0768e",
+      "scripts/representation_study/candidate_density/config.py": "4e9ac6ff5109d3fded6da21e26abb68246536e9865ec5b65e7a8ed8742691f95",
+      "scripts/representation_study/candidate_density/gates.py": "585a2837121ed44d5e55fb5716afcc1fbbbcd5f72a11329d6b98106f9b668763",
+      "scripts/representation_study/candidate_density/replay_check.py": "066ec8da03d44c538813932220ffbd0a869a7909cf05f2363eeef7d1d5d77f49",
+      "scripts/representation_study/candidate_density/selection.py": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "scripts/representation_study/candidate_density/stage1.py": "c0d550e22bf7fe7f6ebed1010dbfaea7b271d01b046c953628afdbdfd29ee8aa"
+    }
+  },
+  "created_at": "2026-09-21T15:10:41.877988+00:00",
+  "full_run_projection": {
+    "basis": "P=178 nonlinear per-trial worker time; planning only, runtime is non-citable",
+    "central_hours": 4.141615565759043,
+    "full_trial_count": 1728,
+    "high_hours": 5.1680772224976685,
+    "low_hours": 3.2356935664988122,
+    "pilot_nonlinear_trials": 108,
+    "pilot_parallel_wall_clock_seconds": 0.5033908002078533,
+    "risk_note": "Projection excludes host-load surprises and Windows process-start overhead. Resume is case-durable; an unattended run should retain power and disable sleep.",
+    "workers": 24
+  },
+  "gate_results": {
+    "G1": {
+      "comparisons": 216,
+      "hard_untied_comparisons": 204,
+      "hard_untied_mismatches": [],
+      "objective_differences_are_report_only": true,
+      "passed": true,
+      "per_estimator": {
+        "linear_nearest_signature": {
+          "hard_untied_comparisons": 102,
+          "hard_untied_mismatches": [],
+          "objective_absolute_difference": {
+            "count": 108,
+            "maximum": 1.1492543028346347e-17,
+            "mean": 5.512753260226043e-19,
+            "median": 3.2272451598756375e-21,
+            "minimum": 0.0,
+            "p90": 5.956335685092239e-19,
+            "p95": 4.398811501680989e-18
+          },
+          "tied_in_either_count": 6,
+          "tied_prediction_agreement_count": 6,
+          "tied_prediction_agreement_rate": 1.0,
+          "tied_rank_agreement_count": 6,
+          "tied_rank_agreement_rate": 1.0
+        },
+        "nonlinear_one_sparse": {
+          "hard_untied_comparisons": 102,
+          "hard_untied_mismatches": [],
+          "objective_absolute_difference": {
+            "count": 108,
+            "maximum": 1.5246593050577406e-20,
+            "mean": 7.927147536966523e-22,
+            "median": 3.5676253547456426e-36,
+            "minimum": 0.0,
+            "p90": 1.6940658945086007e-21,
+            "p95": 5.082197683525802e-21
+          },
+          "tied_in_either_count": 6,
+          "tied_prediction_agreement_count": 6,
+          "tied_prediction_agreement_rate": 1.0,
+          "tied_rank_agreement_count": 6,
+          "tied_rank_agreement_rate": 1.0
+        }
+      },
+      "tied_in_either_comparisons": 12,
+      "ties_are_report_only": true
+    },
+    "G2": {
+      "comparisons": 216,
+      "maximum_objective_difference": 6.454391058077769e-19,
+      "mismatches": [],
+      "passed": true
+    },
+    "preconditions": {
+      "addendum_01_hash": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+      "addendum_01_tracked": false,
+      "addendum_02_hash": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+      "addendum_02_tracked": false,
+      "commit_gate_waived": true,
+      "declaration_hash": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+      "declaration_tracked": false,
+      "environment": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "numpy": "2.5.1",
+        "python_version": "3.12.10",
+        "scipy": "1.18.1"
+      },
+      "head": "afbf25c56071c32d4cc5fb0e793854851c1316d7",
+      "pool": {
+        "declared": 178,
+        "size": 178
+      },
+      "protocol_documents_committed_at_run": false,
+      "trial_count": {
+        "rows": 3456,
+        "trials": 1728
+      },
+      "truth": {
+        "locations": 9,
+        "records": 10
+      }
+    },
+    "resume_demo": {
+      "after_sha256": {
+        "candidate_records.csv.gz": "ef9eedc91680a732bc33846d11b7e8034a25e1b403f4181c398d04e91da22642",
+        "candidate_records.jsonl": "0be53814f6ca9493e32804741b6fd5603dffe9f6c965db3e4ab1f0d89e5f67a4",
+        "case_results.csv": "fea145206b01b5e74b2a94bfe7348f835f67f2fc392a88174eba851be92da07e",
+        "direct_p20_candidate_records.csv.gz": "ee7e8182a3b273f9fa2a0f2602414d1bce61a8c4eca64353849a9c7d726651c9",
+        "direct_p20_candidate_records.jsonl": "baf298a4b8a02811871b53a4c44d74ccfa23977a5f7fbf1a6bd081b96baae549",
+        "g1_anchor_reproduction.csv": "18b8e46528d7a7a485d724863da7c0caf5485d380fc08960e68c9f5b184a7114",
+        "g2_slice_vs_direct.csv": "533ee3bc6dd618174ade8581a2414f05f3c8c9bae8abcb44e840f4d58022fdaa"
+      },
+      "before_sha256": {
+        "candidate_records.csv.gz": "ef9eedc91680a732bc33846d11b7e8034a25e1b403f4181c398d04e91da22642",
+        "candidate_records.jsonl": "0be53814f6ca9493e32804741b6fd5603dffe9f6c965db3e4ab1f0d89e5f67a4",
+        "case_results.csv": "fea145206b01b5e74b2a94bfe7348f835f67f2fc392a88174eba851be92da07e",
+        "direct_p20_candidate_records.csv.gz": "ee7e8182a3b273f9fa2a0f2602414d1bce61a8c4eca64353849a9c7d726651c9",
+        "direct_p20_candidate_records.jsonl": "baf298a4b8a02811871b53a4c44d74ccfa23977a5f7fbf1a6bd081b96baae549",
+        "g1_anchor_reproduction.csv": "18b8e46528d7a7a485d724863da7c0caf5485d380fc08960e68c9f5b184a7114",
+        "g2_slice_vs_direct.csv": "533ee3bc6dd618174ade8581a2414f05f3c8c9bae8abcb44e840f4d58022fdaa"
+      },
+      "candidate_record_rows": 216,
+      "expected_trial_keys": 216,
+      "no_missing_or_duplicate_rows": true,
+      "passed": true,
+      "unique_trial_keys": 216
+    }
+  },
+  "input_sha256": {
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_exact_reduced.npy": "15559b8186ef2456e343cca61079430d1988e6331ee5292c4e0ae232194fcac9",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_01.md": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_02.md": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+    "docs/CANDIDATE_DENSITY_PREDECLARATION.md": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+    "results/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "results/candidate_density_20260921/01_sensitivity_pool178/manifest.json": "c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a",
+    "results/candidate_density_20260921/02_selection_logic_check/manifest.json": "9bb3fcde8552517b3c1c75bb7ae2d56e4abc1433ec5603e08307ea98e5bbbd11",
+    "results/candidate_density_20260921/03_pilot/chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "results/representation/E2_matched_20260912/case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results/representation/E2_matched_20260912/manifest.json": "55983c4f01c4f299aa2ace55ba8ae7cff0a77697b5bf52de05b9272fc70c0fc4"
+  },
+  "output_sha256": {
+    "candidate_records.csv.gz": "ef9eedc91680a732bc33846d11b7e8034a25e1b403f4181c398d04e91da22642",
+    "candidate_records.jsonl": "0be53814f6ca9493e32804741b6fd5603dffe9f6c965db3e4ab1f0d89e5f67a4",
+    "case_results.csv": "fea145206b01b5e74b2a94bfe7348f835f67f2fc392a88174eba851be92da07e",
+    "chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "direct_p20_candidate_records.csv.gz": "ee7e8182a3b273f9fa2a0f2602414d1bce61a8c4eca64353849a9c7d726651c9",
+    "direct_p20_candidate_records.jsonl": "baf298a4b8a02811871b53a4c44d74ccfa23977a5f7fbf1a6bd081b96baae549",
+    "full_run_projection.json": "286d3e81f67a11ca405195cd75fc999e054ae745e2f8626bf27665b493e54d8f",
+    "g1_anchor_reproduction.csv": "18b8e46528d7a7a485d724863da7c0caf5485d380fc08960e68c9f5b184a7114",
+    "g1_summary.json": "475060d5e85354f7f51ab48a797880b5d662812346fd385481b624fc36e7db63",
+    "g2_slice_vs_direct.csv": "533ee3bc6dd618174ade8581a2414f05f3c8c9bae8abcb44e840f4d58022fdaa",
+    "g2_summary.json": "001c5e43a8f4573806206f49deaae808ef62c7c0fd55f1d039164b4ec5e067a5",
+    "resume_demo.json": "f8d018089d9a905a3a8ea1e32f3f629fb46da8112b1115271b412b732fd3350e",
+    "unacceptable_fit_summary.json": "c366c6226218a08769d8929bf31e4e868ab4cbaa87e2bcfb9e13ca7abde908c8"
+  },
+  "package_versions": {
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "pilot_conditions": [
+    [
+      0.0,
+      -1
+    ],
+    [
+      0.1,
+      0
+    ],
+    [
+      1.0,
+      0
+    ]
+  ],
+  "predeclaration_commit": null,
+  "predeclaration_commit_gate": {
+    "base_commit": "afbf25c56071c32d4cc5fb0e793854851c1316d7",
+    "passed": false,
+    "waived_by_user": true,
+    "waiver_date": "2026-09-22"
+  },
+  "predeclaration_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+  "progress": {
+    "completed_cases_this_segment": 34,
+    "completed_trial_rows": 216,
+    "expected_trial_rows": 216
+  },
+  "protocol_documents_committed_at_run": {
+    "addendum_01": false,
+    "addendum_02": false,
+    "predeclaration": false
+  },
+  "purpose": "Candidate-density Stage 1 pilot, G1/G2, and resume evidence",
+  "python_executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.10",
+  "run_segments": [
+    {
+      "completed_trial_rows": 12,
+      "dirty_tree": [
+        "?? .pytest-tmp-e5-full/",
+        "?? .pytest-tmp-e5-rerun-final/",
+        "?? .pytest-tmp-e5-rerun-targeted/",
+        "?? .pytest-tmp-phase9-closeout/",
+        "?? docs/CANDIDATE_DENSITY_ADDENDUM_01.md",
+        "?? docs/CANDIDATE_DENSITY_ADDENDUM_02.md",
+        "?? docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+        "?? results/candidate_density_20260921/",
+        "?? scripts/representation_study/candidate_density/",
+        "?? tests/test_candidate_density_stage1.py"
+      ],
+      "ended_at": "2026-09-21T15:15:22.532325+00:00",
+      "new_case_tasks": 2,
+      "started_at": "2026-09-21T15:10:42.047824+00:00",
+      "status": "interrupted_after_declared_case_boundary",
+      "stop_after_cases": 2,
+      "wall_clock_seconds": 280.81002409989014,
+      "workers": 24
+    },
+    {
+      "completed_trial_rows": 216,
+      "dirty_tree": [
+        "?? .pytest-tmp-e5-full/",
+        "?? .pytest-tmp-e5-rerun-final/",
+        "?? .pytest-tmp-e5-rerun-targeted/",
+        "?? .pytest-tmp-phase9-closeout/",
+        "?? docs/CANDIDATE_DENSITY_ADDENDUM_01.md",
+        "?? docs/CANDIDATE_DENSITY_ADDENDUM_02.md",
+        "?? docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+        "?? results/candidate_density_20260921/",
+        "?? scripts/representation_study/candidate_density/",
+        "?? tests/test_candidate_density_stage1.py"
+      ],
+      "ended_at": "2026-09-21T15:41:24.515854+00:00",
+      "new_case_tasks": 34,
+      "started_at": "2026-09-21T15:15:31.842116+00:00",
+      "status": "complete",
+      "stop_after_cases": null,
+      "wall_clock_seconds": 1552.9948471998796,
+      "workers": 24
+    },
+    {
+      "completed_trial_rows": 216,
+      "dirty_tree": [
+        "?? .pytest-tmp-e5-full/",
+        "?? .pytest-tmp-e5-rerun-final/",
+        "?? .pytest-tmp-e5-rerun-targeted/",
+        "?? .pytest-tmp-phase9-closeout/",
+        "?? docs/CANDIDATE_DENSITY_ADDENDUM_01.md",
+        "?? docs/CANDIDATE_DENSITY_ADDENDUM_02.md",
+        "?? docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+        "?? results/candidate_density_20260921/",
+        "?? scripts/representation_study/candidate_density/",
+        "?? tests/test_candidate_density_stage1.py"
+      ],
+      "ended_at": "2026-09-21T15:41:36.909243+00:00",
+      "new_case_tasks": 0,
+      "started_at": "2026-09-21T15:41:36.758735+00:00",
+      "status": "complete",
+      "stop_after_cases": null,
+      "wall_clock_seconds": 0.5033908002078533,
+      "workers": 24
+    }
+  ],
+  "schema_version": 1,
+  "seeds": {
+    "chain": 20260921,
+    "linear_ties": 20260815,
+    "packed": 20260907,
+    "study": 20260814
+  },
+  "status": "complete",
+  "unacceptable_fits": {
+    "counts": {
+      "all": {
+        "fits": 19224,
+        "rate": 0.0,
+        "unacceptable": 0
+      },
+      "low_demand": {
+        "fits": 4860,
+        "rate": 0.0,
+        "unacceptable": 0
+      },
+      "other": {
+        "fits": 14364,
+        "rate": 0.0,
+        "unacceptable": 0
+      }
+    },
+    "low_demand_definition": {
+      "count": 45,
+      "definition": "lowest ceil(P/4) candidates by (state-114 demand, node ID)",
+      "maximum_selected_demand_m3s": 0.0,
+      "selected_node_ids": [
+        "PN0044",
+        "PN0053",
+        "PN0067",
+        "PN0071",
+        "PN0078",
+        "PN0083",
+        "PN0085",
+        "PN0098",
+        "PN0102",
+        "PN0104",
+        "PN0106",
+        "PN0107",
+        "PN0116",
+        "PN0129",
+        "PN0154",
+        "PN0206",
+        "PN0207",
+        "PN0208",
+        "PN0210",
+        "PN0224",
+        "PN0228",
+        "PN0230",
+        "PN0236",
+        "PN0247",
+        "PN0267",
+        "PN0268",
+        "PN0271",
+        "PN0277",
+        "PN0279",
+        "PN0283",
+        "PN0288",
+        "PN0290",
+        "PN0291",
+        "PN0294",
+        "PN0295",
+        "PN0319",
+        "PN0325",
+        "PN0335",
+        "PN0342",
+        "PN0349",
+        "PN0354",
+        "PN0356",
+        "PN0360",
+        "PN0370",
+        "PN0391"
+      ]
+    }
+  },
+  "worker_count": 24
+}

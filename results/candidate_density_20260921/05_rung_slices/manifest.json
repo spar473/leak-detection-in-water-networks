@@ -1,0 +1,206 @@
+{
+  "addendum_01_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "addendum_01_sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+  "addendum_02_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "addendum_02_sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+  "code_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "code_provenance": {
+    "commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+    "dirty": true,
+    "dirty_tree": [
+      "M scripts/representation_study/candidate_density/stage1.py",
+      "?? results/candidate_density_20260921/04_inference_pool178/",
+      "?? results/candidate_density_20260921/05_rung_slices/",
+      "?? scripts/representation_study/candidate_density/derive.py",
+      "?? scripts/representation_study/candidate_density/stage2.py",
+      "?? tests/test_candidate_density_stage2.py"
+    ],
+    "source_sha256": {
+      "scripts/representation_study/candidate_density/__init__.py": "de50645dec351c55688cbb329532a09218154e47a173d1fa3a847bde7e026f5c",
+      "scripts/representation_study/candidate_density/chains.py": "0318bc7f6c55466bc364615f553728dff81201144060b798df7c92c755a0768e",
+      "scripts/representation_study/candidate_density/config.py": "4e9ac6ff5109d3fded6da21e26abb68246536e9865ec5b65e7a8ed8742691f95",
+      "scripts/representation_study/candidate_density/derive.py": "563b1bbf155a39289bc007edcf23de16204a7c21eb303aea05f52a266d988f81",
+      "scripts/representation_study/candidate_density/gates.py": "585a2837121ed44d5e55fb5716afcc1fbbbcd5f72a11329d6b98106f9b668763",
+      "scripts/representation_study/candidate_density/replay_check.py": "066ec8da03d44c538813932220ffbd0a869a7909cf05f2363eeef7d1d5d77f49",
+      "scripts/representation_study/candidate_density/selection.py": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "scripts/representation_study/candidate_density/stage1.py": "2d5b26d95206e72f365ceb70524622658ce9152b9e9a72a96b6a3d19f5b89bf9",
+      "scripts/representation_study/candidate_density/stage2.py": "b62bad99b0d0cb18e5f20be6541d44358e2bdd0682c91a1b1af94aebf832ff03"
+    }
+  },
+  "gate_results": {
+    "B1_integrity": {
+      "candidate_rows": {
+        "actual": 615168,
+        "candidate_order_matches_canonical": true,
+        "expected": 615168,
+        "ranking_keys_finite": true,
+        "required_fields_present": true
+      },
+      "checked_at": "2026-09-22T07:45:40.239314+00:00",
+      "commit_size_note_in_manifest": "candidate_records.jsonl is roughly 250 MB, over GitHub's 100 MB limit. Only the consolidated candidate_records.csv.gz is suitable for git.",
+      "consolidation": {
+        "commit_guidance": "candidate_records.csv.gz is the committable artifact; the JSONL is over GitHub's 100 MB limit.",
+        "row_for_row_identical": true,
+        "rows_compared": 615168,
+        "sha256": "28b4dc2e43e6563e2254c5988780dae45dfd25e4876f47c99df3b4d954ae2897",
+        "sha256_matches_run_complete": true
+      },
+      "csv_gz_bytes": 26802918,
+      "disposition_counts": {
+        "ok": 3456
+      },
+      "jsonl_bytes": 247283368,
+      "noise_and_truth_match_anchor": {
+        "anchor": "results/representation/E2_matched_20260912/case_results.csv",
+        "max_abs_true_magnitude_difference_m3s": 0.0,
+        "noise_sha256_mismatches": 0,
+        "true_node_mismatches": 0
+      },
+      "orphans_dropped": {
+        "events": [
+          {
+            "at": "2026-09-22T02:05:52.700199+00:00",
+            "dropped_keys": [],
+            "dropped_truncated_line": false,
+            "kept_rows": 0
+          }
+        ]
+      },
+      "trial_rows": {
+        "actual": 3456,
+        "expected": 3456,
+        "missing": 0,
+        "unique_keys": 3456
+      },
+      "wall_clock_seconds": 5.968767500016838,
+      "winning_fit_gate_failed": 0
+    },
+    "B2_g1_full": {
+      "comparisons": 3456,
+      "hard_untied_comparisons": 3246,
+      "hard_untied_mismatches": [],
+      "objective_differences_are_report_only": true,
+      "passed": true,
+      "per_estimator": {
+        "linear_nearest_signature": {
+          "hard_untied_comparisons": 1626,
+          "hard_untied_mismatches": [],
+          "objective_absolute_difference": {
+            "count": 1728,
+            "maximum": 1.1492543028346347e-17,
+            "mean": 1.8659755812022966e-19,
+            "median": 5.823351512373315e-22,
+            "minimum": 0.0,
+            "p90": 5.660297670026861e-20,
+            "p95": 1.7618285302889447e-19
+          },
+          "tied_in_either_count": 102,
+          "tied_prediction_agreement_count": 102,
+          "tied_prediction_agreement_rate": 1.0,
+          "tied_rank_agreement_count": 102,
+          "tied_rank_agreement_rate": 1.0
+        },
+        "nonlinear_one_sparse": {
+          "hard_untied_comparisons": 1620,
+          "hard_untied_mismatches": [],
+          "objective_absolute_difference": {
+            "count": 1728,
+            "maximum": 1.1024133808514719e-18,
+            "mean": 2.046339523109685e-21,
+            "median": 4.150964426341203e-38,
+            "minimum": 0.0,
+            "p90": 1.2705494208814505e-21,
+            "p95": 3.3881317890172014e-21
+          },
+          "tied_in_either_count": 108,
+          "tied_prediction_agreement_count": 108,
+          "tied_prediction_agreement_rate": 1.0,
+          "tied_rank_agreement_count": 108,
+          "tied_rank_agreement_rate": 1.0
+        }
+      },
+      "tied_in_either_comparisons": 210,
+      "ties_are_report_only": true
+    }
+  },
+  "generated_at": "2026-09-22T07:49:25.380106+00:00",
+  "governing_addendum": "CANDIDATE_DENSITY_ADDENDUM_02.md",
+  "input_sha256": {
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_exact_reduced.npy": "15559b8186ef2456e343cca61079430d1988e6331ee5292c4e0ae232194fcac9",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_01.md": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_02.md": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+    "docs/CANDIDATE_DENSITY_PREDECLARATION.md": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+    "results/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "results/candidate_density_20260921/01_sensitivity_pool178/manifest.json": "c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a",
+    "results/candidate_density_20260921/02_selection_logic_check/manifest.json": "9bb3fcde8552517b3c1c75bb7ae2d56e4abc1433ec5603e08307ea98e5bbbd11",
+    "results/candidate_density_20260921/03_pilot/chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "results/candidate_density_20260921/03_pilot/manifest.json": "7f1cfa3de374a335637a6b858a0b49ba20bbc02cc6d4865adb25b33cefce4402",
+    "results/representation/E2_matched_20260912/case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results/representation/E2_matched_20260912/manifest.json": "55983c4f01c4f299aa2ace55ba8ae7cff0a77697b5bf52de05b9272fc70c0fc4"
+  },
+  "output_sha256": {
+    "g1_full/g1_full_rows.csv": "ef4975028a34f8330eb7ddf1ef3e62fed613082a763fa192cf02b026eec282b1",
+    "g1_full/g1_summary.json": "78c5dd6da0b7d09ea49c6860862b84fd37afc764ac9fb32a7814d49cd04ef553",
+    "integrity.json": "4a2b240923a0118264b5f8fc1d95618e9dd870b54f74f96de4b6816e50357154",
+    "slice_summary.json": "8c4f65f7ae2e1d4dfa9bfc41163ae4d12df90ada12da8fa3748fb43396d04f81",
+    "slices_long.csv.gz": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+  },
+  "package_versions": {
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "predeclaration_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "predeclaration_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+  "purpose": "Candidate-density Stage 2 Part B: integrity, full G1, and rung slices",
+  "schema_version": 1,
+  "seeds": {
+    "bootstrap": 20260802,
+    "chain": 20260921
+  },
+  "slice_summary": {
+    "burden_definition": "point_set_estimation.set_geometry_metrics survey_length_m: total Parent pipe length with at least one endpoint in the set.",
+    "chained_sizes": [
+      20,
+      45,
+      90
+    ],
+    "chains_per_chained_size": 50,
+    "generated_at": "2026-09-22T07:48:57.692339+00:00",
+    "long_rows_expected": 525312,
+    "long_rows_written": 525312,
+    "parent_total_pipe_length_m": 39569.619999999995,
+    "pool_sizes": [
+      9,
+      20,
+      45,
+      90,
+      178
+    ],
+    "pools": 152,
+    "ranking_storage": "true_location_rank plus the ordered top-10 node ids per row; coverage and burden at k are precomputed from that ordering.",
+    "slice_winning_fit_gate_failed": 0,
+    "trial_rows": 3456,
+    "truth_pool_p9": [
+      "PN0399",
+      "PN0048",
+      "PN0609",
+      "PN0192",
+      "PN0520",
+      "PN0466",
+      "PN0344",
+      "PN0019",
+      "PN0061"
+    ],
+    "wall_clock_seconds": 197.4444078002125
+  },
+  "source_run": "results/candidate_density_20260921/04_inference_pool178",
+  "source_run_sha256": {
+    "candidate_records.csv.gz": "28b4dc2e43e6563e2254c5988780dae45dfd25e4876f47c99df3b4d954ae2897",
+    "case_results.csv": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+  },
+  "status": "complete",
+  "wall_clock_seconds": 231.19178389990702
+}

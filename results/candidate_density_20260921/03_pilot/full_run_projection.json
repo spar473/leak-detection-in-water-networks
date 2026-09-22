@@ -1,0 +1,11 @@
+{
+  "basis": "P=178 nonlinear per-trial worker time; planning only, runtime is non-citable",
+  "central_hours": 4.141615565759043,
+  "full_trial_count": 1728,
+  "high_hours": 5.1680772224976685,
+  "low_hours": 3.2356935664988122,
+  "pilot_nonlinear_trials": 108,
+  "pilot_parallel_wall_clock_seconds": 0.5033908002078533,
+  "risk_note": "Projection excludes host-load surprises and Windows process-start overhead. Resume is case-durable; an unattended run should retain power and disable sleep.",
+  "workers": 24
+}

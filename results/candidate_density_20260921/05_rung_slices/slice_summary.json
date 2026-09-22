@@ -1,0 +1,36 @@
+{
+  "burden_definition": "point_set_estimation.set_geometry_metrics survey_length_m: total Parent pipe length with at least one endpoint in the set.",
+  "chained_sizes": [
+    20,
+    45,
+    90
+  ],
+  "chains_per_chained_size": 50,
+  "generated_at": "2026-09-22T07:48:57.692339+00:00",
+  "long_rows_expected": 525312,
+  "long_rows_written": 525312,
+  "parent_total_pipe_length_m": 39569.619999999995,
+  "pool_sizes": [
+    9,
+    20,
+    45,
+    90,
+    178
+  ],
+  "pools": 152,
+  "ranking_storage": "true_location_rank plus the ordered top-10 node ids per row; coverage and burden at k are precomputed from that ordering.",
+  "slice_winning_fit_gate_failed": 0,
+  "trial_rows": 3456,
+  "truth_pool_p9": [
+    "PN0399",
+    "PN0048",
+    "PN0609",
+    "PN0192",
+    "PN0520",
+    "PN0466",
+    "PN0344",
+    "PN0019",
+    "PN0061"
+  ],
+  "wall_clock_seconds": 197.4444078002125
+}

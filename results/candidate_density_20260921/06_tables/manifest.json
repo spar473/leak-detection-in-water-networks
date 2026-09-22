@@ -1,0 +1,156 @@
+{
+  "addendum_01_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "addendum_01_sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+  "addendum_02_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "addendum_02_sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+  "code_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "code_provenance": {
+    "commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+    "dirty": true,
+    "dirty_tree": [
+      "M scripts/representation_study/candidate_density/stage1.py",
+      "?? results/candidate_density_20260921/04_inference_pool178/",
+      "?? results/candidate_density_20260921/05_rung_slices/",
+      "?? scripts/representation_study/candidate_density/derive.py",
+      "?? scripts/representation_study/candidate_density/stage2.py",
+      "?? tests/test_candidate_density_stage2.py"
+    ],
+    "source_sha256": {
+      "scripts/representation_study/candidate_density/__init__.py": "de50645dec351c55688cbb329532a09218154e47a173d1fa3a847bde7e026f5c",
+      "scripts/representation_study/candidate_density/chains.py": "0318bc7f6c55466bc364615f553728dff81201144060b798df7c92c755a0768e",
+      "scripts/representation_study/candidate_density/config.py": "4e9ac6ff5109d3fded6da21e26abb68246536e9865ec5b65e7a8ed8742691f95",
+      "scripts/representation_study/candidate_density/derive.py": "563b1bbf155a39289bc007edcf23de16204a7c21eb303aea05f52a266d988f81",
+      "scripts/representation_study/candidate_density/gates.py": "585a2837121ed44d5e55fb5716afcc1fbbbcd5f72a11329d6b98106f9b668763",
+      "scripts/representation_study/candidate_density/replay_check.py": "066ec8da03d44c538813932220ffbd0a869a7909cf05f2363eeef7d1d5d77f49",
+      "scripts/representation_study/candidate_density/selection.py": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "scripts/representation_study/candidate_density/stage1.py": "2d5b26d95206e72f365ceb70524622658ce9152b9e9a72a96b6a3d19f5b89bf9",
+      "scripts/representation_study/candidate_density/stage2.py": "b62bad99b0d0cb18e5f20be6541d44358e2bdd0682c91a1b1af94aebf832ff03"
+    }
+  },
+  "generated_at": "2026-09-22T07:49:25.580559+00:00",
+  "governing_addendum": "CANDIDATE_DENSITY_ADDENDUM_02.md",
+  "h2": {
+    "hypothesis": "H2: the decrease tracks the size of the true node's separability set",
+    "per_estimator": {
+      "linear_nearest_signature": {
+        "direction": "negative",
+        "n_points": 45,
+        "p_value": 8.616429419810009e-07,
+        "spearman_rho": -0.6588917498074499
+      },
+      "nonlinear_one_sparse": {
+        "direction": "negative",
+        "n_points": 45,
+        "p_value": 1.7997965490903295e-05,
+        "spearman_rho": -0.592548671138771
+      }
+    },
+    "status": "descriptive only, as pre-declared",
+    "unit": "pool size x truth location"
+  },
+  "input_sha256": {
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_exact_reduced.npy": "15559b8186ef2456e343cca61079430d1988e6331ee5292c4e0ae232194fcac9",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_01.md": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_02.md": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+    "docs/CANDIDATE_DENSITY_PREDECLARATION.md": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+    "results/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "results/candidate_density_20260921/01_sensitivity_pool178/manifest.json": "c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a",
+    "results/candidate_density_20260921/02_selection_logic_check/manifest.json": "9bb3fcde8552517b3c1c75bb7ae2d56e4abc1433ec5603e08307ea98e5bbbd11",
+    "results/candidate_density_20260921/03_pilot/chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "results/candidate_density_20260921/03_pilot/manifest.json": "7f1cfa3de374a335637a6b858a0b49ba20bbc02cc6d4865adb25b33cefce4402",
+    "results/representation/E2_matched_20260912/case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results/representation/E2_matched_20260912/manifest.json": "55983c4f01c4f299aa2ace55ba8ae7cff0a77697b5bf52de05b9272fc70c0fc4"
+  },
+  "output_sha256": {
+    "diagnostic_low_demand_definition.json": "df7ccd395c8f1e046659c6e950318463b8e56110dbc838668626011823e7b37a",
+    "diagnostic_ties_and_gate_failures.csv": "af954f6f5372aea91b4be729ed1e0a5da709339f896cd17536387c9b7716aa95",
+    "diagnostic_unacceptable_fits.csv": "442a4bd37abb06e12ad016b1941f6f47716f42b3d6ac97e90762f7a88c3badd4",
+    "h2_separability_spearman.json": "aa95a86f5ea0044e5ffcdf6fd981822470fe34e974528d2b1d2ebf10c8773485",
+    "point_distance_error.csv": "88e77149ca7c6041df36780cb0f002e95d16c5b3ce7aef7ed6ece8daa464a942",
+    "point_magnitude_error.csv": "d156295cca9f71dbd40e27528f1ff36fc3ebf2953e2dd6aa576c0857997897bf",
+    "point_top1_accuracy.csv": "b34833aa9e449c181f81c3cc68dea3172bf415387ca7850778b8d012b34c8673",
+    "point_top1_per_chain.csv": "83591d12427684832e99dbb5d7995e7b78ac60c3f858feb4d6c09925a312d515",
+    "primary_claim.json": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa",
+    "set_coverage_burden.csv": "a8768c90e802c9d49adf68feee45ba5eed2919668a160a9f23820d83256c451c",
+    "set_coverage_burden_curve.csv": "5b92e92fa7e6d17795a4a591ae90eca71f02effdf480af5646e487f58f86d4a2",
+    "structural_parameters.json": "dcdfa26a950b99af6ec91588215e78231845a43be931a4c4735419ebd748fb70",
+    "structural_separability_sets.csv": "938216bd07705ab3e1c80c9f1f43f928d3c105a8295c85de6860848735b1a75d",
+    "structural_single_linkage_families.csv": "d321e4c4c17393a56360abdc2dc66afc95d65a4ff1b9dadecd3daf7058546505"
+  },
+  "package_versions": {
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "predeclaration_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "predeclaration_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+  "primary_claim": {
+    "bootstrap": {
+      "clustering": "state_id -> scenario_id (case) -> replicate_id (sigma, replicate)",
+      "confidence": 0.95,
+      "implementation": "research_pipeline.hierarchical_bootstrap.paired_contrast_bootstrap",
+      "point_estimate_basis": "bootstrap point estimate is the unweighted paired difference; the macro-averaged difference over the 9 truth locations is reported alongside it",
+      "resamples_B": 2000,
+      "seed": 20260802
+    },
+    "claim": "top-1 at P = 178 minus top-1 at P = 9, per estimator, headline magnitudes",
+    "decision_rule": "supported if the upper bound is below -0.05; equivalent if the whole CI lies within +/-0.05; otherwise inconclusive",
+    "equivalence_margin": 0.05,
+    "per_estimator": {
+      "linear_nearest_signature": {
+        "chance_p178": 0.0056179775280898875,
+        "chance_p9": 0.1111111111111111,
+        "ci_high": -0.13348765432098764,
+        "ci_low": -0.37808641975308643,
+        "confidence": 0.95,
+        "macro_difference": -0.25462962962962954,
+        "macro_top1_p178": 0.28780864197530864,
+        "macro_top1_p9": 0.5424382716049382,
+        "n_resamples": 2000,
+        "n_states": 3,
+        "point_estimate": -0.25462962962962965,
+        "trials_per_pool": 1296,
+        "verdict": "supported"
+      },
+      "nonlinear_one_sparse": {
+        "chance_p178": 0.0056179775280898875,
+        "chance_p9": 0.1111111111111111,
+        "ci_high": -0.09953703703703706,
+        "ci_low": -0.2870370370370371,
+        "confidence": 0.95,
+        "macro_difference": -0.19058641975308643,
+        "macro_top1_p178": 0.3487654320987654,
+        "macro_top1_p9": 0.5393518518518519,
+        "n_resamples": 2000,
+        "n_states": 3,
+        "point_estimate": -0.19058641975308643,
+        "trials_per_pool": 1296,
+        "verdict": "supported"
+      }
+    }
+  },
+  "purpose": "Candidate-density Stage 2 Part B: declared metric tables",
+  "reporting_rules": {
+    "chained_summary": "mean with 5th-95th percentile across the 50 chains",
+    "exploratory_magnitude": 0.01,
+    "gate_failed_handling": "counted as incorrect for point metrics and not covered at any k for set metrics; prediction, distance and magnitude columns are blank, and every table reports n and the gate-failed count",
+    "headline_magnitudes": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "macro_average": "per truth location, then unweighted mean over the 9",
+    "top_k_reported_where": "k < P"
+  },
+  "schema_version": 1,
+  "seeds": {
+    "bootstrap": 20260802,
+    "chain": 20260921
+  },
+  "source_slices": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+  "source_slices_sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b",
+  "status": "complete",
+  "wall_clock_seconds": 231.3925971002318
+}

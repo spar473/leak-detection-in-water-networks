@@ -1,0 +1,19 @@
+{
+  "hypothesis": "H2: the decrease tracks the size of the true node's separability set",
+  "per_estimator": {
+    "linear_nearest_signature": {
+      "direction": "negative",
+      "n_points": 45,
+      "p_value": 8.616429419810009e-07,
+      "spearman_rho": -0.6588917498074499
+    },
+    "nonlinear_one_sparse": {
+      "direction": "negative",
+      "n_points": 45,
+      "p_value": 1.7997965490903295e-05,
+      "spearman_rho": -0.592548671138771
+    }
+  },
+  "status": "descriptive only, as pre-declared",
+  "unit": "pool size x truth location"
+}

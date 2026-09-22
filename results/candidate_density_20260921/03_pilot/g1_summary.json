@@ -1,0 +1,47 @@
+{
+  "comparisons": 216,
+  "hard_untied_comparisons": 204,
+  "hard_untied_mismatches": [],
+  "objective_differences_are_report_only": true,
+  "passed": true,
+  "per_estimator": {
+    "linear_nearest_signature": {
+      "hard_untied_comparisons": 102,
+      "hard_untied_mismatches": [],
+      "objective_absolute_difference": {
+        "count": 108,
+        "maximum": 1.1492543028346347e-17,
+        "mean": 5.512753260226043e-19,
+        "median": 3.2272451598756375e-21,
+        "minimum": 0.0,
+        "p90": 5.956335685092239e-19,
+        "p95": 4.398811501680989e-18
+      },
+      "tied_in_either_count": 6,
+      "tied_prediction_agreement_count": 6,
+      "tied_prediction_agreement_rate": 1.0,
+      "tied_rank_agreement_count": 6,
+      "tied_rank_agreement_rate": 1.0
+    },
+    "nonlinear_one_sparse": {
+      "hard_untied_comparisons": 102,
+      "hard_untied_mismatches": [],
+      "objective_absolute_difference": {
+        "count": 108,
+        "maximum": 1.5246593050577406e-20,
+        "mean": 7.927147536966523e-22,
+        "median": 3.5676253547456426e-36,
+        "minimum": 0.0,
+        "p90": 1.6940658945086007e-21,
+        "p95": 5.082197683525802e-21
+      },
+      "tied_in_either_count": 6,
+      "tied_prediction_agreement_count": 6,
+      "tied_prediction_agreement_rate": 1.0,
+      "tied_rank_agreement_count": 6,
+      "tied_rank_agreement_rate": 1.0
+    }
+  },
+  "tied_in_either_comparisons": 12,
+  "ties_are_report_only": true
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_records_jsonl": {
+    "bytes": 247283368,
+    "commit_note": "Over GitHub's 100 MB limit; commit the .csv.gz only.",
+    "path": "candidate_records.jsonl",
+    "sha256": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9"
+  },
+  "candidate_rows": 615168,
+  "case_results": {
+    "path": "case_results.csv",
+    "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+  },
+  "consolidated_candidate_records": {
+    "bytes": 26802918,
+    "path": "candidate_records.csv.gz",
+    "sha256": "28b4dc2e43e6563e2254c5988780dae45dfd25e4876f47c99df3b4d954ae2897"
+  },
+  "disposition_counts": {
+    "ok": 3456
+  },
+  "experiment": "candidate_density_p178_full",
+  "finished_at": "2026-09-22T06:29:00.024616+00:00",
+  "pool_size": 178,
+  "trial_rows": 3456,
+  "winning_fit_gate_failed": 0
+}

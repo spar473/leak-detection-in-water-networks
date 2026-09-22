@@ -1,0 +1,1405 @@
+{
+  "addendum_01_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "addendum_01_sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+  "addendum_02_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "addendum_02_sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+  "authorised_orchestration_change": {
+    "change": "A winning fit that fails its strict hydraulic re-solve is recorded as disposition='winning_fit_gate_failed' instead of aborting the run. The check and its tolerance are unchanged.",
+    "counting": "Stays in every denominator; counts as incorrect for point metrics and as not covered at any k for set metrics.",
+    "emptied_columns_on_failure": [
+      "predicted_parent_node_id",
+      "graph_distance_hops",
+      "graph_distance_m"
+    ],
+    "mode": "record",
+    "source": "agent brief, 2026-09-22, section A2",
+    "stage1_default": "raise"
+  },
+  "blas_environment_at_launch": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "blas_policy": {
+    "mechanism": "env_vars",
+    "observed_per_worker": [
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 22036,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 11396,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 10432,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 33256,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 33060,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 11428,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 13616,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 44560,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 44252,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 28592,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 6772,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 16216,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 38068,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 44636,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 3860,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 18840,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 47436,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 38476,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 44364,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 9928,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 37444,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 18204,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 28924,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      },
+      {
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "error": null,
+        "max_threads": 1,
+        "mechanism": "threadpoolctl",
+        "pid": 37636,
+        "pools": [
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          },
+          {
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "user_api": "blas"
+          }
+        ]
+      }
+    ],
+    "requested": "pinned_1",
+    "verified_in": "worker processes, before any trial ran",
+    "workers_reporting": 24
+  },
+  "code_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "code_provenance": {
+    "commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+    "dirty": true,
+    "dirty_tree": [
+      "M scripts/representation_study/candidate_density/stage1.py",
+      "?? scripts/representation_study/candidate_density/stage2.py",
+      "?? tests/test_candidate_density_stage2.py"
+    ],
+    "source_sha256": {
+      "scripts/representation_study/candidate_density/__init__.py": "de50645dec351c55688cbb329532a09218154e47a173d1fa3a847bde7e026f5c",
+      "scripts/representation_study/candidate_density/chains.py": "0318bc7f6c55466bc364615f553728dff81201144060b798df7c92c755a0768e",
+      "scripts/representation_study/candidate_density/config.py": "4e9ac6ff5109d3fded6da21e26abb68246536e9865ec5b65e7a8ed8742691f95",
+      "scripts/representation_study/candidate_density/gates.py": "585a2837121ed44d5e55fb5716afcc1fbbbcd5f72a11329d6b98106f9b668763",
+      "scripts/representation_study/candidate_density/replay_check.py": "066ec8da03d44c538813932220ffbd0a869a7909cf05f2363eeef7d1d5d77f49",
+      "scripts/representation_study/candidate_density/selection.py": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "scripts/representation_study/candidate_density/stage1.py": "3f65a275323d9594ce1708c04379684a86bce8c17f93ab0d4a9fb4686c0c989b",
+      "scripts/representation_study/candidate_density/stage2.py": "7e57303a13117b4678e154775eeb6b6b7d0de2fdd0bb150295e777f2e9c053ef"
+    }
+  },
+  "commit_size_note": "candidate_records.jsonl is roughly 250 MB, over GitHub's 100 MB limit. Only the consolidated candidate_records.csv.gz is suitable for git.",
+  "completed_at": "2026-09-22T06:29:00.024616+00:00",
+  "created_at": "2026-09-22T02:05:52.460142+00:00",
+  "disposition_counts": {
+    "ok": 3456
+  },
+  "expected_candidate_rows": 615168,
+  "expected_trial_rows": 3456,
+  "experiment": "candidate_density_p178_full",
+  "gate_results": {
+    "preconditions": {
+      "addendum_01_hash": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+      "addendum_02_hash": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+      "chains": {
+        "chains": 50,
+        "matches_stage1_chains_json": true,
+        "ordered_subsequence_checked": true,
+        "pool_sizes": [
+          9,
+          20,
+          45,
+          90,
+          178
+        ],
+        "seed": 20260921
+      },
+      "conditions": 16,
+      "core_unchanged_since_base": true,
+      "declaration_hash": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+      "environment": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "numpy": "2.5.1",
+        "python_version": "3.12.10",
+        "scipy": "1.18.1"
+      },
+      "head": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+      "pool": {
+        "declared": 178,
+        "size": 178
+      },
+      "protocol_documents": {
+        "addendum_01": {
+          "clean": true,
+          "path": "docs/CANDIDATE_DENSITY_ADDENDUM_01.md",
+          "tracked": true
+        },
+        "addendum_02": {
+          "clean": true,
+          "path": "docs/CANDIDATE_DENSITY_ADDENDUM_02.md",
+          "tracked": true
+        },
+        "predeclaration": {
+          "clean": true,
+          "path": "docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+          "tracked": true
+        }
+      },
+      "tensor_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+      "trial_count": {
+        "rows": 3456,
+        "trials": 1728
+      },
+      "truth": {
+        "locations": 9,
+        "records": 10
+      }
+    }
+  },
+  "governing_addendum": "CANDIDATE_DENSITY_ADDENDUM_02.md",
+  "input_sha256": {
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_exact_reduced.npy": "15559b8186ef2456e343cca61079430d1988e6331ee5292c4e0ae232194fcac9",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_01.md": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_02.md": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+    "docs/CANDIDATE_DENSITY_PREDECLARATION.md": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+    "results/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "results/candidate_density_20260921/01_sensitivity_pool178/manifest.json": "c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a",
+    "results/candidate_density_20260921/02_selection_logic_check/manifest.json": "9bb3fcde8552517b3c1c75bb7ae2d56e4abc1433ec5603e08307ea98e5bbbd11",
+    "results/candidate_density_20260921/03_pilot/chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "results/candidate_density_20260921/03_pilot/manifest.json": "7f1cfa3de374a335637a6b858a0b49ba20bbc02cc6d4865adb25b33cefce4402",
+    "results/representation/E2_matched_20260912/case_results.csv": "cfa0d960c6ba5c049a1a81875e7123322eec39873eab6ce90d2527efe823bc06",
+    "results/representation/E2_matched_20260912/manifest.json": "55983c4f01c4f299aa2ace55ba8ae7cff0a77697b5bf52de05b9272fc70c0fc4"
+  },
+  "launch_command": "C:\\Users\\User\\Documents\\P4P\\scripts\\representation_study\\candidate_density\\stage2.py run --out results/candidate_density_20260921/04_inference_pool178 --workers 24",
+  "output_directory": "results\\candidate_density_20260921\\04_inference_pool178",
+  "output_sha256": {
+    "RUN_COMPLETE.json": "acd85ae72be1a6455567893ad2b84e9512395744abd7abc2f7ed880edda2bf54",
+    "candidate_records.csv.gz": "28b4dc2e43e6563e2254c5988780dae45dfd25e4876f47c99df3b4d954ae2897",
+    "candidate_records.jsonl": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+    "case_results.csv": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5",
+    "frozen_source_note.json": "f9c9ded0a131957fdab43bd6f08165dd002fd8e1ced8a95e2d97787506c24752",
+    "orphans_dropped.json": "0e4ab11774a7fd789e1b182ea9c6be674575a925314240412c1a97c1d6a40978",
+    "progress.json": "5d795745145fbd506a6a23a3aac762b21b56ec612ae255d32e699ed8ec24e8e6",
+    "run.pid": "1797040b9326f07f988b9125de968ce58a41003fcdc519e081c8c40add40ac11"
+  },
+  "package_versions": {
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "pool_size": 178,
+  "predeclaration_commit": "02aab4c4f9f35db3434530b3897cc3b7a3f7f16c",
+  "predeclaration_commit_gate": {
+    "base_commit": "afbf25c56071c32d4cc5fb0e793854851c1316d7",
+    "note": "The Stage 1 waiver is discharged: all three protocol documents are committed in 02aab4c4f9f35db3434530b3897cc3b7a3f7f16c, which is this run's HEAD.",
+    "passed": true,
+    "waived_by_user": false
+  },
+  "predeclaration_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+  "protocol_documents_committed_at_run": {
+    "addendum_01": true,
+    "addendum_02": true,
+    "predeclaration": true
+  },
+  "purpose": "Candidate-density Stage 2 Part A: full P = 178 inference run",
+  "python_executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.10",
+  "run_segments": [
+    {
+      "blas_policy": {
+        "mechanism": "env_vars",
+        "observed_per_worker": [
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 22036,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 11396,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 10432,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 33256,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 33060,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 11428,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 13616,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 44560,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 44252,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 28592,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 6772,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 16216,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 38068,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 44636,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 3860,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 18840,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 47436,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 38476,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 44364,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 9928,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 37444,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 18204,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 28924,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          },
+          {
+            "environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            },
+            "error": null,
+            "max_threads": 1,
+            "mechanism": "threadpoolctl",
+            "pid": 37636,
+            "pools": [
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              },
+              {
+                "internal_api": "openblas",
+                "num_threads": 1,
+                "prefix": "libscipy_openblas",
+                "user_api": "blas"
+              }
+            ]
+          }
+        ],
+        "requested": "pinned_1",
+        "verified_in": "worker processes, before any trial ran",
+        "workers_reporting": 24
+      },
+      "completed_rows": 3456,
+      "dirty_tree": [
+        "M scripts/representation_study/candidate_density/stage1.py",
+        "?? scripts/representation_study/candidate_density/stage2.py",
+        "?? tests/test_candidate_density_stage2.py"
+      ],
+      "ended_at": "2026-09-22T06:28:40.244612+00:00",
+      "new_tasks": 1728,
+      "pid": 10364,
+      "started_at": "2026-09-22T02:05:52.641877+00:00",
+      "status": "complete",
+      "wall_clock_seconds": 15768.381144000217,
+      "winning_fit_gate_failed": 0,
+      "workers": 24
+    }
+  ],
+  "schema_version": 1,
+  "seeds": {
+    "chain": 20260921,
+    "linear_ties": 20260815,
+    "packed": 20260907,
+    "study": 20260814
+  },
+  "status": "complete",
+  "winning_fit_gate_failed": 0,
+  "worker_count": 24
+}

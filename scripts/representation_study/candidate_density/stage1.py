@@ -932,6 +932,36 @@ def select_payload(payload: dict, pool_ids: tuple[str, ...]):
     )
 
 
+def apply_winner_gate(
+    selection,
+    gate: str,
+    *,
+    on_winner_gate_failure: str = "raise",
+    **context,
+) -> str:
+    """Apply the winning-fit hydraulic re-solve gate and return the disposition.
+
+    ``raise`` is the Stage 1 behaviour and the default: a winner whose strict
+    re-solve fails aborts the run through the same ``require`` failure, with the
+    same gate name and payload, that this call replaced.
+
+    ``record`` is authorised for the Stage 2 full run only (agent brief,
+    2026-09-22, section A2). The check and its tolerance are unchanged; the
+    trial is recorded as ``winning_fit_gate_failed`` instead of aborting, so one
+    rejected winner cannot discard a night of completed trials. A recorded
+    failure stays in every denominator and counts as incorrect.
+    """
+    require(
+        on_winner_gate_failure in ("raise", "record"),
+        "winner_gate_mode",
+        actual=on_winner_gate_failure,
+    )
+    if selection.gate_passed:
+        return "ok"
+    require(on_winner_gate_failure == "record", gate, **context)
+    return "winning_fit_gate_failed"
+
+
 def make_trial_result(
     *,
     context,
@@ -1032,7 +1062,7 @@ def initialize_pilot_worker(matrix_path: str, chains_path: str) -> None:
     }
 
 
-def evaluate_pilot_case(case: Case) -> list[dict]:
+def evaluate_pilot_case(case: Case, on_winner_gate_failure: str = "raise") -> list[dict]:
     context = _PILOT_CONTEXT
     noise = _PILOT_NOISE
     full_pool = _PILOT_POOL
@@ -1090,9 +1120,10 @@ def evaluate_pilot_case(case: Case) -> list[dict]:
                     **full_meta,
                 }
                 full_selection = select_payload(full_payload, full_pool)
-                require(
-                    full_selection.gate_passed,
+                apply_winner_gate(
+                    full_selection,
                     "winning_fit_hydraulics",
+                    on_winner_gate_failure=on_winner_gate_failure,
                     case_id=case.case_id,
                     sigma=sigma,
                     replicate=replicate,
@@ -1137,9 +1168,10 @@ def evaluate_pilot_case(case: Case) -> list[dict]:
                     **direct_meta,
                 }
                 direct_selection = select_payload(direct_payload, pool20)
-                require(
-                    direct_selection.gate_passed,
+                apply_winner_gate(
+                    direct_selection,
                     "winning_fit_hydraulics_direct_p20",
+                    on_winner_gate_failure=on_winner_gate_failure,
                     case_id=case.case_id,
                     sigma=sigma,
                     replicate=replicate,
@@ -1215,48 +1247,55 @@ def anchor_map() -> dict[tuple, dict]:
     }
 
 
+def g1_comparison_row(payload: dict, anchor: dict) -> dict:
+    """One Addendum 2 G1 comparison: this study's 9-slice against the anchor.
+
+    Extracted from ``gate_rows`` unchanged so Stage 2's full-grid G1 applies the
+    identical rule to the identical fields rather than restating it.
+    """
+    key = tuple(payload["trial_key"])
+    p9 = select_payload(payload, tuple(CONFIG.candidate_ids))
+    objective_difference = abs(p9.objective - float(anchor["objective"]))
+    anchor_tie_size = int(anchor["tie_set_size"])
+    slice_tie_size = len(p9.tie_set_node_ids)
+    hard_gate_applies = anchor_tie_size == 1 and slice_tie_size == 1
+    prediction_agrees = anchor["predicted_parent_node_id"] == p9.winner_node_id
+    rank_agrees = int(anchor["true_location_rank"]) == p9.true_location_rank
+    return {
+        "case_id": key[0],
+        "sigma_mm": key[1],
+        "replicate": key[2],
+        "estimator": key[3],
+        "anchor_prediction": anchor["predicted_parent_node_id"],
+        "slice_prediction": p9.winner_node_id,
+        "anchor_rank": int(anchor["true_location_rank"]),
+        "slice_rank": p9.true_location_rank,
+        "anchor_tie_set_size": anchor_tie_size,
+        "slice_tie_set_size": slice_tie_size,
+        "tie_status": (
+            "untied_in_both"
+            if hard_gate_applies
+            else "tied_in_both"
+            if anchor_tie_size > 1 and slice_tie_size > 1
+            else "anchor_tied_only"
+            if anchor_tie_size > 1
+            else "slice_tied_only"
+        ),
+        "objective_difference": objective_difference,
+        "prediction_agrees": prediction_agrees,
+        "rank_agrees": rank_agrees,
+        "hard_gate_applies": hard_gate_applies,
+        "hard_gate_passed": not hard_gate_applies or (prediction_agrees and rank_agrees),
+    }
+
+
 def gate_rows(full_rows: list[dict], direct_rows: list[dict], pool: tuple[str, ...], pool20: tuple[str, ...]):
     anchors = anchor_map()
     g1_rows, g2_rows = [], []
     direct_by_key = {tuple(row["trial_key"]): row for row in direct_rows}
     for payload in full_rows:
         key = tuple(payload["trial_key"])
-        p9 = select_payload(payload, tuple(CONFIG.candidate_ids))
-        anchor = anchors[key]
-        objective_difference = abs(p9.objective - float(anchor["objective"]))
-        anchor_tie_size = int(anchor["tie_set_size"])
-        slice_tie_size = len(p9.tie_set_node_ids)
-        hard_gate_applies = anchor_tie_size == 1 and slice_tie_size == 1
-        prediction_agrees = anchor["predicted_parent_node_id"] == p9.winner_node_id
-        rank_agrees = int(anchor["true_location_rank"]) == p9.true_location_rank
-        g1_rows.append(
-            {
-                "case_id": key[0],
-                "sigma_mm": key[1],
-                "replicate": key[2],
-                "estimator": key[3],
-                "anchor_prediction": anchor["predicted_parent_node_id"],
-                "slice_prediction": p9.winner_node_id,
-                "anchor_rank": int(anchor["true_location_rank"]),
-                "slice_rank": p9.true_location_rank,
-                "anchor_tie_set_size": anchor_tie_size,
-                "slice_tie_set_size": slice_tie_size,
-                "tie_status": (
-                    "untied_in_both"
-                    if hard_gate_applies
-                    else "tied_in_both"
-                    if anchor_tie_size > 1 and slice_tie_size > 1
-                    else "anchor_tied_only"
-                    if anchor_tie_size > 1
-                    else "slice_tied_only"
-                ),
-                "objective_difference": objective_difference,
-                "prediction_agrees": prediction_agrees,
-                "rank_agrees": rank_agrees,
-                "hard_gate_applies": hard_gate_applies,
-                "hard_gate_passed": not hard_gate_applies or (prediction_agrees and rank_agrees),
-            }
-        )
+        g1_rows.append(g1_comparison_row(payload, anchors[key]))
         sliced20 = select_payload(payload, pool20)
         direct = select_payload(direct_by_key[key], pool20)
         direct_difference = abs(sliced20.objective - direct.objective)

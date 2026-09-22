@@ -30,3 +30,9 @@ results/workstreams/point_vs_set_estimation_v1*/**/*.csv.gz filter=lfs diff=lfs 
 results/workstreams/point_estimation_model_validation_v1/**/*.npy filter=lfs diff=lfs merge=lfs -text
 results/workstreams/point_estimation_model_validation_v1/**/*.csv.gz filter=lfs diff=lfs merge=lfs -text
 results/workstreams/s2_research_final_locked_evaluation_20260907/**/*.csv.gz filter=lfs diff=lfs merge=lfs -text
+
+# Candidate-density study: the P=178 per-candidate record stream is 236MB, over
+# GitHub's 100MB blob limit, so it can only be pushed as an LFS object. Scoped to
+# this one path on purpose: a broader glob would match the Stage 1 files already
+# committed as plain blobs at 02aab4c and rewrite them as pointers.
+results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl filter=lfs diff=lfs merge=lfs -text

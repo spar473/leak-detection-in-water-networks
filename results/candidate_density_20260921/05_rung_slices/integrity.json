@@ -1,0 +1,47 @@
+{
+  "candidate_rows": {
+    "actual": 615168,
+    "candidate_order_matches_canonical": true,
+    "expected": 615168,
+    "ranking_keys_finite": true,
+    "required_fields_present": true
+  },
+  "checked_at": "2026-09-22T07:45:40.239314+00:00",
+  "commit_size_note_in_manifest": "candidate_records.jsonl is roughly 250 MB, over GitHub's 100 MB limit. Only the consolidated candidate_records.csv.gz is suitable for git.",
+  "consolidation": {
+    "commit_guidance": "candidate_records.csv.gz is the committable artifact; the JSONL is over GitHub's 100 MB limit.",
+    "row_for_row_identical": true,
+    "rows_compared": 615168,
+    "sha256": "28b4dc2e43e6563e2254c5988780dae45dfd25e4876f47c99df3b4d954ae2897",
+    "sha256_matches_run_complete": true
+  },
+  "csv_gz_bytes": 26802918,
+  "disposition_counts": {
+    "ok": 3456
+  },
+  "jsonl_bytes": 247283368,
+  "noise_and_truth_match_anchor": {
+    "anchor": "results/representation/E2_matched_20260912/case_results.csv",
+    "max_abs_true_magnitude_difference_m3s": 0.0,
+    "noise_sha256_mismatches": 0,
+    "true_node_mismatches": 0
+  },
+  "orphans_dropped": {
+    "events": [
+      {
+        "at": "2026-09-22T02:05:52.700199+00:00",
+        "dropped_keys": [],
+        "dropped_truncated_line": false,
+        "kept_rows": 0
+      }
+    ]
+  },
+  "trial_rows": {
+    "actual": 3456,
+    "expected": 3456,
+    "missing": 0,
+    "unique_keys": 3456
+  },
+  "wall_clock_seconds": 5.968767500016838,
+  "winning_fit_gate_failed": 0
+}
