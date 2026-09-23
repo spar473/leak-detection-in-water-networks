@@ -687,6 +687,48 @@ known failures concern missing WNTR, unavailable EPANET v1 evidence, and frozen
 Phase-2/3 source mismatches. A passing representation subset does not make the
 entire repository suite clean; do not alter frozen expectations to reconcile it.
 
+## Candidate-density study and follow-up (2026-09-21 to 2026-09-23)
+
+The environment is the representation study's: CPython 3.12.10, NumPy 2.5.1,
+SciPy 1.18.1. Every runner asserts it and refuses to run inside `.venv`.
+
+**Protocols.**
+- `docs/CANDIDATE_DENSITY_PREDECLARATION.md` and Addenda 01–02 for the parent
+  study.
+- `docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md` and Addenda 01–02 for
+  the follow-up.
+
+**Result roots.**
+- `results/candidate_density_20260921/`. Its `README.md` indexes Stage 1–2, the
+  figures, and the post-hoc `08_posthoc_blindspot/`.
+- `results/candidate_density_followup_20260923/`.
+
+From PowerShell at the repository root:
+
+```powershell
+$env:PYTHONPATH='scripts;forward-model-refined;inverse-model'
+# Read-only over retained Stage 2 records (post-hoc):
+python scripts/representation_study/candidate_density/posthoc_blindspot.py
+# Follow-up inference (Parent truth, P = 178); each stage checks its gates:
+python scripts/representation_study/candidate_density/followup.py design
+python scripts/representation_study/candidate_density/followup.py gf1 --workers 22
+python scripts/representation_study/candidate_density/followup.py gf1-reeval   # Addendum 2 criterion, from stored records
+python scripts/representation_study/candidate_density/followup.py run --workers 22
+python scripts/representation_study/candidate_density/followup.py derive
+# Follow-up Addendum 1, linear state diversity:
+python scripts/representation_study/candidate_density/state_diversity.py --workers 4
+```
+
+- **Resume.** `followup.py gf1` and `followup.py run` resume from their
+  committed trial rows.
+- **Pinned hashes.** The follow-up pins the SHA-256 of its pre-declaration and
+  Addendum 1. Editing either document makes every stage refuse to run, which is
+  intended: write a new addendum instead.
+- **Runtime is not citable.** It was measured under 22-way parallel execution.
+- **Tests.** The candidate-density tests need a writable pytest base
+  directory. Where the default temp directory is locked, pass
+  `--basetemp=<writable dir>`.
+
 ## Artifact and schema rules (all workstreams)
 
 - Every new result package should record dataset, model, measurement mode,

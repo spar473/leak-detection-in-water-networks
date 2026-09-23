@@ -1,0 +1,24 @@
+{
+  "comparisons": 324,
+  "hard_untied_comparisons": 322,
+  "hard_untied_mismatches": [
+    {
+      "case_id": "s195_PN0061_f0.05",
+      "estimator": "nonlinear_one_sparse",
+      "noise_sha256_agrees": true,
+      "objective_difference": 3.3087224502121107e-23,
+      "prediction_agrees": true,
+      "rank_agrees": false,
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "true_magnitude_difference_m3s": 3.3881317890172014e-21,
+      "untied_in_both": true
+    }
+  ],
+  "max_objective_difference": 3.2146594414195206e-17,
+  "max_true_magnitude_difference_m3s": 5.421010862427522e-20,
+  "noise_sha256_mismatches": 0,
+  "passed": false,
+  "tied_in_either": 2,
+  "tied_prediction_agreement": 2
+}

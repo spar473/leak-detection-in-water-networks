@@ -1,0 +1,141 @@
+{
+  "addendum": "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_01.md",
+  "addendum_committed_at_run": false,
+  "addendum_sha256": "43b0e1369f39678147f503fe1aa86a493af19005abd2b25c245ce3599124077a",
+  "blas_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "code_commit": "71956e93989a36a67d1c885d91e8e7e701733650",
+  "code_provenance": {
+    "commit": "71956e93989a36a67d1c885d91e8e7e701733650",
+    "dirty": true,
+    "dirty_tree": [
+      "M .gitattributes",
+      " M docs/PROJECT_GUIDE.md",
+      " M docs/REPRODUCTION.md",
+      " M docs/RESEARCH_LOG.md",
+      "?? docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_01.md",
+      "?? docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md",
+      "?? results/candidate_density_20260921/08_posthoc_blindspot/",
+      "?? results/candidate_density_20260921/README.md",
+      "?? results/candidate_density_followup_20260923/",
+      "?? scripts/representation_study/candidate_density/followup.py",
+      "?? scripts/representation_study/candidate_density/posthoc_blindspot.py",
+      "?? scripts/representation_study/candidate_density/state_diversity.py",
+      "?? tests/test_candidate_density_followup.py"
+    ],
+    "source_sha256": {
+      "scripts/representation_study/candidate_density/__init__.py": "de50645dec351c55688cbb329532a09218154e47a173d1fa3a847bde7e026f5c",
+      "scripts/representation_study/candidate_density/chains.py": "0318bc7f6c55466bc364615f553728dff81201144060b798df7c92c755a0768e",
+      "scripts/representation_study/candidate_density/config.py": "4e9ac6ff5109d3fded6da21e26abb68246536e9865ec5b65e7a8ed8742691f95",
+      "scripts/representation_study/candidate_density/derive.py": "563b1bbf155a39289bc007edcf23de16204a7c21eb303aea05f52a266d988f81",
+      "scripts/representation_study/candidate_density/figures.py": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e",
+      "scripts/representation_study/candidate_density/followup.py": "0f736c0458abfdf9cc08fb9dbf88f438bf28e20f5e53e2a26b229434e1601e36",
+      "scripts/representation_study/candidate_density/gates.py": "585a2837121ed44d5e55fb5716afcc1fbbbcd5f72a11329d6b98106f9b668763",
+      "scripts/representation_study/candidate_density/posthoc_blindspot.py": "9c791bb3e452ffc35e8c8dacd52894f7291d6a80d1f3bffb174b99846a959f78",
+      "scripts/representation_study/candidate_density/replay_check.py": "066ec8da03d44c538813932220ffbd0a869a7909cf05f2363eeef7d1d5d77f49",
+      "scripts/representation_study/candidate_density/selection.py": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "scripts/representation_study/candidate_density/stage1.py": "2d5b26d95206e72f365ceb70524622658ce9152b9e9a72a96b6a3d19f5b89bf9",
+      "scripts/representation_study/candidate_density/stage2.py": "b62bad99b0d0cb18e5f20be6541d44358e2bdd0682c91a1b1af94aebf832ff03",
+      "scripts/representation_study/candidate_density/state_diversity.py": "5a376618a9aebcfbfb5b8e9930682762a58b811ca19a93a727f565138d027d98"
+    }
+  },
+  "gate_results": {
+    "GF0": {
+      "commit_gate_note": "Follows the 2026-09-22 precedent: the user decides when protocol documents are committed; the hash and dirty tree are recorded here.",
+      "core_unchanged_since": "afbf25c56071c32d4cc5fb0e793854851c1316d7",
+      "environment": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "numpy": "2.5.1",
+        "python_version": "3.12.10",
+        "scipy": "1.18.1"
+      },
+      "passed": true,
+      "predeclaration_committed_at_run": false,
+      "predeclaration_sha256": "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100bf53224091",
+      "tensor_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b"
+    },
+    "GQ0": {
+      "bit_identical": {
+        "114": true,
+        "195": true,
+        "34": true
+      },
+      "passed": true
+    },
+    "GQ1": {
+      "mismatches": [],
+      "passed": true,
+      "tied_in_either": 9,
+      "untied_comparisons": 396
+    }
+  },
+  "generated_at": "2026-09-23T09:19:23.427570+00:00",
+  "output_sha256": {
+    "A_states40.npy": "d5f7d8600ff3d0dfcbd16fe57752f799be62ffe38a58737bd5492208f80927af",
+    "c3_state_diversity_claim.json": "8bba37f4c53ec48a891ba2e5e52ec60edba482403f4cb41a3b21c0349d8226ad",
+    "gq1_anchor.json": "55225512f5b65f71168a3fd78a71550c2953d8ff7eff271733c8b602d1bee786",
+    "run.log": "e51026b2ee1cfeb820ce8b5d2a6f3c04a36a00c1e418fb1aafa270727e584eae",
+    "states.csv": "baa0844c2746a6c43e8ec8428004f41ae546a65ccaf096c249dd938afb0bae58",
+    "trial_rows.csv": "3869bf09dab8b8e030d3b76e201013b31e8b4f61231b76af6be5c829a4035544"
+  },
+  "package_versions": {
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "purpose": "Follow-up Addendum 1: linear state diversity of the primary claim",
+  "runtime_citable": false,
+  "schema_version": 1,
+  "seeds": {
+    "states": 20260924
+  },
+  "states": [
+    1,
+    12,
+    13,
+    19,
+    20,
+    21,
+    43,
+    47,
+    54,
+    55,
+    72,
+    82,
+    84,
+    93,
+    107,
+    110,
+    111,
+    135,
+    138,
+    150,
+    156,
+    158,
+    161,
+    166,
+    177,
+    186,
+    193,
+    196,
+    202,
+    211,
+    217,
+    224,
+    255,
+    268,
+    271,
+    285,
+    298,
+    306,
+    329,
+    331
+  ],
+  "status": "complete",
+  "wall_clock_seconds": 152.29153240006417
+}

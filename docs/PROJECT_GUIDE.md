@@ -10,7 +10,8 @@ The controlled representation study instead uses the 770-node Parent and its
 179-node Exact / 45-node Map reductions. The historical n45 benchmark and the
 controlled Map arm are distinct datasets, not interchangeable node mappings.
 
-**Evidence current through:** representation E1-E4 execution and saved-result
+**Evidence current through:** candidate-density study and its pre-declared
+follow-up, 2026-09-24. Earlier: representation E1-E4 execution and saved-result
 blindspot audit, 2026-09-12. Historical workstreams retain their own dates and
 authority; this update does not resolve the locked Phase-6 delta question.
 
@@ -468,6 +469,18 @@ representative-state evidence: it does not replace the locked point-
 estimation matrix, and it leaves the k=4/k=10 operating-point question and
 the NNLS/LASSO solver-route split untouched.
 
+**Candidate-pool qualifier (added 2026-09-23).**
+- These numbers score a search over the 9 inherited truth sites only, so every
+  leak is guaranteed to be one of the 9 candidates.
+- The candidate-density study (see "Candidate-density study" below) re-scored
+  the same grid on `exact_reduced` against all 178 non-source nodes.
+  - At σ = 0.1 mm, top-1 falls to 0.296 (linear) and 0.358 (nonlinear).
+  - Without noise, linear top-1 falls to 0.765 while nonlinear stays at 1.000.
+  - The post-hoc linear-minus-nonlinear contrast at P = 178 is −0.061
+    (95% CI [−0.117, −0.019]).
+- "Not a resolved advantage either way" is therefore specific to the
+  9-candidate pool. With the full pool, nonlinear leads.
+
 - Evidence and figures: `results/final/nonlinear_vs_linear_packed_network/`.
 
 ## Representation-study follow-up (2026-09-12)
@@ -503,6 +516,13 @@ a paired case-bootstrap 95% interval of [-27.57, -11.52] points. These intervals
 condition on three selected states and nine locations; they do not demonstrate
 transfer to new states, networks, or field data. Noise and leak size should be
 read separately, not reduced to one pooled headline.
+
+**Candidate-pool qualifier (added 2026-09-23).** Every accuracy in this table is
+for a search over the 9 truth sites, with the leak guaranteed to be one of them.
+It measures accuracy within that closed world, not over the network. The
+Map-minus-Exact contrast compares two arms under the same restriction, so it
+stays a valid representation comparison. The absolute hit rates do not carry
+over to a full candidate pool; see "Candidate-density study" below.
 
 - Numerical authority: `results/representation/E2_matched_20260912/` and
   `results/representation/execution_20260912/comparison/E3/`, `E4/`.
@@ -648,6 +668,10 @@ with the accuracy cost appearing only on the approximate side. E5 did not
 rerun Map; because its endpoint reproduces E3, the existing matched E3–E4
 contrast remains the applicable comparison.
 
+E5's rung invariance was measured with the 9-site candidate pool. The pooled
+0.474 below is therefore a closed-world figure, not the full-pool figure; see
+"Candidate-density study" below. (Qualifier added 2026-09-23.)
+
 E5 is not evidence that localisation works: pooled Top-1 of 0.474 at 12 sensors is far
 short of an operational exact-node claim, and the existing limitations below
 still apply. E5's claim is narrower — whatever the localisation performance is,
@@ -656,6 +680,75 @@ exact reduction does not change it.
 - Linear numerical authority:
   `results/representation/e5_rerun_noisebank_20260916/`; the original package
   remains historical evidence for the nonlinear trials and Stage 1 gates.
+
+## Candidate-density study (2026-09-22) and follow-up (2026-09-24)
+
+**Why it was run.** Every representation, E5 and packed-network accuracy above
+searched over the 9 inherited truth sites only, and the leak was always one of
+them. The count of 9 was an unexamined generator default.
+
+**Parent study.**
+- Protocol: `docs/CANDIDATE_DENSITY_PREDECLARATION.md` and Addenda 01–02.
+- Evidence: `results/candidate_density_20260921/`, indexed by its `README.md`.
+- Design: truth, sensors and noise were held fixed, and only the candidate
+  pool changed (P = 9 → 178, every non-source node of `exact_reduced`).
+- Result: headline top-1 fell from 0.542 to 0.288 (linear), 95% CI for the
+  difference [−0.378, −0.133], and from 0.539 to 0.349 (nonlinear),
+  [−0.287, −0.100]. H1 is supported.
+
+**Post-hoc blindspot pass (`08_posthoc_blindspot/`).**
+- The direction of the drop was guaranteed by design: nested pools always
+  contain the truth. The study measured its size.
+- Two sensor-node sites, PN0019 and PN0048, carry most of the P = 178
+  accuracy.
+- Nearby pipe-neighbours cause the loss; far-away candidates barely matter.
+- Without noise, linear inversion misses at P = 178 (0.63–0.89 top-1) where
+  nonlinear is 1.000. The linear-versus-nonlinear parity was a 9-candidate
+  artefact.
+- At a fixed survey length, the 9-candidate coverage is illusory: 0.65 vs
+  0.35–0.41 at 500 m.
+
+**Follow-up.**
+- Protocol: `docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md` and Addenda
+  01–02. Addendum 02 was written after its anchor gate GF1 failed; the
+  original §5 verdict is retained.
+- Evidence: `results/candidate_density_followup_20260923/`.
+- Design: truth at 36 new nodes, solved on the 770-node Parent and inverted
+  on `exact_reduced` at P = 178. The nodes are 12 random retained nodes, 12
+  pruned dead ends and 12 series interiors.
+
+**Follow-up results.**
+- **The primary claim holds across demand states** (linear, 40 new states):
+  −0.246, 95% CI [−0.273, −0.221], negative in every state.
+- **Typical retained nodes score lower than the original nine**, about −0.20
+  top-1. The declared C1 test is inconclusive, with location-level CIs
+  reaching about 0.
+  - Nonlinear top-1 for a random retained node is 0.228. At σ = 0.1 mm it is
+    0.093.
+  - The original non-sensor sites were roughly representative; the two
+    sensor sites raised the headline.
+- **The reduced network remains a usable search model for leaks it
+  discarded.**
+  - A pruned dead-end leak equals a leak at its attachment node to
+    2.6e-18 m (H4 passed).
+  - Leaks at removed nodes localise as well, by distance, as leaks at
+    retained nodes: within 500 m 0.40–0.44 vs 0.40.
+  - Without noise, nonlinear inversion names a boundary node for 85% of
+    series-interior leaks and 73% of dead-end leaks, with top-5 coverage of
+    0.97–1.00.
+- **Parent-uniform estimate at 12 sensors** (3 states, 6 noise conditions):
+  nonlinear top-1 0.256 and within 500 m 0.422; linear 0.196 and 0.404.
+
+**What this means for the claims above.**
+- **Exact reduction is supported as both faithful and practical.** It loses
+  nothing for retained-node leaks, and it handles leaks at the 77% of Parent
+  nodes it removed about as well as retained-node leaks.
+- **The 9-site accuracy figures overstate performance.** At full density with
+  realistic truth, 12 sensors and sub-millimetre noise, exact-node
+  localisation is weak.
+- **The binding constraint is noise relative to the leak signal.** The
+  nonlinear method is exactly identifiable without noise, even over 178
+  candidates. Neither the reduction nor the candidate count is what limits it.
 
 ## Limitations that must accompany results
 
@@ -674,6 +767,11 @@ exact reduction does not change it.
   confidence or Bayesian posterior uncertainty.
 - Candidate-constrained results assume an asset-informed shortlist is already
   available.
+- The representation, E5 and packed-network results score a 9-candidate pool
+  that always contains the leak. That setting is optimistic by 0.19–0.25 top-1
+  against the full 178-node pool, and 9 was an inherited default, not a design
+  choice. Two of the 9 sites (PN0019 and PN0048, both sensor nodes) carry most
+  of the remaining full-pool accuracy.
 - The source layout is not yet a conventional import package and several
   maintained scripts still use a shared path helper for the two hyphenated
   implementation directories.
@@ -731,6 +829,14 @@ materially fragile at `1e-8 m`. See
     Phase 9 selected Outcome A after a matched Parent/Exact/Map forward
     benchmark and the complete hydraulic-to-localisation closeout. Do not start
     heuristic reduction merely to obtain a smaller node count.
+14. Decide the operating framing after the candidate-density follow-up.
+    - Exact-node top-1 over a full pool is weak at 12 sensors and
+      sub-millimetre noise.
+    - Set or survey-length metrics, more sensors, or larger leak magnitudes
+      are the levers the evidence points to.
+    - Candidate count and reduction are not the levers.
+    - Nonlinear state diversity, and C1 with more truth locations, are
+      untested.
 
 ## Detailed records
 

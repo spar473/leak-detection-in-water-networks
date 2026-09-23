@@ -8,8 +8,9 @@ remain the numerical authority; `VALIDATION_CONTRACTS.md` is their combined
 active guide. This document explains how those artifacts relate and why the
 repository is in its current state.
 
-Latest follow-up: see the 2026-09-12 representation execution and blindspot-audit
-entry at the end of this log. Historical counts and branch names below remain
+Latest follow-up: see the 2026-09-23 candidate-density blindspot pass at the end
+of this log. The 2026-09-12 representation execution and blindspot audit
+precede it. Historical counts and branch names below remain
 dated records, not statements about the current checkout.
 
 ## 2026-04-30 — Initial forward/inverse prototype
@@ -2017,3 +2018,203 @@ deferred defects — `--pin-blas` being a no-op, and the pre-registration gate
 counting its own output directory — remain unfixed by agreement; the new runner
 works around the first by recording the observed thread environment rather than
 the flag value.
+
+## 2026-09-21/22 — Candidate-density study: pre-declaration, Stage 1, Stage 2
+
+**Question.** On `exact_reduced` (179 nodes), with truth, sensors, noise and
+hydraulics fixed, does localisation depend on the candidate pool size (P = 9,
+20, 45, 90, 178)?
+
+**Why it was needed.** Every E-series number searched over the 9 truth sites
+only, so every leak was guaranteed to be one of the candidates. The count of 9
+was an inherited `--leak-candidate-count` default (10 records, deduplicated to
+9), never a design choice.
+
+**Protocol.** `docs/CANDIDATE_DENSITY_PREDECLARATION.md` plus two additive
+addenda, all hashed before any inference.
+- **Addendum 1.** Written after G0 failed on bit identity. The retained tensor
+  was built in `.venv`; the drift was at most 2.6e-13.
+- **Addendum 2.** Written after the `.venv` rebuild proved impossible, because
+  the retained manifest records no SciPy version. It moves every step to
+  system Python, takes P = 9 from the study's own run, and splits G0 into G0a
+  (determinism) and G0b (relative ≤ 1e-10).
+
+**Execution.**
+- Stage 1: tensor, selection-purity replay, chains, pilot, and G1/G2.
+- Stage 2: one full inference at P = 178. 3,456 rows and 615,168 per-candidate
+  records, 0 winner-gate failures. Smaller pools were derived by slicing.
+- All gates passed:
+  - G0a: 534/534 bit-identical.
+  - G0b: 1.4e-13.
+  - G1 full grid: 0 of 3,246 untied comparisons mismatched.
+  - G2: 0 of 216 mismatched.
+
+**Result.** H1 is supported for both estimators, headline magnitudes:
+
+| Estimator | P = 9 | P = 178 | Difference | 95% CI |
+| --- | ---: | ---: | ---: | --- |
+| Linear | 0.542 | 0.288 | −0.255 | [−0.378, −0.133] |
+| Nonlinear | 0.539 | 0.349 | −0.191 | [−0.287, −0.100] |
+
+- H2 (descriptive): ρ = −0.66 and −0.59, confounded with P.
+- **Recorded:**
+  - The low-demand stratum selects zero-demand nodes by an ID tie-break.
+  - 115 unacceptable fits out of 307,584 candidate fits.
+  - A `.gitignore` gap had silently dropped Stage 1's JSON/CSV evidence from
+    the first commit. It was repaired in `608f1af`.
+- **Figures:** F1–F7 and S1–S5 in `07_figures/` (commit `71956e9`).
+- **Evidence:** `results/candidate_density_20260921/`, with a `README.md`
+  index added 2026-09-23.
+
+## 2026-09-23 — Candidate-density blindspot pass: post-hoc analyses and a pre-declared follow-up
+
+**Post-hoc analyses (A1–A8).**
+- Computed from the retained Stage 2 records, after the results had been seen.
+  Nothing was re-run.
+- Script: `scripts/representation_study/candidate_density/posthoc_blindspot.py`.
+- Output: `results/candidate_density_20260921/08_posthoc_blindspot/`.
+
+Findings:
+
+- **H1's direction was guaranteed by design.** With nested pools that always
+  contain the truth, a hit can only become a miss.
+  - Observed: 0 trials wrong at P = 9 but right at P = 178.
+  - All 701 nested-chain violations involve ties.
+  - A hypergeometric formula using only the P = 178 truth ranks predicts every
+    chain-mean top-1 within 0.011.
+  - The confirmatory test measured the size of the loss.
+- **Two sensor-node truths carry the P = 178 headline.**
+  - PN0019 and PN0048 hold about 0.93.
+  - The five non-sensor truths drop to 0.089 (linear) and 0.196 (nonlinear).
+  - Median noisy truth rank for non-sensor sites is 19–24 of 178.
+  - Leave-one-location-out never overturns H1.
+- **The linear≈nonlinear parity was a 9-candidate artefact.**
+  - Noiseless linear top-1 at P = 178 is 0.889, 0.778 and 0.630 by magnitude.
+    The 19 misses are untied, about 44 m from the truth, and concentrated at
+    PN0609 and PN0061.
+  - Noiseless nonlinear is 1.000.
+- **Nearby candidates cause the loss.**
+  - Adding the 11 nearest pipe-neighbours alone (P = 20) removes about the whole
+    P = 178 loss.
+  - Adding the farthest nodes costs little.
+  - Wrong answers move closer: at σ = 0.1 the median goes from about 1,450 m to
+    about 790 m. Within-500 m accuracy still falls, 0.73 → 0.57.
+- **The P = 9 coverage-burden frontier is a closed-world artefact.** At a
+  500 m survey budget, coverage is 0.65 at P = 9 but 0.35–0.41 at P = 178.
+- **H2 holds at fixed P**, across chains within each location
+  (ρ = −0.16 to −0.24).
+- **Correction to an initial review statement.** It was first stated that
+  P = 178 misses are "far, not neighbours". The structured-pool analysis shows
+  the reverse for the cause of the loss. The broad miss distribution reflects
+  noise-driven misses, not the density effect.
+
+**Pre-declared follow-up.**
+- Protocol: `docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md` (SHA-256
+  `636ee0b3…4091`). It was written after the post-hoc review and says what had
+  been seen.
+- Design: 36 new truth nodes solved on the Parent and inverted on
+  `exact_reduced` at P = 178. Three strata: retained (R), pruned dead end (D)
+  and series interior (S), 12 each.
+- It also tests the exactness prediction H4: a removed truth with one boundary
+  node equals a leak at that node.
+- Addendum 1 (`43b0e136…077a`) adds a linear-only re-test of the primary claim
+  over 40 random demand states.
+- Runners: `followup.py` and `state_diversity.py`. Tests:
+  `tests/test_candidate_density_followup.py`.
+- Design finding, before any inference:
+  - 11 of the 12 sampled dead-end nodes have **two** boundary nodes.
+  - Most dead-end trees hang off series interiors, so "pruned" does not imply
+    "exactly representable".
+  - Only one sampled node, PN0646, can test H4 as declared.
+
+**Addendum 1 result: state diversity, linear only.**
+- Output: `results/candidate_density_followup_20260923/05_state_diversity/`.
+- Gates: GQ0 (tensor rebuilt bit-identically for 195/34/114) and GQ1 (0 of
+  396 untied comparisons mismatched against Stage 2) passed.
+- C3 over 40 random new demand states: linear top-1 0.602 → 0.356, a
+  difference of −0.246 with 95% CI [−0.273, −0.221]. Verdict: supported.
+- Every one of the 40 states is negative (−0.12 to −0.38).
+- The 3-state limitation on the primary claim is resolved for the linear
+  estimator. Nonlinear state diversity remains untested.
+- PN0019/PN0048: 0.974 → 0.966. The other seven: 0.495 → 0.181.
+- Noiseless linear top-1 at P = 178 is 0.78–0.81 across states, so the
+  linearisation misses are not specific to the original 3 states.
+
+**GF1 failed, and Addendum 2 was written.**
+- GF1 (Parent truth vs Stage 2 for the original nine, 324 comparisons):
+  - noise matched everywhere;
+  - all 322 comparisons untied in both runs agreed on the prediction;
+  - one nonlinear comparison differed in truth rank, 33 vs 35
+    (`s195_PN0061_f0.05`, σ = 0.1).
+- The study stopped as declared. The main run had not started.
+- **Diagnosis.**
+  - The truth's fit had collapsed to zero magnitude, inside a 153-member tie
+    block that was identical in both runs.
+  - Three members moved from exactly 1.0 to 1 ULP below, because Parent and
+    exact truth differ at the 1e-17 m level. Raw floating-point order inside
+    the block then shifted the truth's position.
+  - A position inside a declared tie block is not an estimator property. The
+    §5 criterion was mis-specified by the agent who wrote it.
+- **Addendum 2** (`e02095d8…b60d`) replaces the nonlinear rank test with the
+  truth's tie-block rank interval, which is exactly the rank when the block is
+  a singleton.
+  - Re-evaluated from stored records with nothing re-run, it passes 322/322.
+  - The original failed verdict is retained in
+    `02_gf1_anchor/gf1_summary.json`.
+- No new-stratum result existed when Addendum 2 was written.
+- **Same caveat for reported ranks.** Nonlinear ranks and coverage at k inside
+  large collapsed-fit tie blocks are float-order dependent. This applies to
+  the Stage 2 tables and the follow-up alike, and is flagged wherever reported.
+
+## 2026-09-24 — Candidate-density follow-up: results
+
+**Run.**
+- Main inference: 1,944 trials × 2 estimators, 3,888 rows, 692,064
+  per-candidate records.
+- Truth was solved on the Parent and inverted on `exact_reduced` at P = 178.
+- 0 winner-gate failures.
+- Gates passed: GF0 and GF3 at design; GF1 under Addendum 2 (§5 verdict
+  retained as failed); GF2 noise pairing 3,888/3,888.
+- Output: `results/candidate_density_followup_20260923/`. Its `README.md` is
+  the results index.
+
+**C1, truth diversity: inconclusive** under the declared rule.
+- Random retained nodes minus the original nine, top-1 at P = 178:
+  - linear −0.202, 95% CI [−0.458, +0.008];
+  - nonlinear −0.191, 95% CI [−0.410, −0.002].
+- The unit is the location: 9 vs 12, with the original nine bimodal.
+- Descriptively, the original five non-sensor sites (0.13 linear, 0.27
+  nonlinear) resemble the new non-sensor nodes (0.12, 0.22). The two sensor
+  sites raised the headline.
+- The one new sensor node, PN0082, scores only 0.35–0.37.
+
+**C2/H4, dead-end exactness: passed.** Across 18 eligible trials, the Parent
+leak at a pruned node equals the `exact_reduced` leak at its attachment node
+to 2.6e-18 m.
+
+**Descriptive.**
+- **Leaks at removed nodes localise as well, by distance, as leaks at
+  retained nodes.** Within 500 m: dead end 0.41–0.44, series 0.40–0.42,
+  retained 0.40.
+- **Without noise, nonlinear inversion names a boundary node:**
+  - series-interior leaks: 0.852 (top-5 1.000, median excess 0 m);
+  - dead-end leaks: 0.731 (top-5 0.972).
+- **Random retained nodes under noise:** nonlinear top-1 at σ = 0.1 mm is
+  0.093 (original nine: 0.37).
+- **Noiseless linear top-1 at random retained nodes is 0.519.**
+- **Parent-uniform weighted estimate:** nonlinear hit 0.256, within 500 m
+  0.422.
+
+**Interpretation.**
+- Exact reduction is faithful for retained-node leaks, and remains a usable
+  search model for leaks at the nodes it removed. The off-network penalty is
+  small next to the noise penalty.
+- The 9-site accuracies overstate typical performance.
+- The binding constraint at 12 sensors is noise relative to a sub-millimetre
+  leak signal. Neither the reduction nor the candidate count is.
+
+**Not tested:**
+- nonlinear state diversity;
+- C1 with enough locations to be decisive;
+- rank metrics free of the float-order sensitivity inside tie blocks
+  (Addendum 2 caveat).

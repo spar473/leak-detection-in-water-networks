@@ -36,3 +36,8 @@ results/workstreams/s2_research_final_locked_evaluation_20260907/**/*.csv.gz fil
 # this one path on purpose: a broader glob would match the Stage 1 files already
 # committed as plain blobs at 02aab4c and rewrite them as pointers.
 results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl filter=lfs diff=lfs merge=lfs -text
+
+# Candidate-density follow-up (2026-09-23): per-candidate record streams exceed
+# GitHub's 100MB blob limit. Scoped to the new package only, for the same reason
+# as the Stage 2 rule above.
+results/candidate_density_followup_20260923/**/candidate_records.jsonl filter=lfs diff=lfs merge=lfs -text

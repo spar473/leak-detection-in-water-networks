@@ -1,0 +1,21 @@
+{
+  "nested_chain_violations": {
+    "linear_nearest_signature": {
+      "comparisons": 345600,
+      "tied": 357,
+      "violations": 357
+    },
+    "nonlinear_one_sparse": {
+      "comparisons": 345600,
+      "tied": 344,
+      "violations": 344
+    }
+  },
+  "p9_to_p178": {
+    "right_at_9_wrong_at_178": 662,
+    "trials": 3456,
+    "wrong_at_9_right_at_178": 0
+  },
+  "reading": "With truth in every pool and pools nested, adding candidates can only turn a hit into a miss, except through tie resolution. H1's direction was therefore guaranteed by design; the confirmatory test measured its size.",
+  "status": "post-hoc: computed after the Stage 2 results had been seen"
+}

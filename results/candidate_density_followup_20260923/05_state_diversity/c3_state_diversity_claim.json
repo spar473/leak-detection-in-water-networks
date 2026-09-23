@@ -1,0 +1,38 @@
+{
+  "bootstrap": {
+    "B": 2000,
+    "clustering": "state_id -> case_id -> sigma",
+    "implementation": "paired_contrast_bootstrap",
+    "seed": 20260802
+  },
+  "ci_high": -0.2205208333333334,
+  "ci_low": -0.27253086419753086,
+  "claim": "C3: linear top-1 at P = 178 minus P = 9 across 40 new demand states, headline magnitudes",
+  "macro_difference": -0.246141975308642,
+  "macro_top1_p178": 0.35570987654320985,
+  "macro_top1_p9": 0.6018518518518519,
+  "n_states": 40,
+  "noiseless_p178_top1_across_states": {
+    "max": 0.8148148148148148,
+    "median": 0.7777777777777778,
+    "min": 0.7777777777777778
+  },
+  "per_state_difference": {
+    "max": -0.11728395061728397,
+    "median": -0.23765432098765438,
+    "min": -0.38271604938271603,
+    "share_negative": 1.0
+  },
+  "point_estimate": -0.24614197530864196,
+  "strong_location_split": {
+    "PN0019_PN0048": {
+      "top1_p178": 0.9659722222222222,
+      "top1_p9": 0.9743055555555555
+    },
+    "other_seven": {
+      "top1_p178": 0.18134920634920634,
+      "top1_p9": 0.49543650793650795
+    }
+  },
+  "verdict": "supported"
+}

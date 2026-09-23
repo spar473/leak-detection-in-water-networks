@@ -1,0 +1,33 @@
+{
+  "bootstrap": {
+    "B": 2000,
+    "method": "percentile, locations resampled within group",
+    "seed": 20260923
+  },
+  "claim": "C1: stratum R minus original nine, top-1 at P = 178, headline magnitudes, 6 conditions",
+  "decision_rule": "supported if upper < -0.05; equivalent if CI within +/-0.05; else inconclusive",
+  "limitation": "three demand states; state variation is inside each location mean",
+  "per_estimator": {
+    "linear_nearest_signature": {
+      "ci_high": 0.008230452674897111,
+      "ci_low": -0.4578575102880658,
+      "difference": -0.20164609053497945,
+      "n_locations_R": 12,
+      "n_locations_original": 9,
+      "top1_original_nine": 0.3374485596707819,
+      "top1_stratum_R": 0.13580246913580246,
+      "verdict": "inconclusive"
+    },
+    "nonlinear_one_sparse": {
+      "ci_high": -0.001543209876543271,
+      "ci_low": -0.4100051440329218,
+      "difference": -0.19135802469135801,
+      "n_locations_R": 12,
+      "n_locations_original": 9,
+      "top1_original_nine": 0.41975308641975306,
+      "top1_stratum_R": 0.22839506172839505,
+      "verdict": "inconclusive"
+    }
+  },
+  "unit": "truth location (mean over its 54 trials)"
+}

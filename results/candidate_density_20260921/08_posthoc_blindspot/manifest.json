@@ -1,0 +1,60 @@
+{
+  "bootstrap": "paired_contrast_bootstrap defaults (B = 2000, seed 20260802), as the primary claim",
+  "code_provenance": {
+    "commit": "71956e93989a36a67d1c885d91e8e7e701733650",
+    "dirty": true,
+    "dirty_tree": [
+      "?? docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md",
+      "?? results/candidate_density_20260921/08_posthoc_blindspot/",
+      "?? results/candidate_density_followup_20260923/",
+      "?? scripts/representation_study/candidate_density/followup.py",
+      "?? scripts/representation_study/candidate_density/posthoc_blindspot.py"
+    ],
+    "source_sha256": {
+      "scripts/representation_study/candidate_density/__init__.py": "de50645dec351c55688cbb329532a09218154e47a173d1fa3a847bde7e026f5c",
+      "scripts/representation_study/candidate_density/chains.py": "0318bc7f6c55466bc364615f553728dff81201144060b798df7c92c755a0768e",
+      "scripts/representation_study/candidate_density/config.py": "4e9ac6ff5109d3fded6da21e26abb68246536e9865ec5b65e7a8ed8742691f95",
+      "scripts/representation_study/candidate_density/derive.py": "563b1bbf155a39289bc007edcf23de16204a7c21eb303aea05f52a266d988f81",
+      "scripts/representation_study/candidate_density/figures.py": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e",
+      "scripts/representation_study/candidate_density/followup.py": "0f736c0458abfdf9cc08fb9dbf88f438bf28e20f5e53e2a26b229434e1601e36",
+      "scripts/representation_study/candidate_density/gates.py": "585a2837121ed44d5e55fb5716afcc1fbbbcd5f72a11329d6b98106f9b668763",
+      "scripts/representation_study/candidate_density/posthoc_blindspot.py": "9c791bb3e452ffc35e8c8dacd52894f7291d6a80d1f3bffb174b99846a959f78",
+      "scripts/representation_study/candidate_density/replay_check.py": "066ec8da03d44c538813932220ffbd0a869a7909cf05f2363eeef7d1d5d77f49",
+      "scripts/representation_study/candidate_density/selection.py": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "scripts/representation_study/candidate_density/stage1.py": "2d5b26d95206e72f365ceb70524622658ce9152b9e9a72a96b6a3d19f5b89bf9",
+      "scripts/representation_study/candidate_density/stage2.py": "b62bad99b0d0cb18e5f20be6541d44358e2bdd0682c91a1b1af94aebf832ff03"
+    }
+  },
+  "evidence_status": "post-hoc: computed after the Stage 2 results had been seen",
+  "generated_at": "2026-09-23T09:11:41.298344+00:00",
+  "input_sha256": {
+    "results/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "results/candidate_density_20260921/03_pilot/chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+    "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+  },
+  "output_sha256": {
+    "a1_primary_claim_location_sensitivity.csv": "d015fdf631da753b9751ee036f564b14800967181f3db18c59773a495f5f6ed9",
+    "a2_hypergeometric_prediction.csv": "8c268ad7a70e19001a7e9754b8a827386bbbc9c9813ffbc4e2e7227aded155e3",
+    "a2_monotonicity.json": "5f2c65b7215ae1b28ac8ed993ca122325a7fc134509b43a1bb5a872349b434d0",
+    "a3_truth_rank_p178.csv": "8055d1b60ea7f3e7f9da694c3c2924a612415dd45e7e2bd408e25020335bdd2f",
+    "a4_noiseless_misses_p178.csv": "c94916fa34aebc8fe49629eddac7c4b53b95fa0caf7c32d4e29547f517c3fd1d",
+    "a4_noiseless_top1_p178_by_location.csv": "ce9b2de7668c7d1a94b6bd36cc9d93394836e464ce64a9b9ee26330f3d70df90",
+    "a4_noiseless_top1_p178_by_magnitude.csv": "71985819796d8a883f95cb587ac3de9e5181814173efda80080f625c9040d0c7",
+    "a5_distance_by_pool.csv": "806dcf42336c43087e3e3a7f3774ae596408223fcb77fd9e3fd1879f4f7efa41",
+    "a6_burden_matched_coverage.csv": "daae157ebd23fd546d970cfaa7019cd4776771d4c576cf9bcd7b841ebcedaed1",
+    "a7_structured_pools.csv": "8fcab73877fd35bf1e9c1ef1236bf0eb2eca463af38872162695ab903aef3654",
+    "a8_h2_fixed_pool.csv": "a068dc4b32cf23a9b353b4279cffa5ab9bc5a13e4b21ef6e768b56682f7f31d6"
+  },
+  "package_versions": {
+    "networkx": "3.6.1",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "purpose": "Blindspot analyses of retained Stage 2 records; no inference re-run",
+  "schema_version": 1,
+  "status": "complete",
+  "wall_clock_seconds": 74.73836359987035
+}
