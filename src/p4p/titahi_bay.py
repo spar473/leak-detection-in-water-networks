@@ -19,12 +19,30 @@ from .inverse.nonlinear import bootstrap_single_leak_uncertainty, solve_single_l
 SOURCE_INDEX = 0
 SENSOR_NODES = (2, 4, 8, 9, 19, 20, 26, 28, 35, 36, 37, 43)
 LEAK_NODES = tuple(range(1, 45))
+DEMAND_CASE_ORIGINAL = "original"
+DEMAND_CASE_POPULATION_SCALED = "population_scaled"
+TITAHI_BAY_2023_CENSUS_POPULATION = 6_453
+REGIONAL_RESIDENTIAL_USE_L_PER_PERSON_DAY = 220.0
+POPULATION_SCALED_NOMINAL_DMA_DEMAND_LPS = (
+    TITAHI_BAY_2023_CENSUS_POPULATION * REGIONAL_RESIDENTIAL_USE_L_PER_PERSON_DAY / 86400.0
+)
+# Use system-relative leak sizes for the headline follow-up comparison.  The
+# former 0.003--0.0075 L/s grid remains available in the focused low-flow tests.
+FOLLOWUP_LEAK_FRACTIONS_OF_DMA_DEMAND = (0.01, 0.02, 0.03)
+FOLLOWUP_LEAK_MAGNITUDES_LPS = tuple(
+    fraction * POPULATION_SCALED_NOMINAL_DMA_DEMAND_LPS
+    for fraction in FOLLOWUP_LEAK_FRACTIONS_OF_DMA_DEMAND
+)
 RECORDED_EVENT_NODE = 27
 RECORDED_EVENT_MAGNITUDE = 8e-5
 LEAK_MAGNITUDES = (1.8e-5, 7e-5, 1.4e-4)
 DEMAND_ERROR_STD_FRACTION = 0.10
 MEASUREMENT_NOISE_HALF_WIDTH_M = 0.025
 NONLINEAR_MAGNITUDE_BOUNDS = (0.0, 2e-4)
+POPULATION_SCALED_NONLINEAR_MAGNITUDE_BOUNDS = (
+    0.0,
+    0.04 * POPULATION_SCALED_NOMINAL_DMA_DEMAND_LPS / 1000.0,
+)
 SMALL_AREA_RADIUS_M = 500.0
 
 # Hourly means of the first 24 hours of BattLeDIM's five-minute
@@ -68,6 +86,44 @@ DEMANDS = (
     1.0585e-05, 1.2165e-05, 2.035e-05,
 )
 
+
+def population_scaled_titahi_bay_demands(
+    population=TITAHI_BAY_2023_CENSUS_POPULATION,
+    residential_use_l_per_person_day=REGIONAL_RESIDENTIAL_USE_L_PER_PERSON_DAY,
+):
+    """Scale the original spatial allocation to a population-based daily total.
+
+    The defaults combine the 2023 Titahi Bay census population with Porirua
+    City's public 220 L/person/day regional-use reference. The relative demand
+    assigned to every non-source node remains unchanged, so this is a
+    population-scaled synthetic allocation rather than calibrated nodal demand.
+    """
+    population = float(population)
+    residential_use_l_per_person_day = float(residential_use_l_per_person_day)
+    if not np.isfinite(population) or population <= 0.0:
+        raise ValueError("population must be finite and positive")
+    if not np.isfinite(residential_use_l_per_person_day) or residential_use_l_per_person_day <= 0.0:
+        raise ValueError("residential_use_l_per_person_day must be finite and positive")
+
+    demands = np.asarray(DEMANDS, dtype=float).copy()
+    target_total_m3_s = population * residential_use_l_per_person_day / (1000.0 * 86400.0)
+    original_total_m3_s = float(np.sum(demands[1:]))
+    demands[1:] *= target_total_m3_s / original_total_m3_s
+    demands[SOURCE_INDEX] = -float(np.sum(demands[1:]))
+    return demands
+
+
+def titahi_bay_demands(demand_case=DEMAND_CASE_ORIGINAL):
+    """Return a fresh Titahi Bay demand vector for the requested case."""
+    if demand_case == DEMAND_CASE_ORIGINAL:
+        return np.asarray(DEMANDS, dtype=float).copy()
+    if demand_case == DEMAND_CASE_POPULATION_SCALED:
+        return population_scaled_titahi_bay_demands()
+    raise ValueError(
+        f"unknown demand_case {demand_case!r}; expected "
+        f"{DEMAND_CASE_ORIGINAL!r} or {DEMAND_CASE_POPULATION_SCALED!r}"
+    )
+
 EDGES = (
     (0, 17), (5, 11), (6, 2), (6, 11), (9, 7), (9, 14), (10, 4), (10, 6), (11, 2), (12, 8),
     (12, 13), (0, 21), (12, 16), (14, 21), (17, 21), (17, 23), (17, 26), (18, 15), (18, 25),
@@ -105,12 +161,12 @@ ROUGHNESS = (
 )
 
 
-def build_titahi_bay_network():
-    """Build the compact 45-node Titahi Bay research network."""
+def build_titahi_bay_network(demand_case=DEMAND_CASE_ORIGINAL):
+    """Build the compact 45-node Titahi Bay network for one demand case."""
     network = WaterNetwork(
         nodes=np.arange(len(DEMANDS), dtype=int),
         edges=np.asarray(EDGES, dtype=int),
-        demands=np.asarray(DEMANDS, dtype=float),
+        demands=titahi_bay_demands(demand_case),
         params={
             "roughness": np.asarray(ROUGHNESS, dtype=float),
             "diameter": np.asarray(DIAMETERS, dtype=float),
@@ -121,11 +177,11 @@ def build_titahi_bay_network():
     return network
 
 
-def titahi_bay_hourly_demands():
+def titahi_bay_hourly_demands(demand_case=DEMAND_CASE_ORIGINAL):
     """Return the mean-preserving 24-hour Titahi Bay demand schedule."""
     multipliers = np.asarray(LTOWN_RESIDENTIAL_DAY_HOURLY, dtype=float)
     multipliers = multipliers / np.mean(multipliers)
-    hourly_demands = multipliers[:, np.newaxis] * np.asarray(DEMANDS, dtype=float)
+    hourly_demands = multipliers[:, np.newaxis] * titahi_bay_demands(demand_case)
     hourly_demands[:, SOURCE_INDEX] = -np.sum(hourly_demands[:, 1:], axis=1)
     return multipliers, hourly_demands
 

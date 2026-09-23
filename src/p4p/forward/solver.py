@@ -64,7 +64,16 @@ class HydraulicSolver:
             dtype=int,
         )
 
-    def solve(self, demands=None, leaks=None, initial_heads=None):
+    def solve(
+        self,
+        demands=None,
+        leaks=None,
+        initial_heads=None,
+        *,
+        source_head=0.0,
+        leak_coefficients=None,
+        leak_exponent=0.5,
+    ):
         """
         Solve for heads and flows.
 
@@ -80,31 +89,63 @@ class HydraulicSolver:
         leak_vector = np.zeros(self.num_nodes, dtype=float) if leaks is None else np.asarray(leaks, dtype=float)
         if leak_vector.shape != (self.num_nodes,):
             raise ValueError(f"leaks must have shape ({self.num_nodes},)")
-        self.network.set_leak_vector(leak_vector)
+        leak_coefficients = (
+            np.zeros(self.num_nodes, dtype=float)
+            if leak_coefficients is None
+            else np.asarray(leak_coefficients, dtype=float)
+        )
+        if leak_coefficients.shape != (self.num_nodes,):
+            raise ValueError(f"leak_coefficients must have shape ({self.num_nodes},)")
+        source_head = float(source_head)
+        leak_exponent = float(leak_exponent)
+        if not np.isfinite(source_head):
+            raise ValueError("source_head must be finite")
+        if not np.all(np.isfinite(leak_coefficients)) or np.any(leak_coefficients < 0.0):
+            raise ValueError("leak_coefficients must be finite and non-negative")
+        if not np.isfinite(leak_exponent) or leak_exponent <= 0.0:
+            raise ValueError("leak_exponent must be finite and positive")
 
-        d = (base_demands + leak_vector).astype(float, copy=True)
-        imbalance = float(np.sum(d))
-        if abs(imbalance) > 1e-12:
-            d[self.source_index] -= imbalance
+        fixed_demands = (base_demands + leak_vector).astype(float, copy=True)
+
+        def balanced_demands(heads):
+            pressure_leaks = leak_coefficients * np.power(np.maximum(heads, 0.0), leak_exponent)
+            pressure_leaks[self.source_index] = 0.0
+            result = fixed_demands + pressure_leaks
+            imbalance = float(np.sum(result))
+            if abs(imbalance) > 1e-12:
+                result = result.copy()
+                result[self.source_index] -= imbalance
+            return result, pressure_leaks
 
         if self.num_nodes == 1:
+            heads = np.asarray([source_head], dtype=float)
+            d, pressure_leaks = balanced_demands(heads)
+            self.network.set_leak_vector(leak_vector + pressure_leaks)
             return {
-                "heads": np.zeros(1),
+                "heads": heads,
                 "flows": np.zeros(self.num_edges),
                 "converged": True,
                 "iterations": 0,
                 "residual": 0.0,
                 "residuals": [0.0],
                 "balanced_demands": d.copy(),
+                "pressure_dependent_leaks": pressure_leaks,
+                "fixed_source_head": source_head,
+                "leak_exponent": leak_exponent,
                 "message": "single-node network",
             }
 
-        flow_scale = max(float(np.sum(np.abs(d[self.unknown_indices]))), 1e-12)
+        emitter_scale = leak_coefficients * np.power(max(source_head, 0.0), leak_exponent)
+        flow_scale = max(
+            float(np.sum(np.abs(fixed_demands[self.unknown_indices]) + emitter_scale[self.unknown_indices])),
+            1e-12,
+        )
 
         def continuity_residual(h_unknown):
-            heads = np.zeros(self.num_nodes, dtype=float)
+            heads = np.full(self.num_nodes, source_head, dtype=float)
             heads[self.unknown_indices] = h_unknown
             flows = self._flows_from_heads(heads)
+            d, _ = balanced_demands(heads)
             return (self.B @ flows - d)[self.unknown_indices] / flow_scale
 
         if initial_heads is None:
@@ -123,9 +164,11 @@ class HydraulicSolver:
             options={"maxfev": max(2000, self.max_iterations * 20)},
         )
 
-        heads = np.zeros(self.num_nodes, dtype=float)
+        heads = np.full(self.num_nodes, source_head, dtype=float)
         heads[self.unknown_indices] = result.x
         flows = self._flows_from_heads(heads)
+        d, pressure_leaks = balanced_demands(heads)
+        self.network.set_leak_vector(leak_vector + pressure_leaks)
 
         continuity = self.B @ flows - d
         head_diff = heads[self.edge_src_idx] - heads[self.edge_tgt_idx]
@@ -143,6 +186,9 @@ class HydraulicSolver:
             "residual": residual,
             "residuals": [residual],
             "balanced_demands": d.copy(),
+            "pressure_dependent_leaks": pressure_leaks,
+            "fixed_source_head": source_head,
+            "leak_exponent": leak_exponent,
             "message": str(result.message),
         }
 

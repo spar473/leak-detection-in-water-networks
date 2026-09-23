@@ -13,7 +13,11 @@ from p4p.evaluation import (
     top_k_candidates,
 )
 from p4p.forward import HydraulicSolver, SensitivityAnalyzer, WaterNetwork
-from p4p.inverse.nonlinear import bootstrap_single_leak_uncertainty, solve_single_leak_nonlinear
+from p4p.inverse.nonlinear import (
+    bootstrap_single_leak_uncertainty,
+    solve_single_leak_multistate_nonlinear,
+    solve_single_leak_nonlinear,
+)
 from p4p.titahi_bay import (
     DEMANDS,
     LEAK_NODES,
@@ -90,6 +94,23 @@ class LocalisationExtensionTests(unittest.TestCase):
         self.assertAlmostEqual(result["magnitude"], self.true_magnitude, delta=1e-8)
         self.assertLess(result["residual_l2"], 1e-7)
         self.assertEqual(result["assumption"], "exactly_one_unknown_leak")
+
+    def test_multistate_nonlinear_solver_recovers_common_unknown_leak(self):
+        changed_demands = self.network.demands.copy()
+        changed_demands[2] += 2e-4
+        changed_demands[0] = -np.sum(changed_demands[1:])
+        changed_observed = self.solver.solve(changed_demands, leaks=self.true_leaks)["heads"][self.sensors]
+        result = solve_single_leak_multistate_nonlinear(
+            self.solver,
+            np.vstack((self.observed, changed_observed)),
+            self.sensors,
+            np.vstack((self.network.demands, changed_demands)),
+            candidate_nodes=self.candidates,
+            magnitude_bounds=(0.0, 3e-4),
+        )
+        self.assertEqual(result["node"], self.true_node)
+        self.assertAlmostEqual(result["magnitude"], self.true_magnitude, delta=1e-8)
+        self.assertEqual(result["hydraulic_states"], 2)
 
     def test_point_set_and_network_distance_are_deterministic(self):
         scores = np.array([0.2, 0.2, 0.1])

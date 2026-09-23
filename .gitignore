@@ -10,3 +10,7 @@ dist/
 *.egg-info/
 outputs/
 data/ltown/
+
+# Local Codex workspace metadata and generated report artifacts.
+.codex/
+output/

@@ -26,6 +26,57 @@ the repository.
 - Bootstrap magnitude intervals and candidate sets under declared measurement
   and model-error samples.
 - Explicit regularisation metadata and optional post-hoc clipping.
+- Two additional no-write synthetic test-selection scripts: one temporary
+  pressure sensor or one known nodal withdrawal, selected to distinguish a
+  shortlisted pair using a finite node/fixed-flow catalogue and the existing
+  in-memory forward solver. Final scoring retains the entire catalogue and a
+  common leak hypothesis across measurements; active testing includes an
+  equal-measurement repeat-only control.
+- A paired 12,320-trial no-write sweep over all 44 leak nodes, three on-grid
+  magnitudes, two off-grid magnitudes, three noise levels, and 10% demand
+  allocation error, with random-sensor and random-withdrawal controls.
+- A no-write, exact-model comparison that crosses the supplied sensor set and
+  two one-sensor follow-up rules with catalogue residual/RMSE and fixed-signature
+  cosine localisation. Casillas-style sensor-placement optimisation is excluded.
+- A no-write, paired one-node passive comparison on the population-scaled
+  demand case at a known 0.005 L/s leak and fixed variance-equivalent Gaussian
+  pressure noise. It contrasts closest-pair separation with an independent
+  reading exactly at the initial top-ranked candidate and reports results both
+  before and after the initial detection gate.
+- A no-write all-44-node sensor-budget curve that sequentially adds each
+  uninstrumented node under the same low-flow and noise conditions. It reports
+  pooled and per-node target attainment without using truth in placement.
+- A matching zero-measurement-noise structural control with an explicit
+  hydraulic head tolerance, so numerical differences are not called physical
+  distinguishability.
+- An ascending, no-write leak-magnitude threshold search at a fixed adaptive
+  sensor budget, with pooled and per-node coverage targets and no interpolation
+  beyond the tested grid.
+- A no-write descending leak-magnitude sweep that separates ideal chi-square
+  no-leak rejection power from localisation, with an explicit false-alarm rate.
+- A no-write classical search evaluation that hides leak magnitude from the
+  locator, uses exhaustive nonlinear node-wise fitting as the reference, and
+  tests a finite best-first queue based on fitted linearised residuals.
+- A no-write, one-step active binary-partition search that fits one common
+  unknown leak across normal and controlled-withdrawal states and includes a
+  paired repeat-only control. Infeasible simulated actions are reported.
+- A no-write blind paired follow-up validation that shares hidden truth,
+  initial noise, and persistent demand error across passive and active arms.
+  It includes random-sensor, random-withdrawal, and repeat-only controls and
+  distinguishes one-field-action comparisons from unequal measurement counts.
+- Zero-to-five sequential field-action curves for selected and random passive
+  sensors, repeat-only sensing, and selected and random controlled withdrawals.
+- A no-write 12-fixed-plus-one-mobile passive test that relocates the same
+  sensor to the current top candidate and retains cumulative noisy readings.
+- A no-write finite-grid Bayesian single-leak locator and matched-evidence
+  comparison against exhaustive least squares. It uses explicit uniform node
+  and leak-magnitude priors and a Gaussian measurement-noise likelihood; demand
+  and pipe-parameter uncertainty are not yet integrated into the posterior.
+- A no-write matched five-arm Bayesian comparison using pressure-dependent
+  emitter truth: repeat-only, 12 fixed plus one mobile sensor, withdrawal,
+  inlet-pressure control, and exhaustive pressure-plus-withdrawal selection.
+  Candidate emitter coefficients are hydraulically calibrated to a common
+  normal-state flow grid; action and measurement budgets remain explicit.
 - Three no-write end-to-end examples, including a deterministic compact 45-node
   Titahi Bay fixture and an external-data L-Town workflow, plus focused tests.
 - A clean all-node, three-magnitude sweep that isolates linearisation error
@@ -37,6 +88,9 @@ the repository.
   that keeps the supplied Titahi Bay sensor placement fixed.
 - A mean-preserving 24-hour L-Town residential pattern applied uniformly to the
   existing Titahi Bay demands, with individual and stacked single-node fits.
+- An opt-in population-scaled Titahi Bay demand case that retains the original
+  nodal proportions while scaling the residential total to 6,453 people at
+  220 L/person/day. The original demand case remains the reproducible default.
 - Compact Autograd, NumPy, pandas, SciPy, scikit-learn, and WNTR runtime dependencies.
 - Loading and hourly alignment of public BattLeDIM demand, flow, pressure,
   level, and optional leakage-truth files.
@@ -99,3 +153,8 @@ uses realistic GIS-derived topology and pipe context with synthetic demands,
 sensors, and leaks. Its presence here does not reproduce or replace the Phase
 0-4, topology-prior, EPANET, scaling, placement, or adaptive-ML findings retained
 on other branches.
+
+The population-scaled demand case is still synthetic. Census population and a
+regional per-person use reference determine only its aggregate residential
+volume; neither source identifies the population or consumption served by each
+model node.

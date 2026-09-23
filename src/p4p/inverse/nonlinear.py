@@ -120,6 +120,131 @@ def solve_single_leak_nonlinear(
     }
 
 
+def solve_single_leak_multistate_nonlinear(
+    solver,
+    observed_heads_by_state,
+    sensor_nodes,
+    demands_by_state,
+    *,
+    candidate_nodes=None,
+    magnitude_bounds=(0.0, 0.01),
+    baseline_leaks=None,
+    weights=None,
+    xatol=1e-8,
+    maxiter=100,
+):
+    """Fit one common leak node and magnitude across hydraulic states."""
+    network = solver.network
+    num_nodes = network.num_nodes
+    sensor_nodes = [int(node) for node in sensor_nodes]
+    observed = np.asarray(observed_heads_by_state, dtype=float)
+    demands = np.asarray(demands_by_state, dtype=float)
+    candidate_nodes = (
+        [int(node) for node in solver.unknown_indices]
+        if candidate_nodes is None
+        else [int(node) for node in candidate_nodes]
+    )
+    baseline_leaks = (
+        np.zeros(num_nodes, dtype=float) if baseline_leaks is None else np.asarray(baseline_leaks, dtype=float)
+    )
+    if observed.ndim != 2 or observed.shape[1] != len(sensor_nodes):
+        raise ValueError("observed_heads_by_state must have shape (states, sensors)")
+    if demands.shape != (observed.shape[0], num_nodes):
+        raise ValueError("demands_by_state must have shape (states, nodes)")
+    if baseline_leaks.shape != (num_nodes,):
+        raise ValueError(f"baseline_leaks must have shape ({num_nodes},)")
+    if not candidate_nodes or any(node < 0 or node >= num_nodes for node in candidate_nodes):
+        raise ValueError("candidate_nodes must contain valid node indices")
+    if any(node == solver.source_index for node in candidate_nodes):
+        raise ValueError("the fixed source node cannot be a leak candidate")
+    if not np.all(np.isfinite(observed)):
+        raise ValueError("observed heads must be finite")
+    weights = np.ones_like(observed) if weights is None else np.broadcast_to(np.asarray(weights, dtype=float), observed.shape)
+    if not np.all(np.isfinite(weights)) or np.any(weights <= 0.0):
+        raise ValueError("weights must be finite and positive")
+    lower, upper = (float(value) for value in magnitude_bounds)
+    if lower < 0.0 or upper <= lower:
+        raise ValueError("magnitude_bounds must satisfy 0 <= lower < upper")
+
+    operating_solutions = []
+    previous_heads = None
+    for state_demands in demands:
+        solution = solver.solve(state_demands, leaks=baseline_leaks, initial_heads=previous_heads)
+        operating_solutions.append(solution)
+        if solution.get("converged", False):
+            previous_heads = solution["heads"]
+    if not all(solution.get("converged", False) for solution in operating_solutions):
+        raise RuntimeError("A baseline hydraulic state did not converge for nonlinear inversion")
+
+    candidate_results = []
+    for node in candidate_nodes:
+        cache = {}
+
+        def evaluate(magnitude):
+            magnitude = float(magnitude)
+            key = float(np.round(magnitude, 15))
+            if key in cache:
+                return cache[key]
+            leaks = baseline_leaks.copy()
+            leaks[node] += magnitude
+            objective = 0.0
+            converged = True
+            for state_index, state_demands in enumerate(demands):
+                solution = solver.solve(
+                    state_demands,
+                    leaks=leaks,
+                    initial_heads=operating_solutions[state_index]["heads"],
+                )
+                if not solution.get("converged", False):
+                    converged = False
+                    objective = float("inf")
+                    break
+                residual = solution["heads"][sensor_nodes] - observed[state_index]
+                objective += float(np.dot(weights[state_index] * residual, residual))
+            result = (objective, converged)
+            cache[key] = result
+            return result
+
+        optimum = minimize_scalar(
+            lambda magnitude: evaluate(magnitude)[0],
+            bounds=(lower, upper),
+            method="bounded",
+            options={"xatol": float(xatol), "maxiter": int(maxiter)},
+        )
+        best_magnitude = min((lower, float(optimum.x), upper), key=lambda value: evaluate(value)[0])
+        objective, converged = evaluate(best_magnitude)
+        candidate_results.append(
+            {
+                "node": int(node),
+                "magnitude": float(best_magnitude),
+                "objective": float(objective),
+                "residual_l2": float(np.sqrt(objective)),
+                "converged": bool(optimum.success and converged),
+                "optimizer_message": str(optimum.message),
+                "forward_evaluations": int(len(cache) * observed.shape[0]),
+            }
+        )
+
+    finite_results = [row for row in candidate_results if np.isfinite(row["objective"])]
+    if not finite_results:
+        raise RuntimeError("No multistate leak candidate produced converged hydraulic solutions")
+    best = min(finite_results, key=lambda row: (row["objective"], row["node"]))
+    leak_vector = np.zeros(num_nodes, dtype=float)
+    leak_vector[best["node"]] = best["magnitude"]
+    return {
+        "leak_vector": leak_vector,
+        "node": best["node"],
+        "magnitude": best["magnitude"],
+        "residual_l2": best["residual_l2"],
+        "objective": best["objective"],
+        "converged": best["converged"],
+        "candidate_results": candidate_results,
+        "magnitude_bounds": [lower, upper],
+        "hydraulic_states": int(observed.shape[0]),
+        "assumption": "one_common_unknown_leak_across_states",
+    }
+
+
 def bootstrap_single_leak_uncertainty(
     solver,
     observed_heads,
