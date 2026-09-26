@@ -1835,13 +1835,14 @@ states 195 (minimum demand), 34 (median demand), and 114 (peak demand), with a
 baseline and all nine unique 10%-leak locations in each state. Three repeated
 40-solve suites gave these median wall times:
 
-| Arm | Nodes | Edges | Median 40-solve suite | Observed Parent/arm speed-up |
+| Arm | Nodes | Edges | Matched forward hydraulic 40-solve suite median | Parent/arm ratio on that suite |
 |---|---:|---:|---:|---:|
 | Parent | 770 | 869 | 44.739 s | 1.00x |
 | Exact | 179 | 259 | 0.589 s | 75.95x |
 | Map | 45 | 61 | 0.242 s | 184.84x |
 
-These are empirical wall-clock ratios, not asymptotic-complexity claims. A
+These matched forward hydraulic 40-solve workload ratios are empirical
+wall-clock ratios, not asymptotic-complexity claims. A
 median-solve planning projection for an Exact 337-state, 11-solve-per-state
 sensitivity-style workload is about 54.2 s; it is not a measured full sweep.
 The measured Exact inverse evaluation over all five Phase 8 estimators totals
@@ -1931,8 +1932,8 @@ The intended end-state comparison is:
 | Network | Reduction philosophy | Nodes | Pipes | Hydraulic error | Signature preservation | Ambiguity change | Localisation performance | Runtime |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Parent | Common reference | 770 | 869 | — | — | — | noisy Top-1 0.302-0.666 by estimator | hydraulic reference |
-| Map-reduced | Existing geographic/topological method | 45 | 61 | max 0.3819 m at anchors | materially distorted | materially changed | noisy Top-1 0.133-0.436; gaps -0.533 to +0.059 | 0.242 s matched 40-solve median; 184.84x Parent/Map |
-| Exact-reduced | Analytically safe hydraulic simplification | 179 | 259 | 2.60e-18 m (numerical precision) | preserved to numerical precision | unchanged to numerical precision | identical primary location-aware behaviour to Parent for all five estimators | 0.589 s matched 40-solve median; 75.95x Parent/Exact |
+| Map-reduced | Existing geographic/topological method | 45 | 61 | max 0.3819 m at anchors | materially distorted | materially changed | noisy Top-1 0.133-0.436; gaps -0.533 to +0.059 | 0.242 s matched forward hydraulic 40-solve median; 184.84x Parent/Map ratio on that workload |
+| Exact-reduced | Analytically safe hydraulic simplification | 179 | 259 | 2.60e-18 m (numerical precision) | preserved to numerical precision | unchanged to numerical precision | identical primary location-aware behaviour to Parent for all five estimators | 0.589 s matched forward hydraulic 40-solve median; 75.95x Parent/Exact ratio on that workload |
 | Heuristic-reduced | Localisation-aware approximate reduction | not built | not built | not evaluated | not evaluated | not evaluated | not evaluated | Phase 9 found no need |
 
 Hydraulic, sensitivity, and localisation columns are **as-built measurements**
@@ -2222,9 +2223,10 @@ fidelity.
 
 ## I. Runtime result
 
-The matched selected 40-solve benchmark measured medians of 44.739 s for
-Parent, 0.589 s for Exact, and 0.242 s for Map. Parent/Exact observed speed-up
-was 75.95x. These are empirical wall-clock ratios, not complexity claims.
+The matched forward hydraulic 40-solve benchmark measured medians of 44.739 s
+for Parent, 0.589 s for Exact, and 0.242 s for Map. The Parent/Exact ratio on
+that workload was 75.95x. These are empirical wall-clock ratios, not
+complexity claims.
 
 ## J. Why heuristic reduction was rejected
 

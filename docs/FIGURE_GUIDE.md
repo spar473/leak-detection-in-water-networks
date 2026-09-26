@@ -90,14 +90,38 @@ dashboard. Its varied forms answer distinct questions:
 | How do leak size and noise interact? | `pfig03_regimes_linear`, `pfig03_regimes_nonlinear` | 1% leaks are exploratory; clean/noisy denominators differ |
 | Does pooling hide selected-state variation? | `pfig04_state_accuracy` | Three selected states, not independent network replicates |
 | Where are the affected candidate locations? | `pfig05_spatial_accuracy` | Projected Parent topology; representative-only GIS context |
-| How does performance vary with signal-to-noise ratio? | `pfig06_snr_accuracy` | Post-hoc bins; marginal Wilson intervals do not establish state transfer |
+| How did the earlier exploratory signal-to-noise display vary? | `pfig06_snr_accuracy` | Historical post-hoc bins only; it is not output from the currently running SNR grid and does not support a current SNR claim |
+
+### Candidate-density wrap-up, review and sensor-count figures
+
+These are the approved completed wrap-up, review and sensor-count figure
+families. Use the reviewed files below; the earlier unreviewed layouts are
+retained for provenance. Each claim's pool, denominator, uncertainty and
+pre-registration status is recorded in
+`results/candidate_density/candidate_density_wrapup_20260926_completion/proposed_claim_rows.csv`.
+The tie-order audit is
+`results/candidate_density/candidate_density_review_20260926_v2/tie_order_audit.csv`.
+
+| Figure family and assets | Pool and denominator | Uncertainty and claim status |
+| --- | --- | --- |
+| Wrap-up report: [`F_dens`](../results/candidate_density/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_dens_report.pdf), [`F_dist`](../results/candidate_density/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_dist_report.pdf), [`F_map`](../results/candidate_density/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_map_report.pdf), [`F_partition`](../results/candidate_density/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_partition_report.pdf), [`F_topk`](../results/candidate_density/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_topk_report.pdf), [`F_zone`](../results/candidate_density/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_zone_report.pdf); same six stems have report-ready slide PDFs in `figures_reviewed/slides/` | P=178 full pool; 1,296 headline trials per estimator; 1,728 total per estimator includes 432 exploratory 1% trials. P=9 truth-centred hard-case results are closed-world: the truth is guaranteed to be in the 9-site pool; n=1,296 trials. | Report-facing values are post-hoc descriptive. Use reviewed tie/rank intervals and hierarchical 95% CIs (2,000 draws, seed 20260802); P=20/45/90 p5–p95 bands are chain percentiles, not CIs. |
+| Review paper/presentation: [`F_sensor_review`](../results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.pdf), [`F_zone_size`](../results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.pdf), [presentation `F_sensor_review`](../results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/F_sensor_review.pdf) | P=178; 1,296 headline trials per estimator and each partition cut Z=2/4/8/16/32. Full P=178 package has 1,728 per estimator including the separate 432 exploratory 1% trials. | Reviewed claims are post-hoc descriptive; intervals and CIs are in the claim table and tie audit. No singleton primary truth site was observed; zone-size comparisons are conditional on these truths. |
+| Sensor-count report/slides: [`F_sensor_report`](../results/candidate_density/sensor_count_20260926/figures/report/F_sensor_report.pdf), [`F_sensor_slides`](../results/candidate_density/sensor_count_20260926/figures/slides/F_sensor_slides.pdf) | P=178; 12 sensors: one designed placement, n=243. 9/6/3 sensors: five sampled subsets each, n=1,215 per count. | Authorised descriptive characterisation, design fixed before scoring; not a pre-registered confirmatory claim. Top-1 uses tie intervals and hierarchical 95% CI envelopes conditional on sampled subsets (2,000 draws, seed 20260802); all five metric intervals are in the reviewed claim table. |
+
+The sensor-count figure does not establish a monotone sensor-count law: the
+12-sensor result uses a designed placement, while 9/6/3 use random subsets.
+The overlap is 4 of 9 primary truth sites (PN0019, PN0048, PN0466 and PN0520).
+The new SNR-grid claims and figures will be indexed only after that run's
+accounting passes.
 
 Use the original structural staircase and paired-contrast discussion figures
 alongside these assets when those questions matter. Exact/E2 and Parent-to-Exact/E3
 curves overlap where their numerical results coincide; do not offset the data
 to make duplicate curves look different. A figure candidate does not resolve
-the project's open k=4/k=10 or locked Phase-6 delta questions, approve a new
-headline claim, or imply completion of the unexecuted E5 hydraulic/rung sweep.
+the project's open k=4/k=10 or Phase-6 delta questions, approve a new headline
+claim, or substitute for the completed E5 hydraulic/rung evidence. k=4/k=10
+and Phase-6 delta remain pending Tharun sign-off; the delta is unverifiable
+until then.
 
 This guide does not replace the figure guide and manifest beside each result
 package. Useful examples include:

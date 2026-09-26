@@ -29,7 +29,8 @@ The final answer is **Outcome A: stop at exact reduction**. The 179-node
 `exact_reduced` representation preserves the canonical Parent's controlled
 steady-state hydraulics, finite-leak sensitivity matrices, ambiguity structure,
 observable rank, and localisation behaviour, while the matched forward
-benchmark measured a 75.95x Parent-to-Exact speed-up. No remaining project
+hydraulic 40-solve suite measured a 75.95x Parent/Exact workload ratio
+(44.739 s Parent median). No remaining project
 workflow was blocked by the 179-node model. Consequently, Phase 10 heuristic
 skeletonisation was neither scientifically nor computationally necessary and
 was not implemented.
@@ -60,7 +61,7 @@ The evidence supports this bounded narrative:
 | Noisy Top-1, LASSO | 0.531 | 0.531 | 0.326 |
 | Noisy Top-1, Oracle matched filter | 0.666 | 0.666 | 0.133 |
 | Matched 40-solve forward-suite median | 44.739 s | 0.589 s | 0.242 s |
-| Observed Parent-over-arm speed-up | 1.00x | 75.95x | 184.84x |
+| Matched forward hydraulic 40-solve suite Parent/arm ratio | 1.00x | 75.95x | 184.84x |
 
 The Map arm is deliberately not a rung on an Exact-to-smaller continuum. It is
 the original pragmatic geography/topology-driven reduction baseline, retained
@@ -117,7 +118,7 @@ used by the next stage.
 | Does Exact preserve leak-response information? | 337-state sensitivity, ambiguity, and singular-value comparison | Yes: numerical-precision agreement and rank 9/9 |
 | Does Exact preserve the actual inverse task? | Parent-generated nonlinear observations evaluated by five estimators | Yes: Parent/Exact primary localisation metrics are equivalent |
 | Does the pragmatic Map reduction preserve the Parent problem? | Hydraulic, sensitivity, rank, and localisation comparisons | No: it materially changes the controlled forward and inverse problem |
-| Is Exact computationally useful? | Matched forward benchmark | Yes: measured Parent/Exact speed-up `75.95x` |
+| Is Exact computationally useful? | Matched forward hydraulic 40-solve suite, Parent median 44.739 s | Yes: measured Parent/Exact workload ratio `75.95x` |
 | Is approximate Phase 10 reduction necessary? | Fidelity + runtime + workflow decision matrix | No: Outcome A, stop at Exact |
 
 This chain is important because it separates **model reduction fidelity** from
@@ -247,7 +248,7 @@ workstream, not a claim that the historical model was useless.
 | A map reduction might be somewhat hydraulically inaccurate. | Its maximum anchor error, `0.3819 m`, was 61.18 times the Parent head-field span. | Fidelity had to be measured rather than assumed from visual/topological plausibility. |
 | Nearest Signature might be substantially protected by preserved direction. | It lost 0.162 noisy Top-1 under Map. | Direction alone did not protect localisation. |
 | Amplitude-sensitive estimators would degrade uniformly. | NNLS, LASSO, and Oracle degraded strongly, while Ridge pooled noisy Top-1 rose by 0.059. | Representation effects are estimator-dependent. |
-| A further heuristic phase might be necessary. | Exact gave a measured 75.95x forward speed-up and no workflow was blocked. | Phase 10 was unnecessary. |
+| A further heuristic phase might be necessary. | Exact gave a measured 75.95x Parent/Exact ratio on the matched forward hydraulic 40-solve suite; no workflow was blocked. | Phase 10 was unnecessary. |
 
 ### 3.4 Detailed phase-by-phase chronology
 
@@ -311,8 +312,9 @@ same five established estimators and frozen hyperparameters. Parent/Exact
 equivalence passed every gate. Map changed estimator behaviour in an
 estimator-dependent way.
 
-**Phase 9 -- sufficiency decision.** A matched forward benchmark showed Exact
-was approximately `75.95x` faster than Parent while retaining the complete
+**Phase 9 -- sufficiency decision.** The matched forward hydraulic 40-solve
+suite (Parent median 44.739 s) showed a `75.95x` Parent/Exact runtime ratio
+while retaining the complete
 controlled inverse behaviour. That removed the only remaining practical reason
 for a heuristic reduction stage. Outcome A was therefore recorded and Phase 10
 was intentionally not implemented.
@@ -1524,13 +1526,16 @@ monotonic `time.perf_counter`, and deterministic arm-order rotation. The
 reported medians are observed wall-clock ratios, not asymptotic-complexity
 claims.
 
-| Arm | Median 40-solve suite | Parent / arm |
+| Arm | Matched forward hydraulic 40-solve suite median | Parent/arm ratio on that suite |
 | --- | ---: | ---: |
 | Parent | 44.738550 s | 1.000x |
 | Exact | 0.589039 s | 75.9518x |
 | Map | 0.242039 s | 184.8399x |
 
-The 75.95x Exact speed-up satisfies the predefined manageability criterion: Exact materially reduces hydraulic runtime and leaves no identified remaining workflow computationally blocked. A planning
+The 75.95x Parent/Exact ratio on the matched forward hydraulic 40-solve suite
+satisfies the predefined manageability criterion: Exact materially reduces
+hydraulic runtime and leaves no identified remaining workflow computationally
+blocked. A planning
 projection based on median Exact leak-solve time estimates `54.2 s` for 337
 states times 11 solves; it is explicitly a projection, not a measured full
 sweep.
@@ -1549,7 +1554,7 @@ preferred conclusion.
 | Localisation fidelity | Five estimators; point, set, magnitude, state, noise | Primary location-aware metrics match | No measured inverse-task information loss |
 | Node reduction | 770 to 179 | 76.75% fewer nodes | Large exact simplification already achieved |
 | Edge reduction | 869 to 259 | 70.20% fewer edges | Large exact simplification already achieved |
-| Runtime reduction | Matched 40-solve suite | 75.95x observed Parent/Exact speed-up | Meets pre-fixed runtime criterion |
+| Runtime reduction | Matched forward hydraulic 40-solve suite, Parent median 44.739 s | 75.95x observed Parent/Exact ratio | Meets pre-fixed runtime criterion |
 | Remaining workflow cost | Measured suite and projection | 0.59 s selected suite; 54.2 s planning projection | Operationally manageable |
 | Extra heuristic complexity | Methodological assessment | New approximation, objective, ordering/search, arm, validation and reporting burden | Not justified without a blocked workflow |
 | Research value | Sparse-sensing localisation objective | Smallest possible network is not required | Phase 10 answers no necessary question |
@@ -1893,7 +1898,7 @@ The completed programme contributes the following, within its stated boundary:
 | Did Map preserve Parent hydraulics? | Max anchor error `0.3819 m` versus Parent head span `0.00624 m` | No |
 | Did Map preserve leak observability? | Deduplicated rank `8/9`; persistent C1 weakness and C2/C8 collinearity | No |
 | Did Map changes affect estimators? | Four estimators lose pooled noisy Top-1; Ridge changes differently | Yes, in an estimator-dependent way |
-| Is Exact fast enough to be useful? | Matched forward speed-up `75.95x` | Yes |
+| Is Exact fast enough to be useful? | Matched forward hydraulic 40-solve suite, Parent median 44.739 s; Parent/Exact ratio `75.95x` | Yes |
 | Is further approximate reduction necessary? | No fidelity deficit and no blocked workflow | No: Phase 10 intentionally omitted |
 
 ### 17.4 Concise conclusion
@@ -1913,8 +1918,9 @@ observable direction, made C1 near-unobservable, created C2/C8 ambiguity, and
 changed estimator behaviour. Its isolated aggregate Ridge noisy Top-1 increase
 does not overturn that conclusion.
 
-Because Exact also achieved a measured 75.95x Parent-to-Exact forward speed-up
-and left no concrete workflow blocked, Phase 10 heuristic skeletonisation was
+Because Exact also achieved a measured 75.95x Parent/Exact runtime ratio on
+the matched forward hydraulic 40-solve suite and left no concrete workflow
+blocked, Phase 10 heuristic skeletonisation was
 not required. The workstream closes with a complete, auditable chain from
 frozen source through controlled inverse-task evidence and a proportionate
 decision to stop at exact reduction.

@@ -20,9 +20,9 @@ executed on 2026-09-15/16. The retained-bank linear authority is
 superseded only for linear comparability and timing claims.
 **Stage 1 (A–G) executed; Stage 2 diagnostics outstanding.** E5 is therefore executed, not
 closed. The execution record is
-`docs/E5_CLOSEOUT.md` and the interpretation
+`docs/archive/E5_CLOSEOUT.md` and the interpretation
 decisions taken where the predeclaration is silent are in
-`docs/E5_INTERPRETATION_NOTE.md`. The predeclaration itself was not edited. E5
+`docs/archive/E5_INTERPRETATION_NOTE.md`. The predeclaration itself was not edited. E5
 wrote the rerun into its own new results directory; no E1–E4 or nonlinear solve
 was rerun and no frozen evidence package was overwritten. Only the existing E5
 `efig05` catalog caption was corrected from a saved-data diagnostic; the figure

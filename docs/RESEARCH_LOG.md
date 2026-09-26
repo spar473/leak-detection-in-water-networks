@@ -2218,3 +2218,258 @@ to 2.6e-18 m.
 - C1 with enough locations to be decisive;
 - rank metrics free of the float-order sensitivity inside tie blocks
   (Addendum 2 caveat).
+
+## 2026-09-26 — Stored-score wrap-up (Stage 1)
+
+**Authority and scope.** Kevin's superseding Stage 0 approval fixes A1a
+(truth + random from 177), validation-only A1b (nine fixed truths + random from
+169), Parent pipe-path nearest pools, average-linkage partition zones, all five
+metrics and the 45-site map. Everything is post-hoc descriptive; no inference,
+Parent solve or existing evidence edit. Stayed on `s2-research-final`, base
+`4d77c84b10f6a401baa38acd08235a4df3d80e55`; no staging/commit/push.
+
+**Packages and provenance.**
+- `results/candidate_density_wrapup_20260926/` retains an incomplete attempt:
+  both scientific gates passed, then SciPy rejected tiny floating-point
+  asymmetry in an undirected shortest-path matrix. The execution error and
+  successful gate verdicts remain. This was not a failed acceptance gate.
+- `results/candidate_density_wrapup_20260926_v2/` reused hash-identical analytic
+  raw values, mirrored each distance pair from its smaller node ID, and
+  completed A1/A2/A3/A4/A5. The clustering rule was fixed before scoring.
+- `results/candidate_density_wrapup_20260926_completion/` completes the original
+  A3 k=1..20 requirement, adds the noiseless-miss rank audit and CSV source
+  inventory, and retains the reviewed report/slides suite in
+  `figures_reviewed/`. Earlier figure directories retain layout attempts.
+  Use `delivery.json` as the final index; `proposed_claim_rows.csv` is a proposed
+  claim table, not an amendment to PROJECT_GUIDE.
+- Source snapshots include the hash-exact analysis runner version as well as
+  the current runners. Raw analytic/zone values, mean and per-site curves,
+  partition membership/linkage/sizes, map trials, ECDF and exhaustive changed
+  rank cells are retained. System Python 3.12.10 / NumPy 2.5.1 / SciPy 1.18.1.
+
+**Approved gates.** P1/P178 checks passed for all 3,456 primary trial records.
+All 30 A1b chain-sampling checks passed: maximum absolute distance of an empirical
+mean from its analytic tie interval 0.00156618; maximum |z|=0.468187, using chain
+SD(ddof=1)/sqrt(50). Both differences to interval ends, SE and signed z at every
+point are in `chain_validation.csv`. P9 is a reference, not a new gate.
+
+**Descriptive outcomes.** Headline denominators are 1,296 trials per estimator
+(three selected states, nine sites, 5/10/20% magnitudes). CIs use the density
+hierarchical bootstrap: 2,000 draws, seed20260802, state/case/(sigma,repeat).
+- Actual seeded P178 within100/250/500 m: linear 0.331019 / 0.369599 / 0.502315;
+  nonlinear 0.391204 / 0.429012 / 0.500000. Within500 CIs are
+  [0.320216,0.682890] / [0.311728,0.685185]. All threshold CIs are retained.
+- Nearest P9 top1 is 0.334877 [0.240741,0.429012] linear and
+  0.397377 [0.281617,0.509279] nonlinear. This truth-centred pool is a hard case;
+  its near-unit within500 rate is a consequence of its geographic construction.
+- Retained-rank top20 coverage is 0.569444 [0.386574,0.744599] linear and
+  0.635802 [0.499209,0.767747] nonlinear; truth-rank interval ends are separate.
+- Partition zone mean/min/max sizes for Z2/4/8/16/32:
+  89/32/146; 44.5/3/107; 22.25/1/48; 11.125/1/25; 5.5625/1/21.
+- The map uses 54 matched trials per site/estimator, all 45 truth sites.
+- No rejected winners in the new nearest/partition replays. All 115 retained
+  unacceptable nonlinear candidate fits remain in evidence; the failed
+  verified candidate cannot win these truth-forced pools.
+
+**Tie audit and labels.** There are 1,526 changed reported cells, exhaustively
+listed with source/key/column, old value, endpoint scenarios and signed changes
+in completion `tie_order_audit.csv`. At P9/k8, coverage spans 0.877315–0.993056
+linear and 0.874228–0.989198 nonlinear (stored 0.972222/0.976852). Follow-up R
+median representative rank 30 becomes 22–31 linear / 22–30.5 nonlinear.
+Burden scenarios move truth first/last while preserving other stored order;
+they are not global burden extrema. Seeded point accuracy/distance and existing
+H1/H2/C1/C2/C3 claims are unaffected. Forty-state raw ranks have no retained full
+score vectors and cannot be interval-audited without inference; the reported
+state-diversity point claim does not use them. No existing retained figure or
+caption was found to call intermediate chain percentiles CIs; F1 labels them
+correctly. New figures keep chain bars separate from bootstrap CIs.
+
+**Verification and limits.** 51 targeted candidate-density tests passed. Full
+pytest: 812 passed, 7 failed (WNTR absent; two required retained EPANET v1 files
+absent; old Phase2/3 frozen source/GIS hashes differ). Those source files were
+untouched. New scripts pass Ruff; full repository Ruff reports 623 existing
+errors. All 40 manifest input hash comparisons match. PNG figure assets were
+visually reviewed and corrected in fresh suites; no embedding report/deck or
+PDF rasteriser was available for placed-PDF/deck review. Runtime is not citable.
+
+## 2026-09-26 — Sensor-count characterisation (authorised Stage 4)
+
+Kevin explicitly approved execution after Stage 1, without waiting for Stage 2.
+Output `results/sensor_count_20260926/`. Linear only, Parent retained truth,
+P178, current sigma0.1mm, original nine sites, states195/34/114, headline
+5/10/20%, three repeats. The 12-sensor anchor and five distinct subsets each at
+9/6/3 sensors were selected before scoring using seed20260926 and canonical
+sensor-index combinations, without replacement. Retained sensitivity rows,
+clean residuals and noise vectors were sliced; zero hydraulic solves or
+sensitivity rebuilds. 3,888 trials / 692,064 candidate records; zero failed
+winners. The GF1 diagnostic agrees on prediction and rank in all 81 anchor
+comparisons; no new acceptance gate was introduced.
+
+| Sensors | Subsets | Trials | Top1 [95% CI] | Within500 [95% CI] |
+| --- | --- | --- | --- | --- |
+| 12 | 1 | 243 | 0.296296 [0.176955,0.411523] | 0.567901 [0.283951,0.843621] |
+| 9 | 5 | 1,215 | 0.160494 [0.078189,0.246091] | 0.423045 [0.148971,0.710309] |
+| 6 | 5 | 1,215 | 0.176132 [0.113580,0.241975] | 0.333333 [0.200000,0.489733] |
+| 3 | 5 | 1,215 | 0.076543 [0.041975,0.110288] | 0.288066 [0.158848,0.417284] |
+
+All five metric means, rank intervals and CIs are in `summary.csv`; individual
+subset means, identities, trial outputs and full candidate records are retained.
+CIs use the approved density hierarchical bootstrap and are conditional on the
+five sampled subsets; subset spread is shown separately. The small 6-vs-9 top1
+reversal does not establish a sensor-count law. Full pytest overlapped this
+sequential sensor run; scoring used one BLAS thread and summary operations used
+environment defaults. No runtime comparison or citable timing claim.
+Report/slides exports are in `figures/`, with separate surface manifests.
+
+## 2026-09-26 — SNR pre-declaration draft (Stage 2 stop)
+
+Draft: `docs/CANDIDATE_DENSITY_SNR_PREDECLARATION.md`, SHA-256
+`e156b891b478f8c0454def67f3bf6788cb41f4c08640405fac9a145f9c024b68`.
+No SNR pilot or new SNR inference run. The draft fixes the superseding eight
+magnitudes/eight sigma levels, Parent truth, GF1-only anchor reuse, retained-bank
+common random numbers, five metrics, pilot, full candidate records, SNR-collapse
+analysis, fixed bins and density hierarchical CIs. It discloses the enlarged
+4,752 trials/estimator (4,590 new after GF1 reuse) and scheduling-only estimate
+of 17.20 h incremental at historical 22-worker throughput, before unknown
+head-certification overhead. The pilot uses 36 new paired trials at six workers.
+
+The approved G-head requirement is preserved literally. The existing solver
+does not expose an absolute head tolerance in metres; flow/mixed residual and
+relative root-step tolerances cannot be substituted. A units-correct head
+certificate/solver contract needs approval before the pilot. The draft does not
+silently turn cross-profile head stability into a guaranteed error bound. Stop
+for Kevin's review of the hashed draft and that implementation decision.
+
+## 2026-09-26 — wrap-up review corrections and SNR V2 G-head
+
+Kevin authorised the six review items and a new units-correct SNR declaration.
+New review evidence is in
+`results/candidate_density/candidate_density_review_20260926_v2/`.
+The approved claim table in the completion package was updated, with its exact
+previous bytes saved as `proposed_claim_rows_before_review.csv` in the review
+package. The old completion delivery hashes describe the pre-review table;
+the review manifest records this authorised before/after change. The original
+tie audit did not cover the 32 new claim rows. The extended review audit adds
+claim-specific endpoints and distinguishes raw-rank order sensitivity from
+the winning-block choice envelope. All 32 report-facing numbers now use
+intervals; original seeded point estimates and point CIs remain separately
+identified. Endpoint CIs use the approved 2,000 hierarchical bootstrap draws,
+seed 20260802. No retained scientific records were altered.
+
+Partition analysis uses the existing average-linkage assignments unchanged.
+All five metrics, both estimators, and Z=2/4/8/16/32 are reported, including
+separate actual-truth-zone-size groups within each Z. Every trial has an
+explicit singleton flag. None of the nine primary truth sites belongs to a
+singleton zone, so singleton-excluded results equal the inclusive results.
+There are 1,296 headline trials per estimator/Z: 9 truths, 3 states,
+5/10/20% magnitudes and 16 noise/repeat conditions. The full P178 package has
+1,728 per estimator; its other 432 are exploratory 1% trials. Nothing was
+excluded for a solver failure, truth site, state, sigma or repeat.
+
+The hash inventory is 40 input comparisons plus 79 output comparisons, all
+checked; subtracting these counts does not identify 39 unchecked hashes.
+The earlier integrity result precedes the authorised claim-table edit above.
+The review CSV preserves the exact comparison inventory. During this review,
+the result packages were concurrently relocated under `results/candidate_density/`.
+Historical manifest paths were preserved and resolved to their new locations;
+all 40 original input comparisons still matched. This interrupted a new review
+setup at `results/candidate_density_review_20260926/`: that attempt retains its
+plan and path error, with no computed tables or claim changes. The successful
+review uses the distinct nested `_v2` package.
+
+For clarity, the original wrap-up attempt failed SciPy's exact symmetry check
+on pipe-distance summation roundoff and is preserved. The wrap-up `_v2` is the
+successful main analysis, using the mirrored upper triangle of the same
+distances with the clustering rule unchanged. `_completion` supplements that
+successful analysis with the requested k=1..20 coverage, audit inventory and
+figure layout corrections; it does not represent an abandoned `_v2` analysis.
+
+New review paper and presentation figures were inspected. The sensor caption
+explicitly states that 12 sensors are the designed placement, whereas 9/6/3
+are random subsets; the 12-to-9 drop combines sensor count and placement.
+Existing figure packages remain byte-preserved.
+
+The new declaration `docs/CANDIDATE_DENSITY_SNR_PREDECLARATION_V2.md` has SHA-256
+`2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03`, sent to Kevin
+before execution. The original draft remains unchanged. G-head passed all
+54 comparisons: 9 truths × 3 states × Parent/exact_reduced, at 0.1% of Parent
+consumer demand, production versus both tolerances tightened by 1,000.
+The two physical signal vectors and diagnostics are saved under
+`results/candidate_density/snr_detectability_20260926_v2/01_g_head/`.
+This is the approved convergence contract, with larger magnitudes covered by
+the approved worst-case assumption. It is not an absolute head-error proof.
+The GF1 anchor integrity/forward cross-check is executing before the fixed
+six-worker pilot. Full-grid execution follows only if every pilot gate passes;
+no additional approval stop is required. No commit or push was performed.
+
+Review verification: targeted candidate-density tests returned 48 passed and
+3 failures, all in retained figure loading because the concurrent relocation
+left legacy source constants pointing at the old result paths. Full pytest
+returned 809 passed and 10 failed in 280.46 s: those 3 path failures plus the
+7 previously observed EPANET/WNTR environment, missing EPANET v1 evidence and
+Phase2/3 frozen-source hash failures. Tests and frozen expectations were not
+changed. Repository-wide Ruff returned the existing 623 findings; the new
+review and SNR execution scripts are clean. `git diff --check` passed.
+Pytest overlapped the non-citable anchor forward cross-check; no timing
+conclusion is drawn. The new review's 22 declared output checks and six
+historical delivery entries passed, using the preserved old claim-table
+snapshot for the authorised edit. `delivery_review.json` records the inventory.
+
+G-anchor passed all 162 reused paired trials, including current tensor/noise
+and GF1 input/output hashes, Parent clean/noisy observation norm cross-checks,
+canonical candidate identity/order, unchanged point selections and the retained
+linear rank/nonlinear Addendum02 rank-interval rule. Retained GF1 records do
+not contain clean/noisy observation vector hashes: current vectors and their
+hashes are stored in the derivative bundles, while the available retained
+norms and noise-vector hashes are the cross-source references. No unavailable
+historical vector-hash comparison is claimed. No GF1 inference was refitted.
+The fixed pilot is executing its 36 new paired trials at six workers, one
+BLAS thread each; the 18 covered pilot cases use these GF1 records.
+
+The pilot completed all 36 new paired trials (72 estimator rows) with passing
+hydraulic gates. It took 1,229.91 s at six workers; nonlinear fit/verification
+work averaged 180.434 s per trial, range 65.550–325.427 s. Total nonlinear
+candidate evaluations were 124,577; there were zero bounded fallbacks,
+unacceptable fits and candidate verification failures. The corrected winner's
+largest relative continuity residual was 1.688292e-10, below the unchanged
+1e-9 gate. These timings are scheduling diagnostics, not citable research
+latencies. The remaining 4,554 paired trials project to 37,349.8 s (10.375 h)
+using the selected pilot mean and 22 workers; other magnitudes/sites may differ.
+
+Before the full run, review found that the inherited nonlinear key helper used
+state/source-scenario/repeat rather than the unique new-magnitude case ID.
+The SNR wrapper now implements the declared unique keys. Winner selection was
+replayed from the pilot's stored, independently verified candidate fits:
+27 new-magnitude nonlinear rows were rekeyed, six seeded tie winners changed,
+and every corrected winner passed the same hydraulic gate. No fit or forward
+solve was rerun. The original pilot journal, code snapshot and completion
+manifest are preserved; `03_pilot/key_replay/` is the authoritative pilot prefix.
+GF1 anchors were not rekeyed or refitted. Full execution uses the corrected
+wrapper; its numerical fitter calls, bounds and tolerances are unchanged.
+
+The inherited recorder kept candidate verification residuals, evaluation
+counts, fallback/refit flags and hydraulic acceptability, but omitted raw
+optimiser statuses/messages and per-verification backend flags. Those fields
+cannot be reconstructed for the 36 completed pilot fits or 162 GF1 anchors
+without forbidden refits; their missingness will be explicit. The remaining
+4,554 paired trials capture all returned CandidateFit diagnostics and observe
+independent re-solve diagnostics without changing their inputs/results. This
+repairs future recording rather than inventing retrospective statuses.
+
+Full-grid execution started with 22 workers and one BLAS thread per worker,
+reusing the 162 GF1 and 36 corrected pilot paired trials. Every started attempt
+is journalled; on a failure, scheduling stops and already-started attempts are
+preserved. The new code also records worker PIDs and numerical dependency
+hashes. No inference result has yet been claimed for uncompleted cells.
+
+Narrative erratum: the SNR declaration copied prose saying two sensor sites.
+The authoritative configured identifiers actually overlap at four primary
+truths: PN0019, PN0048, PN0466 and PN0520. The nine truth IDs and twelve sensor
+IDs, verified against the physical context, were executed unchanged. This is
+a prose error, not a change to design, gates or analysis. The hashed declaration
+is preserved; `narrative_errata.json` records the correction and its source.
+The selected-site results must not be represented as random-network accuracy.
+
+### SNR live dashboard (2026-09-26)
+
+At the user's request, added `scripts/representation_study/candidate_density/watch_snr.ps1` and stopped routine chat progress updates. The dashboard reads only complete, newline-terminated paired-trial checkpoint records through a shared read-only stream, incrementally tails subsequent writes, and displays progress, failed gates, the last committed key, live observed throughput/approximate ETA, and analysis/figure status. It does not alter, start, stop or resume inference; closing it leaves the run active. A one-shot check against the live journal counted 745 completed full-stage pairs, zero failures, and passed G-head/anchor/pilot/key-replay gates. The launch command uses process-scoped `-ExecutionPolicy Bypass`, without changing the machine's execution policy. No research result or hashed declaration was changed.

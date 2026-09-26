@@ -110,8 +110,9 @@ is in `results/representation/e5_20260915/`. The predeclaration's bytes are
 still unchanged and its SHA-256 is still the value recorded above; E5 was
 executed against it, not amended. Where E5's text is silent, four interpretation
 decisions were taken and are recorded separately in
-`docs/E5_INTERPRETATION_NOTE.md` (written 2026-09-16, after execution, and not
-presented as pre-registered). The execution record is `docs/E5_CLOSEOUT.md`.
+`docs/archive/E5_INTERPRETATION_NOTE.md` (written 2026-09-16, after execution,
+and not presented as pre-registered). The historical execution record is
+`docs/archive/E5_CLOSEOUT.md`.
 
 Gate status. The predeclared forward-map identity gate — sensor ΔH for all 108
 cases matching `k = 610` within 1e-9 m at verification tolerance — **passed at
@@ -127,22 +128,28 @@ relaxed, and no locked partition was rerun. Per-rung structural assertions
 (candidates, sensors and source alive; 770-row crosswalk without duplicates)
 passed at every rung and are recorded in each `rungs/k<k>/rung_manifest.json`.
 
-Stage 1 (A–G) is executed; Stage 2 diagnostics remain outstanding and are
-listed in `docs/E5_CLOSEOUT.md` §8. One of them concerns how a declared metric
-is reported, so E5 must not yet be cited as closed.
+**Historical status at 2026-09-16:** Stage 1 (A–G) had executed, the
+magnitude-error reporting item was resolved without redefining the unconditional
+headline metric, and the one-time sequential k=0 re-measurement was classified
+`NOT_CLEAN`. At that date the remaining tractability item meant E5 was not yet
+closed. The remaining diagnostics and runtime question were superseded by the
+2026-09-21 full-ladder closeout below.
 
-**Stage 2 update (2026-09-16).** The magnitude-error reporting item is resolved
-without redefining the unconditional headline metric. The k=0 tractability item
-remains unresolved because the required one-time sequential re-measurement was
-classified `NOT_CLEAN`. E5 therefore remains not closed; the Stage 2 evidence
-is under `results/representation/e5_stage2_20260916/`.
+**Historical E5 closeout update (2026-09-16; superseded 2026-09-21).** The
+2026-09-16 closeout retained `NOT_CLEAN` for a prior parent-scale measurement
+and did not establish a clean parent-scale runtime. Its evidence remains at
+`results/representation/e5_closeout_20260916/`, but that runtime status was
+superseded by the uncapped sequential full-ladder run.
 
-**Final E5 closeout update (2026-09-16).** The preceding Stage 2 status is
-superseded on closure only. Final read-only checks retain the `NOT_CLEAN` label,
-establish that its self-load attribution is undeterminable, and verify the
-revised claim without requiring a clean parent-scale runtime. E5 is complete
-(Stage 1 A–G and Stage 2 executed); final evidence is under
-`results/representation/e5_closeout_20260916/`.
+**Current E5 runtime authority (2026-09-21).** The retained nonlinear one-sparse
+per-trial full-ladder protocol completed 9/9 clean and correct trials at each
+of six rungs (54/54 overall). Mean time was 9.77 s at 179 nodes and 1,366.01 s
+at 770 nodes, a 140x Parent/179-node nonlinear per-trial ratio. Separately, the
+sequential full linear sweep pipeline measured 450.1 s at 770 nodes and 5.0 s
+at 179 nodes, a 90.7x full-pipeline ratio over 1,728 scored trials per rung.
+These are distinct workloads. Evidence and per-trial records:
+`results/representation/e5_rungs_clean_20260921/`; linear timing authority:
+`results/representation/e5_rerun_noisebank_20260916/`.
 
 ## Exact archived authorities
 

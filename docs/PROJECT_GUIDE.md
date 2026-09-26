@@ -13,7 +13,7 @@ controlled Map arm are distinct datasets, not interchangeable node mappings.
 **Evidence current through:** candidate-density study and its pre-declared
 follow-up, 2026-09-24. Earlier: representation E1-E4 execution and saved-result
 blindspot audit, 2026-09-12. Historical workstreams retain their own dates and
-authority; this update does not resolve the locked Phase-6 delta question.
+authority; the Phase-6 delta remains unverifiable, pending Tharun sign-off.
 
 **Repository structure current through:** 2026-07-19 documentation consolidation
 
@@ -158,8 +158,9 @@ attributable without relying on node/sensor counts alone:
   estimator-dependent: noisy Top-1 gaps span -0.533 to +0.059.
 - `phase9_decision`: `data/network_design/titahi_bay_gloaming_hill/
   phase9_decision/`. Completed exact-sufficiency closeout. A matched 40-solve
-  benchmark measured medians of 44.739 s (Parent), 0.589 s (Exact), and 0.242 s
-  (Map), or observed Parent/arm speed-ups of 75.95x and 184.84x. Exact passes
+  matched forward hydraulic 40-solve benchmark measured medians of 44.739 s
+  (Parent), 0.589 s (Exact), and 0.242 s (Map): 75.95x Parent/Exact and
+  184.84x Parent/Map matched-forward workload ratios. Exact passes
   the hydraulic-to-localisation closeout and is operationally manageable.
   Outcome A stops at Exact; Phase 10 was not implemented.
 
@@ -400,11 +401,12 @@ hydraulic, sensitivity, ambiguity, deduplicated-rank, primary point and
 shortlist/set localisation, magnitude, state, and noise checks; the retained
 maximum anchor-head equivalence error is `2.602e-18 m` — numerically exact,
 not approximate. A separate heuristic "Map" reduced-controlled arm was also
-built for comparison. Exact reduction carries large, empirically measured
-runtime speed-ups over Parent for this experiment (75.95x median for Exact,
-184.84x for Map, on the localisation validation suite) with no measured
-localisation, sensitivity, or magnitude-recovery cost; these are empirical
-ratios on this one experiment, not asymptotic claims. Ridge's apparent noisy
+built for comparison. On the matched forward hydraulic 40-solve suite, Parent's
+median was 44.739 s; Exact's 0.589 s corresponds to a 75.95x Parent/Exact
+matched-forward ratio, and Map's 0.242 s corresponds to a 184.84x Parent/Map
+matched-forward ratio. These are empirical ratios from this one workload, not
+asymptotic claims. Exact had no measured localisation, sensitivity, or
+magnitude-recovery cost. Ridge's apparent noisy
 Top-1 gain on the Map arm (+0.059 pooled) is not a broad win: 253 states
 improve and 83 deteriorate, and Map's no-noise Top-1 for Ridge falls from
 0.889 to 0.444, so it is reported as an estimator-dependent interaction with
@@ -466,8 +468,8 @@ resolved advantage either way at this sample size), while nonlinear
 inversion recovers leak magnitude substantially better under noise (median
 relative error 0.091 vs. 0.450 for linear). This is explicitly exploratory,
 representative-state evidence: it does not replace the locked point-
-estimation matrix, and it leaves the k=4/k=10 operating-point question and
-the NNLS/LASSO solver-route split untouched.
+estimation matrix, and the k=4/k=10 operating-point question remains open,
+pending Tharun sign-off; the NNLS/LASSO solver-route split is untouched.
 
 **Candidate-pool qualifier (added 2026-09-23).**
 - These numbers score a search over the 9 inherited truth sites only, so every
@@ -479,7 +481,8 @@ the NNLS/LASSO solver-route split untouched.
   - The post-hoc linear-minus-nonlinear contrast at P = 178 is −0.061
     (95% CI [−0.117, −0.019]).
 - "Not a resolved advantage either way" is therefore specific to the
-  9-candidate pool. With the full pool, nonlinear leads.
+  closed-world 9-candidate pool, where the truth is guaranteed to be searched.
+  With the full pool, nonlinear leads.
 
 - Evidence and figures: `results/final/nonlinear_vs_linear_packed_network/`.
 
@@ -510,12 +513,14 @@ At 0.1 mm noise and retained magnitudes, each arm/estimator has 243 trials:
 | Parent / Map | Linear | 106 | 181 | 609.614 | 0.986028 |
 | Parent / Map | Nonlinear | 105 | 177 | 591.167 | 0.982961 |
 
-**Candidate headline claim, not pre-registered:** the Map-minus-Exact accuracy
-contrast at this setting is -19.34 percentage points for each estimator, with
-a paired case-bootstrap 95% interval of [-27.57, -11.52] points. These intervals
-condition on three selected states and nine locations; they do not demonstrate
-transfer to new states, networks, or field data. Noise and leak size should be
-read separately, not reduced to one pooled headline.
+**Post-hoc descriptive comparison; not pre-registered:** at 0.1 mm noise and
+retained magnitudes, the Map-minus-Exact accuracy contrast is -19.34 percentage
+points for each estimator (243 paired trials per arm/estimator; 81 cases across
+three selected states and nine truth sites, with three replicates), with a
+paired case-bootstrap 95% interval of [-27.57, -11.52] points. The interval
+conditions on this selected-state, nine-site comparison and does not establish
+transfer to new states, networks, or field data. Evidence:
+`results/representation/execution_20260912/metrics/paired_accuracy_contrasts.csv`.
 
 **Candidate-pool qualifier (added 2026-09-23).** Every accuracy in this table is
 for a search over the 9 truth sites, with the leak guaranteed to be one of them.
@@ -540,53 +545,58 @@ over to a full candidate pool; see "Candidate-density study" below.
   verification passed. These counts are descriptive of this grid, not a
   general solver-failure rate. Runtime is observational, not a matched speedup
   benchmark. See `results/representation/audit_20260912/metadata_clarifications.json`.
-- The structural staircase is complete; the broader predeclared **E5 hydraulic
-  and localisation rung sweep remains unexecuted**. Completion of the execution
-  brief's Phases 1-3 must not be cited as completion of every Stage-1 experiment.
-  **Superseded 2026-09-16 on the execution-status point:** E5 Stage 1 (A–G) ran
-  on 2026-09-15/16. See "E5 exact-reduction staircase (2026-09-16)" below;
-  evidence is in `results/representation/e5_20260915/`. Stage 2 diagnostics
-  remain outstanding, so E5 is executed, not closed.
+- **Historical execution-scope note (2026-09-12):** at that point the broader
+  predeclared E5 hydraulic and localisation rung sweep remained unexecuted;
+  completion of Phases 1–3 did not complete every Stage-1 experiment. This was
+  superseded by E5 Stage 1 execution on 2026-09-15/16 and Stage 2 closeout on
+  2026-09-21. The current E5 status and evidence are recorded in "E5
+  exact-reduction staircase" below.
 - Candidate paper assets and full captions:
   `results/representation/publication_20260912/figure_catalog.json`.
 
 ## E5 exact-reduction staircase (2026-09-16)
 
-Predeclared E5 ran on 2026-09-15/16 and closes the gap recorded above.
-**Stage 1 (A–G) executed; Stage 2 diagnostics outstanding.** The diagnostics are listed
-in `docs/E5_CLOSEOUT.md` §8, and one concerns how a declared metric is reported,
-so E5 must not be
-cited as closed. Linear numerical authority is
+Predeclared E5 ran on 2026-09-15/16. **Historical status at 2026-09-16:**
+Stage 1 (A–G) had executed while Stage 2 diagnostics remained outstanding, so
+E5 was then described as not closed. That status was superseded on 2026-09-21,
+when the remaining diagnostics and the uncapped full-ladder runtime were
+completed; E5 is now closed. The 2026-09-16 diagnostics are indexed in
+`docs/archive/E5_CLOSEOUT.md` §8. Linear numerical authority is
 `results/representation/e5_rerun_noisebank_20260916/`; the original
 `results/representation/e5_20260915/` package is retained but superseded for
 linear comparability and timing claims. The execution record is
-`docs/E5_CLOSEOUT.md`, and the four interpretation
+`docs/archive/E5_CLOSEOUT.md`, and the four interpretation
 decisions taken where the predeclaration is silent are in
-`docs/E5_INTERPRETATION_NOTE.md` (written after execution, not pre-registered).
+`docs/archive/E5_INTERPRETATION_NOTE.md` (written after execution, not pre-registered).
 
-**Stage 2 update (2026-09-16): partially complete.** The magnitude-error tail
-is resolved: it is jointly associated with wrong location, high noise, small
-true magnitude, and large absolute error; it is present in E2/E3/E5 and more
-severe in E4, so it is not an exact-reduction artifact. The required k=0
-sequential re-measurement produced two completions and one timeout, but repeated
-high system-CPU samples require the precommitted `NOT_CLEAN` classification;
-that tractability item remains unresolved and E5 is not closed.
+**Historical Stage 2 status (2026-09-16; superseded 2026-09-21).** The
+magnitude-error tail was resolved as jointly associated with wrong location,
+high noise, small true magnitude, and large absolute error. At that date, two
+Parent trials completed and one timed out under the earlier sequential
+re-measurement protocol, which was classified `NOT_CLEAN`; that partial result
+and the statement that E5 was not closed were superseded by the retained
+uncapped full-ladder run below.
 
-**Final E5 status (2026-09-16): complete — Stage 1 A–G and Stage 2 executed.**
-Exact reduction preserves the answer and substantially lowers observed
-exhaustive nonlinear cost: the two completed parent trials were 93.6× and
-210.8× the 179-node mean, while the third reached the cap; a clean parent-scale
-runtime was not established. E4 magnitude recovery is mixed and asymmetric:
-most fitted magnitudes collapse toward zero, while a substantial overestimation
-tail drives its extreme mean error.
+**Superseded 2026-09-21 — historical E5 status (2026-09-16).** Under the earlier
+24-way concurrent, capped parent-scale nonlinear spot-check, two completed
+In the earlier 24-way concurrent, capped nonlinear spot-check, two completed
+Parent trials had wall times 93.6x and 210.8x the 179-node per-trial mean; a
+third reached the cap. These are protocol-specific historical ratios, not
+current runtime claims. The observations and the resulting “clean parent-scale
+runtime was not established” statement were superseded by the uncapped,
+sequential full-ladder run below. E4
+magnitude recovery remains mixed and asymmetric: most fitted magnitudes
+collapse toward zero, with a substantial overestimation tail.
 
 **Runtime-ladder update (2026-09-21): the tractability item is now closed.**
 A clean parent-scale runtime was established on 2026-09-19 (9/9, mean 1366.0 s)
 and the remaining four rungs were filled on 2026-09-21, giving 9/9 clean,
 correct trials at all six rungs under one consistent protocol — sequential,
-BLAS-pinned, uncapped, per-trial cleanliness. The per-trial parent-to-179-node
-ratio is 140×, and the mechanism behind it is a warm start that fails at a
-threshold between 275 and 370 nodes rather than degrading with size. Package:
+BLAS-pinned, uncapped, per-trial cleanliness. In this full-ladder nonlinear
+one-sparse per-trial workload, the 770-node Parent mean is 1,366.01 s and the
+179-node mean is 9.77 s, a 140x Parent/179-node runtime ratio. The mechanism
+behind it is a warm start that fails at a threshold between 275 and 370 nodes
+rather than degrading with size. Package:
 `results/representation/e5_rungs_clean_20260921/`, which supersedes efig03 and
 efig04 of the 2026-09-15 figure set and adds efig06.
 
@@ -629,21 +639,28 @@ magnitude differing by at most `8.0e-16 m³/s`. The nonlinear spot-check
 recovered the true location in every trial that completed (Top-1 and Top-3 both
 `1.000` at k=610, 512, 413, 312 and 209).
 
+For denominator clarity, the broad 1,728-trial E5 grid includes 432 exploratory
+1% trials. The separately predeclared 1,296-trial headline subset omits those
+exploratory magnitude trials; do not substitute one denominator for the other.
+
 **The retained-bank endpoint reproduces E3.** The rerun validates and reuses the
 Phase-8 `noise_realizations.npy` mapping and calls the shared E3 scoring and tie
 path. At k=610, 0.1 mm and retained magnitudes, all 243 predicted locations,
 exact flags, Top-3 flags, and distances equal the published E3 rows: 153/243
 exact and 197/243 Top-3. The original E5 package's 143 hits are explained by
 its old noise mapping (+9 hits when replaced) and tie key (+1 further hit).
-See `docs/E5_CLOSEOUT.md` §5.6.
+See `docs/archive/E5_CLOSEOUT.md` §5.6.
 
 **Cost, which is the load-bearing result.** Linear pipeline cost falls from
-450.1 s at 770 nodes to 5.0 s at 179 nodes, a 90.7× reduction measured
-sequentially, while accuracy does not move. The nonlinear spot-check completes
+450.1 s at 770 nodes to 5.0 s at 179 nodes, a 90.7x sequential full linear
+sweep-pipeline ratio (matrix build, truth generation, and 1,728 scored trials),
+while accuracy does not move. This workload differs from the nonlinear
+per-trial timing below. The nonlinear spot-check completes
 **9/9 trials at every one of the six rungs, including the 770-node Parent**,
 and all 54 trials recover the true location (2026-09-21, strictly sequential,
 BLAS pinned, no per-trial cap, per-trial cleanliness). Mean estimator time runs
-9.77 s at 179 nodes to 1366.01 s at 770, a 140× per-trial ratio. Every trial is
+9.77 s at 179 nodes to 1366.01 s at 770, the 140x full-ladder nonlinear
+per-trial ratio stated above. Every trial is
 retained in the denominator; none was retried, tolerance-relaxed or substituted.
 
 The earlier statement that the search "did not complete within a 45-minute
@@ -655,7 +672,8 @@ caveat that "per-trial times at k=312, 209 and 0 were measured under 24-way
 concurrency and are not per-network runtimes" no longer applies.
 
 Evaluation counts are flat across the ladder (172–223 per trial, no trend), so
-the whole of the 140× is per-evaluation cost, not extra search. The mechanism is
+the full-ladder nonlinear per-trial ratio reflects per-evaluation cost, not
+extra search. The mechanism is
 a warm start that fails at a **threshold between 275 and 370 nodes** — sporadic
 and node-specific below (8.9% of calls at 179, 15.6% at 275), universal and
 magnitude-independent above (100% at 370 and every rung beyond). See
@@ -681,75 +699,128 @@ exact reduction does not change it.
   `results/representation/e5_rerun_noisebank_20260916/`; the original package
   remains historical evidence for the nonlinear trials and Stage 1 gates.
 
-## Candidate-density study (2026-09-22) and follow-up (2026-09-24)
+## Candidate-density study, review and sensor-count evidence
 
-**Why it was run.** Every representation, E5 and packed-network accuracy above
-searched over the 9 inherited truth sites only, and the leak was always one of
-them. The count of 9 was an unexamined generator default.
+The original density claim compared an inherited closed-world pool of 9 truth
+sites with the full 178-node non-source pool of the 179-node `exact_reduced`
+network. The leak was guaranteed to be in each pool. The predeclared primary
+contrast is top-1 at P=178 minus top-1 at P=9, with 1,296 headline trials per
+pool and estimator (9 truths × 3 demand states × 3 headline magnitudes × 16
+noise/repeat conditions); the P=178 package also retains 432 exploratory 1%
+trials, for 1,728 total. This is an asset-informed closed-world comparison, not
+network-wide localisation accuracy. Evidence: `results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json`.
 
-**Parent study.**
-- Protocol: `docs/CANDIDATE_DENSITY_PREDECLARATION.md` and Addenda 01–02.
-- Evidence: `results/candidate_density_20260921/`, indexed by its `README.md`.
-- Design: truth, sensors and noise were held fixed, and only the candidate
-  pool changed (P = 9 → 178, every non-source node of `exact_reduced`).
-- Result: headline top-1 fell from 0.542 to 0.288 (linear), 95% CI for the
-  difference [−0.378, −0.133], and from 0.539 to 0.349 (nonlinear),
-  [−0.287, −0.100]. H1 is supported.
+| Predeclared primary contrast | P=9 top-1 | P=178 top-1 | Difference, 95% paired case-bootstrap CI | n per pool/estimator | Status |
+| --- | ---: | ---: | --- | ---: | --- |
+| Linear nearest-signature | 0.542 | 0.288 | -0.255 [-0.378, -0.133] | 1,296 | Predeclared H1 supported |
+| Nonlinear one-sparse | 0.539 | 0.349 | -0.191 [-0.287, -0.100] | 1,296 | Predeclared H1 supported |
 
-**Post-hoc blindspot pass (`08_posthoc_blindspot/`).**
-- The direction of the drop was guaranteed by design: nested pools always
-  contain the truth. The study measured its size.
-- Two sensor-node sites, PN0019 and PN0048, carry most of the P = 178
-  accuracy.
-- Nearby pipe-neighbours cause the loss; far-away candidates barely matter.
-- Without noise, linear inversion misses at P = 178 (0.63–0.89 top-1) where
-  nonlinear is 1.000. The linear-versus-nonlinear parity was a 9-candidate
-  artefact.
-- At a fixed survey length, the 9-candidate coverage is illusory: 0.65 vs
-  0.35–0.41 at 500 m.
+The hierarchical bootstrap used 2,000 resamples and seed 20260802. The
+post-hoc structured-pool analysis attributes the candidate-density effect to
+adding nearby pipe neighbours; the broader distribution of wrong answers is
+also noise-driven. Keep those findings distinct. Do not describe the result as
+“misses are far, not neighbours,” or use nearby candidates as a complete account
+of all misses. Linear and nonlinear results at P=9 are closed-world results;
+they do not establish linear/nonlinear parity over the full candidate pool.
+The supporting primary, blindspot and follow-up evidence remains at the relocated paths under
+`results/candidate_density/`.
 
-**Follow-up.**
-- Protocol: `docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md` and Addenda
-  01–02. Addendum 02 was written after its anchor gate GF1 failed; the
-  original §5 verdict is retained.
-- Evidence: `results/candidate_density_followup_20260923/`.
-- Design: truth at 36 new nodes, solved on the 770-node Parent and inverted
-  on `exact_reduced` at P = 178. The nodes are 12 random retained nodes, 12
-  pruned dead ends and 12 series interiors.
+The truth-site/sensor overlap is 4 of 9: PN0019, PN0048, PN0466 and PN0520.
+PN0019 and PN0048 are the two especially high-performing truth sites in the
+retained analysis; they are not the total count of sensor-node truths. The
+follow-up’s linear state-diversity comparison uses 40 new demand states and
+reports a P=178 minus P=9 top-1 difference of -0.246 (95% paired hierarchical
+bootstrap CI [-0.273, -0.221]); it is post-hoc Addendum 1 work, not a new
+pre-registered claim. Evidence: `results/candidate_density/candidate_density_followup_20260923/05_state_diversity/c3_state_diversity_claim.json`.
 
-**Follow-up results.**
-- **The primary claim holds across demand states** (linear, 40 new states):
-  −0.246, 95% CI [−0.273, −0.221], negative in every state.
-- **Typical retained nodes score lower than the original nine**, about −0.20
-  top-1. The declared C1 test is inconclusive, with location-level CIs
-  reaching about 0.
-  - Nonlinear top-1 for a random retained node is 0.228. At σ = 0.1 mm it is
-    0.093.
-  - The original non-sensor sites were roughly representative; the two
-    sensor sites raised the headline.
-- **The reduced network remains a usable search model for leaks it
-  discarded.**
-  - A pruned dead-end leak equals a leak at its attachment node to
-    2.6e-18 m (H4 passed).
-  - Leaks at removed nodes localise as well, by distance, as leaks at
-    retained nodes: within 500 m 0.40–0.44 vs 0.40.
-  - Without noise, nonlinear inversion names a boundary node for 85% of
-    series-interior leaks and 73% of dead-end leaks, with top-5 coverage of
-    0.97–1.00.
-- **Parent-uniform estimate at 12 sensors** (3 states, 6 noise conditions):
-  nonlinear top-1 0.256 and within 500 m 0.422; linear 0.196 and 0.404.
+C1 truth diversity remains inconclusive, not a pending experiment: 12 new
+retained locations versus the original 9 gave linear difference -0.202 (95% CI
+[-0.458, 0.008]) and nonlinear difference -0.191 (95% CI [-0.410, -0.002]).
+The location-level resampling had only three selected demand states. Nonlinear
+state diversity was not run and is a limitation. Evidence:
+`results/candidate_density/candidate_density_followup_20260923/04_tables/c1_truth_diversity_claim.json` and `docs/RESEARCH_LOG.md` (2026-09-24 entry).
 
-**What this means for the claims above.**
-- **Exact reduction is supported as both faithful and practical.** It loses
-  nothing for retained-node leaks, and it handles leaks at the 77% of Parent
-  nodes it removed about as well as retained-node leaks.
-- **The 9-site accuracy figures overstate performance.** At full density with
-  realistic truth, 12 sensors and sub-millimetre noise, exact-node
-  localisation is weak.
-- **The binding constraint is noise relative to the leak signal.** The
-  nonlinear method is exactly identifiable without noise, even over 178
-  candidates. Neither the reduction nor the candidate count is what limits it.
+GF1’s original failed verdict is retained in the frozen `gf1_summary.json`.
+Addendum 02 changed the nonlinear rank acceptance to a tie-block rank interval;
+re-evaluation from stored records then passed 322/322 comparisons. Both facts
+remain in the account. Tie-sensitive ranks are reported as intervals, not
+float-order-dependent point ranks. Evidence:
+`results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/gf1_summary.json` and `docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_02.md`.
 
+### Reviewed wrap-up claims
+
+The 2026-09-26 wrap-up review covers retained evidence at P=178 and the
+truth-centred P=9 hard case. All report-facing rank- or distance-threshold
+claims are post-hoc descriptive, use reviewed intervals for tie-sensitive
+metrics, and carry hierarchical 95% bootstrap intervals (2,000 draws, seed
+20260802). The 1,296-trial headline denominator is 9 truths × 3 states × 3
+headline magnitudes × 16 noise/repeat conditions. The P=178 full package has
+1,728 trials per estimator because it also contains 432 exploratory 1% trials;
+those extra trials are not in headline claims. The 5th–95th percentile bands
+at P=20/45/90 are chain percentiles, not confidence intervals. Row-level pool,
+denominator, interval, CI and claim-status fields are in
+`results/candidate_density/candidate_density_wrapup_20260926_completion/proposed_claim_rows.csv`; tie-order checks are in
+`results/candidate_density/candidate_density_review_20260926_v2/tie_order_audit.csv`.
+
+| Post-hoc descriptive claim | Pool | n | Tie/rank interval | Hierarchical 95% CI |
+| --- | ---: | ---: | --- | --- |
+| Actual seeded winner within 100 m, linear | 178 | 1,296 | [0.3287, 0.3573] | [0.2091, 0.4607] |
+| Actual seeded winner within 250 m, linear | 178 | 1,296 | [0.3650, 0.3935] | [0.2276, 0.5131] |
+| Actual seeded winner within 500 m, linear | 178 | 1,296 | [0.4938, 0.5224] | [0.3086, 0.6891] |
+| Actual seeded winner within 100 m, nonlinear | 178 | 1,296 | [0.3897, 0.4221] | [0.2369, 0.5548] |
+| Actual seeded winner within 250 m, nonlinear | 178 | 1,296 | [0.4267, 0.4591] | [0.2500, 0.6188] |
+| Actual seeded winner within 500 m, nonlinear | 178 | 1,296 | [0.4938, 0.5262] | [0.3048, 0.6937] |
+| Truth-centred P=9 hard-case top-1, linear | 9 | 1,296 | [0.3279, 0.4228] | [0.2307, 0.5015] |
+| Truth-centred P=9 hard-case within 500 m, linear | 9 | 1,296 | [0.9961, 0.9969] | [0.9846, 1.0000] |
+| Truth-centred P=9 hard-case top-1, nonlinear | 9 | 1,296 | [0.3881, 0.4830] | [0.2662, 0.5602] |
+| Truth-centred P=9 hard-case within 500 m, nonlinear | 9 | 1,296 | [0.9954, 0.9961] | [0.9807, 1.0000] |
+| Retained truth rank in top 20, linear | 178 | 1,296 | [0.5625, 0.6389] | [0.3750, 0.7623] |
+| Retained truth rank in top 20, nonlinear | 178 | 1,296 | [0.5640, 0.6412] | [0.3727, 0.7677] |
+
+### Sensor-count characterisation
+
+This authorised descriptive characterisation holds P=178 fixed. Twelve sensors
+use one designed placement and 243 trials. The 9-, 6- and 3-sensor results each
+use five sampled subsets and 1,215 trials (243 per subset); their intervals are
+conditional on those sampled subsets. The design is descriptive, not
+pre-registered. Top-1 tie intervals and their hierarchical 95% CI envelopes
+(2,000 draws, seed 20260802) are:
+
+| Sensors | Subsets | Pool | n | Top-1 tie interval | Hierarchical 95% CI envelope |
+| ---: | ---: | ---: | ---: | --- | --- |
+| 12 | 1 designed | 178 | 243 | [0.2963, 0.3086] | [0.1770, 0.4198] |
+| 9 | 5 sampled | 178 | 1,215 | [0.1531, 0.1901] | [0.0765, 0.2757] |
+| 6 | 5 sampled | 178 | 1,215 | [0.1704, 0.2379] | [0.1070, 0.3078] |
+| 3 | 5 sampled | 178 | 1,215 | [0.0724, 0.1547] | [0.0412, 0.1918] |
+
+The five reported metrics (top-1, top-3, top-5, top-10 and within 500 m) for all
+four sensor counts are in the same reviewed claim table. The modest 6-versus-9
+point-estimate reversal does not establish a sensor-count law. Evidence:
+`results/candidate_density/sensor_count_20260926/summary.csv` and `results/candidate_density/candidate_density_wrapup_20260926_completion/proposed_claim_rows.csv`.
+
+Reviewed figure files: wrap-up report/slides `F_dens`, `F_dist`, `F_map`,
+`F_partition`, `F_topk` and `F_zone` under
+`results/candidate_density/candidate_density_wrapup_20260926_completion/figures_reviewed/`;
+review `F_sensor_review` and `F_zone_size` under
+`results/candidate_density/candidate_density_review_20260926_v2/figures/`; and
+sensor-count `F_sensor_report` / `F_sensor_slides` under
+`results/candidate_density/sensor_count_20260926/figures/`. The claim pools,
+denominators, intervals and status for these surfaces are specified in
+`docs/FIGURE_GUIDE.md`.
+
+### Attribution and open items
+
+Frame localisation failure by separating method, reduction, candidate pool,
+noise/linearisation and sensor count. The retained evidence supports exact
+hydraulic reduction as faithful; it does not make exact-node localisation
+reliable over the full pool under noisy, small-leak conditions. C1 power and
+nonlinear state diversity are limitations, not runs declared complete. The
+candidate-density/SNR diagnostic grid is still running; its claims and figures
+will be added after its accounting passes.
+
+The operating-point questions for k=4/k=10 and the Phase-6 delta remain open,
+marked **pending Tharun sign-off**. The Phase-6 delta is currently
+**unverifiable — pending Tharun sign-off**.
 ## Limitations that must accompany results
 
 - All measurements, leaks, demands, and sensors are synthetic or hypothetical.
@@ -767,11 +838,13 @@ them. The count of 9 was an unexamined generator default.
   confidence or Bayesian posterior uncertainty.
 - Candidate-constrained results assume an asset-informed shortlist is already
   available.
-- The representation, E5 and packed-network results score a 9-candidate pool
-  that always contains the leak. That setting is optimistic by 0.19–0.25 top-1
-  against the full 178-node pool, and 9 was an inherited default, not a design
-  choice. Two of the 9 sites (PN0019 and PN0048, both sensor nodes) carry most
-  of the remaining full-pool accuracy.
+- The representation, E5 and packed-network accuracy results score a
+  9-candidate closed-world pool that always contains the leak; they are not
+  network-wide accuracy estimates. Four of the nine primary truth sites are
+  sensor nodes: PN0019, PN0048, PN0466 and PN0520. PN0019 and PN0048 are the two
+  especially high-performing truth sites in the retained full-pool analysis.
+- C1 truth-diversity power is inconclusive under the three selected states;
+  nonlinear state diversity was not run. Treat both as limitations.
 - The source layout is not yet a conventional import package and several
   maintained scripts still use a shared path helper for the two hyphenated
   implementation directories.
@@ -829,14 +902,10 @@ materially fragile at `1e-8 m`. See
     Phase 9 selected Outcome A after a matched Parent/Exact/Map forward
     benchmark and the complete hydraulic-to-localisation closeout. Do not start
     heuristic reduction merely to obtain a smaller node count.
-14. Decide the operating framing after the candidate-density follow-up.
-    - Exact-node top-1 over a full pool is weak at 12 sensors and
-      sub-millimetre noise.
-    - Set or survey-length metrics, more sensors, or larger leak magnitudes
-      are the levers the evidence points to.
-    - Candidate count and reduction are not the levers.
-    - Nonlinear state diversity, and C1 with more truth locations, are
-      untested.
+14. The report framing is to attribute localisation failure across method,
+    reduction, candidate pool, noise/linearisation and sensor count. Keep the
+    k=4/k=10 operating-point and Phase-6 delta questions open, pending Tharun
+    sign-off; the Phase-6 delta remains unverifiable until then.
 
 ## Detailed records
 

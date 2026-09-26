@@ -679,13 +679,18 @@ required cache before generating one. Routing tests cover fresh output and
 failure recording; no tolerance or scientific acceptance criterion changed.
 The original extension reused the verified pilot through `run(..., seed_source=...)`;
 the fresh commands above deliberately generate an independent full grid.
-There is no implemented E5 hydraulic/rung runner in this completed scope.
+The E5 hydraulic/rung runner is implemented at
+`scripts/representation_study/run_rung_nonlinear_clean.py`; retained clean
+full-ladder evidence is under `results/representation/e5_rungs_clean_20260921/`.
 
-Latest execution verification was 749 passed / 7 failed; the subsequent audit's
-current log is `results/representation/audit_20260912/full_pytest.log`. The seven
-known failures concern missing WNTR, unavailable EPANET v1 evidence, and frozen
-Phase-2/3 source mismatches. A passing representation subset does not make the
-entire repository suite clean; do not alter frozen expectations to reconcile it.
+The latest retained full-suite execution before candidate-density relocation
+path fixes is 809 passed / 10 failed, recorded in
+`results/candidate_density/candidate_density_review_20260926_v2/pytest_full.txt`.
+Three failures came from figure-loader constants that still targeted the old
+candidate-density roots; Stage 1a updates those source paths, with verification
+deferred until the active SNR grid completes. The other seven are inherited:
+WNTR/EPANET environment or evidence availability failures and frozen Phase-2/3
+source-hash mismatches. Do not alter frozen expectations to reconcile them.
 
 ## Candidate-density study and follow-up (2026-09-21 to 2026-09-23)
 
@@ -698,10 +703,14 @@ SciPy 1.18.1. Every runner asserts it and refuses to run inside `.venv`.
 - `docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md` and Addenda 01–02 for
   the follow-up.
 
-**Result roots.**
-- `results/candidate_density_20260921/`. Its `README.md` indexes Stage 1–2, the
-  figures, and the post-hoc `08_posthoc_blindspot/`.
-- `results/candidate_density_followup_20260923/`.
+**Relocated result roots.** The dated packages sit under
+`results/candidate_density/`; their retained READMEs index each result:
+- `results/candidate_density/candidate_density_20260921/`, including the
+  figures and post-hoc `08_posthoc_blindspot/`.
+- `results/candidate_density/candidate_density_followup_20260923/`.
+- `results/candidate_density/candidate_density_wrapup_20260926_completion/`.
+- `results/candidate_density/candidate_density_review_20260926_v2/`.
+- `results/candidate_density/sensor_count_20260926/`.
 
 From PowerShell at the repository root:
 

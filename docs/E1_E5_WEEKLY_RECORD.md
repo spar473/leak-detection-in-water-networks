@@ -4,7 +4,7 @@
 of everything done on the E1–E5 representation study this week, in one place.
 It is a narrative consolidation, not a new authority: where a number or claim
 needs to be cited formally, cite the source document named next to it
-(`docs/E5_CLOSEOUT.md`, `docs/E5_INTERPRETATION_NOTE.md`, `docs/PROJECT_GUIDE.md`,
+(`docs/archive/E5_CLOSEOUT.md`, `docs/archive/E5_INTERPRETATION_NOTE.md`, `docs/PROJECT_GUIDE.md`,
 `docs/RESEARCH_LOG.md`), which remain unchanged and authoritative. This file
 exists so the week's work can be read start to finish without jumping between
 those documents.
@@ -155,11 +155,13 @@ check, distinct from the older full-state hydraulic-head equivalence number
 reduction changes nothing, as it should, since it's mathematically exact.
 E4 is meaningfully worse on every metric — about 19 percentage points less
 accurate at location, and magnitude estimation is essentially broken
-(~98% error). **Candidate headline (not pre-registered):** the Map-minus-Exact
+(~98% error). **Post-hoc descriptive contrast (not pre-registered):** the Map-minus-Exact
 accuracy contrast is **−19.34 percentage points** for each estimator, 95%
-paired case-bootstrap interval **[−27.57, −11.52]**. This conditions on the
-three states and nine locations tested; it isn't evidence of transfer to new
-networks or field data.
+paired case-bootstrap interval **[−27.57, −11.52]**. This is post-hoc
+descriptive, never pre-registered; it conditions on 243 paired trials per
+arm/estimator, three selected states and nine truth sites. It is not evidence
+of transfer to new networks or field data. Every absolute accuracy in this
+comparison is a closed-world 9-site result.
 
 **What the independent audit checked (and found):**
 - Rebuilt coverage, figure-verification, and document-inventory checks from
@@ -236,7 +238,7 @@ change except runtime.
 
 The pre-declaration didn't specify everything, so four interpretation
 decisions were made *before* each governed stage ran, and written up
-afterward in `docs/E5_INTERPRETATION_NOTE.md` (dated 2026-09-16, explicitly
+afterward in `docs/archive/E5_INTERPRETATION_NOTE.md` (dated 2026-09-16, explicitly
 **not** claiming to be pre-registered):
 
 1. **How to aggregate the hydraulic-identity check** across 12 sensors × 108
@@ -274,42 +276,22 @@ truth generation + 1,728 trials), measured sequentially.
 
 ### 5.5 Results — nonlinear spot-check (the load-bearing finding)
 
-> **Superseded 2026-09-21.** The "0 of 9 at Parent scale" result below, and the
-> reading built on it, are withdrawn. All six rungs were re-measured
-> sequentially, BLAS-pinned and **uncapped**: 9/9 complete at every rung
-> including the 770-node Parent, 54/54 clean, 54/54 correct, mean 1366.0 s per
-> Parent trial. Exact reduction lowers the *cost* of nonlinear inversion by
-> ~140× per trial; it is not what makes the method usable, because the method
-> completes unreduced. The mechanism is a warm start that fails at a threshold
-> between 275 and 370 nodes, not a search that fails to converge. See
-> `results/representation/e5_rungs_clean_20260921/` and the 2026-09-21
-> `docs/RESEARCH_LOG.md` entry. The original text is kept below unaltered.
+The current authority is the uncapped, sequential full-ladder nonlinear
+one-sparse per-trial protocol: 9/9 clean, correct trials at each of six rungs
+(54/54 overall). The 770-node Parent mean was 1,366.01 s and the 179-node mean
+was 9.77 s, a 140x full-ladder nonlinear per-trial Parent/179-node ratio. The
+threshold for universal warm-start failure is between 275 and 370 nodes.
+Evidence: `results/representation/e5_rungs_clean_20260921/`.
 
-9 trials per rung (noiseless, one per candidate location). At 179 nodes: 9/9
-completed correctly, mean 9.3 seconds each. **At the 770-node Parent scale:
-0 of 9 trials finished within a declared 45-minute-per-trial cap.** This is
-the single most important result in E5: exact reduction isn't just "free
-accuracy-wise," it's *what makes the nonlinear method usable at all* at this
-budget.
+This is separate from the 90.7x sequential full linear sweep-pipeline ratio
+(450.1 s at 770 nodes to 5.0 s at 179 nodes, 1,728 scored trials per rung;
+`results/representation/e5_rerun_noisebank_20260916/`). The ratios describe
+different workloads and must not be combined.
 
-This was measured carefully, and the caveats matter:
-- The original 9 Parent-scale trials ran under **24-way concurrent** load
-  (contending with other E5 stages running at the same time) — not a clean
-  per-network timing.
-- A later, precommitted **sequential** re-check of three of those Parent-scale
-  trials completed two correctly (866.1 s and 1,951.7 s — roughly **94× and
-  211× the 179-node mean**) and the third timed out after 663 evaluations.
-  System-CPU samples during that re-check still occasionally spiked, so under
-  the pre-agreed classification rule this is recorded as `NOT_CLEAN`, not a
-  fully clean measurement.
-- **The final, defensible wording that survived every check:** *"exhaustive
-  nonlinear one-sparse search did not complete within a 45-minute per-trial
-  budget at parent scale in 9 of 9 trials"* — a statement about the tested
-  budget, not about convergence in principle. Parent-scale nonlinear
-  inversion is feasible (the sequential check proved it can finish), but
-  roughly two orders of magnitude more expensive, and no fully clean
-  Parent-scale runtime number exists.
-
+The earlier 0/9 Parent completion result and the inference that capped trials
+were “still searching, not merely slow” are withdrawn. Those claims arose under
+a 45-minute per-trial cap with 24-way concurrency and do not describe the
+uncapped per-trial estimator behaviour.
 ### 5.6 Hydraulic identity — how exact "exact" really is
 
 Every prefix, not just the six rungs, was checked: across all 611 operation
@@ -354,16 +336,20 @@ this fix.
 
 ### 5.8 The runtime-figure contention diagnostic (`087d8c9`)
 
-A loose end: the original run's k=0 (Parent-scale) linear pipeline timing was
-658.2 s (137× speedup), while the corrected rerun measured 450.1 s (90.7×).
+A loose end: the original run's k=0 (770-node Parent) full linear sweep-pipeline
+timing was 658.2 s (a historical 137x full linear sweep-pipeline ratio against
+its 179-node endpoint, measured during contention),
+while the corrected sequential full linear sweep-pipeline measured 450.1 s at
+770 nodes and 5.0 s at 179 nodes (90.7x for that sequential full linear
+sweep-pipeline workload).
 This had been marked "superseded" earlier but never explained. Read-only
 investigation (no rerun) confirmed the actual code was byte-identical between
 the two runs — the gap was because the original run happened to overlap with
 another process on the machine (contention), while the rerun was measured
 with nothing else running. ~1.46× inflation from one competing process is
-consistent with a previously documented ~5× inflation from 24-way contention
-elsewhere in this same study. **90.7× remains the one usable, citable
-speedup number.**
+consistent with a previously documented ~5x inflation from 24-way contention
+elsewhere in this same study. The 90.7x sequential full linear sweep-pipeline
+ratio is the citable timing result.
 
 ### 5.9 Stage 2 diagnostics and final closeout (`aa995d3`, `26afa0c`)
 
@@ -399,14 +385,16 @@ Two remaining loose ends were run down and closed:
 and Stage 2 both executed and closed. The one item that never became fully
 "clean" (Parent-scale nonlinear timing under zero contention) was resolved by
 revising the claim's wording rather than forcing a clean measurement: exact
-reduction is reported as giving "roughly two orders of magnitude" cost
-reduction for nonlinear inversion, backed by the two clean sequential
-completions (94× and 211×), without asserting a single precise clean
-Parent-scale number.
+reduction was reported as giving "roughly two orders of magnitude" cost
+reduction for nonlinear inversion, based on two completed Parent trials in the
+historical sequential nonlinear re-measurement divided by the k=610 mean
+(93.6× and 210.8×; a third Parent trial timed out). These are protocol-specific
+historical ratios and were superseded by the uncapped full-ladder nonlinear
+per-trial result; they do not replace its 140× figure.
 
 ---
 
-## 6. What E5 does and doesn't support (carried from `E5_CLOSEOUT.md` §7)
+## 6. What E5 does and doesn't support (historical scope from `docs/archive/E5_CLOSEOUT.md` §7)
 
 **Supports:**
 1. Exactness holds at *every* prefix of the reduction, not just the two
@@ -451,29 +439,19 @@ here only so this file is a complete "where things stand" record:
   harmless to any decision, but not eliminated.
 - **The single persisting "unacceptable candidate fit"** on PN0061-type
   cases (§3 above) — rare, not caused or cured by the CheckedSolver fix.
-- **The Map-vs-Exact −19.34pp accuracy gap** (§4 above) — a strong, clean
-  candidate finding that is explicitly not yet pre-registered as a headline
-  claim.
+- **The Map-vs-Exact −19.34pp accuracy gap** (§4 above) — post-hoc descriptive,
+  not pre-registered; retain its nine-site closed-world and selected-state
+  qualification.
 
 ---
 
 ## 8. Suggested next steps
 
-1. **Decide on the Map-vs-Exact accuracy-gap claim** (§4, §5.7) — it's a
-   clean, well-evidenced number; worth a conscious call on whether to
-   promote it to a registered headline.
-2. **Resolve the two older open figure issues with Tharun** (§7,
-   `dfig01` and the burden-recompute gap) — both are cheap fixes that have
-   been sitting for weeks.
-3. **Decide whether a clean Parent-scale nonlinear runtime is worth
-   obtaining** — a dedicated single-process rerun of just the remaining 6
-   untested Parent-scale trials (k=0's 2 already-run plus k=209's 6, all
-   currently only measured under contention) would close the one
-   `NOT_CLEAN` item in E5 for good, if a reviewer presses on the exact
-   speedup number.
-4. **Chase the remaining unacceptable-fit pathology** (§3) if the nonlinear
+1. Keep the k=4/k=10 operating-point question open, **pending Tharun sign-off**.
+2. Keep the Phase-6 delta open as **unverifiable — pending Tharun sign-off**.
+3. **Chase the remaining unacceptable-fit pathology** (§3) if the nonlinear
    pipeline needs to be fully clean before citation.
-5. **Write up E1–E5 now** — this cluster is genuinely closed out (execution,
+4. **Write up E1–E5 now** — this cluster is closed out (execution,
    independent audit, comparability correction, Stage 2 diagnostics, final
    sign-off all done), so it's in good shape to draft from before further
    experiments are layered on top.
@@ -487,9 +465,9 @@ hashes, full manifests, and reproduction commands, use:
 
 - `docs/STAGE1_PREDECLARATION.md` — the frozen pre-registration for E1–E5
   (never edited).
-- `docs/E5_CLOSEOUT.md` — full E5 design rationale, execution record,
+- `docs/archive/E5_CLOSEOUT.md` — historical E5 design rationale, execution record,
   results, artifact hashes, and reproduction commands.
-- `docs/E5_INTERPRETATION_NOTE.md` — the six dated interpretation/reporting
+- `docs/archive/E5_INTERPRETATION_NOTE.md` — the six dated interpretation/reporting
   decisions taken where the predeclaration was silent.
 - `docs/PROJECT_GUIDE.md` — "Current evidence-backed conclusions" and
   "Representation-study follow-up" / "E5 exact-reduction staircase" sections

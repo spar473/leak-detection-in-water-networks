@@ -1,7 +1,7 @@
 # P4P Water Leak Localisation: Complete Documentation
 
-> **Current scope and freshness (audited 2026-07-22; navigation updated
-> 2026-08-28):** This is the
+> **Current scope and freshness (repository audit 2026-07-22; current evidence
+> index updated 2026-09-26):** This is the
 > intentionally comprehensive repository reference. The audit covered the
 > tracked project source, tests, configuration, canonical documentation, data
 > layout, result layout, frozen validation packages, and closed research
@@ -55,14 +55,29 @@ commands and environment provenance are in `REPRODUCTION.md`. These follow-up
 rows do not replace the locked point-estimation matrix, the final packed-network
 package, or the original Option B full-state evidence.
 
-The structural staircase is complete, while Stage-1 E5's hydraulic/rung sweep
-is not. Post-hoc signature-family accuracy is not a reduction-node mapping.
+The structural staircase and Stage-1 E5 hydraulic/rung sweep are complete.
+The uncapped sequential full-ladder nonlinear one-sparse per-trial result is
+9/9 clean and correct trials at each of six rungs (54/54), with mean time
+1,366.01 s at 770 nodes and 9.77 s at 179 nodes, a 140x full-ladder nonlinear
+per-trial ratio. Separately, the sequential full linear sweep-pipeline ratio is
+90.7x (450.1 s at 770 nodes to 5.0 s at 179 nodes, 1,728 scored trials per
+rung). These are distinct workload claims. Post-hoc signature-family accuracy
+is not a reduction-node mapping.
 Completed run manifests retain historical wording about solver-call accounting;
 the precise correction is in
 `results/representation/audit_20260912/metadata_clarifications.json`.
 New PDF/SVG/350-dpi PNG assets, source tables, and captions are indexed in
 `results/representation/publication_20260912/figure_catalog.json`.
 They are manuscript candidates, not approved new headline claims.
+
+The candidate-density study and 2026-09-26 wrap-up/review/sensor-count
+characterisation are also retained. All nine-site absolute accuracy values are
+closed-world results with the truth guaranteed to be in the candidate pool;
+they are not network-wide estimates. The latest pool, denominator, CI, tie
+interval, and status details are in `PROJECT_GUIDE.md`, with figure entries in
+`FIGURE_GUIDE.md`. The active SNR grid has no reportable result until its
+accounting checks pass. Corrections and withdrawals are indexed in
+`CORRECTIONS.md`.
 
 ### Earlier research-update record
 
@@ -235,8 +250,10 @@ anchor-head error and materially changes the sensitivity geometry.
 
 Phase 8 completes the corresponding inverse test. For each of 9,072 single-leak
 scenarios, canonical-parent nonlinear truth and the same noise realization are
-fed to Parent, Exact, and Map inverse representations. The design covers nine
-unique candidate locations (10 raw records), three state-relative magnitudes,
+fed to Parent, Exact, and Map inverse representations. Every accuracy claim in
+this comparison is a closed-world result: the nine truth sites are exactly the
+search pool and the true site is guaranteed to be present. The design covers
+nine unique candidate locations (10 raw records), three state-relative magnitudes,
 no noise and 30 replicates of 0.1 mm noise, and five established estimators.
 All gates and the full Parent/Exact equivalence audit pass. Under 0.1 mm noise,
 Exact Top-1 equals Parent for every estimator; Map-minus-Parent ranges from
@@ -258,8 +275,10 @@ experiment. Criteria were fixed before a small matched forward benchmark over
 base, minimum-demand state 195, median-demand state 34, and peak-demand state
 114. Each repeated arm suite contained one baseline and nine unique-location
 10%-leak solves per state. Median 40-solve wall times were 44.739 s for Parent,
-0.589 s for Exact, and 0.242 s for Map, corresponding to observed Parent/arm
-speed-ups of 75.95x and 184.84x. Exact's all-five-estimator Phase 8 inverse time
+0.589 s for Exact, and 0.242 s for Map, on the matched forward hydraulic
+40-solve suite (Parent median 44.739 s), corresponding to 75.95x Parent/Exact
+and 184.84x Parent/Map matched-forward workload ratios. Exact's
+all-five-estimator Phase 8 inverse time
 is 163.6 s, and its 337 x 11-solve planning projection is 54.2 s. The latter is
 an empirical median-solve projection, not a measured full sweep or an
 asymptotic claim.
