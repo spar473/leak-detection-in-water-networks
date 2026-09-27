@@ -1,0 +1,90 @@
+{
+  "mislabelled_chain_CIs": [],
+  "reviewed_chain_mentions": [
+    {
+      "caption": "Top-1 accuracy decreases as the exact-reduced candidate pool expands, while its advantage over 1/P chance increases. Lines are the two fixed estimators; shading is the 5th-95th percentile across 50 nested chains and endpoint bars are 95% state-case-replicate bootstrap intervals. Headline magnitudes only; nine truth sites and 12 sensors are fixed.",
+      "figure_id": "F1",
+      "path": "results/candidate_density_20260921/07_figures/F1.json",
+      "uncertainty": "5th-95th chain percentiles at P20/45/90; 95% hierarchical bootstrap CIs at P9/P178 (B=2000, seed=20260802)"
+    },
+    {
+      "caption": "Top-k coverage declines with pool size even as mean survey burden at fixed k becomes smaller, a post-hoc sign that the selected nodes cluster more tightly in larger pools. Curves connect k=1-10 and symbols distinguish the five candidate pools. Burden is Parent incident-pipe length and the candidate universe is exact_reduced.",
+      "figure_id": "F4",
+      "path": "results/candidate_density_20260921/07_figures/F4.json",
+      "uncertainty": "curves show declared means; chain uncertainty retained in source tables"
+    },
+    {
+      "caption": "Relative magnitude-error medians change less systematically than localisation accuracy as the pool expands. Lines show retained-row medians and ribbons show Q1-Q3, not confidence intervals. Headline magnitudes only; intermediate rungs include 50 chain-derived versions of each trial.",
+      "figure_id": "F7",
+      "path": "results/candidate_density_20260921/07_figures/F7.json",
+      "uncertainty": "IQR ribbon (Q1\u2013Q3), not a confidence interval"
+    },
+    {
+      "caption": "Top-1 accuracy decreases as the exact-reduced candidate pool expands, while its advantage over 1/P chance increases. Lines are the two fixed estimators; shading is the 5th-95th percentile across 50 nested chains and endpoint bars are 95% state-case-replicate bootstrap intervals. Headline magnitudes only; nine truth sites and 12 sensors are fixed.",
+      "figure_id": "F1",
+      "path": "results/candidate_density_20260921/07_figures/manifest.json",
+      "uncertainty": "5th-95th chain percentiles at P20/45/90; 95% hierarchical bootstrap CIs at P9/P178 (B=2000, seed=20260802)"
+    },
+    {
+      "caption": "Top-k coverage declines with pool size even as mean survey burden at fixed k becomes smaller, a post-hoc sign that the selected nodes cluster more tightly in larger pools. Curves connect k=1-10 and symbols distinguish the five candidate pools. Burden is Parent incident-pipe length and the candidate universe is exact_reduced.",
+      "figure_id": "F4",
+      "path": "results/candidate_density_20260921/07_figures/manifest.json",
+      "uncertainty": "curves show declared means; chain uncertainty retained in source tables"
+    },
+    {
+      "caption": "Relative magnitude-error medians change less systematically than localisation accuracy as the pool expands. Lines show retained-row medians and ribbons show Q1-Q3, not confidence intervals. Headline magnitudes only; intermediate rungs include 50 chain-derived versions of each trial.",
+      "figure_id": "F7",
+      "path": "results/candidate_density_20260921/07_figures/manifest.json",
+      "uncertainty": "IQR ribbon (Q1\u2013Q3), not a confidence interval"
+    },
+    {
+      "caption": "The distributions across 50 competitor chains are narrow relative to the systematic decline across P=20, 45 and 90. Each point is one pre-generated nested chain and boxes summarise its distribution. Headline magnitudes only.",
+      "figure_id": "S1",
+      "path": "results/candidate_density_20260921/07_figures/manifest.json",
+      "uncertainty": "all 50 chains plus boxplot quartiles"
+    },
+    {
+      "caption": "Truth-location accuracy is heterogeneous, but the bold macro trajectory falls with P for both estimators. Thin lines are the nine fixed Parent truth nodes and labels identify the lowest and highest P=178 endpoints. Intermediate rungs average over 50 chains.",
+      "figure_id": "S2",
+      "path": "results/candidate_density_20260921/07_figures/manifest.json",
+      "uncertainty": "descriptive trajectories"
+    },
+    {
+      "caption": "Unacceptable nonlinear fits were rare, non-winning, and never affected a selected winner; the declared low-demand group is actually 45 of 134 zero-demand candidates chosen by node-ID tie-break. Partial ties appear at intermediate rungs whereas endpoint ties are full-pool ties. Both panels are labelled post-hoc diagnostics.",
+      "figure_id": "S3",
+      "path": "results/candidate_density_20260921/07_figures/manifest.json",
+      "uncertainty": "means shown; source tables retain chain p5-p95"
+    },
+    {
+      "caption": "Chain 0 spreads added competitors across the Parent network, while the deterministic illustrative trial's P=178 top-five set occupies less incident-pipe length than its P=9 counterpart. Sensors, truth sites and pool memberships come from retained network and chain files. The trial is the first stable-sorted linear headline row and is labelled post-hoc, not selected for effect size.",
+      "figure_id": "S5",
+      "path": "results/candidate_density_20260921/07_figures/manifest.json",
+      "uncertainty": "illustrative only; no interval"
+    },
+    {
+      "caption": "The distributions across 50 competitor chains are narrow relative to the systematic decline across P=20, 45 and 90. Each point is one pre-generated nested chain and boxes summarise its distribution. Headline magnitudes only.",
+      "figure_id": "S1",
+      "path": "results/candidate_density_20260921/07_figures/S1.json",
+      "uncertainty": "all 50 chains plus boxplot quartiles"
+    },
+    {
+      "caption": "Truth-location accuracy is heterogeneous, but the bold macro trajectory falls with P for both estimators. Thin lines are the nine fixed Parent truth nodes and labels identify the lowest and highest P=178 endpoints. Intermediate rungs average over 50 chains.",
+      "figure_id": "S2",
+      "path": "results/candidate_density_20260921/07_figures/S2.json",
+      "uncertainty": "descriptive trajectories"
+    },
+    {
+      "caption": "Unacceptable nonlinear fits were rare, non-winning, and never affected a selected winner; the declared low-demand group is actually 45 of 134 zero-demand candidates chosen by node-ID tie-break. Partial ties appear at intermediate rungs whereas endpoint ties are full-pool ties. Both panels are labelled post-hoc diagnostics.",
+      "figure_id": "S3",
+      "path": "results/candidate_density_20260921/07_figures/S3.json",
+      "uncertainty": "means shown; source tables retain chain p5-p95"
+    },
+    {
+      "caption": "Chain 0 spreads added competitors across the Parent network, while the deterministic illustrative trial's P=178 top-five set occupies less incident-pipe length than its P=9 counterpart. Sensors, truth sites and pool memberships come from retained network and chain files. The trial is the first stable-sorted linear headline row and is labelled post-hoc, not selected for effect size.",
+      "figure_id": "S5",
+      "path": "results/candidate_density_20260921/07_figures/S5.json",
+      "uncertainty": "illustrative only; no interval"
+    }
+  ],
+  "scope": "retained JSON captions/manifests plus generator rendering text; packages unchanged"
+}

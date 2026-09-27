@@ -1,0 +1,62 @@
+{
+  "STYLE": {
+    "linear_nearest_signature": {
+      "colour": "#0C0C48",
+      "label": "Linear nearest signature",
+      "marker": "o"
+    },
+    "nonlinear_one_sparse": {
+      "colour": "#D8572A",
+      "label": "Nonlinear one-sparse",
+      "marker": "s"
+    }
+  },
+  "analysis_manifest_sha256": "76f448f763b259362940091717269a45bc1cbc4d2573111c395808a3336cee05",
+  "caption": "Linear only, Parent truth, P178, current sigma0.1mm, three repeats, headline5/10/20%. Each small point is one seeded distinct sensor subset; bold lines average them. The 12-sensor point is the anchor. Shading is conditional trial uncertainty; it does not estimate uncertainty over all possible sensor placements. Stored sensitivity rows were sliced; no hydraulic solves were run. All attempted trials remain in denominators.",
+  "denominators": {
+    "attempted": 3888,
+    "failed": 0,
+    "states": 3,
+    "subset_counts": {
+      "12": 1,
+      "3": 5,
+      "6": 5,
+      "9": 5
+    },
+    "trials_per_subset": 243,
+    "truth_sites": 9
+  },
+  "evidence_status": "post-hoc descriptive",
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/sensor_count.py",
+    "sha256": "d99af4cb61990a3f94734b399c9f776f910892ba52dbbe78faaa26dd688cb6ff"
+  },
+  "manual_values_used": false,
+  "no_modification_of_retained_evidence": true,
+  "nominal_figure_inches": [
+    7.09,
+    4.7
+  ],
+  "outputs": [
+    {
+      "path": "results/sensor_count_20260926/figures/report/F_sensor_report.pdf",
+      "sha256": "5b87480865159c42c56c046754429818ffbc9f681ee96d49adeebbf7f32ed2a2"
+    },
+    {
+      "path": "results/sensor_count_20260926/figures/report/F_sensor_report.svg",
+      "sha256": "744ac7e6342a99ec798bf09c622af610c3b55145774a4a12d991d5f81e9ea730"
+    },
+    {
+      "path": "results/sensor_count_20260926/figures/report/F_sensor_report.png",
+      "sha256": "8bd25974d46fe48659b3f09258cf028a520a35d206eefc86cba5f183a2f5be2f"
+    }
+  ],
+  "runtime_citable": false,
+  "source_sha256": {
+    "results/sensor_count_20260926/subset_summary.csv": "43b0381975d3cd98264964e2297bd1a843e74ead74c8ab92458c89ed2fcd8071",
+    "results/sensor_count_20260926/subsets.csv": "89217660735d436f43faeef3fe97e1e38165a9b6491c83a4c2ce2ba0747a4c29",
+    "results/sensor_count_20260926/summary.csv": "5f58ba2cf7a9b1bc746d769f3095846652d6b8f2bb11ff00fb3af2967ec7cc23"
+  },
+  "surface": "report",
+  "uncertainty": "95% density hierarchical bootstrap, B2000 seed20260802 state/case/condition; conditional on five sampled subsets. Small points are individual subset means, not CIs."
+}

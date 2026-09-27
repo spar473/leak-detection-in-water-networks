@@ -1,0 +1,18 @@
+{
+  "alt_text": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+  "caption": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_dens",
+  "n": "1296 primary trials per estimator; map 54 per site",
+  "outputs": [
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_dens_slides.pdf",
+      "sha256": "6b2e418ead1a085cad7b27c03d706baf214d895ff04aab057ae514c8272769c8"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_dens_slides.png",
+      "sha256": "0dfd53ac096073fc19495a10a36538326245c035f1fbf3d7d1413429be08473c"
+    }
+  ],
+  "surface": "slides"
+}

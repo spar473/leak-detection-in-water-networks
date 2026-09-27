@@ -1,0 +1,18 @@
+{
+  "alt_text": "Post-hoc descriptive P178 empirical CDF of the actual seeded point-winner error on the Parent pipe graph. Every attempted trial remains in the denominator; failed winners would stay beyond every finite threshold. Shading is a 95% hierarchical bootstrap CI.",
+  "caption": "Post-hoc descriptive P178 empirical CDF of the actual seeded point-winner error on the Parent pipe graph. Every attempted trial remains in the denominator; failed winners would stay beyond every finite threshold. Shading is a 95% hierarchical bootstrap CI.",
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_dist",
+  "n": "1296 primary trials per estimator; map 54 per site",
+  "outputs": [
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_dist_slides.pdf",
+      "sha256": "615ffbf05893d9967245df367028009911a928e3fd6819ce79ddcd1adb5f5725"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_dist_slides.png",
+      "sha256": "7a738a2348b14334a08e4eb417e4eb8f6c7be219647bb3a31d371ac62e4902e6"
+    }
+  ],
+  "surface": "slides"
+}

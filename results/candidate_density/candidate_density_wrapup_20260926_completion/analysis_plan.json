@@ -1,0 +1,13 @@
+{
+  "bootstrap": {
+    "B": 2000,
+    "clustering": "state_id -> case_id -> (sigma_mm, replicate)",
+    "seed": 20260802
+  },
+  "evidence_status": "post-hoc descriptive",
+  "new_acceptance_gates": false,
+  "new_inference": false,
+  "purpose": "A3 k1..20, complete A5 source inventory, reviewed figure suite",
+  "shortlist": "retained stored rank and both truth-block endpoints, k1..20",
+  "source_package": "results/candidate_density_wrapup_20260926_v2"
+}

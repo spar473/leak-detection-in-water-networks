@@ -1,0 +1,93 @@
+{
+  "BLAS_observed": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 1
+    },
+    {
+      "internal_api": "openblas",
+      "num_threads": 1
+    }
+  ],
+  "checks": [
+    {
+      "fit_values_match": null,
+      "independent_verification_records": 0,
+      "raw_optimizer_records": 0,
+      "records": 178,
+      "solver_gate_passed": true,
+      "trial_key": [
+        "s195_PN0399_f0.0010",
+        0.2,
+        0,
+        "linear_nearest_signature"
+      ]
+    },
+    {
+      "fit_values_match": true,
+      "independent_verification_records": 178,
+      "raw_optimizer_records": 178,
+      "records": 178,
+      "solver_gate_passed": true,
+      "trial_key": [
+        "s195_PN0399_f0.0010",
+        0.2,
+        0,
+        "nonlinear_one_sparse"
+      ]
+    },
+    {
+      "fit_values_match": null,
+      "independent_verification_records": 0,
+      "raw_optimizer_records": 0,
+      "records": 178,
+      "solver_gate_passed": true,
+      "trial_key": [
+        "s195_PN0399_f0.0010",
+        0.05,
+        1,
+        "linear_nearest_signature"
+      ]
+    },
+    {
+      "fit_values_match": true,
+      "independent_verification_records": 178,
+      "raw_optimizer_records": 178,
+      "records": 178,
+      "solver_gate_passed": true,
+      "trial_key": [
+        "s195_PN0399_f0.0010",
+        0.05,
+        1,
+        "nonlinear_one_sparse"
+      ]
+    },
+    {
+      "fit_values_match": null,
+      "independent_verification_records": 0,
+      "raw_optimizer_records": 0,
+      "records": 178,
+      "solver_gate_passed": true,
+      "trial_key": [
+        "s195_PN0399_f0.0010",
+        0.02,
+        1,
+        "linear_nearest_signature"
+      ]
+    },
+    {
+      "fit_values_match": true,
+      "independent_verification_records": 178,
+      "raw_optimizer_records": 178,
+      "records": 178,
+      "solver_gate_passed": true,
+      "trial_key": [
+        "s195_PN0399_f0.0010",
+        0.02,
+        1,
+        "nonlinear_one_sparse"
+      ]
+    }
+  ],
+  "scope": "three completed paired trials; unchanged fitter values matched recorded raw diagnostics; no new gate"
+}

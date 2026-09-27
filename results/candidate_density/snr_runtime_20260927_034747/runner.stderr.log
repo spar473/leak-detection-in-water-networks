@@ -1,0 +1,8 @@
+C:\Users\User\Documents\P4P\scripts\representation_study\candidate_density\continue_snr.ps1 : full stopped with exit co
+de ; inspect its stderr and gate verdict. No further stages run.
+위치 C:\Users\User\Documents\P4P\scripts\representation_study\candidate_density\continue_snr.ps1:66 문자:5
++     Write-Error $_
++     ~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,continue_snr.ps1
+ 

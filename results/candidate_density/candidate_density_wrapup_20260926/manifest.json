@@ -1,0 +1,117 @@
+{
+  "analysis_plan_sha256": "526f1fb94091a3c87371baba67e7e566957f986ceed0b8aae7547a5c84ce0b0e",
+  "bootstrap": {
+    "B": 2000,
+    "clustering": "state_id -> case_id -> (sigma_mm, replicate)",
+    "confidence": 0.95,
+    "seed": 20260802
+  },
+  "branch": "s2-research-final",
+  "code_commit": "4d77c84b10f6a401baa38acd08235a4df3d80e55",
+  "created_at": "2026-09-26T01:28:04.579808+00:00",
+  "environment": {
+    "numpy": "2.5.1",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "evidence_status": "post-hoc descriptive",
+  "gates": {
+    "A1a_endpoints": {
+      "P1": "all five metrics and both tie ends exactly 1",
+      "P178": "every retained per-trial metric contained in exact tie-end bounds",
+      "failures": [],
+      "passed": true,
+      "trials": 3456
+    },
+    "A1b_chain_sampling": {
+      "failed_points": [],
+      "maximum_absolute_difference_to_tie_interval": 0.0015661819754727024,
+      "maximum_absolute_z": 0.46818726631727614,
+      "passed": true,
+      "points": 30,
+      "rule": "retained 50-chain mean in [analytic_low - 2*SE, analytic_high + 2*SE]; SE=SD(ddof=1)/sqrt(50)"
+    }
+  },
+  "input_sha256": {
+    "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+    "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_01.md": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_02.md": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+    "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_01.md": "43b0e1369f39678147f503fe1aa86a493af19005abd2b25c245ce3599124077a",
+    "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_02.md": "e02095d8e0d9a7f0bf483fed6a45b3e8f7780522c497b4515d768c3f8616b60d",
+    "docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md": "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100bf53224091",
+    "docs/CANDIDATE_DENSITY_PREDECLARATION.md": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+    "results/candidate_density_20260921/03_pilot/chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+    "results/candidate_density_20260921/04_inference_pool178/case_results.csv": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5",
+    "results/candidate_density_20260921/04_inference_pool178/manifest.json": "a1a591dddd235a0be4d5a4bed17c3780ef1c2e9c3e105929b504232bb408ca7f",
+    "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b",
+    "results/candidate_density_followup_20260923/02_gf1_anchor/candidate_records.jsonl": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+    "results/candidate_density_followup_20260923/02_gf1_anchor/trial_rows.csv": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0",
+    "results/candidate_density_followup_20260923/03_inference/candidate_records.jsonl": "53e20b91dba6d41e288eaca547ae283e7ea233fbeb72dd8d71ec41529db2a805",
+    "results/candidate_density_followup_20260923/03_inference/manifest.json": "f5edc78f2c8c6652461b166749dbee3802c3448fe4a9976f79ddb03d2ceb87ba",
+    "results/candidate_density_followup_20260923/03_inference/trial_rows.csv": "589197e0868f1e8f6073d219b9f80c554d523a871481404ecbb29d3a7df09f6c"
+  },
+  "output_sha256": {
+    "README.md": "b1dd1f7119dc1d467cb731bfe4056bef65e82d88e3f31b33e83b40c2320bf7e5",
+    "acceptance.json": "2b4e8885f4b7ab61f1629055e07253535b5b37114a72dd4222552cddb3eb424f",
+    "analysis_plan.json": "526f1fb94091a3c87371baba67e7e566957f986ceed0b8aae7547a5c84ce0b0e",
+    "chain_validation.csv": "4c83fbc91c7d1efc24ed358db383d7e295480efd02de21b501aedc911d62f205",
+    "execution_error.json": "87d7d50c7a3c20e0a52e54778ebfec0f621dec1771decc27cae58a55c0b9ba87",
+    "raw_fixed9_random169_linear_nearest_signature.csv.gz": "e7e8101aae872c3d34fbaf8c648dc09ef0c05462017ecb9ea69429727930820d",
+    "raw_fixed9_random169_nonlinear_one_sparse.csv.gz": "6a4f8e59348dd34c16936e6424f0f08ece07cbe236483ac391eb75e6afa7677f",
+    "raw_random177_linear_nearest_signature.csv.gz": "ff2b11eadc868635fc19d9340a132a384de0a1574b1c6e6ef06a875a399dc2e8",
+    "raw_random177_nonlinear_one_sparse.csv.gz": "4b419f6a0723a9babc69a61cef7befe0efb325cfee85a19fe794b3f6b433d389"
+  },
+  "predeclaration_sha256": {
+    "docs/CANDIDATE_DENSITY_ADDENDUM_01.md": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+    "docs/CANDIDATE_DENSITY_ADDENDUM_02.md": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+    "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_01.md": "43b0e1369f39678147f503fe1aa86a493af19005abd2b25c245ce3599124077a",
+    "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_02.md": "e02095d8e0d9a7f0bf483fed6a45b3e8f7780522c497b4515d768c3f8616b60d",
+    "docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md": "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100bf53224091",
+    "docs/CANDIDATE_DENSITY_PREDECLARATION.md": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c"
+  },
+  "runtime_citable": false,
+  "source_sha256": {
+    "scripts/representation_study/candidate_density/wrapup_density.py": "4b4f528af05e03be29dc851e3d53aaedfbd33603f88140f3e9e3590720637670"
+  },
+  "status": "execution_error",
+  "working_tree": [
+    "?? .pytest-tmp-e5-full/",
+    "?? .pytest-tmp-e5-rerun-final/",
+    "?? .pytest-tmp-e5-rerun-targeted/",
+    "?? .pytest-tmp-phase9-closeout/",
+    "?? results/candidate_density_wrapup_20260926/",
+    "?? scripts/representation_study/candidate_density/wrapup_density.py"
+  ],
+  "workload_isolation": {
+    "blas_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "hydraulic_solves": 0,
+    "threadpools": [
+      {
+        "architecture": "Haswell",
+        "filepath": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-b788215d9d47792bcba3a2e2a7114320.dll",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.33.112.0"
+      },
+      {
+        "architecture": "Haswell",
+        "filepath": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      }
+    ]
+  }
+}

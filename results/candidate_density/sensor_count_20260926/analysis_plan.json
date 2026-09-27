@@ -1,0 +1,28 @@
+{
+  "CI_scope": "conditional on these five subsets; common trial resamples, then mean over subsets",
+  "anchor": "12 sensors calculated under the identical retained-Parent-truth path; GF1 replicate0 compared diagnostically",
+  "approval": "Kevin's superseding Stage 0 approval, 2026-09-26, Stage 4 go after Stage 1",
+  "bootstrap": "density hierarchical bootstrap, B2000 seed20260802, state/case/condition",
+  "evidence_status": "post-hoc descriptive sensor-count characterisation",
+  "hydraulic_solves": 0,
+  "inversion": "exact_reduced, P178; row slices of retained 3x12x178 sensitivity tensor",
+  "metrics": [
+    "top1",
+    "top3",
+    "top5",
+    "top10",
+    "within500"
+  ],
+  "noise": "retained 0.1mm bank, replicates0/1/2, same noise rows projected into each subset",
+  "runtime_citable": false,
+  "sampling": "enumerate sensor-index combinations in canonical sensor order; select five without replacement, counts 9/6/3",
+  "seed": 20260926,
+  "sensor_counts": [
+    12,
+    9,
+    6,
+    3
+  ],
+  "subsets_each_non_anchor": 5,
+  "truth": "retained Parent clean_residuals, original nine, states195/34/114, magnitudes5/10/20%"
+}

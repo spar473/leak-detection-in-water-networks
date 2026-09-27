@@ -2,7 +2,7 @@
 
 Everything here is POST-HOC. It reads the retained Stage 2 outputs, which had
 already been seen, and writes only to
-``results/candidate_density_20260921/08_posthoc_blindspot/``. Nothing is
+``results/candidate_density/candidate_density_20260921/08_posthoc_blindspot/``. Nothing is
 re-solved or re-fitted: winners for new pools come from
 ``selection.select_from_records`` over the stored per-candidate records. G2
 established that this rule equals a direct search.

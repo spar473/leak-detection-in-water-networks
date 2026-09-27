@@ -1,0 +1,82 @@
+{
+  "BLAS_threads": 1,
+  "G-head": {
+    "completed_comparisons": 54,
+    "declared_comparisons": 54,
+    "full_grid_started": false,
+    "gate": "G-head",
+    "maximum_ratio_to_allowed_difference": 2.972063257549565e-07,
+    "passed": true,
+    "pilot_started": false
+  },
+  "GF1_reused_pilot_paired_trials": 18,
+  "failed_trial": null,
+  "new_paired_trials": 36,
+  "nonlinear_diagnostics": {
+    "bounded_fallbacks": {
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "count": 36.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "candidate_function_evaluations": {
+      "25%": 3003.75,
+      "50%": 3486.0,
+      "75%": 3866.75,
+      "count": 36.0,
+      "max": 5288.0,
+      "mean": 3460.472222222222,
+      "min": 1213.0,
+      "std": 1138.4249391433289
+    },
+    "n_candidate_verification_failures": {
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "count": 36.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "n_unacceptable_fits": {
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "count": 36.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "winner_relative_continuity": {
+      "25%": 1.4271041157082168e-13,
+      "50%": 6.907696049355028e-13,
+      "75%": 2.430890587056748e-11,
+      "count": 36.0,
+      "max": 1.6882919903742019e-10,
+      "mean": 1.9774662621317795e-11,
+      "min": 2.7873293879420448e-14,
+      "std": 3.788669642890713e-11
+    },
+    "worker_method_seconds_non_citable": {
+      "25%": 126.03641392488498,
+      "50%": 184.57108079991303,
+      "75%": 221.7874420749722,
+      "count": 36.0,
+      "max": 325.4271661997773,
+      "mean": 180.43383363335548,
+      "min": 65.55045140022412,
+      "std": 74.01059803337215
+    }
+  },
+  "passed": true,
+  "projection_remaining_full_seconds_non_citable": 37349.803562104586,
+  "runtime_citable": false,
+  "wall_seconds_non_citable": 1229.9084920999594,
+  "workers": 6
+}

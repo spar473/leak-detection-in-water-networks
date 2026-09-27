@@ -1,0 +1,53 @@
+{
+  "aggregation": "empirical CDF over retained endpoint rows or 50 chain-derived rows",
+  "caption_draft": "Distance-error distributions shift right as the candidate pool expands, with nonlinear one-sparse retaining a smaller upper tail at P=178. Symbols mark each curve's median and p90; the ECDF uses all retained headline rows. No winning fit failed its gate.",
+  "figure_id": "F5",
+  "filters": "headline magnitudes; all retained rows with finite Parent pipe-path distance",
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/figures.py",
+    "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+  },
+  "n_per_plotted_point": "1296 rows per endpoint estimator; 64800 chain-derived rows per intermediate rung and estimator",
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_report.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_report.png",
+      "pixel_dimensions": [
+        2015,
+        1363
+      ]
+    },
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_slides.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F5_distance_ecdf_slides.png",
+      "pixel_dimensions": [
+        2560,
+        1403
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+    },
+    {
+      "path": "results/candidate_density_20260921/06_tables/point_distance_error.csv",
+      "sha256": "88e77149ca7c6041df36780cb0f002e95d16c5b3ce7aef7ed6ece8daa464a942"
+    }
+  ],
+  "status": "declared",
+  "uncertainty": "distributional display; median and p90 markers"
+}

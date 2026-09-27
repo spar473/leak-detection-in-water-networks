@@ -1,0 +1,56 @@
+{
+  "alt_text": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv.",
+  "caption": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv. Zone sizes (Z: mean, min-max): 2: 89, 32-146; 4: 44.5, 3-107; 8: 22.25, 1-48; 16: 11.125, 1-25; 32: 5.5625, 1-21.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_partition",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      7.09,
+      4.7
+    ],
+    "placement_scale": null
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_partition_report.pdf",
+      "sha256": "c33a67a52000d26c8572b3111dc24a44cb95a347dddbcb0fd99ba22e4f01e653"
+    },
+    {
+      "format": "svg",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_partition_report.svg",
+      "sha256": "fd2bef1a91781ab250865f43558d89cc40604b2d9412da669bba97bda96592c1"
+    },
+    {
+      "dpi": 350,
+      "exported_bbox_inches": [
+        7.014285714285714,
+        4.508571428571429
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_partition_report.png",
+      "pixel_dimensions": [
+        2455,
+        1578
+      ],
+      "sha256": "1c0a6e0d2f1a8c9fdb4dabe85daf49a52070a910ea03274227c2d04ea9d19793"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "report",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

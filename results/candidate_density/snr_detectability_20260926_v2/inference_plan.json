@@ -1,0 +1,33 @@
+{
+  "GF1_reused": 162,
+  "checkpoint": "one atomic paired-trial bundle per JSONL line; fsync before progress",
+  "expected_paired_trials": 4752,
+  "fractions": [
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "full_workers": 22,
+  "new": 4590,
+  "noiseless_numerical_profiles": "verification at sigma0; operational at positive sigma",
+  "pilot_fit_reuse": true,
+  "pilot_workers": 6,
+  "predeclaration_sha256": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+  "repeats": "one sigma0 (-1); three positive (0,1,2)",
+  "runtime_citable": false,
+  "sigma_mm": [
+    0.0,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+  ]
+}

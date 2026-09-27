@@ -46,7 +46,7 @@ from visual_reports.p4p_figure_style import (  # noqa: E402
     finish_axis,
 )
 
-BASE = ROOT / "results/candidate_density_20260921"
+BASE = ROOT / "results/candidate_density/candidate_density_20260921"
 TABLES = BASE / "06_tables"
 SLICES = BASE / "05_rung_slices/slices_long.csv.gz"
 CHAINS = BASE / "03_pilot/chains.json"

@@ -1,0 +1,71 @@
+{
+  "STYLE": {
+    "linear_nearest_signature": {
+      "colour": "#0C0C48",
+      "label": "Linear nearest signature",
+      "marker": "o"
+    },
+    "nonlinear_one_sparse": {
+      "colour": "#D8572A",
+      "label": "Nonlinear one-sparse",
+      "marker": "s"
+    }
+  },
+  "analysis_manifest_sha256": "a39fc9a9dfd6d3ea32def2a3b69d8975cfeb06c9e20b77c0dff021170807ad13",
+  "clustering_changed": false,
+  "evidence_status": "post-hoc descriptive",
+  "figures": [
+    {
+      "caption": "Unchanged average-linkage partitions; each point conditions on actual truth-zone size separately within Z, avoiding duplicate trials pooled across Z. All five metrics, both estimators. There are no singleton-truth trials; exclusion changes nothing. Solid/dashed lines bound tie intervals; pale shading spans endpoint bootstrap CIs, not chain percentiles.",
+      "denominators": "zone-size conditional counts in zone_size_accuracy.csv; sensor243/subset, 3888 total",
+      "figure_id": "F_zone_size",
+      "outputs": [
+        {
+          "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.pdf",
+          "sha256": "7d7951b3c418a69b2abb4fa6400f04ca0039ee4a6fd7012c5a2fc968c0a957f9"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.svg",
+          "sha256": "9dcd161259a5db0d69d6b05fd46b5b77b3d7c4842e892e23a3c920dd2d9ea3b2"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.png",
+          "sha256": "dbe3cb6450c789e9e37b2495de021c95cfc6f645f74cacb2e89aa9d44593511d"
+        }
+      ]
+    },
+    {
+      "caption": "The 12-sensor anchor uses the designed placement. Counts9/6/3 use five random subsets each of that designed sensor set. The 12-to-9 drop mixes sensor count with placement; it is not a controlled effect of count alone. Subset-conditional CIs do not cover all possible placements. Accuracy is reported as tie intervals; vertical thin segments show each subset's interval. Shading spans separate endpoint hierarchical CIs, conditional on the five sampled subsets.",
+      "denominators": "zone-size conditional counts in zone_size_accuracy.csv; sensor243/subset, 3888 total",
+      "figure_id": "F_sensor_review",
+      "outputs": [
+        {
+          "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.pdf",
+          "sha256": "1e1d86c5b12454df9a8ffbed0658baebfd3ffcb74fb49bc4f8a8799e09957a3d"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.svg",
+          "sha256": "9c004aae80cc5c07568f55428b07bbf4d2d4b9d389e542e8d6a032cb3947cff4"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.png",
+          "sha256": "3bf90154e654ed672a30084ed41242d02f2593f3e09d492b77f8704bf4de2538"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/wrapup_review_figures.py",
+    "sha256": "0210431c7868967fff0e8c80f596cb6ff9fe65ac8ae1db1e6505f7e8ebe97f18"
+  },
+  "manual_values_used": false,
+  "new_inference": false,
+  "source_sha256": {
+    "results/candidate_density/candidate_density_review_20260926_v2/sensor_subset_tie_endpoints.csv": "462d061fa05f16385249d5af4690b9e4655c4f83e34e5a592aaa3156448d507b",
+    "results/candidate_density/candidate_density_review_20260926_v2/zone_size_accuracy.csv": "680635679c462f281b78c681cbc097a61044aff476bb39bca67ecb1767e106bc",
+    "results/candidate_density/sensor_count_20260926/summary.csv": "5f58ba2cf7a9b1bc746d769f3095846652d6b8f2bb11ff00fb3af2967ec7cc23",
+    "results/candidate_density/sensor_count_20260926/trial_rows.csv": "4b8baf4f41293b9c1b9e000f825ded76fd15790dc088fc8dabb615391fad6284"
+  },
+  "surface": "paper",
+  "uncertainty": "2000 hierarchical resamples, seed20260802, state/case/(sigma,replicate); separate endpoint CIs"
+}

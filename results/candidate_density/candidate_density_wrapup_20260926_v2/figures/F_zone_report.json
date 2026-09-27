@@ -1,0 +1,22 @@
+{
+  "alt_text": "Post-hoc descriptive nearest-zone pools contain truth plus its P-1 nearest candidates by Parent pipe-path distance, ties by node ID. This truth-centred pool is a hard case, not an operational estimator. Bold means replay retained seeded winners and ranks; thin lines are site means, shading 95% hierarchical bootstrap CIs, and hatching the truth-rank tie envelope.",
+  "caption": "Post-hoc descriptive nearest-zone pools contain truth plus its P-1 nearest candidates by Parent pipe-path distance, ties by node ID. This truth-centred pool is a hard case, not an operational estimator. Bold means replay retained seeded winners and ranks; thin lines are site means, shading 95% hierarchical bootstrap CIs, and hatching the truth-rank tie envelope.",
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_zone",
+  "n": "1296 primary trials per estimator; map 54 per site",
+  "outputs": [
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_zone_report.pdf",
+      "sha256": "68d4364e230f71ce7e10f2dfc6b4aba97d66be2ea251f33adb8bd3058a5e1242"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_zone_report.svg",
+      "sha256": "82fc1f1ee127401746fc7289cd01a2d6c21565eed3b18e2f269427782a5a72d5"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_zone_report.png",
+      "sha256": "5d001eeb26ad7300f9cba4b6bfaab8e6efd09c778ae4d88988a5d7162397d2a5"
+    }
+  ],
+  "surface": "report"
+}

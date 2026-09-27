@@ -1,0 +1,642 @@
+{
+  "changed_winners": 6,
+  "changes": [
+    {
+      "case_id": "s195_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0609_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0340",
+      "old_keys": [
+        195,
+        6,
+        0
+      ],
+      "old_winner": "PN0340",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0609_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0609",
+      "old_keys": [
+        195,
+        6,
+        -1
+      ],
+      "old_winner": "PN0609",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0048_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0340",
+      "old_keys": [
+        195,
+        3,
+        0
+      ],
+      "old_winner": "PN0340",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0048_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0048",
+      "old_keys": [
+        195,
+        3,
+        -1
+      ],
+      "old_winner": "PN0048",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0609_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0340",
+      "old_keys": [
+        195,
+        6,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0340",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0061_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0692",
+      "old_keys": [
+        195,
+        24,
+        0
+      ],
+      "old_winner": "PN0295",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": true,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0061_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0488",
+      "old_keys": [
+        195,
+        24,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0596",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": true,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0048_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0332",
+      "old_keys": [
+        195,
+        3,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0332",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0048_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0738",
+      "old_keys": [
+        34,
+        3,
+        0
+      ],
+      "old_winner": "PN0013",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": true,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0048_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0421",
+      "old_keys": [
+        34,
+        3,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0681",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": true,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s195_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s195_PN0061_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0061",
+      "old_keys": [
+        195,
+        24,
+        -1
+      ],
+      "old_winner": "PN0061",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0048_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0048",
+      "old_keys": [
+        34,
+        3,
+        -1
+      ],
+      "old_winner": "PN0048",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0609_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0666",
+      "old_keys": [
+        34,
+        6,
+        0
+      ],
+      "old_winner": "PN0666",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0609_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0609",
+      "old_keys": [
+        34,
+        6,
+        -1
+      ],
+      "old_winner": "PN0609",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0061_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0340",
+      "old_keys": [
+        34,
+        24,
+        0
+      ],
+      "old_winner": "PN0340",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0061_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0061",
+      "old_keys": [
+        34,
+        24,
+        -1
+      ],
+      "old_winner": "PN0061",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0609_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0666",
+      "old_keys": [
+        34,
+        6,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0666",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0048_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0097",
+      "old_keys": [
+        114,
+        3,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0097",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0048_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0048",
+      "old_keys": [
+        114,
+        3,
+        0
+      ],
+      "old_winner": "PN0048",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0048_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0048_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0048",
+      "old_keys": [
+        114,
+        3,
+        -1
+      ],
+      "old_winner": "PN0048",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s34_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s34_PN0061_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0340",
+      "old_keys": [
+        34,
+        24,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0340",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0609_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0085",
+      "old_keys": [
+        114,
+        6,
+        0
+      ],
+      "old_winner": "PN0596",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": true,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0609_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0208",
+      "old_keys": [
+        114,
+        6,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0288",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": true,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0609_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0609_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0609",
+      "old_keys": [
+        114,
+        6,
+        -1
+      ],
+      "old_winner": "PN0609",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0061_f0.0010",
+        0.0,
+        -1,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0061",
+      "old_keys": [
+        114,
+        24,
+        -1
+      ],
+      "old_winner": "PN0061",
+      "replicate": -1,
+      "sigma_mm": 0.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0061_f0.0010",
+        0.1,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0019",
+      "old_keys": [
+        114,
+        24,
+        0
+      ],
+      "old_winner": "PN0019",
+      "replicate": 0,
+      "sigma_mm": 0.1,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    },
+    {
+      "case_id": "s114_PN0061_f0.0010",
+      "fits_unchanged": true,
+      "new_keys": [
+        "snr",
+        "s114_PN0061_f0.0010",
+        1.0,
+        0,
+        "nonlinear_one_sparse",
+        20260907
+      ],
+      "new_winner": "PN0019",
+      "old_keys": [
+        114,
+        24,
+        0,
+        "sensor_noise_1mm"
+      ],
+      "old_winner": "PN0019",
+      "replicate": 0,
+      "sigma_mm": 1.0,
+      "winner_changed": false,
+      "winner_gate_passed": true
+    }
+  ],
+  "fits_unchanged": true,
+  "inference_rerun": false,
+  "new_magnitude_nonlinear_key_rows": 27,
+  "paired_trials": 36,
+  "passed": true,
+  "replay_generator_sha256": "5637a14be3a1cef92721b48876cde66a8b8752de9ed6daa9da91c4b385ec65fc",
+  "source_sha256": "8d180ae3a91bb8b3bc35e2414a28aa046415f10facad2ffd94bceb7c0454daf5"
+}

@@ -1,0 +1,56 @@
+{
+  "alt_text": "Post-hoc descriptive site map on projected Parent geometry. Colour is P178 within-500 m accuracy, with the same 54 trials per site and estimator: three states, three headline magnitudes, six noise conditions, replicate 0 at noisy levels. Large circles are the primary nine; smaller circles retained follow-up truths; triangles pruned dead ends; squares series interiors. Removed truths are scored by physical distance.",
+  "caption": "Post-hoc descriptive site map on projected Parent geometry. Colour is P178 within-500 m accuracy, with the same 54 trials per site and estimator: three states, three headline magnitudes, six noise conditions, replicate 0 at noisy levels. Large circles are the primary nine; smaller circles retained follow-up truths; triangles pruned dead ends; squares series interiors. Removed truths are scored by physical distance.",
+  "denominators": {
+    "attempted": 2430,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 2430
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_map",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      7.09,
+      4.7
+    ],
+    "placement_scale": null
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_map_report.pdf",
+      "sha256": "7000c8e3aaae042a09e9efebaaf73e6b8b6c22f9128aed57a52d651c92ebf0d5"
+    },
+    {
+      "format": "svg",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_map_report.svg",
+      "sha256": "e995e107f50cc0f7389ed2c8ea916155dcd6a8d5977953446b1844ab7abd553b"
+    },
+    {
+      "dpi": 350,
+      "exported_bbox_inches": [
+        6.948571428571428,
+        4.185714285714286
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_map_report.png",
+      "pixel_dimensions": [
+        2432,
+        1465
+      ],
+      "sha256": "db63a6ca704f8376aa773d117ce7395dbbf04d59fae3025a60e5eaf0e13b8ba3"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "report",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

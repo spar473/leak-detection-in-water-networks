@@ -1,0 +1,444 @@
+{
+  "STYLE": {
+    "linear_nearest_signature": {
+      "colour": "#0C0C48",
+      "label": "Linear nearest signature",
+      "marker": "o"
+    },
+    "nonlinear_one_sparse": {
+      "colour": "#D8572A",
+      "label": "Nonlinear one-sparse",
+      "marker": "s"
+    }
+  },
+  "analysis_manifest_sha256": "ec4bb7dde49cd684ceb42649be3243c0f377ad01a9e63918976a489d84721637",
+  "analysis_plan_sha256": "6e7f030ddca528428f709691c246f893ab1dfc68c5dcfc6d926bb5f202cb18cf",
+  "bootstrap": {
+    "B": 2000,
+    "clustering": "state_id -> case_id -> (sigma_mm, replicate)",
+    "confidence": 0.95,
+    "seed": 20260802
+  },
+  "code_commit": "4d77c84b10f6a401baa38acd08235a4df3d80e55",
+  "design_contract": {
+    "bbox_policy": "tight_with_0.06_in_pad",
+    "dpi_png": 350
+  },
+  "environment": {
+    "numpy": "2.5.1",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figures": [
+    {
+      "alt_text": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+      "caption": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+      "denominators": {
+        "attempted": 1296,
+        "failed": 0,
+        "independent_unit": "three states, nine truth sites; map 45 sites",
+        "scope": "per estimator; map 54 per site across 45 sites",
+        "valid": 1296
+      },
+      "evidence_status": "post-hoc descriptive",
+      "figure_id": "F_dens",
+      "layout_contract": {
+        "nominal_figure_inches": [
+          7.09,
+          4.7
+        ],
+        "placement_scale": null
+      },
+      "manual_values_used": false,
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_dens_report.pdf",
+          "sha256": "3fed14bbf459ae4edae686ab328c944f26c941ab430a94638313d526438700a9"
+        },
+        {
+          "format": "svg",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_dens_report.svg",
+          "sha256": "30d7a3345cf76fb45a383b9e992b0a03c63eccddb145620713f4306d6bec1735"
+        },
+        {
+          "dpi": 350,
+          "exported_bbox_inches": [
+            7.122857142857143,
+            4.508571428571429
+          ],
+          "format": "png",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_dens_report.png",
+          "pixel_dimensions": [
+            2493,
+            1578
+          ],
+          "sha256": "f92c75ef0e60a5f14e11fb6941bec6cc979cccd924f90021708468c4a98ed07e"
+        }
+      ],
+      "status": "candidate for report/deck embedding",
+      "surface": "report",
+      "uncertainty": {
+        "B": 2000,
+        "clustering": "state -> case -> (sigma, replicate)",
+        "method": "hierarchical bootstrap",
+        "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+        "seed": 20260802
+      }
+    },
+    {
+      "alt_text": "Post-hoc descriptive nearest-zone pools contain truth plus its P-1 nearest candidates by Parent pipe-path distance, ties by node ID. This truth-centred pool is a hard case, not an operational estimator. Bold means replay retained seeded winners and ranks; thin lines are site means, shading 95% hierarchical bootstrap CIs, and hatching the truth-rank tie envelope.",
+      "caption": "Post-hoc descriptive nearest-zone pools contain truth plus its P-1 nearest candidates by Parent pipe-path distance, ties by node ID. This truth-centred pool is a hard case, not an operational estimator. Bold means replay retained seeded winners and ranks; thin lines are site means, shading 95% hierarchical bootstrap CIs, and hatching the truth-rank tie envelope.",
+      "denominators": {
+        "attempted": 1296,
+        "failed": 0,
+        "independent_unit": "three states, nine truth sites; map 45 sites",
+        "scope": "per estimator; map 54 per site across 45 sites",
+        "valid": 1296
+      },
+      "evidence_status": "post-hoc descriptive",
+      "figure_id": "F_zone",
+      "layout_contract": {
+        "nominal_figure_inches": [
+          7.09,
+          4.7
+        ],
+        "placement_scale": null
+      },
+      "manual_values_used": false,
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_zone_report.pdf",
+          "sha256": "593b6de5d8279a53008f020c7882b972167db22b342c7710f05c49d348bc1ba0"
+        },
+        {
+          "format": "svg",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_zone_report.svg",
+          "sha256": "8316e3e56207b2f2f42137070f93b711410be746c9eceec4124596cc1c34e7ab"
+        },
+        {
+          "dpi": 350,
+          "exported_bbox_inches": [
+            7.122857142857143,
+            4.508571428571429
+          ],
+          "format": "png",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_zone_report.png",
+          "pixel_dimensions": [
+            2493,
+            1578
+          ],
+          "sha256": "5d001eeb26ad7300f9cba4b6bfaab8e6efd09c778ae4d88988a5d7162397d2a5"
+        }
+      ],
+      "status": "candidate for report/deck embedding",
+      "surface": "report",
+      "uncertainty": {
+        "B": 2000,
+        "clustering": "state -> case -> (sigma, replicate)",
+        "method": "hierarchical bootstrap",
+        "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+        "seed": 20260802
+      }
+    },
+    {
+      "alt_text": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv.",
+      "caption": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv. Zone sizes (Z: mean, min-max): 2: 89, 32-146; 4: 44.5, 3-107; 8: 22.25, 1-48; 16: 11.125, 1-25; 32: 5.5625, 1-21.",
+      "denominators": {
+        "attempted": 1296,
+        "failed": 0,
+        "independent_unit": "three states, nine truth sites; map 45 sites",
+        "scope": "per estimator; map 54 per site across 45 sites",
+        "valid": 1296
+      },
+      "evidence_status": "post-hoc descriptive",
+      "figure_id": "F_partition",
+      "layout_contract": {
+        "nominal_figure_inches": [
+          7.09,
+          4.7
+        ],
+        "placement_scale": null
+      },
+      "manual_values_used": false,
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_partition_report.pdf",
+          "sha256": "c33a67a52000d26c8572b3111dc24a44cb95a347dddbcb0fd99ba22e4f01e653"
+        },
+        {
+          "format": "svg",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_partition_report.svg",
+          "sha256": "fd2bef1a91781ab250865f43558d89cc40604b2d9412da669bba97bda96592c1"
+        },
+        {
+          "dpi": 350,
+          "exported_bbox_inches": [
+            7.014285714285714,
+            4.508571428571429
+          ],
+          "format": "png",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_partition_report.png",
+          "pixel_dimensions": [
+            2455,
+            1578
+          ],
+          "sha256": "1c0a6e0d2f1a8c9fdb4dabe85daf49a52070a910ea03274227c2d04ea9d19793"
+        }
+      ],
+      "status": "candidate for report/deck embedding",
+      "surface": "report",
+      "uncertainty": {
+        "B": 2000,
+        "clustering": "state -> case -> (sigma, replicate)",
+        "method": "hierarchical bootstrap",
+        "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+        "seed": 20260802
+      }
+    },
+    {
+      "alt_text": "Post-hoc descriptive site map on projected Parent geometry. Colour is P178 within-500 m accuracy, with the same 54 trials per site and estimator: three states, three headline magnitudes, six noise conditions, replicate 0 at noisy levels. Large circles are the primary nine; smaller circles retained follow-up truths; triangles pruned dead ends; squares series interiors. Removed truths are scored by physical distance.",
+      "caption": "Post-hoc descriptive site map on projected Parent geometry. Colour is P178 within-500 m accuracy, with the same 54 trials per site and estimator: three states, three headline magnitudes, six noise conditions, replicate 0 at noisy levels. Large circles are the primary nine; smaller circles retained follow-up truths; triangles pruned dead ends; squares series interiors. Removed truths are scored by physical distance.",
+      "denominators": {
+        "attempted": 2430,
+        "failed": 0,
+        "independent_unit": "three states, nine truth sites; map 45 sites",
+        "scope": "per estimator; map 54 per site across 45 sites",
+        "valid": 2430
+      },
+      "evidence_status": "post-hoc descriptive",
+      "figure_id": "F_map",
+      "layout_contract": {
+        "nominal_figure_inches": [
+          7.09,
+          4.7
+        ],
+        "placement_scale": null
+      },
+      "manual_values_used": false,
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_map_report.pdf",
+          "sha256": "7000c8e3aaae042a09e9efebaaf73e6b8b6c22f9128aed57a52d651c92ebf0d5"
+        },
+        {
+          "format": "svg",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_map_report.svg",
+          "sha256": "e995e107f50cc0f7389ed2c8ea916155dcd6a8d5977953446b1844ab7abd553b"
+        },
+        {
+          "dpi": 350,
+          "exported_bbox_inches": [
+            6.948571428571428,
+            4.185714285714286
+          ],
+          "format": "png",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_map_report.png",
+          "pixel_dimensions": [
+            2432,
+            1465
+          ],
+          "sha256": "db63a6ca704f8376aa773d117ce7395dbbf04d59fae3025a60e5eaf0e13b8ba3"
+        }
+      ],
+      "status": "candidate for report/deck embedding",
+      "surface": "report",
+      "uncertainty": {
+        "B": 2000,
+        "clustering": "state -> case -> (sigma, replicate)",
+        "method": "hierarchical bootstrap",
+        "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+        "seed": 20260802
+      }
+    },
+    {
+      "alt_text": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..20. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+      "caption": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..20. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+      "denominators": {
+        "attempted": 1296,
+        "failed": 0,
+        "independent_unit": "three states, nine truth sites; map 45 sites",
+        "scope": "per estimator; map 54 per site across 45 sites",
+        "valid": 1296
+      },
+      "evidence_status": "post-hoc descriptive",
+      "figure_id": "F_topk",
+      "layout_contract": {
+        "nominal_figure_inches": [
+          7.09,
+          4.7
+        ],
+        "placement_scale": null
+      },
+      "manual_values_used": false,
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_topk_report.pdf",
+          "sha256": "a33fdb30dd4ea840ae91f9ff11520265d89151253eb0ad0eb6c95d9a2024fc25"
+        },
+        {
+          "format": "svg",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_topk_report.svg",
+          "sha256": "c558cd88ea7b053ce87f7c400e5ceb0644e25de826d2cc527db798c610cf655e"
+        },
+        {
+          "dpi": 350,
+          "exported_bbox_inches": [
+            7.014285714285714,
+            4.325714285714286
+          ],
+          "format": "png",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_topk_report.png",
+          "pixel_dimensions": [
+            2455,
+            1514
+          ],
+          "sha256": "efae3daeac4d440c7c5fd4d8b153672b0bfca15a0bd883111a634b50fc847e75"
+        }
+      ],
+      "status": "candidate for report/deck embedding",
+      "surface": "report",
+      "uncertainty": {
+        "B": 2000,
+        "clustering": "state -> case -> (sigma, replicate)",
+        "method": "hierarchical bootstrap",
+        "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+        "seed": 20260802
+      }
+    },
+    {
+      "alt_text": "Post-hoc descriptive P178 empirical CDF of the actual seeded point-winner error on the Parent pipe graph. Every attempted trial remains in the denominator; failed winners would stay beyond every finite threshold. Shading is a 95% hierarchical bootstrap CI.",
+      "caption": "Post-hoc descriptive P178 empirical CDF of the actual seeded point-winner error on the Parent pipe graph. Every attempted trial remains in the denominator; failed winners would stay beyond every finite threshold. Shading is a 95% hierarchical bootstrap CI.",
+      "denominators": {
+        "attempted": 1296,
+        "failed": 0,
+        "independent_unit": "three states, nine truth sites; map 45 sites",
+        "scope": "per estimator; map 54 per site across 45 sites",
+        "valid": 1296
+      },
+      "evidence_status": "post-hoc descriptive",
+      "figure_id": "F_dist",
+      "layout_contract": {
+        "nominal_figure_inches": [
+          7.09,
+          4.7
+        ],
+        "placement_scale": null
+      },
+      "manual_values_used": false,
+      "outputs": [
+        {
+          "format": "pdf",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_dist_report.pdf",
+          "sha256": "528729dfee7c113a6a8f17eee2306fef28d3cbde2c1459d02b02eb030fc7f6ed"
+        },
+        {
+          "format": "svg",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_dist_report.svg",
+          "sha256": "c934255dbaa9ca51994c8f03fd0810dc2538db71b5843ccc919eb298e6b14f1b"
+        },
+        {
+          "dpi": 350,
+          "exported_bbox_inches": [
+            7.014285714285714,
+            4.325714285714286
+          ],
+          "format": "png",
+          "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_dist_report.png",
+          "pixel_dimensions": [
+            2455,
+            1514
+          ],
+          "sha256": "3c6b100f22b987df4f1f234b87d9d1586a091f1f9b216813ecaa10a783178fcb"
+        }
+      ],
+      "status": "candidate for report/deck embedding",
+      "surface": "report",
+      "uncertainty": {
+        "B": 2000,
+        "clustering": "state -> case -> (sigma, replicate)",
+        "method": "hierarchical bootstrap",
+        "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+        "seed": 20260802
+      }
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/wrapup_figures.py",
+    "sha256": "b86eadbccddb5e3114ac7e213bbd2610dd805f2e35a126f21b61ec5e4f6ed30e"
+  },
+  "metric_style": {
+    "top1": [
+      "#0C0C48",
+      "-",
+      "Top-1"
+    ],
+    "top10": [
+      "#A5AAEE",
+      [
+        0,
+        [
+          6,
+          1.5,
+          1,
+          1.5
+        ]
+      ],
+      "Top-10"
+    ],
+    "top3": [
+      "#1F2BD4",
+      [
+        0,
+        [
+          5,
+          1.5
+        ]
+      ],
+      "Top-3"
+    ],
+    "top5": [
+      "#00CAEF",
+      [
+        0,
+        [
+          2,
+          1
+        ]
+      ],
+      "Top-5"
+    ],
+    "within500": [
+      "#62627A",
+      [
+        0,
+        [
+          1,
+          1
+        ]
+      ],
+      "Within 500 m"
+    ]
+  },
+  "no_modification_of_retained_evidence": true,
+  "no_rerun_of_locked_tests": true,
+  "runtime_citable": false,
+  "source_sha256": {
+    "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+    "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+    "results/candidate_density_wrapup_20260926_completion/shortlist_curve.csv": "a979126e01fb09199db72e5b5be1589a310c9f40b522c5b668b8d09d1e433ea0",
+    "results/candidate_density_wrapup_20260926_v2/chain_validation.csv": "4c83fbc91c7d1efc24ed358db383d7e295480efd02de21b501aedc911d62f205",
+    "results/candidate_density_wrapup_20260926_v2/curves.csv": "6cd4a09fac0a9559475a6684ef0f1aa3bd2bb6ebcfecd24d219af43b68295370",
+    "results/candidate_density_wrapup_20260926_v2/distance_ecdf.csv": "2f9571d8a15b901b86f624e86c66061fae69679d9a54b82285feb786863f1f08",
+    "results/candidate_density_wrapup_20260926_v2/distance_thresholds.csv": "71283aeeedfd8309ec8c54d37c409ad0b404ce147b93f1fb2721c256a19ea45e",
+    "results/candidate_density_wrapup_20260926_v2/partition_sizes.csv": "2ab5cba7b7b7b28361a084a6537a6189c7b50d98d26eb8b5f84b575959b5a06a",
+    "results/candidate_density_wrapup_20260926_v2/per_site_curves.csv": "d0654a4ec74fca6b3f9314a54cff889e21723fbb4290125da247aa589aed60fb",
+    "results/candidate_density_wrapup_20260926_v2/site_map.csv": "34b11607e0ea977b7c682f02f6673095f1e10a05ab10b9077a88f2df954db989"
+  },
+  "surface": "paper"
+}

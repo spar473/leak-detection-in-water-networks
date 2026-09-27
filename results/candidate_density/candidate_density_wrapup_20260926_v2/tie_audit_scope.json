@@ -1,0 +1,19 @@
+{
+  "burden_scenarios": "move truth first/last in its block; preserve other members' stored order; not universal burden bounds",
+  "changed_reported_cells": 1526,
+  "compared_cells": 1838,
+  "followup_comparator_and_main_rows": 4860,
+  "interval_trial_rows": 86804,
+  "primary_slice_rows": 525312,
+  "rank_interval": "best boundary-member rank; for several members in earliest block high=end-members+1",
+  "scope_notes": [
+    "raw per-trial rank intervals retained separately; audit CSV identifies aggregate reported cells",
+    "GF1's recorded failed verdict and additive revised verdict remain unchanged",
+    "primary blindspot hypergeometric table's rank-dependent predictions are included"
+  ],
+  "unchanged_by_raw_tie_order": [
+    "seeded point winners, point accuracy, distance and magnitude error",
+    "structural metrics",
+    "H1, H2, C1, C2, C3 and noise/state-diversity point accuracies"
+  ]
+}

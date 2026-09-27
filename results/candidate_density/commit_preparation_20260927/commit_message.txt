@@ -1,0 +1,44 @@
+Complete density review, sensor sweep and verified SNR delivery
+
+Candidate-density and sensor analyses
+- Add source-matched claim tie-audit flags and endpoint intervals.
+- Report partition accuracy for all five metrics and both estimators,
+  conditional on actual truth-zone size, with singleton exclusions.
+- Explain headline versus full-package denominators and retained chain
+  percentiles; document earlier attempts without changing frozen evidence.
+- Complete the linear 12/9/6/3 sensor sweep with five seeded random subsets
+  per reduced count; clarify the count-versus-placement confounding.
+- Relocate dated candidate-density packages and update their entry points.
+
+SNR execution and delivery
+- Preserve the hashed V2 declaration and pass all 54 units-correct G-head
+  comparisons before the pilot and full grid.
+- Complete 4,752 paired trials across eight magnitudes, eight noise levels,
+  nine truth sites and three states, with common random numbers.
+- Reuse 162 GF1 anchors and 36 corrected pilot pairs; complete 4,554 new
+  full-stage pairs, retaining 9,504 rows and 1,691,712 candidate records.
+- Derive all five metrics and random-pool density curves using the approved
+  2,000-resample hierarchical bootstrap with seed 20260802.
+- Deliver 26 final figures / 56 exports, preserve failed attempts and fix
+  filename collisions and overlapping presentation labels.
+- Add checkpoint continuation, independent stored-record and aggregation
+  audits, source snapshots and a PowerShell VERIFIED COMPLETE dashboard.
+
+Commit size and provenance
+- Leave four new payloads of at least 50 MiB local and explicitly ignored;
+  retain a path/size/SHA-256 inventory and clone reproducibility caveat.
+- Preserve historical LFS pointer blobs at their relocated paths without
+  adding their large payloads to ordinary Git history.
+- Keep generated evidence byte-stable and leave unrelated E5 edits unstaged.
+- Document missing auxiliary diagnostics in 35,244 reused nonlinear records,
+  rejected non-winning search candidates and interrupted runtime limits.
+
+Verification
+- All execution gates and selected winners passed; raw grid/noise/candidate
+  accounting and table/export checksum checks passed.
+- Independently recomputed means agree within 7.8e-16; P=1/P=178 checks pass.
+- Full pytest: 811 passed, 8 failed. The sandbox-only Git LFS provenance
+  failure passes when rerun with metadata access; seven existing failures
+  remain in EPANET/dependency/evidence and frozen-source checks.
+- Full Ruff reports 623 findings; focused checks on new research scripts pass.
+- Staged diff and payload-size checks pass. No clean full-suite claim.

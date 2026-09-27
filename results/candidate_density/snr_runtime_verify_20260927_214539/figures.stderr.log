@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\P4P\scripts\representation_study\candidate_density\snr_figures.py", line 229, in <module>
+    render(args.out.resolve())
+  File "C:\Users\User\Documents\P4P\scripts\representation_study\candidate_density\snr_figures.py", line 216, in render
+    paths = export_figure(figure, destination / surface / name, surface=surface,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\P4P\scripts\visual_reports\p4p_figure_style.py", line 211, in export_figure
+    raise FileExistsError(f"Refusing to overwrite existing figure(s): {joined}")
+FileExistsError: Refusing to overwrite existing figure(s): C:\Users\User\Documents\P4P\results\candidate_density\snr_detectability_20260926_v2\06_figures\presentation\F_sigma_0.pdf, C:\Users\User\Documents\P4P\results\candidate_density\snr_detectability_20260926_v2\06_figures\presentation\F_sigma_0.png

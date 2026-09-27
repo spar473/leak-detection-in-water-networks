@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "staged_nondeleted_paths": 691,
+  "largest_blobs": [
+    {
+      "path": "results/candidate_density/candidate_density_followup_20260923/03_inference/candidate_records.csv.gz",
+      "blob_bytes": 31699170
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/02_g_anchor/trial_bundles.jsonl",
+      "blob_bytes": 28350412
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "blob_bytes": 27592809
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/candidate_records.csv.gz",
+      "blob_bytes": 26802918
+    },
+    {
+      "path": "results/candidate_density/sensor_count_20260926/candidate_records.csv.gz",
+      "blob_bytes": 23403118
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/density_curves.csv",
+      "blob_bytes": 21704556
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/03_pilot/candidate_records.jsonl",
+      "blob_bytes": 15531631
+    },
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/per_site_curves.csv",
+      "blob_bytes": 10369796
+    },
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926/raw_random177_linear_nearest_signature.csv.gz",
+      "blob_bytes": 8374606
+    },
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/raw_random177_linear_nearest_signature.csv.gz",
+      "blob_bytes": 8374606
+    }
+  ],
+  "excluded_new_payloads": 4,
+  "existing_LFS_pointer_blobs_unchanged": 2,
+  "full_pytest": {
+    "passed": 811,
+    "failed": 8,
+    "seconds": 196.45
+  },
+  "sandbox_permission_failure_rerun": {
+    "passed": 1,
+    "failed": 0
+  },
+  "remaining_repository_failures": 7,
+  "full_ruff_findings": 623,
+  "new_research_scripts_ruff": "passed",
+  "staged_diff_check": "passed"
+}

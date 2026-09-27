@@ -1,0 +1,31 @@
+{
+  "bootstrap": "2000, seed20260802, state -> case -> (sigma,repeat) within each displayed cell/bin; paired across estimators/metrics/P within that group",
+  "conditional_summary": "same hierarchy within each displayed cell/bin; sorted keys and seed paired across methods/P",
+  "density": "truth plus P-1 of177, P1..178; exact tie bounds unless potentially winning invalid fit",
+  "empty_bootstrap_support": "missing, never zero; counts saved",
+  "fixed_snr_bin_edges": [
+    0.0,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0,
+    100.0,
+    200.0,
+    500.0,
+    1000.0,
+    null
+  ],
+  "input_role": "Parent only; primary exact truth comparison only",
+  "invalid_random_pool_winner": "zero; explicit conservative joint rank/gate bounds if needed",
+  "noiseless": "separate; mathematical SNR infinity",
+  "predeclaration_sha256": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+  "runtime_citable": false
+}

@@ -71,9 +71,32 @@ under its local `archive/`; `RESULT_INDEX.md` is the current reading path.
   editable SVG, and 350-dpi PNG. `figure_catalog.json` and `captions.csv` identify
   source tables, denominators, uncertainty, caveats, and suggested placement.
 
-All study comparisons use the same candidate identities and paired noise.
-Publication candidates do not resolve the older k=4/k=10 operating-point or
-locked Phase-6 delta questions, and they do not complete the unexecuted E5 sweep.
+All study comparisons use the same candidate identities and paired noise. The
+E5 hydraulic/rung sweep is complete; current runtime authority and workload
+labels are in `docs/PROJECT_GUIDE.md`. The k=4/k=10 operating-point and Phase-6
+delta questions remain open, pending Tharun sign-off; the Phase-6 delta is
+unverifiable until then.
+
+## Candidate-density, review and sensor-count results (2026-09-26)
+
+The dated packages were relocated under `results/candidate_density/`. Their
+retained READMEs and manifests are unchanged; resolve historical root paths by
+inserting `candidate_density/` after `results/`.
+
+- `candidate_density/candidate_density_20260921/`: parent candidate-pool study
+  and post-hoc blindspot analysis.
+- `candidate_density/candidate_density_followup_20260923/`: new truth sites,
+  state-diversity comparison, and GF1 anchor evidence. Addendum 02 retains the
+  original GF1 failed verdict while authorising its tie-interval re-evaluation.
+- `candidate_density/candidate_density_wrapup_20260926_completion/`: reviewed
+  wrap-up tables and report/slide figures. Use `figures_reviewed/`.
+- `candidate_density/candidate_density_review_20260926_v2/`: claim tie-order
+  review and reviewed paper/presentation figures.
+- `candidate_density/sensor_count_20260926/`: descriptive sensor-count tables
+  and report/slide figures.
+
+See `docs/PROJECT_GUIDE.md` and `docs/FIGURE_GUIDE.md` for claim pools,
+denominators, confidence intervals, tie intervals, and evidence status.
 
 ## Previous generated evidence
 

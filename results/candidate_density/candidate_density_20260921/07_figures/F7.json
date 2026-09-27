@@ -1,0 +1,53 @@
+{
+  "aggregation": "median and interquartile range over retained rows",
+  "caption_draft": "Relative magnitude-error medians change less systematically than localisation accuracy as the pool expands. Lines show retained-row medians and ribbons show Q1-Q3, not confidence intervals. Headline magnitudes only; intermediate rungs include 50 chain-derived versions of each trial.",
+  "figure_id": "F7",
+  "filters": "headline magnitudes; finite relative magnitude errors",
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/figures.py",
+    "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+  },
+  "n_per_plotted_point": "1296 endpoint rows and 64800 chain-derived intermediate rows per estimator",
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_report.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_report.png",
+      "pixel_dimensions": [
+        2004,
+        1099
+      ]
+    },
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_slides.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F7_magnitude_error_slides.png",
+      "pixel_dimensions": [
+        2564,
+        1187
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+    },
+    {
+      "path": "results/candidate_density_20260921/06_tables/point_magnitude_error.csv",
+      "sha256": "d156295cca9f71dbd40e27528f1ff36fc3ebf2953e2dd6aa576c0857997897bf"
+    }
+  ],
+  "status": "declared",
+  "uncertainty": "IQR ribbon (Q1\u2013Q3), not a confidence interval"
+}

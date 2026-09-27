@@ -1,0 +1,56 @@
+{
+  "alt_text": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..20. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+  "caption": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..20. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_topk",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      7.09,
+      4.7
+    ],
+    "placement_scale": null
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_topk_report.pdf",
+      "sha256": "a33fdb30dd4ea840ae91f9ff11520265d89151253eb0ad0eb6c95d9a2024fc25"
+    },
+    {
+      "format": "svg",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_topk_report.svg",
+      "sha256": "c558cd88ea7b053ce87f7c400e5ceb0644e25de826d2cc527db798c610cf655e"
+    },
+    {
+      "dpi": 350,
+      "exported_bbox_inches": [
+        7.014285714285714,
+        4.325714285714286
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/report/F_topk_report.png",
+      "pixel_dimensions": [
+        2455,
+        1514
+      ],
+      "sha256": "efae3daeac4d440c7c5fd4d8b153672b0bfca15a0bd883111a634b50fc847e75"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "report",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

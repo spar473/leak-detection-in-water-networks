@@ -1,0 +1,22 @@
+{
+  "alt_text": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv.",
+  "caption": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv.",
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_partition",
+  "n": "1296 primary trials per estimator; map 54 per site",
+  "outputs": [
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_partition_report.pdf",
+      "sha256": "d204ac03fbc30c308dcdbf8ac00cf138c63a23b7795d8e0ec10f33e8371bd43f"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_partition_report.svg",
+      "sha256": "0816856dd5305dd2d1b0585aa83f726a9624515d9952b3c2ad3117069eb7a844"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_partition_report.png",
+      "sha256": "1c0a6e0d2f1a8c9fdb4dabe85daf49a52070a910ea03274227c2d04ea9d19793"
+    }
+  ],
+  "surface": "report"
+}

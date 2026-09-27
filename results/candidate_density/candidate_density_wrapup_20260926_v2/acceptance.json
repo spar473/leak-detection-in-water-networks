@@ -1,0 +1,17 @@
+{
+  "A1a_endpoints": {
+    "P1": "all five metrics and both tie ends exactly 1",
+    "P178": "every retained per-trial metric contained in exact tie-end bounds",
+    "failures": [],
+    "passed": true,
+    "trials": 3456
+  },
+  "A1b_chain_sampling": {
+    "failed_points": [],
+    "maximum_absolute_difference_to_tie_interval": 0.0015661819754727024,
+    "maximum_absolute_z": 0.46818726631727614,
+    "passed": true,
+    "points": 30,
+    "rule": "retained 50-chain mean in [analytic_low - 2*SE, analytic_high + 2*SE]; SE=SD(ddof=1)/sqrt(50)"
+  }
+}

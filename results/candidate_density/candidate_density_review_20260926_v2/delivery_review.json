@@ -1,0 +1,250 @@
+{
+  "additional_historical_delivery_checks": [
+    {
+      "actual_sha256": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+      "expected_sha256": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+      "historical_path": "results/candidate_density_wrapup_20260926_completion/proposed_claim_rows.csv",
+      "matched": true,
+      "resolved_path": "results/candidate_density/candidate_density_review_20260926_v2/proposed_claim_rows_before_review.csv",
+      "role": "pre-review snapshot"
+    },
+    {
+      "actual_sha256": "d99af4cb61990a3f94734b399c9f776f910892ba52dbbe78faaa26dd688cb6ff",
+      "expected_sha256": "d99af4cb61990a3f94734b399c9f776f910892ba52dbbe78faaa26dd688cb6ff",
+      "historical_path": "results/candidate_density_wrapup_20260926_completion/source_snapshot/sensor_count.py",
+      "matched": true,
+      "resolved_path": "results/candidate_density/candidate_density_wrapup_20260926_completion/source_snapshot/sensor_count.py",
+      "role": "unchanged historical delivery file"
+    },
+    {
+      "actual_sha256": "df743297cd3c6103262e38e0bb5f94a88935dfc8f96ce935b1a144ad611b19f2",
+      "expected_sha256": "df743297cd3c6103262e38e0bb5f94a88935dfc8f96ce935b1a144ad611b19f2",
+      "historical_path": "results/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_density.py",
+      "matched": true,
+      "resolved_path": "results/candidate_density/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_density.py",
+      "role": "unchanged historical delivery file"
+    },
+    {
+      "actual_sha256": "ec46ccd9803de6bde4bebd1d0a458d3800532d9c534c9cc11251514eb44d6eaf",
+      "expected_sha256": "ec46ccd9803de6bde4bebd1d0a458d3800532d9c534c9cc11251514eb44d6eaf",
+      "historical_path": "results/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_density_at_analysis.py",
+      "matched": true,
+      "resolved_path": "results/candidate_density/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_density_at_analysis.py",
+      "role": "unchanged historical delivery file"
+    },
+    {
+      "actual_sha256": "630b73d375b2a69a23fe793f462743b99ecf07fd0211640979199868ac84be9d",
+      "expected_sha256": "630b73d375b2a69a23fe793f462743b99ecf07fd0211640979199868ac84be9d",
+      "historical_path": "results/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_figures.py",
+      "matched": true,
+      "resolved_path": "results/candidate_density/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_figures.py",
+      "role": "unchanged historical delivery file"
+    },
+    {
+      "actual_sha256": "c54236bbcc8dfb332f136626a3552a55edde2f512fdd1ca9766ac82be560f798",
+      "expected_sha256": "c54236bbcc8dfb332f136626a3552a55edde2f512fdd1ca9766ac82be560f798",
+      "historical_path": "results/candidate_density_wrapup_20260926_completion/verification.json",
+      "matched": true,
+      "resolved_path": "results/candidate_density/candidate_density_wrapup_20260926_completion/verification.json",
+      "role": "unchanged historical delivery file"
+    }
+  ],
+  "all_additional_historical_delivery_checks_passed": true,
+  "all_declared_output_checks_passed": true,
+  "authorised_claim_after_sha256": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
+  "authorised_claim_before_sha256": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+  "checks": [
+    {
+      "actual": "fe7a4bf79d1123338ae111b79515bd4a0e5cbb33e5403fcea688fe7af03606c9",
+      "expected": "fe7a4bf79d1123338ae111b79515bd4a0e5cbb33e5403fcea688fe7af03606c9",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/README.md"
+    },
+    {
+      "actual": "3ad00ff189cfa2e37e935b4c01eb8bcb622bb26da8ff9598a1ab097449efd344",
+      "expected": "3ad00ff189cfa2e37e935b4c01eb8bcb622bb26da8ff9598a1ab097449efd344",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/analysis_plan.json"
+    },
+    {
+      "actual": "15bcce755ebaddfe758489c0bc79daa3d2ba62d53df84bbd62815f6a11d49488",
+      "expected": "15bcce755ebaddfe758489c0bc79daa3d2ba62d53df84bbd62815f6a11d49488",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/distance_tie_endpoints.csv"
+    },
+    {
+      "actual": "02a74acc3fe04ecbe9ccad329f092097c7f81151e5ec5b6754300998d4df675c",
+      "expected": "02a74acc3fe04ecbe9ccad329f092097c7f81151e5ec5b6754300998d4df675c",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/distance_tie_trials.csv.gz"
+    },
+    {
+      "actual": "159dce7084ab689c60724fb826c44128642782169a696e27900d2d05e3164991",
+      "expected": "159dce7084ab689c60724fb826c44128642782169a696e27900d2d05e3164991",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/partition_summary.csv"
+    },
+    {
+      "actual": "ac2da3cc37f063813bc40326c1bfea5d6f54ec544dfa11a07613e2e0a7482b05",
+      "expected": "ac2da3cc37f063813bc40326c1bfea5d6f54ec544dfa11a07613e2e0a7482b05",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/partition_trials_with_zone_size.csv.gz"
+    },
+    {
+      "actual": "419e72ad856892beffd0c682c7add4a5b8a304e2259b680ff9bc85d49ff2f641",
+      "expected": "419e72ad856892beffd0c682c7add4a5b8a304e2259b680ff9bc85d49ff2f641",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/previous_hash_checks.csv"
+    },
+    {
+      "actual": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
+      "expected": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/proposed_claim_rows.csv"
+    },
+    {
+      "actual": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+      "expected": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/proposed_claim_rows_before_review.csv"
+    },
+    {
+      "actual": "e6c7adcd5eedb340ec0657877c8d303ad10b6beeed53d92281d6c861a22d532c",
+      "expected": "e6c7adcd5eedb340ec0657877c8d303ad10b6beeed53d92281d6c861a22d532c",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/sensor_caption_addendum.json"
+    },
+    {
+      "actual": "50b6bef081c1d2f2940ecdd567f09d9a04f484c8149483bbe71b1b87465e8ff4",
+      "expected": "50b6bef081c1d2f2940ecdd567f09d9a04f484c8149483bbe71b1b87465e8ff4",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/singleton_zones.csv"
+    },
+    {
+      "actual": "b74db86b91f573aad23a010dc10bbb78020fee30b3c179cdb2bdc5dba22351ec",
+      "expected": "b74db86b91f573aad23a010dc10bbb78020fee30b3c179cdb2bdc5dba22351ec",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/tie_order_audit.csv"
+    },
+    {
+      "actual": "f9093c97b99d3dd3a21b6b295dba57ed0daaa140cdedc65b6335813e972d65a3",
+      "expected": "f9093c97b99d3dd3a21b6b295dba57ed0daaa140cdedc65b6335813e972d65a3",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/truth_zone_sizes.csv"
+    },
+    {
+      "actual": "680635679c462f281b78c681cbc097a61044aff476bb39bca67ecb1767e106bc",
+      "expected": "680635679c462f281b78c681cbc097a61044aff476bb39bca67ecb1767e106bc",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/zone_size_accuracy.csv"
+    },
+    {
+      "actual": "7d7951b3c418a69b2abb4fa6400f04ca0039ee4a6fd7012c5a2fc968c0a957f9",
+      "expected": "7d7951b3c418a69b2abb4fa6400f04ca0039ee4a6fd7012c5a2fc968c0a957f9",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.pdf"
+    },
+    {
+      "actual": "9dcd161259a5db0d69d6b05fd46b5b77b3d7c4842e892e23a3c920dd2d9ea3b2",
+      "expected": "9dcd161259a5db0d69d6b05fd46b5b77b3d7c4842e892e23a3c920dd2d9ea3b2",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.svg"
+    },
+    {
+      "actual": "dbe3cb6450c789e9e37b2495de021c95cfc6f645f74cacb2e89aa9d44593511d",
+      "expected": "dbe3cb6450c789e9e37b2495de021c95cfc6f645f74cacb2e89aa9d44593511d",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.png"
+    },
+    {
+      "actual": "1e1d86c5b12454df9a8ffbed0658baebfd3ffcb74fb49bc4f8a8799e09957a3d",
+      "expected": "1e1d86c5b12454df9a8ffbed0658baebfd3ffcb74fb49bc4f8a8799e09957a3d",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.pdf"
+    },
+    {
+      "actual": "9c004aae80cc5c07568f55428b07bbf4d2d4b9d389e542e8d6a032cb3947cff4",
+      "expected": "9c004aae80cc5c07568f55428b07bbf4d2d4b9d389e542e8d6a032cb3947cff4",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.svg"
+    },
+    {
+      "actual": "3bf90154e654ed672a30084ed41242d02f2593f3e09d492b77f8704bf4de2538",
+      "expected": "3bf90154e654ed672a30084ed41242d02f2593f3e09d492b77f8704bf4de2538",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.png"
+    },
+    {
+      "actual": "abcdf20fbf477cb4d3e7729a8e449368c91dfcad1dd9c002293e6ab882d566fb",
+      "expected": "abcdf20fbf477cb4d3e7729a8e449368c91dfcad1dd9c002293e6ab882d566fb",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/F_sensor_review.pdf"
+    },
+    {
+      "actual": "94d3596ff78bca279e79ad9b4b4910aeae4688ef305bff00fbe2eb0e76972424",
+      "expected": "94d3596ff78bca279e79ad9b4b4910aeae4688ef305bff00fbe2eb0e76972424",
+      "manifest": "results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/manifest.json",
+      "matched": true,
+      "path": "results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/F_sensor_review.png"
+    }
+  ],
+  "files": {
+    "results/candidate_density/candidate_density_review_20260926_v2/README.md": "fe7a4bf79d1123338ae111b79515bd4a0e5cbb33e5403fcea688fe7af03606c9",
+    "results/candidate_density/candidate_density_review_20260926_v2/analysis_plan.json": "3ad00ff189cfa2e37e935b4c01eb8bcb622bb26da8ff9598a1ab097449efd344",
+    "results/candidate_density/candidate_density_review_20260926_v2/distance_tie_endpoints.csv": "15bcce755ebaddfe758489c0bc79daa3d2ba62d53df84bbd62815f6a11d49488",
+    "results/candidate_density/candidate_density_review_20260926_v2/distance_tie_trials.csv.gz": "02a74acc3fe04ecbe9ccad329f092097c7f81151e5ec5b6754300998d4df675c",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.pdf": "1e1d86c5b12454df9a8ffbed0658baebfd3ffcb74fb49bc4f8a8799e09957a3d",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.png": "3bf90154e654ed672a30084ed41242d02f2593f3e09d492b77f8704bf4de2538",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_sensor_review.svg": "9c004aae80cc5c07568f55428b07bbf4d2d4b9d389e542e8d6a032cb3947cff4",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.pdf": "7d7951b3c418a69b2abb4fa6400f04ca0039ee4a6fd7012c5a2fc968c0a957f9",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.png": "dbe3cb6450c789e9e37b2495de021c95cfc6f645f74cacb2e89aa9d44593511d",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/F_zone_size.svg": "9dcd161259a5db0d69d6b05fd46b5b77b3d7c4842e892e23a3c920dd2d9ea3b2",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/paper/manifest.json": "25ca937bce4f279196127a7aefe9114152f2f1ab54112ef8697aacdf76a8edbe",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/F_sensor_review.pdf": "abcdf20fbf477cb4d3e7729a8e449368c91dfcad1dd9c002293e6ab882d566fb",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/F_sensor_review.png": "94d3596ff78bca279e79ad9b4b4910aeae4688ef305bff00fbe2eb0e76972424",
+    "results/candidate_density/candidate_density_review_20260926_v2/figures/presentation/manifest.json": "d798c21bde139d783f4d15e5d7c2136d44778c67c82f639c2e2dd2ea4b186fda",
+    "results/candidate_density/candidate_density_review_20260926_v2/manifest.json": "a39fc9a9dfd6d3ea32def2a3b69d8975cfeb06c9e20b77c0dff021170807ad13",
+    "results/candidate_density/candidate_density_review_20260926_v2/partition_summary.csv": "159dce7084ab689c60724fb826c44128642782169a696e27900d2d05e3164991",
+    "results/candidate_density/candidate_density_review_20260926_v2/partition_trials_with_zone_size.csv.gz": "ac2da3cc37f063813bc40326c1bfea5d6f54ec544dfa11a07613e2e0a7482b05",
+    "results/candidate_density/candidate_density_review_20260926_v2/previous_hash_checks.csv": "419e72ad856892beffd0c682c7add4a5b8a304e2259b680ff9bc85d49ff2f641",
+    "results/candidate_density/candidate_density_review_20260926_v2/proposed_claim_rows.csv": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
+    "results/candidate_density/candidate_density_review_20260926_v2/proposed_claim_rows_before_review.csv": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+    "results/candidate_density/candidate_density_review_20260926_v2/pytest_full.txt": "6d858c2ec57f241f434f5a54f4012ddbbcfcabbaaeb3a5671d5111dcca2b2ed3",
+    "results/candidate_density/candidate_density_review_20260926_v2/review_runner_at_calculation.py": "c8e21583a6c05e265f809a055f8b787949b2124762d99a1b039f16d912b97fad",
+    "results/candidate_density/candidate_density_review_20260926_v2/sensor_caption_addendum.json": "e6c7adcd5eedb340ec0657877c8d303ad10b6beeed53d92281d6c861a22d532c",
+    "results/candidate_density/candidate_density_review_20260926_v2/sensor_subset_tie_endpoints.csv": "462d061fa05f16385249d5af4690b9e4655c4f83e34e5a592aaa3156448d507b",
+    "results/candidate_density/candidate_density_review_20260926_v2/singleton_zones.csv": "50b6bef081c1d2f2940ecdd567f09d9a04f484c8149483bbe71b1b87465e8ff4",
+    "results/candidate_density/candidate_density_review_20260926_v2/tie_order_audit.csv": "b74db86b91f573aad23a010dc10bbb78020fee30b3c179cdb2bdc5dba22351ec",
+    "results/candidate_density/candidate_density_review_20260926_v2/truth_zone_sizes.csv": "f9093c97b99d3dd3a21b6b295dba57ed0daaa140cdedc65b6335813e972d65a3",
+    "results/candidate_density/candidate_density_review_20260926_v2/zone_size_accuracy.csv": "680635679c462f281b78c681cbc097a61044aff476bb39bca67ecb1767e106bc"
+  },
+  "saved_calculation_source_matches": true,
+  "verification": {
+    "full_pytest": "809 passed, 10 failed: 3 relocation paths, 7 inherited environment/frozen-evidence failures",
+    "full_ruff": "623 existing findings; new scripts clean",
+    "git_diff_check": "passed",
+    "targeted": "48 passed, 3 relocated-source-path failures"
+  },
+  "visual_QA": "paper zone-size, paper sensor and slide sensor PNG inspected; captions/axes/legend readable"
+}

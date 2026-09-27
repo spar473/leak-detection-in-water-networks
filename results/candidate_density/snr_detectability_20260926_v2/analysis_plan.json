@@ -1,0 +1,49 @@
+{
+  "approval": "Kevin's revised G-head and authority to continue, 2026-09-26",
+  "arms": [
+    "parent",
+    "exact_reduced"
+  ],
+  "larger_magnitudes": "covered by approved smallest-magnitude worst-case assumption",
+  "magnitude_fraction": 0.001,
+  "predeclaration_sha256": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+  "production": {
+    "root_tolerance": 1e-12,
+    "tolerance": 1e-06
+  },
+  "rule": "max(abs(prod-tight)) <= 0.01*min(abs(tight)) over12 sensors",
+  "runtime_citable": false,
+  "sensors": [
+    "PN0019",
+    "PN0048",
+    "PN0082",
+    "PN0097",
+    "PN0332",
+    "PN0340",
+    "PN0466",
+    "PN0520",
+    "PN0626",
+    "PN0654",
+    "PN0666",
+    "PN0743"
+  ],
+  "states": [
+    195,
+    34,
+    114
+  ],
+  "stop": "first failing comparison, no pilot",
+  "tightening": 1000,
+  "truths": [
+    "PN0399",
+    "PN0048",
+    "PN0609",
+    "PN0192",
+    "PN0520",
+    "PN0466",
+    "PN0344",
+    "PN0019",
+    "PN0061"
+  ],
+  "zero_minimum": "include zeros without flooring"
+}

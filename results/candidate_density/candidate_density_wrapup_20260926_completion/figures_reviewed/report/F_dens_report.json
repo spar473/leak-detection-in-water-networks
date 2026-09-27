@@ -1,0 +1,56 @@
+{
+  "alt_text": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+  "caption": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_dens",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      7.09,
+      4.7
+    ],
+    "placement_scale": null
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_dens_report.pdf",
+      "sha256": "28c5a5381c4200b2c516b2ca00a24c88961e7a1e85c4aed97f2b1943b5eb2a85"
+    },
+    {
+      "format": "svg",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_dens_report.svg",
+      "sha256": "2d8df2a8611e1f8fa7959b7e0777d81ab93e28e7ea22959aa406f7600c3bad45"
+    },
+    {
+      "dpi": 350,
+      "exported_bbox_inches": [
+        7.122857142857143,
+        4.508571428571429
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_dens_report.png",
+      "pixel_dimensions": [
+        2493,
+        1578
+      ],
+      "sha256": "f92c75ef0e60a5f14e11fb6941bec6cc979cccd924f90021708468c4a98ed07e"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "report",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

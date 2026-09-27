@@ -1,0 +1,18 @@
+{
+  "alt_text": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..10. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+  "caption": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..10. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_topk",
+  "n": "1296 primary trials per estimator; map 54 per site",
+  "outputs": [
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_topk_slides.pdf",
+      "sha256": "4b1218df0b6bc531c10dd119b9250fc2d0a19c161f9926a1147845e8c0704fb7"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_v2/figures/F_topk_slides.png",
+      "sha256": "7a4f4ba1e6bd46d1abd05739d4f97b2fd7fce157979bbeb326f4dd31e1617e82"
+    }
+  ],
+  "surface": "slides"
+}

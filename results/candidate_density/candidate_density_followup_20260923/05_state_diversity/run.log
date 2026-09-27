@@ -1,0 +1,139 @@
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 1/40 states
+state_diversity: 2/40 states
+state_diversity: 3/40 states
+state_diversity: 4/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 5/40 states
+state_diversity: 6/40 states
+state_diversity: 7/40 states
+state_diversity: 8/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 9/40 states
+state_diversity: 10/40 states
+state_diversity: 11/40 states
+state_diversity: 12/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 13/40 states
+state_diversity: 14/40 states
+state_diversity: 15/40 states
+state_diversity: 16/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 17/40 states
+state_diversity: 18/40 states
+state_diversity: 19/40 states
+state_diversity: 20/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 21/40 states
+state_diversity: 22/40 states
+state_diversity: 23/40 states
+state_diversity: 24/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 25/40 states
+state_diversity: 26/40 states
+state_diversity: 27/40 states
+state_diversity: 28/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 29/40 states
+state_diversity: 30/40 states
+state_diversity: 31/40 states
+state_diversity: 32/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 33/40 states
+state_diversity: 34/40 states
+state_diversity: 35/40 states
+state_diversity: 36/40 states
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+    exact_reduced: state 1/1
+state_diversity: 37/40 states
+state_diversity: 38/40 states
+state_diversity: 39/40 states
+state_diversity: 40/40 states
+warning: could not open directory '.pytest-tmp-e5-full/': Permission denied
+warning: could not open directory '.pytest-tmp-e5-rerun-final/': Permission denied
+warning: could not open directory '.pytest-tmp-e5-rerun-targeted/': Permission denied
+warning: could not open directory '.pytest-tmp-phase9-closeout/': Permission denied
+warning: could not open directory '.pytest-tmp-e5-full/': Permission denied
+warning: could not open directory '.pytest-tmp-e5-rerun-final/': Permission denied
+warning: could not open directory '.pytest-tmp-e5-rerun-targeted/': Permission denied
+warning: could not open directory '.pytest-tmp-phase9-closeout/': Permission denied
+{
+  "gates": {
+    "GF0": true,
+    "GQ0": true,
+    "GQ1": true
+  },
+  "C3": {
+    "claim": "C3: linear top-1 at P = 178 minus P = 9 across 40 new demand states, headline magnitudes",
+    "bootstrap": {
+      "implementation": "paired_contrast_bootstrap",
+      "B": 2000,
+      "seed": 20260802,
+      "clustering": "state_id -> case_id -> sigma"
+    },
+    "macro_top1_p9": 0.6018518518518519,
+    "macro_top1_p178": 0.35570987654320985,
+    "macro_difference": -0.246141975308642,
+    "point_estimate": -0.24614197530864196,
+    "ci_low": -0.27253086419753086,
+    "ci_high": -0.2205208333333334,
+    "n_states": 40,
+    "verdict": "supported",
+    "per_state_difference": {
+      "min": -0.38271604938271603,
+      "median": -0.23765432098765438,
+      "max": -0.11728395061728397,
+      "share_negative": 1.0
+    },
+    "strong_location_split": {
+      "PN0019_PN0048": {
+        "top1_p9": 0.9743055555555555,
+        "top1_p178": 0.9659722222222222
+      },
+      "other_seven": {
+        "top1_p9": 0.49543650793650795,
+        "top1_p178": 0.18134920634920634
+      }
+    },
+    "noiseless_p178_top1_across_states": {
+      "min": 0.7777777777777778,
+      "median": 0.7777777777777778,
+      "max": 0.8148148148148148
+    }
+  }
+}

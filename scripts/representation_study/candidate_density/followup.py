@@ -72,7 +72,7 @@ PREDECLARATION_SHA256 = "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100b
 #: Addendum 2 revises GF1's nonlinear rank test to the truth's tie-block interval.
 ADDENDUM_02 = ROOT / "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_02.md"
 ADDENDUM_02_SHA256 = "e02095d8e0d9a7f0bf483fed6a45b3e8f7780522c497b4515d768c3f8616b60d"
-OUTPUT = ROOT / "results/candidate_density_followup_20260923"
+OUTPUT = ROOT / "results/candidate_density/candidate_density_followup_20260923"
 DESIGN_DIR = OUTPUT / "01_design"
 GF1_DIR = OUTPUT / "02_gf1_anchor"
 RUN_DIR = OUTPUT / "03_inference"

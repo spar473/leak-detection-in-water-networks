@@ -1,0 +1,51 @@
+{
+  "base_analysis_manifest": {
+    "path": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+    "sha256": "ec4bb7dde49cd684ceb42649be3243c0f377ad01a9e63918976a489d84721637"
+  },
+  "branch": "s2-research-final",
+  "code_commit": "4d77c84b10f6a401baa38acd08235a4df3d80e55",
+  "completion_manifest": {
+    "path": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+    "sha256": "71d896ac4a47bceb3dd801a9f4b3072512e3abcbd47de5edb4fb07121f38753a"
+  },
+  "delivery_outputs_sha256": {
+    "results/candidate_density_wrapup_20260926_completion/proposed_claim_rows.csv": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+    "results/candidate_density_wrapup_20260926_completion/source_snapshot/sensor_count.py": "d99af4cb61990a3f94734b399c9f776f910892ba52dbbe78faaa26dd688cb6ff",
+    "results/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_density.py": "df743297cd3c6103262e38e0bb5f94a88935dfc8f96ce935b1a144ad611b19f2",
+    "results/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_density_at_analysis.py": "ec46ccd9803de6bde4bebd1d0a458d3800532d9c534c9cc11251514eb44d6eaf",
+    "results/candidate_density_wrapup_20260926_completion/source_snapshot/wrapup_figures.py": "630b73d375b2a69a23fe793f462743b99ecf07fd0211640979199868ac84be9d",
+    "results/candidate_density_wrapup_20260926_completion/verification.json": "c54236bbcc8dfb332f136626a3552a55edde2f512fdd1ca9766ac82be560f798"
+  },
+  "layout_attempts": "Earlier figures/ directories in base and completion packages are preserved; use completion/figures_reviewed/",
+  "no_staging_committing_or_pushing": true,
+  "predeclaration": {
+    "path": "docs/CANDIDATE_DENSITY_SNR_PREDECLARATION.md",
+    "sha256": "e156b891b478f8c0454def67f3bf6788cb41f4c08640405fac9a145f9c024b68",
+    "status": "draft; unrun"
+  },
+  "reviewed_figure_manifests": [
+    {
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/report/manifest.json",
+      "sha256": "27fe5b1aaacd1ff6570f27d6ba519725c115aa771c69dfcbb097d6fbacf62ab0"
+    },
+    {
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/manifest.json",
+      "sha256": "bf99836528958e7094bc972f2ac8f5ab32219375948483d81ceb223d8fbaf715"
+    },
+    {
+      "path": "results/sensor_count_20260926/figures/report/manifest.json",
+      "sha256": "40e215f27a740977bce6e7724f7bad5905ed8202b6dddd14572cb02215ae43c3"
+    },
+    {
+      "path": "results/sensor_count_20260926/figures/slides/manifest.json",
+      "sha256": "7f67eaecea92f28465716c730227ee81426b3063a5a2ee4d56c0d60a35c91075"
+    }
+  ],
+  "runtime_citable": false,
+  "sensor_manifest": {
+    "path": "results/sensor_count_20260926/manifest.json",
+    "sha256": "76f448f763b259362940091717269a45bc1cbc4d2573111c395808a3336cee05"
+  },
+  "status": "complete Stage1 and authorised Stage4; Stage2 draft awaiting approval"
+}

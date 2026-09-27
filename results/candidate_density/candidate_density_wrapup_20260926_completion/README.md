@@ -1,0 +1,5 @@
+# Wrap-up completion and reviewed figures
+
+Post-hoc descriptive. Primary analyses and raw values remain in `../candidate_density_wrapup_20260926_v2/`; no inference or gate change. This package completes the original A3 k1..20 requirement, adds the retained noiseless-miss ranks to A5, and indexes every reported rank-derived CSV source. `tie_order_audit.csv` is the exhaustive list of changed reported cells, including old value, both endpoints and signed changes. Burden values are explicit truth-first/last scenarios, not global tie-order extrema. Forty-state raw ranks have no retained full scores; their point-accuracy claim is unchanged.
+
+`figures/report/` and `figures/slides/` are the reviewed surfaces. Their separate manifests retain captions, data hashes, layout and uncertainty. The first map render in the source package is preserved as a layout attempt; use this suite. Every plotted value is read from retained files. No report or slide deck was supplied, so embedding at final placed size is not verified.

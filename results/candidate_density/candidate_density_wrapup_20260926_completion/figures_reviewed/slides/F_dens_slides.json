@@ -1,0 +1,51 @@
+{
+  "alt_text": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+  "caption": "Post-hoc descriptive random pools contain truth plus P-1 uniformly sampled candidates from 177. Bold means use the optimistic tie endpoint; hatching spans the pessimistic and optimistic tie means. Shading is a 95% hierarchical bootstrap CI for the displayed mean. Thin site curves retain all nine truths. The thin fixed-nine analytic reference and retained markers use nine fixed truths plus P-9 from 169. Marker bars at P20/45/90 are 5th\u201395th chain percentiles, not CIs; P9 is a fixed pool. Markers are attached to that reference, not the 177-candidate curve.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_dens",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      9.0,
+      4.7
+    ],
+    "placement_scale": 1.0
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_dens_slides.pdf",
+      "sha256": "4d9183c21e24a99cc91cbf34154b70584dfc89a892a6e0ed9f27c8405be25f59"
+    },
+    {
+      "dpi": 300,
+      "exported_bbox_inches": [
+        9.0,
+        4.7
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_dens_slides.png",
+      "pixel_dimensions": [
+        2700,
+        1410
+      ],
+      "sha256": "73463aa38614aa187e32d5071841761381c7cdeeb722b0b315f506f904210348"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "slides",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

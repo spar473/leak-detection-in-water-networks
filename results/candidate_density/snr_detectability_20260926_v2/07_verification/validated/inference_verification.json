@@ -1,0 +1,352 @@
+{
+  "passed": true,
+  "checks": {
+    "pool_178_and_nine_truths": 1,
+    "complete_checkpoint_line": 4752,
+    "paired_attempt_passed": 4752,
+    "two_estimators_per_pair": 4752,
+    "unique_and_declared_key": 9504,
+    "canonical_178_candidate_records": 9504,
+    "finite_12_sensor_vectors": 9504,
+    "clean_noise_observation_hashes": 9504,
+    "retained_bank_scaled_common_draws": 9504,
+    "SNR_RMS_metres_over_sigma_metres": 9504,
+    "winner_gate_and_rank": 9504,
+    "probability_and_tie_interval": 47520,
+    "rank_distance_point_score": 47520,
+    "anchor_reused_only_covered_cells": 9504,
+    "nonlinear_winner_strict_continuity": 4752,
+    "paired_observations_identical": 4752,
+    "phase_pair_count": 3,
+    "full_raw_optimizer_and_verifier_records": 4554,
+    "full_approved_grid_exactly_once": 1,
+    "216_physical_truth_cases": 1,
+    "completed_manifest_input_sha256": 7,
+    "completed_manifest_output_sha256": 25,
+    "completed_manifest_source_sha256": 10,
+    "approved_declaration_SHA": 1
+  },
+  "failures": [],
+  "totals": {
+    "linear_nearest_signature": 4752,
+    "candidate_records": 1691712,
+    "nonlinear_one_sparse": 4752,
+    "anchor_pairs": 162,
+    "pilot_pairs": 36,
+    "full_pairs": 4554
+  },
+  "diagnostics": {
+    "linear_nearest_signature": {
+      "n_unacceptable_fits": 0,
+      "n_candidate_verification_failures": 0,
+      "bounded_fallbacks": 0,
+      "candidate_function_evaluations": 0,
+      "winner_relative_continuity_not_applicable": 4752
+    },
+    "nonlinear_one_sparse": {
+      "n_unacceptable_fits": 453,
+      "n_candidate_verification_failures": 2,
+      "bounded_fallbacks": 3,
+      "candidate_function_evaluations": 15366491,
+      "max_winner_relative_continuity": 9.925676561711304e-10
+    }
+  },
+  "hash_checks": [
+    {
+      "role": "input_sha256",
+      "path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation/noise_realizations.npy",
+      "expected": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6",
+      "actual": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6",
+      "passed": true
+    },
+    {
+      "role": "input_sha256",
+      "path": "docs/CANDIDATE_DENSITY_SNR_PREDECLARATION_V2.md",
+      "expected": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+      "actual": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+      "passed": true
+    },
+    {
+      "role": "input_sha256",
+      "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy",
+      "expected": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+      "actual": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+      "passed": true
+    },
+    {
+      "role": "input_sha256",
+      "path": "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/candidate_records.jsonl",
+      "expected": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+      "actual": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+      "passed": true
+    },
+    {
+      "role": "input_sha256",
+      "path": "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/gf1_addendum02_summary.json",
+      "expected": "b3db0b8be75f1af18e1483fa61b714fde499bd1ecac82f97b2a3ba1a0c8a6fdc",
+      "actual": "b3db0b8be75f1af18e1483fa61b714fde499bd1ecac82f97b2a3ba1a0c8a6fdc",
+      "passed": true
+    },
+    {
+      "role": "input_sha256",
+      "path": "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/manifest.json",
+      "expected": "096233073480408a4f708fabec7532f2a8c94d70ca8783bb0236df748ddb0ea4",
+      "actual": "096233073480408a4f708fabec7532f2a8c94d70ca8783bb0236df748ddb0ea4",
+      "passed": true
+    },
+    {
+      "role": "input_sha256",
+      "path": "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/trial_rows.csv",
+      "expected": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0",
+      "actual": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/01_g_head/comparisons.csv",
+      "expected": "eda83416281a59de66eb1e64df745fd0a7de1632ce99322659a9109de85a8705",
+      "actual": "eda83416281a59de66eb1e64df745fd0a7de1632ce99322659a9109de85a8705",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/01_g_head/signals_and_diagnostics.json",
+      "expected": "c8b611e0e5e11e2f223c34a1210e066ac60f8b22a5702d1ae3e0f15bc82c61ac",
+      "actual": "c8b611e0e5e11e2f223c34a1210e066ac60f8b22a5702d1ae3e0f15bc82c61ac",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/01_g_head/verdict.json",
+      "expected": "1cc6c873fb3966cf60991d5dbef205b08e38680a43b8bcf4f13608e5e1ba4181",
+      "actual": "1cc6c873fb3966cf60991d5dbef205b08e38680a43b8bcf4f13608e5e1ba4181",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/02_g_anchor/trial_bundles.jsonl",
+      "expected": "2a8fa8f06df20356a6d90c9463603c37da51af72d1235d1eceb237fe5c64d48f",
+      "actual": "2a8fa8f06df20356a6d90c9463603c37da51af72d1235d1eceb237fe5c64d48f",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/02_g_anchor/verdict.json",
+      "expected": "be53b7f0125fa7de102d5885ce213b704ee7376245546c8c7052e1f8b2c2225e",
+      "actual": "be53b7f0125fa7de102d5885ce213b704ee7376245546c8c7052e1f8b2c2225e",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/inference_manifest_at_pilot_completion.json",
+      "expected": "374c560e9d42566921c0a18d1df4d064905b74512e8cf5a18e19081adbfd8f63",
+      "actual": "374c560e9d42566921c0a18d1df4d064905b74512e8cf5a18e19081adbfd8f63",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/new_trial_rows.csv",
+      "expected": "6b2a8c5576385bd825e249662daecde1c201a3943df2467125c0b3beae148697",
+      "actual": "6b2a8c5576385bd825e249662daecde1c201a3943df2467125c0b3beae148697",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/plan.json",
+      "expected": "de025a11055c91f484878a132e45b93d57a08ddb5a152d153620ea71952a8d0a",
+      "actual": "de025a11055c91f484878a132e45b93d57a08ddb5a152d153620ea71952a8d0a",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/trial_bundles.jsonl",
+      "expected": "d1ff9668f618147eee7b0cab26e978ff8552b16c67e391a7bd5d957140781496",
+      "actual": "d1ff9668f618147eee7b0cab26e978ff8552b16c67e391a7bd5d957140781496",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/verdict.json",
+      "expected": "dc4a51228dbdfecc62a4b997e4b9d912a41ff8f784df29ae9561469b19435f77",
+      "actual": "dc4a51228dbdfecc62a4b997e4b9d912a41ff8f784df29ae9561469b19435f77",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/new_trial_rows.csv",
+      "expected": "f16630f2dd3a7a78b66e8ed264f008a8733ca5302f4dbb95166c336fbd65c54f",
+      "actual": "f16630f2dd3a7a78b66e8ed264f008a8733ca5302f4dbb95166c336fbd65c54f",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/trial_bundles.jsonl",
+      "expected": "8d180ae3a91bb8b3bc35e2414a28aa046415f10facad2ffd94bceb7c0454daf5",
+      "actual": "8d180ae3a91bb8b3bc35e2414a28aa046415f10facad2ffd94bceb7c0454daf5",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/03_pilot/verdict.json",
+      "expected": "e47994100bf9046547d9c62a12a299a37ffb5c20fd8a4b5136a440fec8e07cf5",
+      "actual": "e47994100bf9046547d9c62a12a299a37ffb5c20fd8a4b5136a440fec8e07cf5",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/04_full/recording_QA_first_three.json",
+      "expected": "019b6331b65fb3eb3ad017cbb3f592b5bad324b0677a7093664b8dee24133c28",
+      "actual": "019b6331b65fb3eb3ad017cbb3f592b5bad324b0677a7093664b8dee24133c28",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/04_full/trial_bundles.jsonl",
+      "expected": "153d4cc060ca4a4109ee9422c5e8ebc0ca20ed68eb6ffccb26e4ab6683a110ea",
+      "actual": "153d4cc060ca4a4109ee9422c5e8ebc0ca20ed68eb6ffccb26e4ab6683a110ea",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/04_full/verdict.json",
+      "expected": "9c6ea7543985e7e1087553454f5ac9486474262b32edd8a0a544e128b93afaab",
+      "actual": "9c6ea7543985e7e1087553454f5ac9486474262b32edd8a0a544e128b93afaab",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/README.md",
+      "expected": "f72b926e956eb2197c0a49e73305630a92dcf312da370e8262a00711f7960c6c",
+      "actual": "f72b926e956eb2197c0a49e73305630a92dcf312da370e8262a00711f7960c6c",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/analysis_plan.json",
+      "expected": "a2e90c59e18209a805b7d48d98b70156d01aa5fd06dc5172aac997412af7f637",
+      "actual": "a2e90c59e18209a805b7d48d98b70156d01aa5fd06dc5172aac997412af7f637",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/g_head_manifest_at_completion.json",
+      "expected": "52e4ceae2c28fce96a08ff175d7b08fdddffc86a7df4a2f1b1c1e294da32af48",
+      "actual": "52e4ceae2c28fce96a08ff175d7b08fdddffc86a7df4a2f1b1c1e294da32af48",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/inference_plan.json",
+      "expected": "571f2f44222db03800a481027297193a95bf62c4db5f1b72581a645505065252",
+      "actual": "571f2f44222db03800a481027297193a95bf62c4db5f1b72581a645505065252",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/narrative_errata.json",
+      "expected": "9a71ab58eda1c8f7470f7919d8d04958b058c3f4e5568ad260e57505badced60",
+      "actual": "9a71ab58eda1c8f7470f7919d8d04958b058c3f4e5568ad260e57505badced60",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/snr_detectability_at_Ghead.py",
+      "expected": "3492bc9bbc07c79b527bdb083182573311e83136923815a00d1dbfdeee90aa09",
+      "actual": "3492bc9bbc07c79b527bdb083182573311e83136923815a00d1dbfdeee90aa09",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/snr_inference_at_full.py",
+      "expected": "53639fab4400b6e5e58dee8dd3eb534d23484a5408db99620dcea794288dcc98",
+      "actual": "53639fab4400b6e5e58dee8dd3eb534d23484a5408db99620dcea794288dcc98",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/snr_inference_at_key_replay.py",
+      "expected": "5637a14be3a1cef92721b48876cde66a8b8752de9ed6daa9da91c4b385ec65fc",
+      "actual": "5637a14be3a1cef92721b48876cde66a8b8752de9ed6daa9da91c4b385ec65fc",
+      "passed": true
+    },
+    {
+      "role": "output_sha256",
+      "path": "results/candidate_density/snr_detectability_20260926_v2/snr_inference_at_pilot.py",
+      "expected": "d91aec42488cd5c1f422d0d71e5c2a01cccef32c2975e0f141cd0008b3bef76c",
+      "actual": "d91aec42488cd5c1f422d0d71e5c2a01cccef32c2975e0f141cd0008b3bef76c",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "forward-model-refined/core/solver.py",
+      "expected": "7d848589e3bbe7903f0613d19d85cbf20a2dd0d8db7cae67317b60fe5047a34c",
+      "actual": "7d848589e3bbe7903f0613d19d85cbf20a2dd0d8db7cae67317b60fe5047a34c",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/representation_study/arms.py",
+      "expected": "10a83e579ff1e9a641e78a782e02d7fc9b0340ea54b7d7ca6248c7c23f06b746",
+      "actual": "10a83e579ff1e9a641e78a782e02d7fc9b0340ea54b7d7ca6248c7c23f06b746",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/representation_study/candidate_density/selection.py",
+      "expected": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "actual": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/representation_study/candidate_density/snr_inference.py",
+      "expected": "53639fab4400b6e5e58dee8dd3eb534d23484a5408db99620dcea794288dcc98",
+      "actual": "53639fab4400b6e5e58dee8dd3eb534d23484a5408db99620dcea794288dcc98",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/representation_study/candidate_density/stage1.py",
+      "expected": "83a666563b8024d16c3dfdac99c9234a44e3a3220e4bfc1b6b84194dce1ba7e2",
+      "actual": "83a666563b8024d16c3dfdac99c9234a44e3a3220e4bfc1b6b84194dce1ba7e2",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/representation_study/config.py",
+      "expected": "7012a027d8b016dfd79b0542245dc92d2d16680133c2e6c22aeb69576936c250",
+      "actual": "7012a027d8b016dfd79b0542245dc92d2d16680133c2e6c22aeb69576936c250",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/representation_study/noise.py",
+      "expected": "d75b237751454aee0ec46fbd3758cbaf99e5e9b35f6e8985c157ec4fecf6e954",
+      "actual": "d75b237751454aee0ec46fbd3758cbaf99e5e9b35f6e8985c157ec4fecf6e954",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/representation_study/probes.py",
+      "expected": "7ef3186bac05ea0980008932b5c760cbdbcb230dafe19b1b135ff41810ba18a6",
+      "actual": "7ef3186bac05ea0980008932b5c760cbdbcb230dafe19b1b135ff41810ba18a6",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/research_pipeline/nonlinear_estimation.py",
+      "expected": "78d675b0248f992e62b300e7dfb2d1cf55364edff5b2955c8c36a268f179da22",
+      "actual": "78d675b0248f992e62b300e7dfb2d1cf55364edff5b2955c8c36a268f179da22",
+      "passed": true
+    },
+    {
+      "role": "source_sha256",
+      "path": "scripts/research_pipeline/packed_comparison.py",
+      "expected": "180595c1ef1cf7bb1a4da63a81070afddcbc614dfb9e4ed1b41b8ae42df2b151",
+      "actual": "180595c1ef1cf7bb1a4da63a81070afddcbc614dfb9e4ed1b41b8ae42df2b151",
+      "passed": true
+    }
+  ],
+  "scope": "all stored paired attempts and all candidates; no hydraulic refits; derived tables/figures checked separately",
+  "source_sha256": "5225d3d6060214c24f97ab065d33f2f5d339ce19ec0d244a241bb7a8958000b4"
+}

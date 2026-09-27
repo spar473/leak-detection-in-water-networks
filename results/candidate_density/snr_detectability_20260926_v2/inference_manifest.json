@@ -1,0 +1,996 @@
+{
+  "analysis_plan_sha256": "571f2f44222db03800a481027297193a95bf62c4db5f1b72581a645505065252",
+  "bootstrap": {
+    "B": 2000,
+    "clustering": "state_id -> case_id -> (sigma_mm, replicate)",
+    "confidence": 0.95,
+    "seed": 20260802
+  },
+  "branch": "s2-research-final",
+  "code_commit": "4d77c84b10f6a401baa38acd08235a4df3d80e55",
+  "corrected_pilot_key_verdict": {
+    "changed_winners": 6,
+    "changes": [
+      {
+        "case_id": "s195_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0609_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0340",
+        "old_keys": [
+          195,
+          6,
+          0
+        ],
+        "old_winner": "PN0340",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0609_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0609",
+        "old_keys": [
+          195,
+          6,
+          -1
+        ],
+        "old_winner": "PN0609",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0048_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0340",
+        "old_keys": [
+          195,
+          3,
+          0
+        ],
+        "old_winner": "PN0340",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0048_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0048",
+        "old_keys": [
+          195,
+          3,
+          -1
+        ],
+        "old_winner": "PN0048",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0609_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0340",
+        "old_keys": [
+          195,
+          6,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0340",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0061_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0692",
+        "old_keys": [
+          195,
+          24,
+          0
+        ],
+        "old_winner": "PN0295",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": true,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0061_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0488",
+        "old_keys": [
+          195,
+          24,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0596",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": true,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0048_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0332",
+        "old_keys": [
+          195,
+          3,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0332",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0048_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0738",
+        "old_keys": [
+          34,
+          3,
+          0
+        ],
+        "old_winner": "PN0013",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": true,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0048_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0421",
+        "old_keys": [
+          34,
+          3,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0681",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": true,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s195_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s195_PN0061_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0061",
+        "old_keys": [
+          195,
+          24,
+          -1
+        ],
+        "old_winner": "PN0061",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0048_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0048",
+        "old_keys": [
+          34,
+          3,
+          -1
+        ],
+        "old_winner": "PN0048",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0609_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0666",
+        "old_keys": [
+          34,
+          6,
+          0
+        ],
+        "old_winner": "PN0666",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0609_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0609",
+        "old_keys": [
+          34,
+          6,
+          -1
+        ],
+        "old_winner": "PN0609",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0061_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0340",
+        "old_keys": [
+          34,
+          24,
+          0
+        ],
+        "old_winner": "PN0340",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0061_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0061",
+        "old_keys": [
+          34,
+          24,
+          -1
+        ],
+        "old_winner": "PN0061",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0609_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0666",
+        "old_keys": [
+          34,
+          6,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0666",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0048_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0097",
+        "old_keys": [
+          114,
+          3,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0097",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0048_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0048",
+        "old_keys": [
+          114,
+          3,
+          0
+        ],
+        "old_winner": "PN0048",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0048_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0048_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0048",
+        "old_keys": [
+          114,
+          3,
+          -1
+        ],
+        "old_winner": "PN0048",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s34_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s34_PN0061_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0340",
+        "old_keys": [
+          34,
+          24,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0340",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0609_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0085",
+        "old_keys": [
+          114,
+          6,
+          0
+        ],
+        "old_winner": "PN0596",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": true,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0609_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0208",
+        "old_keys": [
+          114,
+          6,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0288",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": true,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0609_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0609_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0609",
+        "old_keys": [
+          114,
+          6,
+          -1
+        ],
+        "old_winner": "PN0609",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0061_f0.0010",
+          0.0,
+          -1,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0061",
+        "old_keys": [
+          114,
+          24,
+          -1
+        ],
+        "old_winner": "PN0061",
+        "replicate": -1,
+        "sigma_mm": 0.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0061_f0.0010",
+          0.1,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0019",
+        "old_keys": [
+          114,
+          24,
+          0
+        ],
+        "old_winner": "PN0019",
+        "replicate": 0,
+        "sigma_mm": 0.1,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      },
+      {
+        "case_id": "s114_PN0061_f0.0010",
+        "fits_unchanged": true,
+        "new_keys": [
+          "snr",
+          "s114_PN0061_f0.0010",
+          1.0,
+          0,
+          "nonlinear_one_sparse",
+          20260907
+        ],
+        "new_winner": "PN0019",
+        "old_keys": [
+          114,
+          24,
+          0,
+          "sensor_noise_1mm"
+        ],
+        "old_winner": "PN0019",
+        "replicate": 0,
+        "sigma_mm": 1.0,
+        "winner_changed": false,
+        "winner_gate_passed": true
+      }
+    ],
+    "fits_unchanged": true,
+    "inference_rerun": false,
+    "new_magnitude_nonlinear_key_rows": 27,
+    "paired_trials": 36,
+    "passed": true,
+    "replay_generator_sha256": "5637a14be3a1cef92721b48876cde66a8b8752de9ed6daa9da91c4b385ec65fc",
+    "source_sha256": "8d180ae3a91bb8b3bc35e2414a28aa046415f10facad2ffd94bceb7c0454daf5"
+  },
+  "created_at": "2026-09-26T02:34:57.153864+00:00",
+  "environment": {
+    "numpy": "2.5.1",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "evidence_status": "approved prospective descriptive",
+  "input_sha256": {
+    "data/network_design/titahi_bay_gloaming_hill/localisation_validation/noise_realizations.npy": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6",
+    "docs/CANDIDATE_DENSITY_SNR_PREDECLARATION_V2.md": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+    "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/candidate_records.jsonl": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+    "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/gf1_addendum02_summary.json": "b3db0b8be75f1af18e1483fa61b714fde499bd1ecac82f97b2a3ba1a0c8a6fdc",
+    "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/manifest.json": "096233073480408a4f708fabec7532f2a8c94d70ca8783bb0236df748ddb0ea4",
+    "results/candidate_density/candidate_density_followup_20260923/02_gf1_anchor/trial_rows.csv": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0"
+  },
+  "output_sha256": {
+    "results/candidate_density/snr_detectability_20260926_v2/01_g_head/comparisons.csv": "eda83416281a59de66eb1e64df745fd0a7de1632ce99322659a9109de85a8705",
+    "results/candidate_density/snr_detectability_20260926_v2/01_g_head/signals_and_diagnostics.json": "c8b611e0e5e11e2f223c34a1210e066ac60f8b22a5702d1ae3e0f15bc82c61ac",
+    "results/candidate_density/snr_detectability_20260926_v2/01_g_head/verdict.json": "1cc6c873fb3966cf60991d5dbef205b08e38680a43b8bcf4f13608e5e1ba4181",
+    "results/candidate_density/snr_detectability_20260926_v2/02_g_anchor/trial_bundles.jsonl": "2a8fa8f06df20356a6d90c9463603c37da51af72d1235d1eceb237fe5c64d48f",
+    "results/candidate_density/snr_detectability_20260926_v2/02_g_anchor/verdict.json": "be53b7f0125fa7de102d5885ce213b704ee7376245546c8c7052e1f8b2c2225e",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/inference_manifest_at_pilot_completion.json": "374c560e9d42566921c0a18d1df4d064905b74512e8cf5a18e19081adbfd8f63",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/new_trial_rows.csv": "6b2a8c5576385bd825e249662daecde1c201a3943df2467125c0b3beae148697",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/plan.json": "de025a11055c91f484878a132e45b93d57a08ddb5a152d153620ea71952a8d0a",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/trial_bundles.jsonl": "d1ff9668f618147eee7b0cab26e978ff8552b16c67e391a7bd5d957140781496",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/key_replay/verdict.json": "dc4a51228dbdfecc62a4b997e4b9d912a41ff8f784df29ae9561469b19435f77",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/new_trial_rows.csv": "f16630f2dd3a7a78b66e8ed264f008a8733ca5302f4dbb95166c336fbd65c54f",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/trial_bundles.jsonl": "8d180ae3a91bb8b3bc35e2414a28aa046415f10facad2ffd94bceb7c0454daf5",
+    "results/candidate_density/snr_detectability_20260926_v2/03_pilot/verdict.json": "e47994100bf9046547d9c62a12a299a37ffb5c20fd8a4b5136a440fec8e07cf5",
+    "results/candidate_density/snr_detectability_20260926_v2/04_full/recording_QA_first_three.json": "019b6331b65fb3eb3ad017cbb3f592b5bad324b0677a7093664b8dee24133c28",
+    "results/candidate_density/snr_detectability_20260926_v2/04_full/trial_bundles.jsonl": "153d4cc060ca4a4109ee9422c5e8ebc0ca20ed68eb6ffccb26e4ab6683a110ea",
+    "results/candidate_density/snr_detectability_20260926_v2/04_full/verdict.json": "9c6ea7543985e7e1087553454f5ac9486474262b32edd8a0a544e128b93afaab",
+    "results/candidate_density/snr_detectability_20260926_v2/README.md": "f72b926e956eb2197c0a49e73305630a92dcf312da370e8262a00711f7960c6c",
+    "results/candidate_density/snr_detectability_20260926_v2/analysis_plan.json": "a2e90c59e18209a805b7d48d98b70156d01aa5fd06dc5172aac997412af7f637",
+    "results/candidate_density/snr_detectability_20260926_v2/g_head_manifest_at_completion.json": "52e4ceae2c28fce96a08ff175d7b08fdddffc86a7df4a2f1b1c1e294da32af48",
+    "results/candidate_density/snr_detectability_20260926_v2/inference_plan.json": "571f2f44222db03800a481027297193a95bf62c4db5f1b72581a645505065252",
+    "results/candidate_density/snr_detectability_20260926_v2/narrative_errata.json": "9a71ab58eda1c8f7470f7919d8d04958b058c3f4e5568ad260e57505badced60",
+    "results/candidate_density/snr_detectability_20260926_v2/snr_detectability_at_Ghead.py": "3492bc9bbc07c79b527bdb083182573311e83136923815a00d1dbfdeee90aa09",
+    "results/candidate_density/snr_detectability_20260926_v2/snr_inference_at_full.py": "53639fab4400b6e5e58dee8dd3eb534d23484a5408db99620dcea794288dcc98",
+    "results/candidate_density/snr_detectability_20260926_v2/snr_inference_at_key_replay.py": "5637a14be3a1cef92721b48876cde66a8b8752de9ed6daa9da91c4b385ec65fc",
+    "results/candidate_density/snr_detectability_20260926_v2/snr_inference_at_pilot.py": "d91aec42488cd5c1f422d0d71e5c2a01cccef32c2975e0f141cd0008b3bef76c"
+  },
+  "pilot_verdict": {
+    "BLAS_threads": 1,
+    "G-head": {
+      "completed_comparisons": 54,
+      "declared_comparisons": 54,
+      "full_grid_started": false,
+      "gate": "G-head",
+      "maximum_ratio_to_allowed_difference": 2.972063257549565e-07,
+      "passed": true,
+      "pilot_started": false
+    },
+    "GF1_reused_pilot_paired_trials": 18,
+    "failed_trial": null,
+    "new_paired_trials": 36,
+    "nonlinear_diagnostics": {
+      "bounded_fallbacks": {
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 0.0,
+        "count": 36.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "std": 0.0
+      },
+      "candidate_function_evaluations": {
+        "25%": 3003.75,
+        "50%": 3486.0,
+        "75%": 3866.75,
+        "count": 36.0,
+        "max": 5288.0,
+        "mean": 3460.472222222222,
+        "min": 1213.0,
+        "std": 1138.4249391433289
+      },
+      "n_candidate_verification_failures": {
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 0.0,
+        "count": 36.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "std": 0.0
+      },
+      "n_unacceptable_fits": {
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 0.0,
+        "count": 36.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "std": 0.0
+      },
+      "winner_relative_continuity": {
+        "25%": 1.4271041157082168e-13,
+        "50%": 6.907696049355028e-13,
+        "75%": 2.430890587056748e-11,
+        "count": 36.0,
+        "max": 1.6882919903742019e-10,
+        "mean": 1.9774662621317795e-11,
+        "min": 2.7873293879420448e-14,
+        "std": 3.788669642890713e-11
+      },
+      "worker_method_seconds_non_citable": {
+        "25%": 126.03641392488498,
+        "50%": 184.57108079991303,
+        "75%": 221.7874420749722,
+        "count": 36.0,
+        "max": 325.4271661997773,
+        "mean": 180.43383363335548,
+        "min": 65.55045140022412,
+        "std": 74.01059803337215
+      }
+    },
+    "passed": true,
+    "projection_remaining_full_seconds_non_citable": 37349.803562104586,
+    "runtime_citable": false,
+    "wall_seconds_non_citable": 1229.9084920999594,
+    "workers": 6
+  },
+  "predeclaration_sha256": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+  "runtime_citable": false,
+  "source_sha256": {
+    "forward-model-refined/core/solver.py": "7d848589e3bbe7903f0613d19d85cbf20a2dd0d8db7cae67317b60fe5047a34c",
+    "scripts/representation_study/arms.py": "10a83e579ff1e9a641e78a782e02d7fc9b0340ea54b7d7ca6248c7c23f06b746",
+    "scripts/representation_study/candidate_density/selection.py": "2c137abae47c5c3c119f69a4d718d398738b7e6a14f424e0356130353491b76e",
+    "scripts/representation_study/candidate_density/snr_inference.py": "53639fab4400b6e5e58dee8dd3eb534d23484a5408db99620dcea794288dcc98",
+    "scripts/representation_study/candidate_density/stage1.py": "83a666563b8024d16c3dfdac99c9234a44e3a3220e4bfc1b6b84194dce1ba7e2",
+    "scripts/representation_study/config.py": "7012a027d8b016dfd79b0542245dc92d2d16680133c2e6c22aeb69576936c250",
+    "scripts/representation_study/noise.py": "d75b237751454aee0ec46fbd3758cbaf99e5e9b35f6e8985c157ec4fecf6e954",
+    "scripts/representation_study/probes.py": "7ef3186bac05ea0980008932b5c760cbdbcb230dafe19b1b135ff41810ba18a6",
+    "scripts/research_pipeline/nonlinear_estimation.py": "78d675b0248f992e62b300e7dfb2d1cf55364edff5b2955c8c36a268f179da22",
+    "scripts/research_pipeline/packed_comparison.py": "180595c1ef1cf7bb1a4da63a81070afddcbc614dfb9e4ed1b41b8ae42df2b151"
+  },
+  "status": "full inference passed; derivation pending",
+  "working_tree": [
+    " M docs/RESEARCH_LOG.md",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/A_pool178.npy",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/attempt_disposition.json",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/candidate_columns.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/g0_identity.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/g0_summary.json",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/manifest.json",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/sensitivity_diagnostics.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/sensor_rows.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/attempt_01_system_python_g0_fail/state_index.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/g0_summary.json",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/g0a_system_determinism.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/g0b_retained_truth_consistency.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/manifest.json",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/prebuild_checks.json",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/sensitivity_diagnostics.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/sensor_rows.csv",
+    " D results/candidate_density_20260921/01_sensitivity_pool178/state_index.csv",
+    " D results/candidate_density_20260921/02_selection_logic_check/c6_c9_identity.csv",
+    " D results/candidate_density_20260921/02_selection_logic_check/manifest.json",
+    " D results/candidate_density_20260921/02_selection_logic_check/replay_rows.csv",
+    " D results/candidate_density_20260921/02_selection_logic_check/tie_defect_measurement.json",
+    " D results/candidate_density_20260921/02_selection_logic_check/tie_defect_rows.csv",
+    " D results/candidate_density_20260921/02_selection_logic_check/trial_selection.json",
+    " D results/candidate_density_20260921/03_pilot/candidate_records.csv.gz",
+    " D results/candidate_density_20260921/03_pilot/candidate_records.jsonl",
+    " D results/candidate_density_20260921/03_pilot/case_results.csv",
+    " D results/candidate_density_20260921/03_pilot/chains.json",
+    " D results/candidate_density_20260921/03_pilot/direct_p20_candidate_records.csv.gz",
+    " D results/candidate_density_20260921/03_pilot/direct_p20_candidate_records.jsonl",
+    " D results/candidate_density_20260921/03_pilot/full_run_projection.json",
+    " D results/candidate_density_20260921/03_pilot/g1_anchor_reproduction.csv",
+    " D results/candidate_density_20260921/03_pilot/g1_summary.json",
+    " D results/candidate_density_20260921/03_pilot/g2_slice_vs_direct.csv",
+    " D results/candidate_density_20260921/03_pilot/g2_summary.json",
+    " D results/candidate_density_20260921/03_pilot/manifest.json",
+    " D results/candidate_density_20260921/03_pilot/resume_demo.json",
+    " D results/candidate_density_20260921/03_pilot/unacceptable_fit_summary.json",
+    " D results/candidate_density_20260921/04_inference_pool178/RUN_COMPLETE.json",
+    " D results/candidate_density_20260921/04_inference_pool178/candidate_records.csv.gz",
+    " D results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl",
+    " D results/candidate_density_20260921/04_inference_pool178/case_results.csv",
+    " D results/candidate_density_20260921/04_inference_pool178/frozen_source_note.json",
+    " D results/candidate_density_20260921/04_inference_pool178/manifest.json",
+    " D results/candidate_density_20260921/04_inference_pool178/orphans_dropped.json",
+    " D results/candidate_density_20260921/04_inference_pool178/progress.json",
+    " D results/candidate_density_20260921/04_inference_pool178/run.pid",
+    " D results/candidate_density_20260921/05_rung_slices/g1_full/g1_full_rows.csv",
+    " D results/candidate_density_20260921/05_rung_slices/g1_full/g1_summary.json",
+    " D results/candidate_density_20260921/05_rung_slices/integrity.json",
+    " D results/candidate_density_20260921/05_rung_slices/manifest.json",
+    " D results/candidate_density_20260921/05_rung_slices/slice_summary.json",
+    " D results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+    " D results/candidate_density_20260921/06_tables/diagnostic_low_demand_definition.json",
+    " D results/candidate_density_20260921/06_tables/diagnostic_ties_and_gate_failures.csv",
+    " D results/candidate_density_20260921/06_tables/diagnostic_unacceptable_fits.csv",
+    " D results/candidate_density_20260921/06_tables/h2_separability_spearman.json",
+    " D results/candidate_density_20260921/06_tables/manifest.json",
+    " D results/candidate_density_20260921/06_tables/point_distance_error.csv",
+    " D results/candidate_density_20260921/06_tables/point_magnitude_error.csv",
+    " D results/candidate_density_20260921/06_tables/point_top1_accuracy.csv",
+    " D results/candidate_density_20260921/06_tables/point_top1_per_chain.csv",
+    " D results/candidate_density_20260921/06_tables/primary_claim.json",
+    " D results/candidate_density_20260921/06_tables/set_coverage_burden.csv",
+    " D results/candidate_density_20260921/06_tables/set_coverage_burden_curve.csv",
+    " D results/candidate_density_20260921/06_tables/structural_parameters.json",
+    " D results/candidate_density_20260921/06_tables/structural_separability_sets.csv",
+    " D results/candidate_density_20260921/06_tables/structural_single_linkage_families.csv",
+    " D results/candidate_density_20260921/07_figures/F1.json",
+    " D results/candidate_density_20260921/07_figures/F1_accuracy_vs_pool_report.pdf",
+    " D results/candidate_density_20260921/07_figures/F1_accuracy_vs_pool_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/F2.json",
+    " D results/candidate_density_20260921/07_figures/F2_primary_claim_report.pdf",
+    " D results/candidate_density_20260921/07_figures/F2_primary_claim_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/F3.json",
+    " D results/candidate_density_20260921/07_figures/F3_mechanism_report.pdf",
+    " D results/candidate_density_20260921/07_figures/F3_mechanism_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/F4.json",
+    " D results/candidate_density_20260921/07_figures/F4_set_estimation_report.pdf",
+    " D results/candidate_density_20260921/07_figures/F4_set_estimation_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/F5.json",
+    " D results/candidate_density_20260921/07_figures/F5_distance_ecdf_report.pdf",
+    " D results/candidate_density_20260921/07_figures/F5_distance_ecdf_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/F6.json",
+    " D results/candidate_density_20260921/07_figures/F6_conditions_report.pdf",
+    " D results/candidate_density_20260921/07_figures/F6_conditions_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/F7.json",
+    " D results/candidate_density_20260921/07_figures/F7_magnitude_error_report.pdf",
+    " D results/candidate_density_20260921/07_figures/F7_magnitude_error_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/S1.json",
+    " D results/candidate_density_20260921/07_figures/S1_chain_variability_report.pdf",
+    " D results/candidate_density_20260921/07_figures/S1_chain_variability_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/S2.json",
+    " D results/candidate_density_20260921/07_figures/S2_location_heterogeneity_report.pdf",
+    " D results/candidate_density_20260921/07_figures/S2_location_heterogeneity_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/S3.json",
+    " D results/candidate_density_20260921/07_figures/S3_diagnostics_report.pdf",
+    " D results/candidate_density_20260921/07_figures/S3_diagnostics_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/S4.json",
+    " D results/candidate_density_20260921/07_figures/S4_posthoc_report.pdf",
+    " D results/candidate_density_20260921/07_figures/S4_posthoc_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/S5.json",
+    " D results/candidate_density_20260921/07_figures/S5_spatial_report.pdf",
+    " D results/candidate_density_20260921/07_figures/S5_spatial_slides.pdf",
+    " D results/candidate_density_20260921/07_figures/manifest.json",
+    " D results/candidate_density_20260921/07_figures/posthoc_data/linear_nonlinear_top1_contrast.csv",
+    " D results/candidate_density_20260921/07_figures/posthoc_data/partial_spearman.csv",
+    " D results/candidate_density_20260921/07_figures/posthoc_data/per_state_endpoint_deltas.csv",
+    " D results/candidate_density_20260921/07_figures/posthoc_data/separability_fraction.csv",
+    " D results/candidate_density_20260921/07_figures/posthoc_data/spatial_example_trial.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a1_primary_claim_location_sensitivity.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a2_hypergeometric_prediction.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a2_monotonicity.json",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a3_truth_rank_p178.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a4_noiseless_misses_p178.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a4_noiseless_top1_p178_by_location.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a4_noiseless_top1_p178_by_magnitude.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a5_distance_by_pool.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a6_burden_matched_coverage.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a7_structured_pools.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/a8_h2_fixed_pool.csv",
+    " D results/candidate_density_20260921/08_posthoc_blindspot/manifest.json",
+    " D results/candidate_density_20260921/README.md",
+    " D results/candidate_density_followup_20260923/01_design/manifest.json",
+    " D results/candidate_density_followup_20260923/01_design/strata.csv",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/candidate_records.csv.gz",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/candidate_records.jsonl",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/gf1_addendum02_summary.json",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/gf1_comparisons.csv",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/gf1_summary.json",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/manifest.json",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/progress.json",
+    " D results/candidate_density_followup_20260923/02_gf1_anchor/trial_rows.csv",
+    " D results/candidate_density_followup_20260923/03_inference/candidate_records.csv.gz",
+    " D results/candidate_density_followup_20260923/03_inference/candidate_records.jsonl",
+    " D results/candidate_density_followup_20260923/03_inference/gf2_noise_pairing.json",
+    " D results/candidate_density_followup_20260923/03_inference/manifest.json",
+    " D results/candidate_density_followup_20260923/03_inference/progress.json",
+    " D results/candidate_density_followup_20260923/03_inference/trial_rows.csv",
+    " D results/candidate_density_followup_20260923/04_tables/c1_truth_diversity_claim.json",
+    " D results/candidate_density_followup_20260923/04_tables/c2_h4_dead_end_exactness.json",
+    " D results/candidate_density_followup_20260923/04_tables/manifest.json",
+    " D results/candidate_density_followup_20260923/04_tables/parent_uniform_weighted.csv",
+    " D results/candidate_density_followup_20260923/04_tables/per_location.csv",
+    " D results/candidate_density_followup_20260923/04_tables/stratum_by_noise.csv",
+    " D results/candidate_density_followup_20260923/04_tables/stratum_summary.csv",
+    " D results/candidate_density_followup_20260923/04_tables/stratum_summary_by_sensor.csv",
+    " D results/candidate_density_followup_20260923/05_state_diversity/A_states40.npy",
+    " D results/candidate_density_followup_20260923/05_state_diversity/c3_state_diversity_claim.json",
+    " D results/candidate_density_followup_20260923/05_state_diversity/gq1_anchor.json",
+    " D results/candidate_density_followup_20260923/05_state_diversity/manifest.json",
+    " D results/candidate_density_followup_20260923/05_state_diversity/states.csv",
+    " D results/candidate_density_followup_20260923/05_state_diversity/trial_rows.csv",
+    " D results/candidate_density_followup_20260923/README.md",
+    "?? .pytest-tmp-e5-full/",
+    "?? .pytest-tmp-e5-rerun-final/",
+    "?? .pytest-tmp-e5-rerun-targeted/",
+    "?? .pytest-tmp-phase9-closeout/",
+    "?? docs/CANDIDATE_DENSITY_SNR_PREDECLARATION.md",
+    "?? docs/CANDIDATE_DENSITY_SNR_PREDECLARATION_V2.md",
+    "?? results/candidate_density/",
+    "?? results/candidate_density_review_20260926/",
+    "?? scripts/representation_study/candidate_density/sensor_count.py",
+    "?? scripts/representation_study/candidate_density/snr_detectability.py",
+    "?? scripts/representation_study/candidate_density/snr_inference.py",
+    "?? scripts/representation_study/candidate_density/wrapup_density.py",
+    "?? scripts/representation_study/candidate_density/wrapup_figures.py",
+    "?? scripts/representation_study/candidate_density/wrapup_review.py",
+    "?? scripts/representation_study/candidate_density/wrapup_review_figures.py"
+  ],
+  "workload_isolation": {
+    "blas_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "hydraulic_solves": 0,
+    "threadpools": [
+      {
+        "architecture": "Haswell",
+        "filepath": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-b788215d9d47792bcba3a2e2a7114320.dll",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.33.112.0"
+      },
+      {
+        "architecture": "Haswell",
+        "filepath": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      }
+    ]
+  }
+}

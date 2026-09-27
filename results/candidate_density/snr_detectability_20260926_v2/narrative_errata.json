@@ -1,0 +1,14 @@
+{
+  "authoritative_input": "CONFIG.candidate_ids and CONFIG.sensor_ids; identity checked against physical context before execution",
+  "declaration_narrative_error": "V2 copied prose says two sensor sites; configured identifiers have four",
+  "declaration_sha256": "2201647c92f041946d763f7d00dd1f5fd90a13306351d0ea859217bb58b2ba03",
+  "experimental_ids_and_design_changed": false,
+  "hashed_declaration_edited": false,
+  "truth_sensor_overlap_count": 4,
+  "truth_sensor_overlap_ids": [
+    "PN0019",
+    "PN0048",
+    "PN0466",
+    "PN0520"
+  ]
+}

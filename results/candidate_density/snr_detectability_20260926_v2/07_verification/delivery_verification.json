@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "status": "verified_complete",
+  "verified_utc": "2026-09-27T09:04:05.626251+00:00",
+  "paired_trials": 4752,
+  "rows_per_estimator": 4752,
+  "estimator_rows": 9504,
+  "candidate_records": 1691712,
+  "raw_density_values": 8458560,
+  "gates": {
+    "01_g_head": {
+      "passed": true,
+      "sha256": "1cc6c873fb3966cf60991d5dbef205b08e38680a43b8bcf4f13608e5e1ba4181"
+    },
+    "02_g_anchor": {
+      "passed": true,
+      "sha256": "be53b7f0125fa7de102d5885ce213b704ee7376245546c8c7052e1f8b2c2225e"
+    },
+    "03_pilot": {
+      "passed": true,
+      "sha256": "e47994100bf9046547d9c62a12a299a37ffb5c20fd8a4b5136a440fec8e07cf5"
+    },
+    "03_pilot/key_replay": {
+      "passed": true,
+      "sha256": "dc4a51228dbdfecc62a4b997e4b9d912a41ff8f784df29ae9561469b19435f77"
+    },
+    "04_full": {
+      "passed": true,
+      "sha256": "9c6ea7543985e7e1087553454f5ac9486474262b32edd8a0a544e128b93afaab"
+    }
+  },
+  "active_figures": "06_figures_v3",
+  "figure_count": 26,
+  "export_count": 56,
+  "raw_audit_hash_comparisons": 42,
+  "table_export_hash_comparisons": 91,
+  "aggregation_max_absolute_difference": {
+    "accuracy_by_cell.csv": 1.1102230246251565e-16,
+    "accuracy_by_snr.csv": 1.1102230246251565e-16,
+    "snr_collapse.csv": 1.1102230246251565e-16,
+    "density_curves.csv": 7.771561172376096e-16
+  },
+  "visual_review": {
+    "passed": true,
+    "scope": "All 26 PNGs through contact sheets; paper figures and representative presentation PNGs inspected individually. Shortened SNR slide labels confirmed; no observed overlapping labels or clipping in final originals.",
+    "PDF_SVG_scope": "All 26 PDF file headers and EOF markers and all four SVG XML documents checked, plus export hashes; not individually rendered or visually inspected."
+  },
+  "analysis_source": {
+    "calculation_snapshot_sha256": "5ca256b1068986fc08baf1e56ec76f5a1f8cadcb2beaf75ae859cd4e4e3ad593",
+    "current_sha256": "21d76be428fec71e4284cf37713f5e45baaf93413f40f740033ce958776711fb",
+    "AST_identical": true,
+    "difference": "Ruff line wrapping after calculation only"
+  },
+  "limitations": [
+    "35244 reused anchor/pilot nonlinear candidate records lack auxiliary raw optimizer status/messages and backend flags; no refits or invented fields.",
+    "453 hydraulically unacceptable search fits, 2 independent candidate verification failures and 3 bounded fallbacks are retained. All selected winners passed; maximum nonlinear winner continuity 9.925676561711304e-10, below 1e-9.",
+    "Selected nine truth sites and three states; descriptive characterization, not random-network population accuracy or hypothesis evidence.",
+    "Interrupted and resumed run; wall time is not a continuous cold runtime benchmark.",
+    "Prior failed launcher/export/audit implementations preserved; final active verification is this report and validated/inference_verification.json, not the failed completed/inference_verification.json."
+  ],
+  "inference_rerun_for_verification": false,
+  "verification_scope": "SNR run and delivery; not a clean full repository test-suite claim",
+  "evidence_sha256": {
+    "results/candidate_density/snr_detectability_20260926_v2/07_verification/validated/inference_verification.json": "7a8ef7f526c740624e8850ebb9417f0a61ef85e3be1ece819a625d58ccc56f2b",
+    "results/candidate_density/snr_detectability_20260926_v2/07_verification/table_export_verification.json": "9116c8b8b5e7ff9276aaea33cd16dcbda493f1cde4657cace3110c50a9e51a29",
+    "results/candidate_density/snr_detectability_20260926_v2/inference_manifest.json": "3e17446936f42582f114a41538be900de15ac380b3e808c33e618ee0ae792289",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/manifest.json": "088f2457897318a25350205fd6878bad74f692b40eea11239e7f8aaa1cd27b29",
+    "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/paper/manifest.json": "380a9ca4e44258830ae0aeabd8536248e96e5d9c7cb8784057b3f761bc8fd3b4",
+    "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/manifest.json": "33ab69bb27a7eccde050094d347856313e0613d14c444b7fe1df8ad43d4957b6",
+    "results/candidate_density/snr_runtime_verify_20260927_214539/snr_derive.py": "5ca256b1068986fc08baf1e56ec76f5a1f8cadcb2beaf75ae859cd4e4e3ad593",
+    "scripts/representation_study/candidate_density/snr_derive.py": "21d76be428fec71e4284cf37713f5e45baaf93413f40f740033ce958776711fb",
+    "scripts/representation_study/candidate_density/snr_verify.py": "5225d3d6060214c24f97ab065d33f2f5d339ce19ec0d244a241bb7a8958000b4",
+    "scripts/representation_study/candidate_density/snr_delivery_verify.py": "c20d369cbd6e2590698127268ad8890fb57fb437a2ff427e79fe9f954d820b74"
+  }
+}

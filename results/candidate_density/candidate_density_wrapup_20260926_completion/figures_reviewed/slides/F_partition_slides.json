@@ -1,0 +1,51 @@
+{
+  "alt_text": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv.",
+  "caption": "Post-hoc descriptive partition zones are average-linkage clusters of all 178 candidates on Parent pipe-path distance, cut into exactly 2/4/8/16/32 zones. The pool is the zone containing truth. Clustering and sorted-node tie order were fixed before scoring. Means replay stored-score selection; shading is 95% hierarchical bootstrap uncertainty. Zone-size ranges are retained in partition_sizes.csv. Zone sizes (Z: mean, min-max): 2: 89, 32-146; 4: 44.5, 3-107; 8: 22.25, 1-48; 16: 11.125, 1-25; 32: 5.5625, 1-21.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_partition",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      9.0,
+      4.7
+    ],
+    "placement_scale": 1.0
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_partition_slides.pdf",
+      "sha256": "687d60266be5395c4bac899bac41caf8f362e5a7c08a4a9de94e78118a720133"
+    },
+    {
+      "dpi": 300,
+      "exported_bbox_inches": [
+        9.0,
+        4.7
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_partition_slides.png",
+      "pixel_dimensions": [
+        2700,
+        1410
+      ],
+      "sha256": "478d5f243f58d09e1d851ac1c189de246dba4c5433e0c00a2b69efbe4e4177eb"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "slides",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

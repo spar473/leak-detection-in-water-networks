@@ -1,0 +1,51 @@
+{
+  "alt_text": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..20. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+  "caption": "Post-hoc descriptive P178 shortlist coverage uses retained truth ranks at k=1..20. Coverage at k=1 is a rank quantity and can differ from seeded point top-1 under ties. Hatching shows tie-interval endpoints; shading 95% hierarchical bootstrap CIs.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_topk",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      9.0,
+      4.7
+    ],
+    "placement_scale": 1.0
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/slides/F_topk_slides.pdf",
+      "sha256": "eeb2a7e4ed4cc8bf1d50b685b157d2503c112b9c3e79eb3ddce632eb67c63a8f"
+    },
+    {
+      "dpi": 300,
+      "exported_bbox_inches": [
+        9.0,
+        4.7
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures/slides/F_topk_slides.png",
+      "pixel_dimensions": [
+        2700,
+        1410
+      ],
+      "sha256": "fcd44b4ac0e5534721eba95a191f85712057bfb85968aa0f4fb59f1b116ba439"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "slides",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

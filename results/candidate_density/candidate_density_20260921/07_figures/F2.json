@@ -1,0 +1,49 @@
+{
+  "aggregation": "pre-declared paired hierarchical bootstrap",
+  "caption_draft": "Both estimators lose more than the pre-declared 0.05 margin when the pool expands from 9 to 178, so H1 is supported. Points are paired differences and bars are 95% hierarchical bootstrap intervals; the grey band is the +/-0.05 equivalence region. Inference has only three top-level demand-state clusters.",
+  "figure_id": "F2",
+  "filters": "headline magnitudes; paired P178 minus P9 contrast",
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/figures.py",
+    "sha256": "d41e6d7f4ab55fb1e3fc5ba4266ac49f4f19fc8e320d71d1d8bd980f0748e05e"
+  },
+  "n_per_plotted_point": "1296 paired trials per pool and estimator; 3 top-level state clusters",
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_report.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_report.png",
+      "pixel_dimensions": [
+        2300,
+        1040
+      ]
+    },
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_slides.pdf",
+      "vector": true
+    },
+    {
+      "dpi": 300,
+      "format": "png",
+      "path": "results/candidate_density_20260921/07_figures/F2_primary_claim_slides.png",
+      "pixel_dimensions": [
+        3018,
+        1068
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/candidate_density_20260921/06_tables/primary_claim.json",
+      "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+    }
+  ],
+  "status": "confirmatory",
+  "uncertainty": "95% CI, B=2000, seed=20260802, clustered state\u2192case\u2192(sigma, replicate)"
+}

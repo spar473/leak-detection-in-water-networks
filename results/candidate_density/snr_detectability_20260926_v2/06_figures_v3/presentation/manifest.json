@@ -1,0 +1,447 @@
+{
+  "STYLE": {
+    "linear_nearest_signature": {
+      "colour": "#0C0C48",
+      "label": "Linear nearest signature",
+      "marker": "o"
+    },
+    "nonlinear_one_sparse": {
+      "colour": "#D8572A",
+      "label": "Nonlinear one-sparse",
+      "marker": "s"
+    }
+  },
+  "analysis_manifest_sha256": "088f2457897318a25350205fd6878bad74f692b40eea11239e7f8aaa1cd27b29",
+  "bootstrap": "2000 draws, seed20260802, state/case/(sigma,repeat), paired across estimators and density",
+  "evidence_status": "approved prospective descriptive characterisation",
+  "figures": [
+    {
+      "caption": "P178 Parent-truth accuracy against geometric mean SNR in the predeclared nonempty bins; all five metrics and both estimators. Sigma0 is excluded and tabulated separately. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_snr",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_snr.pdf",
+          "sha256": "0622450b1a803506664933bae1013794dccaab7363f41aa911a7fcfe54cc94c3"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_snr.png",
+          "sha256": "4f6872b4e0b498da9b7cb3b646f54a5a0c78adfc0394474992dc17370efca391"
+        }
+      ]
+    },
+    {
+      "caption": "Characterisation of SNR collapse: identical fixed SNR bins, all eight magnitudes distinguished by colour and marker. No fitted collapse law or hypothesis threshold. Bin counts and participating sites/states are in snr_bin_support.csv. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_collapse_top1",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top1.pdf",
+          "sha256": "1ed73dda9044f2ac4766b7064bb5bd0895f57e46541d9a286c0161929f08d1ec"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top1.png",
+          "sha256": "9a9129c73af0750a7765f6af72f1215d7ae5e871421d30bc6deb8338072bf427"
+        }
+      ]
+    },
+    {
+      "caption": "Characterisation of SNR collapse: identical fixed SNR bins, all eight magnitudes distinguished by colour and marker. No fitted collapse law or hypothesis threshold. Bin counts and participating sites/states are in snr_bin_support.csv. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_collapse_top3",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top3.pdf",
+          "sha256": "0004255dc58d622cc4e585b733c0ffde2de0d057630a3bf8da426046f5fc3a26"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top3.png",
+          "sha256": "4881c3557f98005a9ca685197e0c2faad2690e25d450f6005aae0b525ee976d3"
+        }
+      ]
+    },
+    {
+      "caption": "Characterisation of SNR collapse: identical fixed SNR bins, all eight magnitudes distinguished by colour and marker. No fitted collapse law or hypothesis threshold. Bin counts and participating sites/states are in snr_bin_support.csv. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_collapse_top5",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top5.pdf",
+          "sha256": "6eecb91bd35ecf21fb0e60c7803338bdbb8bc26e3627b105cac352999a33c5e2"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top5.png",
+          "sha256": "f8e057ba16a4991b2e62281e71b7448183b3cc7ad1b32304965b45517be7fd8c"
+        }
+      ]
+    },
+    {
+      "caption": "Characterisation of SNR collapse: identical fixed SNR bins, all eight magnitudes distinguished by colour and marker. No fitted collapse law or hypothesis threshold. Bin counts and participating sites/states are in snr_bin_support.csv. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_collapse_top10",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top10.pdf",
+          "sha256": "90dee0a85d5a23e801e6112032fb08985abc83ede28bbcfa54e209b495a7a17f"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_top10.png",
+          "sha256": "d30d040e3adb2bcba686d9aae7dd879cbd6e479cdf9ba3cdcf5ee0da55e5ae56"
+        }
+      ]
+    },
+    {
+      "caption": "Characterisation of SNR collapse: identical fixed SNR bins, all eight magnitudes distinguished by colour and marker. No fitted collapse law or hypothesis threshold. Bin counts and participating sites/states are in snr_bin_support.csv. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_collapse_within500",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_within500.pdf",
+          "sha256": "d05b72f14b17f9fa46650b8e99395d98f8bc3162629a6faf276356a64d99fff0"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_collapse_within500.png",
+          "sha256": "acdf2ec10ba2ee7fc5e44a0a4220f9f476c1aec1d4ab3fff75c75990cfa1ccbf"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_0p1pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_0p1pct.pdf",
+          "sha256": "02a69bc77689e53c2189efd738c0a5f9d23617f0b32eefe70f1f259cbe082752"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_0p1pct.png",
+          "sha256": "a8fdb8ff2829dce4295aeb7ed67282fe258fb1bb8a39dd0f742ef8f8cd224723"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_0p2pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_0p2pct.pdf",
+          "sha256": "1d612f2bdd0d3eeba2b3fef941f7b3253fb85a565b780950aefeba634fbb9d44"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_0p2pct.png",
+          "sha256": "cc3c9dbeb316c8086b76f43cae003f8ab8738732ad81138bed5d5e2505c5a44a"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_0p5pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_0p5pct.pdf",
+          "sha256": "3fca2d10d8240594ce6c15edf8efa869488aa7faca8f41ffeeb8792345d4ef28"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_0p5pct.png",
+          "sha256": "f174dba72785ce5e46394a3a66576836c9f53c5c1aa9de46ea004a46f7bbe32f"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_1pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_1pct.pdf",
+          "sha256": "834b5772b6f200a245cec847e895ae5452e37b43de5f1051fd700c67c9c52f94"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_1pct.png",
+          "sha256": "8fd977fc4fe10731eb6a4c7bf0156c85ac49368fe2932353ed1284e94d9e0fa1"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_2pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_2pct.pdf",
+          "sha256": "c24b23ec02c0b08471a2c2ea7881a57e0ed3c1cb12d188aa729e7ed33d99ea6b"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_2pct.png",
+          "sha256": "101daffe4f94c66638384d5f81ac8b4106261117b4c7b53195e66f9d282fa200"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_5pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_5pct.pdf",
+          "sha256": "adf8c11e631bc14a4a400601aa8fcc9c66bdb6827c1fd7b6f5803b457a50fdf6"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_5pct.png",
+          "sha256": "1fb9d0c3975aa8b65bd9edf25ad2d792a5b2f085fd5fee18bb368364ecd4a63b"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_10pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_10pct.pdf",
+          "sha256": "3abf36844d7346e08360b4ec9eb3effe46ee17280df2f949f2291734ec27d353"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_10pct.png",
+          "sha256": "19858165e3c9a3880abad2380952dda557a69c9eb08cd3d3d7246998dde6ae2b"
+        }
+      ]
+    },
+    {
+      "caption": "Accuracy against sensor sigma, conditional on leak magnitude; all five metrics and both estimators. A symlog axis includes the separately labelled zero-noise condition. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_sigma_20pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_20pct.pdf",
+          "sha256": "02ca978e0c297f0f1c0159f02be2d94e1abba91826fa89a63fba0a706a412bc3"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_sigma_20pct.png",
+          "sha256": "52f103d4c8607af7adfb4039c00a0fbb2c4b22d37faab81f777d752a9f6bcaa2"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_0p1pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_0p1pct.pdf",
+          "sha256": "2c7eb4cda5fa3ed88f9353a1c8fea4b310dc36197d766c5d0bf6da1c4698d2e7"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_0p1pct.png",
+          "sha256": "c4d0ee76fe76dbb4b00e5b7fb88a21aa943ceea0f0e3c50ee367344036d83514"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_0p2pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_0p2pct.pdf",
+          "sha256": "4218db5e5d6d49479221922f3e31ba81da4f758be080222154a75a88b0c9f62e"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_0p2pct.png",
+          "sha256": "78473b31f76a015e27004212003a28a6f66eed042dd4c0c1d9f4fb34c43688fa"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_0p5pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_0p5pct.pdf",
+          "sha256": "ee45ed82d6dddcf2856f58b7e2afcee0c20a21603073da60fa67fac522c21000"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_0p5pct.png",
+          "sha256": "5767884df64ccde5df5c924aef0f406d463b7235bc6cb886b6f1553271512138"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_1pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_1pct.pdf",
+          "sha256": "84885488f106a7182fb255afcb36de3c6d9d97e53c0a2706bd868872be6dffc9"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_1pct.png",
+          "sha256": "de1ad5818b005661580750224be1956219fecfee145f41cc10fc677114eb3856"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_2pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_2pct.pdf",
+          "sha256": "effa1ca19ac49104ee63cc1419abca5bd23c8c51411e030b4dccccfb5bea971a"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_2pct.png",
+          "sha256": "2035d9a14235fbd0675c8234f013618dfaaa3cc2ffe9f29eee716e1024925195"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_5pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_5pct.pdf",
+          "sha256": "9f2e000ff9bce48d9de5bb185a5eddb9b55479bbbc2783cacc4c61971a096966"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_5pct.png",
+          "sha256": "fbc950683de8da47646660eb9b9cc1d0f66242f595e355f4dd210603e81b59d8"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_10pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_10pct.pdf",
+          "sha256": "8355be8151ae28685c65d3df5ddf363363bc3a7b214fb138cbcd2a936efa2db9"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_10pct.png",
+          "sha256": "844f7c2912bf30cae6908e538f43067dca80fba2b68f9e0927f93934ca02a538"
+        }
+      ]
+    },
+    {
+      "caption": "Top1 random177 analytic density curves, conditional on magnitude and sigma; truth plus P-1 random candidates. P9/P178 markers sit on their own sigma curves. Noiseless is a distinct reference. Parent truth; nine selected sites; three states; descriptive. Tie intervals; pale bands: endpoint hierarchical 95% CI envelope",
+      "denominators": "4752 trials/estimator overall; 27 noiseless or81 positive-noise/cell; SNR counts saved",
+      "figure_id": "F_dens_snr_20pct",
+      "outputs": [
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_20pct.pdf",
+          "sha256": "44caffc66685c1e0c8a4094e40582fd3227f528ff0a25c0cd307a2bbf5edd647"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/presentation/F_dens_snr_20pct.png",
+          "sha256": "eb8a1e0b3b93dd067c05f22b4c2e4e81c43c4b88763e52947450d8db801d0367"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/snr_figures.py",
+    "sha256": "d508504203aafdf0941275e49f42af044563e5c7b62542b487bcef8f554b719b"
+  },
+  "input_sha256": {
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_cell.csv": "06b9a9d38431a353637dd9f0ae13669a5fe4d6fb24930292f85cb4adfdfc58a7",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_snr.csv": "cd9b6689527bca6dd8ed5d2cc2a158163c4d398b8cf4de78fba0ae563c3afab7",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/density_curves.csv": "2ea8a07972084af9728d708194f24df0410ffef0edcbabcda9134b147ebcbef9",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/snr_collapse.csv": "79564ce5b38f06cf7765debfeaffcf0aa88daa3ee9ca33cc3bccd2ea236e415b"
+  },
+  "magnitude_style": {
+    "0.001": {
+      "colour": "#4ddaf4",
+      "label": "0.1%",
+      "marker": "o"
+    },
+    "0.002": {
+      "colour": "#1dd0f1",
+      "label": "0.2%",
+      "marker": "s"
+    },
+    "0.005": {
+      "colour": "#01bce3",
+      "label": "0.5%",
+      "marker": "^"
+    },
+    "0.01": {
+      "colour": "#039ac4",
+      "label": "1%",
+      "marker": "D"
+    },
+    "0.02": {
+      "colour": "#0576a5",
+      "label": "2%",
+      "marker": "v"
+    },
+    "0.05": {
+      "colour": "#085286",
+      "label": "5%",
+      "marker": "P"
+    },
+    "0.1": {
+      "colour": "#0a2e66",
+      "label": "10%",
+      "marker": "X"
+    },
+    "0.2": {
+      "colour": "#0c0c48",
+      "label": "20%",
+      "marker": "*"
+    }
+  },
+  "manual_values_used": false,
+  "noiseless_in_finite_snr_bins": false,
+  "sigma_style": {
+    "0.0": {
+      "colour": "#62627A",
+      "label": "Noiseless",
+      "marker": "o"
+    },
+    "0.01": {
+      "colour": "#1dd0f1",
+      "label": "0.01 mm",
+      "marker": "s"
+    },
+    "0.02": {
+      "colour": "#01bce3",
+      "label": "0.02 mm",
+      "marker": "^"
+    },
+    "0.05": {
+      "colour": "#039ac4",
+      "label": "0.05 mm",
+      "marker": "D"
+    },
+    "0.1": {
+      "colour": "#0576a5",
+      "label": "0.1 mm",
+      "marker": "v"
+    },
+    "0.2": {
+      "colour": "#085286",
+      "label": "0.2 mm",
+      "marker": "P"
+    },
+    "0.5": {
+      "colour": "#0a2e66",
+      "label": "0.5 mm",
+      "marker": "X"
+    },
+    "1.0": {
+      "colour": "#0c0c48",
+      "label": "1 mm",
+      "marker": "*"
+    }
+  },
+  "surface": "presentation",
+  "tie_interval": "solid low, dashed high; hatched span; pale endpoint CI envelope"
+}

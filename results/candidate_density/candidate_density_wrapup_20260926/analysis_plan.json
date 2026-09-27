@@ -1,0 +1,42 @@
+{
+  "A1a": "truth + P-1 sampled uniformly without replacement from other 177; P=1..178",
+  "A1b": "nine truths fixed + P-9 sampled uniformly without replacement from other 169; P=9..178",
+  "A1b_gate": "P=20/45/90, both estimators, all five metrics: chain mean in tie bounds +/-2 SE across 50 chains",
+  "A2a": "truth + P-1 nearest candidates by Parent shortest pipe path; ties by node ID; P=1..178; hard case",
+  "A2b": {
+    "Z": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "candidate_order": "sorted node ID",
+    "cut": "scipy.cluster.hierarchy.cut_tree, exactly Z zones",
+    "label_rule": "canonicalise labels by each zone's smallest node ID",
+    "method": "agglomerative average linkage of all 178 candidates on Parent pipe-path distance",
+    "pool": "zone containing primary truth; no boundary truth information used in clustering"
+  },
+  "A2c": "all 45 sites, matched three headline magnitudes and six conditions (replicate 0 for noisy levels); 54/site/method",
+  "analytic_lines": "optimistic tie-bound trial mean; pessimistic mean is carried as tie band, with CIs for both ends",
+  "approval": "Kevin's superseding Stage 0 approvals, 2026-09-26",
+  "bootstrap": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "seed": 20260802
+  },
+  "distance": "Parent shortest pipe-path metres; within500 is inclusive",
+  "endpoints": "P=1 all metrics exactly 1; P=178 matches retained metrics within tie intervals",
+  "evidence_status": "post-hoc descriptive",
+  "failed_cases": "never excluded; rejected winners count zero",
+  "main_curves": "headline 5/10/20%; 1% exploratory stored separately",
+  "metrics": [
+    "top1",
+    "top3",
+    "top5",
+    "top10",
+    "within500"
+  ],
+  "runtime_citable": false,
+  "zone_lines": "retained seeded winner/rank replay trial mean; tie endpoints also retained"
+}

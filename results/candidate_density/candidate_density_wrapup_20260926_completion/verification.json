@@ -1,0 +1,552 @@
+{
+  "figure_review": {
+    "absolute_pdf_render_review": "not available: no local PDF rasterisation library/tool installed",
+    "placed_report_or_deck_review": "not available: no embedding report/deck supplied",
+    "report_formats": [
+      "pdf",
+      "svg",
+      "png"
+    ],
+    "reviewed_suite": "results/candidate_density_wrapup_20260926_completion/figures_reviewed",
+    "slides_formats": [
+      "pdf",
+      "png"
+    ],
+    "visual_review": "PNG assets inspected; labels and scale bars corrected in fresh suites; old layout attempts retained"
+  },
+  "full_pytest": {
+    "failed": 7,
+    "failures": [
+      "test_epanet_translation_and_all_junction_matrix_work_on_small_network (WNTR unavailable)",
+      "test_empty_figure_evidence_is_skipped_and_manifest_names_are_unique (WNTR unavailable)",
+      "test_figure_builder_uses_saved_values_and_writes_all_paper_formats (WNTR unavailable)",
+      "test_v1_pilot_values_reproduce_from_retained_evidence (missing retained v1 manifest)",
+      "test_independent_reconstruction_retained_rankings_are_present (missing retained v1 case results)",
+      "test_frozen_phase2_sources_match_preregistration (old frozen hashes differ)",
+      "test_phase3_sources_and_protocol_are_frozen (old frozen hashes differ)"
+    ],
+    "passed": 812
+  },
+  "input_hash_comparisons": [
+    {
+      "actual_sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+      "expected_sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+      "expected_sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+      "expected_sha256": "834285934fb353bed9874e2fa85e3c2b65387827df44fb70b18672d88032c03e",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_ADDENDUM_01.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+      "expected_sha256": "825667f4f8a3c59b3864c4f2d44571b24b83e054eba67b2a4180717c7b88c578",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_ADDENDUM_02.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "43b0e1369f39678147f503fe1aa86a493af19005abd2b25c245ce3599124077a",
+      "expected_sha256": "43b0e1369f39678147f503fe1aa86a493af19005abd2b25c245ce3599124077a",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_01.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "e02095d8e0d9a7f0bf483fed6a45b3e8f7780522c497b4515d768c3f8616b60d",
+      "expected_sha256": "e02095d8e0d9a7f0bf483fed6a45b3e8f7780522c497b4515d768c3f8616b60d",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_FOLLOWUP_ADDENDUM_02.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100bf53224091",
+      "expected_sha256": "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100bf53224091",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+      "expected_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+      "expected_sha256": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_20260921/03_pilot/chains.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+      "expected_sha256": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5",
+      "expected_sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "a1a591dddd235a0be4d5a4bed17c3780ef1c2e9c3e105929b504232bb408ca7f",
+      "expected_sha256": "a1a591dddd235a0be4d5a4bed17c3780ef1c2e9c3e105929b504232bb408ca7f",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_20260921/04_inference_pool178/manifest.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b",
+      "expected_sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+      "expected_sha256": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_followup_20260923/02_gf1_anchor/candidate_records.jsonl",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0",
+      "expected_sha256": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_followup_20260923/02_gf1_anchor/trial_rows.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "53e20b91dba6d41e288eaca547ae283e7ea233fbeb72dd8d71ec41529db2a805",
+      "expected_sha256": "53e20b91dba6d41e288eaca547ae283e7ea233fbeb72dd8d71ec41529db2a805",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_followup_20260923/03_inference/candidate_records.jsonl",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "f5edc78f2c8c6652461b166749dbee3802c3448fe4a9976f79ddb03d2ceb87ba",
+      "expected_sha256": "f5edc78f2c8c6652461b166749dbee3802c3448fe4a9976f79ddb03d2ceb87ba",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_followup_20260923/03_inference/manifest.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "589197e0868f1e8f6073d219b9f80c554d523a871481404ecbb29d3a7df09f6c",
+      "expected_sha256": "589197e0868f1e8f6073d219b9f80c554d523a871481404ecbb29d3a7df09f6c",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_followup_20260923/03_inference/trial_rows.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "e7e8101aae872c3d34fbaf8c648dc09ef0c05462017ecb9ea69429727930820d",
+      "expected_sha256": "e7e8101aae872c3d34fbaf8c648dc09ef0c05462017ecb9ea69429727930820d",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926/raw_fixed9_random169_linear_nearest_signature.csv.gz",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "6a4f8e59348dd34c16936e6424f0f08ece07cbe236483ac391eb75e6afa7677f",
+      "expected_sha256": "6a4f8e59348dd34c16936e6424f0f08ece07cbe236483ac391eb75e6afa7677f",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926/raw_fixed9_random169_nonlinear_one_sparse.csv.gz",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "ff2b11eadc868635fc19d9340a132a384de0a1574b1c6e6ef06a875a399dc2e8",
+      "expected_sha256": "ff2b11eadc868635fc19d9340a132a384de0a1574b1c6e6ef06a875a399dc2e8",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926/raw_random177_linear_nearest_signature.csv.gz",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "4b419f6a0723a9babc69a61cef7befe0efb325cfee85a19fe794b3f6b433d389",
+      "expected_sha256": "4b419f6a0723a9babc69a61cef7befe0efb325cfee85a19fe794b3f6b433d389",
+      "manifest": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926/raw_random177_nonlinear_one_sparse.csv.gz",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "c94916fa34aebc8fe49629eddac7c4b53b95fa0caf7c32d4e29547f517c3fd1d",
+      "expected_sha256": "c94916fa34aebc8fe49629eddac7c4b53b95fa0caf7c32d4e29547f517c3fd1d",
+      "manifest": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "path": "results/candidate_density_20260921/08_posthoc_blindspot/a4_noiseless_misses_p178.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "2b4e8885f4b7ab61f1629055e07253535b5b37114a72dd4222552cddb3eb424f",
+      "expected_sha256": "2b4e8885f4b7ab61f1629055e07253535b5b37114a72dd4222552cddb3eb424f",
+      "manifest": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_v2/acceptance.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "6e7f030ddca528428f709691c246f893ab1dfc68c5dcfc6d926bb5f202cb18cf",
+      "expected_sha256": "6e7f030ddca528428f709691c246f893ab1dfc68c5dcfc6d926bb5f202cb18cf",
+      "manifest": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_v2/analysis_plan.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "ec4bb7dde49cd684ceb42649be3243c0f377ad01a9e63918976a489d84721637",
+      "expected_sha256": "ec4bb7dde49cd684ceb42649be3243c0f377ad01a9e63918976a489d84721637",
+      "manifest": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_v2/manifest.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "245cf69a97d1bb79b345f67a70fdb11a39bf4ac2d96e0e35affa5ffa01e2dbb4",
+      "expected_sha256": "245cf69a97d1bb79b345f67a70fdb11a39bf4ac2d96e0e35affa5ffa01e2dbb4",
+      "manifest": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_v2/shortlist_distance_trials.csv.gz",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "b109d0b6acf24032067faaa911eab1408b604834b0c146df4d0864f3e1e886c6",
+      "expected_sha256": "b109d0b6acf24032067faaa911eab1408b604834b0c146df4d0864f3e1e886c6",
+      "manifest": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_v2/tie_audit_scope.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "79d673b0500258066896478248534175641b4ce905627685dfcb27177c0aa365",
+      "expected_sha256": "79d673b0500258066896478248534175641b4ce905627685dfcb27177c0aa365",
+      "manifest": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_v2/tie_order_comparisons.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6",
+      "expected_sha256": "819943fda9cfd29390c4655b35cf8a72794de7f2077f9744e0cf0c32386ddcf6",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation/noise_realizations.npy",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "9ad4aee6aa4381dc664ae59b943ad66e7632a5c3b855d3fcd337a57cd341c2f7",
+      "expected_sha256": "9ad4aee6aa4381dc664ae59b943ad66e7632a5c3b855d3fcd337a57cd341c2f7",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "data/network_design/titahi_bay_gloaming_hill/localisation_validation/truth_observations.npz",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100bf53224091",
+      "expected_sha256": "636ee0b36406f8595f77408a3ff205ea579b035825932237b05100bf53224091",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_FOLLOWUP_PREDECLARATION.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+      "expected_sha256": "221fb390f62d7fa4b8c71e69c1ac0833cc6df8f42688f20c0b995771518e0e6c",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "docs/CANDIDATE_DENSITY_PREDECLARATION.md",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+      "expected_sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "results/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+      "expected_sha256": "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "results/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+      "expected_sha256": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+      "expected_sha256": "2b8b2688bfa024a0bdc9d74b1367a7043f1c917e80ab1167b890f333cabbff11",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "results/candidate_density_followup_20260923/02_gf1_anchor/candidate_records.jsonl",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0",
+      "expected_sha256": "bf4d80efab519a8858d21d684e17e318afff88a9a8cabaee3b40932ee1b6d0d0",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "results/candidate_density_followup_20260923/02_gf1_anchor/trial_rows.csv",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "5c9ce8ce18114833afd92d6ec7eb5ea9fe1a9f96f8767eb7c71f25bdee364c39",
+      "expected_sha256": "5c9ce8ce18114833afd92d6ec7eb5ea9fe1a9f96f8767eb7c71f25bdee364c39",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_completion/analysis_plan.json",
+      "unchanged": true
+    },
+    {
+      "actual_sha256": "71d896ac4a47bceb3dd801a9f4b3072512e3abcbd47de5edb4fb07121f38753a",
+      "expected_sha256": "71d896ac4a47bceb3dd801a9f4b3072512e3abcbd47de5edb4fb07121f38753a",
+      "manifest": "results/sensor_count_20260926/manifest.json",
+      "path": "results/candidate_density_wrapup_20260926_completion/manifest.json",
+      "unchanged": true
+    }
+  ],
+  "input_mismatches": 0,
+  "new_acceptance_criteria": false,
+  "raw_file_shapes": [
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_low",
+        "top1_high",
+        "top3_low",
+        "top3_high",
+        "top5_low",
+        "top5_high",
+        "top10_low",
+        "top10_high",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_fixed9_random169_linear_nearest_signature.csv.gz",
+      "rows": 293760
+    },
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_low",
+        "top1_high",
+        "top3_low",
+        "top3_high",
+        "top5_low",
+        "top5_high",
+        "top10_low",
+        "top10_high",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_fixed9_random169_nonlinear_one_sparse.csv.gz",
+      "rows": 293760
+    },
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_value",
+        "top1_low",
+        "top1_high",
+        "top3_value",
+        "top3_low",
+        "top3_high",
+        "top5_value",
+        "top5_low",
+        "top5_high",
+        "top10_value",
+        "top10_low",
+        "top10_high",
+        "within500_value",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_nearest_zone_linear_nearest_signature.csv.gz",
+      "rows": 307584
+    },
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_value",
+        "top1_low",
+        "top1_high",
+        "top3_value",
+        "top3_low",
+        "top3_high",
+        "top5_value",
+        "top5_low",
+        "top5_high",
+        "top10_value",
+        "top10_low",
+        "top10_high",
+        "within500_value",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_nearest_zone_nonlinear_one_sparse.csv.gz",
+      "rows": 307584
+    },
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_value",
+        "top1_low",
+        "top1_high",
+        "top3_value",
+        "top3_low",
+        "top3_high",
+        "top5_value",
+        "top5_low",
+        "top5_high",
+        "top10_value",
+        "top10_low",
+        "top10_high",
+        "within500_value",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_partition_zone_linear_nearest_signature.csv.gz",
+      "rows": 8640
+    },
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_value",
+        "top1_low",
+        "top1_high",
+        "top3_value",
+        "top3_low",
+        "top3_high",
+        "top5_value",
+        "top5_low",
+        "top5_high",
+        "top10_value",
+        "top10_low",
+        "top10_high",
+        "within500_value",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_partition_zone_nonlinear_one_sparse.csv.gz",
+      "rows": 8640
+    },
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_low",
+        "top1_high",
+        "top3_low",
+        "top3_high",
+        "top5_low",
+        "top5_high",
+        "top10_low",
+        "top10_high",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_random177_linear_nearest_signature.csv.gz",
+      "rows": 307584
+    },
+    {
+      "columns": [
+        "case_id",
+        "state_id",
+        "sigma_mm",
+        "replicate",
+        "estimator",
+        "true_parent_node_id",
+        "magnitude_fraction",
+        "pool_type",
+        "P_or_Z",
+        "top1_low",
+        "top1_high",
+        "top3_low",
+        "top3_high",
+        "top5_low",
+        "top5_high",
+        "top10_low",
+        "top10_high",
+        "within500_low",
+        "within500_high"
+      ],
+      "path": "results/candidate_density_wrapup_20260926_v2/raw_random177_nonlinear_one_sparse.csv.gz",
+      "rows": 307584
+    }
+  ],
+  "ruff": {
+    "new_scripts_errors": 0,
+    "repository_errors": 623
+  },
+  "scientific_gates_path": "results/candidate_density_wrapup_20260926_v2/acceptance.json",
+  "sensor_candidate_rows": 692064,
+  "stage2_status": "draft only; pilot and full grid unrun; G-head absolute-unit certificate requires approval",
+  "targeted_pytest": {
+    "failed": 0,
+    "passed": 51
+  },
+  "workload_isolation": {
+    "concurrent_workload": "full repository pytest overlapped the sensor sweep",
+    "runtime_citable": false,
+    "sensor_sweep": "one sequential process; score calculations bounded to one BLAS thread; summary products use environment defaults"
+  }
+}

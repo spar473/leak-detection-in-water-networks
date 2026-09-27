@@ -1,0 +1,51 @@
+{
+  "alt_text": "Post-hoc descriptive P178 empirical CDF of the actual seeded point-winner error on the Parent pipe graph. Every attempted trial remains in the denominator; failed winners would stay beyond every finite threshold. Shading is a 95% hierarchical bootstrap CI.",
+  "caption": "Post-hoc descriptive P178 empirical CDF of the actual seeded point-winner error on the Parent pipe graph. Every attempted trial remains in the denominator; failed winners would stay beyond every finite threshold. Shading is a 95% hierarchical bootstrap CI.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_dist",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      9.0,
+      4.7
+    ],
+    "placement_scale": 1.0
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_dist_slides.pdf",
+      "sha256": "df356c4b97480faa31ecab50373da74ecc483a19746318b29c3ee12ff26edf53"
+    },
+    {
+      "dpi": 300,
+      "exported_bbox_inches": [
+        9.0,
+        4.7
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_dist_slides.png",
+      "pixel_dimensions": [
+        2700,
+        1410
+      ],
+      "sha256": "80e17972329d7b2b2f9a82f276d07142bfc808e9a55cd13b001a4d8927e94e83"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "slides",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

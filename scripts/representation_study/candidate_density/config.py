@@ -47,7 +47,7 @@ class CandidateDensityConfig:
     #: Environment contract, asserted at runner start.
     python_packages: tuple[tuple[str, str], ...] = (("numpy", "2.5.1"), ("scipy", "1.18.1"))
 
-    results_root: Path = field(default=ROOT / "results/candidate_density_20260921")
+    results_root: Path = field(default=ROOT / "results/candidate_density/candidate_density_20260921")
 
     # Everything numeric is inherited unchanged from the E1-E5 config.
     @property

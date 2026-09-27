@@ -1,0 +1,51 @@
+{
+  "alt_text": "Post-hoc descriptive site map on projected Parent geometry. Colour is P178 within-500 m accuracy, with the same 54 trials per site and estimator: three states, three headline magnitudes, six noise conditions, replicate 0 at noisy levels. Large circles are the primary nine; smaller circles retained follow-up truths; triangles pruned dead ends; squares series interiors. Removed truths are scored by physical distance.",
+  "caption": "Post-hoc descriptive site map on projected Parent geometry. Colour is P178 within-500 m accuracy, with the same 54 trials per site and estimator: three states, three headline magnitudes, six noise conditions, replicate 0 at noisy levels. Large circles are the primary nine; smaller circles retained follow-up truths; triangles pruned dead ends; squares series interiors. Removed truths are scored by physical distance.",
+  "denominators": {
+    "attempted": 2430,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 2430
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_map",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      9.0,
+      4.7
+    ],
+    "placement_scale": 1.0
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_map_slides.pdf",
+      "sha256": "e77aa849941813f49b4ee7284b7e161a2411cbe1ca0d9ed26b32faa44d50b17b"
+    },
+    {
+      "dpi": 300,
+      "exported_bbox_inches": [
+        9.0,
+        4.7
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/slides/F_map_slides.png",
+      "pixel_dimensions": [
+        2700,
+        1410
+      ],
+      "sha256": "c11ce7277a58310718bfc68531e519c8a58afd449fec18014a736d4cbb66b1ff"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "slides",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}

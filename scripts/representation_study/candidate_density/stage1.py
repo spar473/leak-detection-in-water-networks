@@ -3,7 +3,7 @@
 This module implements only the Stage 1 work authorised in the handover.  It
 does not run the full 1,728-trial study or produce Stage 2 tables/figures.
 Retained representation evidence is opened read-only; every new artifact is
-written below ``results/candidate_density_20260921``.
+written below ``results/candidate_density/candidate_density_20260921``.
 """
 from __future__ import annotations
 

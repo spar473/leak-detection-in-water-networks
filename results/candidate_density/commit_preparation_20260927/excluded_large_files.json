@@ -1,0 +1,46 @@
+{
+  "ordinary_git_max_bytes": 52428800,
+  "excluded_new_payloads": [
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/04_full/trial_bundles.jsonl",
+      "bytes": 1486518023,
+      "sha256": "153d4cc060ca4a4109ee9422c5e8ebc0ca20ed68eb6ffccb26e4ab6683a110ea",
+      "reason": "User requested exclusion of large files; new payload at least 50 MiB remains local."
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.csv.gz",
+      "bytes": 103592275,
+      "sha256": "a1376413b0e552f813055349a56f7800ecd23b73a86846b18d18681ca70c4be9",
+      "reason": "User requested exclusion of large files; new payload at least 50 MiB remains local."
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.jsonl",
+      "bytes": 1510986415,
+      "sha256": "168102862723bb1133b4ca662fb31f42061a51fc982c219742a220932cb753ab",
+      "reason": "User requested exclusion of large files; new payload at least 50 MiB remains local."
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/raw_random177.csv.gz",
+      "bytes": 65148765,
+      "sha256": "9474b6333f312cec3c1083bc35187b6a73cf815a5f13bd5443531f635f9ab337",
+      "reason": "User requested exclusion of large files; new payload at least 50 MiB remains local."
+    }
+  ],
+  "relocated_existing_LFS_pointers": [
+    {
+      "old_path": "results/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl",
+      "new_path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/candidate_records.jsonl",
+      "payload_sha256": "cc10800327b11bc2362b78e4808c34c1a7d2bfaad23e3aa13c5c7c0abacd2da9",
+      "bytes": 247283368,
+      "existing_pointer_blob": "a6a6927e96ed4ac591ed8c9be184c1ed2e002e7a"
+    },
+    {
+      "old_path": "results/candidate_density_followup_20260923/03_inference/candidate_records.jsonl",
+      "new_path": "results/candidate_density/candidate_density_followup_20260923/03_inference/candidate_records.jsonl",
+      "payload_sha256": "53e20b91dba6d41e288eaca547ae283e7ea233fbeb72dd8d71ec41529db2a805",
+      "bytes": 279520662,
+      "existing_pointer_blob": "cd4aec8deec1d4d7d6d92b8bbb1200699ac4ee69"
+    }
+  ],
+  "restore_note": "Excluded payloads remain at their recorded local paths. Fetch/archive separately to reproduce raw-record audits."
+}

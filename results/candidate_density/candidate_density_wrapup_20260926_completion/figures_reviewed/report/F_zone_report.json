@@ -1,0 +1,56 @@
+{
+  "alt_text": "Post-hoc descriptive nearest-zone pools contain truth plus its P-1 nearest candidates by Parent pipe-path distance, ties by node ID. This truth-centred pool is a hard case, not an operational estimator. Bold means replay retained seeded winners and ranks; thin lines are site means, shading 95% hierarchical bootstrap CIs, and hatching the truth-rank tie envelope.",
+  "caption": "Post-hoc descriptive nearest-zone pools contain truth plus its P-1 nearest candidates by Parent pipe-path distance, ties by node ID. This truth-centred pool is a hard case, not an operational estimator. Bold means replay retained seeded winners and ranks; thin lines are site means, shading 95% hierarchical bootstrap CIs, and hatching the truth-rank tie envelope.",
+  "denominators": {
+    "attempted": 1296,
+    "failed": 0,
+    "independent_unit": "three states, nine truth sites; map 45 sites",
+    "scope": "per estimator; map 54 per site across 45 sites",
+    "valid": 1296
+  },
+  "evidence_status": "post-hoc descriptive",
+  "figure_id": "F_zone",
+  "layout_contract": {
+    "nominal_figure_inches": [
+      7.09,
+      4.7
+    ],
+    "placement_scale": null
+  },
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "format": "pdf",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_zone_report.pdf",
+      "sha256": "94d789126390b36ee3a9a0025a8348287b2840996d515d31ebc16366bb077872"
+    },
+    {
+      "format": "svg",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_zone_report.svg",
+      "sha256": "023d48a5b06f1c5c5b9e899207fe43af221570b0283c96cc903cd4682aa25826"
+    },
+    {
+      "dpi": 350,
+      "exported_bbox_inches": [
+        7.122857142857143,
+        4.508571428571429
+      ],
+      "format": "png",
+      "path": "results/candidate_density_wrapup_20260926_completion/figures_reviewed/report/F_zone_report.png",
+      "pixel_dimensions": [
+        2493,
+        1578
+      ],
+      "sha256": "5d001eeb26ad7300f9cba4b6bfaab8e6efd09c778ae4d88988a5d7162397d2a5"
+    }
+  ],
+  "status": "candidate for report/deck embedding",
+  "surface": "report",
+  "uncertainty": {
+    "B": 2000,
+    "clustering": "state -> case -> (sigma, replicate)",
+    "method": "hierarchical bootstrap",
+    "retained_marker_bars": "chain p5-p95 percentiles, not CIs",
+    "seed": 20260802
+  }
+}
