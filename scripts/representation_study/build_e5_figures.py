@@ -6,6 +6,11 @@ follow scripts/representation_study/build_execution_figures.py and
 scripts/visual_reports/p4p_figure_style.py; surface is "paper", so each
 figure exports PDF + SVG + 350-dpi PNG with a source table beside it and an
 entry in figure_catalog.json.
+
+Historical generator for the 2026-09-15 package. Its efig03/efig04 runtime and
+parent-scale completion claims were superseded by the uncapped sequential
+full-ladder evidence on 2026-09-21. Do not cite its output as current E5 status;
+use results/representation/e5_rungs_clean_20260921/ and the current guides.
 """
 from __future__ import annotations
 
@@ -418,11 +423,11 @@ def figure_nonlinear(nonlinear_rows: dict[int, list[dict]], sources: list[Path])
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, fontsize=8, frameon=False)
     finish_axis(axis, surface="paper", grid_axis="y")
 
-    fig.suptitle("Nonlinear one-sparse search stops being tractable before Parent scale", fontsize=12)
+    fig.suptitle("Historical capped nonlinear spot-check (superseded)", fontsize=12)
     fig.text(0.01, -0.06,
-             "SYNTHETIC. Noiseless, 9 locations x magnitude 0.10 x state 114, under a declared\n"
-             "45-minute per-trial cap. Timed-out trials are retained, never retried or substituted.\n"
-             "Every trial that returned a prediction recovered the true location.",
+             "HISTORICAL, SUPERSEDED. Noiseless, 9 locations x magnitude 0.10 x state 114,\n"
+             "24-way concurrent run under a 45-minute per-trial cap. The later uncapped,\n"
+             "sequential full-ladder protocol completed 9/9 at every rung.",
              fontsize=6.5, color=P4P["grey_navy"], va="top")
 
     stem = OUT / "efig04_nonlinear_tractability"
@@ -431,20 +436,16 @@ def figure_nonlinear(nonlinear_rows: dict[int, list[dict]], sources: list[Path])
     register(
         "efig04_nonlinear_tractability", stem, outputs, table, sources,
         caption=(
-            "Completion of the declared nonlinear one-sparse spot-check across the six exact-reduction rungs: "
-            "nine noiseless trials per rung (9 locations, magnitude 0.10, demand state 114) under a declared "
-            "45-minute per-trial wall-clock cap. All nine complete at 179 and 275 and 370 nodes, eight of nine "
-            "at 466, three of nine at 561, and none of nine at the 770-node Parent, where every trial hit the "
-            "cap. Timed-out trials are retained in the denominator with the evaluation count they reached and "
-            "were never retried, tolerance-relaxed or substituted. Mean hydraulic evaluations are annotated: "
-            "170 for a completed 179-node trial against 238 reached by a capped Parent-scale trial, so the "
-            "Parent trials were still searching, not merely slower per evaluation. Every trial that returned a "
-            "prediction recovered the true location."
+            "Historical, superseded 24-way concurrent nonlinear one-sparse spot-check: nine noiseless trials "
+            "per rung (9 locations, magnitude 0.10, demand state 114) under a 45-minute per-trial cap. The "
+            "Parent-scale trials timed out under that cap. A later uncapped, sequential full-ladder protocol "
+            "completed 9/9 clean, correct trials at all six rungs. The capped run does not establish that the "
+            "Parent trials were still searching rather than slower per evaluation."
         ),
         claim_boundary=(
-            "Bounds tractability under the 45-minute budget actually tested; it is not a claim that the search "
-            "fails to converge in principle. Trial counts are the result; per-trial durations are not plotted "
-            "because the larger rungs ran under concurrency."
+            "Historical result from a 24-way concurrent, 45-minute-capped protocol, superseded by the retained "
+            "uncapped sequential full-ladder result. It does not support a current parent-scale non-completion "
+            "or still-searching claim."
         ),
         placement="main",
     )
@@ -519,8 +520,8 @@ def write_catalog(evidence_root: Path) -> None:
         "publication_limit": "Candidate assets for the E5 write-up; not journal-final and not new pre-registered claims.",
         "provenance": {
             "evidence_root": rel(evidence_root),
-            "execution_record": "docs/E5_CLOSEOUT.md",
-            "interpretation_note": "docs/E5_INTERPRETATION_NOTE.md",
+            "execution_record": "docs/archive/E5_CLOSEOUT.md",
+            "interpretation_note": "docs/archive/E5_INTERPRETATION_NOTE.md",
             "predeclaration_sha256": CONFIG.predeclaration_sha256,
             "no_solver_runs": True,
             "no_retained_evidence_modifications": True,

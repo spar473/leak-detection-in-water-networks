@@ -122,8 +122,8 @@ def audit(output):
                                 'do not cite CSV totals as total compute.',
         'runtime_seconds': 'Elapsed estimator time includes winning-fit verification. It is not isolated CPU time; '
                            'pilot and extension have different host load. No cross-arm speedup claim is supported by these timings alone.',
-        'scope': 'E1-E4 plus structural staircase completed under the execution brief. '
-                 'Predeclared E5 hydraulic/rung sweep remains unexecuted.',
+        'scope': 'E1-E4, the structural staircase, and predeclared E5 hydraulic/rung sweep '
+                 'completed; E5 includes the retained full-ladder nonlinear per-trial run.',
         'uncertainty': 'Wilson intervals are marginal descriptive intervals. Case-bootstrap intervals condition on these three '
                        'selected states and nine locations; they are not evidence of transfer to new networks or states.',
         'clusters': 'Post-hoc confusable signature families, not parent-to-reduced node aggregates. All crosswalks remain 1:1.',

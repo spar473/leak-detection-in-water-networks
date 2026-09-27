@@ -222,9 +222,12 @@ Thumbs.db
 # Relocated research packages include tables, manifests and final figures.
 !results/candidate_density/
 !results/candidate_density/**
-# New oversized SNR payloads stay local; sizes and SHA-256 values are recorded
+# New SNR payloads of at least 50 MiB stay local; sizes and SHA-256 values are recorded
 # in candidate_density/commit_preparation_20260927/excluded_large_files.json.
 results/candidate_density/snr_detectability_20260926_v2/04_full/trial_bundles.jsonl
 results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.csv.gz
 results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.jsonl
 results/candidate_density/snr_detectability_20260926_v2/05_analysis/raw_random177.csv.gz
+
+# Local test scratch, including dated experiment and commit-verification runs.
+.pytest-tmp*/

@@ -77,8 +77,8 @@ def main() -> None:
         ROOT / "scripts/representation_study/finalize_e5_closeout.py",
     ]
     documentation = [
-        ROOT / "docs/E5_CLOSEOUT.md",
-        ROOT / "docs/E5_INTERPRETATION_NOTE.md",
+        ROOT / "docs/archive/E5_CLOSEOUT.md",
+        ROOT / "docs/archive/E5_INTERPRETATION_NOTE.md",
         ROOT / "docs/RESEARCH_LOG.md",
         ROOT / "docs/PROJECT_GUIDE.md",
         ROOT / "docs/S2_RESEARCH_SCOPE.md",

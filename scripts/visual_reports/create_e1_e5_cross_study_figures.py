@@ -735,7 +735,7 @@ FIGURE_METADATA = {
     "FIG05": {
         "question": "What does the E5 exact-reduction ladder change in runtime and localisation accuracy?",
         "takeaway": (
-            "The 179-node exact equivalent is about 90.7x faster sequentially than 770 nodes "
+            "The complete sequential linear sweep pipeline has a 90.7x runtime ratio from 770 to 179 nodes "
             "with identical saved linear predictions."
         ),
         "boundary": "Sequential timings are observational; accuracy equivalence is specific to the retained E5 cases.",
@@ -743,8 +743,9 @@ FIGURE_METADATA = {
         "denominator": "1,728 paired linear predictions per exact-equivalent rung; six rungs from 770 to 179 nodes.",
         "uncertainty": "No inferential interval; timings are observed sequential totals and accuracies are retained paired summaries.",
         "alt_text": (
-            "A runtime line falls from 450 seconds at 770 nodes to about 5 seconds at 179 nodes, labelled 90.7 times "
-            "faster. A companion panel shows flat Top-1 and Top-3 accuracy lines across all six exact-equivalent rungs."
+            "A complete linear sweep-pipeline timing falls from 450 seconds at 770 nodes to about 5 seconds at 179 nodes, "
+            "a 90.7x runtime ratio. A companion panel shows flat Top-1 and Top-3 accuracy lines "
+            "across all six exact-equivalent rungs."
         ),
     },
     "FIG06": {

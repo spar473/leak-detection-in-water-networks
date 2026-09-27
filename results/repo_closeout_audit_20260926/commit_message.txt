@@ -1,0 +1,22 @@
+Commit remaining E5 provenance updates and closeout review
+
+- Synchronize audit wording with the completed uncapped E5 full-ladder run.
+- Mark historical capped nonlinear figures as superseded and narrow their
+  captions so timeout evidence does not imply current Parent non-completion.
+- Label the 90.7x result as a complete sequential linear sweep-pipeline
+  runtime ratio, preserving the retained workload boundaries.
+- Update closeout helpers to the archived E5 document paths and distinguish
+  the historical corrections-register finding from the current register.
+- Report observed BLAS thread environment separately from the compatibility
+  --pin-blas flag; preserve solver and estimator behavior.
+- Retain the dated repository blindspot review with its original scope,
+  evidence anchors, report recommendations and historical-state caveats.
+- Ignore dated pytest scratch and retain explicit exclusions for the four
+  new SNR payloads of at least 50 MiB; keep their local data and hash inventory.
+
+Verification: Ruff and Python syntax pass for all eight changed scripts;
+three BLAS environment cases, archived paths, ignore rules and diff checks
+pass. Reuse the preceding full-suite run against these same script versions:
+811 passed / eight failed, with one sandbox-only failure passing on rerun;
+seven historical dependency/evidence/frozen-source failures remain. Full
+Ruff has 623 findings. No experiment rerun or clean full-suite claim.

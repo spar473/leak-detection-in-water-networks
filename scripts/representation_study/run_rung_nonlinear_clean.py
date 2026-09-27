@@ -406,7 +406,7 @@ def main() -> None:
         help="Defaults to results/representation/rung<nodes>_nonlinear_clean_<date>/",
     )
     parser.add_argument("--pin-blas", action="store_true",
-                        help="Pin BLAS threads to 1 (NOT the default; see manifest).")
+                        help="Compatibility no-op; set BLAS thread variables in the launching shell.")
     parser.add_argument("--force-environment", action="store_true")
     parser.add_argument("--allow-dirty", action="store_true",
                         help="Proceed without a clean pre-registration commit.")

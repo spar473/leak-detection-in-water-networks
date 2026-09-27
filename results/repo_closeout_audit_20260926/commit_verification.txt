@@ -1,0 +1,30 @@
+Remaining repository changes: verification receipt (2026-09-27)
+
+Scope: eight pending E5/provenance/figure scripts, the dated closeout review,
+research-log entry, and Git ignore rules. No experiment or figure was rerun.
+
+Fresh focused checks:
+- Ruff on all eight changed scripts: all checks passed.
+- AST parsing of all eight changed scripts: passed.
+- BLAS provenance observer: unset, all-one and all-two environment cases passed;
+  observed_blas_pinned returns False, True, False respectively.
+- Both archived E5 document targets exist.
+- git diff --check: passed, with line-ending warnings only.
+- git check-ignore: all four excluded oversized SNR payloads and dated pytest
+  scratch are ignored. Remaining untracked project files are small.
+
+Broad checks reused from the immediately preceding commit preparation:
+- Full pytest: 811 passed, eight failed in 196.45 seconds.
+- Sandbox-only Git LFS provenance failure: isolated rerun passed.
+- Seven remaining historical dependency/evidence/frozen-source failures.
+- Full Ruff: 623 findings; no clean full-repository claim.
+These eight pending script versions were already present during that full run;
+they have not been edited in this follow-up commit.
+
+The README is the historical 2026-09-26 review snapshot, including its stated
+coverage limits and then-current unfinished SNR status. Current SNR completion
+authority is results/candidate_density/snr_detectability_20260926_v2/
+07_verification/delivery_verification.json. The old review is preserved.
+
+Large raw evidence remains local; no deletion, LFS history rewrite, new
+hydraulic computation or push was performed by this follow-up.

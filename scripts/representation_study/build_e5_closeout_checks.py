@@ -550,13 +550,15 @@ def corrections_register_search() -> dict[str, Any]:
             "retraction, and errata names/text."
         ),
         "result": (
-            "No project-wide numbered corrections-and-retractions register exists. "
-            "Per the closeout brief, no new register is created and section 4.1 is skipped."
+            "Historical finding from the 2026-09-16 closeout check: no project-wide "
+            "corrections-and-retractions register was then indexed. The 2026-09-26 "
+            "documentation sync created docs/CORRECTIONS.md; this historical check "
+            "does not describe the current repository state."
         ),
         "related_but_not_registers": [
             "docs/RESEARCH_LOG.md (dated narrative, not a numbered register)",
             "docs/Point-Estimation Model Validation.md section 131 (workstream-specific prose)",
-            "docs/E5_INTERPRETATION_NOTE.md (E5 interpretation decisions)",
+            "docs/archive/E5_INTERPRETATION_NOTE.md (E5 interpretation decisions)",
         ],
     }
 

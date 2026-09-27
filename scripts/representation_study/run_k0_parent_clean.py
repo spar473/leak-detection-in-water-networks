@@ -72,6 +72,20 @@ REQUIRED_SCIPY = "1.14.0"
 
 PREDECLARATION_PATH = ROOT / "docs" / "STAGE1_PREDECLARATION.md"
 CANDIDATE_RECORDS_PATH = stage1.CANDIDATE_RECORDS_PATH
+BLAS_THREAD_VARS = (
+    "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+)
+
+
+def blas_env_observed() -> dict[str, str | None]:
+    """Return BLAS thread variables observed in this process."""
+    return {var: os.environ.get(var) for var in BLAS_THREAD_VARS}
+
+
+def observed_blas_pinned() -> bool:
+    """True only when every tracked BLAS thread variable is explicitly 1."""
+    return all(os.environ.get(var) == "1" for var in BLAS_THREAD_VARS)
 
 
 def now_local() -> str:
@@ -252,7 +266,7 @@ def run_trial(location: str, log) -> dict:
 
 
 # ---------------------------------------------------------------------------
-def build_provenance(output_dir: Path, pinned_blas: bool) -> dict:
+def build_provenance(output_dir: Path, pin_blas_flag_passed: bool) -> dict:
     return {
         "generated_at": now_local(),
         "run_scope": {
@@ -277,13 +291,14 @@ def build_provenance(output_dir: Path, pinned_blas: bool) -> dict:
                 "TRIAL_TIMEOUT_SECONDS is deliberately not applied here."
             ),
             "poll_seconds": POLL_SECONDS,
-            "blas_threads_pinned": pinned_blas,
+            "blas_threads_pinned": observed_blas_pinned(),
+            "blas_thread_env_observed": blas_env_observed(),
+            "pin_blas_flag_passed": pin_blas_flag_passed,
             "blas_note": (
-                "Unpinned matches how the 179-node 9.3 s baseline and the two clean "
-                "2026-09-16 k=0 trials were measured. Stage 1 measured pinned as ~19% "
-                "FASTER at 770 nodes (3.68 s vs 4.38 s per full_heads) with "
-                "bit-identical results, so pinning is available via --pin-blas but is "
-                "NOT the default, to preserve comparability with the baseline."
+                "blas_threads_pinned reports the observed thread environment, not "
+                "the --pin-blas flag. The flag is a known no-op and is recorded "
+                "separately as pin_blas_flag_passed. Set the thread environment in "
+                "the launching shell when pinning is required."
             ),
         },
         "estimator_configuration": {
@@ -367,7 +382,7 @@ def main() -> None:
         help="Defaults to results/representation/parent_nonlinear_clean_<UTC date>/",
     )
     parser.add_argument("--pin-blas", action="store_true",
-                        help="Pin BLAS threads to 1 (NOT the default; see manifest).")
+                        help="Compatibility no-op; set BLAS thread variables in the launching shell.")
     parser.add_argument("--force-environment", action="store_true")
     parser.add_argument("--allow-dirty", action="store_true",
                         help="Proceed without a clean pre-registration commit.")
@@ -401,7 +416,7 @@ def main() -> None:
             "Commit, then re-run. (--allow-dirty records the dirty state instead.)"
         )
 
-    manifest = build_provenance(output_dir, pinned_blas=args.pin_blas)
+    manifest = build_provenance(output_dir, pin_blas_flag_passed=args.pin_blas)
     manifest_path.write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
@@ -417,7 +432,8 @@ def main() -> None:
     log(f"precheck passed; {len(inventory)} python processes, none experimental")
     log(f"output_dir={output_dir}")
     log(f"env python={platform.python_version()} numpy={np.__version__} "
-        f"scipy={scipy.__version__} blas_pinned={args.pin_blas}")
+        f"scipy={scipy.__version__} blas_pinned={observed_blas_pinned()} "
+        f"(observed env; --pin-blas flag passed={args.pin_blas})")
 
     done = stage1.load_completed(trials_path)
     if done:

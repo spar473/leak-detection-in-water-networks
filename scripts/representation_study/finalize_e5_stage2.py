@@ -15,7 +15,7 @@ import scipy
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "results/representation/e5_stage2_20260916"
 PREDECLARATION = ROOT / "docs/STAGE1_PREDECLARATION.md"
-INTERPRETATION_NOTE = ROOT / "docs/E5_INTERPRETATION_NOTE.md"
+INTERPRETATION_NOTE = ROOT / "docs/archive/E5_INTERPRETATION_NOTE.md"
 EXPECTED_PREDECLARATION_SHA256 = (
     "b4ce5b62caeec3d533a26bc8e4242400bc2d3c8f8ae6acce9d9c646c606ac88d"
 )
@@ -180,7 +180,7 @@ def main() -> None:
         / "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/candidate_columns.csv",
     ]
     documentation = [
-        ROOT / "docs/E5_CLOSEOUT.md",
+        ROOT / "docs/archive/E5_CLOSEOUT.md",
         INTERPRETATION_NOTE,
         ROOT / "docs/RESEARCH_LOG.md",
         ROOT / "docs/PROJECT_GUIDE.md",
