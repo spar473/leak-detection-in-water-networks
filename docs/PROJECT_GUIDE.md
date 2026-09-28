@@ -730,8 +730,9 @@ PN0019 and PN0048 are the two especially high-performing truth sites in the
 retained analysis; they are not the total count of sensor-node truths. The
 follow-up’s linear state-diversity comparison uses 40 new demand states and
 reports a P=178 minus P=9 top-1 difference of -0.246 (95% paired hierarchical
-bootstrap CI [-0.273, -0.221]); it is post-hoc Addendum 1 work, not a new
-pre-registered claim. Evidence: `results/candidate_density/candidate_density_followup_20260923/05_state_diversity/c3_state_diversity_claim.json`.
+bootstrap CI [-0.273, -0.221]). This is C3, a prospectively specified follow-up
+(Addendum 1), motivated by the primary result; it is linear only and not a new
+pre-registered primary claim. Evidence: `results/candidate_density/candidate_density_followup_20260923/05_state_diversity/c3_state_diversity_claim.json`.
 
 C1 truth diversity remains inconclusive, not a pending experiment: 12 new
 retained locations versus the original 9 gave linear difference -0.202 (95% CI
@@ -808,6 +809,25 @@ sensor-count `F_sensor_report` / `F_sensor_slides` under
 denominators, intervals and status for these surfaces are specified in
 `docs/FIGURE_GUIDE.md`.
 
+### SNR detectability grid (completed 2026-09-27)
+
+The approved SNR characterisation (`docs/CANDIDATE_DENSITY_SNR_PREDECLARATION_V2.md`)
+is complete and verified: 8 leak magnitudes (0.1–20%) × 9 truths × 3 states ×
+(noiseless + 7 noise levels × 3 repeats), 4,752 paired trials per estimator at
+P=178, with every gate passed and every selected winner passed (maximum winner
+relative continuity 9.93e-10 against 1e-9). The 453 hydraulically unacceptable
+search fits, 2 candidate verification failures and 3 bounded fallbacks are
+retained in the records. It is descriptive characterisation of nine selected
+sites and three states, not random-network accuracy; runtime is not citable.
+Start from the package README
+`results/candidate_density/snr_detectability_20260926_v2/README.md` and the
+delivery verification
+`results/candidate_density/snr_detectability_20260926_v2/07_verification/delivery_verification.json`.
+The active figures are `06_figures_v3/`; `06_figures/` and `06_figures_v2/` are
+retained failed or superseded exports. Report-ready tables and fixed figures
+built from these stored rows (post-hoc descriptive, including the sensor-node
+versus non-sensor split) are in `results/report_support_20260928/`.
+
 ### Attribution and open items
 
 Frame localisation failure by separating method, reduction, candidate pool,
@@ -815,8 +835,7 @@ noise/linearisation and sensor count. The retained evidence supports exact
 hydraulic reduction as faithful; it does not make exact-node localisation
 reliable over the full pool under noisy, small-leak conditions. C1 power and
 nonlinear state diversity are limitations, not runs declared complete. The
-candidate-density/SNR diagnostic grid is still running; its claims and figures
-will be added after its accounting passes.
+candidate-density/SNR grid is complete and verified; see the SNR section above.
 
 The operating-point questions for k=4/k=10 and the Phase-6 delta remain open,
 marked **pending Tharun sign-off**. The Phase-6 delta is currently

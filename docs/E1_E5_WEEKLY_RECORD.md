@@ -51,8 +51,8 @@ Before this week's representation-study work started, the separate "final
 packed-network nonlinear-vs-linear comparison" (linear estimator on Parent,
 nonlinear estimator on Exact, same observations) was re-run with a wider
 variety of noise levels. Result, in plain terms: with no noise, both
-estimators find the correct leak location 100% of the time. With realistic
-0.1 mm sensor noise, they're about equally good at *location* (63.0% vs
+estimators find the correct leak location 100% of the time. With chosen
+synthetic head noise of 0.1 mm, they're about equally good at *location* (63.0% vs
 62.6% exact-hit rate — not a real difference at this sample size), but the
 nonlinear estimator is far better at recovering *leak size* (median relative
 error 9.1% vs 45.0% for the linear one). This comparison is exploratory and

@@ -111,8 +111,9 @@ The tie-order audit is
 The sensor-count figure does not establish a monotone sensor-count law: the
 12-sensor result uses a designed placement, while 9/6/3 use random subsets.
 The overlap is 4 of 9 primary truth sites (PN0019, PN0048, PN0466 and PN0520).
-The new SNR-grid claims and figures will be indexed only after that run's
-accounting passes.
+The SNR grid completed and passed delivery verification on 2026-09-27; its
+active figures are `results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/`
+(`06_figures/` and `06_figures_v2/` are retained failed/superseded exports).
 
 Use the original structural staircase and paired-contrast discussion figures
 alongside these assets when those questions matter. Exact/E2 and Parent-to-Exact/E3
@@ -148,6 +149,33 @@ machine-readable evidence and the defining protocol, then the result-specific
 manifest/guide, then this general design guide. For conceptual/method content,
 the defining protocol, equations, definitions, or code replace the quantitative
 evidence source at the first level.
+
+### Report-support figures (2026-09-28)
+
+`results/report_support_20260928/figures/` holds new and fixed report figures
+built from stored rows only, at the paper profile and the final printed width
+(0.9 × 16 cm = 144 mm): PDF, SVG and 350-dpi PNG, each with a source CSV of the
+exact plotted values (`figures/source/`) and a caption JSON with sources,
+denominators, uncertainty and qualifications. The package `manifest.json`
+records every input and output hash. All values are post-hoc descriptive unless
+the caption says otherwise; CIs are hierarchical 95% percentile bootstrap
+(B=2,000, seed 20260802, state → case → (σ, repeat)). The originals remain
+byte-preserved.
+
+| Slot | Asset | Pool and denominator | Status |
+| --- | --- | --- | --- |
+| F2 | `F2_exactness_and_cost` | Six rungs 179–770 nodes; 1,296 sensor values per rung (exactness); 9 nonlinear trials per rung; one sequential linear sweep per rung (16 Sep rerun) | Validation gate (a); descriptive runtime (b), two workloads never merged |
+| F4 | `F4_truth_groups_vs_sigma` | P=178, headline magnitudes; original sensor-node 108 / non-sensor 135 trials per σ; 12 new retained truths 108 per σ (one repeat; includes sensor node PN0082) | Post-hoc descriptive |
+| F6 | `F6_coverage_burden` | P=178 headline, 1,296 trials per estimator; P=9/178 CIs; P=20/45/90 chain means with p5–p95 (not CIs); seeded tie order | Declared metrics, post-hoc interpretation |
+| F7 | `F7_magnitude_error` | SNR grid σ=0.1 mm, headline, 243 trials per estimator split by seeded location | Post-hoc descriptive |
+| F8 | `F8_snr_accuracy` | SNR grid, 4,752 trials per estimator; 9–678 per bin; noiseless 216 separate | Approved descriptive characterisation; panel (c) post-hoc |
+| F9 | `F9_sensor_count_mechanism` | Linear, P=178, σ=0.1 mm; 243 per subset; 12 designed, 9/6/3 five seeded subsets | Post-hoc descriptive |
+| Appendix | `S2_location_heterogeneity_fixed`, `F6_conditions_fixed`, `F_map_fixed`, `efig06_warm_start_threshold_fixed`, `F_snr_collapse_copy` (caption-only fix, byte copy), `F_sigma_trimmed`, `F_dens_snr_trimmed` | As the originals; see each caption JSON | As the originals |
+
+**Superseded:** `results/representation/e5_rungs_clean_20260921/figures/efig03_speed_vs_accuracy`
+plots the withdrawn 658.2 s and a flat top-1 of 0.46875 while its caption states
+450.1 s / 90.7× / 0.47396. Do not use it; use `F2_exactness_and_cost` (see
+`docs/CORRECTIONS.md`, 2026-09-28).
 
 ## The three figure modes
 

@@ -2295,7 +2295,7 @@ PDF rasteriser was available for placed-PDF/deck review. Runtime is not citable.
 ## 2026-09-26 — Sensor-count characterisation (authorised Stage 4)
 
 Kevin explicitly approved execution after Stage 1, without waiting for Stage 2.
-Output `results/sensor_count_20260926/`. Linear only, Parent retained truth,
+Output `results/candidate_density/sensor_count_20260926/` (relocated; originally written as `results/sensor_count_20260926/`). Linear only, Parent retained truth,
 P178, current sigma0.1mm, original nine sites, states195/34/114, headline
 5/10/20%, three repeats. The 12-sensor anchor and five distinct subsets each at
 9/6/3 sensors were selected before scoring using seed20260926 and canonical

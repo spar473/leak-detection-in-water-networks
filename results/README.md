@@ -94,9 +94,20 @@ inserting `candidate_density/` after `results/`.
   review and reviewed paper/presentation figures.
 - `candidate_density/sensor_count_20260926/`: descriptive sensor-count tables
   and report/slide figures.
+- `candidate_density/snr_detectability_20260926_v2/`: completed and verified SNR
+  detectability grid (2026-09-27). `06_figures_v3/` is the active figure set;
+  `06_figures/` and `06_figures_v2/` are retained failed/superseded exports. Start
+  from its README and `07_verification/delivery_verification.json`.
 
 See `docs/PROJECT_GUIDE.md` and `docs/FIGURE_GUIDE.md` for claim pools,
 denominators, confidence intervals, tie intervals, and evidence status.
+
+## Report-support tables and figures (2026-09-28)
+
+- `report_support_20260928/`: post-hoc descriptive tables (`tables/`), fixed and
+  new report figures (`figures/`, each with a source CSV and caption JSON) and one
+  `manifest.json` with input hashes, built from stored rows only. No inference,
+  solve or refit was run; retained packages were not modified.
 
 ## Previous generated evidence
 

@@ -683,14 +683,26 @@ The E5 hydraulic/rung runner is implemented at
 `scripts/representation_study/run_rung_nonlinear_clean.py`; retained clean
 full-ladder evidence is under `results/representation/e5_rungs_clean_20260921/`.
 
-The latest retained full-suite execution before candidate-density relocation
-path fixes is 809 passed / 10 failed, recorded in
-`results/candidate_density/candidate_density_review_20260926_v2/pytest_full.txt`.
-Three failures came from figure-loader constants that still targeted the old
-candidate-density roots; Stage 1a updates those source paths, with verification
-deferred until the active SNR grid completes. The other seven are inherited:
-WNTR/EPANET environment or evidence availability failures and frozen Phase-2/3
-source-hash mismatches. Do not alter frozen expectations to reconcile them.
+The latest retained full-suite execution (2026-09-27, after the
+candidate-density relocation path fixes) is 811 passed / 8 failed, recorded in
+`results/candidate_density/commit_preparation_20260927/pytest.log`. One of the
+eight, `tests/test_representation_results.py::test_manifest_required_provenance_and_segments`,
+failed only because Git LFS metadata access was denied inside the sandbox; its
+single-test rerun passed (`pytest_manifest_rerun.log`). The earlier 809 passed /
+10 failed review run (`results/candidate_density/candidate_density_review_20260926_v2/pytest_full.txt`)
+included three relocation-path failures that are now fixed.
+
+**Known failing tests (7, inherited).** These are WNTR/EPANET environment or
+retained-evidence availability failures and frozen Phase-2/3 source-hash
+mismatches. Do not alter frozen expectations to reconcile them.
+
+- `tests/test_epanet_large_network_closure.py::test_epanet_translation_and_all_junction_matrix_work_on_small_network`
+- `tests/test_epanet_large_network_closure.py::test_empty_figure_evidence_is_skipped_and_manifest_names_are_unique`
+- `tests/test_epanet_large_network_closure.py::test_figure_builder_uses_saved_values_and_writes_all_paper_formats`
+- `tests/test_epanet_large_network_closure_v2.py::test_v1_pilot_values_reproduce_from_retained_evidence`
+- `tests/test_epanet_large_network_closure_v2.py::test_independent_reconstruction_retained_rankings_are_present`
+- `tests/test_phase2_numerical_stability.py::test_frozen_phase2_sources_match_preregistration`
+- `tests/test_phase3_cross_seed_validation.py::test_phase3_sources_and_protocol_are_frozen`
 
 ## Candidate-density study and follow-up (2026-09-21 to 2026-09-23)
 
@@ -737,6 +749,43 @@ python scripts/representation_study/candidate_density/state_diversity.py --worke
 - **Tests.** The candidate-density tests need a writable pytest base
   directory. Where the default temp directory is locked, pass
   `--basetemp=<writable dir>`.
+
+## SNR grid large files and report-support package (2026-09-27/28)
+
+**Large files outside Git.** Four SNR payloads of 50 MiB or more are excluded
+from Git and are not in Git LFS. A fresh clone therefore cannot repeat the
+raw-record audits of the SNR grid; derived tables, figures and verification
+reports are committed. The SHA-256 inventory is
+`results/candidate_density/commit_preparation_20260927/excluded_large_files.json`.
+
+| Excluded payload | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `results/candidate_density/snr_detectability_20260926_v2/04_full/trial_bundles.jsonl` | 1,486,518,023 | `153d4cc060ca4a4109ee9422c5e8ebc0ca20ed68eb6ffccb26e4ab6683a110ea` |
+| `results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.csv.gz` | 103,592,275 | `a1376413b0e552f813055349a56f7800ecd23b73a86846b18d18681ca70c4be9` |
+| `results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.jsonl` | 1,510,986,415 | `168102862723bb1133b4ca662fb31f42061a51fc982c219742a220932cb753ab` |
+| `results/candidate_density/snr_detectability_20260926_v2/05_analysis/raw_random177.csv.gz` | 65,148,765 | `9474b6333f312cec3c1083bc35187b6a73cf815a5f13bd5443531f635f9ab337` |
+
+**Location decision: PENDING — Kevin, decision D13.** Choose Git LFS or an
+external archive (for example OneDrive or Zenodo) and record the location here
+before submission. Until then the files exist only on the original machine at
+the paths above.
+
+**Report-support package.** `results/report_support_20260928/` contains
+post-hoc descriptive tables and report figures built from stored rows only (no
+solve, inference, refit or rerun), with input and output SHA-256 values in its
+`manifest.json`. Regenerate it into a fresh directory; both scripts refuse to
+overwrite existing outputs:
+
+```bash
+python scripts/representation_study/candidate_density/report_support.py --out <new-directory>
+python scripts/representation_study/candidate_density/report_support_figures.py --out <new-directory>
+```
+
+The scripts pin CPython 3.12.10, NumPy 2.5.1 and SciPy 1.18.1 and refuse to run
+inside `.venv`. The retained package was built on Linux with those pinned
+versions (approved deviation from the Windows representation-study interpreter,
+2026-09-28); the manifest records the platform. They also reproduce the stored
+`accuracy_by_snr.csv` bin values and CIs exactly as a bootstrap check.
 
 ## Artifact and schema rules (all workstreams)
 
