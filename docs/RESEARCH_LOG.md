@@ -2513,3 +2513,118 @@ Fresh full pytest: 811 passed, eight failed in 196.45 seconds. One failure was G
 The user authorised committing the remaining project changes and updating ignores for large files. Reviewed and retained the eight pending E5 audit/closeout/figure/runner edits: current full-ladder completion wording, superseded capped-run captions, archived documentation references, workload-specific 90.7x labels and observed BLAS environment reporting. The --pin-blas option remains a compatibility no-op; no solver, fitter or retained numerical output was changed. The dated repo_closeout_audit_20260926/README.md remains its historical review snapshot, including then-current SNR status; final SNR completion is governed by the newer delivery verification report.
 
 Added .pytest-tmp*/ to ignore dated scratch without deleting it. Reconfirmed all four oversized new SNR files are explicitly ignored and remain local with recorded hashes. No additional oversized untracked project artifacts were found. Fresh Ruff and syntax checks pass for all eight pending scripts; unset/all-one/all-two BLAS observer checks passed, both archived document paths exist, and git diff --check passed. The immediately preceding full pytest/Ruff checks already covered these unchanged script versions: 811 tests passed / eight failed, the sandbox-only provenance failure passed separately, seven historical failures remain, and full Ruff has 623 findings. No redundant full-suite, hydraulic or figure rerun was performed. Verification receipt and focused Ruff output are retained beside the closeout review. No push is authorised.
+
+## 2026-09-28 — Report-support tables and figures from stored rows
+
+Brief: `report_kit/code_agent_brief_2026-09-28.md` (project report kit). Package:
+`results/report_support_20260928/`. Everything in it is post-hoc descriptive
+and built from stored rows only: no inference, hydraulic solve, refit or rerun,
+and no retained package was modified. Generators are
+`scripts/representation_study/candidate_density/report_support.py` (tables) and
+`report_support_figures.py` (figures).
+
+- **Approved decisions (Kevin, 2026-09-28).** Run on Linux with the pinned
+  CPython 3.12.10, NumPy 2.5.1 and SciPy 1.18.1 (platform recorded in the
+  manifest); report the collapse rate for both the 0.1 mm slice and all noisy
+  σ; derive P=178 and follow-up tie intervals from the retained wrap-up tie
+  file; map the hierarchical bootstrap onto the retained helpers; treat the
+  follow-up's new truths as stratum R in F4; label chain bands as chain
+  percentiles and the two F2 runtime workloads separately.
+- **Checks.** All control totals asserted. The stored `accuracy_by_snr.csv`
+  pooled-bin values and CIs were reproduced to < 1e-12, which verifies the
+  bootstrap mapping. Derived P=178 tie intervals match the SNR grid at 0.1 mm
+  (linear 72–75/243, nonlinear 87–90/243). The 67 expected values from the
+  recount in the brief all agree within rounding. Every figure's drawn values
+  equal its source CSV (maximum difference 0). The manifest records 26 input
+  and 75 output SHA-256 values.
+- **Tables.** T-a sensor-node versus non-sensor split at 0.1 mm; T-b split by
+  SNR bin and band; T-c SNR bin support; T-d sensor-node attractor; T-e
+  sensor-count mechanism; T-f magnitude (relative, L/s, p90/p95, collapse,
+  q̂/q); T-g H1 by truth type (copied verbatim); T-h assumptions and units;
+  T-i numerical gates.
+- **Definitions fixed.** Collapse is q̂ < 1e-9 m³/s, and its rate depends on
+  the σ scope: SNR grid, headline sizes, 1.2% for both estimators at 0.1 mm
+  and 1.4% / 1.7% over all noisy σ. The earlier 2–3% matches the P=178 density
+  grid's noisy σ set (3.0% / 3.5%). The linear q̂/q median is 1.67 over all
+  correctly located trials at 0.1 mm and 2.01 over correctly located
+  sensor-node trials; the subset must be named.
+- **Findings recorded, not new claims.** Follow-up stratum R contains one
+  sensor node (PN0082), so the 12 new truths are not all non-sensor sites. The
+  nonlinear P=178 top-1 at 0.1 mm is tie-sensitive (87–90/243), like the
+  linear value. The P=178 maximum relative continuity of 3.22e-9 is over all
+  candidate search evaluations, not winners; no winner failed its gate.
+- **Figures.** F2, F4, F6, F7, F8 and F9 were built new, plus fixed appendix
+  versions of S2, F6 conditions, F_map, efig06, F_sigma and F_dens_snr.
+  F_snr_collapse is a byte copy with a corrected caption: its magnitude
+  ordering is a site-composition artefact.
+- **Erratum.** efig03 (`e5_rungs_clean_20260921`) plots the withdrawn 658.2 s
+  and a flat 0.46875 while its caption states 450.1 s / 90.7×. It is retained,
+  marked superseded and replaced by F2 (`docs/CORRECTIONS.md`, 2026-09-28).
+- **Documentation fixes.** CORRECTIONS RESULTS.md path (three occurrences) and
+  the SNR tie-key row closed; E1–E5 weekly-record wording; PROJECT_GUIDE C3
+  label and SNR section; REPRODUCTION known-failing tests and package commands;
+  FIGURE_GUIDE register; the relocated sensor-count path in this log;
+  `results/README.md`; a `.gitattributes` `-text` rule for the package.
+- **Verification.** Four focused tests
+  (`tests/test_report_support_20260928.py`) and focused Ruff pass. No clean
+  full-suite result is claimed. The agent did not commit or stage anything.
+
+## 2026-09-29 — Large-file storage method (D13) and paper figure suite
+
+**D13, local storage with a verified backup and a committed regeneration
+method.** The four SNR payloads of 50 MiB or more stay local, out of Git and
+Git LFS. Adding about 3.2 GB to LFS was rejected: GitHub's personal-account
+allowance is 10 GiB of storage and 10 GiB of monthly bandwidth, and the
+repository already uses LFS. A DVC remote was also rejected as a new tool for
+four files.
+
+New tool: `scripts/representation_study/candidate_density/snr_large_files.py`.
+
+- `verify` hash-checks the payloads in place or in a backup.
+- `pin` writes, once, `results/candidate_density/snr_large_files_register.json`,
+  which adds the decompressed-content SHA-256 of each `.csv.gz`. Gzip headers
+  store a timestamp and filename, so a faithful regeneration matches in content
+  but not in raw bytes.
+- `backup` copies the payloads to a second location outside the repository,
+  refuses to overwrite a different file, and re-hashes the copies.
+- `regenerate` reruns the unchanged `snr_derive.py` into a Git-ignored scratch
+  package under `.tmp/`. It first requires the three trial journals to match
+  the analysis manifest's input hashes. It then compares every regenerated
+  output with the manifest's `output_sha256`, and `--restore` fills only empty
+  paths.
+
+`04_full/trial_bundles.jsonl` is primary inference output: it is recoverable
+only from a copy or by rerunning the approved full stage. The three
+`05_analysis` payloads are derived from it.
+
+Testing so far used synthetic files only (four tests in
+`tests/test_snr_large_files.py`); the real payloads were not read in this
+session. The first real `verify`, `pin`, `backup` and `regenerate` run is for
+Kevin on the original machine. The original derivation took about six minutes.
+A public DOI deposit (Zenodo, or the University of Auckland's institutional
+Figshare) stays open for publication.
+
+**Paper figure suite.** `scripts/representation_study/candidate_density/report_paper_figures.py`
+writes `results/report_support_20260928/figures/paper/`. It contains 14
+figures: fig01, fig02 and fig04–fig09, named after the report register, and
+sfig01–sfig06 for appendix D. The style follows the FIGURE_GUIDE final-paper
+standard at 144 mm, with DejaVu Sans embedded as TrueType.
+
+- **Reused figures.** The reviewed builders are reused unchanged in content;
+  a restyle pass changes panel labels, line and marker weights and axis wording
+  only. Figure-level notes move into captions.
+- **New F1** (network and exact reduction). The replayed 610-operation node and
+  edge staircase is asserted equal to the stored E5 prefix curve.
+- **New F5** (density curves). Top-1 and within 500 m only, with tie and CI
+  bands and the retained nested-chain markers.
+- **Redrawn F2 and F8.** F8 keeps top-1 and within 500 m; top-3/5/10 stay in
+  `accuracy_by_snr.csv`.
+- **Left out.** F_snr_collapse is not carried into the paper suite (X-024).
+- **Checks.** Every drawn value equals its source CSV (maximum difference 0).
+  The package manifest gains a `figures_paper` section and 70 hashed outputs.
+  All 145 recorded output hashes re-verify.
+- **Tests.** Two tests (`tests/test_report_paper_figures.py`) check that the
+  restyle leaves data unchanged and does not double panel letters. Focused
+  Ruff passes.
+
+The agent did not commit or stage anything.

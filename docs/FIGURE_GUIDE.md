@@ -172,6 +172,30 @@ byte-preserved.
 | F9 | `F9_sensor_count_mechanism` | Linear, P=178, σ=0.1 mm; 243 per subset; 12 designed, 9/6/3 five seeded subsets | Post-hoc descriptive |
 | Appendix | `S2_location_heterogeneity_fixed`, `F6_conditions_fixed`, `F_map_fixed`, `efig06_warm_start_threshold_fixed`, `F_snr_collapse_copy` (caption-only fix, byte copy), `F_sigma_trimmed`, `F_dens_snr_trimmed` | As the originals; see each caption JSON | As the originals |
 
+**Final paper suite (2026-09-29).** `results/report_support_20260928/figures/paper/`
+is the set to place in the report. It follows the final-paper standard above:
+neutral headings with bold `(a)` labels, at most four legend entries, thin
+lines, DejaVu Sans embedded as TrueType, notes moved into captions. File
+numbers follow the report register (`figNN` = FNN; `sfigNN` = appendix D); the
+compiled report renumbers figures in order of appearance. Each figure has a
+source CSV and a caption JSON with a neutral `title`; drawn values reconcile
+exactly with the CSV. Generator:
+`scripts/representation_study/candidate_density/report_paper_figures.py`.
+
+| File | Register slot | Content |
+| --- | --- | --- |
+| `fig01_network_and_reduction` | F1 | Parent with exact-reduced pipes and nodes; map-reduced network; 610-operation reduction staircase with E5 rungs (design facts) |
+| `fig02_exactness_and_cost` | F2 | Exactness per rung; two runtime workloads, labelled separately |
+| `fig04_accuracy_by_truth_group` | F4 | Top-1 and within 500 m by σ for sensor-node, non-sensor and new retained truths |
+| `fig05_candidate_density` | F5 | Top-1 and within 500 m against pool size P, tie and CI bands, retained chain markers |
+| `fig06_coverage_burden` | F6 | Top-k coverage against the burden proxy |
+| `fig07_magnitude_error` | F7 | Magnitude-error CDFs by location correctness; collapse rates in the caption |
+| `fig08_snr_accuracy` | F8 | Top-1 and within 500 m against SNR with bin support; top-1 by truth type |
+| `fig09_sensor_count` | F9 | Sensor count split by truth on or off an active sensor |
+| `sfig01`–`sfig06` | Appendix D | Site map, site heterogeneity, pool conditions, warm-start threshold, accuracy by noise, density by noise |
+
+`F_snr_collapse_copy` is deliberately not in the paper suite (X-024).
+
 **Superseded:** `results/representation/e5_rungs_clean_20260921/figures/efig03_speed_vs_accuracy`
 plots the withdrawn 658.2 s and a flat top-1 of 0.46875 while its caption states
 450.1 s / 90.7× / 0.47396. Do not use it; use `F2_exactness_and_cost` (see

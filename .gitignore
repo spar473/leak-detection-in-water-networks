@@ -224,6 +224,8 @@ Thumbs.db
 !results/candidate_density/**
 # New SNR payloads of at least 50 MiB stay local; sizes and SHA-256 values are recorded
 # in candidate_density/commit_preparation_20260927/excluded_large_files.json.
+# Verify, back up or regenerate them with
+# scripts/representation_study/candidate_density/snr_large_files.py (docs/REPRODUCTION.md, D13).
 results/candidate_density/snr_detectability_20260926_v2/04_full/trial_bundles.jsonl
 results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.csv.gz
 results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.jsonl

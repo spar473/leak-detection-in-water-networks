@@ -765,10 +765,53 @@ reports are committed. The SHA-256 inventory is
 | `results/candidate_density/snr_detectability_20260926_v2/05_analysis/candidate_records.jsonl` | 1,510,986,415 | `168102862723bb1133b4ca662fb31f42061a51fc982c219742a220932cb753ab` |
 | `results/candidate_density/snr_detectability_20260926_v2/05_analysis/raw_random177.csv.gz` | 65,148,765 | `9474b6333f312cec3c1083bc35187b6a73cf815a5f13bd5443531f635f9ab337` |
 
-**Location decision: PENDING — Kevin, decision D13.** Choose Git LFS or an
-external archive (for example OneDrive or Zenodo) and record the location here
-before submission. Until then the files exist only on the original machine at
-the paths above.
+**Storage decision (D13, 2026-09-29): local storage with a verified backup and
+a committed regeneration method.** The payloads stay at the paths above and out
+of Git and Git LFS. Roles differ:
+
+- `04_full/trial_bundles.jsonl` is primary inference output. It can be
+  recovered only from a copy, or by rerunning the approved full-stage inference
+  (`continue_snr.ps1`; the retained run spanned about a day of wall time).
+  Keep at least one second copy.
+- The three `05_analysis` payloads are derived from the trial journals by the
+  unchanged `snr_derive.py` and can be regenerated. Gzip headers store a
+  timestamp and filename, so a faithful regenerated `.csv.gz` matches in content
+  but not in raw bytes; its check uses the SHA-256 of the decompressed stream.
+
+`scripts/representation_study/candidate_density/snr_large_files.py` implements
+the method (read-only unless stated):
+
+```powershell
+$env:PYTHONPATH='scripts;forward-model-refined;inverse-model'
+$tool = 'scripts/representation_study/candidate_density/snr_large_files.py'
+python $tool verify                  # hash-check the four payloads in place
+python $tool pin                     # once: write results/candidate_density/snr_large_files_register.json
+python $tool backup --dest <second location outside the repository>
+python $tool verify --root <second location>
+python $tool regenerate              # rebuild the derived payloads in .tmp/ and compare
+python $tool regenerate --restore    # also move regenerated payloads into missing paths
+```
+
+- `pin` writes the register once, adding the decompressed-content SHA-256 of
+  each `.csv.gz`. Run it while the originals are byte-exact, then commit the
+  register (a small JSON file).
+- `backup` refuses to overwrite a different file at the destination and
+  re-hashes every copy.
+- `regenerate` needs the three trial journals to match the input hashes in
+  `05_analysis/manifest.json`. It runs `snr_derive.py` in a new scratch
+  package under `.tmp/` (Git-ignored) and compares every regenerated output
+  with that manifest's `output_sha256`. `--restore` fills only empty paths and
+  never touches the primary journal. The original derivation took about six
+  minutes (2026-09-27). Use the representation-study interpreter (CPython
+  3.12.10, NumPy 2.5.1, SciPy 1.18.1); the command prints a note when the
+  environment differs.
+
+Options not adopted: adding the payloads to Git LFS (about 3.2 GB against the
+10 GiB storage and 10 GiB monthly bandwidth included with personal GitHub
+accounts, which the repository's existing LFS objects already use), and a DVC
+remote (a new tool for four files). A public DOI deposit (Zenodo or the
+University of Auckland's institutional Figshare) remains open if the work is
+published; the register and inventory are the file list for it.
 
 **Report-support package.** `results/report_support_20260928/` contains
 post-hoc descriptive tables and report figures built from stored rows only (no
@@ -779,7 +822,11 @@ overwrite existing outputs:
 ```bash
 python scripts/representation_study/candidate_density/report_support.py --out <new-directory>
 python scripts/representation_study/candidate_density/report_support_figures.py --out <new-directory>
+python scripts/representation_study/candidate_density/report_paper_figures.py --out <new-directory>
 ```
+
+The third command writes the final paper figure suite to `figures/paper/`
+(`figNN` / `sfigNN`); see `docs/FIGURE_GUIDE.md`.
 
 The scripts pin CPython 3.12.10, NumPy 2.5.1 and SciPy 1.18.1 and refuse to run
 inside `.venv`. The retained package was built on Linux with those pinned
