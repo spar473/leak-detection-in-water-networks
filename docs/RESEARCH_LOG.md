@@ -2628,3 +2628,60 @@ standard at 144 mm, with DejaVu Sans embedded as TrueType.
   Ruff passes.
 
 The agent did not commit or stage anything.
+
+## 2026-10-04 — Report-kit pre-writing consolidation (documentation only)
+
+No hydraulic solve, estimator run, new condition or new hypothesis. The
+experiment freeze of 1 October 2026 and the frozen literature review stand.
+Every value below is read from retained rows.
+
+**Wording clarifications.** Three clarifications are indexed in
+`docs/CORRECTIONS.md` under 2026-10-04:
+
+- *Head sign.* The solver variable `h` is the source-referenced head drop,
+  `h_i = H_src - H_i` with `h_src = 0`. A leak increases `h` and lowers the
+  absolute head `H`. The retained T1 (`results/report_support_20260928/tables/
+  t1_assumptions_units.csv`) and the sensitivity-validation README stay
+  byte-preserved; the report uses a report-kit T1 with explicit `H` and `h`.
+- *Density H1 interval.* The H1 interval is a hierarchical paired bootstrap
+  (B = 2,000, seed 20260802, state -> case -> (sigma, replicate)), not the
+  E-series paired case bootstrap. `docs/PROJECT_GUIDE.md` now says so.
+- *Sensor count.* The status is post-hoc descriptive characterisation (subsets
+  fixed before scoring). The 12-sensor layout is the inherited reference layout
+  from `choose_sensor_nodes` in `scripts/generate_realistic_map_network.py`,
+  not a designed or localisation-optimised placement. `docs/PROJECT_GUIDE.md`
+  and `docs/FIGURE_GUIDE.md` now say so. The source was inspected:
+  length-weighted normalised betweenness picks the first sensor, then a greedy
+  rule maximises minimum distance times (1 + betweenness), with jitter from
+  `rng(seed + 17)` and the source node excluded. No other criterion is coded.
+
+Earlier entries in this log keep their original wording, including "designed
+placement" in the 2026-09-26 review notes; this entry and the register supersede
+it for reporting.
+
+**Tie-key scope (report-kit decision D21).** Whether the inherited SNR tie-key
+collision affected packages earlier than the SNR grid was not analysed. The
+question is closed without analysis because of the experiment freeze; it is
+listed as an open item in `docs/CORRECTIONS.md`.
+
+**Stored-row extractions for the report claim table.**
+
+- E3 and E4 within 500 m (0.1 mm, retained magnitudes, P = 9, 243 trials per
+  estimator) from `results/representation/execution_20260912/metrics/
+  case_metrics.csv` (`graph_distance_m_recomputed <= 500`). The same filter
+  reproduces the stored exact-hit counts and Wilson intervals. Post-hoc
+  descriptive; not pre-declared.
+- SNR declared descriptive readouts (36 of 36 reached) from
+  `results/candidate_density/snr_detectability_20260926_v2/05_analysis/
+  descriptive_readouts.json`. Appendix only: "Descriptive readout, not a
+  threshold."
+- The post-hoc linear-minus-nonlinear top-1 contrast at P = 178 (-0.061,
+  95% hierarchical bootstrap CI [-0.117, -0.019]) traced to
+  `results/candidate_density/candidate_density_20260921/07_figures/posthoc_data/
+  linear_nonlinear_top1_contrast.csv`.
+
+**Repository hygiene.** `.gitignore` gains explicit exceptions for
+`docs/archive/E5_CLOSEOUT.md` and `docs/archive/E5_INTERPRETATION_NOTE.md`,
+which `docs/CORRECTIONS.md` cites but `**/archive/**` ignored. Checked with
+`git check-ignore` against a copy of `.gitignore`; the files still need
+`git add`. Retained result packages, LFS rules and stashes are unchanged.

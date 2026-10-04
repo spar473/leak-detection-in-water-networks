@@ -710,7 +710,7 @@ noise/repeat conditions); the P=178 package also retains 432 exploratory 1%
 trials, for 1,728 total. This is an asset-informed closed-world comparison, not
 network-wide localisation accuracy. Evidence: `results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json`.
 
-| Predeclared primary contrast | P=9 top-1 | P=178 top-1 | Difference, 95% paired case-bootstrap CI | n per pool/estimator | Status |
+| Predeclared primary contrast | P=9 top-1 | P=178 top-1 | Difference, 95% hierarchical paired bootstrap CI | n per pool/estimator | Status |
 | --- | ---: | ---: | --- | ---: | --- |
 | Linear nearest-signature | 0.542 | 0.288 | -0.255 [-0.378, -0.133] | 1,296 | Predeclared H1 supported |
 | Nonlinear one-sparse | 0.539 | 0.349 | -0.191 [-0.287, -0.100] | 1,296 | Predeclared H1 supported |
@@ -780,8 +780,8 @@ denominator, interval, CI and claim-status fields are in
 
 ### Sensor-count characterisation
 
-This authorised descriptive characterisation holds P=178 fixed. Twelve sensors
-use one designed placement and 243 trials. The 9-, 6- and 3-sensor results each
+This post-hoc descriptive characterisation (subsets fixed before scoring) holds
+P=178 fixed. Twelve sensors use the inherited reference layout and 243 trials. The 9-, 6- and 3-sensor results each
 use five sampled subsets and 1,215 trials (243 per subset); their intervals are
 conditional on those sampled subsets. The design is descriptive, not
 pre-registered. Top-1 tie intervals and their hierarchical 95% CI envelopes
@@ -789,7 +789,7 @@ pre-registered. Top-1 tie intervals and their hierarchical 95% CI envelopes
 
 | Sensors | Subsets | Pool | n | Top-1 tie interval | Hierarchical 95% CI envelope |
 | ---: | ---: | ---: | ---: | --- | --- |
-| 12 | 1 designed | 178 | 243 | [0.2963, 0.3086] | [0.1770, 0.4198] |
+| 12 | 1 reference | 178 | 243 | [0.2963, 0.3086] | [0.1770, 0.4198] |
 | 9 | 5 sampled | 178 | 1,215 | [0.1531, 0.1901] | [0.0765, 0.2757] |
 | 6 | 5 sampled | 178 | 1,215 | [0.1704, 0.2379] | [0.1070, 0.3078] |
 | 3 | 5 sampled | 178 | 1,215 | [0.0724, 0.1547] | [0.0412, 0.1918] |

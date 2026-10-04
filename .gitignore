@@ -233,3 +233,7 @@ results/candidate_density/snr_detectability_20260926_v2/05_analysis/raw_random17
 
 # Local test scratch, including dated experiment and commit-verification runs.
 .pytest-tmp*/
+
+# E5 closeout records cited by docs/CORRECTIONS.md (pre-writing consolidation, 2026-10-04).
+!docs/archive/E5_CLOSEOUT.md
+!docs/archive/E5_INTERPRETATION_NOTE.md
