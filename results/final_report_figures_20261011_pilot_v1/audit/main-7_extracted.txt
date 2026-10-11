@@ -1,0 +1,1272 @@
+PDF PAGE 1
+The University of Auckland
+Faculty of Engineering and Design
+ENGSCI 700
+Part IV Engineering Research Project
+Hydraulic Network Reduction and Identifiability in
+Pressure-Based Water Leak Localisation
+Final Research Report
+Student:
+[Name and ID to be added]
+Supervisors:
+[To be added]
+Submission date:
+[To be added]
+
+
+PDF PAGE 2
+Abstract
+[Placeholder: Abstract to be drafted after the report content is complete.]
+i
+
+
+PDF PAGE 3
+Acknowledgements
+[Placeholder: Acknowledgements to be added.]
+ii
+
+
+PDF PAGE 4
+Contribution Statement
+[Placeholder: Complete using the agreed shared Semester 1 and individual Semester 2 attribution
+in Plan v1.1.]
+iii
+
+
+PDF PAGE 5
+Contents
+Abstract
+i
+Acknowledgements
+ii
+Contribution Statement
+iii
+1
+Introduction
+1
+1.1
+Background and Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+Research Problem
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.3
+Literature Gap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.4
+Aim and Research Question . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.5
+Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.6
+Scope
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.7
+Research Contributions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+2
+Literature Review
+2
+2.1
+Hydraulic and Inverse Approaches
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.2
+Identifiability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.3
+Inverse Estimation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.4
+Hydraulic Network Reduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.5
+Sensor Information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.6
+Candidate Sets and Localisation Ambiguity . . . . . . . . . . . . . . . . . . . . .
+2
+2.7
+Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.8
+Study Positioning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+3
+Methodology
+3
+3.1
+Research Framework and Study Design
+. . . . . . . . . . . . . . . . . . . . . . .
+3
+3.1.1
+Framework and matched contrasts . . . . . . . . . . . . . . . . . . . . . .
+3
+3.2
+Water Network Construction and Representation . . . . . . . . . . . . . . . . . .
+4
+3.2.1
+Parent network and demand states . . . . . . . . . . . . . . . . . . . . . .
+4
+3.2.2
+Sensors, candidate records and truth populations . . . . . . . . . . . . . .
+5
+3.3
+Hydraulic Forward Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+3.3.1
+Network equations and sign conventions . . . . . . . . . . . . . . . . . . .
+5
+3.3.2
+Source boundary and imposed leaks
+. . . . . . . . . . . . . . . . . . . . .
+6
+3.3.3
+Nonlinear solution and numerical acceptance
+. . . . . . . . . . . . . . . .
+6
+3.3.4
+Independent hydraulic comparison . . . . . . . . . . . . . . . . . . . . . .
+6
+3.4
+Observation and Sensitivity Models . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.4.1
+Leak-induced sensor observations . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.4.2
+Finite-difference sensitivity construction . . . . . . . . . . . . . . . . . . .
+7
+3.4.3
+Synthetic noise and signal strength . . . . . . . . . . . . . . . . . . . . . .
+7
+3.4.4
+Identifiability diagnostics and limitations
+. . . . . . . . . . . . . . . . . .
+8
+3.5
+Inverse Leak Estimation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+iv
+
+
+PDF PAGE 6
+CONTENTS
+v
+3.5.1
+Candidate-coordinate inverse problem . . . . . . . . . . . . . . . . . . . .
+9
+3.5.2
+Linear estimators and scoring rules . . . . . . . . . . . . . . . . . . . . . .
+9
+3.5.3
+Exhaustive nonlinear one-sparse estimation . . . . . . . . . . . . . . . . .
+9
+3.5.4
+Physical locations, ties and shortlist inference . . . . . . . . . . . . . . . .
+9
+3.6
+Hydraulic Network Reduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+3.6.1
+Controlled representations and retained nodes . . . . . . . . . . . . . . . .
+10
+3.6.2
+Exact local transformations . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+3.6.3
+Stopping criterion and conditional equivalence
+. . . . . . . . . . . . . . .
+11
+3.6.4
+Approximate Map comparator
+. . . . . . . . . . . . . . . . . . . . . . . .
+11
+3.6.5
+Verification design and scope . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+3.7
+Experimental Design, Metrics, Statistics and Numerical Validation . . . . . . . .
+11
+3.7.1
+Localisation outcomes and ranking conventions . . . . . . . . . . . . . . .
+11
+3.7.2
+Pairing, uncertainty and evidence status . . . . . . . . . . . . . . . . . . .
+12
+3.7.3
+Numerical acceptance and reproducibility . . . . . . . . . . . . . . . . . .
+12
+3.7.4
+Computational-cost definitions . . . . . . . . . . . . . . . . . . . . . . . .
+13
+4
+Results
+14
+4.1
+Model Verification and Numerical Validity . . . . . . . . . . . . . . . . . . . . . .
+14
+4.2
+Reduction Fidelity and Computational Cost . . . . . . . . . . . . . . . . . . . . .
+14
+4.3
+Linear versus Nonlinear Estimation . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+4.4
+Candidate-Space Effects and Ambiguity . . . . . . . . . . . . . . . . . . . . . . .
+15
+4.5
+Noise, Leak Strength and Sensor Availability
+. . . . . . . . . . . . . . . . . . . .
+15
+4.6
+Point versus Set Localisation and Inspection Burden . . . . . . . . . . . . . . . .
+15
+5
+Discussion
+16
+5.1
+Synthesis of Findings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+5.2
+Mechanisms Governing Localisation Error . . . . . . . . . . . . . . . . . . . . . .
+16
+5.3
+Comparison with Existing Literature . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+5.4
+Engineering Implications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+5.5
+Limitations and Generalisability
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+6
+Conclusions and Recommendations
+17
+6.1
+Conclusions Against the Research Objectives
+. . . . . . . . . . . . . . . . . . . .
+17
+6.2
+Principal Contributions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+6.3
+Recommendations and Future Work
+. . . . . . . . . . . . . . . . . . . . . . . . .
+17
+References
+18
+A Experimental Programme
+19
+
+
+PDF PAGE 7
+Chapter 1
+Introduction
+1.1
+Background and Motivation
+[Placeholder: Content to be drafted.]
+1.2
+Research Problem
+[Placeholder: Content to be drafted.]
+1.3
+Literature Gap
+[Placeholder: Content to be drafted.]
+1.4
+Aim and Research Question
+[Placeholder: Content to be drafted.]
+1.5
+Objectives
+[Placeholder: Content to be drafted.]
+1.6
+Scope
+[Placeholder: Content to be drafted.]
+1.7
+Research Contributions
+[Placeholder: Content to be drafted.]
+1
+
+
+PDF PAGE 8
+Chapter 2
+Literature Review
+2.1
+Hydraulic and Inverse Approaches
+[Placeholder: Content to be drafted.]
+2.2
+Identifiability
+[Placeholder: Content to be drafted.]
+2.3
+Inverse Estimation
+[Placeholder: Content to be drafted.]
+2.4
+Hydraulic Network Reduction
+[Placeholder: Content to be drafted.]
+2.5
+Sensor Information
+[Placeholder: Content to be drafted.]
+2.6
+Candidate Sets and Localisation Ambiguity
+[Placeholder: Content to be drafted.]
+2.7
+Uncertainty
+[Placeholder: Content to be drafted.]
+2.8
+Study Positioning
+[Placeholder: Content to be drafted.]
+2
+
+
+PDF PAGE 9
+Chapter 3
+Methodology
+3.1
+Research Framework and Study Design
+3.1.1
+Framework and matched contrasts
+This study addresses how far a hydraulic network can be reduced without compromising pressure-
+based leak localisation, and which factors limit reliability under sparse, noisy observations.
+Controlled steady-state comparisons examine representation fidelity, linear and nonlinear esti-
+mation, search-pool size, leak magnitude, noise and sensor availability. A truth–inversion pair
+identifies the network used to generate the synthetic observations and the network assumed by
+the estimator. Parent, Exact and Map refer to the representations defined in Sections 3.2 and 3.6.
+Matched designs reuse truth cases, demands, noise draws and tie keys where the protocol permits;
+they do not all vary one factor in isolation. In particular, E2’s nearest-signature/nonlinear
+comparison also changes magnitude fitting and tie handling, while E4 bundles several Map
+approximations. These sequential contrasts are not a complete factorial decomposition, and their
+effects are not additive.
+The original nine-site studies are closed-world: every truth is searchable. Increasing the
+Exact candidate pool to P = 178 expands the alternatives, not the original truth population.
+Separate follow-up trials introduce new Parent truth locations, including sites absent from
+the Exact dictionary (Section 3.2). The design table distinguishes the primary confirmatory
+endpoint from broader protocol status. Primary identifies the single pre-declared candidate-
+density contrast (Top-1 at P = 178 versus P = 9); it is not a synonym for all pre-declared work.
+Other pre-declared protocols fixed their grids and gates before their respective runs, although
+some follow-ups were declared after earlier results were reviewed. Prospective descriptive work
+fixed its grid without a confirmatory hypothesis; 1% leak cases and candidate-chain summaries
+are exploratory/descriptive; post-hoc analyses include sensor-count subsets, distance/Top-k
+extensions and the Map–Exact contrast. Where an addendum corrected an evaluation, both the
+original and amended verdicts are retained.
+Figure 3.1 summarises the study workflow; the complete study-level conditions, trial counts
+and evidence classifications remain in Table A.1.
+The frozen plan treats Semester 1 development and validation of the historical network,
+forward and inverse models, sensitivity construction, baseline methods and testing as shared
+work. Semester 2 extensions are identified as independent emphases in the plan. This chapter
+does not infer task-level implementation or authorship; those roles belong in the Contribution
+Statement.
+3
+
+
+PDF PAGE 10
+CHAPTER 3. METHODOLOGY
+4
+final_report_figures_20261010_a4/figures/methodology_workflow.pdf
+Figure 3.1: Study workflow and evaluation. Truth-generation and inversion use separately selected
+network representations. The estimator routes apply only where specified by each study; the experimental
+factors are not a complete factorial. The historical Semester 1 45-node benchmark is distinct from the
+controlled 45-node Map.
+3.2
+Water Network Construction and Representation
+3.2.1
+Parent network and demand states
+The controlled Parent is a 770-node, 869-pipe graph constructed from a frozen snapshot of
+public Wellington Water and Porirua City Council GIS layers for Titahi Bay and Gloaming
+Hill. Asset geography informs its representation, but consumer demands are assigned and
+hydraulic roughness is imputed; it is a synthetic, uncalibrated model rather than a field-validated
+operational network. A single algebraic fixed-head source is used.
+Demand is assigned to 44 non-source comparison anchors, with total base consumption of
+0.721273 L/s. The other 726 nodes, including the source, have no assigned consumer demand;
+this is an experimental allocation, not evidence of zero real use. The 336 steady demand states
+represent a 14-day, hourly sequence that rescales one spatial demand vector rather than changing
+
+
+PDF PAGE 11
+CHAPTER 3. METHODOLOGY
+5
+its geographic support. The selected E-series states are 195 (minimum), 34 (median) and 114
+(peak) demand.
+3.2.2
+Sensors, candidate records and truth populations
+The inherited reference layout has 12 sensors, selected for the Map-network generator using
+length-weighted betweenness and spatial spread, not a leak- localisation objective; sensor identities
+are lifted to Parent nodes. The original candidate dictionary contains ten records, C1–C10,
+at nine unique Parent locations because C6 and C9 both denote PN0466. Four of those nine
+truth sites coincide with sensors: PN0019, PN0048, PN0466 and PN0520. The original nine-site
+protocols are closed-world, including when the Exact search dictionary expands from those sites
+to all 178 non-source Exact nodes. Candidate, sensor and reduced-network arrays are aligned by
+explicit Parent-identity crosswalks, not by array position.
+Later truth-diversity follow-up is distinct from those nine-site trials: it adds 36 Parent truth
+locations, 12 each from retained, pruned dead-end and series-interior strata, while inverting on
+Exact at P = 178. Pruned and series-interior truths need not be explicit Exact candidates, so
+these trials are not closed-world. The historical Semester 1 45-node benchmark comes from an
+earlier GIS fetch; it is neither the controlled 45-node Map nor a child of the Parent, and its
+results are kept separate.
+3.3
+Hydraulic Forward Model
+3.3.1
+Network equations and sign conventions
+Each water network was represented as a connected graph G = (V, E), with junctions and a
+fixed-head source represented by nodes and pipes by edges. For every stored edge e = (ue, ve),
+the node–edge incidence matrix B ∈R|V |×|E| has Buee = +1 and Bvee = −1. This orientation is
+a bookkeeping convention, not an assumption about the physical flow direction. In particular,
+the hydraulic implementation uses a source-referenced head-drop variable hi = Hs −Hi, where Hi
+is physical total head, s is the source index, and hs = 0. Its signed pipe flow Qe is the negative
+of physical flow Fe defined positive from ue to ve.
+With positive values denoting nodal withdrawals, the implementation’s continuity and pipe-
+energy equations are
+BQ = ed,
+(3.1)
+(BTh)e = re sgn(Qe)|Qe|α,
+α = 1.852,
+(3.2)
+where ed is the source-balanced withdrawal vector. Equivalently, in physical variables, BF = −ed
+and (BTH)e = re sgn(Fe)|Fe|α. Thus an increase in the reported head-drop variable represents a
+decrease in physical hydraulic head at a node relative to the source.
+For ordinary pipes, the resistance is calculated using the SI form of the Hazen–Williams
+relation,
+re =
+10.67 Le
+C1.852
+e
+D4.87
+e
+,
+De,m = 10−3De,mm,
+(3.3)
+where Le and De are expressed in metres, Ce is the Hazen–Williams coefficient, flow is measured
+in m3/s, and head in metres. Network input diameters are stored in millimetres and converted
+before resistance is computed. The exact-reduced representation instead supplies equivalent
+Hazen–Williams resistances directly for its reduced edges (Section 3.6), preserving their aggregate
+hydraulic behaviour without re-estimating resistance from displayed pipe attributes.
+
+
+PDF PAGE 12
+CHAPTER 3. METHODOLOGY
+6
+3.3.2
+Source boundary and imposed leaks
+The solver fixes hs = 0 at a single source, which balances withdrawals while non-source demands
+are prescribed for each hydraulic state. In the controlled single-leak experiments, an imposed
+discharge q ≥0 at a candidate junction j̸ = s is represented by x = qej, where ej is the
+corresponding unit vector. This is a fixed nodal withdrawal, not a pressure-dependent emitter.
+Single-leak support and candidate eligibility are restrictions of the experimental protocol; the
+general hydraulic solver accepts a full nodal leak vector.
+Let a = d + x contain baseline demand and any imposed leak, including any existing source
+entry, and let I = 1Ta. The implemented source adjustment is
+ed =
+(
+a −Ies,
+|I| > 10−12 m3/s,
+a,
+otherwise.
+(3.4)
+When the adjustment is applied, the resulting source withdrawal is eds = −P
+i̸=s(di + xi); hence
+a pre-existing balancing source demand is not counted twice. The experimental leak-candidate
+sets exclude the source. The simplified network is demand-driven and steady-state: it does not
+simulate pumps, valves, tanks, pressure-dependent withdrawals, or time-varying controls.
+3.3.3
+Nonlinear solution and numerical acceptance
+The local solver treats non-source heads as unknowns and reconstructs pipe flows from head
+differences. Writing ∆he = (BTh)e, its implemented inverse relation is
+Qe(h) = sgn(∆he)
+
+|∆he|
+max(re, 10−12)
+1/α
+.
+(3.5)
+Available project documentation records this 10−12 denominator guard for inverse Hazen–Williams
+evaluation. The primary solver source is not mounted here, so its use in every reported workload
+remains unverified. Equation (3.2) is recovered when the floor is inactive. The remaining
+unknown heads are determined by solving
+g(hr) =
+h
+BQ(h) −ed
+i
+r = 0,
+(3.6)
+where r denotes the non-source rows. The core implementation uses scipy.optimize.root with
+the hybrid method, scaling these continuity equations by max
+P
+i̸=s | edi|, 10−12
+before calling
+the nonlinear root finder.
+Solver termination and experimental acceptance are distinct. The core convergence flag
+requires backend success and its configured reported-residual threshold; that residual is the
+maximum of continuity error in m3/s and pipe-energy error in metres, so it mixes units and
+is not dimensionless. Root iterations use scaled continuity equations. Workload-specific gates
+separately check finite solutions, source balance, continuity, energy and any stated residual ratios;
+solver profiles and tolerances also vary. Section 3.7 summarises these contracts.
+3.3.4
+Independent hydraulic comparison
+An independent comparison used the historical 45-node local model and EPANET 2.2 [1]
+under steady, demand-driven conditions (one source, zero elevations, open pipes, no minor
+losses and prescribed demands). It tested equation implementation, not calibration. EPANET
+source-referenced heads and oriented flows were mapped to local variables as follows:
+HEPANET
+i
+−HEPANET
+s
+←→−hi,
+F EPANET
+e
+←→−Qe.
+(3.7)
+The rounded Hazen–Williams constants differ (local 10.67 and 4.87; EPANET 10.667 and 4.871).
+Source-referenced heads, flows and finite-difference leak responses were compared. This historical
+test does not validate the Parent or Exact networks, the equivalent-resistance implementation,
+or field accuracy; outcomes are reported in Chapter 4.
+
+
+PDF PAGE 13
+CHAPTER 3. METHODOLOGY
+7
+3.4
+Observation and Sensitivity Models
+3.4.1
+Leak-induced sensor observations
+For demand state d and hydraulic parameters θ, let h(d, x; θ) be the nonlinear solution under
+nodal leak withdrawals x, using the head-drop convention of Section 3.3. The leak-free reference
+h0 = h(d, 0; θ) retains the same demand.
+For monitored junctions S = (s1, . . . , sm) and
+row-selection matrix RS ∈{0, 1}m×|V |, the clean response and noisy observation are
+yclean = fS(x; d, θ) = RS
+h
+h(d, x; θ) −h0i
+,
+(3.8)
+y = yclean + η.
+(3.9)
+Both are in metres; yclean,i = H0
+si −Hleak
+si
+, so a positive response is a head decrease relative to that
+sensor’s own baseline, not an absolute pressure or inter-sensor head difference. The controlled
+Parent observations come from separate leak-free and leaked nonlinear solves; some historical
+scenarios generated observations from a linear sensitivity model.
+3.4.2
+Finite-difference sensitivity construction
+For the ordered candidate records C = (c1, . . . , cP ) in Section 3.2, following pressure-sensitivity
+methods for leak localisation [2], A ∈Rm×P is constructed using a positive forward secant:
+A(δ)
+ij (d, θ) = hsi(d, δecj; θ) −hsi(d, 0; θ)
+δ
+,
+δ = 10−5 m3/s,
+(3.10)
+whose entries have units s/m2. Each column shares one baseline and uses one positive-perturbation
+solve; failure aborts the matrix build. The frozen project step reproduces the retained reference
+matrix (maximum relative discrepancy about 1.2 × 10−6 at 10−5 m3/s; 56% at 10−4 and 6.3%
+at 10−6). This supports the established convention, not step-independence or an optimal step.
+The finite secant depends on demand and δ; it is not the infinitesimal Jacobian and does not
+guarantee linear behaviour at evaluated leak magnitudes.
+The associated linear observation model is
+ylin = A(δ)xC + η,
+(3.11)
+used both as the inverse model of linear estimators and as a data generator in some historical tests.
+The historical 45-node matrix included a zero source column; controlled dictionaries exclude it.
+Candidate populations and identity crosswalks are specified in Section 3.2 and Table A.1.
+3.4.3
+Synthetic noise and signal strength
+In controlled noisy comparisons, η ∼N(0, σ2Im) is independent, equal-variance Gaussian error
+added directly to the clean sensor residual. The principal Phase 8 level is σ = 10−4 m = 0.1 mm;
+other levels and replicate policies appear in Table A.1. Noise is not added separately to two head
+readings before subtraction, so no extra
+√
+2 factor applies. For σ > 0, SNR is the dimensionless
+amplitude ratio
+SNR = ∥yclean∥2
+σ√m
+,
+(3.12)
+whose denominator is
+q
+E∥η∥2
+2. Noiseless trials are separate. This differs from the historical
+state-averaged 3σ
+√
+12 reference. Noise levels are simulation assumptions, not verified instrument
+specifications.
+
+
+PDF PAGE 14
+CHAPTER 3. METHODOLOGY
+8
+3.4.4
+Identifiability diagnostics and limitations
+For a nonzero sensitivity column aj, its normalised signature and signed pairwise cosine are
+uj =
+aj
+∥aj∥2
+,
+ρjk = uT
+j uk.
+(3.13)
+Large positive similarity indicates response shapes that may be difficult to distinguish when
+leak magnitude is unknown and nonnegative; a zero column has no defined direction. Singular
+values, numerical rank and condition numbers describe complementary matrix geometry, but
+rank depends on tolerance. If P > m, the unrestricted linear map is not injective, although
+one-sparse recovery may remain possible for separated columns. The finite-leak linearisation
+error is
+Elin(j, q) = ∥fS(qecj; d, θ) −qaj∥2
+∥fS(qecj; d, θ)∥2
+,
+(3.14)
+when the denominator is nonzero. Neither signature similarity nor matrix rank alone establishes
+nonlinear distinguishability or successful localisation; estimator scores and shortlist rules are
+defined in Sections 3.5 and 3.7.
+3.5
+Inverse Leak Estimation
+Phase 8 compares nearest signature with four supporting estimators. The mathematical fits and
+ranking scores are consolidated in Table 3.1; all use A and y in physical units, with higher scores
+preferred.
+Table 3.1: Supporting Phase 8 estimators; higher scores rank ahead.
+Estimator
+Fit and site score
+Interpretation and limitation
+Ridge
+bxR = arg min
+x∈RP
+
+∥Ax −y∥2
+2 + λR∥x∥2
+2
+	
+,
+λR = 10−4 tr(ATA)
+P
+,
+sR
+j = |bxR,j|.
+Joint signed fit; absolute-value
+ranking does not impose
+nonnegativity.
+Nonnegative
+LASSO
+bxL ∈arg min
+x≥0
+
+∥Ax −y∥2
+2
+2m
++ 10−61Tx
+
+,
+sL
+j = bxL,j.
+Repaired positive-LARS starts
+and active-set refinement;
+failed starts and relative KKT
+violations are retained.
+Distinct from the historical
+coordinate-descent arm (10−9
+penalty).
+BVLS
+bxB ∈arg min
+x≥0 ∥Ax −y∥2
+2,
+sB
+j = bxB,j.
+Nonnegative fit without
+sparsity penalty or known
+leak-count constraint; a finite
+solution does not establish
+uniqueness.
+Oracle matched
+filter
+rO
+j = ∥y −qtrueaj∥2
+2,
+sO
+j = max
+k
+rO
+k −rO
+j .
+Uses the true leak magnitude;
+diagnostic, unavailable
+operationally, and not a
+guaranteed accuracy ceiling.
+
+
+PDF PAGE 15
+CHAPTER 3. METHODOLOGY
+9
+3.5.1
+Candidate-coordinate inverse problem
+For ordered candidate records C = (c1, . . . , cP ), let EC embed candidate withdrawals xC ∈RP
+into nodal withdrawals. The local inverse model is
+y = AxC + ε,
+A ∈Rm×P ,
+(3.15)
+where ε may include observation noise, finite-leak linearisation error and model discrepancy
+in explicitly mismatched studies. Truth generation and the estimator’s assumed network and
+candidate pool are set by the study; a single positive truth does not require a joint estimator to
+return a one-sparse vector. This separation of hydraulic observations from inverse hypotheses is
+central to model-based leak localisation [3, 4]. The candidate and truth populations are detailed
+in Section 3.2.
+3.5.2
+Linear estimators and scoring rules
+For sensitivity column aj, nearest signature profiles a candidate-specific nonnegative amplitude
+and ranks the improvement over a zero-leak fit:
+bqj =
+" aT
+j y
+∥aj∥2
+2
+#
++
+,
+sNS
+j
+=
+[aT
+j y]2
++
+∥aj∥2
+2
+,
+(3.16)
+where [z]+ = max(z, 0) and a zero-energy column receives score zero. The Phase 8 implementation
+returns the score; later adapters also report bqj. Equal-variance scalar whitening does not change
+its ordering.
+3.5.3
+Exhaustive nonlinear one-sparse estimation
+The representation, candidate-density and SNR studies compare nearest signature with a nonlinear
+fit for every permitted candidate. Using the nonlinear response fS in (3.8), each candidate’s
+bounded fit and normalised residual are
+bqj ≈arg min
+0≤q≤qmax
+∥y −fS(qecj; d, θ)∥2
+2,
+(3.17)
+ρj = ∥y −fS(bqjecj; d, θ)∥2
+∥y∥2
+,
+∥y∥2 > 0.
+(3.18)
+Later controlled studies use qmax = 0.30Dstate, where Dstate is non-source consumption; the
+historical 45-node validation used 10Dstate. These are search bounds, not known true magnitudes.
+Sensitivity projections initialise every candidate rather than screening the search pool. Scalar
+bounded least squares uses a bounded minimisation fallback for failed or nonfinite fits and may
+retry from another start. Enumeration is exhaustive, but each inner optimisation is local and does
+not prove a global magnitude minimum. Search fits are not individually subject to every strict
+hydraulic gate; the selected winner is independently re-solved under the verifier. Unacceptable
+losing fits and fallbacks are retained. The wrapper’s acceptance ratio scales a reported residual
+that mixes continuity and energy units by a demand scale; it is not a dimensionally uniform
+pure-continuity error bound (Section 3.3.3).
+3.5.4
+Physical locations, ties and shortlist inference
+Phase 8 scores are consolidated by physical Parent site after fitting: records for one site are
+summed for Ridge, LASSO and BVLS, and maximised for nearest signature and oracle. Thus
+C6/C9 do not count as separate truth locations, although duplicate columns can still affect
+regularised fits. Higher linear scores and lower ρj rank better. Phase 8 linear scores use descending,
+
+
+PDF PAGE 16
+CHAPTER 3. METHODOLOGY
+10
+anchored tolerance blocks with τs = 10−12 +10−9 max(maxj |sj|, 1) and scenario-hashed priorities.
+Later nonlinear residuals use anchored blocks with |ρj −ρanchor| ≤10−9; a seeded point is selected
+within the best block and need not be the first site in the stored residual order.
+For selected site bj, point success is 1[bj = jtrue]. A Top-k shortlist is the first k sites in its
+declared ordering; it is distinct from coefficient support and an ambiguity family. In nonlinear tie
+blocks, rank-based Top-1 can differ from selected-point success. Section 3.7 specifies the metrics,
+uncertainty and failure denominators. Graph-regularised and other exploratory methods are not
+part of the primary estimator comparison; the original graph-prior benefit was withdrawn and
+its verified replication did not establish an improvement.
+3.6
+Hydraulic Network Reduction
+3.6.1
+Controlled representations and retained nodes
+The common Parent, its analytically reduced Exact representation and the non-equivalent Map
+comparator are defined in Section 3.2. The Map was built directly from Parent; Exact was
+reduced from Parent with the Map’s comparison nodes protected. Network sizes and independent
+loops (|E| −|V | + 1 for each connected graph) are shown in Table 3.2.
+Table 3.2: Controlled network representations and independent loop counts.
+Representation
+Nodes
+Pipes
+Independent loops
+Parent
+770
+869
+100
+Exact
+179
+259
+81
+Map
+45
+61
+17
+The protected set contains the source, 44 comparison anchors, all 12 sensors and the nine
+original truth sites. Exact therefore inherits the experimental support set; it does not choose
+nodes to maximise reducibility.
+3.6.2
+Exact local transformations
+Exact reduction preserves the passive Hazen–Williams law in (3.2), with common exponent
+α = 1.852 and positive resistances. It repeatedly applies one eligible operation and restarts until
+none remains. An unprotected node is removable only when its assigned demand is zero in every
+controlled state. Series contraction of a degree-two zero-injection node adds its pipe resistances;
+parallel branches with the same endpoints combine as
+req = r1 + r2,
+(3.19)
+req =
+ K
+X
+k=1
+r−1/α
+k
+!−α
+.
+(3.20)
+The relations follow because series pipes carry the same flow and parallel branches share a head
+difference; they remain valid under flow reversal. Dead-end pruning removes an unprotected,
+zero-injection degree-one node: continuity forces zero flow and head loss in its pipe, and repeated
+pruning can remove an inert branch. These arguments do not apply unchanged to withdrawals
+at removed nodes or active and pressure-dependent components.
+The deterministic run interleaved 230 dead-end prunings, 361 series contractions and 19
+parallel merges (610 operations, removing 591 nodes). Equivalent resistances are passed directly
+to the Exact solver; displayed pipe attributes are not used to recompute them.
+
+
+PDF PAGE 17
+CHAPTER 3. METHODOLOGY
+11
+3.6.3
+Stopping criterion and conditional equivalence
+The algorithm stopped at 179 nodes because its permitted transformations were exhausted, not
+because 179 was a target. The remaining graph has 45 protected nodes and 134 unprotected,
+zero-demand degree-three nodes. The implemented degree-one, degree-two and parallel rules do
+not eliminate a general nonlinear three-terminal junction while retaining the same fixed pairwise
+Hazen–Williams relations. This is an algorithmic fixed point, not a proven global minimum or
+an order-independent result.
+Let R be the retained Parent identities. For a connected, steady, passive, single-fixed-head
+network with demands and leak withdrawals supported on R, the local identities preserve the
+retained-node map in exact arithmetic:
+hParent(d, x)
+
+R = hExact(dR, xR),
+yParent
+S
+= yExact
+S
+,
+(3.21)
+for matched inputs and retained sensors S ⊆R. The finite-difference sensitivities are consequently
+preserved at retained candidate sites for the same state and step.
+This does not resolve
+similar signatures or ensure unique localisation. A leak on a pruned inert branch aliases to its
+retained attachment at retained observations; a leak inside a contracted series path need not be
+representable as a single retained-node withdrawal.
+3.6.4
+Approximate Map comparator
+The Map is a deliberately non-equivalent comparator, not a step in the Exact sequence. Its
+45 anchors were selected using planar separation with a junction-degree preference. Parent
+shortest-pipe-length routes formed a minimum-spanning-tree backbone plus short additional
+routes, giving 61 Map edges. Each edge uses summed route length, median Parent-pipe diameter
+and mean Hazen–Williams coefficient rather than an equivalent series/parallel resistance. Routes
+may reuse Parent pipes or bypass intermediate anchors; other paths and loops are omitted. The
+Map was not calibrated to Parent heads, sensitivities or localisation results, so its fidelity is
+measured rather than assumed and the heuristic is not claimed optimal.
+3.6.5
+Verification design and scope
+Parent and Exact heads and reconstructed flows were compared over 336 baseline demand states;
+sensitivities used those states plus a base state. Additional checks used finite leaks at protected
+sites and the six-stage E5 ladder (770, 561, 466, 370, 275 and 179 nodes); Map sensor and
+candidate rows follow the Parent-identity crosswalk in Section 3.2. Gates and outcomes belong
+to Chapter 4; distinct cost workloads are defined in Section 3.7.4. Equivalence is limited to
+the stated passive, demand-driven model and retained-node withdrawals; it does not establish
+fidelity under field-demand uncertainty, pressure-dependent leakage, pumps, valves, transients or
+calibration error.
+3.7
+Experimental Design, Metrics, Statistics and Numerical
+Validation
+Scoring, uncertainty and acceptance rules apply to the programme in Table A.1; network and
+truth populations are in Section 3.2. Point predictions, candidate ranks and model-verification
+gates are distinct outcomes.
+3.7.1
+Localisation outcomes and ranking conventions
+For trial t, let j∗
+t be the true physical node, ˆȷt the selected point and r∗
+t the true node’s one-based
+position in the stored candidate order. Selected-point accuracy and fixed-shortlist coverage are
+
+
+PDF PAGE 18
+CHAPTER 3. METHODOLOGY
+12
+distinct:
+a1,t = 1{ˆȷt = j∗
+t },
+(3.22)
+ck,t = 1{r∗
+t ≤k},
+k ≤P.
+(3.23)
+Unless stated otherwise, Top-1 accuracy is macro-averaged over truth sites:
+bA1,macro =
+1
+|J |
+X
+j∈J
+1
+nj
+X
+t:j∗
+t =j
+a1,t.
+(3.24)
+Linear ranking uses seeded order within score-tolerance blocks, so stored rank one is selected.
+Nonlinear ranking orders normalised residuals but selects from the best near-tie block (absolute
+tolerance 10−9), so c1,t may differ from a1,t. Where required, optimistic/pessimistic coverage uses
+the true site’s rank interval in that block. Top-k is neither regression support nor an ambiguity
+family.
+Distances use the Parent pipe graph: dhop is minimum pipe-hop count and dℓis shortest pipe
+length in metres, not straight-line distance. The inspection proxy charges every Parent pipe
+incident on a shortlisted site:
+B(Sk) =
+X
+e={u,v}∈EP
+ℓe 1
+{u, v} ∩Sk̸ = ∅
+	.
+(3.25)
+It is not a crew route optimisation. Where magnitude is estimated, relative error is |ˆq −q∗|/q∗
+for q∗> 0; noise and SNR follow Equations (3.9) and (3.12).
+Unacceptable losing nonlinear fits are retained. The selected winner is independently checked;
+if it fails, record-mode trials remain in the planned denominator with no localisation credit.
+Historical locked-test studies also report usable versus planned trials, not failures as successes.
+3.7.2
+Pairing, uncertainty and evidence status
+Matched comparisons reuse cases, noise vectors and applicable tie keys. Phase 8 supplies common
+0.1-mm Gaussian draws; E2–E4 reuse those slots and draw independently at other noise levels.
+SNR V2 rescales retained draws across levels and shares source slots across some magnitudes;
+sensor-count analyses project the same signals and noise onto subsets, so these grid axes are
+dependent.
+Resampling follows the dependence structure, not an IID-trial assumption. E-series propor-
+tions use descriptive 95% Wilson intervals; paired contrasts bootstrap 10,000 site–magnitude–state
+cases, averaging their three noise replicates. Candidate-density contrasts use 2,000 paired hier-
+archical draws (state →scenario →noise level/replicate); SNR and sensor cells use the same
+hierarchy descriptively. Truth-diversity follow-up resamples locations (2,000 per method), not
+observations; historical eight-cell analyses used a row bootstrap. Candidate-chain 5th–95th
+percentiles describe pool variation, not confidence intervals. Intervals are conditional on the
+synthetic networks, selected sites, noise bank and resampling hierarchy; three-state studies have
+three state clusters. No multiplicity adjustment was used, and Phase 8 has no inferential interval.
+Evidence labels are in Section 3.1.
+3.7.3
+Numerical acceptance and reproducibility
+The gates separate hydraulic agreement, solver termination, inverse optimality and experiment
+bookkeeping; they are contracts, not outcome claims (Table 3.3). Results and superseded runs
+belong to Chapter 4.
+The root finder solves scaled continuity equations, but its reported backend residual is the
+maximum of continuity error (m3/s) and pipe-energy error (m). The demand-scaled acceptance
+ratio therefore remains mixed-unit, not a dimensionally uniform continuity tolerance. Inner
+
+
+PDF PAGE 19
+CHAPTER 3. METHODOLOGY
+13
+Table 3.3: Numerical-verification layers; passing a gate applies only to its declared model and workload.
+Layer
+Verification contract and limitation
+External hydraulics
+Historical n45 local–EPANET 2.2 head, flow and sensitivity comparisons under
+matched equations; the legacy sensitivity-cache reproduction check failed and was
+corrected separately.
+Forward and reduction
+Hydraulic residual/profile, protected-node and demand-conservation gates; Par-
+ent–Exact retained-head/flow and E3/E5 finite-leak map checks. None establishes
+field calibration.
+Sensitivity and inverse
+10−5 m3/s secant and source/column mapping; independent BVLS/LASSO opti-
+mality checks; bounded nonlinear diagnostics and separate winner verification.
+Retained evidence
+Protocol/source/environment hashes, matched noise and seed keys, pool-slice
+checks, retained failures/addenda and failed-trial denominators.
+candidate fits need not pass the strict final gate; the selected winner is re-solved separately.
+Optimiser success or small pressure misfit alone proves neither correct nor unique localisation.
+Reproduction requires candidate/sensor order, case-specific tie keys, noise-bank and source
+hashes, hydraulic tolerances and environment pins; failed gates, repairs and corrections remain in
+the audit trail. Some large SNR payloads and post-hoc tables are outside Git, limiting fresh-clone
+reproduction.
+3.7.4
+Computational-cost definitions
+Three non-interchangeable wall-clock workloads were measured: median time for three matched
+40-solve suites; sequential per-rung linear time including setup, sensitivities, truth generation and
+scoring; and sequential nine-trial-per-rung nonlinear estimator time excluding setup, clean truth
+and separate winner verification. Hardware, software and presolve matter; concurrent/interrupted
+runs are not comparable benchmarks.
+
+
+PDF PAGE 20
+Chapter 4
+Results
+4.1
+Model Verification and Numerical Validity
+Under a matched steady-state, demand-driven Hazen–Williams formulation, the local hydraulic
+model closely reproduced EPANET 2.2 results on the historical 45-node, 61-pipe network. Source-
+referenced heads had a normalised mean absolute error of 0.146%, while oriented pipe flows
+had a normalised L1 error of 0.0045%, with matching flow directions in all 61 active pipes.
+Independently generated 12 × 44 sensitivity matrices differed by 0.201% in relative Frobenius
+norm; the minimum cosine similarity between corresponding columns was 0.999999998. These
+comparisons validate the implemented equations under matched simplified assumptions, not
+agreement with measured field conditions. This historical network is distinct from the controlled
+45-node Map used in the reduction study.
+Forward agreement did not imply reliable exact-node inversion. Across 216 noiseless single-
+leak observations generated by EPANET, all-node non-negative least squares achieved 43.2%
+Top-1 localisation with the local sensitivity matrix, compared with 68.2% using the EPANET
+matrix. The remaining errors with the EPANET matrix show that removing this source of model
+disagreement does not resolve ambiguity among candidate leak locations. These results belong
+to the historical benchmark and are not a general estimator comparison.
+Numerical completion was assessed separately. In a 77-state hydraulic stability study, 18
+local zero-start solves failed; flow-derived initialisation recovered all 18 without losing an earlier
+success. The later SNR experiment retained all 9,504 declared estimator trials, with no selected
+nonlinear winner failing independent continuity verification. The retained search diagnostics
+nevertheless include 453 hydraulically unacceptable intermediate fits, two candidate-verification
+failures and three bounded fallbacks. Thus, a solver’s backend success flag was not treated as
+sufficient evidence of numerical validity.
+4.2
+Reduction Fidelity and Computational Cost
+Across 336 controlled demand states, the 179-node Exact representation preserved Parent heads
+at retained anchors to a maximum discrepancy of 2.602 × 10−18 m. The 45-node Map was an
+approximate comparator, not a rung in the Exact reduction sequence: its maximum discrepancy
+at the 45 common anchors was 0.382 m (with observed values spanning 0.016–0.382 m). This
+contrasts numerical-precision equivalence under the tested reduction rules with the measured
+error of a separately constructed topology heuristic; it does not establish field accuracy.
+In the fixed nine-site Phase 8 comparison, Parent and Exact had identical pooled noisy Top-1
+results across the five linear estimators. For nearest signature, Top-1 was 0.598 on Parent and
+Exact, compared with 0.436 on Map. This Map difference is estimator- and experiment-specific:
+it is not a general claim that approximate reduction lowers localisation accuracy.
+The measured computational advantage depends on workload (Figure 4.1). In the matched
+14
+
+
+PDF PAGE 21
+CHAPTER 4. RESULTS
+15
+770
+561
+370
+179
+45
+Nodes in representation
+10−20
+10−15
+10−10
+10−5
+100
+Max. head difference from Parent (m)
+E5 identity gate (10⁻⁹ m)
+Phase-8 precision bound (1.4 × 10⁻¹⁵ m)
+Map-reduced, 336 states ↑
+Exact-reduced
+(336 states)
+(a)  Head difference from Parent
+Exact, state 0
+Exact, state 114
+Sensors, E5 rungs
+770
+561
+370
+179
+45
+Nodes in representation
+10−2
+10−1
+100
+101
+102
+103
+Wall time (s)
+Nonlinear one-sparse,
+per trial (140×)
+Linear full sweep,
+1,728 trials (90.7×)
+Forward 40-solve suite, median of 3
+(Parent ÷ Exact 76×, ÷ Map 185×)
+(b)  Wall time, three separate workloads
+Figure 4.1: Exactness and computational cost of network reduction. (a) Maximum retained-node head
+difference from Parent. The Exact ladder shows two demand states across its 610 operation prefixes (770
+to 179 nodes); diamonds show the E5 sensor-head identity check against the 179-node rung. Across 336
+demand states, the maximum Exact discrepancy was 2.6 × 10−18 m; the Map discrepancy at 45 common
+anchors ranged from 0.016 to 0.382 m. The E5 diamonds summarize 1,296 sensor-head values per rung.
+The reference lines mark the E5 identity gate (10−9 m) and Phase 8 numerical-precision bound
+(1.4 × 10−15 m). (b) Three separate wall-clock workloads: the sequential nonlinear one-sparse mean per
+trial (nine clean trials per rung), the sequential linear full sweep (matrix build, clean-truth generation and
+1,728 scored trials), and the matched 40-forward-solve suite (median of three runs). Parent-to-arm ratios
+are specific to each workload; they should not be read as a common end-to-end speed-up. Hydraulic
+equivalence and timing are limited to the stated synthetic models and test conditions.
+40-forward-solve suite, median times were 44.739 s for Parent, 0.589 s for Exact and 0.242 s for
+Map, corresponding to Parent-to-Exact and Parent-to-Map ratios of 75.95 and 184.84. In the
+sequential linear full sweep, Parent took 450.065 s and Exact 4.961 s (90.7-fold). For sequential
+nonlinear one-sparse estimation, the mean per-trial times were 1,366.008 s and 9.766 s, respectively
+(about 140-fold); all 54 clean trials across the six E5 network rungs completed. These are three
+distinct workloads, not interchangeable estimates of a single end-to-end speed-up.
+4.3
+Linear versus Nonlinear Estimation
+[Placeholder: Content to be drafted.]
+4.4
+Candidate-Space Effects and Ambiguity
+[Placeholder: Content to be drafted.]
+4.5
+Noise, Leak Strength and Sensor Availability
+[Placeholder: Content to be drafted.]
+4.6
+Point versus Set Localisation and Inspection Burden
+[Placeholder: Content to be drafted.]
+
+
+PDF PAGE 22
+Chapter 5
+Discussion
+5.1
+Synthesis of Findings
+[Placeholder: Content to be drafted.]
+5.2
+Mechanisms Governing Localisation Error
+[Placeholder: Content to be drafted.]
+5.3
+Comparison with Existing Literature
+[Placeholder: Content to be drafted.]
+5.4
+Engineering Implications
+[Placeholder: Content to be drafted.]
+5.5
+Limitations and Generalisability
+[Placeholder: Content to be drafted.]
+16
+
+
+PDF PAGE 23
+Chapter 6
+Conclusions and Recommendations
+6.1
+Conclusions Against the Research Objectives
+[Placeholder: Content to be drafted.]
+6.2
+Principal Contributions
+[Placeholder: Content to be drafted.]
+6.3
+Recommendations and Future Work
+[Placeholder: Content to be drafted.]
+17
+
+
+PDF PAGE 24
+References
+[1]
+Lewis A. Rossman et al. EPANET 2.2 User Manual. EPA/600/R-20/133. U.S. Environmental
+Protection Agency. 2020. url: https://cfpub.epa.gov/si/si_public_record_Report.
+cfm?LAB=CESER&dirEntryID=348882.
+[2]
+R. Pérez et al. “Methodology for Leakage Isolation Using Pressure Sensitivity Analysis in
+Water Distribution Networks”. In: Control Engineering Practice 19.10 (2011), pp. 1157–1167.
+doi: 10.1016/j.conengprac.2011.06.004.
+[3]
+Ranko S. Pudar and James A. Liggett. “Leaks in Pipe Networks”. In: Journal of Hydraulic
+Engineering 118.7 (1992), pp. 1031–1046. doi: 10.1061/(ASCE)0733-9429(1992)118:
+7(1031).
+[4]
+Caroline Blocher, Filippo Pecci, and Ivan Stoianov. “Localizing Leakage Hotspots in Water
+Distribution Networks via the Regularization of an Inverse Problem”. In: Journal of Hydraulic
+Engineering 146.4, 04020025 (2020). doi: 10.1061/(ASCE)HY.1943-7900.0001721.
+18
+
+
+PDF PAGE 25
+Appendix A
+Experimental Programme
+Table A.1: Experimental programme. Nsite counts distinct searchable physical locations; P counts
+columns of A. Controlled candidate records each give one column (duplicate records included); a retained
+zero-source column also contributes to P but not Nsite. Thus unique-node pools have P = Nsite; Phase 8
+has nine sites and ten records because C6 and C9 both denote PN0466. Trial counts are per method and
+arm unless stated; four of the original nine truth sites coincide with sensors.
+Study
+Truth →inversion; pool
+(Nsite, P)
+Design and retained trial basis
+Status
+Hydraulic/
+sensitivity
+equivalence
+Parent, Exact, Map
+forward solves
+336 demand states for heads/flows; 337 for
+sensitivities including the base state; no noise
+Pre-declared
+gates
+Phase 8
+Parent →Parent, Exact,
+Map; Nsite = 9, P = 10
+Five linear methods; 336 states; 5/10/20% leaks;
+clean plus 30 noisy draws at 0.1 mm; 281,232
+observations per arm/method
+Pre-declared;
+descriptive
+E2–E4
+Exact →Exact; Parent
+→Exact; Parent →
+Map; Nsite = P = 9
+Nearest signature and nonlinear; 3 states, 9
+truths, 3 retained leak fractions, clean plus five
+noise levels with 3 replicates; 1,296 retained and
+432 exploratory trials
+Pre-declared;
+Map–Exact
+post-hoc
+E5 reduction
+staircase
+Each rung →itself;
+Nsite = P = 9
+Six rungs: 770, 561, 466, 370, 275 and 179 nodes;
+1,728 linear and 9 noiseless nonlinear trials per
+rung
+Pre-declared
+Candidate density Exact →Exact; Nsite =
+P ∈{9, 20, 45, 90, 178}
+Nine truths; 1,296 retained trials per pool; 50
+random chains at P = 20, 45, 90
+Primary H1;
+chains
+descriptive
+Truth/state
+follow-up
+Parent truths →Exact;
+Nsite = P = 178
+36 new truths in three strata; 1,944 trials;
+separate 40-state linear extension, 6,480 trials
+Pre-declared
+follow-up
+SNR V2
+Parent →Exact;
+Nsite = P = 178
+Nine truths; 8 leak fractions by 8 noise levels;
+4,752 trials; draws dependent across noise levels
+Prospective
+descriptive
+Sensor availability Parent →Exact;
+Nsite = P = 178
+12-sensor reference and five random subsets at
+each of 9, 6 and 3 sensors; 243 trials per subset;
+nearest signature only
+Post-hoc
+descriptive
+Historical
+Semester 1
+Historical 45-node
+network →itself;
+Nsite = 44, P = 45
+(zero-source column)
+Eight-cell, point/set, placement, mismatch and
+topology-prior studies; separate network lineage
+Context only
+19
