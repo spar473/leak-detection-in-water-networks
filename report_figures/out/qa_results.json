@@ -140,10 +140,26 @@
       "points_checked": 72
     },
     "f09_snr_accuracy": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 118.00000000000779,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "clipped_text": [],
+      "points_checked": 136
     },
     "f10_sensor_subsets": {
       "status": "OK",
@@ -168,10 +184,26 @@
       "points_checked": 74
     },
     "f11_coverage_burden": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "clipped_text": [],
+      "points_checked": 98
     }
   }
 }
