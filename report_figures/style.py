@@ -109,6 +109,8 @@ def points(ax, rows, x="plot_x", y="plot_y", lo=None, hi=None, **kwargs):
                 "y": float(row[y]),
                 "lo": None if lo is None else float(row[lo]),
                 "hi": None if hi is None else float(row[hi]),
+                "lo_column": lo,
+                "hi_column": hi,
             }
         )
     if lo:

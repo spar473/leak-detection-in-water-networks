@@ -1,76 +1,53 @@
-"""Port the existing two-lane workflow drawing; terminology and typography only."""
+"""Restyle the seven-box workflow actually embedded in the attached report.
+
+The retained v5 SVG supplies content/layout authority. Box and arrow primitives
+are ported from the located earlier workflow generator; no v5 generator was found.
+"""
 
 from inputs import path
-from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
 from style import C, canvas, save
 
 STEM = "f02_methodology_workflow"
 
 
-def box(ax, x, y, w, h, title, body, dashed=False):
-    ax.add_patch(
-        Rectangle((x, y), w, h, facecolor="white", edgecolor=C["grey"] if dashed else C["navy"], lw=0.7, ls="--" if dashed else "-")
-    )
-    ax.text(x + 1.6, y + h - 3.1, title, fontsize=7.5 if title == "Nonlinear one-sparse" else 8, weight="bold", va="top")
-    ax.text(x + 1.6, y + h - 7.4, body, fontsize=7.5, va="top", linespacing=1.15, color=C["grey"])
+def box(ax, x, y, w, h, number, title, body):
+    ax.add_patch(Rectangle((x, y), w, h, facecolor="white", edgecolor=C["grey"], lw=0.7))
+    ax.add_patch(Circle((x + 3, y + h - 3.5), 1.7, facecolor=C["navy"], edgecolor="none"))
+    ax.text(x + 3, y + h - 3.5, str(number), fontsize=8, weight="bold", color="white", ha="center", va="center")
+    ax.text(x + 5.5, y + h - 2.1, title, fontsize=8.5, weight="bold", va="top", linespacing=1.1)
+    ax.text(x + 1.5, y + h - (10 if "\n" in title else 8), body, fontsize=8, va="top", linespacing=1.15, color=C["grey"])
 
 
-def arrow(ax, start, end, dashed=False):
-    ax.add_patch(
-        FancyArrowPatch(
-            start, end, arrowstyle="-|>", mutation_scale=6, lw=0.7, color=C["grey"] if dashed else C["navy"], ls="--" if dashed else "-"
-        )
-    )
+def arrow(ax, start, end):
+    ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=6, lw=0.8, color=C["navy"], shrinkA=0, shrinkB=0))
 
 
 def build(out_dir):
     path("workflow")
-    fig = canvas(70)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 160), ylim=(0, 76))
+    path("workflow_reference")
+    fig = canvas(55)
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 144), ylim=(0, 55))
     ax.axis("off")
-    ax.text(3, 73.5, "Study-specific contrasts: representation · estimator · candidate pool · truth location", fontsize=8, va="top")
-    ax.text(3, 69.7, "leak magnitude · noise · sensor availability", fontsize=8, va="top")
-    ax.plot([3, 157], [66.4, 66.4], color=C["pipe"], lw=0.5)
-    box(ax, 3, 24, 25, 30, "Parent network", "GIS-derived\ntopology\nimputed\nhydraulic data\nuncalibrated\ndemand states\nsensor layout")
-    box(ax, 31, 46, 27, 19, "Truth network", "Parent / Exact\nor Map\nselected per study")
-    box(ax, 31, 14, 27, 19, "Inversion model", "Parent / Exact\nor Map\nselected per study", True)
-    box(ax, 61, 43, 31, 22, "Forward model", "nonlinear baseline\n+ leak solves\nsensor head residual\nsynthetic noise → y")
-    box(ax, 61, 13, 31, 23, "Sensitivity matrix A", "finite-difference\ncandidate pool\nstudy-defined", True)
-    ax.add_patch(Rectangle((96, 13), 32, 52, facecolor="white", edgecolor=C["pipe"], lw=0.6))
-    ax.text(97.5, 63, "Study-selected\nestimators", fontsize=7.5, va="top", weight="bold")
-    box(ax, 98, 41, 29, 15, "Nearest signature", "uses A and y")
-    box(
-        ax,
-        98,
-        15,
-        29,
-        24,
-        "Nonlinear one-sparse",
-        "fit observed y\nhydraulic solve\nper candidate\nA projections\ninitialise each fit",
-        True,
-    )
-    box(
-        ax,
-        131,
-        23,
-        26,
-        33,
-        "Evaluation",
-        "hydraulic validity\nlocalisation / ties\nambiguity\nTop-k coverage\ninspection burden\ncomputational cost",
-    )
-    ax.plot([28, 29.5, 29.5], [39, 39, 17.5], color=C["navy"], lw=0.7)
-    ax.plot([29.5, 29.5], [39, 48.5], color=C["navy"], lw=0.7)
-    for start, end, dashed in [
-        ((29.5, 48.5), (31, 48.5), False),
-        ((29.5, 17.5), (31, 17.5), True),
-        ((58, 48.5), (61, 48.5), False),
-        ((58, 17.5), (61, 17.5), True),
-        ((92, 45.5), (96, 48.5), False),
-        ((92, 19), (96, 28), True),
-        ((127, 48.5), (131, 48.5), False),
-        ((127, 28), (131, 30.5), True),
+    specs = [
+        (1, 28, 32, 24, 1, "Parent network\nconstruction", "GIS-informed,\nsynthetic, uncalibrated"),
+        (37, 28, 33, 24, 2, "Comparison\nrepresentations", "Parent, Exact and Map;\nstudy-specific model pairs"),
+        (74, 28, 32, 24, 3, "Hydraulic\nsimulation", "Leak-free and leaked\nsteady-state simulations"),
+        (110, 28, 33, 24, 4, "Observations &\nsensitivities", "Sensor changes y (+ noise);\ncandidate sensitivities A"),
+        (1, 3, 44, 17, 5, "Inverse estimation", "Linear estimators;\nNonlinear one-sparse fitting"),
+        (50, 3, 44, 17, 6, "Controlled studies", "Vary representation, candidate pool,\nleak size, noise and sensors"),
+        (99, 3, 44, 17, 7, "Evaluation", "Top-1/Top-k, distance, inspection\nburden, fidelity and cost"),
+    ]
+    for spec in specs:
+        box(ax, *spec)
+    for start, end in [
+        ((33, 40), (37, 40)),
+        ((70, 40), (74, 40)),
+        ((106, 40), (110, 40)),
+        ((45, 11.5), (50, 11.5)),
+        ((94, 11.5), (99, 11.5)),
     ]:
-        arrow(ax, start, end, dashed)
-    ax.plot([3, 157], [10.2, 10.2], color=C["pipe"], lw=0.5)
-    ax.text(3, 7.7, "The separate 45-node benchmark has a different lineage from the controlled Map.", fontsize=7.5, va="top")
+        arrow(ax, start, end)
+    ax.plot([126.5, 126.5, 23, 23], [28, 24, 24, 22], color=C["navy"], lw=0.8)
+    arrow(ax, (23, 22), (23, 20))
     return save(fig, out_dir, STEM)

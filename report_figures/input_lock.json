@@ -348,8 +348,18 @@
   "sensor_claims": {
     "path": "results/candidate_density/candidate_density_wrapup_20260926_completion/proposed_claim_rows.csv",
     "sha256": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
-    "register_status": "CAPTURED",
-    "register_checks": []
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
+        "results/candidate_density/candidate_density_review_20260926_v2/manifest.json authorised_existing_file_change.after_sha256"
+      ]
+    ],
+    "correction_history": {
+      "before_sha256": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+      "before_snapshot": "results/candidate_density/candidate_density_review_20260926_v2/proposed_claim_rows_before_review.csv",
+      "after_sha256": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e"
+    }
   },
   "coverage": {
     "path": "results/final_report_figures_20261011_stage2_final_v1/source/fig06_coverage_burden.csv",
@@ -453,5 +463,37 @@
     "origin": "C:\\Users\\User\\Downloads\\FINAL-ENGSCI700-Report-ESB-formatted.zip",
     "archive_sha256": "5ac4b78e6fa2d82612c535198a61376759e2679c94f9faf8bb1accfd0223c690",
     "member": "ENGSCI700-Final-Report/main.tex"
+  },
+  "p9_metrics": {
+    "path": "results/representation/execution_20260912/metrics/metrics_by_noise.csv",
+    "sha256": "9c5b689ae9e13ac4953b999ea0f17106ce6be0422895ef8983fcf17c8689b249",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9c5b689ae9e13ac4953b999ea0f17106ce6be0422895ef8983fcf17c8689b249",
+        "results/representation/execution_20260912/metrics/metrics_manifest.json"
+      ]
+    ]
+  },
+  "p9_authority": {
+    "path": "results/representation/execution_20260912/metrics/metrics_manifest.json",
+    "sha256": "a1e81caf6964dee2b085c3b256e1204ed8a080b179bd12e1b73e8098b16d389d",
+    "register_status": "CAPTURED"
+  },
+  "workflow_reference": {
+    "path": "results/final_report_figures_20261011_stage2_final_v1/integration/source_snapshot/final_report_figures_20261010_a4/figures/methodology_workflow_v5.svg",
+    "sha256": "b38737eb04bbff690165ca12cff5fc52131773171734424f1e2992e1da5983c2",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "b38737eb04bbff690165ca12cff5fc52131773171734424f1e2992e1da5983c2",
+        "results/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "sensor_claims_authority": {
+    "path": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+    "sha256": "a39fc9a9dfd6d3ea32def2a3b69d8975cfeb06c9e20b77c0dff021170807ad13",
+    "register_status": "CAPTURED"
   }
 }

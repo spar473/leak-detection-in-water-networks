@@ -2,7 +2,7 @@
 
 Only retained CSV/JSON values and existing workflow drawing logic are used. No solver, estimator, scoring or bootstrap execution is permitted.
 
-The explicitly named ESB ZIP was found in Downloads. Its main.tex is copied byte-for-byte into reference/report_main.tex for read-only checks. The requested extracted report directory is absent.
+The user-attached FINAL-ENGSCI700-Report-ESB-formatted.zip is authoritative. Its main.tex is byte-identical to the earlier ESB ZIP and is copied byte-for-byte into reference/report_main.tex for read-only checks. The requested extracted report directory is absent.
 
 ## Figure mapping
 
@@ -96,3 +96,11 @@ f04_signatures: supplied reference matrix is 12 × 10 candidate records, with ni
 The pass02 release is untracked at task start. Network plotting reads its original manifest-verified network CSV/JSON inputs directly, so those untracked release tables are not runtime dependencies.
 
 Times New Roman font paths and hashes, manuscript snapshot, authority-register paths/hashes, and every numerical input are in input_lock.json.
+
+## Attached-report reconciliation
+
+The attached report uses the seven-box methodology_workflow_v5 diagram, rather than the earlier two-lane generator output. The exact v5 generator was NOT FOUND. The final f02 ports box/arrow helpers from the located earlier generator and preserves content/order/layout from the retained, manifest-verified v5 SVG; workflow_reference in input_lock.json pins that asset. No experimental data are involved.
+
+The separate P=9 median-discharge comparison is checked from metrics_by_noise.csv, verified against metrics_manifest.json, and remains distinct from the P=178 ECDF population. These additional QA inputs are pinned as p9_metrics and p9_authority.
+
+The reviewed sensor claim table uses the explicitly authorised after-change hash in candidate_density_review_20260926_v2/manifest.json. Its before hash and preserved before snapshot remain recorded in input_lock.json; the frozen pre-review input hash is not substituted for the corrected reporting table.

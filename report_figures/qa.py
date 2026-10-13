@@ -3,6 +3,7 @@
 
 import json
 import re
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -54,12 +55,14 @@ def contact_sheet(out):
         document.close()
     if not previews:
         return
-    width, cell_height = 950, 900
-    sheet = Image.new("RGB", (width * 2, cell_height * ((len(previews) + 1) // 2)), "white")
+    width = 950
+    for _, im in previews:
+        im.thumbnail((width - 30, 850))
+    row_heights = [max(im.height for _, im in previews[i : i + 2]) + 60 for i in range(0, len(previews), 2)]
+    sheet = Image.new("RGB", (width * 2, sum(row_heights)), "white")
     draw = ImageDraw.Draw(sheet)
     for i, (name, im) in enumerate(previews):
-        im.thumbnail((width - 30, cell_height - 60))
-        x, y = (i % 2) * width, (i // 2) * cell_height
+        x, y = (i % 2) * width, sum(row_heights[: i // 2])
         draw.text((x + 15, y + 12), name, fill="black")
         sheet.paste(im, (x + 15, y + 40))
     sheet.save(out / "contact_sheet.png", dpi=(150, 150))
@@ -69,6 +72,9 @@ def contact_sheet(out):
 def run(out_dir=None):
     out = Path(out_dir or HERE / "out")
     out.mkdir(exist_ok=True)
+    from values import build_values
+
+    build_values(out)
     try:
         verify_all()
         integrity = "PASS"
@@ -99,6 +105,9 @@ def run(out_dir=None):
                 for dimension in ["x", "y"]:
                     if float(row[point[dimension + "_column"]]) != point[dimension]:
                         source_errors.append(point["source_row"])
+                for dimension in ["lo", "hi"]:
+                    if point.get(dimension + "_column") and float(row[point[dimension + "_column"]]) != point[dimension]:
+                        source_errors.append(point["source_row"])
             source_ok = not source_errors
         okay = (
             not tokens
@@ -124,6 +133,11 @@ def run(out_dir=None):
         )
     contact_sheet(out)
     values = pd.read_csv(out / "figure_values.csv") if (out / "figure_values.csv").exists() else pd.DataFrame()
+    caption_failures = []
+    for name in ["captions_draft.tex", "integration_snippets.tex"]:
+        p = out / name
+        if p.exists():
+            caption_failures.extend((name, t) for t in BANNED.findall(p.read_text(encoding="utf-8")))
     for stem, r in results.items():
         if not values.empty:
             mismatches = values[(values.figure == stem) & (values.status == "MISMATCH")]
@@ -171,7 +185,7 @@ def run(out_dir=None):
         "",
         "## Integration and compile",
         "",
-        "Original main.tex is untouched. The named ESB ZIP was found in Downloads; reference/report_main.tex is its byte-preserved main.tex. Both requested tables are checked from that snapshot. pdfLaTeX and Biber are not on PATH; optional compilation and section-page counts are NOT AVAILABLE.",
+        "Original main.tex is untouched. The user-attached FINAL-ENGSCI700-Report-ESB-formatted.zip is authoritative; reference/report_main.tex is its byte-preserved main.tex and matches the earlier ESB ZIP. Both requested tables are checked from that snapshot. pdfLaTeX and Biber are not on PATH; optional compilation and section-page counts are NOT AVAILABLE.",
         "",
         "## Known stop",
         "",
@@ -180,6 +194,18 @@ def run(out_dir=None):
         "## Provenance limits",
         "",
         "input_lock.json distinguishes previous-register MATCH from new CAPTURED hashes. The workflow generator and report snapshot were captured because no controlling previous hash was found. Source registers and fonts are runtime hash-checked.",
+    ]
+    lines += [
+        "",
+        "## Additional checks",
+        "",
+        f"Number comparisons: {int((values.status == 'MATCH').sum())} MATCH, "
+        f"{int((values.status == 'MISMATCH').sum())} MISMATCH, "
+        f"{int((values.status == 'NOT AVAILABLE').sum())} NOT AVAILABLE.",
+        f"Caption/snippet jargon lint: {'PASS' if not caption_failures else str(caption_failures)}.",
+        f"TeX tools currently found: pdfLaTeX={shutil.which('pdflatex')}; Biber={shutil.which('biber')}.",
+        "The exact seven-box workflow generator was NOT FOUND. Its content and arrangement follow the report's manifest-verified v5 SVG, with box/arrow primitives ported from the located earlier generator.",
+        "The reviewed sensor table is verified against the explicitly authorised after-change hash; its before hash and preserved snapshot remain in input_lock.json.",
     ]
     (out / "qa_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     (out / "qa_results.json").write_text(json.dumps(dict(integrity=integrity, figures=results), indent=2), encoding="utf-8", newline="\n")

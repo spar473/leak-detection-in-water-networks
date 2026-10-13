@@ -1,0 +1,18 @@
+{
+  "exit_code": 2,
+  "expected_stop": "f04_signatures",
+  "figure_values_byte_identical": true,
+  "artist_records_identical": true,
+  "png_previews_byte_identical": true,
+  "figures_checked": [
+    "f02_methodology_workflow",
+    "f03_networks",
+    "f05_fidelity_cost",
+    "f06_discharge_error",
+    "f07_candidate_pool",
+    "f08_truth_groups",
+    "f09_snr_accuracy",
+    "f10_sensor_subsets",
+    "f11_coverage_burden"
+  ]
+}

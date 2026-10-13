@@ -13,7 +13,9 @@
       "x": 2.82,
       "y": 0.6666666666666666,
       "lo": 0.4615196078431373,
-      "hi": 0.8555555555555555
+      "hi": 0.8555555555555555,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 4,
@@ -23,7 +25,9 @@
       "x": 5.82,
       "y": 0.6094276094276094,
       "lo": 0.4219792535446206,
-      "hi": 0.7738191244239631
+      "hi": 0.7738191244239631,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 3,
@@ -33,7 +37,9 @@
       "x": 8.82,
       "y": 0.4047619047619047,
       "lo": 0.2121158008658008,
-      "hi": 0.5950234932682748
+      "hi": 0.5950234932682748,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 2,
@@ -43,7 +49,9 @@
       "x": 11.82,
       "y": 0.5833333333333334,
       "lo": 0.4027573529411765,
-      "hi": 0.7477477477477478
+      "hi": 0.7477477477477478,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 6,
@@ -53,7 +61,9 @@
       "x": 2.68,
       "y": 1.0,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 7,
@@ -63,7 +73,9 @@
       "x": 2.75,
       "y": 0.3333333333333333,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 8,
@@ -73,7 +85,9 @@
       "x": 2.82,
       "y": 0.9629629629629628,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 10,
@@ -83,7 +97,9 @@
       "x": 2.96,
       "y": 0.3703703703703703,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 11,
@@ -93,7 +109,9 @@
       "x": 5.680000000000001,
       "y": 0.9629629629629628,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 12,
@@ -103,7 +121,9 @@
       "x": 5.75,
       "y": 0.5370370370370371,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 13,
@@ -113,7 +133,9 @@
       "x": 5.82,
       "y": 0.691358024691358,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 14,
@@ -123,7 +145,9 @@
       "x": 5.890000000000001,
       "y": 0.2037037037037037,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 15,
@@ -133,7 +157,9 @@
       "x": 5.96,
       "y": 0.6111111111111112,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 16,
@@ -143,7 +169,9 @@
       "x": 8.68,
       "y": 0.4320987654320987,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 17,
@@ -153,7 +181,9 @@
       "x": 8.75,
       "y": 0.2037037037037037,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 18,
@@ -163,7 +193,9 @@
       "x": 8.82,
       "y": 0.419753086419753,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 19,
@@ -173,7 +205,9 @@
       "x": 8.89,
       "y": 0.4444444444444444,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 20,
@@ -183,7 +217,9 @@
       "x": 8.96,
       "y": 0.4567901234567901,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 24,
@@ -193,7 +229,9 @@
       "x": 3.18,
       "y": 0.018970189701897,
       "lo": 0.0,
-      "hi": 0.0422195084266324
+      "hi": 0.0422195084266324,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 23,
@@ -203,7 +241,9 @@
       "x": 6.18,
       "y": 0.0359477124183006,
       "lo": 0.0115659531580307,
-      "hi": 0.0682911706349206
+      "hi": 0.0682911706349206,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 22,
@@ -213,7 +253,9 @@
       "x": 9.18,
       "y": 0.050179211469534,
       "lo": 0.0049566294919454,
-      "hi": 0.1143218724606018
+      "hi": 0.1143218724606018,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 21,
@@ -223,7 +265,9 @@
       "x": 12.18,
       "y": 0.0666666666666666,
       "lo": 0.0,
-      "hi": 0.1629629629629629
+      "hi": 0.1629629629629629,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 25,
@@ -233,7 +277,9 @@
       "x": 3.04,
       "y": 0.0416666666666666,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 26,
@@ -243,7 +289,9 @@
       "x": 3.1100000000000003,
       "y": 0.0185185185185185,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 27,
@@ -253,7 +301,9 @@
       "x": 3.18,
       "y": 0.0138888888888888,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 28,
@@ -263,7 +313,9 @@
       "x": 3.25,
       "y": 0.0123456790123456,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 29,
@@ -273,7 +325,9 @@
       "x": 3.3200000000000003,
       "y": 0.0092592592592592,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 30,
@@ -283,7 +337,9 @@
       "x": 6.04,
       "y": 0.037037037037037,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 31,
@@ -293,7 +349,9 @@
       "x": 6.109999999999999,
       "y": 0.0264550264550264,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 32,
@@ -303,7 +361,9 @@
       "x": 6.18,
       "y": 0.0493827160493827,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 33,
@@ -313,7 +373,9 @@
       "x": 6.25,
       "y": 0.0582010582010582,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 34,
@@ -323,7 +385,9 @@
       "x": 6.319999999999999,
       "y": 0.0105820105820105,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 35,
@@ -333,7 +397,9 @@
       "x": 9.04,
       "y": 0.074074074074074,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 36,
@@ -343,7 +409,9 @@
       "x": 9.11,
       "y": 0.0264550264550264,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 37,
@@ -353,7 +421,9 @@
       "x": 9.18,
       "y": 0.0432098765432098,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 38,
@@ -363,7 +433,9 @@
       "x": 9.25,
       "y": 0.0555555555555555,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 39,
@@ -373,7 +445,9 @@
       "x": 9.32,
       "y": 0.0555555555555555,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 43,
@@ -383,7 +457,9 @@
       "x": 2.82,
       "y": 0.7592592592592593,
       "lo": 0.5442087361260294,
-      "hi": 0.9473821271929824
+      "hi": 0.9473821271929824,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 42,
@@ -393,7 +469,9 @@
       "x": 5.82,
       "y": 0.7003367003367004,
       "lo": 0.4637648221343873,
-      "hi": 0.9029126213592232
+      "hi": 0.9029126213592232,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 41,
@@ -403,7 +481,9 @@
       "x": 8.82,
       "y": 0.544973544973545,
       "lo": 0.24846934254829,
-      "hi": 0.8293532051282051
+      "hi": 0.8293532051282051,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 40,
@@ -413,7 +493,9 @@
       "x": 11.82,
       "y": 0.6851851851851852,
       "lo": 0.4471544715447154,
-      "hi": 0.9009393539881344
+      "hi": 0.9009393539881344,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 44,
@@ -423,7 +505,9 @@
       "x": 2.68,
       "y": 1.0,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 45,
@@ -433,7 +517,9 @@
       "x": 2.75,
       "y": 0.4814814814814814,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 46,
@@ -443,7 +529,9 @@
       "x": 2.82,
       "y": 0.9629629629629628,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 48,
@@ -453,7 +541,9 @@
       "x": 2.96,
       "y": 0.5925925925925926,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 49,
@@ -463,7 +553,9 @@
       "x": 5.680000000000001,
       "y": 0.9814814814814816,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 50,
@@ -473,7 +565,9 @@
       "x": 5.75,
       "y": 0.6481481481481481,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 51,
@@ -483,7 +577,9 @@
       "x": 5.82,
       "y": 0.7407407407407407,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 52,
@@ -493,7 +589,9 @@
       "x": 5.890000000000001,
       "y": 0.4444444444444444,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 53,
@@ -503,7 +601,9 @@
       "x": 5.96,
       "y": 0.6666666666666666,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 54,
@@ -513,7 +613,9 @@
       "x": 8.68,
       "y": 0.5679012345679012,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 55,
@@ -523,7 +625,9 @@
       "x": 8.75,
       "y": 0.3888888888888889,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 56,
@@ -533,7 +637,9 @@
       "x": 8.82,
       "y": 0.5679012345679012,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 57,
@@ -543,7 +649,9 @@
       "x": 8.89,
       "y": 0.5555555555555556,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 58,
@@ -553,7 +661,9 @@
       "x": 8.96,
       "y": 0.5925925925925926,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 62,
@@ -563,7 +673,9 @@
       "x": 3.18,
       "y": 0.2420957542908762,
       "lo": 0.1166197581814948,
-      "hi": 0.3724747311827955
+      "hi": 0.3724747311827955,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 61,
@@ -573,7 +685,9 @@
       "x": 6.18,
       "y": 0.2145969498910675,
       "lo": 0.0982868731563422,
-      "hi": 0.3659742327735957
+      "hi": 0.3659742327735957,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 60,
@@ -583,7 +697,9 @@
       "x": 9.18,
       "y": 0.3679808841099163,
       "lo": 0.0815871418990132,
-      "hi": 0.6705194908858698
+      "hi": 0.6705194908858698,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 59,
@@ -593,7 +709,9 @@
       "x": 12.18,
       "y": 0.4740740740740741,
       "lo": 0.1136323339780786,
-      "hi": 0.8141203703703702
+      "hi": 0.8141203703703702,
+      "lo_column": "ci_low",
+      "hi_column": "ci_high"
     },
     {
       "source_row": 63,
@@ -603,7 +721,9 @@
       "x": 3.04,
       "y": 0.4212962962962963,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 64,
@@ -613,7 +733,9 @@
       "x": 3.1100000000000003,
       "y": 0.2361111111111111,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 65,
@@ -623,7 +745,9 @@
       "x": 3.18,
       "y": 0.2175925925925926,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 66,
@@ -633,7 +757,9 @@
       "x": 3.25,
       "y": 0.102880658436214,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 67,
@@ -643,7 +769,9 @@
       "x": 3.3200000000000003,
       "y": 0.25,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 68,
@@ -653,7 +781,9 @@
       "x": 6.04,
       "y": 0.2751322751322751,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 69,
@@ -663,7 +793,9 @@
       "x": 6.109999999999999,
       "y": 0.1798941798941798,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 70,
@@ -673,7 +805,9 @@
       "x": 6.18,
       "y": 0.2469135802469135,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 71,
@@ -683,7 +817,9 @@
       "x": 6.25,
       "y": 0.2116402116402116,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 72,
@@ -693,7 +829,9 @@
       "x": 6.319999999999999,
       "y": 0.164021164021164,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 73,
@@ -703,7 +841,9 @@
       "x": 9.04,
       "y": 0.4135802469135802,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 74,
@@ -713,7 +853,9 @@
       "x": 9.11,
       "y": 0.2275132275132275,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 75,
@@ -723,7 +865,9 @@
       "x": 9.18,
       "y": 0.3765432098765432,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 76,
@@ -733,7 +877,9 @@
       "x": 9.25,
       "y": 0.419753086419753,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     },
     {
       "source_row": 77,
@@ -743,7 +889,9 @@
       "x": 9.32,
       "y": 0.4259259259259259,
       "lo": null,
-      "hi": null
+      "hi": null,
+      "lo_column": null,
+      "hi_column": null
     }
   ],
   "texts": [
