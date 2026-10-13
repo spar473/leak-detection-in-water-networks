@@ -135,6 +135,10 @@ def save(fig, out_dir, stem, source_key=None):
         fig.savefig(
             out / f"{stem}.{ext}", dpi=300, facecolor="white", metadata={"Creator": "Final report figures"} if ext == "pdf" else None
         )
+        if ext == "svg":
+            svg_path = out / f"{stem}.svg"
+            text = svg_path.read_text(encoding="utf-8")
+            svg_path.write_text("\n".join(line.rstrip() for line in text.splitlines()) + "\n", encoding="utf-8", newline="\n")
     meta = dict(
         width_mm=144,
         height_mm=float(fig.get_size_inches()[1] / MM),
@@ -144,6 +148,6 @@ def save(fig, out_dir, stem, source_key=None):
         points=getattr(fig, "_points", []),
         texts=boxes,
     )
-    (out / f"{stem}.artists.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    (out / f"{stem}.artists.json").write_text(json.dumps(meta, indent=2), encoding="utf-8", newline="\n")
     plt.close(fig)
     return meta

@@ -1,0 +1,210 @@
+{
+  "width_mm": 144,
+  "height_mm": 70.0,
+  "min_font_pt": 7.5,
+  "clipped_text": [],
+  "source_key": null,
+  "points": [],
+  "texts": [
+    {
+      "text": "Study-specific contrasts: representation \u00b7 estimator \u00b7 candidate pool \u00b7 truth location",
+      "size_pt": 8.0,
+      "bounds": [
+        10.62992125984252,
+        256.52507252382924,
+        365.625,
+        10.0
+      ]
+    },
+    {
+      "text": "leak magnitude \u00b7 noise \u00b7 sensor availability",
+      "size_pt": 8.0,
+      "bounds": [
+        10.62992125984252,
+        242.74554496477413,
+        189.25,
+        10.0
+      ]
+    },
+    {
+      "text": "Parent network",
+      "size_pt": 8.0,
+      "bounds": [
+        16.299212598425196,
+        175.57314546208036,
+        74.125,
+        9.0
+      ]
+    },
+    {
+      "text": "GIS-derived\ntopology\nimputed\nhydraulic data\nuncalibrated\ndemand states\nsensor layout",
+      "size_pt": 7.5,
+      "bounds": [
+        16.299212598425196,
+        91.78052217157064,
+        60.125,
+        77.2
+      ]
+    },
+    {
+      "text": "Truth network",
+      "size_pt": 8.0,
+      "bounds": [
+        115.51181102362206,
+        215.46125155408203,
+        70.12499999999999,
+        9.0
+      ]
+    },
+    {
+      "text": "Parent / Exact\nor Map\nselected per study",
+      "size_pt": 7.5,
+      "bounds": [
+        115.51181102362206,
+        176.4686282635723,
+        74.87499999999999,
+        32.400000000000006
+      ]
+    },
+    {
+      "text": "Inversion model",
+      "size_pt": 8.0,
+      "bounds": [
+        115.51181102362206,
+        99.42312474098631,
+        76.62499999999999,
+        9.0
+      ]
+    },
+    {
+      "text": "Parent / Exact\nor Map\nselected per study",
+      "size_pt": 7.5,
+      "bounds": [
+        115.51181102362206,
+        60.43050145047658,
+        74.87499999999999,
+        32.4
+      ]
+    },
+    {
+      "text": "Forward model",
+      "size_pt": 8.0,
+      "bounds": [
+        221.81102362204726,
+        215.46125155408203,
+        73.75000000000003,
+        9.0
+      ]
+    },
+    {
+      "text": "nonlinear baseline\n+ leak solves\nsensor head residual\nsynthetic noise \u2192 y",
+      "size_pt": 7.5,
+      "bounds": [
+        221.81102362204726,
+        165.2686282635723,
+        85.00000000000003,
+        43.599999999999994
+      ]
+    },
+    {
+      "text": "Sensitivity matrix A",
+      "size_pt": 8.0,
+      "bounds": [
+        221.81102362204726,
+        109.81732412971402,
+        94.37500000000003,
+        9.484375
+      ]
+    },
+    {
+      "text": "finite-difference\ncandidate pool\nstudy-defined",
+      "size_pt": 7.5,
+      "bounds": [
+        221.81102362204726,
+        71.3090758392043,
+        68.25000000000003,
+        32.400000000000006
+      ]
+    },
+    {
+      "text": "Study-selected\nestimators",
+      "size_pt": 7.5,
+      "bounds": [
+        345.47244094488195,
+        209.05006216328218,
+        64.125,
+        19.400000000000006
+      ]
+    },
+    {
+      "text": "Nearest signature",
+      "size_pt": 8.0,
+      "bounds": [
+        352.9133858267717,
+        182.82552838789886,
+        83.25,
+        9.0
+      ]
+    },
+    {
+      "text": "uses A and y",
+      "size_pt": 7.5,
+      "bounds": [
+        352.9133858267717,
+        166.23290509738914,
+        52.375,
+        10.0
+      ]
+    },
+    {
+      "text": "Nonlinear one-sparse",
+      "size_pt": 7.5,
+      "bounds": [
+        352.9133858267717,
+        121.18027351844174,
+        94.875,
+        9.0
+      ]
+    },
+    {
+      "text": "fit observed y\nhydraulic solve\nper candidate\nA projections\ninitialise each fit",
+      "size_pt": 7.5,
+      "bounds": [
+        352.9133858267717,
+        59.78765022793203,
+        70.625,
+        54.8
+      ]
+    },
+    {
+      "text": "Evaluation",
+      "size_pt": 8.0,
+      "bounds": [
+        469.8425196850394,
+        182.82552838789886,
+        52.125,
+        9.0
+      ]
+    },
+    {
+      "text": "hydraulic validity\nlocalisation / ties\nambiguity\nTop-k coverage\ninspection burden\ncomputational cost",
+      "size_pt": 7.5,
+      "bounds": [
+        469.8425196850394,
+        110.23290509738914,
+        79.75,
+        66.0
+      ]
+    },
+    {
+      "text": "The separate 45-node benchmark has a different lineage from the controlled Map.",
+      "size_pt": 7.5,
+      "bounds": [
+        10.62992125984252,
+        17.921674264401158,
+        343.25,
+        10.0
+      ]
+    }
+  ]
+}

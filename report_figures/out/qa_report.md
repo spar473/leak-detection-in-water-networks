@@ -8,10 +8,10 @@ Only retained CSV/JSON files were read. No hydraulic solves, estimators, refits,
 
 | Figure | Status | Canvas (mm) | Finding |
 |---|---|---|---|
-| f02_methodology_workflow | FLAGGED | — | Not built yet |
-| f03_networks | FLAGGED | — | Not built yet |
+| f02_methodology_workflow | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
+| f03_networks | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
 | f04_signatures | FLAGGED | — | Not built yet |
-| f05_fidelity_cost | FLAGGED | — | Not built yet |
+| f05_fidelity_cost | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
 | f06_discharge_error | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
 | f07_candidate_pool | FLAGGED | — | Not built yet |
 | f08_truth_groups | FLAGGED | — | Not built yet |

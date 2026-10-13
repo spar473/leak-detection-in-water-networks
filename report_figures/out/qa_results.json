@@ -2,16 +2,48 @@
   "integrity": "PASS",
   "figures": {
     "f02_methodology_workflow": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.5,
+      "clipped_text": [],
+      "points_checked": 0
     },
     "f03_networks": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "clipped_text": [],
+      "points_checked": 0
     },
     "f04_signatures": {
       "status": "FLAGGED",
@@ -20,10 +52,26 @@
       "height_mm": null
     },
     "f05_fidelity_cost": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "clipped_text": [],
+      "points_checked": 4
     },
     "f06_discharge_error": {
       "status": "OK",

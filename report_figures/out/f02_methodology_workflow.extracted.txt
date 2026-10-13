@@ -1,0 +1,45 @@
+Study-specific contrasts: representation · estimator · candidate pool · truth location
+leak magnitude · noise · sensor availability
+Parent network
+GIS-derived
+topology
+imputed
+hydraulic data
+uncalibrated
+demand states
+sensor layout
+Truth network
+Parent / Exact
+or Map
+selected per study
+Inversion model
+Parent / Exact
+or Map
+selected per study
+Forward model
+nonlinear baseline
++ leak solves
+sensor head residual
+synthetic noise → y
+Sensitivity matrix A
+finite-difference
+candidate pool
+study-defined
+Study-selected
+estimators
+Nearest signature
+uses A and y
+Nonlinear one-sparse
+fit observed y
+hydraulic solve
+per candidate
+A projections
+initialise each fit
+Evaluation
+hydraulic validity
+localisation / ties
+ambiguity
+Top-k coverage
+inspection burden
+computational cost
+The separate 45-node benchmark has a different lineage from the controlled Map.

@@ -86,7 +86,7 @@ def run(out_dir=None):
         root = ET.parse(svg).getroot()
         svg_text = " ".join("".join(t.itertext()) for t in root.iter() if t.tag.endswith("}text"))
         pdf_text = page.extract_text()
-        (out / f"{stem}.extracted.txt").write_text(pdf_text, encoding="utf-8")
+        (out / f"{stem}.extracted.txt").write_text(pdf_text, encoding="utf-8", newline="\n")
         tokens = BANNED.findall(svg_text + " " + pdf_text + " " + stem)
         fonts = pdf_fonts(page)
         fonts_ok = bool(fonts) and all(f["truetype_embedded"] and "TimesNewRoman" in f["name"].replace("-", "") for f in fonts)
@@ -181,8 +181,8 @@ def run(out_dir=None):
         "",
         "input_lock.json distinguishes previous-register MATCH from new CAPTURED hashes. The workflow generator and report snapshot were captured because no controlling previous hash was found. Source registers and fonts are runtime hash-checked.",
     ]
-    (out / "qa_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (out / "qa_results.json").write_text(json.dumps(dict(integrity=integrity, figures=results), indent=2), encoding="utf-8")
+    (out / "qa_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (out / "qa_results.json").write_text(json.dumps(dict(integrity=integrity, figures=results), indent=2), encoding="utf-8", newline="\n")
     print({k: v["status"] for k, v in results.items()})
     return results
 

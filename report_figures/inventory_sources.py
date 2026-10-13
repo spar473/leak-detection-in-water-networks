@@ -131,7 +131,7 @@ def main():
         archive_sha256=digest(archive),
         member="main.tex",
     )
-    (HERE / "input_lock.json").write_text(json.dumps(lock, indent=2), encoding="utf-8")
+    (HERE / "input_lock.json").write_text(json.dumps(lock, indent=2), encoding="utf-8", newline="\n")
     lines = [
         "# Figure input inventory",
         "",
@@ -163,7 +163,7 @@ def main():
         "",
         "Times New Roman font paths and hashes, manuscript snapshot, authority-register paths/hashes, and every numerical input are in input_lock.json.",
     ]
-    (HERE / "INVENTORY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (HERE / "INVENTORY.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v["register_status"] for k, v in lock.items()}, indent=2))
 
 
