@@ -96,16 +96,48 @@
       "points_checked": 988
     },
     "f07_candidate_pool": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "clipped_text": [],
+      "points_checked": 1038
     },
     "f08_truth_groups": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 118.00000000000779,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "clipped_text": [],
+      "points_checked": 72
     },
     "f09_snr_accuracy": {
       "status": "FLAGGED",
@@ -114,10 +146,26 @@
       "height_mm": null
     },
     "f10_sensor_subsets": {
-      "status": "FLAGGED",
-      "reason": "Not built yet",
-      "width_mm": null,
-      "height_mm": null
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "clipped_text": [],
+      "points_checked": 74
     },
     "f11_coverage_burden": {
       "status": "FLAGGED",

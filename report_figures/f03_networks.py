@@ -52,7 +52,7 @@ def build(out_dir):
         ax.set_xticks([0, 1, 2])
         ax.set_yticks([0, 1, 2])
         ax.spines[["top", "right"]].set_visible(False)
-        ax.set_title(f'({"abc"[i]})  {name}', loc='left', fontsize=9, weight='bold', y=1.14)
+        ax.set_title(f"({'abc'[i]})  {name}", loc="left", fontsize=9, weight="bold", y=1.14)
         ax.text(
             0,
             1.01,

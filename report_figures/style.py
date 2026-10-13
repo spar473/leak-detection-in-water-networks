@@ -95,6 +95,7 @@ def handle(method, **kwargs):
 def points(ax, rows, x="plot_x", y="plot_y", lo=None, hi=None, **kwargs):
     """Record the actual plotted coordinates alongside their retained source rows."""
     fig = ax.figure
+    kwargs.setdefault("clip_on", False)
     if not hasattr(fig, "_points"):
         fig._points = []
     for _, row in rows.iterrows():

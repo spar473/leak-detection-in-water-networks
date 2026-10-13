@@ -13,10 +13,10 @@ Only retained CSV/JSON files were read. No hydraulic solves, estimators, refits,
 | f04_signatures | FLAGGED | — | Not built yet |
 | f05_fidelity_cost | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
 | f06_discharge_error | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
-| f07_candidate_pool | FLAGGED | — | Not built yet |
-| f08_truth_groups | FLAGGED | — | Not built yet |
+| f07_candidate_pool | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
+| f08_truth_groups | OK | 144.0 × 118.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
 | f09_snr_accuracy | FLAGGED | — | Not built yet |
-| f10_sensor_subsets | FLAGGED | — | Not built yet |
+| f10_sensor_subsets | OK | 144.0 × 70.0 | PDF/SVG text, embedded Times, width, font size and retained plotted points checked |
 | f11_coverage_burden | FLAGGED | — | Not built yet |
 
 ## Number checks
