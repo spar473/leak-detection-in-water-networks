@@ -1,0 +1,625 @@
+forward-model-refined\core\__init__.py:11:1: I001 [*] Import block is un-sorted or un-formatted
+forward-model-refined\core\sensitivity.py:10:1: I001 [*] Import block is un-sorted or un-formatted
+forward-model-refined\core\sensitivity.py:18:21: F401 [*] `.solver.HydraulicSolver` imported but unused
+forward-model-refined\simulation\measurement.py:6:1: I001 [*] Import block is un-sorted or un-formatted
+forward-model-refined\utils\__init__.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+forward-model-refined\utils\loaders.py:5:1: I001 [*] Import block is un-sorted or un-formatted
+forward-model-refined\utils\plotting.py:5:1: I001 [*] Import block is un-sorted or un-formatted
+forward-model-refined\utils\plotting.py:10:1: I001 [*] Import block is un-sorted or un-formatted
+forward-model-refined\utils\plotting.py:11:30: F401 [*] `matplotlib.patches` imported but unused
+forward-model-refined\utils\plotting.py:12:36: F401 [*] `matplotlib.collections.LineCollection` imported but unused
+forward-model-refined\utils\plotting.py:13:21: F401 [*] `pathlib.Path` imported but unused
+forward-model-refined\utils\plotting.py:55:13: F841 Local variable `cbar` is assigned to but never used
+forward-model-refined\utils\plotting.py:83:9: F841 Local variable `edge_colors` is assigned to but never used
+forward-model-refined\utils\plotting.py:139:5: F841 Local variable `bars1` is assigned to but never used
+forward-model-refined\utils\plotting.py:142:9: F841 Local variable `bars2` is assigned to but never used
+forward-model-refined\utils\plotting.py:184:5: F841 Local variable `im1` is assigned to but never used
+forward-model-refined\utils\plotting.py:192:9: F841 Local variable `im2` is assigned to but never used
+forward-model-refined\utils\plotting.py:199:9: F841 Local variable `errors` is assigned to but never used
+forward-model-refined\utils\plotting.py:247:11: F541 [*] f-string without any placeholders
+forward-model-refined\utils\plotting.py:252:11: F541 [*] f-string without any placeholders
+forward-model-refined\utils\plotting.py:268:19: F541 [*] f-string without any placeholders
+inverse-model\__init__.py:19:1: E402 Module level import not at top of file
+inverse-model\__init__.py:19:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\__init__.py:28:1: E402 Module level import not at top of file
+inverse-model\analysis\lambda_sweep.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\analysis\lambda_sweep.py:7:20: F401 [*] `typing.Dict` imported but unused
+inverse-model\analysis\lambda_sweep.py:7:26: F401 [*] `typing.Iterable` imported but unused
+inverse-model\analysis\model_evaluator.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\analysis\topology_diagnostics.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\analysis\topology_diagnostics.py:6:26: F401 [*] `typing.Iterable` imported but unused
+inverse-model\experiments\__init__.py:21:1: E402 Module level import not at top of file
+inverse-model\experiments\exp_accuracy_sweep.py:6:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\experiments\exp_accuracy_sweep.py:30:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\experiments\full_experiment.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\experiments\full_experiment.py:25:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:25:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\experiments\full_experiment.py:26:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:28:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:37:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:38:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:39:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:40:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:41:1: E402 Module level import not at top of file
+inverse-model\experiments\full_experiment.py:162:141: E501 Line too long (148 > 140)
+inverse-model\metrics\__init__.py:19:5: F401 `.ambiguity.ambiguity_families` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+inverse-model\metrics\__init__.py:20:5: F401 `.ambiguity.ambiguity_family_for_node` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+inverse-model\metrics\__init__.py:21:5: F401 `.ambiguity.ambiguity_hit` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+inverse-model\metrics\__init__.py:23:5: F401 `.ambiguity.ambiguity_metrics_for_sample` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+inverse-model\metrics\__init__.py:24:5: F401 `.ambiguity.sensitivity_column_correlation` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+inverse-model\metrics\__init__.py:361:141: E501 Line too long (147 > 140)
+inverse-model\metrics\__init__.py:362:141: E501 Line too long (145 > 140)
+inverse-model\solvers\base.py:5:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\solvers\lasso.py:9:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\solvers\ridge.py:10:1: I001 [*] Import block is un-sorted or un-formatted
+inverse-model\solvers\ridge.py:315:9: F841 Local variable `num_scenarios` is assigned to but never used
+mid-year-report\figure_work\build_midyear_figures.py:19:1: I001 [*] Import block is un-sorted or un-formatted
+mid-year-report\figure_work\build_midyear_figures.py:152:141: E501 Line too long (181 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:178:141: E501 Line too long (155 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:194:141: E501 Line too long (207 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:195:141: E501 Line too long (156 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:208:141: E501 Line too long (241 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:218:141: E501 Line too long (333 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:219:141: E501 Line too long (222 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:262:141: E501 Line too long (211 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:269:141: E501 Line too long (174 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:293:141: E501 Line too long (149 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:295:141: E501 Line too long (142 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:309:141: E501 Line too long (159 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:310:141: E501 Line too long (142 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:324:141: E501 Line too long (159 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:329:141: E501 Line too long (172 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:336:141: E501 Line too long (215 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:337:141: E501 Line too long (378 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:341:141: E501 Line too long (205 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:346:141: E501 Line too long (141 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:348:141: E501 Line too long (188 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:349:141: E501 Line too long (284 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:353:141: E501 Line too long (201 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:360:141: E501 Line too long (235 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:361:141: E501 Line too long (194 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:365:141: E501 Line too long (180 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:369:141: E501 Line too long (295 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:380:141: E501 Line too long (158 > 140)
+mid-year-report\figure_work\build_midyear_figures.py:401:5: F841 Local variable `phase2` is assigned to but never used
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 4:725:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:8:1: F404 `from __future__` imports must occur at the beginning of the file
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:8:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:10:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:10:8: F811 [*] Redefinition of unused `json` from cell 4, line 11: `json` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:11:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:12:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:12:20: F811 [*] Redefinition of unused `Any` from cell 4, line 13: `Any` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:14:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:17:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:17:29: F811 [*] Redefinition of unused `plt` from cell 4, line 18: `plt` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:18:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:18:17: F811 [*] Redefinition of unused `np` from cell 4, line 19: `np` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:19:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:19:18: F811 [*] Redefinition of unused `pd` from cell 4, line 20: `pd` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:20:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:20:31: F811 [*] Redefinition of unused `Normalize` from cell 4, line 21: `Normalize` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:21:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:21:30: F811 [*] Redefinition of unused `Line2D` from cell 4, line 23: `Line2D` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:22:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:39:5: F811 Redefinition of unused `configure_style` from cell 4, line 63: `configure_style` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:109:5: F811 Redefinition of unused `draw_network` from cell 4, line 138: `draw_network` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:538:5: F811 Redefinition of unused `pca_scores` from cell 4, line 525: `pca_scores` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:630:5: F811 Redefinition of unused `write_manifest` from cell 4, line 627: `write_manifest` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:652:5: F811 Redefinition of unused `write_readme` from cell 4, line 664: `write_readme` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 6:676:5: F811 Redefinition of unused `main` from cell 4, line 690: `main` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:9:1: F404 `from __future__` imports must occur at the beginning of the file
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:9:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:11:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:11:8: F811 [*] Redefinition of unused `json` from cell 6, line 10: `json` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:12:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:13:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:13:20: F811 [*] Redefinition of unused `Any` from cell 6, line 12: `Any` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:13:25: F811 [*] Redefinition of unused `Callable` from cell 6, line 12: `Callable` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:15:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:15:29: F811 [*] Redefinition of unused `plt` from cell 6, line 17: `plt` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:16:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:16:17: F811 [*] Redefinition of unused `np` from cell 6, line 18: `np` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:17:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:17:18: F811 [*] Redefinition of unused `pd` from cell 6, line 19: `pd` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:18:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:18:32: F811 [*] Redefinition of unused `Rectangle` from cell 6, line 22: `Rectangle` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 8:38:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 10:1:5: F811 Redefinition of unused `figure_01` from cell 6, line 204: `figure_01` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 12:1:5: F811 Redefinition of unused `figure_02` from cell 6, line 231: `figure_02` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 14:1:5: F811 Redefinition of unused `figure_03` from cell 6, line 274: `figure_03` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 16:1:5: F811 Redefinition of unused `figure_04` from cell 6, line 319: `figure_04` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 18:1:5: F811 Redefinition of unused `figure_05` from cell 6, line 388: `figure_05` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 20:1:5: F811 Redefinition of unused `figure_06` from cell 6, line 426: `figure_06` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 22:1:5: F811 Redefinition of unused `figure_07` from cell 6, line 508: `figure_07` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 24:1:5: F811 Redefinition of unused `figure_08` from cell 6, line 542: `figure_08` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 26:1:5: F811 Redefinition of unused `figure_09` from cell 6, line 571: `figure_09` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 28:1:5: F811 Redefinition of unused `figure_10` from cell 6, line 597: `figure_10` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 34:1:32: F401 [*] `matplotlib.patches.Circle` imported but unused
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 34:1:66: F401 [*] `matplotlib.patches.Polygon` imported but unused
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 34:43:141: E501 Line too long (157 > 140)
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 42:8:5: F841 Local variable `positions` is assigned to but never used
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 44:31:5: F841 Local variable `image` is assigned to but never used
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 66:1:5: F811 Redefinition of unused `write_manifest` from cell 6, line 630: `write_manifest` redefined here
+mid-year-report\figure_work\conference_series_generator.ipynb:cell 66:130:5: F811 Redefinition of unused `write_readme` from cell 6, line 652: `write_readme` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 4:725:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:8:1: F404 `from __future__` imports must occur at the beginning of the file
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:8:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:10:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:10:8: F811 [*] Redefinition of unused `json` from cell 4, line 11: `json` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:11:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:12:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:12:20: F811 [*] Redefinition of unused `Any` from cell 4, line 13: `Any` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:14:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:17:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:17:29: F811 [*] Redefinition of unused `plt` from cell 4, line 18: `plt` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:18:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:18:17: F811 [*] Redefinition of unused `np` from cell 4, line 19: `np` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:19:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:19:18: F811 [*] Redefinition of unused `pd` from cell 4, line 20: `pd` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:20:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:20:31: F811 [*] Redefinition of unused `Normalize` from cell 4, line 21: `Normalize` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:21:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:21:30: F811 [*] Redefinition of unused `Line2D` from cell 4, line 23: `Line2D` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:22:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:39:5: F811 Redefinition of unused `configure_style` from cell 4, line 63: `configure_style` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:109:5: F811 Redefinition of unused `draw_network` from cell 4, line 138: `draw_network` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:538:5: F811 Redefinition of unused `pca_scores` from cell 4, line 525: `pca_scores` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:630:5: F811 Redefinition of unused `write_manifest` from cell 4, line 627: `write_manifest` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:652:5: F811 Redefinition of unused `write_readme` from cell 4, line 664: `write_readme` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 6:676:5: F811 Redefinition of unused `main` from cell 4, line 690: `main` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:9:1: F404 `from __future__` imports must occur at the beginning of the file
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:9:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:11:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:11:8: F811 [*] Redefinition of unused `json` from cell 6, line 10: `json` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:12:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:13:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:13:20: F811 [*] Redefinition of unused `Any` from cell 6, line 12: `Any` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:13:25: F811 [*] Redefinition of unused `Callable` from cell 6, line 12: `Callable` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:15:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:15:29: F811 [*] Redefinition of unused `plt` from cell 6, line 17: `plt` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:16:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:16:17: F811 [*] Redefinition of unused `np` from cell 6, line 18: `np` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:17:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:17:18: F811 [*] Redefinition of unused `pd` from cell 6, line 19: `pd` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:18:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:18:32: F811 [*] Redefinition of unused `Rectangle` from cell 6, line 22: `Rectangle` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 8:38:1: E402 Module level import not at top of cell
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 12:1:5: F811 Redefinition of unused `figure_01` from cell 6, line 204: `figure_01` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 14:1:5: F811 Redefinition of unused `figure_02` from cell 6, line 231: `figure_02` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 16:1:5: F811 Redefinition of unused `figure_03` from cell 6, line 274: `figure_03` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 18:1:5: F811 Redefinition of unused `figure_04` from cell 6, line 319: `figure_04` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 20:1:5: F811 Redefinition of unused `figure_05` from cell 6, line 388: `figure_05` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 22:1:5: F811 Redefinition of unused `figure_06` from cell 6, line 426: `figure_06` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 24:1:5: F811 Redefinition of unused `figure_07` from cell 6, line 508: `figure_07` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 26:1:5: F811 Redefinition of unused `figure_08` from cell 6, line 542: `figure_08` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 28:1:5: F811 Redefinition of unused `figure_09` from cell 6, line 571: `figure_09` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 30:1:5: F811 Redefinition of unused `figure_10` from cell 6, line 597: `figure_10` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 36:1:32: F401 [*] `matplotlib.patches.Circle` imported but unused
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 36:1:66: F401 [*] `matplotlib.patches.Polygon` imported but unused
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 36:47:141: E501 Line too long (169 > 140)
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 46:31:5: F841 Local variable `image` is assigned to but never used
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 66:1:5: F811 Redefinition of unused `write_manifest` from cell 6, line 630: `write_manifest` redefined here
+mid-year-report\figure_work\new_conference_series_generator.ipynb:cell 66:86:5: F811 Redefinition of unused `write_readme` from cell 6, line 652: `write_readme` redefined here
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:18:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:110:141: E501 Line too long (143 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:409:141: E501 Line too long (149 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:415:141: E501 Line too long (143 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:420:141: E501 Line too long (224 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:427:141: E501 Line too long (180 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:432:141: E501 Line too long (219 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:437:141: E501 Line too long (194 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:442:141: E501 Line too long (160 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:457:141: E501 Line too long (183 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:461:141: E501 Line too long (168 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:465:141: E501 Line too long (172 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:469:141: E501 Line too long (223 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:473:141: E501 Line too long (148 > 140)
+scripts\benchmarks\create_expanded_sensor_density_visuals.py:477:141: E501 Line too long (310 > 140)
+scripts\benchmarks\create_fair_sensor_placement_benchmark.py:4:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\create_fair_sensor_placement_benchmark.py:18:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\create_fair_sensor_placement_benchmark.py:67:141: E501 Line too long (141 > 140)
+scripts\benchmarks\create_fair_sensor_placement_benchmark.py:82:141: E501 Line too long (156 > 140)
+scripts\benchmarks\create_fair_sensor_placement_benchmark.py:88:141: E501 Line too long (242 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:18:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:321:141: E501 Line too long (198 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:327:141: E501 Line too long (145 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:333:141: E501 Line too long (207 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:338:141: E501 Line too long (230 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:368:141: E501 Line too long (217 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:376:141: E501 Line too long (158 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:384:141: E501 Line too long (161 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:428:141: E501 Line too long (166 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:429:141: E501 Line too long (184 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:430:141: E501 Line too long (185 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:431:141: E501 Line too long (202 > 140)
+scripts\benchmarks\create_sensor_density_full_scenario_grid_visuals.py:432:141: E501 Line too long (185 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:15:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:412:141: E501 Line too long (234 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:417:141: E501 Line too long (156 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:418:141: E501 Line too long (199 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:419:141: E501 Line too long (239 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:420:141: E501 Line too long (198 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:434:141: E501 Line too long (293 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:436:141: E501 Line too long (343 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:442:141: E501 Line too long (401 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:444:141: E501 Line too long (592 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:446:141: E501 Line too long (235 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:450:141: E501 Line too long (381 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:452:141: E501 Line too long (723 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:458:141: E501 Line too long (330 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:460:141: E501 Line too long (308 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:462:141: E501 Line too long (237 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:466:141: E501 Line too long (273 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:468:141: E501 Line too long (230 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:470:141: E501 Line too long (244 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:474:141: E501 Line too long (387 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:476:141: E501 Line too long (419 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:482:141: E501 Line too long (262 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:484:141: E501 Line too long (482 > 140)
+scripts\benchmarks\create_stabilized_sensor_placement_visuals.py:486:141: E501 Line too long (198 > 140)
+scripts\benchmarks\run_error_decomposition_validated_jacobian.py:50:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\run_expanded_sensor_density_benchmark.py:8:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\run_fixed_network_sensor_sweep.py:4:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\run_fixed_network_sensor_sweep.py:19:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\run_fixed_network_sensor_sweep.py:84:141: E501 Line too long (141 > 140)
+scripts\benchmarks\run_phase3_repair_regression.py:49:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\run_sensor_density_full_scenario_grid.py:4:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\benchmarks\run_sensor_density_full_scenario_grid.py:265:141: E501 Line too long (148 > 140)
+scripts\build_methodology_deep_dive.py:9:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\build_methodology_deep_dive.py:27:1: E402 Module level import not at top of file
+scripts\build_methodology_deep_dive.py:31:1: E402 Module level import not at top of file
+scripts\build_methodology_deep_dive.py:31:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\build_methodology_deep_dive.py:32:1: E402 Module level import not at top of file
+scripts\build_methodology_deep_dive.py:33:1: E402 Module level import not at top of file
+scripts\build_methodology_deep_dive.py:34:1: E402 Module level import not at top of file
+scripts\build_methodology_deep_dive.py:35:1: E402 Module level import not at top of file
+scripts\build_methodology_deep_dive.py:36:1: E402 Module level import not at top of file
+scripts\build_methodology_deep_dive.py:82:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\build_methodology_deep_dive.py:1568:141: E501 Line too long (148 > 140)
+scripts\build_methodology_deep_dive.py:2119:141: E501 Line too long (240 > 140)
+scripts\build_methodology_deep_dive.py:2120:141: E501 Line too long (179 > 140)
+scripts\build_methodology_deep_dive.py:2121:141: E501 Line too long (168 > 140)
+scripts\build_methodology_deep_dive.py:2122:141: E501 Line too long (189 > 140)
+scripts\build_methodology_deep_dive.py:2123:141: E501 Line too long (279 > 140)
+scripts\build_methodology_deep_dive.py:2124:141: E501 Line too long (176 > 140)
+scripts\build_methodology_deep_dive.py:2125:141: E501 Line too long (152 > 140)
+scripts\build_methodology_deep_dive.py:2165:141: E501 Line too long (176 > 140)
+scripts\build_methodology_deep_dive.py:2171:141: E501 Line too long (161 > 140)
+scripts\build_methodology_deep_dive.py:2172:141: E501 Line too long (213 > 140)
+scripts\build_methodology_deep_dive.py:2173:141: E501 Line too long (186 > 140)
+scripts\build_methodology_deep_dive.py:2174:141: E501 Line too long (162 > 140)
+scripts\build_methodology_deep_dive.py:2175:141: E501 Line too long (145 > 140)
+scripts\build_methodology_deep_dive.py:2191:141: E501 Line too long (160 > 140)
+scripts\build_methodology_deep_dive.py:2364:141: E501 Line too long (191 > 140)
+scripts\build_methodology_deep_dive.py:2365:141: E501 Line too long (186 > 140)
+scripts\build_methodology_deep_dive.py:2366:141: E501 Line too long (182 > 140)
+scripts\build_methodology_deep_dive.py:2367:141: E501 Line too long (257 > 140)
+scripts\build_methodology_deep_dive.py:2368:141: E501 Line too long (153 > 140)
+scripts\build_methodology_deep_dive.py:2369:141: E501 Line too long (184 > 140)
+scripts\build_methodology_deep_dive.py:2374:141: E501 Line too long (142 > 140)
+scripts\build_methodology_deep_dive.py:2376:141: E501 Line too long (179 > 140)
+scripts\build_methodology_deep_dive.py:2425:141: E501 Line too long (156 > 140)
+scripts\build_methodology_deep_dive.py:2426:141: E501 Line too long (145 > 140)
+scripts\build_methodology_deep_dive.py:2427:141: E501 Line too long (146 > 140)
+scripts\build_methodology_deep_dive.py:2428:141: E501 Line too long (158 > 140)
+scripts\build_next_phase_research_outputs.py:9:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\build_next_phase_research_outputs.py:31:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\build_next_phase_research_outputs.py:374:141: E501 Line too long (185 > 140)
+scripts\build_next_phase_research_outputs.py:376:141: E501 Line too long (263 > 140)
+scripts\build_next_phase_research_outputs.py:382:141: E501 Line too long (145 > 140)
+scripts\build_next_phase_research_outputs.py:463:141: E501 Line too long (143 > 140)
+scripts\build_next_phase_research_outputs.py:465:141: E501 Line too long (143 > 140)
+scripts\build_next_phase_research_outputs.py:498:141: E501 Line too long (216 > 140)
+scripts\build_next_phase_research_outputs.py:524:141: E501 Line too long (273 > 140)
+scripts\build_next_phase_research_outputs.py:635:141: E501 Line too long (148 > 140)
+scripts\build_next_phase_research_outputs.py:648:141: E501 Line too long (161 > 140)
+scripts\build_next_phase_research_outputs.py:676:141: E501 Line too long (226 > 140)
+scripts\build_next_phase_research_outputs.py:767:141: E501 Line too long (143 > 140)
+scripts\build_next_phase_research_outputs.py:818:141: E501 Line too long (155 > 140)
+scripts\build_next_phase_research_outputs.py:843:141: E501 Line too long (263 > 140)
+scripts\build_validation_improvements.py:9:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\build_validation_improvements.py:209:141: E501 Line too long (156 > 140)
+scripts\build_validation_improvements.py:212:141: E501 Line too long (156 > 140)
+scripts\build_validation_improvements.py:221:141: E501 Line too long (141 > 140)
+scripts\build_validation_improvements.py:248:141: E501 Line too long (337 > 140)
+scripts\build_validation_improvements.py:277:141: E501 Line too long (297 > 140)
+scripts\build_validation_improvements.py:414:141: E501 Line too long (183 > 140)
+scripts\build_validation_improvements.py:523:141: E501 Line too long (198 > 140)
+scripts\build_validation_improvements.py:546:141: E501 Line too long (276 > 140)
+scripts\build_validation_improvements.py:559:141: E501 Line too long (144 > 140)
+scripts\create_inverse_diagnostics_presentation_plots.py:5:8: F401 [*] `json` imported but unused
+scripts\create_inverse_diagnostics_presentation_plots.py:14:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\create_inverse_diagnostics_presentation_plots.py:273:141: E501 Line too long (142 > 140)
+scripts\create_inverse_diagnostics_presentation_plots.py:318:141: E501 Line too long (142 > 140)
+scripts\create_inverse_diagnostics_presentation_plots.py:322:141: E501 Line too long (160 > 140)
+scripts\create_inverse_diagnostics_presentation_plots.py:344:5: F841 Local variable `bars` is assigned to but never used
+scripts\create_inverse_diagnostics_presentation_plots.py:347:141: E501 Line too long (146 > 140)
+scripts\create_inverse_diagnostics_presentation_plots.py:357:141: E501 Line too long (141 > 140)
+scripts\create_inverse_diagnostics_presentation_plots.py:367:141: E501 Line too long (159 > 140)
+scripts\create_inverse_diagnostics_presentation_plots.py:377:141: E501 Line too long (151 > 140)
+scripts\diagnostics\analyze_ambiguity_families.py:29:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\diagnostics\analyze_ambiguity_families.py:147:141: E501 Line too long (201 > 140)
+scripts\diagnostics\analyze_ambiguity_families.py:175:141: E501 Line too long (147 > 140)
+scripts\diagnostics\analyze_ambiguity_families.py:182:141: E501 Line too long (353 > 140)
+scripts\diagnostics\analyze_effective_network.py:12:1: E402 Module level import not at top of file
+scripts\diagnostics\analyze_effective_network.py:12:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\diagnostics\analyze_ols_instability.py:12:1: E402 Module level import not at top of file
+scripts\diagnostics\analyze_ols_instability.py:12:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\diagnostics\analyze_regional_refinement_v2.py:38:1: E402 Module level import not at top of file
+scripts\diagnostics\analyze_regional_refinement_v2.py:38:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\diagnostics\analyze_regional_refinement_v2.py:39:1: E402 Module level import not at top of file
+scripts\diagnostics\analyze_regional_refinement_v2.py:51:1: E402 Module level import not at top of file
+scripts\diagnostics\analyze_regional_refinement_v2.py:52:1: E402 Module level import not at top of file
+scripts\diagnostics\analyze_regional_refinement_v2.py:77:141: E501 Line too long (150 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:458:141: E501 Line too long (174 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:459:141: E501 Line too long (174 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:460:141: E501 Line too long (174 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:461:141: E501 Line too long (174 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:477:141: E501 Line too long (158 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:520:141: E501 Line too long (146 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:521:141: E501 Line too long (158 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:653:141: E501 Line too long (145 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:668:141: E501 Line too long (259 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:670:141: E501 Line too long (222 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:675:141: E501 Line too long (216 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:680:141: E501 Line too long (321 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:685:141: E501 Line too long (324 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:689:141: E501 Line too long (330 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:690:141: E501 Line too long (326 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:691:141: E501 Line too long (299 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:692:141: E501 Line too long (318 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:693:141: E501 Line too long (202 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:702:141: E501 Line too long (217 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:706:141: E501 Line too long (205 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:711:141: E501 Line too long (326 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:713:141: E501 Line too long (275 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:715:141: E501 Line too long (340 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:717:141: E501 Line too long (369 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:730:141: E501 Line too long (359 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:735:141: E501 Line too long (358 > 140)
+scripts\diagnostics\analyze_regional_refinement_v2.py:810:141: E501 Line too long (165 > 140)
+scripts\diagnostics\analyze_sensitivity_epsilon_stability.py:303:141: E501 Line too long (154 > 140)
+scripts\diagnostics\analyze_topology_vs_error.py:12:1: E402 Module level import not at top of file
+scripts\diagnostics\analyze_topology_vs_error.py:12:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\evaluate_generated_scenarios.py:15:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\generate_real_life_like_network.py:90:1: E402 Module level import not at top of file
+scripts\generate_real_life_like_network.py:91:1: E402 Module level import not at top of file
+scripts\generate_real_life_like_network.py:92:1: E402 Module level import not at top of file
+scripts\generate_real_life_like_network.py:99:1: E402 Module level import not at top of file
+scripts\generate_real_life_like_network.py:103:1: E402 Module level import not at top of file
+scripts\generate_realistic_map_network.py:18:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\generate_realistic_map_network.py:51:1: E402 Module level import not at top of file
+scripts\generate_realistic_map_network.py:1287:141: E501 Line too long (166 > 140)
+scripts\generate_realistic_map_network.py:1992:141: E501 Line too long (151 > 140)
+scripts\generate_realistic_map_network.py:1994:141: E501 Line too long (149 > 140)
+scripts\generate_realistic_map_network.py:2193:9: I001 [*] Import block is un-sorted or un-formatted
+scripts\generate_realistic_map_network.py:2381:141: E501 Line too long (154 > 140)
+scripts\generate_realistic_map_network.py:2499:141: E501 Line too long (171 > 140)
+scripts\generate_realistic_map_network.py:2614:141: E501 Line too long (195 > 140)
+scripts\generate_realistic_map_network.py:2615:141: E501 Line too long (150 > 140)
+scripts\generate_realistic_map_network.py:2617:141: E501 Line too long (186 > 140)
+scripts\generate_realistic_map_network.py:2626:141: E501 Line too long (164 > 140)
+scripts\generate_realistic_map_network.py:2627:141: E501 Line too long (161 > 140)
+scripts\generate_realistic_map_network.py:2628:141: E501 Line too long (177 > 140)
+scripts\generate_realistic_map_network.py:2629:141: E501 Line too long (153 > 140)
+scripts\network_design\build_map_reduced_controlled.py:54:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\network_design\build_parent_network.py:47:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\network_design\build_parent_network.py:342:5: F841 Local variable `identical_geometry` is assigned to but never used
+scripts\network_generator.py:46:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\probe_large_scale_intervention.py:32:8: F401 [*] `json` imported but unused
+scripts\probe_large_scale_intervention.py:47:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\probe_large_scale_intervention.py:91:141: E501 Line too long (160 > 140)
+scripts\probe_large_scale_intervention.py:111:141: E501 Line too long (145 > 140)
+scripts\probe_large_scale_intervention.py:127:141: E501 Line too long (160 > 140)
+scripts\probe_large_scale_intervention.py:150:141: E501 Line too long (143 > 140)
+scripts\probe_large_scale_intervention.py:158:141: E501 Line too long (175 > 140)
+scripts\probe_large_scale_intervention.py:164:141: E501 Line too long (147 > 140)
+scripts\probe_large_scale_intervention.py:176:141: E501 Line too long (160 > 140)
+scripts\probe_large_scale_intervention.py:192:141: E501 Line too long (146 > 140)
+scripts\probe_large_scale_intervention.py:193:13: F841 Local variable `exception_text` is assigned to but never used
+scripts\probe_large_scale_intervention.py:206:141: E501 Line too long (145 > 140)
+scripts\probe_large_scale_intervention.py:207:141: E501 Line too long (205 > 140)
+scripts\probe_large_scale_intervention.py:223:141: E501 Line too long (160 > 140)
+scripts\probe_large_scale_intervention.py:242:141: E501 Line too long (171 > 140)
+scripts\probe_large_scale_intervention.py:285:141: E501 Line too long (179 > 140)
+scripts\probe_large_scale_intervention.py:286:141: E501 Line too long (218 > 140)
+scripts\probe_large_scale_intervention.py:287:141: E501 Line too long (151 > 140)
+scripts\probe_large_scale_intervention.py:302:141: E501 Line too long (160 > 140)
+scripts\probe_large_scale_intervention.py:335:141: E501 Line too long (157 > 140)
+scripts\probe_large_scale_intervention.py:353:141: E501 Line too long (141 > 140)
+scripts\probe_large_scale_intervention.py:367:141: E501 Line too long (145 > 140)
+scripts\probe_large_scale_intervention.py:439:141: E501 Line too long (147 > 140)
+scripts\probe_large_scale_intervention.py:446:141: E501 Line too long (229 > 140)
+scripts\probe_large_scale_intervention.py:447:141: E501 Line too long (232 > 140)
+scripts\representation_study\build_e5_1g_curve.py:32:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\representation_study\build_e5_1g_curve.py:122:141: E501 Line too long (154 > 140)
+scripts\representation_study\build_e5_rungs.py:26:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\representation_study\build_e5_rungs_clean_figures.py:374:141: E501 Line too long (141 > 140)
+scripts\representation_study\build_e5_rungs_clean_figures.py:376:141: E501 Line too long (142 > 140)
+scripts\representation_study\e5_cost_probe.py:26:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\representation_study\e5_cost_probe.py:174:21: F841 Local variable `q_hat` is assigned to but never used
+scripts\representation_study\e5_cost_probe.py:236:5: F841 Local variable `calls_before_truth` is assigned to but never used
+scripts\representation_study\e5_forward_map_gate.py:30:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\representation_study\e5_forward_map_gate.py:71:5: F841 Local variable `n` is assigned to but never used
+scripts\reproduce_current_baseline.py:10:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\common.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\effective_network.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\effective_network_deep_analysis.py:10:34: F401 [*] `collections.defaultdict` imported but unused
+scripts\research_pipeline\effective_network_deep_analysis.py:20:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\effective_network_deep_analysis.py:32:5: F401 [*] `.research_analysis.parse_int_list` imported but unused
+scripts\research_pipeline\effective_network_deep_analysis.py:35:5: F401 [*] `.research_analysis.solve_ridge` imported but unused
+scripts\research_pipeline\effective_network_deep_analysis.py:50:141: E501 Line too long (150 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:269:141: E501 Line too long (148 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:458:141: E501 Line too long (160 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:500:141: E501 Line too long (178 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:526:141: E501 Line too long (158 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:555:141: E501 Line too long (151 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:624:141: E501 Line too long (163 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:636:141: E501 Line too long (142 > 140)
+scripts\research_pipeline\effective_network_deep_analysis.py:687:141: E501 Line too long (156 > 140)
+scripts\research_pipeline\estimator_matrix_support.py:295:5: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\fair_sensor_placement.py:7:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\inverse_solvers.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\legacy_scenario_evaluator.py:33:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\node_importance.py:37:141: E501 Line too long (150 > 140)
+scripts\research_pipeline\ols_instability_analysis.py:23:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\ols_instability_analysis.py:339:141: E501 Line too long (154 > 140)
+scripts\research_pipeline\ols_instability_analysis.py:505:141: E501 Line too long (159 > 140)
+scripts\research_pipeline\ols_instability_analysis.py:507:141: E501 Line too long (196 > 140)
+scripts\research_pipeline\ols_instability_analysis.py:582:141: E501 Line too long (179 > 140)
+scripts\research_pipeline\ols_instability_analysis.py:583:141: E501 Line too long (168 > 140)
+scripts\research_pipeline\ols_instability_analysis.py:629:141: E501 Line too long (155 > 140)
+scripts\research_pipeline\regional_search.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\regional_search.py:129:141: E501 Line too long (149 > 140)
+scripts\research_pipeline\regional_search.py:221:141: E501 Line too long (150 > 140)
+scripts\research_pipeline\research_analysis.py:14:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\research_analysis.py:34:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\research_analysis.py:89:141: E501 Line too long (172 > 140)
+scripts\research_pipeline\research_analysis.py:521:141: E501 Line too long (160 > 140)
+scripts\research_pipeline\research_analysis.py:609:141: E501 Line too long (169 > 140)
+scripts\research_pipeline\sensor_placement.py:346:141: E501 Line too long (148 > 140)
+scripts\research_pipeline\sensor_placement.py:383:141: E501 Line too long (142 > 140)
+scripts\research_pipeline\sensor_placement.py:424:141: E501 Line too long (159 > 140)
+scripts\research_pipeline\sensor_placement.py:622:141: E501 Line too long (146 > 140)
+scripts\research_pipeline\sensor_placement.py:664:141: E501 Line too long (150 > 140)
+scripts\research_pipeline\sensor_placement.py:672:141: E501 Line too long (145 > 140)
+scripts\research_pipeline\sensor_placement.py:673:141: E501 Line too long (146 > 140)
+scripts\research_pipeline\sensor_placement.py:681:141: E501 Line too long (142 > 140)
+scripts\research_pipeline\sensor_placement.py:690:141: E501 Line too long (144 > 140)
+scripts\research_pipeline\sensor_placement.py:693:141: E501 Line too long (163 > 140)
+scripts\research_pipeline\sensor_placement.py:697:141: E501 Line too long (312 > 140)
+scripts\research_pipeline\sensor_placement.py:702:141: E501 Line too long (173 > 140)
+scripts\research_pipeline\sensor_placement.py:703:141: E501 Line too long (174 > 140)
+scripts\research_pipeline\sensor_placement.py:704:141: E501 Line too long (219 > 140)
+scripts\research_pipeline\sensor_placement.py:713:141: E501 Line too long (409 > 140)
+scripts\research_pipeline\sensor_placement.py:717:141: E501 Line too long (372 > 140)
+scripts\research_pipeline\sensor_placement.py:721:141: E501 Line too long (348 > 140)
+scripts\research_pipeline\sensor_placement.py:726:141: E501 Line too long (264 > 140)
+scripts\research_pipeline\sensor_placement.py:732:141: E501 Line too long (246 > 140)
+scripts\research_pipeline\sensor_placement.py:742:141: E501 Line too long (199 > 140)
+scripts\research_pipeline\sensor_placement.py:747:141: E501 Line too long (170 > 140)
+scripts\research_pipeline\sensor_placement.py:754:141: E501 Line too long (305 > 140)
+scripts\research_pipeline\sensor_placement.py:757:141: E501 Line too long (192 > 140)
+scripts\research_pipeline\sensor_placement.py:759:141: E501 Line too long (236 > 140)
+scripts\research_pipeline\sensor_placement.py:769:141: E501 Line too long (157 > 140)
+scripts\research_pipeline\sensor_placement.py:774:141: E501 Line too long (154 > 140)
+scripts\research_pipeline\sensor_placement.py:779:141: E501 Line too long (257 > 140)
+scripts\research_pipeline\sensor_placement.py:782:141: E501 Line too long (153 > 140)
+scripts\research_pipeline\sensor_placement.py:783:141: E501 Line too long (143 > 140)
+scripts\research_pipeline\sensor_placement.py:795:141: E501 Line too long (274 > 140)
+scripts\research_pipeline\sensor_placement.py:799:141: E501 Line too long (249 > 140)
+scripts\research_pipeline\sensor_placement.py:821:141: E501 Line too long (305 > 140)
+scripts\research_pipeline\sensor_placement.py:826:141: E501 Line too long (276 > 140)
+scripts\research_pipeline\sensor_placement.py:897:141: E501 Line too long (202 > 140)
+scripts\research_pipeline\sensor_placement.py:947:141: E501 Line too long (152 > 140)
+scripts\research_pipeline\sensor_placement.py:1017:141: E501 Line too long (144 > 140)
+scripts\research_pipeline\sensor_placement.py:1043:141: E501 Line too long (264 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:19:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\topology_localisation_analysis.py:25:39: F401 [*] `.ols_instability_analysis.DEFAULT_DATASETS` imported but unused
+scripts\research_pipeline\topology_localisation_analysis.py:69:141: E501 Line too long (150 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:396:141: E501 Line too long (178 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:413:141: E501 Line too long (154 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:427:141: E501 Line too long (147 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:439:141: E501 Line too long (154 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:440:141: E501 Line too long (192 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:441:141: E501 Line too long (168 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:447:141: E501 Line too long (157 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:459:141: E501 Line too long (145 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:460:141: E501 Line too long (169 > 140)
+scripts\research_pipeline\topology_localisation_analysis.py:506:141: E501 Line too long (142 > 140)
+scripts\research_pipeline\visualisation.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\research_pipeline\visualisation.py:58:141: E501 Line too long (148 > 140)
+scripts\research_pipeline\visualisation.py:79:141: E501 Line too long (147 > 140)
+scripts\research_pipeline\visualisation.py:80:141: E501 Line too long (172 > 140)
+scripts\research_pipeline\visualisation.py:214:141: E501 Line too long (167 > 140)
+scripts\research_pipeline\visualisation.py:226:141: E501 Line too long (145 > 140)
+scripts\run_full_experiment.py:30:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:34:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\run_full_experiment.py:35:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:36:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:37:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:44:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:45:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:46:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:47:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:48:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:61:1: E402 Module level import not at top of file
+scripts\run_full_experiment.py:283:141: E501 Line too long (159 > 140)
+scripts\run_full_experiment.py:360:141: E501 Line too long (143 > 140)
+scripts\run_inverse_diagnostics.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\run_inverse_diagnostics.py:80:141: E501 Line too long (150 > 140)
+scripts\run_inverse_diagnostics.py:119:141: E501 Line too long (172 > 140)
+scripts\run_inverse_diagnostics.py:123:141: E501 Line too long (210 > 140)
+scripts\run_node_sensor_density_scaling.py:256:21: F841 Local variable `solver` is assigned to but never used
+scripts\run_node_sensor_density_scaling.py:298:141: E501 Line too long (146 > 140)
+scripts\run_node_sensor_density_scaling.py:310:141: E501 Line too long (167 > 140)
+scripts\run_node_sensor_density_scaling.py:327:141: E501 Line too long (141 > 140)
+scripts\run_node_sensor_density_scaling.py:345:141: E501 Line too long (151 > 140)
+scripts\run_node_sensor_density_scaling.py:506:141: E501 Line too long (205 > 140)
+scripts\run_node_sensor_density_scaling.py:563:141: E501 Line too long (157 > 140)
+scripts\run_node_sensor_density_scaling.py:564:141: E501 Line too long (169 > 140)
+scripts\run_node_sensor_density_scaling.py:565:141: E501 Line too long (209 > 140)
+scripts\run_node_sensor_density_scaling.py:636:141: E501 Line too long (174 > 140)
+scripts\run_node_sensor_density_scaling_pilot.py:384:141: E501 Line too long (196 > 140)
+scripts\run_node_sensor_density_scaling_pilot.py:700:17: F841 Local variable `solver` is assigned to but never used
+scripts\run_node_sensor_density_scaling_pilot.py:801:141: E501 Line too long (151 > 140)
+scripts\run_research_analysis_suite.py:22:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\run_research_analysis_suite.py:109:141: E501 Line too long (143 > 140)
+scripts\run_research_analysis_suite.py:142:141: E501 Line too long (163 > 140)
+scripts\run_research_analysis_suite.py:185:141: E501 Line too long (149 > 140)
+scripts\run_research_analysis_suite.py:194:141: E501 Line too long (156 > 140)
+scripts\run_research_analysis_suite.py:256:141: E501 Line too long (145 > 140)
+scripts\run_research_analysis_suite.py:420:141: E501 Line too long (160 > 140)
+scripts\run_research_analysis_suite.py:441:141: E501 Line too long (161 > 140)
+scripts\run_research_analysis_suite.py:450:141: E501 Line too long (174 > 140)
+scripts\run_research_analysis_suite.py:454:141: E501 Line too long (220 > 140)
+scripts\run_research_analysis_suite.py:532:141: E501 Line too long (219 > 140)
+scripts\run_research_analysis_suite.py:547:141: E501 Line too long (142 > 140)
+scripts\run_research_analysis_suite.py:548:141: E501 Line too long (157 > 140)
+scripts\run_research_analysis_suite.py:574:141: E501 Line too long (209 > 140)
+scripts\run_research_analysis_suite.py:626:141: E501 Line too long (394 > 140)
+scripts\run_research_analysis_suite.py:728:141: E501 Line too long (164 > 140)
+scripts\run_research_analysis_suite.py:751:141: E501 Line too long (186 > 140)
+scripts\run_research_analysis_suite.py:754:141: E501 Line too long (149 > 140)
+scripts\run_research_analysis_suite.py:756:141: E501 Line too long (168 > 140)
+scripts\run_research_analysis_suite.py:757:141: E501 Line too long (142 > 140)
+scripts\run_research_analysis_suite.py:760:141: E501 Line too long (203 > 140)
+scripts\run_research_analysis_suite.py:761:141: E501 Line too long (194 > 140)
+scripts\run_robustness_experiment.py:19:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\run_robustness_experiment.py:28:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\run_robustness_experiment.py:225:141: E501 Line too long (150 > 140)
+scripts\run_robustness_experiment.py:241:141: E501 Line too long (206 > 140)
+scripts\run_robustness_experiment.py:262:141: E501 Line too long (282 > 140)
+scripts\validate_regional_refinement.py:28:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:28:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\validate_regional_refinement.py:29:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:31:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:32:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:33:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:34:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:35:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:47:1: E402 Module level import not at top of file
+scripts\validate_regional_refinement.py:455:141: E501 Line too long (145 > 140)
+scripts\validate_regional_refinement.py:495:141: E501 Line too long (143 > 140)
+scripts\validate_regional_refinement.py:615:141: E501 Line too long (141 > 140)
+scripts\validate_regional_refinement.py:616:141: E501 Line too long (144 > 140)
+scripts\validate_regional_refinement.py:695:141: E501 Line too long (179 > 140)
+scripts\validate_regional_refinement.py:750:141: E501 Line too long (149 > 140)
+scripts\validate_regional_refinement.py:768:141: E501 Line too long (203 > 140)
+scripts\validate_regional_refinement.py:770:141: E501 Line too long (225 > 140)
+scripts\visual_reports\create_engineering_metric_visual_summary.py:21:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\visual_reports\create_engineering_metric_visual_summary.py:186:141: E501 Line too long (152 > 140)
+scripts\visual_reports\create_engineering_metric_visual_summary.py:207:141: E501 Line too long (160 > 140)
+scripts\visual_reports\create_engineering_metric_visual_summary.py:294:141: E501 Line too long (204 > 140)
+scripts\visual_reports\create_sensor_density_engineering_metric_visuals.py:22:1: I001 [*] Import block is un-sorted or un-formatted
+scripts\visual_reports\create_sensor_density_engineering_metric_visuals.py:293:141: E501 Line too long (142 > 140)
+scripts\visual_reports\create_sensor_density_engineering_metric_visuals.py:412:141: E501 Line too long (143 > 140)
+scripts\visual_reports\create_sensor_density_engineering_metric_visuals.py:414:141: E501 Line too long (243 > 140)
+scripts\visual_reports\create_sensor_density_engineering_metric_visuals.py:430:141: E501 Line too long (142 > 140)
+tests\test_canonical_parent_network.py:268:5: I001 [*] Import block is un-sorted or un-formatted
+tests\test_methodology_deep_dive.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+tests\test_next_phase_research_outputs.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+tests\test_result_schemas.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+Found 623 errors.
+[*] 127 fixable with the `--fix` option (20 hidden fixes can be enabled with the `--unsafe-fixes` option).

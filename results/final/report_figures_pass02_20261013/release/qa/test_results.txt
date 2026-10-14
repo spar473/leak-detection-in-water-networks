@@ -1,0 +1,7 @@
+Existing figure-only tests: 19 passed in 2.02s.
+Targeted new-code Ruff: PASS.
+Repository-wide Ruff: 623 findings in unchanged files (see repository_ruff.txt).
+Git diff --check: PASS; tracked diff empty.
+Full pytest not run: numerical research scope excluded.
+Source preservation: all registered source hashes unchanged; 91/91 retained manifest entries verified.
+Final-code repeatability: both PNGs and all six derived CSV tables byte-identical in fresh QA export.
