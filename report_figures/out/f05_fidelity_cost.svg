@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-13T22:32:36.260500</dc:date>
+    <dc:date>2026-10-14T14:19:50.456231</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -84,7 +84,13 @@ L -3.5 0
       </g>
      </g>
      <g id="text_3">
-      <text style="fill: #62627a; font: 8px 'Times New Roman'; text-anchor: end" x="41.982677" y="139.025627" transform="rotate(-0 41.982677 139.025627)">1e−18</text>
+      <!-- $10^{−18}$ -->
+      <g style="fill: #62627a" transform="translate(20.382677 140.578596)">
+       <text>
+        <tspan style="font: 10px 'Times New Roman'" x="0 5" y="-0.4825000000000017">10</tspan>
+        <tspan style="font: 7px 'Times New Roman'" x="10.144539 14.092293 17.592293" y="-6.264062500000001">−18</tspan>
+       </text>
+      </g>
      </g>
     </g>
     <g id="ytick_2">
@@ -99,7 +105,13 @@ L 171.43937 106.351873
       </g>
      </g>
      <g id="text_4">
-      <text style="fill: #62627a; font: 8px 'Times New Roman'; text-anchor: end" x="41.982677" y="109.129373" transform="rotate(-0 41.982677 109.129373)">1e−12</text>
+      <!-- $10^{−12}$ -->
+      <g style="fill: #62627a" transform="translate(20.382677 110.682342)">
+       <text>
+        <tspan style="font: 10px 'Times New Roman'" x="0 5" y="-0.4825000000000017">10</tspan>
+        <tspan style="font: 7px 'Times New Roman'" x="10.144539 14.092293 17.592293" y="-6.264062500000001">−12</tspan>
+       </text>
+      </g>
      </g>
     </g>
     <g id="ytick_3">
@@ -114,7 +126,13 @@ L 171.43937 76.455619
       </g>
      </g>
      <g id="text_5">
-      <text style="fill: #62627a; font: 8px 'Times New Roman'; text-anchor: end" x="41.982677" y="79.233119" transform="rotate(-0 41.982677 79.233119)">1e−6</text>
+      <!-- $10^{−6}$ -->
+      <g style="fill: #62627a" transform="translate(23.882677 80.786088)">
+       <text>
+        <tspan style="font: 10px 'Times New Roman'" x="0 5" y="-0.4825000000000017">10</tspan>
+        <tspan style="font: 7px 'Times New Roman'" x="10.144539 14.092293" y="-6.264062500000001">−6</tspan>
+       </text>
+      </g>
      </g>
     </g>
     <g id="ytick_4">
@@ -129,11 +147,11 @@ L 171.43937 46.559365
       </g>
      </g>
      <g id="text_6">
-      <text style="fill: #62627a; font: 8px 'Times New Roman'; text-anchor: end" x="41.982677" y="49.336865" transform="rotate(-0 41.982677 49.336865)">1</text>
+      <text style="fill: #62627a; font: 10px 'Times New Roman'; text-anchor: end" x="41.982677" y="50.03124" transform="rotate(-0 41.982677 50.03124)">1</text>
      </g>
     </g>
     <g id="text_7">
-     <text style="fill: #0c0c48; font: 9px 'Times New Roman'; text-anchor: middle" x="15.995021" y="92.267717" transform="rotate(-90 15.995021 92.267717)">Max. head difference (m)</text>
+     <text style="fill: #0c0c48; font: 9px 'Times New Roman'; text-anchor: middle" x="14.457521" y="92.267717" transform="rotate(-90 14.457521 92.267717)">Max. head difference (m)</text>
     </g>
    </g>
    <g id="line2d_11">
@@ -191,7 +209,13 @@ L 171.43937 148.818898
 " style="fill: none; stroke: #62627a; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_8">
-    <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: middle" x="79.59685" y="127.178701" transform="rotate(-0 79.59685 127.178701)">2.602e-18</text>
+    <!-- $2.602\times10^{−18}$ -->
+    <g style="fill: #0c0c48" transform="translate(53.29685 127.178701)">
+     <text>
+      <tspan style="font: 10px 'Times New Roman'" x="0 5 7.5 12.5 17.5 23.944336 31.02832 36.02832" y="-0.4825000000000017">2.602×10</tspan>
+      <tspan style="font: 7px 'Times New Roman'" x="41.172859 45.120613 48.620613" y="-6.264062500000001">−18</tspan>
+     </text>
+    </g>
    </g>
    <g id="text_9">
     <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: middle" x="140.825197" y="41.642255" transform="rotate(-0 140.825197 41.642255)">0.382</text>

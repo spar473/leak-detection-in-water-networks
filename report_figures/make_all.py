@@ -1,6 +1,7 @@
 """Rebuild only this figure package; fail closed on input drift or mismatches."""
 
 import argparse
+import csv
 import hashlib
 import importlib
 import json
@@ -35,11 +36,18 @@ def main():
             statuses[stem] = "STOPPED: " + str(e)
             print(stem, statuses[stem])
     (out / "build_status.json").write_text(json.dumps(statuses, indent=2), encoding="utf-8", newline="\n")
-    # QA precedes integration drafts, following the requested work order.
-    run(out)
     from integration import write
 
     write(out)
+    # Check the current captions/snippets together with the current exports.
+    run(out)
+    with (out / "pdf_sha256.csv").open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(["pdf", "sha256"])
+        for stem in STEMS:
+            pdf = out / f"{stem}.pdf"
+            if pdf.exists():
+                writer.writerow([pdf.name, hashlib.sha256(pdf.read_bytes()).hexdigest()])
     manifest = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
         for p in sorted(out.iterdir())

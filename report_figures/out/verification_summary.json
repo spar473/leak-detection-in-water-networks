@@ -1,4 +1,5 @@
 {
+  "date": "2026-10-14",
   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
   "packages": {
     "numpy": "2.0.0",
@@ -7,16 +8,14 @@
     "Pillow": "10.3.0",
     "ruff": "0.15.20"
   },
-  "qa_dependencies": {
-    "pypdf": "6.20.1",
-    "pypdfium2": "5.14.0"
-  },
-  "input_hashes_verified": 44,
-  "negative_hash_guard": "PASS: changed hash rejected before read/plot",
+  "input_hashes_verified": 51,
+  "negative_hash_guard": "PASS: modified tensor hash rejected before NPY load",
+  "existing_figures_retained_points_unchanged": 9,
   "repository_ruff_exit": 1,
   "repository_ruff_tail": [
     "Found 623 errors.",
     "[*] 127 fixable with the `--fix` option (20 hidden fixes can be enabled with the `--unsafe-fixes` option)."
   ],
-  "full_pytest": "NOT RUN: would invoke forbidden hydraulic/estimator execution and write beyond report_figures/"
+  "full_pytest": "NOT RUN: would invoke forbidden solvers and estimators",
+  "f06_zero_tick": "Exact zero on symmetric-log axes, not a floor; labels removed only"
 }

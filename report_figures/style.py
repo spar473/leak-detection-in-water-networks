@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from pathlib import Path
 
 os.environ.setdefault("MPLCONFIGDIR", str(Path(__file__).resolve().parent / ".cache"))
@@ -51,6 +52,12 @@ def apply():
             "ps.fonttype": 42,
             "svg.fonttype": "none",
             "svg.hashsalt": "report-figures-final",
+            "mathtext.fontset": "custom",
+            "mathtext.rm": "Times New Roman",
+            "mathtext.it": "Times New Roman:italic",
+            "mathtext.bf": "Times New Roman:bold",
+            "mathtext.sf": "Times New Roman",
+            "mathtext.fallback": None,
             "legend.frameon": False,
             "legend.columnspacing": 1.1,
             "legend.handletextpad": 0.5,
@@ -121,6 +128,9 @@ def points(ax, rows, x="plot_x", y="plot_y", lo=None, hi=None, **kwargs):
 def save(fig, out_dir, stem, source_key=None):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    for t in fig.findobj(Text):
+        if t.get_text():
+            t.set_text(re.sub(r"(?<![A-Za-z])-(?=\d)", "−", t.get_text()))
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     texts = [t for t in fig.findobj(Text) if t.get_visible() and t.get_text()]
@@ -151,6 +161,8 @@ def save(fig, out_dir, stem, source_key=None):
         points=getattr(fig, "_points", []),
         texts=boxes,
     )
+    if hasattr(fig, "_signature_plot"):
+        meta["signature_plot"] = fig._signature_plot
     (out / f"{stem}.artists.json").write_text(json.dumps(meta, indent=2), encoding="utf-8", newline="\n")
     plt.close(fig)
     return meta

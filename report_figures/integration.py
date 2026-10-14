@@ -17,9 +17,19 @@ CAPTIONS = {
         "Parent lines follow retained pipe polylines, Exact links are schematic chords, and Map links follow retained Parent routes. This is a network inventory, with no sampling uncertainty; geometry is not evidence of field calibration.",
     ),
     "f04_signatures": (
-        "Reference sensitivity signatures",
-        "WITHHELD: the specified reference-state sensitivity CSV has 12 sensor rows and ten candidate records representing nine unique sites. "
-        "The required 178-candidate reference matrix was not supplied at the specified path. No full-pool heatmap, nearest-neighbour summary or pair comparison has been produced.",
+        "Linearised signature directions and nearest-candidate similarity",
+        "Post-hoc descriptive linearised signature directions at the 12 sensors, from the retained Exact-network sensitivity tensor "
+        "used by the candidate-pool study (Exact-to-Exact, P=178; all 178 columns converged in each of three demand states). "
+        "(a) Unit-normalised columns at tensor position 0 (demand state 195), sorted by dominant sensor and then by original column norm. "
+        "The two rug rows mark 12 sensor-node candidates and nine truth sites. "
+        "(b) Cumulative distributions of one minus the nearest other candidate's cosine, separately for sensor-node and non-sensor candidates. "
+        "Solid, dashed and dotted curves denote demand states 195, 34 and 114 (tensor positions 0, 1 and 2). "
+        "Separations are evaluated stably as half the squared distance between unit vectors; very small differences reflect computed directions, not independently resolved physical separation. "
+        "(c) The truth whose nearest other candidate is most similar in tensor position 0, with the difference strip below. "
+        "The cosine rounds to 1.0000 at four decimals; the unrounded value is retained in figure_values.csv, and this same displayed pair is evaluated across all three states there. "
+        "Nearly collinear directions can produce leak-induced sensor changes that differ by less than the imposed noise; unit-normalised panels alone do not compare absolute head differences with a noise standard deviation. "
+        "Nonlinear one-sparse recovered every noiseless trial in the newly sampled set (108/108), so near-collinearity limits recovery under noise and these descriptive directions alone do not establish a failure of unique recovery. "
+        "No confidence intervals are attached to this matrix description.",
     ),
     "f05_fidelity_cost": (
         "Hydraulic fidelity and computational cost",
@@ -35,7 +45,8 @@ CAPTIONS = {
         "(Parent-to-Exact; nine original truths, three selected demand states, 5/10/20 percent leaks and three noise repeats; 243 trials per estimator). "
         "Nearest signature has 72 correct and 171 wrong Top-1 locations; Nonlinear one-sparse has 87 correct and 156 wrong locations. "
         "Filled and open markers distinguish correct and wrong locations; navy circles and blue dashed squares distinguish estimators. Triangles and crosses identify retained 90th and 95th percentiles. "
-        "Axes are logarithmic away from zero and linear within relative error 0.001 or absolute error 0.0001 L/s, so zero and small errors remain visible. "
+        "Axes are symmetric-log: logarithmic away from zero and linear within relative error 0.001 or absolute error 0.0001 L/s. "
+        "The previous zero tick represented exact zero, not a display floor; its label is now omitted while zero and small errors remain visible. "
         "No uncertainty bands are shown; the report table retains hierarchical-bootstrap intervals for median errors. Conditioning uses each estimator's own successes and is not a paired comparison.",
     ),
     "f07_candidate_pool": (
@@ -45,7 +56,7 @@ CAPTIONS = {
         "Solid and dashed curves show pessimistic tie endpoints for Top-1 and within-500-m accuracy when the truth plus P minus one candidates is sampled from the other 177 retained nodes; hatching extends to optimistic endpoints. "
         "Pale bands are retained hierarchical 95 percent Top-1 confidence envelopes. The grey dash-dot curve contains all nine truths plus random fill. "
         "Diamonds and bars show retained pools and 5th--95th percentiles across 50 nested candidate chains at intermediate P; these percentiles are not confidence intervals, and endpoints have one pool. "
-        "The dotted curve is 1/P. The bottom annotations report the P=9 to 178 selected-point Top-1 contrasts and retained paired hierarchical 95 percent intervals "
+        "The dotted curve is the chance reference 1/P. The in-panel annotations report the P=9 to 178 selected-point Top-1 contrasts and retained paired hierarchical 95 percent intervals "
         "(2,000 draws, state then case then noise/repeat). The truth population is fixed; this does not estimate network-wide accuracy.",
     ),
     "f08_truth_groups": (
@@ -121,7 +132,7 @@ def write(out_dir):
     snippets = [
         "% Copy delivered PDFs into the report figures/ folder manually.",
         "% Paste each replacement at its existing figure location. Do not add a duplicate label.",
-        "% The signature figure is withheld; its entire environment is commented out.",
+        "% The signature figure uses the retained 178-candidate Exact-network sensitivity tensor.",
         "% If replacing tab:results-sensor-count, update its existing prose references to fig:sensor-subsets.",
         "",
     ]
@@ -136,19 +147,11 @@ def write(out_dir):
             "\\label{" + LABELS[stem] + "}",
             "\\end{figure}",
         ]
-        snippets += (
-            ["% " + stem]
-            + (
-                ["% BLOCKED: no full-pool input; do not uncomment until resolved."] + ["% " + line for line in env]
-                if stem == "f04_signatures"
-                else env
-            )
-            + [""]
-        )
+        snippets += ["% " + stem] + env + [""]
     snippets += [
         r"% Suggested new references (manual text integration):",
-        r"% Section 3.4 or 4.1, only after the signature figure is resolved:",
-        r"% \cref{fig:signatures} describes the reference-state signature structure and similarity across candidates.",
+        r"% Section 3.4 or 4.1:",
+        r"% \cref{fig:signatures} describes the linearised signature directions and their nearest-candidate similarities in the retained 178-site pool.",
         r"% Section 4.3, beside tab:results-magnitude-error:",
         r"% \cref{fig:discharge-error} shows discharge-error distributions conditional on location correctness for each estimator.",
         r"% Section 4.4, after the truth-population discussion:",

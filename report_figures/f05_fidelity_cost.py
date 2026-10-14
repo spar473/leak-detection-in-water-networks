@@ -16,14 +16,21 @@ def build(out_dir):
         ax.plot([x, x], [lo, hi], color=color, lw=1.2)
         ax.plot([x, x], [lo, hi], ls="none", marker=marker, ms=4, mfc="white", mec=color)
         ax.annotate(
-            f"{hi:.3e}" if key == "exact" else f"{hi:.3f}", (x, hi), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=8
+            rf"${hi / 1e-18:.3f}\times10^{{−18}}$" if key == "exact" else f"{hi:.3f}",
+            (x, hi),
+            xytext=(0, 7),
+            textcoords="offset points",
+            ha="center",
+            fontsize=10 if key == "exact" else 8,
         )
         # Range endpoints trace to the two corresponding original per-state rows.
         points(ax, s.loc[[s.value_m.idxmin(), s.value_m.idxmax()]], x="display_x", y="value_m", ls="none", alpha=0)
     ax.set_yscale("log")
     ax.set_ylim(3e-21, 150)
     ax.set_xlim(-0.5, 1.5)
-    ax.set_yticks([1e-18, 1e-12, 1e-6, 1], ["1e−18", "1e−12", "1e−6", "1"])
+    ax.set_yticks([1e-18, 1e-12, 1e-6, 1], [r"$10^{−18}$", r"$10^{−12}$", r"$10^{−6}$", "1"])
+    # Mathtext superscripts are 70% of base size: 10 pt keeps exponents at 7 pt.
+    ax.tick_params(axis="y", labelsize=10)
     ax.set_xticks([0, 1], ["Exact\n179 nodes", "Map\n45 nodes"])
     ax.set_ylabel("Max. head difference (m)")
     finish(ax)

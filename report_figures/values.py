@@ -9,6 +9,7 @@ from decimal import Decimal
 
 import numpy as np
 import pandas as pd
+from f04_signatures import describe
 from inputs import LOCK, frame, path, read_json
 from style import METHODS
 
@@ -32,30 +33,67 @@ def build_values(out):
                 expected=expected_str,
                 tolerance=tolerance,
                 comparison=comparison,
-                status="MATCH" if okay else "MISMATCH",
+                status=("BOUND OK" if comparison != "=" else "MATCH") if okay else "MISMATCH",
                 source=LOCK[key]["path"],
                 source_row=str(rows),
                 role=role,
             )
         )
 
-    frame("matrix")
-    columns = frame("columns")
-    add("f04_signatures", "Reference candidate columns", len(columns), 178, "columns", "2–11", tolerance=0, role="input_contract")
-    for metric in ["Median nearest-neighbour cosine", "Share nearest-neighbour cosine > 0.99", "Share nearest-neighbour cosine > 0.999"]:
-        records.append(
-            dict(
-                figure="f04_signatures",
-                check=metric,
-                value=np.nan,
-                expected="",
-                tolerance=np.nan,
-                comparison="",
-                status="NOT AVAILABLE",
-                source=LOCK["matrix"]["path"],
-                source_row="all",
-                role="withheld: input P differs",
+    signatures = describe()
+    add(
+        "f04_signatures",
+        "Candidate columns",
+        signatures["unit"].shape[2],
+        178,
+        "signature_columns",
+        "2–179",
+        tolerance=0,
+        role="input_contract",
+    )
+    fields = [
+        "median_nearest_cosine",
+        "share_above_0_99",
+        "share_above_0_999",
+        "share_above_0_999999",
+        "sensor_median_cosine",
+        "non_sensor_median_cosine",
+        "shown_pair_cosine",
+    ]
+    for row in signatures["summary"].itertuples():
+        for field in fields:
+            records.append(
+                dict(
+                    figure="f04_signatures",
+                    check=field,
+                    value=float(getattr(row, field)),
+                    expected="",
+                    tolerance=np.nan,
+                    comparison="",
+                    status="DESCRIPTIVE",
+                    source=LOCK["signature_tensor"]["path"],
+                    source_row=f"tensor[{row.tensor_position}, :, :]",
+                    role="post-hoc direction summary",
+                    tensor_position=row.tensor_position,
+                    demand_state=row.demand_state,
+                )
             )
+    for field, expected, tolerance in [
+        ("share_above_0_99", 96.6, 0.05),
+        ("share_above_0_999", 90.4, 0.05),
+        ("sensor_median_cosine", 0.995, 0.0005),
+        ("non_sensor_median_cosine", 1.000, 0.0005),
+    ]:
+        value = float(signatures["summary"].iloc[0][field]) * (100 if field.startswith("share_") else 1)
+        add(
+            "f04_signatures",
+            "External approximate preview: " + field,
+            value,
+            expected,
+            "signature_tensor",
+            "tensor[0, :, :]",
+            tolerance=tolerance,
+            role="external preview comparison; no target adjustment",
         )
     d = frame("fidelity")
     for key, expected in [("exact", "2.602e-18"), ("map", "0.382")]:

@@ -38,7 +38,7 @@ def build(out_dir):
                     )
             ax.set_xscale("log")
             ax.set_xlim(0.017, 1.45)
-            ax.set_xticks([0.024, 0.05, 0.1, 0.2, 0.5, 1], ["0", ".05", ".1", ".2", ".5", "1"])
+            ax.set_xticks([0.024, 0.05, 0.1, 0.2, 0.5, 1], ["0", "0.05", "0.1", "0.2", "0.5", "1"])
             ax.xaxis.set_minor_locator(NullLocator())
             ax.axvline(0.034, color=C["grey"], ls=":", lw=0.7)
             percent(ax, ("Top-1 accuracy (%)" if r == 0 else "Within 500 m (%)") if c == 0 else "")

@@ -11,10 +11,55 @@ from pathlib import Path
 from inputs import HERE, frame, verify_all
 
 sys.path.insert(0, str(HERE / "_vendor"))
+import numpy as np
 import pandas as pd
 import pypdfium2
+from inputs import signature_inputs
 from PIL import Image, ImageDraw, ImageOps
 from pypdf import PdfReader
+
+
+def check_signature_plot(metadata):
+    """Independently check rendered matrix/curves against the locked raw tensor."""
+    raw, states, columns, sensors, sensor_mask, truth_mask = signature_inputs()
+    lengths = np.sqrt(np.sum(raw * raw, axis=1))
+    unit = raw / lengths[:, None, :]
+    plot = metadata["signature_plot"]
+    order = np.lexsort((np.arange(178), lengths[0], np.argmax(np.abs(unit[0]), axis=0)))
+    checks = {
+        "heatmap": np.array_equal(np.asarray(plot["heatmap"]), unit[0][:, order]),
+        "sensor_rug": plot["sensor_rug"] == np.flatnonzero(sensor_mask[order]).tolist(),
+        "truth_rug": plot["truth_rug"] == np.flatnonzero(truth_mask[order]).tolist(),
+    }
+    line_index = 0
+    truth_separation = None
+    for state in range(3):
+        direction = unit[state]
+        distance = 0.5 * np.einsum(
+            "ijk,ijk->jk", direction[:, :, None] - direction[:, None, :], direction[:, :, None] - direction[:, None, :]
+        )
+        np.fill_diagonal(distance, np.inf)
+        nearest_delta = distance.min(axis=1)
+        dots = direction.T @ direction
+        np.fill_diagonal(dots, -np.inf)
+        checks[f"state_{state}_cosine_equivalence"] = np.allclose(1 - nearest_delta, dots.max(axis=1), rtol=0, atol=1e-15)
+        if state == 0:
+            truth_separation = distance
+        for mask in [sensor_mask, ~sensor_mask]:
+            line = plot["ecdf"][line_index]
+            line_index += 1
+            checks[f"cdf_{line_index}"] = np.allclose(line["x"], np.sort(nearest_delta[mask]), rtol=1e-14, atol=0) and np.array_equal(
+                line["y"], np.arange(1, mask.sum() + 1) / mask.sum()
+            )
+    site_a, site_b = plot["pair"]
+    eligible = np.flatnonzero(truth_mask)
+    checks["closest_truth_pair"] = site_a == int(eligible[np.argmin(truth_separation.min(axis=1)[eligible])]) and site_b == int(
+        truth_separation[site_a].argmin()
+    )
+    checks["profiles"] = np.array_equal(plot["profiles"][0], unit[0, :, site_a]) and np.array_equal(plot["profiles"][1], unit[0, :, site_b])
+    checks["difference"] = np.array_equal(plot["difference"], unit[0, :, site_a] - unit[0, :, site_b])
+    return {k: bool(v) for k, v in checks.items()}
+
 
 BANNED = re.compile(r"\b(?:E[2345]|Phase|rung|arm|Seeded|PN\d+|C[4569]|SNR\s+V2|historical|Semester|n45|stage|pilot)\b", re.I)
 STEMS = [
@@ -91,12 +136,22 @@ def run(out_dir=None):
         width, height = float(page.mediabox.width) * 25.4 / 72, float(page.mediabox.height) * 25.4 / 72
         root = ET.parse(svg).getroot()
         svg_text = " ".join("".join(t.itertext()) for t in root.iter() if t.tag.endswith("}text"))
-        pdf_text = page.extract_text()
+        glyph_sizes = []
+        pdf_text = page.extract_text(
+            visitor_text=lambda text, cm, tm, font, size: glyph_sizes.append(float(size)) if text.strip() else None
+        )
         (out / f"{stem}.extracted.txt").write_text(pdf_text, encoding="utf-8", newline="\n")
         tokens = BANNED.findall(svg_text + " " + pdf_text + " " + stem)
+        if stem == "f04_signatures":
+            tokens += re.findall(r"\b(?:non-identifiable|indistinguishable|identical)\b", svg_text + " " + pdf_text, re.I)
         fonts = pdf_fonts(page)
+        xobjects = page["/Resources"].get("/XObject", {})
+        xobjects = xobjects.get_object() if hasattr(xobjects, "get_object") else xobjects
+        raster_images = [name for name, ref in xobjects.items() if ref.get_object().get("/Subtype") == "/Image"]
         fonts_ok = bool(fonts) and all(f["truetype_embedded"] and "TimesNewRoman" in f["name"].replace("-", "") for f in fonts)
         metadata = json.loads((out / f"{stem}.artists.json").read_text())
+        signature_checks = check_signature_plot(metadata) if stem == "f04_signatures" else {}
+        ascii_minus = re.findall(r"(?<![A-Za-z])-\d", pdf_text + " " + svg_text)
         source_ok, source_errors = True, []
         if metadata["source_key"]:
             data = frame(metadata["source_key"]).set_index("_source_row")
@@ -113,8 +168,13 @@ def run(out_dir=None):
             not tokens
             and fonts_ok
             and abs(width - 144) <= 0.5
-            and height <= 125.001
+            and height <= (90.001 if stem == "f04_signatures" else 125.001)
             and metadata["min_font_pt"] >= 7
+            and bool(glyph_sizes)
+            and min(glyph_sizes) >= 7 - 1e-9
+            and not ascii_minus
+            and all(signature_checks.values())
+            and not raster_images
             and not metadata["clipped_text"]
             and source_ok
         )
@@ -127,12 +187,15 @@ def run(out_dir=None):
             fonts_ok=fonts_ok,
             source_points_match=source_ok,
             source_errors=source_errors,
-            min_font_pt=metadata["min_font_pt"],
+            min_font_pt=min(glyph_sizes),
+            ascii_numeric_minus=ascii_minus,
+            signature_checks=signature_checks,
+            raster_images=raster_images,
             clipped_text=metadata["clipped_text"],
             points_checked=len(metadata["points"]),
         )
     contact_sheet(out)
-    values = pd.read_csv(out / "figure_values.csv") if (out / "figure_values.csv").exists() else pd.DataFrame()
+    values = pd.read_csv(out / "figure_values.csv", keep_default_na=False) if (out / "figure_values.csv").exists() else pd.DataFrame()
     caption_failures = []
     for name in ["captions_draft.tex", "integration_snippets.tex"]:
         p = out / name
@@ -149,7 +212,7 @@ def run(out_dir=None):
         "",
         f"Input integrity: **{integrity}**.",
         "",
-        "Only retained CSV/JSON files were read. No hydraulic solves, estimators, refits, scoring or bootstrap runs were executed.",
+        "Only retained numerical CSV/JSON and the explicitly authorised sensitivity NPY were read. No hydraulic solves, estimators, refits, scoring or bootstrap runs were executed.",
         "",
         "## Figure status",
         "",
@@ -187,9 +250,11 @@ def run(out_dir=None):
         "",
         "Original main.tex is untouched. The user-attached FINAL-ENGSCI700-Report-ESB-formatted.zip is authoritative; reference/report_main.tex is its byte-preserved main.tex and matches the earlier ESB ZIP. Both requested tables are checked from that snapshot. pdfLaTeX and Biber are not on PATH; optional compilation and section-page counts are NOT AVAILABLE.",
         "",
-        "## Known stop",
+        "## Sensitivity-source resolution and descriptive limits",
         "",
-        "f04_signatures: the requested reference matrix contains 10 columns / nine unique physical sites, not P=178. No 178-candidate heatmap or nearest-neighbour statistics were fabricated. Provide an existing retained reference-state CSV for the full pool to resolve this.",
+        "The earlier ten-column input is superseded for f04 by the user-specified top-level A_pool178.npy, shape (3,12,178), verified against g0_summary.json and its retained manifest. No attempt_01 files are used. Panel (a) and the displayed pair use tensor position 0 (demand state 195); panel (b) draws all three states. Pair cosines in all three summary rows refer to the same pair displayed in (c).",
+        "The plot uses half squared distance between unit vectors to evaluate one minus cosine without subtractive cancellation. Sub-machine-epsilon differences are numerical descriptions of retained directions, not independently resolved physical separation. The cosine label rounds to 1.0000; unrounded values remain in the CSV ledger. State 0 agrees with the rounded external preview; exact values and preview tolerances are retained without adjustment.",
+        "The former f06 zero ticks represented exact zero on symmetric-log axes, not censoring floors. Only their tick labels were removed; all observations and the linear neighbourhoods remain unchanged.",
         "",
         "## Provenance limits",
         "",
@@ -200,12 +265,16 @@ def run(out_dir=None):
         "## Additional checks",
         "",
         f"Number comparisons: {int((values.status == 'MATCH').sum())} MATCH, "
+        f"{int((values.status == 'BOUND OK').sum())} BOUND OK, "
+        f"{int((values.status == 'DESCRIPTIVE').sum())} DESCRIPTIVE, "
         f"{int((values.status == 'MISMATCH').sum())} MISMATCH, "
         f"{int((values.status == 'NOT AVAILABLE').sum())} NOT AVAILABLE.",
         f"Caption/snippet jargon lint: {'PASS' if not caption_failures else str(caption_failures)}.",
         f"TeX tools currently found: pdfLaTeX={shutil.which('pdflatex')}; Biber={shutil.which('biber')}.",
         "The exact seven-box workflow generator was NOT FOUND. Its content and arrangement follow the report's manifest-verified v5 SVG, with box/arrow primitives ported from the located earlier generator.",
         "The reviewed sensor table is verified against the explicitly authorised after-change hash; its before hash and preserved snapshot remain in input_lock.json.",
+        "Non-sensor-truth bound: Nearest signature 9/135 and Nonlinear one-sparse 24/135; both satisfy at most 24/135 and are reported as BOUND OK rather than equality matches.",
+        "PDF text operators are checked for actual glyph font size, including mathematical exponents: f05 uses 10 pt mathtext bases so superscripts remain 7 pt; the f09 bin-support text remains 8 pt. Visible figure legends were inspected against their corresponding marks and curves.",
     ]
     (out / "qa_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     (out / "qa_results.json").write_text(json.dumps(dict(integrity=integrity, figures=results), indent=2), encoding="utf-8", newline="\n")

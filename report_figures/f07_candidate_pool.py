@@ -13,7 +13,7 @@ def build(out_dir):
     d, claim = frame("pool"), read_json("contrast")
     fig = canvas(70)
     axes = fig.subplots(1, 2, sharey=True)
-    fig.subplots_adjust(left=0.10, right=0.985, bottom=0.29, top=0.72, wspace=0.20)
+    fig.subplots_adjust(left=0.10, right=0.985, bottom=0.20, top=0.72, wspace=0.20)
     for i, (ax, method) in enumerate(zip(axes, METHODS, strict=True)):
         spec = EST[method]
         panel = "ab"[i]
@@ -60,9 +60,11 @@ def build(out_dir):
         percent(ax, "Accuracy (%)" if i == 0 else "")
         heading(ax, panel, spec["label"])
         v = claim["per_estimator"][method]
-        fig.text(
-            0.10 + i * 0.465, 0.035, f"{v['macro_difference'] * 100:.1f}  [{v['ci_low'] * 100:.1f}, {v['ci_high'] * 100:.1f}]", fontsize=8
-        )
+        annotation = (
+            f"ΔTop-1, P = 9→178: {v['macro_difference'] * 100:.1f} pp\n(95% CI {v['ci_low'] * 100:.1f} to {v['ci_high'] * 100:.1f})"
+        ).replace("-", "−")
+        annotation = annotation.replace("Top−1", "Top-1")
+        ax.text(0.05, 0.92, annotation, transform=ax.transAxes, fontsize=8, va="top", linespacing=1.15)
     handles = [
         Line2D([], [], color=C["navy"], ls="-", label="Top-1"),
         Line2D([], [], color=C["navy"], ls="--", label="Within 500 m"),
@@ -75,5 +77,4 @@ def build(out_dir):
         Line2D([], [], color=C["grey"], ls=":", label="Chance 1/P"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.53, 1.01), ncol=3, columnspacing=0.8, handlelength=1.6)
-    fig.text(0.10, 0.11, "Change in Top-1, P = 9 → 178 (percentage points)", fontsize=8)
     return save(fig, out_dir, STEM, "pool")

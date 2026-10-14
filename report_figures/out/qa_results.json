@@ -20,6 +20,9 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 0
     },
@@ -42,17 +45,52 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 0
     },
     "f04_signatures": {
-      "status": "FLAGGED",
-      "reason": "STOPPED: Reference candidate columns",
-      "width_mm": null,
-      "height_mm": null,
-      "mismatches": [
-        "Reference candidate columns"
-      ]
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 89.99999999999278,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {
+        "heatmap": true,
+        "sensor_rug": true,
+        "truth_rug": true,
+        "state_0_cosine_equivalence": true,
+        "cdf_1": true,
+        "cdf_2": true,
+        "state_1_cosine_equivalence": true,
+        "cdf_3": true,
+        "cdf_4": true,
+        "state_2_cosine_equivalence": true,
+        "cdf_5": true,
+        "cdf_6": true,
+        "closest_truth_pair": true,
+        "profiles": true,
+        "difference": true
+      },
+      "raster_images": [],
+      "clipped_text": [],
+      "points_checked": 0
     },
     "f05_fidelity_cost": {
       "status": "OK",
@@ -72,7 +110,10 @@
       "fonts_ok": true,
       "source_points_match": true,
       "source_errors": [],
-      "min_font_pt": 8.0,
+      "min_font_pt": 7.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 4
     },
@@ -95,6 +136,9 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 988
     },
@@ -117,6 +161,9 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 1038
     },
@@ -139,6 +186,9 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 72
     },
@@ -161,6 +211,9 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 136
     },
@@ -183,6 +236,9 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 74
     },
@@ -205,6 +261,9 @@
       "source_points_match": true,
       "source_errors": [],
       "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "raster_images": [],
       "clipped_text": [],
       "points_checked": 98
     }

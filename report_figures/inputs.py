@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
@@ -38,3 +39,34 @@ def read_json(key):
 
 def verify_all():
     return {key: str(path(key)) for key in LOCK}
+
+
+def signature_inputs():
+    """Read the explicitly authorised top-level retained NPY/CSV/JSON inputs."""
+    tensor_path = path("signature_tensor")
+    gate = read_json("signature_gate")
+    if hashlib.sha256(tensor_path.read_bytes()).hexdigest() != gate["tensor_sha256"] or not gate["passed"]:
+        raise FigureStopped("Retained sensitivity tensor does not pass its G0 hash/gate contract")
+    tensor = np.load(tensor_path, allow_pickle=False)
+    states, columns, sensors, diagnostics = [frame("signature_" + k) for k in ["states", "columns", "sensors", "diagnostics"]]
+    if tensor.shape != (3, 12, 178) or not np.isfinite(tensor).all():
+        raise FigureStopped("Expected finite retained sensitivity shape (3, 12, 178)")
+    if list(states.tensor_position) != [0, 1, 2] or list(states.state) != [195, 34, 114]:
+        raise FigureStopped("Retained demand-state order differs from the supplied contract")
+    if list(columns.candidate_position) != list(range(178)) or not columns.parent_node_id.is_unique:
+        raise FigureStopped("Candidate columns are not the 178 ordered unique locations")
+    if list(sensors.sensor_position) != list(range(12)) or not sensors.parent_node_id.is_unique:
+        raise FigureStopped("Sensor rows are not the 12 ordered unique locations")
+    if (
+        not diagnostics.baseline_converged.all()
+        or not diagnostics.columns_converged.eq(178).all()
+        or not diagnostics.failed_columns.eq(0).all()
+    ):
+        raise FigureStopped("Retained sensitivity convergence diagnostics do not pass")
+    if list(diagnostics.state) != list(states.state):
+        raise FigureStopped("Diagnostic states do not match tensor positions")
+    sensor_mask = columns.parent_node_id.isin(sensors.parent_node_id).to_numpy()
+    truth_mask = columns.truth_location.to_numpy(dtype=bool)
+    if sensor_mask.sum() != 12 or truth_mask.sum() != 9:
+        raise FigureStopped("Expected 12 sensor-node candidates and nine truth sites")
+    return tensor, states, columns, sensors, sensor_mask, truth_mask

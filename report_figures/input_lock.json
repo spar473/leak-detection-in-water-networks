@@ -495,5 +495,81 @@
     "path": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
     "sha256": "a39fc9a9dfd6d3ea32def2a3b69d8975cfeb06c9e20b77c0dff021170807ad13",
     "register_status": "CAPTURED"
+  },
+  "signature_tensor": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy",
+    "sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\g0_summary.json tensor_sha256"
+      ],
+      [
+        "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_states": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/state_index.csv",
+    "sha256": "9237bf5a26904249fad20348c8f732c81fbea0100b67ceda5bcc7886994e8c54",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9237bf5a26904249fad20348c8f732c81fbea0100b67ceda5bcc7886994e8c54",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_columns": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv",
+    "sha256": "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_sensors": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensor_rows.csv",
+    "sha256": "9032bbfc1fe26f9a63a893b97eff32fb628416263b83e03504272252beec37c7",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9032bbfc1fe26f9a63a893b97eff32fb628416263b83e03504272252beec37c7",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_diagnostics": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensitivity_diagnostics.csv",
+    "sha256": "5f6324bbcafe3117ed82e83cc5b63f6628bc487f91ee46e94df2021e37f6195f",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "5f6324bbcafe3117ed82e83cc5b63f6628bc487f91ee46e94df2021e37f6195f",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_gate": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/g0_summary.json",
+    "sha256": "9e5311ef9417296b507c2e3e30c5fcea4c999970dfef8cbda0ecc30386a722a3",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9e5311ef9417296b507c2e3e30c5fcea4c999970dfef8cbda0ecc30386a722a3",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_manifest": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/manifest.json",
+    "sha256": "c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a",
+    "register_status": "CAPTURED",
+    "register_checks": []
   }
 }

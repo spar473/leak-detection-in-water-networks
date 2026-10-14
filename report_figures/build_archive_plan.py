@@ -88,7 +88,7 @@ def main():
     ]
     (HERE / "ARCHIVE_PLAN.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     with (HERE / "archive_references.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["folder", "reference"], lineterminator='\n')
+        writer = csv.DictWriter(f, fieldnames=["folder", "reference"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(references)
     print(json.dumps(dict(folders=len(paths), references=len(references))))

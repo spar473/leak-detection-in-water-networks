@@ -27,12 +27,15 @@ Port: `build_pass02a.py: main, network-map block`.
 
 ### f04_signatures
 
-Port: `build_pass02a.py: main, reference-signature block; STOP P=10 records / 9 sites`.
+Port basis: retained unit-column signature/profile logic, expanded by the authorised matrix-only nearest-neighbour description in `f04_signatures.describe/build`. Exact-to-Exact, P=178; top-level sensitivity files only.
 
-- `data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_parent_reference_state.csv` — `c81e42d0eb0d05f1727c951945e31cf361259e49c960369835bb361eed60636f` — MATCH
-- `data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/candidate_columns.csv` — `b64e01d2dae2879f3ba3928f9c5a388498eef941fb5592695f1cfd9686908e66` — MATCH
-- `data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/sensor_rows.csv` — `aa666451c5ff328547cb5407e8340b58a8f73af439ed1aa4ee608c6ac80f2c2c` — MATCH
-- `data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/state_index.csv` — `23ced5a4833e1fc921fdd877ff7213ad45024f3ce53e8e1a2e128130396b5312` — MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy` ? `28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/state_index.csv` ? `9237bf5a26904249fad20348c8f732c81fbea0100b67ceda5bcc7886994e8c54` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv` ? `da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensor_rows.csv` ? `9032bbfc1fe26f9a63a893b97eff32fb628416263b83e03504272252beec37c7` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensitivity_diagnostics.csv` ? `5f6324bbcafe3117ed82e83cc5b63f6628bc487f91ee46e94df2021e37f6195f` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/g0_summary.json` ? `9e5311ef9417296b507c2e3e30c5fcea4c999970dfef8cbda0ecc30386a722a3` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/manifest.json` ? `c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a` ? CAPTURED
 
 ### f05_fidelity_cost
 
@@ -87,7 +90,7 @@ Port: `refine_section4_figures.py: f6_refined; finalize_section4_figures.py: tar
 
 Register comparisons are retained in input_lock.json. CAPTURED means no previous hash was found for that resource, not a previous-register match. Every runtime read verifies the pinned hash. Any MISMATCH blocks all figures depending on that input.
 
-## Stopped figure
+## Superseded initial signature stop
 
 f04_signatures: supplied reference matrix is 12 × 10 candidate records, with nine unique physical sites. It is not the requested 12 × 178 matrix. Final STOP CONDITIONS take precedence over the earlier instruction to plot a differing P honestly. No replacement matrix, statistics or figure is fabricated.
 
@@ -104,3 +107,17 @@ The attached report uses the seven-box methodology_workflow_v5 diagram, rather t
 The separate P=9 median-discharge comparison is checked from metrics_by_noise.csv, verified against metrics_manifest.json, and remains distinct from the P=178 ECDF population. These additional QA inputs are pinned as p9_metrics and p9_authority.
 
 The reviewed sensor claim table uses the explicitly authorised after-change hash in candidate_density_review_20260926_v2/manifest.json. Its before hash and preserved before snapshot remain recorded in input_lock.json; the frozen pre-review input hash is not substituted for the corrected reporting table.
+
+## Completed f04 source contract (14 October 2026)
+
+Exact-to-Exact candidate-pool study; top-level files only. No attempt_01 files are read. Tensor position 0 is demand state 195; positions 1 and 2 are 34 and 114. All states have 178 converged columns, 12 sensor rows, 12 sensor-node candidates and nine flagged truth sites.
+
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy` ? `28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/state_index.csv` ? `9237bf5a26904249fad20348c8f732c81fbea0100b67ceda5bcc7886994e8c54` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv` ? `da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensor_rows.csv` ? `9032bbfc1fe26f9a63a893b97eff32fb628416263b83e03504272252beec37c7` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensitivity_diagnostics.csv` ? `5f6324bbcafe3117ed82e83cc5b63f6628bc487f91ee46e94df2021e37f6195f` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/g0_summary.json` ? `9e5311ef9417296b507c2e3e30c5fcea4c999970dfef8cbda0ecc30386a722a3` ? MATCH
+- `results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/manifest.json` ? `c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a` ? CAPTURED
+
+Panel (a) sorts unit-normalised columns by dominant sensor and then ascending original norm. Panel (b) plots three-state ECDFs of half squared unit-vector distance, mathematically one minus cosine, with no zero floor or clipping. Panel (c) chooses the truth with the smallest nearest-other separation at tensor position 0; its same pair is evaluated in all three CSV summary rows. Closest-direction calculations are descriptive matrix summaries, not inverse estimation or trial scoring.

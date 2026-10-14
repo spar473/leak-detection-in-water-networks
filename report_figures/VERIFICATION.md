@@ -17,3 +17,15 @@ A separate build under ignored report_figures/.cache/repro_check produced byte-i
 Package Ruff and syntax compilation pass. Repository-wide Ruff reports 623 findings outside report_figures; the retained log is out/repository_ruff.txt. Full pytest is not run because it would execute solvers/estimators and write beyond this package. This is retained-data figure verification, not scientific reproduction. pdfLaTeX and Biber are absent from PATH; no optional compile, page count or section-page budget is claimed.
 
 Only report_figures/ is staged. The starting untracked evidence ZIPs, _evidence_second_pass/, the untracked pass02 package and all .pytest-tmp* folders remain untouched. No push or archive move is performed.
+
+## 14 October 2026 completion and polish
+
+This supersedes the initial f04 stop and nine-figure final check above. The supplied top-level A_pool178.npy matches tensor_sha256 in g0_summary.json and the retained manifest: 28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b. Shape (3,12,178), ordered states 195/34/114, all 534 retained columns converged, 12 sensor-node candidates and nine truth sites verified. No attempt_01 files were used. The new NPY read is explicitly authorised by this follow-up.
+
+All ten PDFs pass current QA, including independent checks of the f04 heatmap, rug positions, six ECDFs, pair selection, profiles and difference strip. All PDFs contain vector marks without raster images; f04 uses vector cells and a vector colourbar. Actual PDF glyph sizes are at least 7 pt; the f09 support table remains 8 pt. Numerical minus signs and caption jargon pass lint. Legends were visually checked against visible elements. Both contact sheets, captions and all ten active integration environments were regenerated.
+
+The number ledger has 109 MATCH, two BOUND OK and 21 DESCRIPTIVE rows, with zero mismatches. The bounds explicitly list 9/135 and 24/135. All three-state signature statistics are recorded; tensor position 0 agrees with the supplied rounded external preview. Very small separations use stable half squared unit-vector distance and are qualified as numerical descriptions rather than physical precision.
+
+f06 previously used exact zero on symmetric-log axes, not a display floor. Only zero tick labels were removed; the scales and all retained observations remain unchanged. f05 uses Times mathtext powers with 7 pt exponents; f07 has in-panel contrasts and f08 has leading-zero noise ticks. The nine pre-existing figures retain byte-for-byte identical recorded plotted data relative to the prior commit.
+
+All 51 pinned inputs verify. A deliberate in-memory bad-tensor-hash check rejected the load, with no file modified. A separate fresh output build exited 0 and reproduced all ten PNGs, artist records and figure_values.csv byte-for-byte. Package Ruff and syntax checks pass. Repository-wide Ruff still reports 623 findings outside this package; full pytest remains excluded because it invokes forbidden solvers/estimators. No main.tex, results/, experiment code or untracked evidence was modified. No push was performed.

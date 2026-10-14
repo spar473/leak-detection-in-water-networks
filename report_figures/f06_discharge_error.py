@@ -50,7 +50,9 @@ def build(out_dir):
         ax.xaxis.set_minor_locator(NullLocator())
         vals = d[(d.panel == panel) & ~d.series_id.str.endswith((":p90", ":p95"))].plot_x
         ax.set_xlim(0, vals.max() * 1.12)
-        ticks = [0, 0.001, 0.01, 0.1, 1, 10] if i == 0 else [0, 0.0001, 0.001, 0.01, 0.1, 1]
+        # The previous zero tick represented exact zero on a symmetric-log axis, not a floor.
+        # Remove its tick label while preserving all zero-valued observations.
+        ticks = [0.001, 0.01, 0.1, 1, 10] if i == 0 else [0.0001, 0.001, 0.01, 0.1, 1]
         ticks = [v for v in ticks if v <= ax.get_xlim()[1]]
         ax.set_xticks(ticks, [f"{v:g}" for v in ticks])
         ax.set_xlabel("Relative discharge error" if i == 0 else "Absolute discharge error (L/s)")
