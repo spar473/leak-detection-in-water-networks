@@ -73,7 +73,9 @@ def build(out_dir):
     ]
     handles += [
         Line2D([], [], color=C["grey"], ls="-.", label="All nine truths + random fill"),
-        Line2D([], [], color=C["navy"], ls="none", marker="D", mfc="white", label="Retained pools; p5–p95"),
+        Line2D(
+            [], [], color=C["navy"], ls="none", marker="D", mfc="white", label="Pre-declared nested pools;\n5th–95th pct. of random pools"
+        ),
         Line2D([], [], color=C["grey"], ls=":", label="Chance 1/P"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.53, 1.01), ncol=3, columnspacing=0.8, handlelength=1.6)

@@ -9,7 +9,7 @@ Potential destination: results/archive/figures_pre_final/. Preserve each package
 | `results/final/report_figures_pass02_20261013` | 7.04 | 99 | authority_2 | 4 |
 | `results/final/report_poster_figures_20261007` | 6.52 | 83 | No direct input in this package | 11 |
 | `results/final/report_poster_figures_20261007_v2` | 22.72 | 127 | No direct input in this package | 9 |
-| `results/final_report_figures_20261007_v1` | 29.37 | 138 | No direct input in this package | 21 |
+| `results/final_report_figures_20261007_v1` | 29.37 | 138 | development_authority | 23 |
 | `results/final_report_figures_20261010_a4` | 10.11 | 58 | discharge, groups, subsets, authority_0 | 14 |
 | `results/final_report_figures_20261010_v3` | 5.32 | 32 | No direct input in this package | 12 |
 | `results/final_report_figures_20261011_pilot_v1` | 54.85 | 311 | workflow | 6 |

@@ -163,6 +163,8 @@ def save(fig, out_dir, stem, source_key=None):
     )
     if hasattr(fig, "_signature_plot"):
         meta["signature_plot"] = fig._signature_plot
+    if hasattr(fig, "_data_plot"):
+        meta["data_plot"] = fig._data_plot
     (out / f"{stem}.artists.json").write_text(json.dumps(meta, indent=2), encoding="utf-8", newline="\n")
     plt.close(fig)
     return meta

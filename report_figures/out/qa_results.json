@@ -3,6 +3,7 @@
   "figures": {
     "f02_methodology_workflow": {
       "status": "OK",
+      "caption_words": 34,
       "width_mm": 144.00000000001666,
       "height_mm": 54.999999999991665,
       "jargon": [],
@@ -22,12 +23,15 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 0
     },
     "f03_networks": {
       "status": "OK",
+      "caption_words": 51,
       "width_mm": 144.00000000001666,
       "height_mm": 70.00000000000222,
       "jargon": [],
@@ -47,12 +51,15 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 0
     },
     "f04_signatures": {
       "status": "OK",
+      "caption_words": 57,
       "width_mm": 144.00000000001666,
       "height_mm": 89.99999999999278,
       "jargon": [],
@@ -64,36 +71,43 @@
         {
           "name": "/BYJABP+TimesNewRomanPS-BoldMT",
           "truetype_embedded": true
+        },
+        {
+          "name": "/OAWOZH+TimesNewRomanPS-ItalicMT",
+          "truetype_embedded": true
         }
       ],
       "fonts_ok": true,
       "source_points_match": true,
       "source_errors": [],
-      "min_font_pt": 8.0,
+      "min_font_pt": 7.0,
       "ascii_numeric_minus": [],
       "signature_checks": {
         "heatmap": true,
         "sensor_rug": true,
         "truth_rug": true,
+        "display_policy": true,
         "state_0_cosine_equivalence": true,
-        "cdf_1": true,
-        "cdf_2": true,
         "state_1_cosine_equivalence": true,
-        "cdf_3": true,
-        "cdf_4": true,
         "state_2_cosine_equivalence": true,
-        "cdf_5": true,
-        "cdf_6": true,
-        "closest_truth_pair": true,
-        "profiles": true,
-        "difference": true
+        "censored_cdf_0": true,
+        "censored_cdf_1": true,
+        "pair_0": true,
+        "profiles_0": true,
+        "difference_0": true,
+        "pair_1": true,
+        "profiles_1": true,
+        "difference_1": true
       },
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 0
     },
     "f05_fidelity_cost": {
       "status": "OK",
+      "caption_words": 53,
       "width_mm": 144.00000000001666,
       "height_mm": 70.00000000000222,
       "jargon": [],
@@ -113,12 +127,15 @@
       "min_font_pt": 7.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 4
     },
     "f06_discharge_error": {
       "status": "OK",
+      "caption_words": 50,
       "width_mm": 144.00000000001666,
       "height_mm": 70.00000000000222,
       "jargon": [],
@@ -138,12 +155,15 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 988
     },
     "f07_candidate_pool": {
       "status": "OK",
+      "caption_words": 51,
       "width_mm": 144.00000000001666,
       "height_mm": 70.00000000000222,
       "jargon": [],
@@ -163,12 +183,15 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 1038
     },
     "f08_truth_groups": {
       "status": "OK",
+      "caption_words": 54,
       "width_mm": 144.00000000001666,
       "height_mm": 118.00000000000779,
       "jargon": [],
@@ -188,12 +211,15 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 72
     },
     "f09_snr_accuracy": {
       "status": "OK",
+      "caption_words": 53,
       "width_mm": 144.00000000001666,
       "height_mm": 118.00000000000779,
       "jargon": [],
@@ -213,12 +239,15 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 136
     },
     "f10_sensor_subsets": {
       "status": "OK",
+      "caption_words": 53,
       "width_mm": 144.00000000001666,
       "height_mm": 70.00000000000222,
       "jargon": [],
@@ -238,12 +267,15 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 74
     },
     "f11_coverage_burden": {
       "status": "OK",
+      "caption_words": 50,
       "width_mm": 144.00000000001666,
       "height_mm": 70.00000000000222,
       "jargon": [],
@@ -263,9 +295,135 @@
       "min_font_pt": 8.0,
       "ascii_numeric_minus": [],
       "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
       "raster_images": [],
       "clipped_text": [],
       "points_checked": 98
+    },
+    "f12_reduction_sequence": {
+      "status": "OK",
+      "caption_words": 58,
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "operation_sequence": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "points_checked": 1220
+    },
+    "f13_forward_verification": {
+      "status": "OK",
+      "caption_words": 59,
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "head_parity": true,
+        "column_mae": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "points_checked": 0
+    },
+    "f14_leak_size": {
+      "status": "OK",
+      "caption_words": 55,
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        },
+        {
+          "name": "/BYJABP+TimesNewRomanPS-BoldMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "accuracy_0": true,
+        "accuracy_1": true,
+        "response_errors_0": true,
+        "response_errors_1": true,
+        "response_errors_2": true,
+        "response_medians": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "points_checked": 0
+    },
+    "f15_lit_evaluation_design": {
+      "status": "OK",
+      "caption_words": 51,
+      "width_mm": 144.00000000001666,
+      "height_mm": 75.0000000000175,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BYJABP+TimesNewRomanPSMT",
+          "truetype_embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 8.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "literature_coordinates": true,
+        "sensor_shading": true,
+        "study_coordinates": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "points_checked": 0
     }
   }
 }

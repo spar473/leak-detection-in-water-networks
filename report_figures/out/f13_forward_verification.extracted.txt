@@ -1,0 +1,23 @@
+−0.10 −0.05 0
+EPANET source-referenced head (m)
+−0.10
+−0.05
+0
+Local source-referenced head (m)
+Normalised MAE: 0.146%
+Flow directions: 61/61 matched
+(a)  Head comparison
+1:1 reference
+1 10 20 30 44
+Candidate position
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30Column normalised MAE (%)
+Matrix difference: 0.201%
+Minimum cosine: 0.999999998
+Noiseless NNLS recovery: 30/44
+(b)  Sensitivity comparison

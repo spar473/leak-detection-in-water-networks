@@ -40,7 +40,7 @@ def main():
 
     write(out)
     # Check the current captions/snippets together with the current exports.
-    run(out)
+    qa_results = run(out)
     with (out / "pdf_sha256.csv").open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["pdf", "sha256"])
@@ -55,7 +55,9 @@ def main():
     }
     (out / "output_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
     print("Outputs:", out)
-    return 2 if any(v.startswith("STOPPED") for v in statuses.values()) else 0
+    if any(v.startswith("STOPPED") for v in statuses.values()):
+        return 2
+    return 0 if all(r["status"] == "OK" for r in qa_results.values()) else 1
 
 
 if __name__ == "__main__":

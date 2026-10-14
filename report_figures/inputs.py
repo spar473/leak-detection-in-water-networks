@@ -11,6 +11,29 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LOCK = json.loads((HERE / "input_lock.json").read_text(encoding="utf-8"))
 
+# Paths and SHA-256 values for these groups are in the same immutable runtime lock.
+ADDITIONAL_FIGURE_INPUTS = {
+    "f12_reduction_sequence": (
+        "reduction_operations",
+        "reduction_statistics",
+        "reduction_curve",
+        "reduction_gate",
+        "hydraulic_summary",
+        "exact_nodes",
+        "exact_pipes",
+    ),
+    "f13_forward_verification": (
+        "epanet_heads",
+        "epanet_pipes",
+        "epanet_summary",
+        "epanet_columns",
+        "epanet_sensitivity_summary",
+        "epanet_inverse",
+    ),
+    "f14_leak_size": ("leak_accuracy", "leak_signals", "leak_trials", "signature_tensor", "signature_states", "signature_columns"),
+    "f15_lit_evaluation_design": ("literature_design",),
+}
+
 
 class FigureStopped(RuntimeError):
     """A declared data or numerical stop condition prevents this figure."""

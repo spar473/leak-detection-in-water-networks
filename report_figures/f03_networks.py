@@ -70,7 +70,7 @@ def build(out_dir):
     overlap = (marker("s", C["azure"]), marker("o", C["coral"], 2.4))
     fig.legend(
         [marker("^", C["lavender"]), marker("s", C["azure"]), marker("o", C["coral"]), overlap],
-        ["Source", "Sensors (12)", "Truth sites (9)", "Sensor + truth (4)"],
+        ["Source", "Sensors (12)", "Truth sites (9)", "Truth at a sensor (4 of 9)"],
         handler_map={tuple: HandlerTuple(ndivide=1)},
         loc="lower center",
         bbox_to_anchor=(0.53, 0.045),

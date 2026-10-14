@@ -1,6 +1,7 @@
 """Port retained on/off-active-sensor curves and individual subset dots."""
 
 from inputs import frame
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from style import C, canvas, heading, percent, points, save
 
@@ -44,8 +45,13 @@ def build(out_dir):
         handles=[
             Line2D([], [], color=C["navy"], marker="o", label="Truth on an active sensor"),
             Line2D([], [], color=C["azure"], marker="s", mec=C["navy"], label="Truth off the active sensors"),
-            Line2D([], [], ls="none", marker="o", mfc="white", color=C["grey"], label="Individual subsets"),
+            (
+                Line2D([], [], ls="none", marker="o", mfc="white", color=C["grey"]),
+                Line2D([], [], ls="none", marker="s", mfc="white", color=C["grey"]),
+            ),
         ],
+        labels=["Truth on an active sensor", "Truth off the active sensors", "Individual subsets (open markers)"],
+        handler_map={tuple: HandlerTuple(ndivide=None)},
         loc="upper center",
         bbox_to_anchor=(0.53, 1.0),
         ncol=2,

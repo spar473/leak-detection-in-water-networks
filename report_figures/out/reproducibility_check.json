@@ -1,6 +1,4 @@
 {
-  "date": "2026-10-14",
-  "exit_code": 0,
   "figure_values_byte_identical": true,
   "artist_records_identical": true,
   "png_previews_byte_identical": true,
@@ -14,6 +12,12 @@
     "f08_truth_groups",
     "f09_snr_accuracy",
     "f10_sensor_subsets",
-    "f11_coverage_burden"
-  ]
+    "f11_coverage_burden",
+    "f12_reduction_sequence",
+    "f13_forward_verification",
+    "f14_leak_size",
+    "f15_lit_evaluation_design"
+  ],
+  "exit_code": 0,
+  "date": "2026-10-14"
 }

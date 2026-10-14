@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-14T14:19:52.416748</dc:date>
+    <dc:date>2026-10-14T15:22:18.386288</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -634,9 +634,9 @@ L 402.066142 150.80315
   </g>
   <g id="legend_1">
    <g id="line2d_45">
-    <path d="M 119.387032 10
-L 127.387032 10
-L 135.387032 10
+    <path d="M 94.064532 10
+L 102.064532 10
+L 110.064532 10
 " style="fill: none; stroke: #0c0c48; stroke-width: 1.1; stroke-linecap: square"/>
     <defs>
      <path id="m1302314fbe" d="M 0 1.75
@@ -652,16 +652,16 @@ z
 " style="stroke: #0c0c48"/>
     </defs>
     <g>
-     <use xlink:href="#m1302314fbe" x="127.387032" y="10" style="fill: #0c0c48; stroke: #0c0c48"/>
+     <use xlink:href="#m1302314fbe" x="102.064532" y="10" style="fill: #0c0c48; stroke: #0c0c48"/>
     </g>
    </g>
    <g id="text_19">
-    <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: start" x="139.387032" y="12.8" transform="rotate(-0 139.387032 12.8)">Truth on an active sensor</text>
+    <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: start" x="114.064532" y="12.8" transform="rotate(-0 114.064532 12.8)">Truth on an active sensor</text>
    </g>
    <g id="line2d_46">
-    <path d="M 119.387032 21.31125
-L 127.387032 21.31125
-L 135.387032 21.31125
+    <path d="M 94.064532 21.31125
+L 102.064532 21.31125
+L 110.064532 21.31125
 " style="fill: none; stroke: #00caef; stroke-width: 1.1; stroke-linecap: square"/>
     <defs>
      <path id="m752b39f618" d="M -1.75 1.75
@@ -672,11 +672,11 @@ z
 " style="stroke: #0c0c48; stroke-linejoin: miter"/>
     </defs>
     <g>
-     <use xlink:href="#m752b39f618" x="127.387032" y="21.31125" style="fill: #00caef; stroke: #0c0c48; stroke-linejoin: miter"/>
+     <use xlink:href="#m752b39f618" x="102.064532" y="21.31125" style="fill: #00caef; stroke: #0c0c48; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_20">
-    <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: start" x="139.387032" y="24.11125" transform="rotate(-0 139.387032 24.11125)">Truth off the active sensors</text>
+    <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: start" x="114.064532" y="24.11125" transform="rotate(-0 114.064532 24.11125)">Truth off the active sensors</text>
    </g>
    <g id="line2d_47">
     <defs>
@@ -693,11 +693,24 @@ z
 " style="stroke: #62627a"/>
     </defs>
     <g>
-     <use xlink:href="#m9b6bf1cbc4" x="243.295782" y="10" style="fill: #ffffff; stroke: #62627a"/>
+     <use xlink:href="#m9b6bf1cbc4" x="213.173282" y="10" style="fill: #ffffff; stroke: #62627a"/>
+    </g>
+   </g>
+   <g id="line2d_48">
+    <defs>
+     <path id="m1358165579" d="M -1.75 1.75
+L 1.75 1.75
+L 1.75 -1.75
+L -1.75 -1.75
+z
+" style="stroke: #62627a; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m1358165579" x="222.773282" y="10" style="fill: #ffffff; stroke: #62627a; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_21">
-    <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: start" x="255.295782" y="12.8" transform="rotate(-0 255.295782 12.8)">Individual subsets</text>
+    <text style="fill: #0c0c48; font: 8px 'Times New Roman'; text-anchor: start" x="229.973282" y="12.8" transform="rotate(-0 229.973282 12.8)">Individual subsets (open markers)</text>
    </g>
   </g>
  </g>
