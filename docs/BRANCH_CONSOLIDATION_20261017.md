@@ -87,7 +87,7 @@ the project environment and dependency locks are unchanged.
 | Compact subproject Ruff and deterministic baseline example | Passed |
 | Compact subproject full pytest | 141 passed, 14 warnings in 590.80 s |
 | Protected Git blobs, imported results, archived docs, compact subtree | All match; zero mismatches |
-| Git diff whitespace checks | Passed |
+| Wrap-up whitespace diff against `7eacf26` | Passed |
 
 The working checkout has ignored/local retained files and byte representations
 that differ from a fresh Git checkout. The candidate's additional pre-existing
@@ -101,6 +101,10 @@ They are reported as failures, without modifying their expected values.
 No clean full-suite or repository-wide lint claim is made. Addressing the
 pre-existing evidence distribution, numerical environment, frozen-source
 contracts, or NNLS iteration policy requires a separate research decision.
+The full comparison against old `main` also reports inherited whitespace in
+historical Markdown, extracted text, patches, and PDF artifacts treated as text.
+The wrap-up introduces none of these findings; retained evidence is not changed
+to suppress them.
 
 ## Local verification receipts
 
