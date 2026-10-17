@@ -11,29 +11,54 @@ import joblib
 import numpy as np
 import pandas as pd
 from research_pipeline.benchmark import mean_confidence_interval
+from research_pipeline.common import compute_or_load_full_sensitivity, load_network_data
 from research_pipeline.stacked_reranker import (
+    COUNT_MODEL_NAMES,
+    COUNT_MODEL_SELECTION_PRIORITY,
+    StackedLeakReranker,
+    add_sensitivity_correlation_feature,
     calibrate_count_threshold,
     evaluate_reranker,
-    fit_stacked_reranker,
+    fit_cross_fitted_stacked_reranker,
 )
 from run_nonlinear_refinement_benchmark import run_benchmark, write_benchmark_outputs
 
 DEFAULT_NETWORK = "data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json"
-DEFAULT_OUTPUT = "results/current/titahi_bay_gloaming_hill_n45_sensors12/stacked_reranker"
+DEFAULT_OUTPUT = "results/current/titahi_bay_gloaming_hill_n45_sensors12/stacked_reranker_expanded_fresh_holdout"
+
+
+def load_inference_sensitivity(network_name: str, cache_dir: Path) -> np.ndarray:
+    network_path = Path.cwd() / network_name
+    network = load_network_data(network_path)
+    sensor_nodes = [int(node) for node in network.raw.get("metadata", {}).get("sensor_nodes", [])]
+    if not sensor_nodes:
+        raise ValueError("The network metadata does not define sensor_nodes")
+    sensor_indices = [network.id_to_index[node] for node in sensor_nodes]
+    return compute_or_load_full_sensitivity(network_path, cache_dir, epsilon=1e-5)[sensor_indices, :]
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--network", default=DEFAULT_NETWORK)
     parser.add_argument("--output-dir", default=DEFAULT_OUTPUT)
-    parser.add_argument("--train-seeds", type=int, nargs="+", default=[10_001, 10_002, 10_003])
-    parser.add_argument("--calibration-seeds", type=int, nargs="+", default=[11_001, 11_002])
-    parser.add_argument("--test-seeds", type=int, nargs="+", default=[101, 202, 303, 404, 505])
-    parser.add_argument("--train-trials-per-condition", type=int, default=4)
-    parser.add_argument("--calibration-trials-per-condition", type=int, default=3)
-    parser.add_argument("--test-trials-per-condition", type=int, default=5)
+    parser.add_argument("--train-seeds", type=int, nargs="+", default=list(range(10_001, 10_009)))
+    parser.add_argument("--calibration-seeds", type=int, nargs="+", default=list(range(11_001, 11_007)))
+    parser.add_argument(
+        "--test-seeds",
+        type=int,
+        nargs="+",
+        default=list(range(15_001, 15_011)),
+    )
+    parser.add_argument("--train-trials-per-condition", type=int, default=8)
+    parser.add_argument("--calibration-trials-per-condition", type=int, default=10)
+    parser.add_argument("--test-trials-per-condition", type=int, default=10)
     parser.add_argument("--noise-levels", type=float, nargs="+", default=[0.0, 0.01, 0.05])
-    parser.add_argument("--candidate-k", type=int, default=8)
+    parser.add_argument(
+        "--candidate-k",
+        type=int,
+        default=10,
+        help="Maximum shortlist used to generate reusable candidate fits; select a smaller operating k on calibration data.",
+    )
     parser.add_argument("--ridge-alpha", type=float, default=1e-12)
     parser.add_argument("--max-nfev", type=int, default=20)
     parser.add_argument("--fit-pressure-bias", action="store_true")
@@ -44,6 +69,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--truth-max-attempts", type=int, default=5)
     parser.add_argument("--bootstrap-resamples", type=int, default=1_000)
     parser.add_argument("--model-seed", type=int, default=20260701)
+    parser.add_argument("--count-models", nargs="+", choices=COUNT_MODEL_NAMES, default=list(COUNT_MODEL_NAMES))
+    parser.add_argument(
+        "--reuse-development-features-from",
+        type=Path,
+        help="Reuse train/calibration candidate CSVs from a completed compatible run; test features are always regenerated.",
+    )
+    parser.add_argument(
+        "--cross-fit-folds",
+        type=int,
+        default=4,
+        help="Seed-grouped training folds; fold models are averaged on calibration and test cases.",
+    )
     return parser.parse_args()
 
 
@@ -161,27 +198,84 @@ def main() -> None:
     work_dir = output_dir / "hydraulic_cache"
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    _, train_candidates = generate_split(
-        args,
-        seeds=list(args.train_seeds),
-        trials_per_condition=args.train_trials_per_condition,
-        work_dir=work_dir,
-    )
-    _, calibration_candidates = generate_split(
-        args,
-        seeds=list(args.calibration_seeds),
-        trials_per_condition=args.calibration_trials_per_condition,
-        work_dir=work_dir,
-    )
+    if args.reuse_development_features_from is None:
+        _, train_candidates = generate_split(
+            args,
+            seeds=list(args.train_seeds),
+            trials_per_condition=args.train_trials_per_condition,
+            work_dir=work_dir,
+        )
+        _, calibration_candidates = generate_split(
+            args,
+            seeds=list(args.calibration_seeds),
+            trials_per_condition=args.calibration_trials_per_condition,
+            work_dir=work_dir,
+        )
+    else:
+        reuse_dir = Path.cwd() / args.reuse_development_features_from
+        train_candidates = pd.read_csv(reuse_dir / "train_candidate_features.csv")
+        calibration_candidates = pd.read_csv(reuse_dir / "calibration_candidate_features.csv")
+        reused_seed_sets = [
+            set(train_candidates["seed"].to_numpy(dtype=int)),
+            set(calibration_candidates["seed"].to_numpy(dtype=int)),
+        ]
+        expected_seed_sets = [set(args.train_seeds), set(args.calibration_seeds)]
+        if reused_seed_sets != expected_seed_sets:
+            raise ValueError("Reused development feature seeds do not match --train-seeds/--calibration-seeds")
     test_artifacts, test_candidates = generate_split(
         args,
         seeds=list(args.test_seeds),
         trials_per_condition=args.test_trials_per_condition,
         work_dir=work_dir,
     )
+    sensitivity = load_inference_sensitivity(args.network, work_dir / "cache")
+    train_candidates = add_sensitivity_correlation_feature(train_candidates, sensitivity)
+    calibration_candidates = add_sensitivity_correlation_feature(calibration_candidates, sensitivity)
+    test_candidates = add_sensitivity_correlation_feature(test_candidates, sensitivity)
 
-    model = fit_stacked_reranker(train_candidates, random_state=args.model_seed)
-    calibration_curve = calibrate_count_threshold(model, calibration_candidates)
+    fitted_models: dict[str, StackedLeakReranker] = {}
+    calibration_curves: list[pd.DataFrame] = []
+    cross_fit_frames: list[pd.DataFrame] = []
+    calibration_rows: list[dict[str, object]] = []
+    for offset, count_model_name in enumerate(args.count_models):
+        candidate_model, candidate_oof = fit_cross_fitted_stacked_reranker(
+            train_candidates,
+            count_model_name=count_model_name,
+            n_splits=args.cross_fit_folds,
+            random_state=args.model_seed + 100 * offset,
+        )
+        candidate_curve = calibrate_count_threshold(candidate_model, calibration_candidates)
+        best = candidate_curve.iloc[0]
+        calibration_rows.append(
+            {
+                "count_model": count_model_name,
+                "selected_threshold": float(candidate_model.count_threshold),
+                "calibration_score": float(best["calibration_score"]),
+                "exact_support_rate": float(best["exact_support_rate"]),
+                "leak_count_accuracy": float(best["leak_count_accuracy"]),
+                "one_leak_recall": float(best["one_leak_recall"]),
+                "two_leak_recall": float(best["two_leak_recall"]),
+                "mean_graph_distance": float(best["mean_graph_distance"]),
+                "selection_priority": COUNT_MODEL_SELECTION_PRIORITY[count_model_name],
+            }
+        )
+        candidate_curve.insert(0, "count_model", count_model_name)
+        candidate_oof.insert(0, "count_model", count_model_name)
+        calibration_curves.append(candidate_curve)
+        cross_fit_frames.append(candidate_oof)
+        fitted_models[count_model_name] = candidate_model
+
+    calibration_comparison = pd.DataFrame(calibration_rows).sort_values(
+        ["calibration_score", "exact_support_rate", "selection_priority"],
+        ascending=[False, False, True],
+    )
+    selected_count_model = str(calibration_comparison.iloc[0]["count_model"])
+    calibration_comparison["selected"] = calibration_comparison["count_model"] == selected_count_model
+    model = fitted_models[selected_count_model]
+    calibration_curve = next(
+        curve for curve in calibration_curves if str(curve.iloc[0]["count_model"]) == selected_count_model
+    )
+    cross_fit_predictions = pd.concat(cross_fit_frames, ignore_index=True, sort=False)
     start = time.perf_counter()
     predictions = evaluate_reranker(model, test_candidates)
     reranking_runtime = time.perf_counter() - start
@@ -197,7 +291,10 @@ def main() -> None:
     bic_overall = test_artifacts[3]
     bic_nonlinear = bic_overall.loc[bic_overall["method"] == "Nonlinear refinement", :].iloc[0]
     summary = {
-        "model": "standardised logistic count classifier plus candidate-set classifier",
+        "model": f"seed-grouped cross-fitted {selected_count_model} count classifier plus logistic candidate-set classifier",
+        "count_models_compared": args.count_models,
+        "selected_count_model": selected_count_model,
+        "cross_fit_folds": args.cross_fit_folds,
         "candidate_k": args.candidate_k,
         "train_seeds": args.train_seeds,
         "calibration_seeds": args.calibration_seeds,
@@ -222,6 +319,12 @@ def main() -> None:
     train_candidates.to_csv(output_dir / "train_candidate_features.csv", index=False)
     calibration_candidates.to_csv(output_dir / "calibration_candidate_features.csv", index=False)
     test_candidates.to_csv(output_dir / "test_candidate_features.csv", index=False)
+    cross_fit_predictions.to_csv(output_dir / "cross_fit_predictions.csv", index=False)
+    calibration_comparison.to_csv(output_dir / "count_model_calibration_comparison.csv", index=False)
+    pd.concat(calibration_curves, ignore_index=True).to_csv(
+        output_dir / "all_count_threshold_calibration.csv",
+        index=False,
+    )
     calibration_curve.to_csv(output_dir / "count_threshold_calibration.csv", index=False)
     predictions.to_csv(output_dir / "stacked_test_predictions.csv", index=False)
     condition_summary.to_csv(output_dir / "stacked_condition_summary.csv", index=False)

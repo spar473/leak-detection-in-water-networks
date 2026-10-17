@@ -1,0 +1,73 @@
+{
+  "status": "development_selection_only",
+  "warning": "The 15001-15010 holdout was not used because it has already been inspected.",
+  "next_confirmation_seeds": [
+    16001,
+    16002,
+    16003,
+    16004,
+    16005,
+    16006,
+    16007,
+    16008,
+    16009,
+    16010
+  ],
+  "train_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008
+  ],
+  "calibration_seeds": [
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006
+  ],
+  "base_k": 8,
+  "expanded_k": 10,
+  "recall_target": 0.95,
+  "selected_expansion_threshold": 0.46,
+  "base_count_threshold": 0.7000000000000001,
+  "expanded_count_threshold": 0.7000000000000001,
+  "fixed_base_calibration": {
+    "cases": 360,
+    "shortlist_recall": 0.8361111111111111,
+    "expansion_rate": 0.0,
+    "mean_candidate_fits": 33.16388888888889,
+    "exact_support_rate": 0.425,
+    "leak_count_accuracy": 0.7527777777777778,
+    "one_leak_recall": 0.9555555555555556,
+    "two_leak_recall": 0.55,
+    "mean_graph_distance": 0.8472222222222222
+  },
+  "adaptive_calibration": {
+    "cases": 360,
+    "shortlist_recall": 0.9555555555555556,
+    "expansion_rate": 0.45555555555555555,
+    "mean_candidate_fits": 40.75833333333333,
+    "exact_support_rate": 0.45555555555555555,
+    "leak_count_accuracy": 0.7555555555555555,
+    "one_leak_recall": 0.9777777777777777,
+    "two_leak_recall": 0.5333333333333333,
+    "mean_graph_distance": 0.7305555555555555
+  },
+  "fixed_expanded_calibration": {
+    "cases": 360,
+    "shortlist_recall": 1.0,
+    "expansion_rate": 1.0,
+    "mean_candidate_fits": 50.48888888888889,
+    "exact_support_rate": 0.45555555555555555,
+    "leak_count_accuracy": 0.75,
+    "one_leak_recall": 0.9722222222222222,
+    "two_leak_recall": 0.5277777777777778,
+    "mean_graph_distance": 0.7361111111111112
+  }
+}

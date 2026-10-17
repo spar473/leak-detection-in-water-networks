@@ -1,0 +1,81 @@
+{
+  "model": "seed-grouped cross-fitted logistic count classifier plus logistic candidate-set classifier",
+  "count_models_compared": [
+    "logistic",
+    "shrinkage_lda",
+    "knn",
+    "random_forest"
+  ],
+  "selected_count_model": "logistic",
+  "cross_fit_folds": 4,
+  "candidate_k": 10,
+  "train_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008
+  ],
+  "calibration_seeds": [
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006
+  ],
+  "test_seeds": [
+    15001,
+    15002,
+    15003,
+    15004,
+    15005,
+    15006,
+    15007,
+    15008,
+    15009,
+    15010
+  ],
+  "train_cases": 384,
+  "calibration_cases": 360,
+  "test_cases": 600,
+  "candidate_training_rows": 19373,
+  "selected_count_threshold": 0.7000000000000001,
+  "stacked_test": {
+    "cases": 600,
+    "exact_support_rate": 0.405,
+    "leak_count_accuracy": 0.7166666666666667,
+    "mean_graph_distance": 0.6533333333333333
+  },
+  "bic_test": {
+    "exact_support_rate": 0.365,
+    "leak_count_accuracy": 0.6866666666666666,
+    "mean_graph_distance": 0.8866666666666667,
+    "mean_hydraulic_runtime_s": 2.0070862894999664
+  },
+  "stacked_reranking_runtime_s": 8.605234000002383,
+  "stacked_reranking_mean_runtime_s": 0.01434205666667064,
+  "paired_stacked_minus_bic": {
+    "cases": 600,
+    "exact_support_difference": {
+      "mean": 0.04,
+      "ci95_low": 0.011666666666666667,
+      "ci95_high": 0.07333333333333333
+    },
+    "leak_count_accuracy_difference": {
+      "mean": 0.03,
+      "ci95_low": -0.021666666666666667,
+      "ci95_high": 0.07833333333333334
+    },
+    "graph_error_reduction": {
+      "mean": 0.23333333333333334,
+      "ci95_low": 0.09495833333333337,
+      "ci95_high": 0.37337499999999996
+    },
+    "exact_wins": 62,
+    "exact_losses": 38
+  }
+}

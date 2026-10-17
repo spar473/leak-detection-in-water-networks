@@ -2,10 +2,12 @@ import unittest
 
 import pandas as pd
 from research_pipeline.stacked_reranker import (  # noqa: E402
+    COUNT_MODEL_NAMES,
     RANK_FEATURES,
     calibrate_count_threshold,
     count_feature_frame,
     evaluate_reranker,
+    fit_cross_fitted_stacked_reranker,
     fit_stacked_reranker,
 )
 
@@ -18,6 +20,10 @@ def synthetic_candidates() -> pd.DataFrame:
             for option in range(2):
                 exact = int(candidate_count == true_count and option == 0)
                 residual = 0.2 if exact else (0.8 if candidate_count != true_count else 1.2)
+                if candidate_count == 1:
+                    candidate_nodes = (0,) if option == 0 else (2,)
+                else:
+                    candidate_nodes = (0, 1) if option == 0 else (2, 3)
                 row = {
                     "case_id": f"case-{case_number}",
                     "seed": case_number // 2,
@@ -25,7 +31,8 @@ def synthetic_candidates() -> pd.DataFrame:
                     "noise_level": 0.01,
                     "true_leak_count": true_count,
                     "candidate_count": candidate_count,
-                    "candidate_indices": f"{candidate_count};{option}",
+                    "true_indices": "0" if true_count == 1 else "0;1",
+                    "candidate_indices": ";".join(map(str, candidate_nodes)),
                     "candidate_rates": "0.1" if candidate_count == 1 else "0.1;0.2",
                     "exact_candidate": exact,
                     "candidate_graph_error": 0.0 if exact else 2.0,
@@ -69,6 +76,30 @@ class StackedRerankerTests(unittest.TestCase):
         self.assertFalse(curve.empty)
         self.assertGreaterEqual(float(predictions["leak_count_correct"].mean()), 0.9)
         self.assertGreaterEqual(float(predictions["exact_support_hit"].mean()), 0.9)
+
+    def test_cross_fitting_keeps_each_seed_in_one_validation_fold(self):
+        candidates = synthetic_candidates()
+        model, out_of_fold = fit_cross_fitted_stacked_reranker(candidates, n_splits=3, random_state=7)
+        predictions = evaluate_reranker(model, candidates)
+
+        fold_counts = out_of_fold.groupby(["stage", "seed"])["fold"].nunique()
+        self.assertTrue((fold_counts == 1).all())
+        self.assertFalse(out_of_fold["probability"].isna().any())
+        self.assertTrue(out_of_fold["probability"].between(0.0, 1.0).all())
+        self.assertGreaterEqual(float(predictions["leak_count_correct"].mean()), 0.8)
+        self.assertGreaterEqual(float(predictions["exact_support_hit"].mean()), 0.8)
+
+    def test_cross_fitting_rejects_more_folds_than_training_seeds(self):
+        with self.assertRaisesRegex(ValueError, "unique training seeds"):
+            fit_cross_fitted_stacked_reranker(synthetic_candidates(), n_splits=7, random_state=7)
+
+    def test_supported_count_models_produce_probabilities(self):
+        candidates = synthetic_candidates()
+        for model_name in COUNT_MODEL_NAMES:
+            with self.subTest(model_name=model_name):
+                model = fit_stacked_reranker(candidates, count_model_name=model_name, random_state=7)
+                predictions = evaluate_reranker(model, candidates)
+                self.assertTrue(predictions["probability_two_leaks"].between(0.0, 1.0).all())
 
 
 if __name__ == "__main__":

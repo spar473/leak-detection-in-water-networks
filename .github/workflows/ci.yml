@@ -22,3 +22,21 @@ jobs:
       - run: python -m compileall -q scripts inverse-model forward-model-refined
       - run: python -m ruff check scripts/run_canonical_benchmark.py scripts/run_nonlinear_refinement_benchmark.py scripts/research_pipeline/benchmark.py scripts/research_pipeline/nonlinear_refinement.py tests/test_benchmark_metrics.py tests/test_full_experiment_summary.py tests/test_hydraulic_solver_inputs.py tests/test_nonlinear_refinement.py
       - run: python -m pyright scripts/run_canonical_benchmark.py scripts/run_nonlinear_refinement_benchmark.py scripts/research_pipeline/benchmark.py scripts/research_pipeline/nonlinear_refinement.py
+
+  localisation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extensions/localisation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: extensions/localisation/pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - run: python -m ruff check .
+      - run: python -m compileall -q src examples
+      - run: python examples/run_baseline.py

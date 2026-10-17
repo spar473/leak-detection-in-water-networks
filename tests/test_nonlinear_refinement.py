@@ -95,6 +95,24 @@ class NonlinearRefinementTests(unittest.TestCase):
         )
         self.assertLess(high_rank_score, low_rank_score)
 
+    def test_explicit_candidate_fit_supports_incremental_expansion(self):
+        refiner = NonlinearHydraulicRefiner(
+            FakeNonlinearSolver(),
+            np.zeros(3),
+            sensor_indices=[1, 2],
+            leak_bounds=(0.01, 0.9),
+            max_nfev=30,
+        )
+        observed, _ = refiner.simulate((2,), np.array([0.4]))
+        result = refiner.refine_candidate_sets(
+            observed,
+            np.array([0.0, 0.8, 0.7]),
+            shortlist=(1, 2),
+            candidate_sets=[(2,)],
+        )
+        self.assertEqual(len(result.candidate_fits), 1)
+        self.assertEqual(result.best_fit.nodes, (2,))
+
 
 if __name__ == "__main__":
     unittest.main()

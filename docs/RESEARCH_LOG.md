@@ -2685,3 +2685,19 @@ listed as an open item in `docs/CORRECTIONS.md`.
 which `docs/CORRECTIONS.md` cites but `**/archive/**` ignored. Checked with
 `git check-ignore` against a copy of `.gitignore`; the files still need
 `git add`. Retained result packages, LFS rules and stashes are unchanged.
+
+
+## 2026-10-17 - Final branch consolidation
+
+Consolidated the current research/report-figure baseline with the adaptive ML
+pipeline and the independently packaged localisation extensions. The latter
+retains its complete source tree and baseline history under
+`extensions/localisation/`, with a separate environment and CI job.
+No new research experiments or numerical results were produced; unit and
+integration verification passed 24 focused ML tests and 141 localisation tests.
+All 6,305 existing data, result, frozen-protocol and report-figure Git blobs
+and modes remain unchanged. Full research-suite and lint failures are
+explicitly retained, with a pre-merge comparison. Source commits, conflict
+decisions, test results and evidence-distribution limitations are recorded in
+`docs/BRANCH_CONSOLIDATION_20261017.md`. Local revised-report work, large SNR
+payloads, both stashes and all source branches are preserved.

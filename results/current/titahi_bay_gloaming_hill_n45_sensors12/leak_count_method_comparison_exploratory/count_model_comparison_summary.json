@@ -1,0 +1,104 @@
+{
+  "status": "exploratory; the existing test split has already been inspected and is not a fresh final holdout",
+  "models": [
+    "logistic",
+    "shrinkage_lda",
+    "knn",
+    "random_forest"
+  ],
+  "selected_on_calibration": "shrinkage_lda",
+  "train_seeds": [
+    12001,
+    12002,
+    12003
+  ],
+  "calibration_seeds": [
+    13001,
+    13002
+  ],
+  "test_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "comparison": [
+    {
+      "count_model": "shrinkage_lda",
+      "selected_threshold": 0.85,
+      "calibration_score": 0.48333333333333334,
+      "calibration_exact_support_rate": 0.3333333333333333,
+      "calibration_count_accuracy": 0.75,
+      "calibration_one_leak_recall": 1.0,
+      "calibration_two_leak_recall": 0.5,
+      "test_cases": 30,
+      "exact_support_rate": 0.5,
+      "leak_count_accuracy": 0.7,
+      "balanced_count_accuracy": 0.7,
+      "one_leak_recall": 1.0,
+      "two_leak_recall": 0.4,
+      "count_brier_score": 0.2194268231328028,
+      "mean_graph_distance": 0.9,
+      "selection_priority": 1,
+      "selected_on_calibration": true
+    },
+    {
+      "count_model": "random_forest",
+      "selected_threshold": 0.65,
+      "calibration_score": 0.48333333333333334,
+      "calibration_exact_support_rate": 0.3333333333333333,
+      "calibration_count_accuracy": 0.75,
+      "calibration_one_leak_recall": 1.0,
+      "calibration_two_leak_recall": 0.5,
+      "test_cases": 30,
+      "exact_support_rate": 0.5,
+      "leak_count_accuracy": 0.6666666666666666,
+      "balanced_count_accuracy": 0.6666666666666666,
+      "one_leak_recall": 1.0,
+      "two_leak_recall": 0.3333333333333333,
+      "count_brier_score": 0.20732020273500906,
+      "mean_graph_distance": 0.8333333333333334,
+      "selection_priority": 3,
+      "selected_on_calibration": false
+    },
+    {
+      "count_model": "knn",
+      "selected_threshold": 0.6,
+      "calibration_score": 0.41666666666666663,
+      "calibration_exact_support_rate": 0.3333333333333333,
+      "calibration_count_accuracy": 0.6666666666666666,
+      "calibration_one_leak_recall": 0.8333333333333334,
+      "calibration_two_leak_recall": 0.5,
+      "test_cases": 30,
+      "exact_support_rate": 0.5,
+      "leak_count_accuracy": 0.7,
+      "balanced_count_accuracy": 0.7,
+      "one_leak_recall": 1.0,
+      "two_leak_recall": 0.4,
+      "count_brier_score": 0.19682394296713895,
+      "mean_graph_distance": 0.9,
+      "selection_priority": 2,
+      "selected_on_calibration": false
+    },
+    {
+      "count_model": "logistic",
+      "selected_threshold": 0.4,
+      "calibration_score": 0.35833333333333334,
+      "calibration_exact_support_rate": 0.25,
+      "calibration_count_accuracy": 0.5833333333333334,
+      "calibration_one_leak_recall": 0.5,
+      "calibration_two_leak_recall": 0.6666666666666666,
+      "test_cases": 30,
+      "exact_support_rate": 0.5,
+      "leak_count_accuracy": 0.7333333333333333,
+      "balanced_count_accuracy": 0.7333333333333334,
+      "one_leak_recall": 0.9333333333333333,
+      "two_leak_recall": 0.5333333333333333,
+      "count_brier_score": 0.19475066385111886,
+      "mean_graph_distance": 0.9,
+      "selection_priority": 0,
+      "selected_on_calibration": false
+    }
+  ]
+}

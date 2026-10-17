@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p4p-forward-lasso-ridge-baseline"
+version = "0.1.0"
+description = "Minimal hydraulic forward model with LASSO and Ridge inverse baselines"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "autograd>=1.7,<2",
+  "joblib>=1.4,<2",
+  "numpy>=1.26,<3",
+  "pandas>=2,<4",
+  "scipy>=1.11,<2",
+  "scikit-learn>=1.4,<2",
+  "wntr>=1.5,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.0.2",
+  "ruff==0.15.20",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

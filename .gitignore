@@ -196,11 +196,24 @@ data/networks_generated_batch/
 *.tmp
 *.temp
 *.bak
+.codex_tmp/
 .tmp/
 tmp/
 temp/
 _tmp*/
 .tmp_single_network_run/
+
+# Regenerable research-pipeline intermediates
+results/**/cache/
+results/**/cache/**
+results/current/**/train_candidate_features.csv
+results/current/**/calibration_candidate_features.csv
+results/current/**/test_candidate_features.csv
+results/current/**/cross_fit_predictions.csv
+results/current/**/stacked_test_predictions.csv
+results/current/**/*_test_predictions.csv
+results/current/**/adaptive_calibration_predictions.csv
+results/current/**/*.joblib
 
 # OS files
 .DS_Store

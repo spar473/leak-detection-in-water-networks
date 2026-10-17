@@ -1,0 +1,27 @@
+{
+  "selection_split": "calibration",
+  "selected_k": 10,
+  "recall_target": 0.95,
+  "calibration_seeds": [
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006
+  ],
+  "test_seeds": [
+    15001,
+    15002,
+    15003,
+    15004,
+    15005,
+    15006,
+    15007,
+    15008,
+    15009,
+    15010
+  ],
+  "selected_k_test_all_true_shortlisted_rate": 1.0,
+  "selected_k_test_mean_candidate_fits": 50.72
+}

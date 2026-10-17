@@ -175,12 +175,21 @@ its byte-preserved protocol and closeout in the documentation archive.
 
 ## Repository map
 
+The October 2026 wrap-up combines the research, network, report-figure, and
+adaptive-ML branches. The independently packaged localisation implementation
+is retained under [`extensions/localisation/`](extensions/localisation/), with
+its own environment, tests, and provenance. See
+[`docs/BRANCH_CONSOLIDATION_20261017.md`](docs/BRANCH_CONSOLIDATION_20261017.md)
+for source commits, conflict decisions, verification, and remaining limitations.
+
 | Path | Purpose |
 | --- | --- |
 | `forward-model-refined/` | Network, hydraulic, sensitivity, and measurement code |
 | `inverse-model/` | Inverse solvers, metrics, refinement, experiments, and notebooks |
 | `scripts/` | Maintained entry points plus shared script support such as `network_generator.py` and `project_paths.py` |
 | `tests/` | Unit, integration, schema, and scientific regression tests |
+| `extensions/localisation/` | Independently packaged compact baseline, Bayesian and active/passive localisation, and L-Town adapter |
+| `report_figures/` | Retained-source final report figure package, input locks, and export QA |
 | `data/current/` | Active canonical datasets and sensor-density grid |
 | `results/current/` | Current benchmark and analysis outputs |
 | `results/representation/` | Representation-study results, audit, and candidate paper figures; see `results/README.md` |

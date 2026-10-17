@@ -392,6 +392,7 @@ def run_benchmark(
                                     ridge=ridge,
                                     network=network,
                                     leak_bounds=leak_bounds,
+                                    ridge_candidate_indices=candidate_indices,
                                 )
                             )
                     except RuntimeError:
