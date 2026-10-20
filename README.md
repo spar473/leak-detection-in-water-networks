@@ -190,7 +190,7 @@ for source commits, conflict decisions, verification, and remaining limitations.
 | `tests/` | Unit, integration, schema, and scientific regression tests |
 | `extensions/localisation/` | Independently packaged compact baseline, Bayesian and active/passive localisation, and L-Town adapter |
 | `report_figures/` | Retained-source final report figure package, input locks, and export QA |
-| `compendium/` | Research-compendium guide, content map, submission controls, and individual student files |
+| `compendium/` | Joint research-compendium guide, Canvas compliance map, meeting records, and submission controls |
 | `data/current/` | Active canonical datasets and sensor-density grid |
 | `results/current/` | Current benchmark and analysis outputs |
 | `results/representation/` | Representation-study results, audit, and candidate paper figures; see `results/README.md` |
@@ -221,8 +221,7 @@ python scripts/build_research_compendium.py
 
 Start with [`compendium/README.md`](compendium/README.md). The build records
 every included file and every omission, checks ZIP integrity and size, rejects
-Git LFS pointers, and requires substantive individual submissions from both
-`tpil529` and `spar473`. The expected final filename is
+Git LFS pointers, and produces one joint team archive. The expected final filename is
 `070_tpil529_spar473-Compendium.zip`.
 
 The root dependency files are intentionally not moved. CI and frozen research

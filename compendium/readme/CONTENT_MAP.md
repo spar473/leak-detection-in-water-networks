@@ -7,9 +7,9 @@ file manifest, and explicit omission ledger.
 
 ## 01_Project_Administration
 
-The individual Canvas submissions for `tpil529` and `spar473`, kept in separate
-folders. A joint submission must contain a substantive file for each student;
-a README placeholder does not satisfy the preflight check.
+Canvas requirement coverage, the team/contribution statement, contribution
+record, and final submission checklist. This is one joint team archive; it does
+not create separate student compendium folders.
 
 ## 02_Project_Records_and_Research
 

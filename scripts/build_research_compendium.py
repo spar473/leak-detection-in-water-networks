@@ -23,8 +23,8 @@ from pathlib import Path, PurePosixPath
 from typing import Iterable, Sequence
 
 PROJECT_NUMBER = "070"
-TEAM_USERS = ("tpil529", "spar473")
-ARCHIVE_STEM = f"{PROJECT_NUMBER}_{'_'.join(TEAM_USERS)}-Compendium"
+TEAM_USERNAMES = ("tpil529", "spar473")
+ARCHIVE_STEM = f"{PROJECT_NUMBER}_{'_'.join(TEAM_USERNAMES)}-Compendium"
 DEFAULT_OUTPUT = f"{ARCHIVE_STEM}.zip"
 CANVAS_HARD_LIMIT_BYTES = 2_000_000_000
 DEFAULT_UNCOMPRESSED_BUDGET_BYTES = 1_800_000_000
@@ -176,14 +176,23 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
 
     if path == "compendium/README.md":
         return FileDecision(path, "README.md", size_bytes, "readme", "compendium root README")
-    if path.startswith("compendium/individual-submissions/"):
-        relative = path.removeprefix("compendium/individual-submissions/")
+    if path.startswith("compendium/readme/"):
+        relative = path.removeprefix("compendium/readme/")
         return FileDecision(
             path,
-            f"01_Project_Administration/Individual_Submissions/{relative}",
+            f"00_READ_ME/{relative}",
             size_bytes,
-            "individual_submission",
-            "student-specific Canvas submission material",
+            "readme",
+            "compendium navigation and replication guidance",
+        )
+    if path.startswith("compendium/project-administration/"):
+        relative = path.removeprefix("compendium/project-administration/")
+        return FileDecision(
+            path,
+            f"01_Project_Administration/{relative}",
+            size_bytes,
+            "project_administration",
+            "Canvas compliance, team record, contribution record, or submission control",
         )
     if path.startswith("compendium/project-records/"):
         relative = path.removeprefix("compendium/project-records/")
@@ -358,21 +367,6 @@ def collect_decisions(repo_root: Path, paths: Iterable[str] | None = None) -> li
     return decisions
 
 
-def _substantive_submission_files(repo_root: Path, user: str) -> list[Path]:
-    root = repo_root / "compendium" / "individual-submissions" / user
-    if not root.exists():
-        return []
-    return sorted(
-        path
-        for path in root.rglob("*")
-        if path.is_file() and path.name.lower() not in {"readme", "readme.md", ".gitkeep"}
-    )
-
-
-def validate_individual_submissions(repo_root: Path) -> dict[str, list[Path]]:
-    return {user: _substantive_submission_files(repo_root, user) for user in TEAM_USERS}
-
-
 def is_lfs_pointer(path: Path) -> bool:
     with path.open("rb") as handle:
         return handle.read(160).startswith(b"version https://git-lfs.github.com/spec/v1")
@@ -415,21 +409,11 @@ def build_archive(
     output_path: Path,
     *,
     uncompressed_budget_bytes: int = DEFAULT_UNCOMPRESSED_BUDGET_BYTES,
-    allow_incomplete_individual_submissions: bool = False,
     allow_lfs_pointers: bool = False,
 ) -> Path:
     decisions = collect_decisions(repo_root)
     included = sorted((item for item in decisions if item.included), key=lambda item: item.archive_path or "")
     omitted = sorted((item for item in decisions if not item.included), key=lambda item: item.repository_path)
-
-    submissions = validate_individual_submissions(repo_root)
-    missing_users = [user for user, files in submissions.items() if not files]
-    if missing_users and not allow_incomplete_individual_submissions:
-        raise RuntimeError(
-            "Missing substantive individual submission for: "
-            + ", ".join(missing_users)
-            + ". Add each student's exact Canvas file or use the preview-only override."
-        )
 
     archive_paths = [item.archive_path for item in included]
     if len(archive_paths) != len(set(archive_paths)):
@@ -497,7 +481,7 @@ def build_archive(
         f"- Selected uncompressed bytes: {total_uncompressed:,}\n"
         f"- Configured uncompressed budget: {uncompressed_budget_bytes:,}\n"
         f"- Canvas hard limit checked after compression: {CANVAS_HARD_LIMIT_BYTES:,} bytes\n"
-        f"- Missing individual submissions at build: {', '.join(missing_users) if missing_users else 'none'}\n"
+        "- Submission mode: one joint team compendium; no separate student packages\n"
         f"- Materialised-LFS override used: {'yes' if allow_lfs_pointers else 'no'}\n\n"
         "The ZIP is a curated snapshot. Recover omitted tracked evidence from the recorded\n"
         "commit and consult `OMITTED_FILES.csv` for the reason each path was excluded.\n"
@@ -553,11 +537,6 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Fail before compression when selected files exceed this many bytes.",
     )
     parser.add_argument(
-        "--allow-incomplete-individual-submissions",
-        action="store_true",
-        help="Preview only: permit a README-only student submission directory.",
-    )
-    parser.add_argument(
         "--allow-lfs-pointers",
         action="store_true",
         help="Preview only: permit Git LFS pointer text in place of payloads.",
@@ -574,7 +553,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             repo_root,
             output,
             uncompressed_budget_bytes=args.uncompressed_budget_bytes,
-            allow_incomplete_individual_submissions=args.allow_incomplete_individual_submissions,
             allow_lfs_pointers=args.allow_lfs_pointers,
         )
     except (RuntimeError, subprocess.CalledProcessError) as exc:
