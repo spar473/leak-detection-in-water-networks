@@ -1,0 +1,74 @@
+{
+  "pdf_tool_version": "1.28.2",
+  "figures": {
+    "fig01_parent_exact_map": {
+      "page_count": 1,
+      "size_mm": [
+        159.99999906751842,
+        91.0000010172526
+      ],
+      "embedded_fonts": [
+        {
+          "name": "DXBWPW+DejaVuSans-Bold",
+          "type": "Type0",
+          "embedded_bytes": 7020
+        },
+        {
+          "name": "CXTBSX+DejaVuSans",
+          "type": "Type0",
+          "embedded_bytes": 13900
+        },
+        {
+          "name": "EEZAWI+DejaVuSans",
+          "type": "Type0",
+          "embedded_bytes": 3864
+        }
+      ],
+      "raster_images_in_pdf": 0,
+      "vector_drawings": 2656,
+      "svg_selectable_text_elements": 25,
+      "png_pixels": [
+        2204,
+        1253
+      ],
+      "png_dpi": 350,
+      "required_text_present": true,
+      "role_counts": {
+        "truth_discs_including_two_legend_discs": 29
+      },
+      "caption_and_figure_height_mm_in_proof": 131.4675415039062
+    },
+    "sfig01_reference_signature_alignment": {
+      "page_count": 1,
+      "size_mm": [
+        140.0000032212999,
+        88.99999927944606
+      ],
+      "embedded_fonts": [
+        {
+          "name": "JOOFAN+DejaVuSans-Bold",
+          "type": "Type0",
+          "embedded_bytes": 7696
+        },
+        {
+          "name": "GZIHUA+DejaVuSans",
+          "type": "Type0",
+          "embedded_bytes": 12240
+        }
+      ],
+      "raster_images_in_pdf": 0,
+      "vector_drawings": 87,
+      "svg_selectable_text_elements": 25,
+      "png_pixels": [
+        1929,
+        1226
+      ],
+      "png_dpi": 350,
+      "required_text_present": true,
+      "role_counts": {},
+      "caption_and_figure_height_mm_in_proof": 129.4675415039062
+    }
+  },
+  "independent_table_vs_retained_tensor_check": "PASS",
+  "registered_sources_preserved": 105
+}

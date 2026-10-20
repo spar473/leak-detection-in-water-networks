@@ -1,0 +1,10 @@
+lane,label
+0,"Truth lane: study-specific truth network
+Parent (770) or exact-reduced (179)
++ leak + chosen synthetic head noise → y"
+1,"Inversion lane: exact-reduced / map-reduced
+Candidate signatures A; y ≈ Ax + ε
+nearest-signature (linear) / nonlinear one-sparse
+→ ranked candidate identities"
+2,"Scored on Parent pipe paths
+Top-k coverage and localisation distance (m)"

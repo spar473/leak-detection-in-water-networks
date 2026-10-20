@@ -108,7 +108,7 @@ denominators, confidence intervals, tie intervals, and evidence status.
 
 ## Report-support tables and figures (2026-09-28)
 
-- `report_support_20260928/`: post-hoc descriptive tables (`tables/`), fixed and
+- `additional_report_figures/report_support_20260928/`: post-hoc descriptive tables (`tables/`), fixed and
   new report figures (`figures/`, each with a source CSV and caption JSON) and one
   `manifest.json` with input hashes, built from stored rows only. No inference,
   solve or refit was run; retained packages were not modified. The final

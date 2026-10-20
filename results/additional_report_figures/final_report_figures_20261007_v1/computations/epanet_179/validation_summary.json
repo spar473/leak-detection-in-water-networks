@@ -1,0 +1,36 @@
+{
+  "metrics": {
+    "head_normalised_mae_percent": 1.1767465203447507e-10,
+    "head_normalised_max_error": 5.430121374182479e-12,
+    "flow_normalised_l1_percent": 3.1599859739683874e-09,
+    "local_continuity_m3s": 5.2869736649660154e-14,
+    "epanet_continuity_m3s": 1.0427187338937251e-16,
+    "source_supply_abs_error_m3s": 8.57603918436034e-17,
+    "active_direction_agreement": 1.0,
+    "n_nodes": 179,
+    "n_links": 259,
+    "resistance_max_relative_error": 1.2212453270876722e-15,
+    "local_converged_flag": true,
+    "local_message": "The solution converged.",
+    "epanet_warning_code": 6,
+    "epanet_warnings": [],
+    "local_warnings": []
+  },
+  "gates": {
+    "resistance": true,
+    "inventory": true,
+    "finite": true,
+    "local_converged": true,
+    "epanet_no_warning": false,
+    "local_continuity": true,
+    "epanet_continuity": true,
+    "source_supply": true,
+    "head_mae": true,
+    "head_max": true,
+    "flow_l1": true,
+    "active_direction": true
+  },
+  "all_gates_passed": false,
+  "elapsed_seconds": 0.14517510001314804,
+  "warning_interpretation": "Source-zero/elevation-zero algebraic comparison; negative-pressure warnings, if present, are retained and are not physical pressure validation."
+}

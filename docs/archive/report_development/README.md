@@ -1,14 +1,16 @@
 # Report-development records
 
-Historical working records from preparing the mid-year and final reports. They
-were previously loose at the repository root. They are retained, byte for byte,
+Historical working records from preparing the mid-year and final reports
+written by `spar473` (Sooyoung Park). They were previously loose at the
+repository root. They are retained, byte for byte,
 because retained provenance records cite them; they are **not** active guides
 and are not scientific evidence authorities. Current claims live in
 `docs/PROJECT_GUIDE.md`, `docs/RESEARCH_LOG.md` and the result packages they cite.
 
 Files were moved with `git mv`, so `git log --follow <new path>` shows their
 full history. Older provenance records (for example
-`report_figures/archive_references.csv`, `report_figures/VERIFICATION.md`,
+`canvas-submissions-spar473/report_figures/archive_references.csv`,
+`canvas-submissions-spar473/report_figures/VERIFICATION.md`,
 `results/final/report_figures_pass02_20261013/release/FIGURE_PROVENANCE.md`, and
 the 2026-09-12 representation audit CSVs) keep the root-level path strings they
 were generated with. Those strings are historical provenance and were

@@ -1,0 +1,66 @@
+{
+  "figure_id": "fig07_magnitude_error",
+  "report_slot": "F7",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "Leak-magnitude error at the headline slice (\u03c3 = 0.1 mm; 5/10/20% leaks; P=178; 243 trials per estimator), as empirical CDFs split by whether the seeded top-1 location was correct. Markers show p90 (open circle) and p95 (x). Nonlinear magnitude is accurate once the location is right (median relative error 0.014, n=87); linear magnitude is not (0.67, n=72). The dashed line at relative error 1 is where collapsed fits (q\u0302 < 1e-9 m\u00b3/s) sit; collapse rates are linear 1.2% at 0.1 mm, 1.4% over all noisy \u03c3; nonlinear 1.2% at 0.1 mm, 1.7% over all noisy \u03c3. Hierarchical CIs for every quantile are in magnitude_tables.csv.",
+  "alt_text": "Two cumulative-distribution panels of magnitude error, relative and in litres per second, for two estimators split by correct and incorrect location. The nonlinear correct-location curve rises earliest; linear curves sit to the right.",
+  "denominators": {
+    "linear": "72 correct / 171 incorrect",
+    "nonlinear": "87 correct / 156 incorrect"
+  },
+  "uncertainty": "descriptive ECDF; quantile CIs in tables/magnitude_tables.csv (hierarchical 95% percentile bootstrap, B=2,000, seed 20260802, state -> case -> (sigma, repeat))",
+  "qualifications": [
+    "post-hoc descriptive",
+    "correct = seeded top-1"
+  ],
+  "title": "Leak-magnitude error",
+  "evidence_status": "post-hoc descriptive",
+  "sources": [
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+      "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+    },
+    {
+      "path": "results/report_support_20260928/tables/magnitude_tables.csv",
+      "sha256": "405a3dc7f94da6cc7cecd04fb29350a44893418a0275b57a73429c5881e697c8"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/paper/source/fig07_magnitude_error.csv",
+    "sha256": "ee2594154c8e745be6a7221785f47b181fd577d078f477ffd79441e23596f75f"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/paper/fig07_magnitude_error.pdf",
+      "format": "pdf",
+      "sha256": "cbaa50136351795581e91fc754f39728d19ad006d55297075a43e3dfe96d47cc"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig07_magnitude_error.svg",
+      "format": "svg",
+      "sha256": "19cc8c50d5881c30e249d923cc6b89d705f1813ebe87913d1a245016e25b5ef5"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig07_magnitude_error.png",
+      "format": "png",
+      "sha256": "fc81ce66dc0598257ac8b1d884717cc05f75ea448957869c183853413f88758e",
+      "pixel_dimensions": [
+        1997,
+        1215
+      ],
+      "placed_width_in_at_350dpi": 5.706,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_paper_figures.py",
+    "sha256": "134cc6dbacbd3bd3cb287415a7fa8b8104d86c9ede73463738cd307968735bd8"
+  },
+  "builder": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

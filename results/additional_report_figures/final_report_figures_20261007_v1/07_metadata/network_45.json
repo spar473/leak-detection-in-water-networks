@@ -1,0 +1,25 @@
+{
+  "status": "COMPLETE",
+  "evidence_role": "retained design facts",
+  "network": "C:\\Users\\User\\Documents\\P4P\\data\\current\\titahi_bay_gloaming_hill_n45_sensors12\\network.json",
+  "counts": {
+    "nodes": 45,
+    "links": 61,
+    "sensors": 12,
+    "source": 1,
+    "search_candidates": 44,
+    "tested_truth_markers": 0
+  },
+  "coordinates": "retained local projected x_m/y_m",
+  "scale_bar_projected_m": 500,
+  "figure": "network_45",
+  "plotted_data": "05_plotted_data/network_45.csv",
+  "sources": {
+    "data/current/titahi_bay_gloaming_hill_n45_sensors12/network.json": "f65162534d5dfa3a57903c41f9c34ed310d567c52dca48cade0411af4377ec1a",
+    "data/current/titahi_bay_gloaming_hill_n45_sensors12/nodes.csv": "60829185ac80f01924f6b70d84d04159f23e1174ba6b4c8e71f1b42f03579c1b",
+    "data/current/titahi_bay_gloaming_hill_n45_sensors12/pipes.csv": "92433d24dc6ced6fe93a4a897b1d8560db46b2f0e171f943c68dea66e93de096",
+    "data/current/titahi_bay_gloaming_hill_n45_sensors12/sensor_nodes.csv": "6b1d484d7f1811f0bd9d6aa3c568e44469fed1fa351bb406328f4f2e0ac4ff45"
+  },
+  "oracle_definition": "Known-true-magnitude residual ranking; non-deployable diagnostic; not a general upper bound.",
+  "burden_definition": "Total unique graph-edge length incident to at least one shortlisted location; a search-extent proxy, not measured travel or cost."
+}

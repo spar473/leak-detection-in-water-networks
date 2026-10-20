@@ -1,0 +1,120 @@
+{
+ "profile": {
+  "page": "A4, 25 mm margins, \\textwidth 160 mm",
+  "canvas_width_mm": 144.0,
+  "insert_as": "\\includegraphics[width=0.9\\textwidth]{...}",
+  "font": "Inter",
+  "sizes_pt": {
+   "base": 8.5,
+   "axis_label": 8.5,
+   "tick": 7.5,
+   "legend": 7.5,
+   "panel_heading": 9.0
+  },
+  "png_dpi": 400,
+  "palette": "FIGURE_GUIDE core colour system (UoA / P4P)"
+ },
+ "figures": {
+  "fig02_exactness_and_cost": {
+   "inputs": [
+    {
+     "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+     "sha256": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee"
+    },
+    {
+     "path": "results/representation/e5_20260915/e5_forward_map_gate.json",
+     "sha256": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_exact_reduced_state_errors.csv",
+     "sha256": "723b047b0fdcdf4bf0006713aa51ddb589e9fe3f4bccf4d55786a968bb5fb839"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_map_reduced_state_errors.csv",
+     "sha256": "6832555de5c3086541d35ab6bcb1594b406ecc4b564aa174e0b9802ab61d91c2"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/hydraulic_comparison_summary.json",
+     "sha256": "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019"
+    },
+    {
+     "path": "results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv",
+     "sha256": "4ecc1360936c28362533c62cf52b0d43cfdec61475dfae97ee6dc33730b1965e"
+    },
+    {
+     "path": "results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json",
+     "sha256": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/runtime_summary.csv",
+     "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+    },
+    {
+     "path": "results/report_support_20260928/figures/paper/source/fig02_exactness_and_cost.csv",
+     "sha256": "8d35070b3b8e97a886b5894c9b858c7e7f538d405a05cbd5d2775dbabb9a236e"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "fig02_exactness_and_cost.pdf",
+     "format": "pdf",
+     "sha256": "02f4fdd419147f32853c346540aab27020f97219ac1ab66ccb1569dba516fffd"
+    },
+    {
+     "path": "fig02_exactness_and_cost.svg",
+     "format": "svg",
+     "sha256": "3e1bb24024f38981267f15fef78f10c479c46e9b972fa91105819d5753753add"
+    },
+    {
+     "path": "fig02_exactness_and_cost.png",
+     "format": "png",
+     "sha256": "83e850bb864c61d657a75c4a4865cea7f6e670f46939513a916b811121206d9a"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/fig02_exactness_and_cost.csv",
+    "sha256": "085eb096dfd3d47b23c1accf4658b9c1a77c44d1e80e8712b457a07cf11d792a"
+   },
+   "checks": {
+    "exact_max_336_states_m": 2.6020852139652106e-18,
+    "map_max_336_states_m": 0.3819234696722226,
+    "ratios": {
+     "nonlinear_per_trial": 139.87961983052446,
+     "linear_full_sweep": 90.7284286831643,
+     "forward_parent_exact": 75.95177551250396,
+     "forward_parent_map": 184.8398727433241
+    }
+   }
+  },
+  "fig05_candidate_density": {
+   "inputs": [
+    {
+     "path": "results/report_support_20260928/figures/paper/source/fig05_candidate_density.csv",
+     "sha256": "12c92ebb524257926dcb97ff5b50dc5a66abb04d686c6d22dfce84a35f2d4ba4"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "fig05_candidate_density.pdf",
+     "format": "pdf",
+     "sha256": "6b6fff08e232712af629fb8ce8a6356c3877bd49671c9558ecb8ad37e020184b"
+    },
+    {
+     "path": "fig05_candidate_density.svg",
+     "format": "svg",
+     "sha256": "23f02b0262b5dadc0f07229264986432876da4ee43b0a4572cb12150e10c33ca"
+    },
+    {
+     "path": "fig05_candidate_density.png",
+     "format": "png",
+     "sha256": "04f88b443eaf4da4ab9bc8374e143acd732479ce5a226981d219c62c3dea1a49"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/fig05_candidate_density.csv",
+    "sha256": "958c86c684225bc4d094656b3303e55fcff7022ff5430851ea8df2c330b4b6b8"
+   },
+   "values": "re-rendered from report_support source; adds chance 1/P (arithmetic, D-022)"
+  }
+ }
+}

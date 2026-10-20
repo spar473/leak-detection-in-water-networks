@@ -45,14 +45,20 @@ FULL_RESULT_ROOTS = (
     "results/next_phase/phase2_publication_figures/",
 )
 
-# Report figure and report-support packages are kept at their repository paths (their
-# manifests and input locks hash those paths) but are presented in the archive beside the
-# other report material, under 03_Reports_Portfolio_and_Figures/Report_Figure_Packages/.
+# Report figure and report-support packages are presented in the archive beside the other
+# report material, under 03_Reports_Portfolio_and_Figures/Report_Figure_Packages/.
 REPORT_PACKAGE_ROOTS = (
     "results/final/",
-    "results/final_report_figures_",
-    "results/report_support_20260928/",
+    "results/additional_report_figures/",
 )
+
+# Each student's files as submitted on Canvas. Joint deliverables and course reference
+# material in the same folder are identified separately so nothing is mislabelled.
+CANVAS_SUBMISSIONS_PREFIX = "canvas-submissions-"  # one folder per UPI, e.g. canvas-submissions-spar473/
+CANVAS_SECTION = "07_Canvas_Submissions"
+CANVAS_JOINT_FILES = {"70_SooyoungPark_TharunPillay.pdf"}
+CANVAS_COURSE_REFERENCE_FILES = {"P4PHandbook2026_ESB.pdf"}
+REPORT_FIGURE_CODE_ROOT = "canvas-submissions-spar473/report_figures/"
 
 SUMMARY_ONLY_RESULT_ROOTS = (
     "results/next_phase/node_sensor_density_scaling_v1/",
@@ -232,6 +238,41 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
             "repository orientation",
         )
 
+    if path.startswith(REPORT_FIGURE_CODE_ROOT):
+        # The final-report figure package is code, so it sits with the report material.
+        return FileDecision(
+            path,
+            "03_Reports_Portfolio_and_Figures/report_figures/" + path.removeprefix(REPORT_FIGURE_CODE_ROOT),
+            size_bytes,
+            "report",
+            "final report figure package (code, input lock, outputs)",
+        )
+    if path.startswith(CANVAS_SUBMISSIONS_PREFIX) and "/" in path:
+        folder, relative = path.split("/", 1)
+        upi = folder.removeprefix(CANVAS_SUBMISSIONS_PREFIX)
+        if relative in CANVAS_JOINT_FILES:
+            return FileDecision(
+                path,
+                f"{CANVAS_SECTION}/joint_spar473_tpil529/{relative}",
+                size_bytes,
+                "canvas_submission",
+                "joint Canvas submission by spar473 and tpil529",
+            )
+        if relative in CANVAS_COURSE_REFERENCE_FILES:
+            return FileDecision(
+                path,
+                f"{CANVAS_SECTION}/course_reference/{relative}",
+                size_bytes,
+                "course_reference",
+                "course reference material, not a student submission",
+            )
+        return FileDecision(
+            path,
+            f"{CANVAS_SECTION}/{upi}/{relative}",
+            size_bytes,
+            "canvas_submission",
+            f"individual Canvas submission by {upi}",
+        )
     if path.startswith("docs/archive/report_development/"):
         relative = path.removeprefix("docs/archive/report_development/")
         return FileDecision(
@@ -303,9 +344,10 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
         )
 
     if _starts_with_any(path, REPORT_PACKAGE_ROOTS):
+        relative = path.removeprefix("results/additional_report_figures/").removeprefix("results/")
         return FileDecision(
             path,
-            "03_Reports_Portfolio_and_Figures/Report_Figure_Packages/" + path.removeprefix("results/"),
+            "03_Reports_Portfolio_and_Figures/Report_Figure_Packages/" + relative,
             size_bytes,
             "report_package",
             "report figure or report-support package included in full",

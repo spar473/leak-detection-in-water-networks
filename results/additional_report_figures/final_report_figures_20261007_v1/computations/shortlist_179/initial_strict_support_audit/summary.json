@@ -1,0 +1,19 @@
+{
+  "gates": {
+    "243_observations": true,
+    "all_rankings_valid_permutations": true,
+    "safe_integer_dtype": true,
+    "noise_hashes": true,
+    "magnitudes": true,
+    "observation_norm": true,
+    "nearest_scores": true,
+    "nearest_rank_arrays": true,
+    "nearest_points": true,
+    "all_numerical_fits": false
+  },
+  "failed_method_observations": 94,
+  "elapsed_seconds": 5.579153400030918,
+  "new_hydraulic_solves": 0,
+  "planned_method_observations": 1215,
+  "all_gates_passed": false
+}

@@ -55,8 +55,10 @@ def test_small_text_records_in_unclassified_result_folders_are_kept() -> None:
 def test_report_packages_are_presented_with_report_material() -> None:
     cases = {
         "results/final/report_figures_pass02_20261013/release/FIGURE_PROVENANCE.md": "final/report_figures_pass02_20261013/",
-        "results/final_report_figures_20261011_stage2_final_v1/manifest.json": "final_report_figures_20261011_stage2_final_v1/",
-        "results/report_support_20260928/tables/snr_support.csv": "report_support_20260928/",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json": (
+            "final_report_figures_20261011_stage2_final_v1/"
+        ),
+        "results/additional_report_figures/report_support_20260928/tables/snr_support.csv": "report_support_20260928/",
     }
     for path, tail in cases.items():
         decision = MODULE.classify_path(path, 2_000)
@@ -82,6 +84,36 @@ def test_relocated_report_development_records_keep_their_archive_section() -> No
     inventory = MODULE.classify_path("docs/archive/representation_study/STAGE0_INVENTORY.md", 33_000)
     assert inventory.included
     assert inventory.archive_path.startswith("02_Project_Records_and_Research/docs/archive/")
+
+
+def test_canvas_submissions_are_identified_by_author() -> None:
+    root = "canvas-submissions-spar473/"
+    individual = (
+        "Sooyoung-Park-ENGSCI700-Literature-Review-Report.pdf",
+        "final-ENGSCI700_MidYear_Report_spar473.pdf",
+        "final-spar473-ENGSCI700-Final_Research_Report.pdf",
+        "ENGSCI700-Final-Report/Declaration/ESB_declaration_filled.pdf",
+    )
+    for relative in individual:
+        decision = MODULE.classify_path(root + relative, 1_000_000)
+        assert decision.category == "canvas_submission", relative
+        assert decision.archive_path == f"07_Canvas_Submissions/spar473/{relative}"
+
+    # The poster is a joint deliverable and the handbook is course material, not a submission.
+    poster = MODULE.classify_path(root + "70_SooyoungPark_TharunPillay.pdf", 1_000_000)
+    assert poster.archive_path == "07_Canvas_Submissions/joint_spar473_tpil529/70_SooyoungPark_TharunPillay.pdf"
+    handbook = MODULE.classify_path(root + "P4PHandbook2026_ESB.pdf", 1_000_000)
+    assert handbook.category == "course_reference"
+    assert handbook.archive_path == "07_Canvas_Submissions/course_reference/P4PHandbook2026_ESB.pdf"
+
+    # The figure package is code and stays with the report material.
+    code = MODULE.classify_path(root + "report_figures/inputs.py", 3_000)
+    assert code.archive_path == "03_Reports_Portfolio_and_Figures/report_figures/inputs.py"
+
+    # A partner's folder is picked up the same way, so their files cannot be silently omitted.
+    partner = MODULE.classify_path("canvas-submissions-tpil529/Final_Research_Report.pdf", 1_000_000)
+    assert partner.category == "canvas_submission"
+    assert partner.archive_path == "07_Canvas_Submissions/tpil529/Final_Research_Report.pdf"
 
 
 def test_archive_mapping_separates_meeting_records_and_project_administration() -> None:

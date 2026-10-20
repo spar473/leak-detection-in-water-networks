@@ -3,7 +3,8 @@
 ## 00_READ_ME
 
 Navigation, archive policy, authorship boundary, build receipt, full included
-file manifest, and explicit omission ledger.
+file manifest, and explicit omission ledger. Who completed which piece of work
+(`spar473` or `tpil529`) is tabulated in the root `README.md` ("Who did what").
 
 ## 01_Project_Administration
 
@@ -14,7 +15,7 @@ not create separate student compendium folders.
 ## 02_Project_Records_and_Research
 
 Project guides, chronological research log, corrections, the compiled meeting
-notes and the curated seven-page meeting extract, validation contracts,
+notes, validation contracts,
 repository-maintenance decisions, archived protocols, closeouts, and source
 audits. Start with:
 
@@ -24,12 +25,9 @@ audits. Start with:
 - `docs/CORRECTIONS.md`
 - `docs/COMPLETE_DOCUMENTATION.md`
 
-The compiled project meeting notes are in `Curated_Records/meetings/joint/`
-with a provenance note and hash.
-
-The supplied 224-page portfolio PDF is intentionally excluded. Its documented
-meeting material is limited to source pages 5-6 and 74-78 and is stored under
-`Curated_Records/meetings/tpil529/` with hashes and selection notes.
+The compiled project meeting notes are in `Curated_Records/meetings/` with a
+provenance note and hash. The supplied 224-page portfolio PDF is intentionally
+excluded.
 
 ## 03_Reports_Portfolio_and_Figures
 
@@ -38,11 +36,14 @@ figure code and outputs, poster/portfolio material, and retained report
 development audits. Generated figures remain paired with their source tables,
 captions, and manifests wherever present.
 
+- `report_figures/` holds the final-report figure package (`spar473`): figure
+  code, the hash-checked input lock, exports, and export QA. In the repository it
+  sits at `canvas-submissions-spar473/report_figures/`.
 - `Report_Figure_Packages/` holds the report figure and report-support result
   packages (`final/`, `final_report_figures_*`, `report_support_20260928/`),
-  included in full. In the repository they sit under `results/`; they are
-  presented here with the other report material, and `FILE_MANIFEST.csv` records
-  each file's original repository path.
+  included in full. In the repository they sit under `results/final/` and
+  `results/additional_report_figures/`; `FILE_MANIFEST.csv` records each file's
+  repository path.
 - `Report_Development_Archive/` holds historical report working records (Chapter
   3 compression plan, section source audits, evidence extracts). Its `README.md`
   maps the former repository-root paths cited by older provenance records to
@@ -69,6 +70,17 @@ largest historical workstreams, the archive retains their indexes, manifests,
 protocols, summaries, tables, and figures while omitting bulky duplicate or
 regenerable raw arrays. Every excluded tracked file is listed in
 `00_READ_ME/OMITTED_FILES.csv`.
+
+## 07_Canvas_Submissions
+
+The files submitted on Canvas, identified by author:
+
+- `spar473/`: `spar473`'s literature review report, mid-year technical report,
+  final research report, and the completed final-report declaration (with its
+  SyncTeX build file).
+- `joint_spar473_tpil529/`: the joint P4P Display Day poster.
+- `course_reference/`: the P4P course handbook, included for reference only; it
+  is course material, not a student submission.
 
 ## Evidence classes
 

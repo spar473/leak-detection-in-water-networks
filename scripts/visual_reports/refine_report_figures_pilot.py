@@ -24,7 +24,7 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import FuncFormatter, NullLocator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-APPROVED = ROOT / "results/final_report_figures_20261010_a4"
+APPROVED = ROOT / "results/additional_report_figures/final_report_figures_20261010_a4"
 sys.path.insert(0, str(APPROVED / "generator"))
 from p4p_style import P4P, apply_style, finish  # noqa: E402
 

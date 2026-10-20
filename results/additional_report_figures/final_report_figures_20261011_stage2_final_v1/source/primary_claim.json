@@ -1,0 +1,45 @@
+{
+  "bootstrap": {
+    "clustering": "state_id -> scenario_id (case) -> replicate_id (sigma, replicate)",
+    "confidence": 0.95,
+    "implementation": "research_pipeline.hierarchical_bootstrap.paired_contrast_bootstrap",
+    "point_estimate_basis": "bootstrap point estimate is the unweighted paired difference; the macro-averaged difference over the 9 truth locations is reported alongside it",
+    "resamples_B": 2000,
+    "seed": 20260802
+  },
+  "claim": "top-1 at P = 178 minus top-1 at P = 9, per estimator, headline magnitudes",
+  "decision_rule": "supported if the upper bound is below -0.05; equivalent if the whole CI lies within +/-0.05; otherwise inconclusive",
+  "equivalence_margin": 0.05,
+  "per_estimator": {
+    "linear_nearest_signature": {
+      "chance_p178": 0.0056179775280898875,
+      "chance_p9": 0.1111111111111111,
+      "ci_high": -0.13348765432098764,
+      "ci_low": -0.37808641975308643,
+      "confidence": 0.95,
+      "macro_difference": -0.25462962962962954,
+      "macro_top1_p178": 0.28780864197530864,
+      "macro_top1_p9": 0.5424382716049382,
+      "n_resamples": 2000,
+      "n_states": 3,
+      "point_estimate": -0.25462962962962965,
+      "trials_per_pool": 1296,
+      "verdict": "supported"
+    },
+    "nonlinear_one_sparse": {
+      "chance_p178": 0.0056179775280898875,
+      "chance_p9": 0.1111111111111111,
+      "ci_high": -0.09953703703703706,
+      "ci_low": -0.2870370370370371,
+      "confidence": 0.95,
+      "macro_difference": -0.19058641975308643,
+      "macro_top1_p178": 0.3487654320987654,
+      "macro_top1_p9": 0.5393518518518519,
+      "n_resamples": 2000,
+      "n_states": 3,
+      "point_estimate": -0.19058641975308643,
+      "trials_per_pool": 1296,
+      "verdict": "supported"
+    }
+  }
+}

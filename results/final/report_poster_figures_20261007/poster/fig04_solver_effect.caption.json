@@ -1,0 +1,76 @@
+{
+  "title": "Changing the solver improves both tested networks",
+  "caption": "Amplitude-adjusted nearest-signature minus NNLS/BVLS on fresh 45- and 60-node networks, each with 12 sensors. (a) Change in within-two-hop success; (b) change in 90th-percentile graph-distance error. Positive values in (a) and negative values in (b) favour nearest-signature. Each main effect is the equal-weighted mean of paired contrasts across three primary placements; diagnostic D-optimal rows are excluded. Intervals are the retained 95% whole-state clustered bootstrap intervals (2,000 resamples). Each dataset retained 10 of 12 attempted locked-test states; failed states were recorded without replacement. Arm summaries contain 8,620 trials per arm for n45 and 10,740 for n60, including recorded abstentions. These are two controlled network studies, not universal solver superiority. Practical-effect verdicts remain subject to supervisor threshold ratification; the numerical estimates and intervals are independent of that ratification.",
+  "scope": {
+    "n45": {
+      "attempted_locked_states": 12,
+      "usable": 10,
+      "failed": 2,
+      "trials_per_arm": 8620
+    },
+    "n60": {
+      "attempted_locked_states": 12,
+      "usable": 10,
+      "failed": 2,
+      "trials_per_arm": 10740
+    }
+  },
+  "uncertainty": "Retained 95% whole-state clustered paired-bootstrap intervals",
+  "evidence_status": "frozen pilot estimates; verdict thresholds not yet ratified",
+  "figure_id": "fig04_solver_effect",
+  "surface": "poster",
+  "width_mm": 240.0,
+  "height_mm": 144.0,
+  "dpi_png": 350,
+  "canvas": "fixed physical size; no tight crop",
+  "sources": [
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/solver_contrasts_all_datasets.csv",
+      "sha256": "19181af9e7b4e6c397dd3ea532992ca55e94faec8846ea697db9e1931d29c8cb"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md",
+      "sha256": "5414184fe469b33a39f1adf3d8c9f28cb5ae83e7bed3c01b8dcd1e7809bff1b7"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/THRESHOLD_RATIFICATION.md",
+      "sha256": "e258bd240cd915ba68fa951d049d2cca6ff6aa61a2afacd52f2ed8e4f7be2e3a"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/pilot_states.csv",
+      "sha256": "5c9f5d710a4cc2a4a387137ce8a1c4550ce0c97f6ad234a182e1daa73916e0fe"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/pilot_states.csv",
+      "sha256": "89a857cb28adf141f7026382d7e64af0297d835e7bd71d39316fc4c064446cb8"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/summary_by_arm.csv",
+      "sha256": "e8e80d52b2db42b6c8e656b7222236b5bd4caea7df312d897fd08786e05f4ca1"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/summary_by_arm.csv",
+      "sha256": "f8e0a28537f06bf141eaa05c1116c1a8339d436df1e840d96d06a2ab039ac878"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "poster/fig04_solver_effect.pdf",
+      "sha256": "885f096e4573e4d99851dc85c10e4b662d2629ee2373e1ca3fc1ff45295d2cb3"
+    },
+    {
+      "path": "poster/fig04_solver_effect.svg",
+      "sha256": "0fa09b92d5645ad10167c012160d80608070a32c3b7bd256a85b42d7c535b766"
+    },
+    {
+      "path": "poster/fig04_solver_effect.png",
+      "sha256": "fb4633622f8b53c47521bbde6bc8e0f6dc1e45b63ba70a0a5a306483a7394593"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "poster/fig04_solver_effect.source.csv",
+    "sha256": "1ef4c951c80e96505fbfb2c6dd59db2078ee4c540d76e8b37754da032da445b9"
+  },
+  "alt_text": "Paired-effect plots with 95 percent intervals. Nearest-signature improves within-two-hop success over NNLS/BVLS by about 20.9 percentage points on each tested network and lowers tail error. These are two controlled network studies.",
+  "long_description": "Amplitude-adjusted nearest-signature minus NNLS/BVLS on fresh 45- and 60-node networks, each with 12 sensors. (a) Change in within-two-hop success; (b) change in 90th-percentile graph-distance error. Positive values in (a) and negative values in (b) favour nearest-signature. Each main effect is the equal-weighted mean of paired contrasts across three primary placements; diagnostic D-optimal rows are excluded. Intervals are the retained 95% whole-state clustered bootstrap intervals (2,000 resamples). Each dataset retained 10 of 12 attempted locked-test states; failed states were recorded without replacement. Arm summaries contain 8,620 trials per arm for n45 and 10,740 for n60, including recorded abstentions. These are two controlled network studies, not universal solver superiority. Practical-effect verdicts remain subject to supervisor threshold ratification; the numerical estimates and intervals are independent of that ratification."
+}

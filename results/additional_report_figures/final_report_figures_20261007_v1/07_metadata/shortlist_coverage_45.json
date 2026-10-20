@@ -1,0 +1,82 @@
+{
+  "status": "COMPLETE WITH CAVEAT",
+  "evidence_role": "retained repaired coverage; new consistent burden extraction",
+  "retained_n_per_method": 42840,
+  "planned_n_per_method": 47520,
+  "denominator": "conditional retained usable trials",
+  "tie_seed": 20260917,
+  "solver_route": "raw__repaired",
+  "top3": "directly retained",
+  "historical_solver_summary": [
+    {
+      "method": "lasso",
+      "solver": "LassoLars warm start + Lawson-Hanson active set on the penalised normal equations",
+      "n_solves": 89850,
+      "n_fallback": 0,
+      "n_unconverged": 0,
+      "max_kkt_violation": 2.0314114365135946e-07,
+      "fallback_rate": 0.0,
+      "unconverged_rate": 0.0
+    },
+    {
+      "method": "nearest_signature",
+      "solver": "closed-form amplitude-optimised matched filter",
+      "n_solves": 89850,
+      "n_fallback": 0,
+      "n_unconverged": 0,
+      "max_kkt_violation": null,
+      "fallback_rate": 0.0,
+      "unconverged_rate": 0.0
+    },
+    {
+      "method": "nnls_bvls",
+      "solver": "scipy.optimize.lsq_linear(method='bvls', bounds=(0, inf))",
+      "n_solves": 89850,
+      "n_fallback": 0,
+      "n_unconverged": 0,
+      "max_kkt_violation": null,
+      "fallback_rate": 0.0,
+      "unconverged_rate": 0.0
+    },
+    {
+      "method": "oracle_ml",
+      "solver": "known-magnitude matched filter (oracle)",
+      "n_solves": 89850,
+      "n_fallback": 0,
+      "n_unconverged": 0,
+      "max_kkt_violation": null,
+      "fallback_rate": 0.0,
+      "unconverged_rate": 0.0
+    },
+    {
+      "method": "ridge",
+      "solver": "closed-form Tikhonov solve",
+      "n_solves": 89850,
+      "n_fallback": 0,
+      "n_unconverged": 0,
+      "max_kkt_violation": null,
+      "fallback_rate": 0.0,
+      "unconverged_rate": 0.0
+    }
+  ],
+  "figure": "shortlist_coverage_45",
+  "plotted_data": "05_plotted_data/shortlist_coverage_45.csv",
+  "sources": {
+    "results/workstreams/point_vs_set_estimation_v1_repaired/analysis/repair_comparison_metrics.csv": "d5a8db582739790863a74386ea3aee9471aa33112f6afb1c02b19b62d21970c7",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/trials.csv.gz": "a73591cca6397c410aaec0bd4a5d4797cec72105a6d9c394ccf4ae406d796c33",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/scores.npy": "5a379c5ed556068ce8ca64f8b5ecf8f2d19eb91e06c4ca808a2df85ea5cb6414",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/order.npy": "b3e70e8c99bb428d6dc2457e47c8942a3b1b5dd70ab92fa60bcf41eb72beebdf",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/precompute.npz": "94ca0a45073ca4f2dcb69919d710954010adf14f93ef5b44a13589021cbc653b",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/run_config.json": "dcdd5038ec204b3dab66d55b734b7302766005c38793c139ea26644e76b58207",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/states.csv": "4dff4ae976aefc6938f0fc246b9fa4f5dc70d855ac5b53b5a13631b78c7750ab",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/failures.csv": "b328020ab6c7b8a6031cbea344c94d4696fa369f148c0894c92e64cac6f50cd5",
+    "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/solver_summary.csv": "304ea949a8339a72c14cae062b1ef8f8dc41f8cf0e85d8e53e0abf3eefe375ab"
+  },
+  "oracle_definition": "Known-true-magnitude residual ranking; non-deployable diagnostic; not a general upper bound.",
+  "burden_definition": "Total unique graph-edge length incident to at least one shortlisted location; a search-extent proxy, not measured travel or cost.",
+  "presentation_revision": {
+    "date_local": "2026-10-08",
+    "change": "Removed repaired from displayed LASSO and NNLS/BVLS labels; solver provenance remains in caption and metadata; Oracle MF diagnostic label retained.",
+    "numerical_results_changed": false
+  }
+}

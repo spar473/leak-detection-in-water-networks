@@ -1,0 +1,351 @@
+{
+ "n_checks": 69,
+ "n_passed": 69,
+ "checks": [
+  {
+   "check": "sfig07 nearest-signature Top-1 at P=178 equals sensor_count 12-sensor seeded value",
+   "passed": true,
+   "detail": "0.296296 vs 0.296296"
+  },
+  {
+   "check": "sfig07 nearest-signature Top-3 at P=178 equals sensor_count 12-sensor seeded value",
+   "passed": true,
+   "detail": "0.440329 vs 0.440329"
+  },
+  {
+   "check": "sfig07 nearest-signature Top-5 at P=178 equals sensor_count 12-sensor seeded value",
+   "passed": true,
+   "detail": "0.477366 vs 0.477366"
+  },
+  {
+   "check": "sfig07 nearest-signature Top-10 at P=178 equals sensor_count 12-sensor seeded value",
+   "passed": true,
+   "detail": "0.547325 vs 0.547325"
+  },
+  {
+   "check": "sfig07 historical nearest_signature Top-1 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.324463"
+  },
+  {
+   "check": "sfig07 historical nearest_signature Top-3 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.627684"
+  },
+  {
+   "check": "sfig07 historical nearest_signature Top-5 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.751751"
+  },
+  {
+   "check": "sfig07 historical nearest_signature Top-10 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.890079"
+  },
+  {
+   "check": "sfig07 historical ridge Top-1 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.186601"
+  },
+  {
+   "check": "sfig07 historical ridge Top-3 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.507446"
+  },
+  {
+   "check": "sfig07 historical ridge Top-5 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.673133"
+  },
+  {
+   "check": "sfig07 historical ridge Top-10 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.807726"
+  },
+  {
+   "check": "sfig07 historical oracle_ml Top-1 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.219281"
+  },
+  {
+   "check": "sfig07 historical oracle_ml Top-3 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.439146"
+  },
+  {
+   "check": "sfig07 historical oracle_ml Top-5 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.539799"
+  },
+  {
+   "check": "sfig07 historical oracle_ml Top-10 equals repair_comparison_metrics (raw__repaired)",
+   "passed": true,
+   "detail": "0.696779"
+  },
+  {
+   "check": "sfig07 historical lasso retained Top-1 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2070; retained incl. tie-fill 0.2072"
+  },
+  {
+   "check": "sfig07 historical lasso retained Top-3 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2665; retained incl. tie-fill 0.2731"
+  },
+  {
+   "check": "sfig07 historical lasso retained Top-5 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2748; retained incl. tie-fill 0.3025"
+  },
+  {
+   "check": "sfig07 historical lasso retained Top-10 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2767; retained incl. tie-fill 0.3878"
+  },
+  {
+   "check": "sfig07 historical nnls_bvls retained Top-1 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2042; retained incl. tie-fill 0.2045"
+  },
+  {
+   "check": "sfig07 historical nnls_bvls retained Top-3 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2566; retained incl. tie-fill 0.2730"
+  },
+  {
+   "check": "sfig07 historical nnls_bvls retained Top-5 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2611; retained incl. tie-fill 0.3116"
+  },
+  {
+   "check": "sfig07 historical nnls_bvls retained Top-10 (incl. tie-fill) equals repair_comparison_metrics",
+   "passed": true,
+   "detail": "plotted support-only 0.2618; retained incl. tie-fill 0.4048"
+  },
+  {
+   "check": "32.3% vs 32.4% convention identified",
+   "passed": true,
+   "detail": "v1 coverage_burden_curve k=1 = 0.322876 (32.3%, analysis-package ordering); repaired comparison / common-seed order = 0.324463 (32.4%). sfig07 plots the latter and labels it."
+  },
+  {
+   "check": "fig09 v3 plotted values byte-identical to report_support source",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "fig04_accuracy_by_truth_group re-rendered: all 14 source columns equal report_support (rel. 1e-12)",
+   "passed": true,
+   "detail": "72 rows"
+  },
+  {
+   "check": "fig05_candidate_density re-rendered: all 15 source columns equal report_support (rel. 1e-12)",
+   "passed": true,
+   "detail": "1062 rows"
+  },
+  {
+   "check": "fig06_coverage_burden re-rendered: all 14 source columns equal report_support (rel. 1e-12)",
+   "passed": true,
+   "detail": "98 rows"
+  },
+  {
+   "check": "fig07_magnitude_error re-rendered: all 7 source columns equal report_support (rel. 1e-12)",
+   "passed": true,
+   "detail": "988 rows"
+  },
+  {
+   "check": "fig08_snr_accuracy re-rendered: all 15 source columns equal report_support (rel. 1e-12)",
+   "passed": true,
+   "detail": "170 rows"
+  },
+  {
+   "check": "fig05 linear_nearest_signature P=9 marker equals primary_claim.json",
+   "passed": true,
+   "detail": "0.5424"
+  },
+  {
+   "check": "fig05 linear_nearest_signature P=178 marker equals primary_claim.json",
+   "passed": true,
+   "detail": "0.2878"
+  },
+  {
+   "check": "fig05 nonlinear_one_sparse P=9 marker equals primary_claim.json",
+   "passed": true,
+   "detail": "0.5394"
+  },
+  {
+   "check": "fig05 nonlinear_one_sparse P=178 marker equals primary_claim.json",
+   "passed": true,
+   "detail": "0.3488"
+  },
+  {
+   "check": "fig07 linear_nearest_signature correct-location n equals SNR-grid seeded Top-1 hits",
+   "passed": true,
+   "detail": "72 vs 72"
+  },
+  {
+   "check": "fig07 nonlinear_one_sparse correct-location n equals SNR-grid seeded Top-1 hits",
+   "passed": true,
+   "detail": "87 vs 87"
+  },
+  {
+   "check": "fig08 panel a bin support sums to finite-noise SNR trials",
+   "passed": true,
+   "detail": "4536 vs 4536"
+  },
+  {
+   "check": "fig08 linear_nearest_signature total SNR trials = 4,752",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "fig08 panel b bin support sums to finite-noise SNR trials",
+   "passed": true,
+   "detail": "4536 vs 4536"
+  },
+  {
+   "check": "fig08 nonlinear_one_sparse total SNR trials = 4,752",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "fig02 ratios equal CORRECTIONS-register values",
+   "passed": true,
+   "detail": "{\"nonlinear_per_trial\": 139.87961983052446, \"linear_full_sweep\": 90.7284286831643, \"forward_parent_exact\": 75.95177551250396, \"forward_parent_map\": 184.8398727433241}"
+  },
+  {
+   "check": "fig01_network_and_reduction placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig01_network_and_reduction all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "BPYJVD+Inter-Bold; DJROID+Inter-Regular; BBYOZT+Inter-Regular"
+  },
+  {
+   "check": "fig02_exactness_and_cost placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig02_exactness_and_cost all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "GMSZJU+Inter-Bold; FJIWZI+Inter-Regular; BBYOZT+Inter-Regular"
+  },
+  {
+   "check": "fig04_accuracy_by_truth_group placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig04_accuracy_by_truth_group all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "CTMPTF+Inter-Bold; CKIHEU+Inter-Regular; GLMCFG+Inter-Regular"
+  },
+  {
+   "check": "fig05_candidate_density placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig05_candidate_density all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "GMSZJU+Inter-Bold; GCDGFM+Inter-Regular; GLMCFG+Inter-Regular"
+  },
+  {
+   "check": "fig06_coverage_burden placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig06_coverage_burden all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "GMSZJU+Inter-Bold; CWKUDC+Inter-Regular; BBYOZT+Inter-Regular"
+  },
+  {
+   "check": "fig07_magnitude_error placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig07_magnitude_error all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "GMSZJU+Inter-Bold; CHPURY+Inter-Regular; BHPDBY+Inter-Regular"
+  },
+  {
+   "check": "fig08_snr_accuracy placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig08_snr_accuracy all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "BPYJVD+Inter-Bold; GVEDLA+Inter-Regular; GLMCFG+Inter-Regular"
+  },
+  {
+   "check": "fig09_sensor_count placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "fig09_sensor_count all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "GMSZJU+Inter-Bold; CRSEUZ+Inter-Regular; BBYOZT+Inter-Regular"
+  },
+  {
+   "check": "sfig07_method_shortlist placed width 144 mm",
+   "passed": true,
+   "detail": "144.00 mm"
+  },
+  {
+   "check": "sfig07_method_shortlist all fonts embedded TrueType Inter",
+   "passed": true,
+   "detail": "CTMPTF+Inter-Bold; TPVAEH+Inter-Regular; BZAHTG+Inter-Regular"
+  },
+  {
+   "check": "fig01_network_and_reduction text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 0"
+  },
+  {
+   "check": "fig02_exactness_and_cost text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 20"
+  },
+  {
+   "check": "fig04_accuracy_by_truth_group text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 0"
+  },
+  {
+   "check": "fig05_candidate_density text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 0"
+  },
+  {
+   "check": "fig06_coverage_burden text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 0"
+  },
+  {
+   "check": "fig07_magnitude_error text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 21"
+  },
+  {
+   "check": "fig08_snr_accuracy text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 0"
+  },
+  {
+   "check": "fig09_sensor_count text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 0"
+  },
+  {
+   "check": "sfig07_method_shortlist text 7.5-10 pt (log-tick exponents excepted)",
+   "passed": true,
+   "detail": "min 7.50 pt, max 9.00 pt; exponent glyphs present: 0"
+  }
+ ]
+}

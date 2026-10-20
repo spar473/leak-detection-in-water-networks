@@ -1,0 +1,71 @@
+{
+  "figure_id": "fig08_snr_accuracy",
+  "report_slot": "F8",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "Accuracy against sensor SNR (RMS clean head signal over the 12 sensors divided by \u03c3) on the SNR grid (P=178; 8 leak sizes \u00d7 9 truths \u00d7 3 states \u00d7 [noiseless + 7 noise levels \u00d7 3 repeats] = 4,752 trials per estimator). (a, b) Pooled accuracy in fixed SNR bins: lines are the pessimistic tie endpoint, the darker band spans to the optimistic endpoint and the light band is the hierarchical 95% CI envelope (B=2,000, seed 20260802, state \u2192 case \u2192 (\u03c3, repeat)). Noiseless trials (216 per estimator) are the separate markers at \u221e. Strips give trials per bin; the four highest-SNR bins hold 48 trials/6 sites, 39 trials/6 sites, 12 trials/2 sites, 9 trials/2 sites. (c) Seeded top-1 by truth type with hierarchical 95% CIs within each bin and type: the pooled curve is carried by the four sensor-node truths, and only the nonlinear estimator approaches 1 for non-sensor truths at high SNR. No detection threshold is implied. Top-3/5/10 are in accuracy_by_snr.csv.",
+  "alt_text": "Accuracy against SNR for two estimators with bin counts, and a lower panel splitting top-1 by truth type. Accuracy is low below SNR 0.5, rises steeply between 1 and 10, and sensor-node truths score higher than non-sensor truths.",
+  "denominators": "4,752 trials per estimator; 9-678 per bin",
+  "uncertainty": "hierarchical 95% percentile bootstrap, B=2,000, seed 20260802, state -> case -> (sigma, repeat)",
+  "qualifications": [
+    "descriptive characterisation",
+    "high-SNR bins from 2-6 sites"
+  ],
+  "evidence_status": "approved prospective descriptive characterisation (a, b); post-hoc descriptive split (c)",
+  "title": "Accuracy against sensor signal-to-noise ratio",
+  "sources": [
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_snr.csv",
+      "sha256": "cd9b6689527bca6dd8ed5d2cc2a158163c4d398b8cf4de78fba0ae563c3afab7"
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+      "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+    },
+    {
+      "path": "results/report_support_20260928/tables/snr_support.csv",
+      "sha256": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284"
+    },
+    {
+      "path": "results/report_support_20260928/tables/sensor_split_snr.csv",
+      "sha256": "98eeb8c8ea05f0d23f26e6913c47fe9d0f360e246f835877480ddeb66a7ecb40"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/paper/source/fig08_snr_accuracy.csv",
+    "sha256": "1f627f91a954bd5b709572da973dce94f2be59dca50cc5911f88598775f0dd07"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/paper/fig08_snr_accuracy.pdf",
+      "format": "pdf",
+      "sha256": "7a9f6c77de482540e000aaecabd982113f2400e1eb3fe2b6263a9c915b6e8c97"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig08_snr_accuracy.svg",
+      "format": "svg",
+      "sha256": "c724173ade7e26c346e8730cf7db6aa5a86d638fb4035e03dad563c9c4aab8a8"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig08_snr_accuracy.png",
+      "format": "png",
+      "sha256": "2dd90e53a978398f580cfa8155a4d33162467b27550c895bfe73aa7b5cab8490",
+      "pixel_dimensions": [
+        1997,
+        1861
+      ],
+      "placed_width_in_at_350dpi": 5.706,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_paper_figures.py",
+    "sha256": "134cc6dbacbd3bd3cb287415a7fa8b8104d86c9ede73463738cd307968735bd8"
+  },
+  "builder": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "changes": [
+    {
+      "figure": "shortlist_coverage_45",
+      "before_csv_sha256": "34b4341e60a7a8cf3b4fa5c0aecbb6aebaeedab0e26309a5c1357a4ebf165be8",
+      "after_csv_sha256": "511c7151ca2728a64c1333b67ef320ef1fb42aa6870075e3e069593206b50f96",
+      "numeric_columns_unchanged": true
+    },
+    {
+      "figure": "shortlist_coverage_179",
+      "before_csv_sha256": "982c28eed6c020460ffa5db1940c32e164beed6af5ce053a8793e88bbd57d845",
+      "after_csv_sha256": "b2205a092ca741d31aba0e82da9d47e7f3f67bf66bffd9c4c8c873d957be3d92",
+      "numeric_columns_unchanged": true
+    }
+  ],
+  "experiments_rerun": false,
+  "approval": "User requested replacement and regeneration after accepting LASSO, NNLS/BVLS and Oracle MF (diagnostic) labels.",
+  "label_checks": {
+    "report_and_poster_both_networks": true,
+    "oracle_diagnostic_retained": true,
+    "csv_numbers_unchanged": true,
+    "fresh_notebook_embedded_figures": 8,
+    "package_qa_checks_passed": 200
+  }
+}

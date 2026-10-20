@@ -1,0 +1,53 @@
+{
+  "figure_id": "F_sigma_trimmed",
+  "report_slot": "appendix",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "Accuracy against sensor noise for three leak sizes (0.1%, 5%, 20%), P=178, 27 noiseless or 81 noisy trials per cell. Lines are seeded values; shading is the tie interval. The noiseless condition is a separate marker at \u03c3 = 0 and is not joined to the log-\u03c3 axis. Hierarchical CIs are in the source CSV.",
+  "alt_text": "Three panels of top-1 and within-500-m accuracy falling with noise for 0.1%, 5% and 20% leaks.",
+  "denominators": "27 noiseless / 81 noisy trials per cell and estimator",
+  "uncertainty": "tie interval shaded; CIs in CSV",
+  "qualifications": [
+    "trimmed version of F_sigma: 3 magnitudes, top-1 and within 500 m only, noiseless not joined"
+  ],
+  "evidence_status": "approved prospective descriptive characterisation",
+  "sources": [
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_cell.csv",
+      "sha256": "06b9a9d38431a353637dd9f0ae13669a5fe4d6fb24930292f85cb4adfdfc58a7"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/source/F_sigma_trimmed.csv",
+    "sha256": "531c49982989f61bfd9d5b8e0dd985de434b6ff4d75076630e91e195d0616ee5"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/F_sigma_trimmed.pdf",
+      "format": "pdf",
+      "sha256": "fe3ffbd72eb4f0e8b992d10c8d7ab02123f9ad0aa3eea2f927e548f821f53272"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F_sigma_trimmed.svg",
+      "format": "svg",
+      "sha256": "e5638028613379d092bbfca9553036cbb3634b16e68e9ec69f4e682be2abea16"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F_sigma_trimmed.png",
+      "format": "png",
+      "sha256": "36ef06743285b7786d6f1c2301e49040185ab0bd65df70007d8a6bcb17eaf61d",
+      "pixel_dimensions": [
+        1997,
+        1075
+      ],
+      "placed_width_in_at_350dpi": 5.7057142857142855,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

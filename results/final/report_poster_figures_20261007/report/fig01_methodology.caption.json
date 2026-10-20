@@ -1,0 +1,46 @@
+{
+  "title": "From sparse head changes to a ranked shortlist",
+  "caption": "Conceptual diagram of the implemented workflow. GIS informs network geometry; demands, sensors and observations are synthetic. The sensitivity matrix is a local linear approximation. Nonlinear hydraulic comparisons use the full forward model. A shortlist is a set of candidates and need not be a connected region. The solver head variable is a source-referenced head drop; an increase in that variable corresponds to lower absolute head.",
+  "scope": {
+    "denominator": "not applicable",
+    "role": "method illustration"
+  },
+  "uncertainty": "None displayed",
+  "evidence_status": "conceptual, protocol-backed",
+  "figure_id": "fig01_methodology",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 92.16000000000001,
+  "dpi_png": 350,
+  "canvas": "fixed physical size; no tight crop",
+  "sources": [
+    {
+      "path": "docs/PROJECT_GUIDE.md",
+      "sha256": "54a3fe7ed1ac2c178b0fe572fb6e5b2b3e3e8a30ee955d5be4a31d8e0b77abfc"
+    },
+    {
+      "path": "docs/CORRECTIONS.md",
+      "sha256": "c2a6dc037420daf209593b33129143902ce3da63d6d66d4794d02f5c5ace0918"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig01_methodology.pdf",
+      "sha256": "f5fdd6f8f87cdb09f3eae73fde15484900c9f89fdf5c17a1b7f5b5cbe1f21d4d"
+    },
+    {
+      "path": "report/fig01_methodology.svg",
+      "sha256": "cdf86b766a294ad366a8cef258f8702ee5d1f1ce0ce61756633d5af7c3d58f3a"
+    },
+    {
+      "path": "report/fig01_methodology.png",
+      "sha256": "735b833faafb956e2cad545fca2eacfc55f3d613e5451142e3005bedbf6c95fd"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig01_methodology.source.csv",
+    "sha256": "9f3e1be8d53b153e398ea37077fecb288902739d467341093804119447a6ed3b"
+  },
+  "alt_text": "Workflow diagram: GIS-informed hydraulics generate candidate signatures; synthetic sensor head changes and signatures enter inverse comparison to produce a ranked shortlist. The matrix model is a local approximation.",
+  "long_description": "Conceptual diagram of the implemented workflow. GIS informs network geometry; demands, sensors and observations are synthetic. The sensitivity matrix is a local linear approximation. Nonlinear hydraulic comparisons use the full forward model. A shortlist is a set of candidates and need not be a connected region. The solver head variable is a source-referenced head drop; an increase in that variable corresponds to lower absolute head."
+}

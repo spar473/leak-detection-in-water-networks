@@ -1,0 +1,53 @@
+{
+  "figure_id": "efig06_warm_start_threshold_fixed",
+  "report_slot": "appendix",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "Warm-start mechanism across the six rungs (ticks at every rung: 179, 275, 370, 466, 561, 770 nodes). (a) Probe warm-start retry rate; (b) solver calls per kept evaluation from the production runs; (c) estimator seconds per kept evaluation. The shaded band marks the threshold between 275 and 370 nodes. Synthetic network, 9 trials per rung.",
+  "alt_text": "Three small panels showing a jump between 275 and 370 nodes in retry rate, calls per evaluation and cost.",
+  "denominators": "9 trials per rung; probe grid 9 candidates x 5 magnitudes",
+  "uncertainty": "none",
+  "qualifications": [
+    "fix of efig06: every rung labelled, label overlap removed, super-title moved to caption"
+  ],
+  "evidence_status": "post-hoc descriptive",
+  "sources": [
+    {
+      "path": "results/representation/e5_rungs_clean_20260921/figures/tables/warm_start_threshold.csv",
+      "sha256": "dc3b2bfdb53972016bc821c82c1ca480b0c645cfef222fef02ad37865b2b4f2a"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/source/efig06_warm_start_threshold_fixed.csv",
+    "sha256": "14109a4e650e539c044f14746721fef7cbc34faf10460639c2e4fd099ba906f3"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.pdf",
+      "format": "pdf",
+      "sha256": "fe294772556a00af8ed9022839face883a337a3f7fe97c0b6f91c34e02233950"
+    },
+    {
+      "path": "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.svg",
+      "format": "svg",
+      "sha256": "48db3e3d0419b28a48c16fed59427ebf6cff0f33797e6ddb930f8b6865b6392f"
+    },
+    {
+      "path": "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.png",
+      "format": "png",
+      "sha256": "67bc68f847cbb7685880c4474d8c55f955eea0508c7a0901c18243dcd945c638",
+      "pixel_dimensions": [
+        1997,
+        887
+      ],
+      "placed_width_in_at_350dpi": 5.7057142857142855,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

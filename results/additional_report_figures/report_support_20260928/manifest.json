@@ -1,0 +1,1348 @@
+{
+  "package": "results/report_support_20260928",
+  "brief": "report_kit/code_agent_brief_2026-09-28.md (Claude project doc)",
+  "evidence_status": "post-hoc descriptive",
+  "purpose": "Report-support tables and figures from stored rows only; no solves, inference, refits or reruns",
+  "no_rerun_of_locked_tests": true,
+  "no_modification_of_retained_evidence": true,
+  "hydraulic_solves": 0,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "pandas": "3.0.3",
+    "platform": "Linux-6.18.44-fc-v42-x86_64-with-glibc2.39",
+    "executable": "/home/claude/repenv/bin/python",
+    "approved_deviation": "Kevin 2026-09-28: pinned CPython/NumPy/SciPy versions may run outside the Windows representation-study interpreter; platform recorded here"
+  },
+  "generators": {
+    "scripts/representation_study/candidate_density/report_support.py": "f779ecab4dc80fc448d754567496b9f482935a89abcd71ea6c28f5f569665931",
+    "scripts/representation_study/candidate_density/report_support_figures.py": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9",
+    "scripts/visual_reports/p4p_figure_style.py": "10196dc1de5a1bcec9da0596ef9b6d4ee35280897aa28e4fb414dded8246fead",
+    "scripts/representation_study/candidate_density/report_paper_figures.py": "134cc6dbacbd3bd3cb287415a7fa8b8104d86c9ede73463738cd307968735bd8"
+  },
+  "definitions": {
+    "sensor_node_set": [
+      "PN0019",
+      "PN0048",
+      "PN0082",
+      "PN0097",
+      "PN0332",
+      "PN0340",
+      "PN0466",
+      "PN0520",
+      "PN0626",
+      "PN0654",
+      "PN0666",
+      "PN0743"
+    ],
+    "sensor_node_truths": [
+      "PN0019",
+      "PN0048",
+      "PN0466",
+      "PN0520"
+    ],
+    "truth_on_active_sensor": "truth in that subset's sensor_node_ids (sensor-count study)",
+    "headline_cells": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "headline_noise_slice_mm": 0.1,
+    "correct_location": "seeded top-1 == 1 (SNR top1; sensor-count top1_value; P178 exact_location_correct; follow-up predicted == truth); tie endpoints reported as intervals",
+    "tie_endpoints_p178_followup": "from results/candidate_density/candidate_density_wrapup_20260926_v2/tie_trial_intervals.csv.gz: pessimistic = rank_high == 1, optimistic = rank_low == 1",
+    "within_500m": "graph_distance_m <= 500 (Parent pipe-path metres)",
+    "collapsed_fit_m3s": 1e-09,
+    "magnitude_bias": "q_hat / q",
+    "collapse_rate_scopes": "reported for sigma = 0.1 mm and pooled over all noisy sigma (approved 2026-09-28)",
+    "snr_bands": [
+      {
+        "label": "snr_lt_0.5",
+        "lower": 0.0,
+        "upper": 0.5
+      },
+      {
+        "label": "snr_0.5_to_5",
+        "lower": 0.5,
+        "upper": 5.0
+      },
+      {
+        "label": "snr_5_to_10",
+        "lower": 5.0,
+        "upper": 10.0
+      },
+      {
+        "label": "snr_10_to_50",
+        "lower": 10.0,
+        "upper": 50.0
+      },
+      {
+        "label": "snr_ge_50",
+        "lower": 50.0,
+        "upper": null
+      }
+    ],
+    "pressure_conversion": {
+      "rho_kg_m3": 1000.0,
+      "g_m_s2": 9.80665
+    }
+  },
+  "bootstrap": {
+    "B": 2000,
+    "seed": 20260802,
+    "confidence": 0.95,
+    "clustering": "state_id -> case_id -> (sigma_mm, replicate)",
+    "implementation": "research_pipeline.hierarchical_bootstrap.build_nested_index/resample_indices (weight form, as wrapup_density.bootstrap_weights)",
+    "grouping": "applied within each displayed group (subset first); estimators paired by identical sorted trial keys; sensor-count pools subsets with common trial resamples",
+    "equivalence_check": {
+      "column": "top1",
+      "n_rows": 243,
+      "max_abs_difference": 0.0
+    }
+  },
+  "assertions_passed": [
+    "environment",
+    "input_exists",
+    "sensor_set_row_12_0",
+    "sensor_node_truth_definition",
+    "control_linear_72_of_243",
+    "control_nonlinear_87_of_243",
+    "control_truth_type_counts",
+    "paired_estimator_keys",
+    "reproduce_stored_accuracy_by_snr",
+    "support_matches_stored",
+    "sensor_count_anchor_is_72_of_243",
+    "sensor_count_common_trials",
+    "relative_error_matches_stored",
+    "p178/followup seeded within tie interval",
+    "snr_gate_counts_match_verification",
+    "stage4_control_from_T-a"
+  ],
+  "control_totals": {
+    "linear_nearest_signature": {
+      "n": 243,
+      "top1_seeded": 72,
+      "top1_low": 72,
+      "top1_high": 75,
+      "n_non_sensor": 135,
+      "n_sensor_node": 108
+    },
+    "nonlinear_one_sparse": {
+      "n": 243,
+      "top1_seeded": 87,
+      "top1_low": 87,
+      "top1_high": 90,
+      "n_non_sensor": 135,
+      "n_sensor_node": 108
+    }
+  },
+  "reconciliations": {
+    "T-b_pooled_bins_vs_accuracy_by_snr": {
+      "compared_rows": 34,
+      "max_abs_difference": 5.551115123125783e-16
+    },
+    "T-c_vs_snr_bin_support": {
+      "bins_compared": 17,
+      "status": "matched per-bin totals of snr_bin_support.csv"
+    }
+  },
+  "expected_vs_regenerated": {
+    "source": "report_kit/code_agent_brief_2026-09-28.md, Stage 1 'Expected values (Claude recount)'",
+    "n_checks": 67,
+    "n_outside_rounding": 0
+  },
+  "inputs_sha256": {
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_snr.csv": "cd9b6689527bca6dd8ed5d2cc2a158163c4d398b8cf4de78fba0ae563c3afab7",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/noiseless_accuracy.csv": "11957670ac3e1a56507e9c8f296029abe4059a47e71e999f9cf64fd76b91385c",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/bin_edges.json": "21762994acf7c5d0004dbcb2b151691cad2d822d9b7319855019f8f33e900c04",
+    "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/snr_bin_support.csv": "1b2e31657b3ca1442034b42e583b54e5bf072841fd38a74f56485673625c210e",
+    "results/candidate_density/snr_detectability_20260926_v2/07_verification/delivery_verification.json": "6f9271b684c67bfc2a90d980fc073e052e776268cfdd49260762e9294b823274",
+    "results/candidate_density/snr_detectability_20260926_v2/07_verification/validated/inference_verification.json": "7a8ef7f526c740624e8850ebb9417f0a61ef85e3be1ece819a625d58ccc56f2b",
+    "results/candidate_density/snr_detectability_20260926_v2/01_g_head/verdict.json": "1cc6c873fb3966cf60991d5dbef205b08e38680a43b8bcf4f13608e5e1ba4181",
+    "results/candidate_density/sensor_count_20260926/trial_rows.csv": "4b8baf4f41293b9c1b9e000f825ded76fd15790dc088fc8dabb615391fad6284",
+    "results/candidate_density/sensor_count_20260926/subsets.csv": "89217660735d436f43faeef3fe97e1e38165a9b6491c83a4c2ce2ba0747a4c29",
+    "results/candidate_density/sensor_count_20260926/manifest.json": "76f448f763b259362940091717269a45bc1cbc4d2573111c395808a3336cee05",
+    "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5",
+    "results/candidate_density/candidate_density_20260921/04_inference_pool178/RUN_COMPLETE.json": "acd85ae72be1a6455567893ad2b84e9512395744abd7abc2f7ed880edda2bf54",
+    "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv": "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+    "results/candidate_density/candidate_density_20260921/08_posthoc_blindspot/a1_primary_claim_location_sensitivity.csv": "d015fdf631da753b9751ee036f564b14800967181f3db18c59773a495f5f6ed9",
+    "results/candidate_density/candidate_density_20260921/06_tables/set_coverage_burden_curve.csv": "5b92e92fa7e6d17795a4a591ae90eca71f02effdf480af5646e487f58f86d4a2",
+    "results/candidate_density/candidate_density_followup_20260923/03_inference/trial_rows.csv": "589197e0868f1e8f6073d219b9f80c554d523a871481404ecbb29d3a7df09f6c",
+    "results/candidate_density/candidate_density_followup_20260923/03_inference/manifest.json": "f5edc78f2c8c6652461b166749dbee3802c3448fe4a9976f79ddb03d2ceb87ba",
+    "results/candidate_density/candidate_density_wrapup_20260926_v2/tie_trial_intervals.csv.gz": "c5a02fe9286ca0582820efe590a576f10303c49fc825699e3cc5255c9b183b70",
+    "results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv": "4ecc1360936c28362533c62cf52b0d43cfdec61475dfae97ee6dc33730b1965e",
+    "results/representation/e5_rungs_clean_20260921/manifest.json": "f4ec0e8f837ba2b75e2b8ae18adcefa67076770159512e310612e3a91446632f",
+    "results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0",
+    "results/representation/e5_20260915/e5_forward_map_gate.json": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353",
+    "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/validation_summary.json": "19f1318f68263192408a7037b28b626d0905ccc4b495b41437785e4f4553727a",
+    "scripts/representation_study/config.py": "7012a027d8b016dfd79b0542245dc92d2d16680133c2e6c22aeb69576936c250",
+    "scripts/research_pipeline/nonlinear_estimation.py": "78d675b0248f992e62b300e7dfb2d1cf55364edff5b2955c8c36a268f179da22"
+  },
+  "outputs_sha256": {
+    "results/report_support_20260928/tables/sensor_split_headline.csv": "370306fd3af9dcbf68838ed0cb4e443fe1522b61c81eb62c3e8bd0b8af11bad6",
+    "results/report_support_20260928/tables/sensor_split_snr.csv": "98eeb8c8ea05f0d23f26e6913c47fe9d0f360e246f835877480ddeb66a7ecb40",
+    "results/report_support_20260928/tables/snr_support.csv": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284",
+    "results/report_support_20260928/tables/sensor_attractor.csv": "1c12c7139300e8be83444b43e94d53edf639ee56e89fd0af79ae9adad488c91b",
+    "results/report_support_20260928/tables/sensor_count_mechanism.csv": "71a14234ce6c7eae924ecbbccdb3f0db9d7b562fbafae14965a02cbef1066af3",
+    "results/report_support_20260928/tables/magnitude_tables.csv": "405a3dc7f94da6cc7cecd04fb29350a44893418a0275b57a73429c5881e697c8",
+    "results/report_support_20260928/tables/h1_by_truth_type.csv": "05a2f8bc928ac70ba35c077a0989685a23e2c00a22d666c893a4196780a08398",
+    "results/report_support_20260928/tables/t1_assumptions_units.csv": "ae6bbf34b4aaa1d532ca7e1513eb847c551121760056215f558e0afba1878528",
+    "results/report_support_20260928/tables/t2_numerical_gates.csv": "fe942afbfeebb7e385c2f87ded9574422751f55d3ac69373f407082725ab10f5",
+    "results/report_support_20260928/checks/expected_vs_regenerated.csv": "f0c86757d74f6675be4ebb9c216161db4b38260eb6b0244d16f21fb050bafaef",
+    "results/report_support_20260928/figures/F2_exactness_and_cost.caption.json": "de06b1088606e44e22e0ded414c7828c73fc08fb39da3b6a2703502820b51340",
+    "results/report_support_20260928/figures/source/F2_exactness_and_cost.csv": "3a104a23f98453993d7087ca46214f5ac9fa8ebb5b8902bc138162ef09896e08",
+    "results/report_support_20260928/figures/F2_exactness_and_cost.pdf": "9e63ac2dcddde36734f6d9263372dbfd75c4887470705aeb6d838fda916584ae",
+    "results/report_support_20260928/figures/F2_exactness_and_cost.svg": "782b84ea971de3fb95d1840c325f7fbc42d88eefe756266fcd507780c8705ff9",
+    "results/report_support_20260928/figures/F2_exactness_and_cost.png": "2a780d92e5eef7552d9681e8ba5a298d0d957ba954b6bcc096ca9d75e9a9fb1e",
+    "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.caption.json": "a0cb3f4f1acd8ffe4fc24aa64119e81aa8e900c923ffc78db0e3babddabf3915",
+    "results/report_support_20260928/figures/source/F4_truth_groups_vs_sigma.csv": "b1bb06161c79fb6d2b1530314c4cdf1be408e85f4afa74ec5e307f59853d7d4d",
+    "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.pdf": "31f269f2cef3469953618c4f2d00faf85634cdbbaddaa05dac8a4fdf119a1a6a",
+    "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.svg": "6c960ce223d2fb5b02728e29257a2d34cd98df2a7161f52ceac7ad4a45ebd7e1",
+    "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.png": "1fd1cf929a35fae2fb835cde7994edf69396cd3655e21292feb34b29f6bae4fa",
+    "results/report_support_20260928/figures/F6_coverage_burden.caption.json": "2550dd22160f687088cbf0d616d433f69a7262f9e0194a4fcd2587b237208c02",
+    "results/report_support_20260928/figures/source/F6_coverage_burden.csv": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308",
+    "results/report_support_20260928/figures/F6_coverage_burden.pdf": "82e7c7e17aac801c7aadb01f148e56e896a3cfaa9dcc976ae3d091d371bf3f81",
+    "results/report_support_20260928/figures/F6_coverage_burden.svg": "d6aefc970b1ed8afa6caa153d37ea923d6f89a3a62b78099bc147ab2c4a1f178",
+    "results/report_support_20260928/figures/F6_coverage_burden.png": "cbd886dc88c0aa82aec18037d8c126f71592ce28c19878b6980d55e11d4b5ba6",
+    "results/report_support_20260928/figures/F7_magnitude_error.caption.json": "04affe53e3e4aeabfb40851ee4306541c306fdbcaa69f01ffa052a0c750b55aa",
+    "results/report_support_20260928/figures/source/F7_magnitude_error.csv": "ee2594154c8e745be6a7221785f47b181fd577d078f477ffd79441e23596f75f",
+    "results/report_support_20260928/figures/F7_magnitude_error.pdf": "9a763bea18f17a88e0269fd61042d249c47fb0b43051a60b90b4e7e04cd3f229",
+    "results/report_support_20260928/figures/F7_magnitude_error.svg": "8c6b1cf647009d4ef040bd57b03906854df292a3321bd7a177875f58e52a8974",
+    "results/report_support_20260928/figures/F7_magnitude_error.png": "ede281b4a813c86f0253db439405cea4c9a018582d137265340fcfa21c2f9ab0",
+    "results/report_support_20260928/figures/F8_snr_accuracy.caption.json": "7a0be74b920952f6cc8bc35631f71abdc6011f0debaaa6e28a8c586523148801",
+    "results/report_support_20260928/figures/source/F8_snr_accuracy.csv": "7a58cda84bd3ff6833096c39c5780882ad61084e3bde746d8554e95c1ec72439",
+    "results/report_support_20260928/figures/F8_snr_accuracy.pdf": "5cc5c4bedaa60780e34d3a8f689af9f0b9f886d384d4361b77bfa2ff9daa5adb",
+    "results/report_support_20260928/figures/F8_snr_accuracy.svg": "05e114023aceff28577bd5b4e77f2256fbc484411f9d5ee2c6006ee40c58c336",
+    "results/report_support_20260928/figures/F8_snr_accuracy.png": "f183f61f9cae8b37b58daa16743f03e65fad0c75d7482cfb1a860558243f6e39",
+    "results/report_support_20260928/figures/F9_sensor_count_mechanism.caption.json": "1581a5c2434ace9ba8da8043cc101b909102c8d56201beca7f410d1f71a671bb",
+    "results/report_support_20260928/figures/source/F9_sensor_count_mechanism.csv": "7700e35c130c106ea5e3734899abe2ee91b81263efb9365e013505933c8dc011",
+    "results/report_support_20260928/figures/F9_sensor_count_mechanism.pdf": "6c627f30e0af81b82f052564e8845daefb59e372bda6d540e2bb990bc3bdffd4",
+    "results/report_support_20260928/figures/F9_sensor_count_mechanism.svg": "3f790160fc8b71327d9fbeb4bfcb184bd221e7b1b4177bc431291e269b8d49df",
+    "results/report_support_20260928/figures/F9_sensor_count_mechanism.png": "3bd7f6ed3583d4c21ae1dba6ca425bb9b360a046e276b3047fb65f59a00254c7",
+    "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.caption.json": "8ae6cc908914c400879b6df172c2e187474a1e805d696241a0b72577ae25d1cd",
+    "results/report_support_20260928/figures/source/S2_location_heterogeneity_fixed.csv": "9d5910fa800d4132a5945f7f63e52897e70eb2abb91748506c6ede9c91d8d14b",
+    "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.pdf": "03506462a6e42fd4828fea2659c2c66726393269586cea6f1c228f2c9820f8d5",
+    "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.svg": "a6dc7a60330aa36cc64113438a5adfb28c15ff13b6d3058b925b8fb69fd4ca86",
+    "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.png": "d9a4b42a6de843655c7cfebe9cf70bccb1a25eaceb2f4ef09b9f59ae9f5f811b",
+    "results/report_support_20260928/figures/F6_conditions_fixed.caption.json": "c87126dd9212c30fb055d411850dcbcd6adbecbc61a170bd0cda7025042080fb",
+    "results/report_support_20260928/figures/source/F6_conditions_fixed.csv": "1433a15caf82d6705f2a8c53b9e5d711336f937f8aac444c939b9b0313d4f508",
+    "results/report_support_20260928/figures/F6_conditions_fixed.pdf": "3993b4d8ac8be2b66a55728ff573234d974c2bcbb56e1efc32a853e1050b4487",
+    "results/report_support_20260928/figures/F6_conditions_fixed.svg": "81fcd8733fd93fc1951e96c13a07d65e004c22a237a9e0ece3e07860fbd18fed",
+    "results/report_support_20260928/figures/F6_conditions_fixed.png": "6fec9e3763c842a0edc4c650b47da788f8f99097fb6f24920cd37b9df35b8886",
+    "results/report_support_20260928/figures/F_map_fixed.caption.json": "4ce6345d0717b03034574bcd8aa23e193016d3eaa7e42734bedb3a9c70969538",
+    "results/report_support_20260928/figures/source/F_map_fixed.csv": "5e7efff95fa656068d3547c52de4dedf1f0ee1db807c941c0b2ec26d483b05a4",
+    "results/report_support_20260928/figures/F_map_fixed.pdf": "ae77ab0e518c99244333b1a08bf658bd40881f3a2d1540d80f3ac9b4d82bc99f",
+    "results/report_support_20260928/figures/F_map_fixed.svg": "647a8e71840744bb1344cfe266a052e160de6f11370462740803b5a499aae262",
+    "results/report_support_20260928/figures/F_map_fixed.png": "b1b416946c5220f975e42d49db4b741cdf073f2fcf8728bd48c71adc59512da9",
+    "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.caption.json": "041e45f1c075bc6a2b1d2583c34671d61ec02a2f986ef2f5ec634a419fe6b808",
+    "results/report_support_20260928/figures/source/efig06_warm_start_threshold_fixed.csv": "14109a4e650e539c044f14746721fef7cbc34faf10460639c2e4fd099ba906f3",
+    "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.pdf": "fe294772556a00af8ed9022839face883a337a3f7fe97c0b6f91c34e02233950",
+    "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.svg": "48db3e3d0419b28a48c16fed59427ebf6cff0f33797e6ddb930f8b6865b6392f",
+    "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.png": "67bc68f847cbb7685880c4474d8c55f955eea0508c7a0901c18243dcd945c638",
+    "results/report_support_20260928/figures/F_snr_collapse_copy.caption.json": "cb8c2044b385ccb1782327356f6424c7711086abeead89b8a86ae3d7aaf58d88",
+    "results/candidate_density/snr_detectability_20260926_v2/05_analysis/snr_collapse.csv": "79564ce5b38f06cf7765debfeaffcf0aa88daa3ee9ca33cc3bccd2ea236e415b",
+    "results/report_support_20260928/figures/F_snr_collapse_copy.pdf": "eb88f2b7324264a5e3bc113924548bf03b81046c4474cb173373bc273a937159",
+    "results/report_support_20260928/figures/F_snr_collapse_copy.svg": "ce8ac1136e85823a42bc623ac1167e9160facfc4a4ebc8105051c35be75a0ad9",
+    "results/report_support_20260928/figures/F_snr_collapse_copy.png": "6a11173f5d2f85cbba7461a9d9ec30a63e1f0b176b0fe4d806d7c2a9f1aef7fd",
+    "results/report_support_20260928/figures/F_sigma_trimmed.caption.json": "c4feb285918903bf102217aad2b9a3f0481beffb5302566519879d165347290d",
+    "results/report_support_20260928/figures/source/F_sigma_trimmed.csv": "531c49982989f61bfd9d5b8e0dd985de434b6ff4d75076630e91e195d0616ee5",
+    "results/report_support_20260928/figures/F_sigma_trimmed.pdf": "fe3ffbd72eb4f0e8b992d10c8d7ab02123f9ad0aa3eea2f927e548f821f53272",
+    "results/report_support_20260928/figures/F_sigma_trimmed.svg": "e5638028613379d092bbfca9553036cbb3634b16e68e9ec69f4e682be2abea16",
+    "results/report_support_20260928/figures/F_sigma_trimmed.png": "36ef06743285b7786d6f1c2301e49040185ab0bd65df70007d8a6bcb17eaf61d",
+    "results/report_support_20260928/figures/F_dens_snr_trimmed.caption.json": "7740f8408f386f5f3f3e6e8aa7cc9a7d33764b9196229937250c4729176b9f9a",
+    "results/report_support_20260928/figures/source/F_dens_snr_trimmed.csv": "626bcedcea5d8bacb86d729cc3b6a60766f00d57fbb7b68a08a9870bbd7e3407",
+    "results/report_support_20260928/figures/F_dens_snr_trimmed.pdf": "710949e995731092a30ec44aa0148d83774179ba56afaca3e359b3074cc3805f",
+    "results/report_support_20260928/figures/F_dens_snr_trimmed.svg": "a1165c6b61157a75108ff27ab129e24f9277b42f820e4038b42c894c21d89cc9",
+    "results/report_support_20260928/figures/F_dens_snr_trimmed.png": "6146768e007cac595a446364c427eebe42f1fa95b0e78e6cd13852a47075cee1",
+    "results/report_support_20260928/figures/paper/fig01_network_and_reduction.caption.json": "3265b0d272e6e8fc1b359ec9b38b6acabda3e5542039346e9e464eb576553cf1",
+    "results/report_support_20260928/figures/paper/source/fig01_network_and_reduction.csv": "e14623a49b9f45a5fbb9016f1a81096645a92512aab026f1a4b9eb8abc347a9b",
+    "results/report_support_20260928/figures/paper/fig01_network_and_reduction.pdf": "1a3cbb657ac028b3f68904a22a083d8624d97638c51ce639519090de2922954a",
+    "results/report_support_20260928/figures/paper/fig01_network_and_reduction.svg": "ea9ff993584554c80981784bbdd37099f85da4de137f126ba94de2ad0f32f4f0",
+    "results/report_support_20260928/figures/paper/fig01_network_and_reduction.png": "2abe060ca2ce2bc33a5cc23001df9d4155467442afc8b2e6fc6f7d80b1e6c1e2",
+    "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.caption.json": "18c543878c747fac6407d844e91866603eee4b305e10882e392bf0c8de1e0995",
+    "results/report_support_20260928/figures/paper/source/fig02_exactness_and_cost.csv": "8d35070b3b8e97a886b5894c9b858c7e7f538d405a05cbd5d2775dbabb9a236e",
+    "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.pdf": "95590d144f568f29090322e01cc5cddf91ec4c2ea3b94154e8510bdcb60a123b",
+    "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.svg": "26faffe20eb9662b54b6f84fd4196d0d51069096c214134349a77e576cfefed4",
+    "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.png": "861d93487f2b49f935ad58d0410a7a4c8a1ded02695b6097af908f418824f19e",
+    "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.caption.json": "5b748c48a0a1a82f3e9d50b3611844d58680c8abf03d31dbe6a53c3dd64dbbc2",
+    "results/report_support_20260928/figures/paper/source/fig04_accuracy_by_truth_group.csv": "b1bb06161c79fb6d2b1530314c4cdf1be408e85f4afa74ec5e307f59853d7d4d",
+    "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.pdf": "21bd1d23d1d9c4115c4f40fcf9834fd672b5df1ddf0bb5b6ae96d7fc1201ca17",
+    "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.svg": "90830cac69f4c75240984f128a7aad693a25702ef9d3940c41a5e01c2971bbbe",
+    "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.png": "ce95aa2e6e8aa8b88077bad97f22655bf83edbe9a37799b1fa0b1b60f48e030f",
+    "results/report_support_20260928/figures/paper/fig05_candidate_density.caption.json": "525a72f878a50f5d30f645383255eb294621b2e08ee7bb59e1fa8c2cfef27ba7",
+    "results/report_support_20260928/figures/paper/source/fig05_candidate_density.csv": "12c92ebb524257926dcb97ff5b50dc5a66abb04d686c6d22dfce84a35f2d4ba4",
+    "results/report_support_20260928/figures/paper/fig05_candidate_density.pdf": "28a9913a93f49eaf9c9d4942dae5423492a312d5218a8036a444d286fc33551d",
+    "results/report_support_20260928/figures/paper/fig05_candidate_density.svg": "b8f67b6cb3fe799094791b5b5c9b43d4177f46357df311c057587c432b2afc43",
+    "results/report_support_20260928/figures/paper/fig05_candidate_density.png": "9ae53dee61c71c13868f989af084c8253616ad4704456ff3f240fc4a18dad07a",
+    "results/report_support_20260928/figures/paper/fig06_coverage_burden.caption.json": "28e6cbd90e4e478961d6d58cfcca16ed6c7bfd827d87ed95aeac9d1df090ea43",
+    "results/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308",
+    "results/report_support_20260928/figures/paper/fig06_coverage_burden.pdf": "8284d432043dbb2a965e1adea93ed9f9c98fbe813dafcdb63617b443a207f588",
+    "results/report_support_20260928/figures/paper/fig06_coverage_burden.svg": "a353823f7a15279d350b7fb9d25f7b0dd9b2576b78d194777493fd00ee403a0d",
+    "results/report_support_20260928/figures/paper/fig06_coverage_burden.png": "c4428e7a5529b5baba9bdcf53507cfe4d99b3ce1572668b89edb9e10fde674c0",
+    "results/report_support_20260928/figures/paper/fig07_magnitude_error.caption.json": "53507b86164ff639dfdf10faf96a07d2fe9fd34c8d5fd3ec0224db2520175888",
+    "results/report_support_20260928/figures/paper/source/fig07_magnitude_error.csv": "ee2594154c8e745be6a7221785f47b181fd577d078f477ffd79441e23596f75f",
+    "results/report_support_20260928/figures/paper/fig07_magnitude_error.pdf": "cbaa50136351795581e91fc754f39728d19ad006d55297075a43e3dfe96d47cc",
+    "results/report_support_20260928/figures/paper/fig07_magnitude_error.svg": "19cc8c50d5881c30e249d923cc6b89d705f1813ebe87913d1a245016e25b5ef5",
+    "results/report_support_20260928/figures/paper/fig07_magnitude_error.png": "fc81ce66dc0598257ac8b1d884717cc05f75ea448957869c183853413f88758e",
+    "results/report_support_20260928/figures/paper/fig08_snr_accuracy.caption.json": "9683d285c26512384e0bc58af41ba9bd0f4829de696af3f5f3f60750cae0fd39",
+    "results/report_support_20260928/figures/paper/source/fig08_snr_accuracy.csv": "1f627f91a954bd5b709572da973dce94f2be59dca50cc5911f88598775f0dd07",
+    "results/report_support_20260928/figures/paper/fig08_snr_accuracy.pdf": "7a9f6c77de482540e000aaecabd982113f2400e1eb3fe2b6263a9c915b6e8c97",
+    "results/report_support_20260928/figures/paper/fig08_snr_accuracy.svg": "c724173ade7e26c346e8730cf7db6aa5a86d638fb4035e03dad563c9c4aab8a8",
+    "results/report_support_20260928/figures/paper/fig08_snr_accuracy.png": "2dd90e53a978398f580cfa8155a4d33162467b27550c895bfe73aa7b5cab8490",
+    "results/report_support_20260928/figures/paper/fig09_sensor_count.caption.json": "7e6bb0e33214db79ad4fda9527852ec397a72b1f1865a33d80c067b991fa1537",
+    "results/report_support_20260928/figures/paper/source/fig09_sensor_count.csv": "7700e35c130c106ea5e3734899abe2ee91b81263efb9365e013505933c8dc011",
+    "results/report_support_20260928/figures/paper/fig09_sensor_count.pdf": "2385410fcdd167606e8c74edfcb05f1fafc2a3ec364aaf67dd389c69c36f719c",
+    "results/report_support_20260928/figures/paper/fig09_sensor_count.svg": "ab7ad0cb916f626d0f3053b9b69b0e74ce6e65be22160a365ded3fc00044a972",
+    "results/report_support_20260928/figures/paper/fig09_sensor_count.png": "074c68a082ff2721753f1bd880a82c45360fc918a5f16d61a89ccbd26ff9a7b2",
+    "results/report_support_20260928/figures/paper/sfig01_site_map.caption.json": "8decfa12c92f3e8ee56cd8038a644e2c3f64a6c555ff3783438e02480b9289a0",
+    "results/report_support_20260928/figures/paper/source/sfig01_site_map.csv": "5e7efff95fa656068d3547c52de4dedf1f0ee1db807c941c0b2ec26d483b05a4",
+    "results/report_support_20260928/figures/paper/sfig01_site_map.pdf": "1b3e4a13d69348ced3f735e72aa20213502c5cba1a09e6a7b8e8784d3fdba6dc",
+    "results/report_support_20260928/figures/paper/sfig01_site_map.svg": "a61e4e928075209d1401d5af1f0ef6114d0e0de0e5390f5e6bc02d828279afb5",
+    "results/report_support_20260928/figures/paper/sfig01_site_map.png": "4b9c3f7c0ef1e78521832829e2b959eb6b84329770c6d98d429dd2bdf079dd8f",
+    "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.caption.json": "80b00732f81ca1111aa3e1b1c144579be663da122f250e083047a1d9495feaed",
+    "results/report_support_20260928/figures/paper/source/sfig02_site_heterogeneity.csv": "9d5910fa800d4132a5945f7f63e52897e70eb2abb91748506c6ede9c91d8d14b",
+    "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.pdf": "bbf144165082442469bdffabb028bd9ce0b0e1fbd2e2027c4d489327d58e2a6a",
+    "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.svg": "352d02fc354e982f0c0ed570dc9934949d4d68dad2cbf221d3bd292dc06b5b9d",
+    "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.png": "26e7e02fb61373252e5af123894e7c6a4d92e398ded89bbb2991f35e8f3360da",
+    "results/report_support_20260928/figures/paper/sfig03_pool_conditions.caption.json": "7bae7dfb855a235c53444dc0fc45e70773ffe23738f56c6da3782d5a235ce6fa",
+    "results/report_support_20260928/figures/paper/source/sfig03_pool_conditions.csv": "1433a15caf82d6705f2a8c53b9e5d711336f937f8aac444c939b9b0313d4f508",
+    "results/report_support_20260928/figures/paper/sfig03_pool_conditions.pdf": "7cec0f7011738232f1eb8771185525970b344cec3b5380b56c4a47bff639d2d5",
+    "results/report_support_20260928/figures/paper/sfig03_pool_conditions.svg": "7fd74e02f8892922dc95e630c22f79f39118993f7ad80423dd902a9be2fa503b",
+    "results/report_support_20260928/figures/paper/sfig03_pool_conditions.png": "bdc697facb5b07dbdaec31f0498a3444c50d1e6702606ad5c2452f679992ab7f",
+    "results/report_support_20260928/figures/paper/sfig04_warm_start.caption.json": "3bef4422fce0952bedf4b4259633132b45518b61003baf9868b5a0a3943b8295",
+    "results/report_support_20260928/figures/paper/source/sfig04_warm_start.csv": "14109a4e650e539c044f14746721fef7cbc34faf10460639c2e4fd099ba906f3",
+    "results/report_support_20260928/figures/paper/sfig04_warm_start.pdf": "7d20cb008485b0a2b31c42cc5bd526dcffd673b133999df1126dd872e64bd098",
+    "results/report_support_20260928/figures/paper/sfig04_warm_start.svg": "563630f6fb47194607decb203775503d67c01cf29caae60753479837bc5c81cd",
+    "results/report_support_20260928/figures/paper/sfig04_warm_start.png": "7dc1294e8376541ed8c036eddbdefc2f3e57ed82c1ab58064fb71afc19739ea0",
+    "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.caption.json": "cf82d439364c44be70325795ef56f63cdb25da6de74f0324c743483de2f3186f",
+    "results/report_support_20260928/figures/paper/source/sfig05_accuracy_by_noise.csv": "531c49982989f61bfd9d5b8e0dd985de434b6ff4d75076630e91e195d0616ee5",
+    "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.pdf": "652ec4f1ac8495b3255ef8390ee1e454dfbecabe93b7ddb3ce5a17232a89de29",
+    "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.svg": "3789a880921b412b4cf3c4fd5dc1b73ce735a2efc6087bee1b53f69d98df5543",
+    "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.png": "bd705058be3efcdd90ec4c76ef3cf16e4f66b43d3895ed3de78f96f890001e58",
+    "results/report_support_20260928/figures/paper/sfig06_density_by_noise.caption.json": "5526d813b54682b30f5533223b87ce41847f8c1606862c008895a422876e3c80",
+    "results/report_support_20260928/figures/paper/source/sfig06_density_by_noise.csv": "626bcedcea5d8bacb86d729cc3b6a60766f00d57fbb7b68a08a9870bbd7e3407",
+    "results/report_support_20260928/figures/paper/sfig06_density_by_noise.pdf": "bcdbeb5cecd5779e9115a7833ad7a1df11b3aaf15dcf01537443c29906a8561f",
+    "results/report_support_20260928/figures/paper/sfig06_density_by_noise.svg": "b9662b1b0c6b22d9f69d3c9142020b943aa926d8e87dd494a5d5cf7225671be3",
+    "results/report_support_20260928/figures/paper/sfig06_density_by_noise.png": "4d924be737f32884598d3a70b26feafbae156aa26510da75927175529947e20c"
+  },
+  "figures": {
+    "surface": "paper",
+    "profile": "docs/FIGURE_GUIDE.md paper and technical report",
+    "final_printed_width_mm": 144.0,
+    "expected_formats": [
+      "pdf",
+      "svg",
+      "png"
+    ],
+    "png_dpi": 350,
+    "bbox_policy": "tight_with_0.06_in_pad",
+    "originals_byte_preserved": true,
+    "no_rerun_of_locked_tests": true,
+    "no_modification_of_retained_evidence": true,
+    "records": [
+      {
+        "figure_id": "F2_exactness_and_cost",
+        "slot": "F2",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F2_exactness_and_cost.caption.json",
+          "sha256": "de06b1088606e44e22e0ded414c7828c73fc08fb39da3b6a2703502820b51340"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F2_exactness_and_cost.csv",
+          "sha256": "3a104a23f98453993d7087ca46214f5ac9fa8ebb5b8902bc138162ef09896e08"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F2_exactness_and_cost.pdf",
+            "format": "pdf",
+            "sha256": "9e63ac2dcddde36734f6d9263372dbfd75c4887470705aeb6d838fda916584ae"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F2_exactness_and_cost.svg",
+            "format": "svg",
+            "sha256": "782b84ea971de3fb95d1840c325f7fbc42d88eefe756266fcd507780c8705ff9"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F2_exactness_and_cost.png",
+            "format": "png",
+            "sha256": "2a780d92e5eef7552d9681e8ba5a298d0d957ba954b6bcc096ca9d75e9a9fb1e",
+            "pixel_dimensions": [
+              1996,
+              1185
+            ],
+            "placed_width_in_at_350dpi": 5.702857142857143,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F4_truth_groups_vs_sigma",
+        "slot": "F4",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.caption.json",
+          "sha256": "a0cb3f4f1acd8ffe4fc24aa64119e81aa8e900c923ffc78db0e3babddabf3915"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F4_truth_groups_vs_sigma.csv",
+          "sha256": "b1bb06161c79fb6d2b1530314c4cdf1be408e85f4afa74ec5e307f59853d7d4d"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.pdf",
+            "format": "pdf",
+            "sha256": "31f269f2cef3469953618c4f2d00faf85634cdbbaddaa05dac8a4fdf119a1a6a"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.svg",
+            "format": "svg",
+            "sha256": "6c960ce223d2fb5b02728e29257a2d34cd98df2a7161f52ceac7ad4a45ebd7e1"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F4_truth_groups_vs_sigma.png",
+            "format": "png",
+            "sha256": "1fd1cf929a35fae2fb835cde7994edf69396cd3655e21292feb34b29f6bae4fa",
+            "pixel_dimensions": [
+              1997,
+              1600
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F6_coverage_burden",
+        "slot": "F6",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F6_coverage_burden.caption.json",
+          "sha256": "2550dd22160f687088cbf0d616d433f69a7262f9e0194a4fcd2587b237208c02"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F6_coverage_burden.csv",
+          "sha256": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F6_coverage_burden.pdf",
+            "format": "pdf",
+            "sha256": "82e7c7e17aac801c7aadb01f148e56e896a3cfaa9dcc976ae3d091d371bf3f81"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F6_coverage_burden.svg",
+            "format": "svg",
+            "sha256": "d6aefc970b1ed8afa6caa153d37ea923d6f89a3a62b78099bc147ab2c4a1f178"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F6_coverage_burden.png",
+            "format": "png",
+            "sha256": "cbd886dc88c0aa82aec18037d8c126f71592ce28c19878b6980d55e11d4b5ba6",
+            "pixel_dimensions": [
+              1997,
+              1285
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F7_magnitude_error",
+        "slot": "F7",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F7_magnitude_error.caption.json",
+          "sha256": "04affe53e3e4aeabfb40851ee4306541c306fdbcaa69f01ffa052a0c750b55aa"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F7_magnitude_error.csv",
+          "sha256": "ee2594154c8e745be6a7221785f47b181fd577d078f477ffd79441e23596f75f"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F7_magnitude_error.pdf",
+            "format": "pdf",
+            "sha256": "9a763bea18f17a88e0269fd61042d249c47fb0b43051a60b90b4e7e04cd3f229"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F7_magnitude_error.svg",
+            "format": "svg",
+            "sha256": "8c6b1cf647009d4ef040bd57b03906854df292a3321bd7a177875f58e52a8974"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F7_magnitude_error.png",
+            "format": "png",
+            "sha256": "ede281b4a813c86f0253db439405cea4c9a018582d137265340fcfa21c2f9ab0",
+            "pixel_dimensions": [
+              1997,
+              1215
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F8_snr_accuracy",
+        "slot": "F8",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F8_snr_accuracy.caption.json",
+          "sha256": "7a0be74b920952f6cc8bc35631f71abdc6011f0debaaa6e28a8c586523148801"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F8_snr_accuracy.csv",
+          "sha256": "7a58cda84bd3ff6833096c39c5780882ad61084e3bde746d8554e95c1ec72439"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F8_snr_accuracy.pdf",
+            "format": "pdf",
+            "sha256": "5cc5c4bedaa60780e34d3a8f689af9f0b9f886d384d4361b77bfa2ff9daa5adb"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F8_snr_accuracy.svg",
+            "format": "svg",
+            "sha256": "05e114023aceff28577bd5b4e77f2256fbc484411f9d5ee2c6006ee40c58c336"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F8_snr_accuracy.png",
+            "format": "png",
+            "sha256": "f183f61f9cae8b37b58daa16743f03e65fad0c75d7482cfb1a860558243f6e39",
+            "pixel_dimensions": [
+              1997,
+              2355
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F9_sensor_count_mechanism",
+        "slot": "F9",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F9_sensor_count_mechanism.caption.json",
+          "sha256": "1581a5c2434ace9ba8da8043cc101b909102c8d56201beca7f410d1f71a671bb"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F9_sensor_count_mechanism.csv",
+          "sha256": "7700e35c130c106ea5e3734899abe2ee91b81263efb9365e013505933c8dc011"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F9_sensor_count_mechanism.pdf",
+            "format": "pdf",
+            "sha256": "6c627f30e0af81b82f052564e8845daefb59e372bda6d540e2bb990bc3bdffd4"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F9_sensor_count_mechanism.svg",
+            "format": "svg",
+            "sha256": "3f790160fc8b71327d9fbeb4bfcb184bd221e7b1b4177bc431291e269b8d49df"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F9_sensor_count_mechanism.png",
+            "format": "png",
+            "sha256": "3bd7f6ed3583d4c21ae1dba6ca425bb9b360a046e276b3047fb65f59a00254c7",
+            "pixel_dimensions": [
+              1997,
+              1180
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "S2_location_heterogeneity_fixed",
+        "slot": "appendix",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.caption.json",
+          "sha256": "8ae6cc908914c400879b6df172c2e187474a1e805d696241a0b72577ae25d1cd"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/S2_location_heterogeneity_fixed.csv",
+          "sha256": "9d5910fa800d4132a5945f7f63e52897e70eb2abb91748506c6ede9c91d8d14b"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.pdf",
+            "format": "pdf",
+            "sha256": "03506462a6e42fd4828fea2659c2c66726393269586cea6f1c228f2c9820f8d5"
+          },
+          {
+            "path": "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.svg",
+            "format": "svg",
+            "sha256": "a6dc7a60330aa36cc64113438a5adfb28c15ff13b6d3058b925b8fb69fd4ca86"
+          },
+          {
+            "path": "results/report_support_20260928/figures/S2_location_heterogeneity_fixed.png",
+            "format": "png",
+            "sha256": "d9a4b42a6de843655c7cfebe9cf70bccb1a25eaceb2f4ef09b9f59ae9f5f811b",
+            "pixel_dimensions": [
+              1997,
+              1126
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F6_conditions_fixed",
+        "slot": "appendix",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F6_conditions_fixed.caption.json",
+          "sha256": "c87126dd9212c30fb055d411850dcbcd6adbecbc61a170bd0cda7025042080fb"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F6_conditions_fixed.csv",
+          "sha256": "1433a15caf82d6705f2a8c53b9e5d711336f937f8aac444c939b9b0313d4f508"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F6_conditions_fixed.pdf",
+            "format": "pdf",
+            "sha256": "3993b4d8ac8be2b66a55728ff573234d974c2bcbb56e1efc32a853e1050b4487"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F6_conditions_fixed.svg",
+            "format": "svg",
+            "sha256": "81fcd8733fd93fc1951e96c13a07d65e004c22a237a9e0ece3e07860fbd18fed"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F6_conditions_fixed.png",
+            "format": "png",
+            "sha256": "6fec9e3763c842a0edc4c650b47da788f8f99097fb6f24920cd37b9df35b8886",
+            "pixel_dimensions": [
+              1997,
+              1867
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F_map_fixed",
+        "slot": "appendix",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F_map_fixed.caption.json",
+          "sha256": "4ce6345d0717b03034574bcd8aa23e193016d3eaa7e42734bedb3a9c70969538"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F_map_fixed.csv",
+          "sha256": "5e7efff95fa656068d3547c52de4dedf1f0ee1db807c941c0b2ec26d483b05a4"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F_map_fixed.pdf",
+            "format": "pdf",
+            "sha256": "ae77ab0e518c99244333b1a08bf658bd40881f3a2d1540d80f3ac9b4d82bc99f"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_map_fixed.svg",
+            "format": "svg",
+            "sha256": "647a8e71840744bb1344cfe266a052e160de6f11370462740803b5a499aae262"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_map_fixed.png",
+            "format": "png",
+            "sha256": "b1b416946c5220f975e42d49db4b741cdf073f2fcf8728bd48c71adc59512da9",
+            "pixel_dimensions": [
+              1803,
+              1727
+            ],
+            "placed_width_in_at_350dpi": 5.151428571428571,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "efig06_warm_start_threshold_fixed",
+        "slot": "appendix",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.caption.json",
+          "sha256": "041e45f1c075bc6a2b1d2583c34671d61ec02a2f986ef2f5ec634a419fe6b808"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/efig06_warm_start_threshold_fixed.csv",
+          "sha256": "14109a4e650e539c044f14746721fef7cbc34faf10460639c2e4fd099ba906f3"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.pdf",
+            "format": "pdf",
+            "sha256": "fe294772556a00af8ed9022839face883a337a3f7fe97c0b6f91c34e02233950"
+          },
+          {
+            "path": "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.svg",
+            "format": "svg",
+            "sha256": "48db3e3d0419b28a48c16fed59427ebf6cff0f33797e6ddb930f8b6865b6392f"
+          },
+          {
+            "path": "results/report_support_20260928/figures/efig06_warm_start_threshold_fixed.png",
+            "format": "png",
+            "sha256": "67bc68f847cbb7685880c4474d8c55f955eea0508c7a0901c18243dcd945c638",
+            "pixel_dimensions": [
+              1997,
+              887
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F_snr_collapse_copy",
+        "slot": "appendix",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F_snr_collapse_copy.caption.json",
+          "sha256": "cb8c2044b385ccb1782327356f6424c7711086abeead89b8a86ae3d7aaf58d88"
+        },
+        "source_csv": {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/snr_collapse.csv",
+          "sha256": "79564ce5b38f06cf7765debfeaffcf0aa88daa3ee9ca33cc3bccd2ea236e415b"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F_snr_collapse_copy.pdf",
+            "format": "pdf",
+            "sha256": "eb88f2b7324264a5e3bc113924548bf03b81046c4474cb173373bc273a937159",
+            "copied_from": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/paper/F_snr_collapse.pdf"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_snr_collapse_copy.svg",
+            "format": "svg",
+            "sha256": "ce8ac1136e85823a42bc623ac1167e9160facfc4a4ebc8105051c35be75a0ad9",
+            "copied_from": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/paper/F_snr_collapse.svg"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_snr_collapse_copy.png",
+            "format": "png",
+            "sha256": "6a11173f5d2f85cbba7461a9d9ec30a63e1f0b176b0fe4d806d7c2a9f1aef7fd",
+            "copied_from": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/paper/F_snr_collapse.png"
+          }
+        ],
+        "plotted_values_max_abs_difference": "not re-plotted (byte copy)"
+      },
+      {
+        "figure_id": "F_sigma_trimmed",
+        "slot": "appendix",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F_sigma_trimmed.caption.json",
+          "sha256": "c4feb285918903bf102217aad2b9a3f0481beffb5302566519879d165347290d"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F_sigma_trimmed.csv",
+          "sha256": "531c49982989f61bfd9d5b8e0dd985de434b6ff4d75076630e91e195d0616ee5"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F_sigma_trimmed.pdf",
+            "format": "pdf",
+            "sha256": "fe3ffbd72eb4f0e8b992d10c8d7ab02123f9ad0aa3eea2f927e548f821f53272"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_sigma_trimmed.svg",
+            "format": "svg",
+            "sha256": "e5638028613379d092bbfca9553036cbb3634b16e68e9ec69f4e682be2abea16"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_sigma_trimmed.png",
+            "format": "png",
+            "sha256": "36ef06743285b7786d6f1c2301e49040185ab0bd65df70007d8a6bcb17eaf61d",
+            "pixel_dimensions": [
+              1997,
+              1075
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "F_dens_snr_trimmed",
+        "slot": "appendix",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/F_dens_snr_trimmed.caption.json",
+          "sha256": "7740f8408f386f5f3f3e6e8aa7cc9a7d33764b9196229937250c4729176b9f9a"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/source/F_dens_snr_trimmed.csv",
+          "sha256": "626bcedcea5d8bacb86d729cc3b6a60766f00d57fbb7b68a08a9870bbd7e3407"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/F_dens_snr_trimmed.pdf",
+            "format": "pdf",
+            "sha256": "710949e995731092a30ec44aa0148d83774179ba56afaca3e359b3074cc3805f"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_dens_snr_trimmed.svg",
+            "format": "svg",
+            "sha256": "a1165c6b61157a75108ff27ab129e24f9277b42f820e4038b42c894c21d89cc9"
+          },
+          {
+            "path": "results/report_support_20260928/figures/F_dens_snr_trimmed.png",
+            "format": "png",
+            "sha256": "6146768e007cac595a446364c427eebe42f1fa95b0e78e6cd13852a47075cee1",
+            "pixel_dimensions": [
+              1997,
+              1985
+            ],
+            "placed_width_in_at_350dpi": 5.7057142857142855,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      }
+    ]
+  },
+  "figures_paper": {
+    "surface": "paper",
+    "profile": "docs/FIGURE_GUIDE.md final paper and report standard",
+    "directory": "results/report_support_20260928/figures/paper",
+    "naming": "figNN = report register FNN; sfigNN = appendix D; renumbered on compile",
+    "final_printed_width_mm": 144.0,
+    "expected_formats": [
+      "pdf",
+      "svg",
+      "png"
+    ],
+    "png_dpi": 350,
+    "font": "DejaVu Sans, TrueType (type 42) in PDF",
+    "bbox_policy": "tight_with_0.06_in_pad",
+    "no_rerun_of_locked_tests": true,
+    "no_modification_of_retained_evidence": true,
+    "records": [
+      {
+        "figure_id": "fig01_network_and_reduction",
+        "slot": "F1",
+        "title": "Study network and exact reduction",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig01_network_and_reduction.caption.json",
+          "sha256": "3265b0d272e6e8fc1b359ec9b38b6acabda3e5542039346e9e464eb576553cf1"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig01_network_and_reduction.csv",
+          "sha256": "e14623a49b9f45a5fbb9016f1a81096645a92512aab026f1a4b9eb8abc347a9b"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig01_network_and_reduction.pdf",
+            "format": "pdf",
+            "sha256": "1a3cbb657ac028b3f68904a22a083d8624d97638c51ce639519090de2922954a"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig01_network_and_reduction.svg",
+            "format": "svg",
+            "sha256": "ea9ff993584554c80981784bbdd37099f85da4de137f126ba94de2ad0f32f4f0"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig01_network_and_reduction.png",
+            "format": "png",
+            "sha256": "2abe060ca2ce2bc33a5cc23001df9d4155467442afc8b2e6fc6f7d80b1e6c1e2",
+            "pixel_dimensions": [
+              1997,
+              1758
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "fig02_exactness_and_cost",
+        "slot": "F2",
+        "title": "Exactness and cost of the reduction ladder",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.caption.json",
+          "sha256": "18c543878c747fac6407d844e91866603eee4b305e10882e392bf0c8de1e0995"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig02_exactness_and_cost.csv",
+          "sha256": "8d35070b3b8e97a886b5894c9b858c7e7f538d405a05cbd5d2775dbabb9a236e"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.pdf",
+            "format": "pdf",
+            "sha256": "95590d144f568f29090322e01cc5cddf91ec4c2ea3b94154e8510bdcb60a123b"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.svg",
+            "format": "svg",
+            "sha256": "26faffe20eb9662b54b6f84fd4196d0d51069096c214134349a77e576cfefed4"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.png",
+            "format": "png",
+            "sha256": "861d93487f2b49f935ad58d0410a7a4c8a1ded02695b6097af908f418824f19e",
+            "pixel_dimensions": [
+              1997,
+              975
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "fig04_accuracy_by_truth_group",
+        "slot": "F4",
+        "title": "Accuracy by noise level and truth group",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.caption.json",
+          "sha256": "5b748c48a0a1a82f3e9d50b3611844d58680c8abf03d31dbe6a53c3dd64dbbc2"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig04_accuracy_by_truth_group.csv",
+          "sha256": "b1bb06161c79fb6d2b1530314c4cdf1be408e85f4afa74ec5e307f59853d7d4d"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.pdf",
+            "format": "pdf",
+            "sha256": "21bd1d23d1d9c4115c4f40fcf9834fd672b5df1ddf0bb5b6ae96d7fc1201ca17"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.svg",
+            "format": "svg",
+            "sha256": "90830cac69f4c75240984f128a7aad693a25702ef9d3940c41a5e01c2971bbbe"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig04_accuracy_by_truth_group.png",
+            "format": "png",
+            "sha256": "ce95aa2e6e8aa8b88077bad97f22655bf83edbe9a37799b1fa0b1b60f48e030f",
+            "pixel_dimensions": [
+              1997,
+              1600
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "fig05_candidate_density",
+        "slot": "F5",
+        "title": "Accuracy against candidate-pool size",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig05_candidate_density.caption.json",
+          "sha256": "525a72f878a50f5d30f645383255eb294621b2e08ee7bb59e1fa8c2cfef27ba7"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig05_candidate_density.csv",
+          "sha256": "12c92ebb524257926dcb97ff5b50dc5a66abb04d686c6d22dfce84a35f2d4ba4"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig05_candidate_density.pdf",
+            "format": "pdf",
+            "sha256": "28a9913a93f49eaf9c9d4942dae5423492a312d5218a8036a444d286fc33551d"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig05_candidate_density.svg",
+            "format": "svg",
+            "sha256": "b8f67b6cb3fe799094791b5b5c9b43d4177f46357df311c057587c432b2afc43"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig05_candidate_density.png",
+            "format": "png",
+            "sha256": "9ae53dee61c71c13868f989af084c8253616ad4704456ff3f240fc4a18dad07a",
+            "pixel_dimensions": [
+              1997,
+              1163
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "fig06_coverage_burden",
+        "slot": "F6",
+        "title": "Shortlist coverage against inspection burden",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig06_coverage_burden.caption.json",
+          "sha256": "28e6cbd90e4e478961d6d58cfcca16ed6c7bfd827d87ed95aeac9d1df090ea43"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv",
+          "sha256": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig06_coverage_burden.pdf",
+            "format": "pdf",
+            "sha256": "8284d432043dbb2a965e1adea93ed9f9c98fbe813dafcdb63617b443a207f588"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig06_coverage_burden.svg",
+            "format": "svg",
+            "sha256": "a353823f7a15279d350b7fb9d25f7b0dd9b2576b78d194777493fd00ee403a0d"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig06_coverage_burden.png",
+            "format": "png",
+            "sha256": "c4428e7a5529b5baba9bdcf53507cfe4d99b3ce1572668b89edb9e10fde674c0",
+            "pixel_dimensions": [
+              1997,
+              1285
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "fig07_magnitude_error",
+        "slot": "F7",
+        "title": "Leak-magnitude error",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig07_magnitude_error.caption.json",
+          "sha256": "53507b86164ff639dfdf10faf96a07d2fe9fd34c8d5fd3ec0224db2520175888"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig07_magnitude_error.csv",
+          "sha256": "ee2594154c8e745be6a7221785f47b181fd577d078f477ffd79441e23596f75f"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig07_magnitude_error.pdf",
+            "format": "pdf",
+            "sha256": "cbaa50136351795581e91fc754f39728d19ad006d55297075a43e3dfe96d47cc"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig07_magnitude_error.svg",
+            "format": "svg",
+            "sha256": "19cc8c50d5881c30e249d923cc6b89d705f1813ebe87913d1a245016e25b5ef5"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig07_magnitude_error.png",
+            "format": "png",
+            "sha256": "fc81ce66dc0598257ac8b1d884717cc05f75ea448957869c183853413f88758e",
+            "pixel_dimensions": [
+              1997,
+              1215
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "fig08_snr_accuracy",
+        "slot": "F8",
+        "title": "Accuracy against sensor signal-to-noise ratio",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig08_snr_accuracy.caption.json",
+          "sha256": "9683d285c26512384e0bc58af41ba9bd0f4829de696af3f5f3f60750cae0fd39"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig08_snr_accuracy.csv",
+          "sha256": "1f627f91a954bd5b709572da973dce94f2be59dca50cc5911f88598775f0dd07"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig08_snr_accuracy.pdf",
+            "format": "pdf",
+            "sha256": "7a9f6c77de482540e000aaecabd982113f2400e1eb3fe2b6263a9c915b6e8c97"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig08_snr_accuracy.svg",
+            "format": "svg",
+            "sha256": "c724173ade7e26c346e8730cf7db6aa5a86d638fb4035e03dad563c9c4aab8a8"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig08_snr_accuracy.png",
+            "format": "png",
+            "sha256": "2dd90e53a978398f580cfa8155a4d33162467b27550c895bfe73aa7b5cab8490",
+            "pixel_dimensions": [
+              1997,
+              1861
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "fig09_sensor_count",
+        "slot": "F9",
+        "title": "Accuracy against sensor count",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/fig09_sensor_count.caption.json",
+          "sha256": "7e6bb0e33214db79ad4fda9527852ec397a72b1f1865a33d80c067b991fa1537"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/fig09_sensor_count.csv",
+          "sha256": "7700e35c130c106ea5e3734899abe2ee91b81263efb9365e013505933c8dc011"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/fig09_sensor_count.pdf",
+            "format": "pdf",
+            "sha256": "2385410fcdd167606e8c74edfcb05f1fafc2a3ec364aaf67dd389c69c36f719c"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig09_sensor_count.svg",
+            "format": "svg",
+            "sha256": "ab7ad0cb916f626d0f3053b9b69b0e74ce6e65be22160a365ded3fc00044a972"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/fig09_sensor_count.png",
+            "format": "png",
+            "sha256": "074c68a082ff2721753f1bd880a82c45360fc918a5f16d61a89ccbd26ff9a7b2",
+            "pixel_dimensions": [
+              1997,
+              1180
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "sfig01_site_map",
+        "slot": "appendix D",
+        "title": "Within-500 m accuracy by truth site",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/sfig01_site_map.caption.json",
+          "sha256": "8decfa12c92f3e8ee56cd8038a644e2c3f64a6c555ff3783438e02480b9289a0"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/sfig01_site_map.csv",
+          "sha256": "5e7efff95fa656068d3547c52de4dedf1f0ee1db807c941c0b2ec26d483b05a4"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig01_site_map.pdf",
+            "format": "pdf",
+            "sha256": "1b3e4a13d69348ced3f735e72aa20213502c5cba1a09e6a7b8e8784d3fdba6dc"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig01_site_map.svg",
+            "format": "svg",
+            "sha256": "a61e4e928075209d1401d5af1f0ef6114d0e0de0e5390f5e6bc02d828279afb5"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig01_site_map.png",
+            "format": "png",
+            "sha256": "4b9c3f7c0ef1e78521832829e2b959eb6b84329770c6d98d429dd2bdf079dd8f",
+            "pixel_dimensions": [
+              1803,
+              1727
+            ],
+            "placed_width_in_at_350dpi": 5.151,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "sfig02_site_heterogeneity",
+        "slot": "appendix D",
+        "title": "Top-1 by truth site and pool size",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.caption.json",
+          "sha256": "80b00732f81ca1111aa3e1b1c144579be663da122f250e083047a1d9495feaed"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/sfig02_site_heterogeneity.csv",
+          "sha256": "9d5910fa800d4132a5945f7f63e52897e70eb2abb91748506c6ede9c91d8d14b"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.pdf",
+            "format": "pdf",
+            "sha256": "bbf144165082442469bdffabb028bd9ce0b0e1fbd2e2027c4d489327d58e2a6a"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.svg",
+            "format": "svg",
+            "sha256": "352d02fc354e982f0c0ed570dc9934949d4d68dad2cbf221d3bd292dc06b5b9d"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig02_site_heterogeneity.png",
+            "format": "png",
+            "sha256": "26e7e02fb61373252e5af123894e7c6a4d92e398ded89bbb2991f35e8f3360da",
+            "pixel_dimensions": [
+              1997,
+              1126
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "sfig03_pool_conditions",
+        "slot": "appendix D",
+        "title": "Top-1 by pool size, leak size and noise",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/sfig03_pool_conditions.caption.json",
+          "sha256": "7bae7dfb855a235c53444dc0fc45e70773ffe23738f56c6da3782d5a235ce6fa"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/sfig03_pool_conditions.csv",
+          "sha256": "1433a15caf82d6705f2a8c53b9e5d711336f937f8aac444c939b9b0313d4f508"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig03_pool_conditions.pdf",
+            "format": "pdf",
+            "sha256": "7cec0f7011738232f1eb8771185525970b344cec3b5380b56c4a47bff639d2d5"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig03_pool_conditions.svg",
+            "format": "svg",
+            "sha256": "7fd74e02f8892922dc95e630c22f79f39118993f7ad80423dd902a9be2fa503b"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig03_pool_conditions.png",
+            "format": "png",
+            "sha256": "bdc697facb5b07dbdaec31f0498a3444c50d1e6702606ad5c2452f679992ab7f",
+            "pixel_dimensions": [
+              1997,
+              1867
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "sfig04_warm_start",
+        "slot": "appendix D",
+        "title": "Warm-start threshold across rungs",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/sfig04_warm_start.caption.json",
+          "sha256": "3bef4422fce0952bedf4b4259633132b45518b61003baf9868b5a0a3943b8295"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/sfig04_warm_start.csv",
+          "sha256": "14109a4e650e539c044f14746721fef7cbc34faf10460639c2e4fd099ba906f3"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig04_warm_start.pdf",
+            "format": "pdf",
+            "sha256": "7d20cb008485b0a2b31c42cc5bd526dcffd673b133999df1126dd872e64bd098"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig04_warm_start.svg",
+            "format": "svg",
+            "sha256": "563630f6fb47194607decb203775503d67c01cf29caae60753479837bc5c81cd"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig04_warm_start.png",
+            "format": "png",
+            "sha256": "7dc1294e8376541ed8c036eddbdefc2f3e57ed82c1ab58064fb71afc19739ea0",
+            "pixel_dimensions": [
+              1997,
+              887
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "sfig05_accuracy_by_noise",
+        "slot": "appendix D",
+        "title": "Accuracy against noise for three leak sizes",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.caption.json",
+          "sha256": "cf82d439364c44be70325795ef56f63cdb25da6de74f0324c743483de2f3186f"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/sfig05_accuracy_by_noise.csv",
+          "sha256": "531c49982989f61bfd9d5b8e0dd985de434b6ff4d75076630e91e195d0616ee5"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.pdf",
+            "format": "pdf",
+            "sha256": "652ec4f1ac8495b3255ef8390ee1e454dfbecabe93b7ddb3ce5a17232a89de29"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.svg",
+            "format": "svg",
+            "sha256": "3789a880921b412b4cf3c4fd5dc1b73ce735a2efc6087bee1b53f69d98df5543"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig05_accuracy_by_noise.png",
+            "format": "png",
+            "sha256": "bd705058be3efcdd90ec4c76ef3cf16e4f66b43d3895ed3de78f96f890001e58",
+            "pixel_dimensions": [
+              1997,
+              1075
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      },
+      {
+        "figure_id": "sfig06_density_by_noise",
+        "slot": "appendix D",
+        "title": "Accuracy against pool size by leak size and noise",
+        "caption_json": {
+          "path": "results/report_support_20260928/figures/paper/sfig06_density_by_noise.caption.json",
+          "sha256": "5526d813b54682b30f5533223b87ce41847f8c1606862c008895a422876e3c80"
+        },
+        "source_csv": {
+          "path": "results/report_support_20260928/figures/paper/source/sfig06_density_by_noise.csv",
+          "sha256": "626bcedcea5d8bacb86d729cc3b6a60766f00d57fbb7b68a08a9870bbd7e3407"
+        },
+        "outputs": [
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig06_density_by_noise.pdf",
+            "format": "pdf",
+            "sha256": "bcdbeb5cecd5779e9115a7833ad7a1df11b3aaf15dcf01537443c29906a8561f"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig06_density_by_noise.svg",
+            "format": "svg",
+            "sha256": "b9662b1b0c6b22d9f69d3c9142020b943aa926d8e87dd494a5d5cf7225671be3"
+          },
+          {
+            "path": "results/report_support_20260928/figures/paper/sfig06_density_by_noise.png",
+            "format": "png",
+            "sha256": "4d924be737f32884598d3a70b26feafbae156aa26510da75927175529947e20c",
+            "pixel_dimensions": [
+              1997,
+              1985
+            ],
+            "placed_width_in_at_350dpi": 5.706,
+            "dpi": 350
+          }
+        ],
+        "plotted_values_max_abs_difference": 0.0
+      }
+    ]
+  }
+}

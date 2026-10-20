@@ -149,7 +149,7 @@ def test_fixed_nine_wording_is_backed_by_programmatic_comparison(evidence):
 def test_P9_CI_is_transferred_only_for_identical_trial_outcomes(evidence):
     """F6 source retains rank coverage, which is not always seeded point recovery.
 
-    Authority: results/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv
+    Authority: results/additional_report_figures/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv
     The retained pool_slices records are compared trial by trial before using its linear CI.
     """
     r = figures.f5_v2(evidence)

@@ -1,0 +1,19 @@
+figure_id,surface,title,status,width_mm,height_mm,caption_path
+fig01_network_and_reduction,report,Exact reduction preserves protected roles,built,144.0,125.28000000000002,report/fig01_network_and_reduction.caption.json
+fig02_exactness_and_cost,report,Exact hydraulics with lower computation cost,built,144.0,102.24,report/fig02_exactness_and_cost.caption.json
+fig04_accuracy_by_truth_group,report,Truth-site choice changes reported accuracy,built,144.0,135.36,report/fig04_accuracy_by_truth_group.caption.json
+fig05_candidate_density,report,A larger candidate pool lowers recovery,partial,144.0,148.32000000000002,report/fig05_candidate_density.caption.json
+fig07_magnitude_error,report,Magnitude accuracy depends on location recovery,built,144.0,144.0,report/fig07_magnitude_error.caption.json
+fig08_snr_accuracy,report,Recovery varies with signal-to-noise ratio,built,144.0,198.71999999999997,report/fig08_snr_accuracy.caption.json
+fig09_sensor_count,report,Sensor count and placement are confounded,built,144.0,126.72,report/fig09_sensor_count.caption.json
+sfig01_site_accuracy,report,Recovery is uneven across the nine truth sites,built,144.0,97.92000000000002,report/sfig01_site_accuracy.caption.json
+sfig02_distance_ecdf,report,Point predictions include long distance tails,built,144.0,103.68,report/sfig02_distance_ecdf.caption.json
+sfig04_historical_shortlist,report,Historical n45 shortlist coverage,built,144.0,97.92000000000002,report/sfig04_historical_shortlist.caption.json
+sfig05_historical_epanet,report,Historical n45 hydraulic agreement,built,144.0,97.92000000000002,report/sfig05_historical_epanet.caption.json
+sfig06_historical_solver,report,Historical solver comparisons,built,144.0,97.92000000000002,report/sfig06_historical_solver.caption.json
+poster01_methodology,poster,"Separate truth, inversion and scoring networks",built,240.0,252.00000000000003,poster/poster01_methodology.caption.json
+poster02_cost_accuracy,poster,"Exact reduction cuts cost
+without added localisation loss",built,240.0,324.00000000000006,poster/poster02_cost_accuracy.caption.json
+fig05_candidate_density,poster,A larger candidate pool lowers recovery,partial,240.0,278.4,poster/fig05_candidate_density.caption.json
+fig08_snr_accuracy,poster,Recovery varies with signal-to-noise ratio,built,240.0,372.00000000000006,poster/fig08_snr_accuracy.caption.json
+sfig01_site_accuracy,poster,Recovery is uneven across the nine truth sites,built,240.0,254.40000000000003,poster/sfig01_site_accuracy.caption.json

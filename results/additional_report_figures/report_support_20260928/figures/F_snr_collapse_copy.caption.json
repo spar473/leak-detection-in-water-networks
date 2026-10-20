@@ -1,0 +1,46 @@
+{
+  "figure_id": "F_snr_collapse_copy",
+  "report_slot": "appendix",
+  "surface": "paper",
+  "caption": "Accuracy against sensor SNR for all eight leak magnitudes in the fixed SNR bins (byte copy of the retained figure). Caution: the magnitude ordering in this figure is a site-composition artefact, not a magnitude law. At small magnitudes only sensor-node truths reach high SNR, so high-SNR bins at those magnitudes contain one to three sites (see tables/snr_support.csv and tables/sensor_split_snr.csv). Do not read the curves as collapsing onto, or separating by, magnitude.",
+  "alt_text": "Multi-panel SNR accuracy chart with one line per leak magnitude.",
+  "qualifications": [
+    "caption-only fix; plotted values unchanged",
+    "no fitted collapse law or threshold"
+  ],
+  "evidence_status": "approved prospective descriptive characterisation",
+  "sources": [
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/snr_collapse.csv",
+      "sha256": "79564ce5b38f06cf7765debfeaffcf0aa88daa3ee9ca33cc3bccd2ea236e415b"
+    },
+    {
+      "path": "results/report_support_20260928/tables/snr_support.csv",
+      "sha256": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/F_snr_collapse_copy.pdf",
+      "format": "pdf",
+      "sha256": "eb88f2b7324264a5e3bc113924548bf03b81046c4474cb173373bc273a937159",
+      "copied_from": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/paper/F_snr_collapse.pdf"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F_snr_collapse_copy.svg",
+      "format": "svg",
+      "sha256": "ce8ac1136e85823a42bc623ac1167e9160facfc4a4ebc8105051c35be75a0ad9",
+      "copied_from": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/paper/F_snr_collapse.svg"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F_snr_collapse_copy.png",
+      "format": "png",
+      "sha256": "6a11173f5d2f85cbba7461a9d9ec30a63e1f0b176b0fe4d806d7c2a9f1aef7fd",
+      "copied_from": "results/candidate_density/snr_detectability_20260926_v2/06_figures_v3/paper/F_snr_collapse.png"
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

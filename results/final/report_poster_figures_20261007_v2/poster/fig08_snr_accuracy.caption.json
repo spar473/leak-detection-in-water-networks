@@ -1,0 +1,731 @@
+{
+  "title": "Recovery varies with signal-to-noise ratio",
+  "caption": "Seeded localisation accuracy, tie bands, retained bin CIs and bin support are shown against SNR. At low SNR, predictions disproportionately select sensor nodes relative to both the candidate-pool and truth-site shares. truth network: Parent (770); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: 9 selected sites; 3 states; bin composition varies; magnitudes noise: 0.1/0.2/0.5/1/2/5/10/20% leaks; σ = 0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1 mm; denominator: 4,752 attempted trials per estimator: 4,536 finite-SNR + 216 noiseless; zero failed winning fits. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; tie bands show ambiguity; seeded bin CIs are whiskers; noiseless aggregate markers have no recomputed CI. Evidence status: characterisation; sensor-attractor panel post-hoc descriptive. No SNR threshold is inferred. Noiseless points are displayed beyond the finite axis and represent infinity, not a finite SNR. Common random numbers pair estimators. Declining bin support and changing site composition qualify the apparent high-SNR pattern; unacceptable intermediate search fits remain in the retained records.",
+  "scope": {
+    "truth_network": "Parent (770)",
+    "inversion_network": "exact-reduced (179)",
+    "candidate_pool": "full retained-node pool (P = 178)",
+    "sensors": "12-sensor reference layout",
+    "sites_states": "9 selected sites; 3 states; bin composition varies",
+    "magnitudes_noise": "0.1/0.2/0.5/1/2/5/10/20% leaks; σ = 0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1 mm",
+    "denominator": "4,752 attempted trials per estimator: 4,536 finite-SNR + 216 noiseless; zero failed winning fits"
+  },
+  "uncertainty": "Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; tie bands show ambiguity; seeded bin CIs are whiskers; noiseless aggregate markers have no recomputed CI",
+  "evidence_status": "characterisation; sensor-attractor panel post-hoc descriptive",
+  "claim_ids": [
+    "S-001",
+    "S-002",
+    "S-003",
+    "S-004",
+    "S-005",
+    "S-006",
+    "S-007",
+    "S-008"
+  ],
+  "condition_tag": "Parent→exact | P = 178 | sensors = 12",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "fig08_snr_accuracy",
+  "surface": "poster",
+  "width_mm": 240.0,
+  "height_mm": 372.00000000000006,
+  "sources": [
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_snr.csv",
+      "sha256": "cd9b6689527bca6dd8ed5d2cc2a158163c4d398b8cf4de78fba0ae563c3afab7"
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+      "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+    },
+    {
+      "path": "results/report_support_20260928/tables/snr_support.csv",
+      "sha256": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284"
+    },
+    {
+      "path": "results/report_support_20260928/tables/sensor_attractor.csv",
+      "sha256": "1c12c7139300e8be83444b43e94d53edf639ee56e89fd0af79ae9adad488c91b"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig08_snr_accuracy.csv",
+      "sha256": "1f627f91a954bd5b709572da973dce94f2be59dca50cc5911f88598775f0dd07"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "poster/fig08_snr_accuracy.pdf",
+      "sha256": "3f309875cf9598da1ee1db0cb8c079b9bdf676e0e543c39416d0244523191db8"
+    },
+    {
+      "path": "poster/fig08_snr_accuracy.svg",
+      "sha256": "1be9306b5e2f46cb7437bd38bacc6c0ca184d3c4a1ea2ea3e9ebf0a5a7bfedb8"
+    },
+    {
+      "path": "poster/fig08_snr_accuracy.png",
+      "sha256": "d661adb264a2b37517ab01067c3b736d2e08d2df2f79426cdbe41432ff5482e8"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "poster/fig08_snr_accuracy.source.csv",
+    "sha256": "effe09bf171dd5a3c743677898f47e0ff3d1c9ed299c4512fd8c867647be3682"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 18.0,
+    "texts": [
+      {
+        "text": "Noiseless\n(∞; n = 216)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          743.038201512348,
+          1133.9496175283034,
+          176.0,
+          66.67751736111109
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{-2}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          386.1488921153588,
+          1067.257638734753,
+          59.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{0}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          561.355731901632,
+          1067.257638734753,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{2}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          729.0625716879051,
+          1067.257638734753,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{4}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          896.7694114741784,
+          1067.257638734753,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "Top-1 accuracy (%)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          216.73991666666672,
+          1112.9126519898614,
+          27.77777777777777,
+          268.28125
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          282.07325000000003,
+          1096.8186975647757,
+          40.0,
+          25.0
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          266.07325000000003,
+          1163.517534068531,
+          56.0,
+          25.0
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          266.07325000000003,
+          1230.2163705722862,
+          56.0,
+          25.0
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          266.07325000000003,
+          1296.9152070760415,
+          56.0,
+          25.0
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          250.07325000000003,
+          1363.614043579797,
+          72.0,
+          25.0
+        ]
+      },
+      {
+        "text": "(a) Seeded accuracy + intervals",
+        "font_pt": 20.0,
+        "bounds_px": [
+          331.79547222222226,
+          1392.9476565644143,
+          506.00000000000006,
+          27.7777777777776
+        ]
+      },
+      {
+        "text": "Noiseless\n(∞; n = 216)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          743.038201512348,
+          772.1478219208642,
+          176.0,
+          66.67751736111109
+        ]
+      },
+      {
+        "text": "SNR = ‖clean head change‖₂ / σ (log scale)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          329.4091096151435,
+          671.7956868773138,
+          604.0,
+          28.104600694444457
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{-2}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          386.1488921153588,
+          705.4558431273138,
+          59.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{0}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          561.355731901632,
+          705.4558431273138,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{2}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          729.0625716879051,
+          705.4558431273138,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{4}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          896.7694114741784,
+          705.4558431273138,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "Within 500 m (%)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          216.73991666666672,
+          761.5561688824224,
+          27.77777777777777,
+          247.390625
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          282.07325000000003,
+          735.0169019573364,
+          40.0,
+          25.0
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          266.07325000000003,
+          801.7157384610919,
+          56.0,
+          25.0
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          266.07325000000003,
+          868.4145749648474,
+          56.0,
+          25.0
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          266.07325000000003,
+          935.1134114686027,
+          56.0,
+          25.0
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 18.0,
+        "bounds_px": [
+          250.07325000000003,
+          1001.8122479723583,
+          72.0,
+          25.000000000000114
+        ]
+      },
+      {
+        "text": "(b) Seeded accuracy + intervals",
+        "font_pt": 20.0,
+        "bounds_px": [
+          331.79547222222226,
+          1031.1458609569756,
+          507.00000000000006,
+          27.7777777777776
+        ]
+      },
+      {
+        "text": "SNR (same finite-bin centres)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          424.7137971151435,
+          402.72135892863935,
+          413.390625,
+          27.77777777777777
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{-2}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          386.1488921153588,
+          436.05469226197266,
+          59.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{0}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          561.355731901632,
+          436.05469226197266,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{2}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          729.0625716879051,
+          436.05469226197266,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "$\\mathdefault{10^{4}}$",
+        "font_pt": 18.0,
+        "bounds_px": [
+          896.7694114741784,
+          436.05469226197266,
+          44.0,
+          30.005859375
+        ]
+      },
+      {
+        "text": "Trials / bin",
+        "font_pt": 20.0,
+        "bounds_px": [
+          240.73991666666672,
+          480.8589925210322,
+          27.77777777777777,
+          143.921875
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 18.0,
+        "bounds_px": [
+          306.07325000000003,
+          465.3989050988777,
+          16.0,
+          25.0
+        ]
+      },
+      {
+        "text": "250",
+        "font_pt": 18.0,
+        "bounds_px": [
+          274.07325000000003,
+          517.7410413686408,
+          48.0,
+          25.0
+        ]
+      },
+      {
+        "text": "500",
+        "font_pt": 18.0,
+        "bounds_px": [
+          274.07325000000003,
+          570.0831776384039,
+          48.0,
+          25.0
+        ]
+      },
+      {
+        "text": "(c) Support varies across bins",
+        "font_pt": 20.0,
+        "bounds_px": [
+          331.79547222222226,
+          635.6839090995361,
+          476.00000000000006,
+          27.77777777777783
+        ]
+      },
+      {
+        "text": "Pool: 6.7%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          375.9760599512159,
+          203.64295912701363,
+          148.015625,
+          27.77777777777777
+        ]
+      },
+      {
+        "text": "Truths: 40.9%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          570.9389702301555,
+          203.64295912701363,
+          194.921875,
+          27.77777777777777
+        ]
+      },
+      {
+        "text": "Predictions on sensor nodes (%)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          404.4559846151435,
+          40.60560069444447,
+          453.90625,
+          27.77777777777778
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 18.0,
+        "bounds_px": [
+          323.79547222222226,
+          73.9389340277778,
+          16.0,
+          25.0
+        ]
+      },
+      {
+        "text": "20",
+        "font_pt": 18.0,
+        "bounds_px": [
+          429.934000752859,
+          73.9389340277778,
+          32.0,
+          25.0
+        ]
+      },
+      {
+        "text": "40",
+        "font_pt": 18.0,
+        "bounds_px": [
+          544.0725292834957,
+          73.9389340277778,
+          32.0,
+          25.0
+        ]
+      },
+      {
+        "text": "60",
+        "font_pt": 18.0,
+        "bounds_px": [
+          658.2110578141323,
+          73.9389340277778,
+          32.0,
+          25.0
+        ]
+      },
+      {
+        "text": "80",
+        "font_pt": 18.0,
+        "bounds_px": [
+          772.349586344769,
+          73.9389340277778,
+          32.0,
+          25.0
+        ]
+      },
+      {
+        "text": "100",
+        "font_pt": 18.0,
+        "bounds_px": [
+          878.4881148754057,
+          73.9389340277778,
+          48.0,
+          25.0
+        ]
+      },
+      {
+        "text": "nearest-signature (linear)",
+        "font_pt": 18.0,
+        "bounds_px": [
+          4.16700000000003,
+          150.45566096231713,
+          317.90625,
+          25.005859375
+        ]
+      },
+      {
+        "text": "nonlinear one-sparse",
+        "font_pt": 18.0,
+        "bounds_px": [
+          60.07325000000003,
+          265.05638913695134,
+          262.0,
+          25.005859375
+        ]
+      },
+      {
+        "text": "(d) Sensor-node attractor: SNR < 0.5",
+        "font_pt": 20.0,
+        "bounds_px": [
+          331.79547222222226,
+          366.60958115086197,
+          584.0,
+          27.77777777777777
+        ]
+      },
+      {
+        "text": "Recovery varies with signal-to-noise ratio",
+        "font_pt": 22.0,
+        "bounds_px": [
+          107.44094488188983,
+          1429.059434342192,
+          730.0,
+          31.340494791666742
+        ]
+      },
+      {
+        "text": "Parent→exact | P = 178 | sensors = 12",
+        "font_pt": 20.0,
+        "bounds_px": [
+          201.61281988188983,
+          4.167,
+          541.65625,
+          28.104600694444443
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "S-001",
+      "S-002",
+      "S-003",
+      "S-004",
+      "S-005",
+      "S-006",
+      "S-007",
+      "S-008"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "blue",
+        "delta_L_star": 23.973321398691457,
+        "delta_E_ab_normal": 62.770290000457486,
+        "delta_E_ab_protanopia": 53.92751809749368,
+        "delta_E_ab_deuteranopia": 56.827939335385246,
+        "delta_E_ab_tritanopia_model": 31.93596939922764
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 85.67934120513765,
+        "delta_E_ab_normal": 92.68622222289551,
+        "delta_E_ab_protanopia": 87.1488336439261,
+        "delta_E_ab_deuteranopia": 89.79779322870135,
+        "delta_E_ab_tritanopia_model": 84.10933464986417
+      },
+      {
+        "a": "blue",
+        "b": "grey_navy",
+        "delta_L_star": 11.08478007057061,
+        "delta_E_ab_normal": 88.24866332059592,
+        "delta_E_ab_protanopia": 67.5777031567102,
+        "delta_E_ab_deuteranopia": 76.2884295019151,
+        "delta_E_ab_tritanopia_model": 23.413218033782993
+      },
+      {
+        "a": "blue",
+        "b": "white",
+        "delta_L_star": 68.72052253641543,
+        "delta_E_ab_normal": 122.76912037330587,
+        "delta_E_ab_protanopia": 100.67019671907418,
+        "delta_E_ab_deuteranopia": 110.15171599337954,
+        "delta_E_ab_tritanopia_model": 67.76347368404141
+      },
+      {
+        "a": "blue",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 60.41429357669689,
+        "delta_E_ab_normal": 115.73197615510036,
+        "delta_E_ab_protanopia": 93.5580909828917,
+        "delta_E_ab_deuteranopia": 103.1217976362062,
+        "delta_E_ab_tritanopia_model": 59.90551212248746
+      },
+      {
+        "a": "blue",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 61.70601980644619,
+        "delta_E_ab_normal": 111.89564042860957,
+        "delta_E_ab_protanopia": 90.10823841437373,
+        "delta_E_ab_deuteranopia": 99.61569198137911,
+        "delta_E_ab_tritanopia_model": 60.329757950833454
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "grey_navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 50.621239735875584,
+        "delta_E_ab_normal": 50.95592762355901,
+        "delta_E_ab_protanopia": 50.786048384953745,
+        "delta_E_ab_deuteranopia": 50.94179612027741,
+        "delta_E_ab_tritanopia_model": 50.558860730893294
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      },
+      {
+        "a": "white",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 7.014502729969237,
+        "delta_E_ab_normal": 11.191884794883311,
+        "delta_E_ab_protanopia": 10.863045974379949,
+        "delta_E_ab_deuteranopia": 10.992180182067198,
+        "delta_E_ab_tritanopia_model": 7.492429931246195
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 1.291726229749301,
+        "delta_E_ab_normal": 5.768845059854501,
+        "delta_E_ab_protanopia": 5.6679317088754,
+        "delta_E_ab_deuteranopia": 5.57333891954687,
+        "delta_E_ab_tritanopia_model": 2.4697687039283225
+      }
+    ]
+  },
+  "alt_text": "Seeded localisation accuracy, tie bands, retained bin CIs and bin support are shown against SNR. Parent→exact | P = 178 | sensors = 12",
+  "long_description": "Seeded localisation accuracy, tie bands, retained bin CIs and bin support are shown against SNR. At low SNR, predictions disproportionately select sensor nodes relative to both the candidate-pool and truth-site shares. truth network: Parent (770); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: 9 selected sites; 3 states; bin composition varies; magnitudes noise: 0.1/0.2/0.5/1/2/5/10/20% leaks; σ = 0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1 mm; denominator: 4,752 attempted trials per estimator: 4,536 finite-SNR + 216 noiseless; zero failed winning fits. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; tie bands show ambiguity; seeded bin CIs are whiskers; noiseless aggregate markers have no recomputed CI. Evidence status: characterisation; sensor-attractor panel post-hoc descriptive. No SNR threshold is inferred. Noiseless points are displayed beyond the finite axis and represent infinity, not a finite SNR. Common random numbers pair estimators. Declining bin support and changing site composition qualify the apparent high-SNR pattern; unacceptable intermediate search fits remain in the retained records.",
+  "caption_path": "poster/fig08_snr_accuracy.caption.json"
+}

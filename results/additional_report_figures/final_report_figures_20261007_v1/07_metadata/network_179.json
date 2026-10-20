@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE",
+  "evidence_role": "retained design facts",
+  "network": "C:\\Users\\User\\Documents\\P4P\\data\\network_design\\titahi_bay_gloaming_hill\\exact_reduced\\exact_reduced_network.json",
+  "counts": {
+    "nodes": 179,
+    "links": 259,
+    "sensors": 12,
+    "source": 1,
+    "search_candidates": 178,
+    "tested_truth_markers": 9
+  },
+  "coordinates": "retained local projected x_m/y_m",
+  "scale_bar_projected_m": 500,
+  "figure": "network_179",
+  "plotted_data": "05_plotted_data/network_179.csv",
+  "sources": {
+    "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_network.json": "0a70886385ff297d152185ace2bcaa8e199e5948bbeea5aafc6e8f4e092e1f44",
+    "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a",
+    "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_pipes.csv": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7",
+    "data/network_design/titahi_bay_gloaming_hill/exact_reduced/sensor_nodes.csv": "c8c68f4a8ac93ef4ad631d19b77b98152ed4d2eedfe9ef06002f685dad394e86",
+    "data/network_design/titahi_bay_gloaming_hill/exact_reduced/leak_candidate_records.csv": "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb",
+    "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+  },
+  "oracle_definition": "Known-true-magnitude residual ranking; non-deployable diagnostic; not a general upper bound.",
+  "burden_definition": "Total unique graph-edge length incident to at least one shortlisted location; a search-extent proxy, not measured travel or cost."
+}

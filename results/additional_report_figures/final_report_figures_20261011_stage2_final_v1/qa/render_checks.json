@@ -1,0 +1,29 @@
+{
+  "figures": {
+    "fig08_snr_accuracy_refined": {
+      "width_mm": 144,
+      "height_mm": 104.0,
+      "ordinary_text_min_pt": 8.0,
+      "text_outside_canvas": [],
+      "alt_text": "Two pooled SNR metric panels, a shared exact noisy-bin support table, and two estimator facets of seeded truth-type Top-1. All noisy/noiseless values, tie endpoints and original hierarchical intervals retained.",
+      "text_bbox_overlaps": []
+    },
+    "fig06_coverage_burden_refined": {
+      "width_mm": 144,
+      "height_mm": 70.0,
+      "ordinary_text_min_pt": 8.0,
+      "text_outside_canvas": [],
+      "alt_text": "Two coverage–burden panels with five pool-size curves distinguished by shapes and dashes. All shortlist points and intervals retained; endpoint CIs are bands and intermediate chain ranges are crosses.",
+      "text_bbox_overlaps": []
+    },
+    "fig05_candidate_density_A_final": {
+      "width_mm": 144,
+      "height_mm": 76.0,
+      "ordinary_text_min_pt": 8.0,
+      "text_outside_canvas": [],
+      "alt_text": "Approved F5 A with fewer technical footer lines. All retained curves and intervals are unchanged; seeded H1 contrasts and paired hierarchical intervals remain below the axes.",
+      "text_bbox_overlaps": []
+    }
+  },
+  "checks": {}
+}

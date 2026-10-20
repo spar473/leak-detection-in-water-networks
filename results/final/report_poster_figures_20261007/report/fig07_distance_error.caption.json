@@ -1,0 +1,49 @@
+{
+  "title": "How far wrong are the point predictions?",
+  "caption": "Empirical cumulative distance-error distributions for P=178, using 1,296 headline trials per estimator (9 selected truth sites, 3 demand states, 5/10/20% leaks, all retained noise/repeat conditions). Distance is the stored length-weighted shortest path on the common Parent pipe network, not straight-line geographic separation or a count of reduced-network edges. The step at zero is exact-location recovery under the seeded tie rule. Failed or missing winners would remain in the denominator and beyond every finite threshold; none occurs in this retained subset. All tails are displayed. No confidence bands were recomputed: these are descriptive empirical distributions conditional on the selected sites and states.",
+  "scope": {
+    "attempted_per_estimator": 1296,
+    "valid_per_estimator": 1296,
+    "failed": 0,
+    "truth_sites": 9,
+    "states": 3
+  },
+  "uncertainty": "No confidence band displayed; empirical distribution",
+  "evidence_status": "post-hoc descriptive, retained trial rows",
+  "figure_id": "fig07_distance_error",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 82.08,
+  "dpi_png": 350,
+  "canvas": "fixed physical size; no tight crop",
+  "sources": [
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json",
+      "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig07_distance_error.pdf",
+      "sha256": "d07801fdc64227079fa68bb74559d48a1003ce5cbe5c6e4ade1782305cfb622f"
+    },
+    {
+      "path": "report/fig07_distance_error.svg",
+      "sha256": "22a322bdf4c286a0c18ba24a2a0170a45b4ffdb94e2955cb8a8358b36a02d24c"
+    },
+    {
+      "path": "report/fig07_distance_error.png",
+      "sha256": "63c649a2a5f74f7bddf75e418651e824db9109486d4406209ffacd6bb35f1af2"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig07_distance_error.source.csv",
+    "sha256": "7159a0d6cb0f28018fc19ae74abff341627617d9d66151c37327fcddc8b648dc"
+  },
+  "alt_text": "Cumulative distance-error curves for linear and nonlinear methods with 178 candidates. Both show many misses near the truth and long tails up to about three kilometres, conditional on nine selected truth sites and three demand states.",
+  "long_description": "Empirical cumulative distance-error distributions for P=178, using 1,296 headline trials per estimator (9 selected truth sites, 3 demand states, 5/10/20% leaks, all retained noise/repeat conditions). Distance is the stored length-weighted shortest path on the common Parent pipe network, not straight-line geographic separation or a count of reduced-network edges. The step at zero is exact-location recovery under the seeded tie rule. Failed or missing winners would remain in the denominator and beyond every finite threshold; none occurs in this retained subset. All tails are displayed. No confidence bands were recomputed: these are descriptive empirical distributions conditional on the selected sites and states."
+}

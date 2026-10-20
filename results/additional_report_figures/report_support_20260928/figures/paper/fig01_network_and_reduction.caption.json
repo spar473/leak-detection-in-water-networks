@@ -1,0 +1,91 @@
+{
+  "figure_id": "fig01_network_and_reduction",
+  "report_slot": "F1",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "(a) The Parent network built from public GIS geometry (770 nodes, 869 pipes) with the 179 nodes retained by exact reduction (dots). Dark pipes are represented inside one of the 259 exact-reduced edges (608 pipes); light pipes are removed as provably zero-flow dead ends (261 pipes). Coral squares are the 12 pressure sensors, blue circles the nine original truth sites (four of them sensor nodes) and the triangle the fixed-head source. (b) The map-reduced network (45 nodes, 61 pipes), an approximate topology heuristic on the same Parent, with the same sensors and truth sites; its pipes are drawn as straight chords. (c) Node count over the 610 exact operations (230 dead-end prunes, 361 series contractions, 19 reduction-created parallel merges, ticks at the bottom); open circles mark the six E5 rungs; the map-reduced network (45 nodes) is not on this sequence. Reduction stops at 179 because star-mesh elimination is not exact for the Hazen-Williams exponent 1.852. Exactness holds for the stated demand and role assignments.",
+  "alt_text": "Two maps of the same water network, one with the full and exact-reduced pipes and one with a 45-node approximate network, plus a staircase showing node count falling from 770 to 179.",
+  "denominators": "770/869 Parent; 179/259 exact-reduced; 45/61 map-reduced; 610 operations",
+  "uncertainty": "none (network definition)",
+  "qualifications": [
+    "representative public-GIS geometry, not a calibrated utility model",
+    "straight chords in (b) are not pipe routes"
+  ],
+  "evidence_status": "design fact",
+  "title": "Study network and exact reduction",
+  "sources": [
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+      "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+      "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+      "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_edge_provenance.json",
+      "sha256": "58ceaf5534a70378600d7b79c4e4ce9857326e3c3b1f84a397874d528b0cc300"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduction_operations.json",
+      "sha256": "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63"
+    },
+    {
+      "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+      "sha256": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_node_parent_crosswalk.csv",
+      "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_edge_parent_paths.csv",
+      "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a"
+    },
+    {
+      "path": "results/candidate_density/sensor_count_20260926/subsets.csv",
+      "sha256": "89217660735d436f43faeef3fe97e1e38165a9b6491c83a4c2ce2ba0747a4c29"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/paper/source/fig01_network_and_reduction.csv",
+    "sha256": "e14623a49b9f45a5fbb9016f1a81096645a92512aab026f1a4b9eb8abc347a9b"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/paper/fig01_network_and_reduction.pdf",
+      "format": "pdf",
+      "sha256": "1a3cbb657ac028b3f68904a22a083d8624d97638c51ce639519090de2922954a"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig01_network_and_reduction.svg",
+      "format": "svg",
+      "sha256": "ea9ff993584554c80981784bbdd37099f85da4de137f126ba94de2ad0f32f4f0"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig01_network_and_reduction.png",
+      "format": "png",
+      "sha256": "2abe060ca2ce2bc33a5cc23001df9d4155467442afc8b2e6fc6f7d80b1e6c1e2",
+      "pixel_dimensions": [
+        1997,
+        1758
+      ],
+      "placed_width_in_at_350dpi": 5.706,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_paper_figures.py",
+    "sha256": "134cc6dbacbd3bd3cb287415a7fa8b8104d86c9ede73463738cd307968735bd8"
+  },
+  "builder": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

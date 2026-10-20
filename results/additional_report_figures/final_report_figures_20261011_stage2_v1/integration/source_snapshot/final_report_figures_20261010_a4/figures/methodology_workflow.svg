@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="453.543307pt" height="215.433071pt" viewBox="0 0 453.543307 215.433071" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>P4P methodology workflow for pressure-based leak localisation</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>P4P methodology workflow for pressure-based leak localisation</dc:title>
+    <dc:date>2026-10-11T02:32:17.429770</dc:date>
+    <dc:description>GIS-informed Parent inputs branch to separate truth and inversion representations. Nonlinear sensor observations with optional noise and candidate sensitivities feed study-selected linear or nonlinear estimators, followed by hydraulic and localisation evaluation. The historical Semester 1 45-node network is distinct from the controlled Map.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 215.433071 
+L 453.543307 215.433071 
+L 453.543307 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 272.125984 178.582677 
+L 362.834646 178.582677 
+L 362.834646 31.181102 
+L 272.125984 31.181102 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke: #c8c8d8; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 79.370079 104.88189 
+L 83.622047 104.88189 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 83.622047 165.826772 
+L 83.622047 77.952756 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 83.622047 77.952756 
+Q 85.748031 77.952756 86.979589 77.952756 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 84.379589 76.652756 
+L 86.979589 77.952756 
+L 84.379589 79.252756 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #0c0c48; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 83.622047 165.826772 
+Q 85.748031 165.826772 86.979589 165.826772 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 84.379589 164.526772 
+L 86.979589 165.826772 
+L 84.379589 167.126772 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #62627a; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 164.409449 77.952756 
+Q 168.661417 77.952756 172.018959 77.952756 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 169.418959 76.652756 
+L 172.018959 77.952756 
+L 169.418959 79.252756 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #0c0c48; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 164.409449 165.826772 
+Q 168.661417 165.826772 172.018959 165.826772 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 169.418959 164.526772 
+L 172.018959 165.826772 
+L 169.418959 167.126772 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #62627a; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 260.787402 86.456693 
+Q 266.456693 82.204724 271.410442 78.489412 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 268.550442 79.009412 
+L 271.410442 78.489412 
+L 270.110442 81.089412 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #0c0c48; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 260.787402 161.574803 
+Q 266.456693 148.818898 271.762723 136.88033 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 269.518808 138.72826 
+L 271.762723 136.88033 
+L 271.894718 139.78422 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #62627a; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 360 77.952756 
+Q 365.669291 77.952756 370.444155 77.952756 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 367.844155 76.652756 
+L 370.444155 77.952756 
+L 367.844155 79.252756 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #0c0c48; stroke: #0c0c48; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 360 136.062992 
+Q 365.669291 132.519685 370.58011 129.450423 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #1f2bd4; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 367.686316 129.726023 
+L 370.58011 129.450423 
+L 369.064313 131.930818 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #1f2bd4; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #1f2bd4; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 8.503937 24.377953 
+L 445.03937 24.377953 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #c8c8d8; stroke-width: 0.55; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 8.503937 147.401575 
+L 79.370079 147.401575 
+L 79.370079 62.362205 
+L 8.503937 62.362205 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke: #0c0c48; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 87.874016 85.03937 
+L 164.409449 85.03937 
+L 164.409449 31.181102 
+L 87.874016 31.181102 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke: #0c0c48; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 87.874016 175.748031 
+L 164.409449 175.748031 
+L 164.409449 121.889764 
+L 87.874016 121.889764 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 172.913386 93.543307 
+L 260.787402 93.543307 
+L 260.787402 31.181102 
+L 172.913386 31.181102 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke: #0c0c48; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 172.913386 178.582677 
+L 260.787402 178.582677 
+L 260.787402 113.385827 
+L 172.913386 113.385827 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #62627a; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 277.795276 99.212598 
+L 360 99.212598 
+L 360 56.692913 
+L 277.795276 56.692913 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke: #0c0c48; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 277.795276 167.244094 
+L 360 167.244094 
+L 360 104.88189 
+L 277.795276 104.88189 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #1f2bd4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 371.338583 150.23622 
+L 445.03937 150.23622 
+L 445.03937 56.692913 
+L 371.338583 56.692913 
+z
+" clip-path="url(#pb951c98fe3)" style="fill: #ffffff; stroke: #0c0c48; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 8.503937 186.519685 
+L 445.03937 186.519685 
+" clip-path="url(#pb951c98fe3)" style="fill: none; stroke: #c8c8d8; stroke-width: 0.55; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="8.503937" y="15.15107" transform="rotate(-0 8.503937 15.15107)">Study-specific contrasts (not a complete factorial): representation | estimator | candidate pool | truth location</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="8.503937" y="24.505401" transform="rotate(-0 8.503937 24.505401)">leak magnitude | noise | sensor availability</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="13.03937" y="78.248965" transform="rotate(-0 13.03937 78.248965)">Parent network</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="13.03937" y="87.944439" transform="rotate(-0 13.03937 87.944439)">GIS-derived</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="13.03937" y="95.597982" transform="rotate(-0 13.03937 95.597982)">topology</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="13.03937" y="103.430822" transform="rotate(-0 13.03937 103.430822)">imputed</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="13.03937" y="111.084366" transform="rotate(-0 13.03937 111.084366)">hydraulic data</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="13.03937" y="118.558612" transform="rotate(-0 13.03937 118.558612)">uncalibrated</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="13.03937" y="126.212156" transform="rotate(-0 13.03937 126.212156)">demand states</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="13.03937" y="133.865699" transform="rotate(-0 13.03937 133.865699)">sensor layout</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="92.409449" y="47.067862" transform="rotate(-0 92.409449 47.067862)">Truth network</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="92.409449" y="56.763337" transform="rotate(-0 92.409449 56.763337)">Parent / Exact</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="92.409449" y="64.700344" transform="rotate(-0 92.409449 64.700344)">or Map</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="92.409449" y="72.637352" transform="rotate(-0 92.409449 72.637352)">selected per study</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="92.409449" y="137.776524" transform="rotate(-0 92.409449 137.776524)">Inversion model</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="92.409449" y="147.471998" transform="rotate(-0 92.409449 147.471998)">Parent / Exact</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="92.409449" y="155.409006" transform="rotate(-0 92.409449 155.409006)">or Map</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="92.409449" y="163.346014" transform="rotate(-0 92.409449 163.346014)">selected per study</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="177.448819" y="47.067862" transform="rotate(-0 177.448819 47.067862)">Forward model</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="56.763337" transform="rotate(-0 177.448819 56.763337)">controlled nonlinear</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="64.275148" transform="rotate(-0 177.448819 64.275148)">baseline + leak solves</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="71.786959" transform="rotate(-0 177.448819 71.786959)">sensor head residual</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="79.478067" transform="rotate(-0 177.448819 79.478067)">optional synthetic</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="86.989878" transform="rotate(-0 177.448819 86.989878)">noise -&gt; y</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="177.448819" y="129.601868" transform="rotate(-0 177.448819 129.601868)">Sensitivity matrix A</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="138.968061" transform="rotate(-0 177.448819 138.968061)">finite-difference</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="147.084366" transform="rotate(-0 177.448819 147.084366)">candidate pool</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="177.448819" y="155.098717" transform="rotate(-0 177.448819 155.098717)">study-defined</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="276.661417" y="43.382823" transform="rotate(-0 276.661417 43.382823)">Selected estimators</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="276.661417" y="51.840271" transform="rotate(-0 276.661417 51.840271)">selected as applicable</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="282.330709" y="71.72928" transform="rotate(-0 282.330709 71.72928)">Linear estimators</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="282.330709" y="81.424754" transform="rotate(-0 282.330709 81.424754)">use A and y</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="282.330709" y="121.097931" transform="rotate(-0 282.330709 121.097931)">One-sparse fit</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="282.330709" y="130.720765" transform="rotate(-0 282.330709 130.720765)">fit observed y</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="282.330709" y="137.730035" transform="rotate(-0 282.330709 137.730035)">nonlinear hydraulic</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="282.330709" y="144.816649" transform="rotate(-0 282.330709 144.816649)">solve per candidate</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="282.330709" y="151.903263" transform="rotate(-0 282.330709 151.903263)">A projections</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="282.330709" y="158.810581" transform="rotate(-0 282.330709 158.810581)">initialise each fit</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0c0c48" x="375.874016" y="72.434173" transform="rotate(-0 375.874016 72.434173)">Evaluation</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="375.874016" y="82.454445" transform="rotate(-0 375.874016 82.454445)">hydraulic validity</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="375.874016" y="90.070423" transform="rotate(-0 375.874016 90.070423)">localisation / ties</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="375.874016" y="98.044996" transform="rotate(-0 375.874016 98.044996)">ambiguity</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="375.874016" y="105.660974" transform="rotate(-0 375.874016 105.660974)">Top-k coverage</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="375.874016" y="113.635547" transform="rotate(-0 375.874016 113.635547)">inspection burden</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="375.874016" y="121.430822" transform="rotate(-0 375.874016 121.430822)">computational cost</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #62627a" x="8.503937" y="199.241846" transform="rotate(-0 8.503937 199.241846)">Historical Semester 1 45-node benchmark: separate lineage, not the controlled 45-node Map.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb951c98fe3">
+   <rect x="0" y="0" width="453.543307" height="215.433071"/>
+  </clipPath>
+ </defs>
+</svg>

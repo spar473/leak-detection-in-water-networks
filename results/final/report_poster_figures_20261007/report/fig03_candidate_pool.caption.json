@@ -1,0 +1,48 @@
+{
+  "title": "Expanding the candidate search lowers exact recovery",
+  "caption": "Predeclared H1 comparison: inherited 9-site pool versus all 178 non-source nodes of Exact. Each pool always includes the true leak. Both estimators use 1,296 headline trials per pool: 9 selected truth sites × 3 selected demand states × 3 leak sizes (5/10/20% of demand) × 16 noise/repeat conditions. Endpoints use the retained seeded tie-breaking rule; displayed intervals are 95% hierarchical paired-bootstrap intervals on the P=178 minus P=9 contrast (2,000 resamples; state → case → noise/replicate). These intervals are not endpoint uncertainty bars or tie bounds. Full candidate search at selected truth sites is not network-wide accuracy.",
+  "scope": {
+    "attempted_per_pool_and_estimator": 1296,
+    "truth_sites": 9,
+    "states": 3,
+    "pool_design": "truth included in both pools"
+  },
+  "uncertainty": "Retained 95% hierarchical paired-bootstrap contrast intervals",
+  "evidence_status": "predeclared primary comparison",
+  "figure_id": "fig03_candidate_pool",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 83.52,
+  "dpi_png": 350,
+  "canvas": "fixed physical size; no tight crop",
+  "sources": [
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json",
+      "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig03_candidate_pool.pdf",
+      "sha256": "c4410fc8a1ac0737e4085206186d07aa2a4519b72abcdca3a082f95a85f548d7"
+    },
+    {
+      "path": "report/fig03_candidate_pool.svg",
+      "sha256": "f1b4f0528d9e2355dab17d191deb9fcc7d0acf399c693ec05765121ed73c43f4"
+    },
+    {
+      "path": "report/fig03_candidate_pool.png",
+      "sha256": "42dfbc4d8f3b1ad9c32c24e9671580b5ad26fd2acb719350e4c3f6c33055b2e5"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig03_candidate_pool.source.csv",
+    "sha256": "dbc36e9a51d8a10a51c9ec20d3f1d748d8c4e87c44aeec0142e8625e70f23657"
+  },
+  "alt_text": "Paired recovery comparisons: expanding nine candidates to 178 lowers linear exact recovery from 54.2 to 28.8 percent and nonlinear recovery from 53.9 to 34.9 percent. Truth sites remain nine selected sites; intervals describe paired changes.",
+  "long_description": "Predeclared H1 comparison: inherited 9-site pool versus all 178 non-source nodes of Exact. Each pool always includes the true leak. Both estimators use 1,296 headline trials per pool: 9 selected truth sites × 3 selected demand states × 3 leak sizes (5/10/20% of demand) × 16 noise/repeat conditions. Endpoints use the retained seeded tie-breaking rule; displayed intervals are 95% hierarchical paired-bootstrap intervals on the P=178 minus P=9 contrast (2,000 resamples; state → case → noise/replicate). These intervals are not endpoint uncertainty bars or tie bounds. Full candidate search at selected truth sites is not network-wide accuracy."
+}

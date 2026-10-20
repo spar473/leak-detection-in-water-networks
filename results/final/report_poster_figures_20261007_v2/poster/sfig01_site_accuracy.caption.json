@@ -1,0 +1,992 @@
+{
+  "title": "Recovery is uneven across the nine truth sites",
+  "caption": "Nine selected truth sites are coloured by seeded top-1 accuracy on the exact-reduced network. Accuracy varies spatially and the same nine sites do not represent the whole retained-node pool. truth network: exact-reduced (179); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: 9 selected sites; 3 states; magnitudes noise: 5/10/20% leaks; σ = 0.1 mm; denominator: 27 attempted trials per site and estimator; 243 per estimator. Uncertainty: None; descriptive site fractions, no new resampling. Evidence status: post-hoc descriptive. Continuous fill uses a single-hue guide-blue tint-to-navy ramp. Azure squares mark pressure sensors, the Mahina triangle marks supply, and percentage labels repeat the site colour. Each marker represents a truth site, not a predicted leak.",
+  "scope": {
+    "truth_network": "exact-reduced (179)",
+    "inversion_network": "exact-reduced (179)",
+    "candidate_pool": "full retained-node pool (P = 178)",
+    "sensors": "12-sensor reference layout",
+    "sites_states": "9 selected sites; 3 states",
+    "magnitudes_noise": "5/10/20% leaks; σ = 0.1 mm",
+    "denominator": "27 attempted trials per site and estimator; 243 per estimator"
+  },
+  "uncertainty": "None; descriptive site fractions, no new resampling",
+  "evidence_status": "post-hoc descriptive",
+  "claim_ids": [
+    "P-007",
+    "P-026"
+  ],
+  "condition_tag": "exact→exact | P = 178 | sensors = 12",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "sfig01_site_accuracy",
+  "surface": "poster",
+  "width_mm": 240.0,
+  "height_mm": 254.40000000000003,
+  "sources": [
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+      "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+      "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+      "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_pipes.csv",
+      "sha256": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/parent_experiment_definition.json",
+      "sha256": "9ca4e2cdd41b25c3fcf11ad7f98a8a2ba8e371914a998de23ac80de0473047ce"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "poster/sfig01_site_accuracy.pdf",
+      "sha256": "da2acc5a87668b2d17f6d83be71abcd21bd8d285be550680b1a1621ce1ff76cf"
+    },
+    {
+      "path": "poster/sfig01_site_accuracy.svg",
+      "sha256": "d5cbdb95cc6ce027057919f32ebd55e2272dc3fb41fe01b87296a93a8bca9e0e"
+    },
+    {
+      "path": "poster/sfig01_site_accuracy.png",
+      "sha256": "4be8055aed90beadc138617d645159eafd76c152b69a5a180b4fb5d8f2f1e296"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "poster/sfig01_site_accuracy.source.csv",
+    "sha256": "df471acf31bce5ebae600bde3ac295012e69789698603d2bf6d5afdaef0f012b"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 18.0,
+    "texts": [
+      {
+        "text": "100%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          226.42729209317048,
+          586.0724771094551,
+          167.3001095582697,
+          28.142721684824892
+        ]
+      },
+      {
+        "text": "96%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          244.42729209317048,
+          635.3584509223737,
+          88.99325660842896,
+          44.91188014233967
+        ]
+      },
+      {
+        "text": "15%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          244.42729209317048,
+          636.6353002523668,
+          128.9935404866655,
+          110.05510698982687
+        ]
+      },
+      {
+        "text": "7%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          262.4272920931705,
+          747.9107119433852,
+          189.72370232155413,
+          65.19977147628902
+        ]
+      },
+      {
+        "text": "4%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          262.4272920931705,
+          782.5909418044449,
+          185.1774563980327,
+          96.93961779270956
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          479.3430677595021,
+          586.0724771094551,
+          187.11152991110714,
+          86.9022265933146
+        ]
+      },
+      {
+        "text": "11%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          588.4625250181302,
+          674.632578679429,
+          95.99207265247901,
+          30.798416609985793
+        ]
+      },
+      {
+        "text": "4%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          574.7624638057707,
+          719.2804332598018,
+          91.69213386483852,
+          71.69002476737887
+        ]
+      },
+      {
+        "text": "30%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          567.789478583551,
+          731.6142691604248,
+          116.6651190870582,
+          147.9162904367297
+        ]
+      },
+      {
+        "text": "500 m",
+        "font_pt": 20.0,
+        "bounds_px": [
+          317.8605053943559,
+          556.6233879956721,
+          90.0,
+          27.77777777777783
+        ]
+      },
+      {
+        "text": "(a) nearest-signature\n(linear)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          265.6092539887674,
+          891.0557909968287,
+          340.00000000000006,
+          66.67751736111109
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          226.42729209317037,
+          211.72934967092093,
+          167.30010955826975,
+          28.14272168482472
+        ]
+      },
+      {
+        "text": "96%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          244.42729209317037,
+          261.0153234838393,
+          88.99325660842896,
+          44.91188014233978
+        ]
+      },
+      {
+        "text": "70%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          244.42729209317037,
+          262.29217281383256,
+          128.9935404866655,
+          110.05510698982692
+        ]
+      },
+      {
+        "text": "7%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          262.42729209317037,
+          373.567584504851,
+          189.72370232155419,
+          65.1997714762889
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          262.42729209317037,
+          408.2478143659107,
+          185.1774563980327,
+          96.93961779270961
+        ]
+      },
+      {
+        "text": "4%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          479.3430677595021,
+          211.72934967092093,
+          187.11152991110714,
+          86.90222659331451
+        ]
+      },
+      {
+        "text": "7%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          588.433035314111,
+          300.2894512408948,
+          78.0215623564983,
+          30.6982584686952
+        ]
+      },
+      {
+        "text": "7%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          574.7624638057706,
+          344.9373058212675,
+          91.69213386483864,
+          71.69002476737893
+        ]
+      },
+      {
+        "text": "30%",
+        "font_pt": 20.0,
+        "bounds_px": [
+          567.7894785835509,
+          357.27114172189056,
+          116.66511908705832,
+          147.91629043672975
+        ]
+      },
+      {
+        "text": "500 m",
+        "font_pt": 20.0,
+        "bounds_px": [
+          317.8605053943558,
+          182.28026055713786,
+          90.0,
+          27.77777777777777
+        ]
+      },
+      {
+        "text": "(b) nonlinear one-sparse",
+        "font_pt": 20.0,
+        "bounds_px": [
+          265.6092539887673,
+          519.4931540096834,
+          392.99999999999994,
+          27.77777777777783
+        ]
+      },
+      {
+        "text": "Seeded top-1 accuracy (%)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          273.9409448818898,
+          39.135461866822546,
+          381.0,
+          27.77777777777778
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 18.0,
+        "bounds_px": [
+          4.166999999999986,
+          72.46879520015588,
+          16.0,
+          25.0
+        ]
+      },
+      {
+        "text": "25",
+        "font_pt": 18.0,
+        "bounds_px": [
+          222.30397244094488,
+          72.46879520015588,
+          32.0,
+          25.0
+        ]
+      },
+      {
+        "text": "50",
+        "font_pt": 18.0,
+        "bounds_px": [
+          448.4409448818898,
+          72.46879520015588,
+          32.0,
+          25.0
+        ]
+      },
+      {
+        "text": "75",
+        "font_pt": 18.0,
+        "bounds_px": [
+          674.5779173228348,
+          72.46879520015588,
+          32.0,
+          25.0
+        ]
+      },
+      {
+        "text": "100",
+        "font_pt": 18.0,
+        "bounds_px": [
+          892.7148897637796,
+          72.46879520015588,
+          48.0,
+          25.0
+        ]
+      },
+      {
+        "text": "Recovery is uneven across the nine truth sites",
+        "font_pt": 22.0,
+        "bounds_px": [
+          66.94094488188983,
+          966.0673083579399,
+          811.0,
+          31.34049479166663
+        ]
+      },
+      {
+        "text": "exact→exact | P = 178 | sensors = 12",
+        "font_pt": 20.0,
+        "bounds_px": [
+          208.42531988188983,
+          4.167,
+          528.03125,
+          28.104600694444443
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "P-007",
+      "P-026"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "azure",
+        "delta_L_star": 67.81304226832343,
+        "delta_E_ab_normal": 85.9125083136173,
+        "delta_E_ab_protanopia": 69.84284470245626,
+        "delta_E_ab_deuteranopia": 64.87569761085851,
+        "delta_E_ab_tritanopia_model": 77.54808660909133
+      },
+      {
+        "a": "navy",
+        "b": "mahina",
+        "delta_L_star": 64.19482897669201,
+        "delta_E_ab_normal": 65.03198237500169,
+        "delta_E_ab_protanopia": 62.64494627693425,
+        "delta_E_ab_deuteranopia": 63.37521231787634,
+        "delta_E_ab_tritanopia_model": 62.58581112932751
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "pipe_grey",
+        "delta_L_star": 73.73497435065138,
+        "delta_E_ab_normal": 81.81331513752428,
+        "delta_E_ab_protanopia": 75.95647438936605,
+        "delta_E_ab_deuteranopia": 78.82768144329499,
+        "delta_E_ab_tritanopia_model": 72.31445560557239
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "navy",
+        "b": "map_quartile_0",
+        "delta_L_star": 84.26832340630658,
+        "delta_E_ab_normal": 90.74028145523485,
+        "delta_E_ab_protanopia": 85.35358754141906,
+        "delta_E_ab_deuteranopia": 87.91547950429161,
+        "delta_E_ab_tritanopia_model": 82.66447210002906
+      },
+      {
+        "a": "navy",
+        "b": "map_quartile_1",
+        "delta_L_star": 52.60437310352964,
+        "delta_E_ab_normal": 54.03190195591638,
+        "delta_E_ab_protanopia": 53.66393122870988,
+        "delta_E_ab_deuteranopia": 53.170014183014544,
+        "delta_E_ab_tritanopia_model": 52.11823617524253
+      },
+      {
+        "a": "navy",
+        "b": "map_quartile_2",
+        "delta_L_star": 23.88555593969996,
+        "delta_E_ab_normal": 62.545151732949016,
+        "delta_E_ab_protanopia": 53.733701138070735,
+        "delta_E_ab_deuteranopia": 56.624421328670856,
+        "delta_E_ab_tritanopia_model": 31.82028005518888
+      },
+      {
+        "a": "navy",
+        "b": "map_quartile_3",
+        "delta_L_star": 12.291274808577587,
+        "delta_E_ab_normal": 32.62889184869879,
+        "delta_E_ab_protanopia": 27.992599111596736,
+        "delta_E_ab_deuteranopia": 29.566299152729425,
+        "delta_E_ab_tritanopia_model": 16.492104732854205
+      },
+      {
+        "a": "navy",
+        "b": "map_quartile_4",
+        "delta_L_star": 0.0,
+        "delta_E_ab_normal": 0.0,
+        "delta_E_ab_protanopia": 0.0,
+        "delta_E_ab_deuteranopia": 0.0,
+        "delta_E_ab_tritanopia_model": 0.0
+      },
+      {
+        "a": "azure",
+        "b": "mahina",
+        "delta_L_star": 3.6182132916314202,
+        "delta_E_ab_normal": 42.54958504425811,
+        "delta_E_ab_protanopia": 12.162584982029703,
+        "delta_E_ab_deuteranopia": 1.7747044070570555,
+        "delta_E_ab_tritanopia_model": 33.54381061318951
+      },
+      {
+        "a": "azure",
+        "b": "grey_navy",
+        "delta_L_star": 32.754940799061366,
+        "delta_E_ab_normal": 50.14140765241065,
+        "delta_E_ab_protanopia": 38.02017002249877,
+        "delta_E_ab_deuteranopia": 36.63971553474174,
+        "delta_E_ab_tritanopia_model": 54.07927043544509
+      },
+      {
+        "a": "azure",
+        "b": "pipe_grey",
+        "delta_L_star": 5.921932082327956,
+        "delta_E_ab_normal": 39.05540541375406,
+        "delta_E_ab_protanopia": 16.622183624043608,
+        "delta_E_ab_deuteranopia": 27.733438005722423,
+        "delta_E_ab_tritanopia_model": 42.41768943071837
+      },
+      {
+        "a": "azure",
+        "b": "white",
+        "delta_L_star": 24.880801666783455,
+        "delta_E_ab_normal": 48.35660173716733,
+        "delta_E_ab_protanopia": 32.32602610569951,
+        "delta_E_ab_deuteranopia": 44.080834684839694,
+        "delta_E_ab_tritanopia_model": 49.312685754363564
+      },
+      {
+        "a": "azure",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 16.574572707064917,
+        "delta_E_ab_normal": 43.49293280319576,
+        "delta_E_ab_protanopia": 25.087805210159498,
+        "delta_E_ab_deuteranopia": 36.8798816894269,
+        "delta_E_ab_tritanopia_model": 45.59335839617622
+      },
+      {
+        "a": "azure",
+        "b": "map_quartile_0",
+        "delta_L_star": 16.45528113798315,
+        "delta_E_ab_normal": 41.142293654222755,
+        "delta_E_ab_protanopia": 19.28320665360103,
+        "delta_E_ab_deuteranopia": 30.870930000248,
+        "delta_E_ab_tritanopia_model": 43.39149424872573
+      },
+      {
+        "a": "azure",
+        "b": "map_quartile_1",
+        "delta_L_star": 15.20866916479379,
+        "delta_E_ab_normal": 55.88018969726702,
+        "delta_E_ab_protanopia": 30.107454079826304,
+        "delta_E_ab_deuteranopia": 21.08905194445603,
+        "delta_E_ab_tritanopia_model": 32.638188849172444
+      },
+      {
+        "a": "azure",
+        "b": "map_quartile_2",
+        "delta_L_star": 43.92748632862347,
+        "delta_E_ab_normal": 109.87005370432873,
+        "delta_E_ab_protanopia": 69.37134407067477,
+        "delta_E_ab_deuteranopia": 68.2493327324566,
+        "delta_E_ab_tritanopia_model": 52.031282490222544
+      },
+      {
+        "a": "azure",
+        "b": "map_quartile_3",
+        "delta_L_star": 55.521767459745845,
+        "delta_E_ab_normal": 94.21609508514288,
+        "delta_E_ab_protanopia": 64.33654470397722,
+        "delta_E_ab_deuteranopia": 60.54818947140151,
+        "delta_E_ab_tritanopia_model": 63.63683490956149
+      },
+      {
+        "a": "azure",
+        "b": "map_quartile_4",
+        "delta_L_star": 67.81304226832343,
+        "delta_E_ab_normal": 85.9125083136173,
+        "delta_E_ab_protanopia": 69.84284470245626,
+        "delta_E_ab_deuteranopia": 64.87569761085851,
+        "delta_E_ab_tritanopia_model": 77.54808660909133
+      },
+      {
+        "a": "mahina",
+        "b": "grey_navy",
+        "delta_L_star": 29.136727507429946,
+        "delta_E_ab_normal": 36.87235785178915,
+        "delta_E_ab_protanopia": 36.65869365768685,
+        "delta_E_ab_deuteranopia": 36.01166177534125,
+        "delta_E_ab_tritanopia_model": 30.95565587021487
+      },
+      {
+        "a": "mahina",
+        "b": "pipe_grey",
+        "delta_L_star": 9.540145373959376,
+        "delta_E_ab_normal": 30.139702992370868,
+        "delta_E_ab_protanopia": 28.11265020668101,
+        "delta_E_ab_deuteranopia": 29.141719991677846,
+        "delta_E_ab_tritanopia_model": 14.558226545782324
+      },
+      {
+        "a": "mahina",
+        "b": "white",
+        "delta_L_star": 28.499014958414875,
+        "delta_E_ab_normal": 46.773489216667386,
+        "delta_E_ab_protanopia": 44.401467209570704,
+        "delta_E_ab_deuteranopia": 45.77336013581626,
+        "delta_E_ab_tritanopia_model": 31.147725911574405
+      },
+      {
+        "a": "mahina",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 20.192785998696337,
+        "delta_E_ab_normal": 39.53276054393769,
+        "delta_E_ab_protanopia": 37.2415949605337,
+        "delta_E_ab_deuteranopia": 38.49446706292719,
+        "delta_E_ab_tritanopia_model": 23.529364535620147
+      },
+      {
+        "a": "mahina",
+        "b": "map_quartile_0",
+        "delta_L_star": 20.07349442961457,
+        "delta_E_ab_normal": 33.33000321735658,
+        "delta_E_ab_protanopia": 31.352620793787334,
+        "delta_E_ab_deuteranopia": 32.55869483625072,
+        "delta_E_ab_tritanopia_model": 22.158140831808325
+      },
+      {
+        "a": "mahina",
+        "b": "map_quartile_1",
+        "delta_L_star": 11.59045587316237,
+        "delta_E_ab_normal": 20.20993378367517,
+        "delta_E_ab_protanopia": 17.97918205293152,
+        "delta_E_ab_deuteranopia": 19.39901077105338,
+        "delta_E_ab_tritanopia_model": 13.475328011295224
+      },
+      {
+        "a": "mahina",
+        "b": "map_quartile_2",
+        "delta_L_star": 40.30927303699205,
+        "delta_E_ab_normal": 77.08435768121242,
+        "delta_E_ab_protanopia": 57.81563624497259,
+        "delta_E_ab_deuteranopia": 66.69940522516424,
+        "delta_E_ab_tritanopia_model": 37.24920840069176
+      },
+      {
+        "a": "mahina",
+        "b": "map_quartile_3",
+        "delta_L_star": 51.903554168114425,
+        "delta_E_ab_normal": 64.56670562941827,
+        "delta_E_ab_protanopia": 53.986470035546354,
+        "delta_E_ab_deuteranopia": 58.858868542552045,
+        "delta_E_ab_tritanopia_model": 48.52055331427354
+      },
+      {
+        "a": "mahina",
+        "b": "map_quartile_4",
+        "delta_L_star": 64.19482897669201,
+        "delta_E_ab_normal": 65.03198237500169,
+        "delta_E_ab_protanopia": 62.64494627693425,
+        "delta_E_ab_deuteranopia": 63.37521231787634,
+        "delta_E_ab_tritanopia_model": 62.58581112932751
+      },
+      {
+        "a": "grey_navy",
+        "b": "pipe_grey",
+        "delta_L_star": 38.67687288138932,
+        "delta_E_ab_normal": 39.13981973571227,
+        "delta_E_ab_protanopia": 38.9216992489058,
+        "delta_E_ab_deuteranopia": 39.16128606472323,
+        "delta_E_ab_tritanopia_model": 38.63822240931926
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "grey_navy",
+        "b": "map_quartile_0",
+        "delta_L_star": 49.210221937044516,
+        "delta_E_ab_normal": 49.379397110070165,
+        "delta_E_ab_protanopia": 49.278433169200554,
+        "delta_E_ab_deuteranopia": 49.361444038999295,
+        "delta_E_ab_tritanopia_model": 49.158007792758625
+      },
+      {
+        "a": "grey_navy",
+        "b": "map_quartile_1",
+        "delta_L_star": 17.546271634267576,
+        "delta_E_ab_normal": 42.80124437744284,
+        "delta_E_ab_protanopia": 40.17492527532039,
+        "delta_E_ab_deuteranopia": 40.62896143836794,
+        "delta_E_ab_tritanopia_model": 24.806220294169503
+      },
+      {
+        "a": "grey_navy",
+        "b": "map_quartile_2",
+        "delta_L_star": 11.172545529562107,
+        "delta_E_ab_normal": 88.05411510936702,
+        "delta_E_ab_protanopia": 67.42067844112,
+        "delta_E_ab_deuteranopia": 76.11933627700486,
+        "delta_E_ab_tritanopia_model": 23.381918803048436
+      },
+      {
+        "a": "grey_navy",
+        "b": "map_quartile_3",
+        "delta_L_star": 22.76682666068448,
+        "delta_E_ab_normal": 63.962232972968216,
+        "delta_E_ab_protanopia": 48.92564512444128,
+        "delta_E_ab_deuteranopia": 55.66923218784985,
+        "delta_E_ab_tritanopia_model": 24.270512482082772
+      },
+      {
+        "a": "grey_navy",
+        "b": "map_quartile_4",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "pipe_grey",
+        "b": "white",
+        "delta_L_star": 18.9588695844555,
+        "delta_E_ab_normal": 20.77664678908347,
+        "delta_E_ab_protanopia": 20.482128835548245,
+        "delta_E_ab_deuteranopia": 20.65673655242015,
+        "delta_E_ab_tritanopia_model": 19.005424222532767
+      },
+      {
+        "a": "pipe_grey",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 10.65264062473696,
+        "delta_E_ab_normal": 11.941635666813044,
+        "delta_E_ab_protanopia": 11.73924118812508,
+        "delta_E_ab_deuteranopia": 11.849582067598593,
+        "delta_E_ab_tritanopia_model": 10.696338042064882
+      },
+      {
+        "a": "pipe_grey",
+        "b": "map_quartile_0",
+        "delta_L_star": 10.533349055655194,
+        "delta_E_ab_normal": 10.730540029965953,
+        "delta_E_ab_protanopia": 10.81576315552754,
+        "delta_E_ab_deuteranopia": 10.682968214091757,
+        "delta_E_ab_tritanopia_model": 10.625566704763324
+      },
+      {
+        "a": "pipe_grey",
+        "b": "map_quartile_1",
+        "delta_L_star": 21.130601247121746,
+        "delta_E_ab_normal": 49.75173163580267,
+        "delta_E_ab_protanopia": 45.428002225598746,
+        "delta_E_ab_deuteranopia": 47.958129895900406,
+        "delta_E_ab_tritanopia_model": 27.689485079450293
+      },
+      {
+        "a": "pipe_grey",
+        "b": "map_quartile_2",
+        "delta_L_star": 49.84941841095143,
+        "delta_E_ab_normal": 105.73147131993436,
+        "delta_E_ab_protanopia": 83.71285497082626,
+        "delta_E_ab_deuteranopia": 93.35103905966716,
+        "delta_E_ab_tritanopia_model": 49.9063573554661
+      },
+      {
+        "a": "pipe_grey",
+        "b": "map_quartile_3",
+        "delta_L_star": 61.4436995420738,
+        "delta_E_ab_normal": 89.92916898266844,
+        "delta_E_ab_protanopia": 75.57537392490457,
+        "delta_E_ab_deuteranopia": 82.13964038751432,
+        "delta_E_ab_tritanopia_model": 59.65178900203543
+      },
+      {
+        "a": "pipe_grey",
+        "b": "map_quartile_4",
+        "delta_L_star": 73.73497435065138,
+        "delta_E_ab_normal": 81.81331513752428,
+        "delta_E_ab_protanopia": 75.95647438936605,
+        "delta_E_ab_deuteranopia": 78.82768144329499,
+        "delta_E_ab_tritanopia_model": 72.31445560557239
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      },
+      {
+        "a": "white",
+        "b": "map_quartile_0",
+        "delta_L_star": 8.425520528800305,
+        "delta_E_ab_normal": 13.463264678453008,
+        "delta_E_ab_protanopia": 13.052607466134846,
+        "delta_E_ab_deuteranopia": 13.220910959593906,
+        "delta_E_ab_tritanopia_model": 9.009187370960097
+      },
+      {
+        "a": "white",
+        "b": "map_quartile_1",
+        "delta_L_star": 40.089470831577245,
+        "delta_E_ab_normal": 66.87569691079159,
+        "delta_E_ab_protanopia": 62.36309131971369,
+        "delta_E_ab_deuteranopia": 65.14395390738707,
+        "delta_E_ab_tritanopia_model": 44.547435691871534
+      },
+      {
+        "a": "white",
+        "b": "map_quartile_2",
+        "delta_L_star": 68.80828799540693,
+        "delta_E_ab_normal": 122.64658997800863,
+        "delta_E_ab_protanopia": 100.60427876380894,
+        "delta_E_ab_deuteranopia": 110.06411062627228,
+        "delta_E_ab_tritanopia_model": 67.83653992653463
+      },
+      {
+        "a": "white",
+        "b": "map_quartile_3",
+        "delta_L_star": 80.4025691265293,
+        "delta_E_ab_normal": 109.23814498487198,
+        "delta_E_ab_protanopia": 94.95985316303933,
+        "delta_E_ab_deuteranopia": 101.35287480411078,
+        "delta_E_ab_tritanopia_model": 78.42516922809742
+      },
+      {
+        "a": "white",
+        "b": "map_quartile_4",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "map_quartile_0",
+        "delta_L_star": 0.11929156908176708,
+        "delta_E_ab_normal": 7.402513065595824,
+        "delta_E_ab_protanopia": 7.192489515982876,
+        "delta_E_ab_deuteranopia": 7.149575324495742,
+        "delta_E_ab_tritanopia_model": 2.6717654191939713
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "map_quartile_1",
+        "delta_L_star": 31.783241871858706,
+        "delta_E_ab_normal": 59.61080275458274,
+        "delta_E_ab_protanopia": 55.12274499855367,
+        "delta_E_ab_deuteranopia": 57.814216473604866,
+        "delta_E_ab_tritanopia_model": 37.00307151338995
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "map_quartile_2",
+        "delta_L_star": 60.50205903568839,
+        "delta_E_ab_normal": 115.60109293720328,
+        "delta_E_ab_protanopia": 93.48274583114558,
+        "delta_E_ab_deuteranopia": 103.0252151201024,
+        "delta_E_ab_tritanopia_model": 59.974705998052926
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "map_quartile_3",
+        "delta_L_star": 72.09634016681076,
+        "delta_E_ab_normal": 101.13482239857149,
+        "delta_E_ab_protanopia": 86.75479196955214,
+        "delta_E_ab_deuteranopia": 93.22817805772418,
+        "delta_E_ab_tritanopia_model": 70.22855846766308
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "map_quartile_4",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "map_quartile_0",
+        "b": "map_quartile_1",
+        "delta_L_star": 31.66395030277694,
+        "delta_E_ab_normal": 53.47004784285832,
+        "delta_E_ab_protanopia": 49.32046789192617,
+        "delta_E_ab_deuteranopia": 51.93951874893194,
+        "delta_E_ab_tritanopia_model": 35.587921691872864
+      },
+      {
+        "a": "map_quartile_0",
+        "b": "map_quartile_2",
+        "delta_L_star": 60.38276746660662,
+        "delta_E_ab_normal": 109.56331298745839,
+        "delta_E_ab_protanopia": 87.91758965303944,
+        "delta_E_ab_deuteranopia": 97.3969278832574,
+        "delta_E_ab_tritanopia_model": 58.89971427535576
+      },
+      {
+        "a": "map_quartile_0",
+        "b": "map_quartile_3",
+        "delta_L_star": 71.977048597729,
+        "delta_E_ab_normal": 96.21677622604894,
+        "delta_E_ab_protanopia": 82.5573212127402,
+        "delta_E_ab_deuteranopia": 88.75297268721923,
+        "delta_E_ab_tritanopia_model": 69.55815541620535
+      },
+      {
+        "a": "map_quartile_0",
+        "b": "map_quartile_4",
+        "delta_L_star": 84.26832340630658,
+        "delta_E_ab_normal": 90.74028145523485,
+        "delta_E_ab_protanopia": 85.35358754141906,
+        "delta_E_ab_deuteranopia": 87.91547950429161,
+        "delta_E_ab_tritanopia_model": 82.66447210002906
+      },
+      {
+        "a": "map_quartile_1",
+        "b": "map_quartile_2",
+        "delta_L_star": 28.718817163829684,
+        "delta_E_ab_normal": 57.247261579753285,
+        "delta_E_ab_protanopia": 41.03762942267672,
+        "delta_E_ab_deuteranopia": 49.02644228046837,
+        "delta_E_ab_tritanopia_model": 25.017132728119023
+      },
+      {
+        "a": "map_quartile_1",
+        "b": "map_quartile_3",
+        "delta_L_star": 40.313098294952056,
+        "delta_E_ab_normal": 46.32420559904895,
+        "delta_E_ab_protanopia": 39.32722509053242,
+        "delta_E_ab_deuteranopia": 42.696056008424144,
+        "delta_E_ab_tritanopia_model": 37.16112996125102
+      },
+      {
+        "a": "map_quartile_1",
+        "b": "map_quartile_4",
+        "delta_L_star": 52.60437310352964,
+        "delta_E_ab_normal": 54.03190195591638,
+        "delta_E_ab_protanopia": 53.66393122870988,
+        "delta_E_ab_deuteranopia": 53.170014183014544,
+        "delta_E_ab_tritanopia_model": 52.11823617524253
+      },
+      {
+        "a": "map_quartile_2",
+        "b": "map_quartile_3",
+        "delta_L_star": 11.594281131122372,
+        "delta_E_ab_normal": 29.91737768972796,
+        "delta_E_ab_protanopia": 25.74185214389865,
+        "delta_E_ab_deuteranopia": 27.059630249738106,
+        "delta_E_ab_tritanopia_model": 15.328241238056577
+      },
+      {
+        "a": "map_quartile_2",
+        "b": "map_quartile_4",
+        "delta_L_star": 23.88555593969996,
+        "delta_E_ab_normal": 62.545151732949016,
+        "delta_E_ab_protanopia": 53.733701138070735,
+        "delta_E_ab_deuteranopia": 56.624421328670856,
+        "delta_E_ab_tritanopia_model": 31.82028005518888
+      },
+      {
+        "a": "map_quartile_3",
+        "b": "map_quartile_4",
+        "delta_L_star": 12.291274808577587,
+        "delta_E_ab_normal": 32.62889184869879,
+        "delta_E_ab_protanopia": 27.992599111596736,
+        "delta_E_ab_deuteranopia": 29.566299152729425,
+        "delta_E_ab_tritanopia_model": 16.492104732854205
+      }
+    ]
+  },
+  "alt_text": "Nine selected truth sites are coloured by seeded top-1 accuracy on the exact-reduced network. exact→exact | P = 178 | sensors = 12",
+  "long_description": "Nine selected truth sites are coloured by seeded top-1 accuracy on the exact-reduced network. Accuracy varies spatially and the same nine sites do not represent the whole retained-node pool. truth network: exact-reduced (179); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: 9 selected sites; 3 states; magnitudes noise: 5/10/20% leaks; σ = 0.1 mm; denominator: 27 attempted trials per site and estimator; 243 per estimator. Uncertainty: None; descriptive site fractions, no new resampling. Evidence status: post-hoc descriptive. Continuous fill uses a single-hue guide-blue tint-to-navy ramp. Azure squares mark pressure sensors, the Mahina triangle marks supply, and percentage labels repeat the site colour. Each marker represents a truth site, not a predicted leak.",
+  "caption_path": "poster/sfig01_site_accuracy.caption.json"
+}

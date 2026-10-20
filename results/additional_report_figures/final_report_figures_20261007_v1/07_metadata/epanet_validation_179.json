@@ -1,0 +1,60 @@
+{
+  "status": "COMPLETE WITH CAVEAT",
+  "evidence_role": "new independent matched-equation EPANET validation",
+  "error_percent": {
+    "head": 1.1767465203447504e-10,
+    "flow": 3.1599858315205435e-09
+  },
+  "head_count": 179,
+  "flow_count": 259,
+  "state": 0,
+  "validation": {
+    "metrics": {
+      "head_normalised_mae_percent": 1.1767465203447507e-10,
+      "head_normalised_max_error": 5.430121374182479e-12,
+      "flow_normalised_l1_percent": 3.1599859739683874e-09,
+      "local_continuity_m3s": 5.2869736649660154e-14,
+      "epanet_continuity_m3s": 1.0427187338937251e-16,
+      "source_supply_abs_error_m3s": 8.57603918436034e-17,
+      "active_direction_agreement": 1.0,
+      "n_nodes": 179,
+      "n_links": 259,
+      "resistance_max_relative_error": 1.2212453270876722e-15,
+      "local_converged_flag": true,
+      "local_message": "The solution converged.",
+      "epanet_warning_code": 6,
+      "epanet_warnings": [],
+      "local_warnings": []
+    },
+    "gates": {
+      "resistance": true,
+      "inventory": true,
+      "finite": true,
+      "local_converged": true,
+      "epanet_no_warning": false,
+      "local_continuity": true,
+      "epanet_continuity": true,
+      "source_supply": true,
+      "head_mae": true,
+      "head_max": true,
+      "flow_l1": true,
+      "active_direction": true
+    },
+    "all_gates_passed": false,
+    "elapsed_seconds": 0.14517510001314804,
+    "warning_interpretation": "Source-zero/elevation-zero algebraic comparison; negative-pressure warnings, if present, are retained and are not physical pressure validation."
+  },
+  "figure": "epanet_validation_179",
+  "plotted_data": "05_plotted_data/epanet_validation_179.csv",
+  "sources": {
+    "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_network.json": "0a70886385ff297d152185ace2bcaa8e199e5948bbeea5aafc6e8f4e092e1f44",
+    "results/final_report_figures_20261007_v1/computations/epanet_179/run_config.json": "100c4e52113e756a45ef83825bb5e460c194ed006699534be822fd25a92d0368",
+    "results/final_report_figures_20261007_v1/computations/epanet_179/resistance_preservation.csv": "ca6f20749bd7631aef4c48a74426de7fe7c1f127f436359ae81729e857f55330",
+    "results/final_report_figures_20261007_v1/computations/epanet_179/toolkit_resistance_preservation.csv": "d3e5dd267ffa1fbfc770e25834c2aba8a387f9dd775cb2075f35a210cc6995a5",
+    "results/final_report_figures_20261007_v1/computations/epanet_179/validation_summary.json": "b9a06e475523a709b8c664f6b13c2d0ee810d3d6909c8745cffed36fa8ac5ce0",
+    "results/final_report_figures_20261007_v1/computations/epanet_179/comparison.csv": "051eca6c20383a57c71a2925f86b8b76f4757ffe19d4bda39d3089286372ade7",
+    "results/final_report_figures_20261007_v1/computations/epanet_179/exact_179.inp": "8b38267972fd876d0985bedcf40f170f9268b870c992ddad696b0e75e82f4156"
+  },
+  "oracle_definition": "Known-true-magnitude residual ranking; non-deployable diagnostic; not a general upper bound.",
+  "burden_definition": "Total unique graph-edge length incident to at least one shortlisted location; a search-extent proxy, not measured travel or cost."
+}

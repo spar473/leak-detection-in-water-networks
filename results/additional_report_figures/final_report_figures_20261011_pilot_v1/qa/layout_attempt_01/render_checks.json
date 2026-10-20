@@ -1,0 +1,40 @@
+{
+  "figures": {
+    "fig02_exactness_and_cost_A": {
+      "width_mm": 144,
+      "height_mm": 66.0,
+      "ordinary_text_min_pt": 8.0,
+      "text_outside_canvas": [],
+      "alt_text": "Exact and Map head errors across 336 states, and three separate timing ladders. Exact preserves numerical precision; Parent/Exact timing ratios are workload-specific."
+    },
+    "fig02_exactness_and_cost_B": {
+      "width_mm": 144,
+      "height_mm": 58.0,
+      "ordinary_text_min_pt": 8.0,
+      "text_outside_canvas": [],
+      "alt_text": "Descriptive range of head errors for Exact and Map, with a table of separate workload times. Exact head error is at numerical precision. Unmeasured Map inversion times are shown as dashes."
+    },
+    "fig05_candidate_density_A": {
+      "width_mm": 144,
+      "height_mm": 76.0,
+      "ordinary_text_min_pt": 8.0,
+      "text_outside_canvas": [],
+      "alt_text": "Two estimator panels show Top-1 and within-500-m random-pool accuracy for P9 to P178. Top-1 CI envelopes, hatched tie intervals and seeded chain ranges have distinct encodings. Separate H1 text reports the fixed-nine seeded contrast, not the curve endpoint contrast."
+    },
+    "fig05_candidate_density_B": {
+      "width_mm": 144,
+      "height_mm": 100.0,
+      "ordinary_text_min_pt": 8.0,
+      "text_outside_canvas": [],
+      "alt_text": "Four panels separate Top-1 and within-500-m metrics for two estimators. Both retain original hierarchical CI envelopes and tie endpoints. Top-1 additionally shows the fixed-nine curve and descriptive seeded chain ranges. H1 contrasts are separately labelled."
+    }
+  },
+  "checks": {
+    "upstream_manifest_inputs_match": 12,
+    "original_package_files_unchanged": 57,
+    "reference_regeneration_values_match": true,
+    "seeded_H1_endpoints_match": true,
+    "no_simulation_fit_or_bootstrap_executed": true,
+    "source_csv_copies_byte_identical": true
+  }
+}

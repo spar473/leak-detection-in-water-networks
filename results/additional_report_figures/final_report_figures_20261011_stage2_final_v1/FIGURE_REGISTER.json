@@ -1,0 +1,374 @@
+{
+  "figures": [
+    {
+      "slot": "F2",
+      "status": "verified corrected assets, frozen; live integration withheld",
+      "pdf": "figures/fig02_exactness_and_cost_B_approved.pdf",
+      "svg": "figures/fig02_exactness_and_cost_B_approved.svg",
+      "png": "figures/fig02_exactness_and_cost_B_approved.png",
+      "caption": "Hydraulic fidelity and workload-specific cost relative to the 770-node Parent. (a) Per-state maximum head differences across 336 demand states at 45 comparison anchors for Exact (179 nodes) and Map (45 nodes). The separate all-179-retained-node check has the same worst-case maximum, 2.60e-18 m. Parent self-comparison is exactly zero and omitted from the log axis. Open endpoints and segments show descriptive minimum–maximum values across states, not confidence intervals. (b) Separate timing workloads at Parent/Exact endpoints; Map inversion times were not measured. The matched 40-forward-solve benchmark uses the median of three runs. The linear sweep includes matrix construction, clean-truth generation and 1,728 scored trials; nonlinear times average nine clean trials per rung. Ratios are Parent/arm on one machine, with separate work definitions; no common end-to-end speedup is implied. E5 prefix and sensor-identity gates and the full timing ladders are retained in supporting material. Equivalence is conditional on the tested synthetic model and protected roles.",
+      "caption_tex": "captions/fig02_exactness_and_cost.tex",
+      "plotted_csv": "source/fig02_exactness_and_cost.csv",
+      "plotted_csv_sha256": "5183554f003d587c8d18ce8807b5d4332f2e882b9a7f1bfa212a881ece4f7aee",
+      "sources": [
+        {
+          "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+          "sha256": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee"
+        },
+        {
+          "path": "results/representation/e5_20260915/e5_forward_map_gate.json",
+          "sha256": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_exact_reduced_state_errors.csv",
+          "sha256": "723b047b0fdcdf4bf0006713aa51ddb589e9fe3f4bccf4d55786a968bb5fb839"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_map_reduced_state_errors.csv",
+          "sha256": "6832555de5c3086541d35ab6bcb1594b406ecc4b564aa174e0b9802ab61d91c2"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/hydraulic_comparison_summary.json",
+          "sha256": "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019"
+        },
+        {
+          "path": "results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv",
+          "sha256": "4ecc1360936c28362533c62cf52b0d43cfdec61475dfae97ee6dc33730b1965e"
+        },
+        {
+          "path": "results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json",
+          "sha256": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/runtime_summary.csv",
+          "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+        },
+        {
+          "path": "results/report_support_20260928/figures/paper/source/fig02_exactness_and_cost.csv",
+          "sha256": "8d35070b3b8e97a886b5894c9b858c7e7f538d405a05cbd5d2775dbabb9a236e"
+        }
+      ],
+      "pdf_sha256": "c5bd859624f18c0b6782210c70dd97dd4f0945d37e20c4c5900afcbe9f5766ca",
+      "verification": {
+        "protected_package_files_unchanged": 621,
+        "retained_inputs_verified": 24,
+        "external_manuscript_files_unchanged": 266,
+        "all_four_source_csvs_byte_identical": true,
+        "approved_F2_B_pdf_byte_identical": true,
+        "fig08_snr_accuracy_points_and_intervals_verified": 136,
+        "fig06_coverage_burden_points_and_intervals_verified": 98,
+        "all_17_shared_noisy_bin_trial_and_site_counts_verified": true,
+        "formal_H1_values_retained": {
+          "linear_nearest_signature": {
+            "macro_difference": -0.25462962962962954,
+            "ci_low": -0.37808641975308643,
+            "ci_high": -0.13348765432098764
+          },
+          "nonlinear_one_sparse": {
+            "macro_difference": -0.19058641975308643,
+            "ci_low": -0.2870370370370371,
+            "ci_high": -0.09953703703703706
+          }
+        },
+        "new_svg_palette_and_vector_checks_pass": true,
+        "all_four_figures_144mm_vector_PDFs": true,
+        "review_proof_caption_glyphs_verified": true,
+        "minimum_8pt_figure_text_no_clipping_or_text_overlap": true,
+        "all_three_12pt_Times_manuscript_builds_pass": true,
+        "no_simulation_fit_scoring_or_bootstrap_executed": true,
+        "F2_F5_all_three_exports_byte_identical_to_stage2": true,
+        "F8_final_interval_and_separate_noiseless_label_verified": true,
+        "F8_table_minimum_ink_gap_mm": 0.5845892857142827,
+        "F6_P9_k9_coverage_equals_1_verified": true,
+        "all_plotted_artist_coordinates_and_axis_limits_unchanged": true
+      }
+    },
+    {
+      "slot": "F5",
+      "status": "verified corrected assets, frozen; live integration withheld",
+      "pdf": "figures/fig05_candidate_density_A_final.pdf",
+      "svg": "figures/fig05_candidate_density_A_final.svg",
+      "png": "figures/fig05_candidate_density_A_final.png",
+      "caption": "Candidate-space effects with nine fixed truth sites, 12 inherited sensors and 1,296 headline trials per estimator (Exact-to-Exact, three selected demand states, 5/10/20% leaks). Columns identify estimators. Random-pool curves are exact expectations for the truth plus P−1 candidates drawn from the other 177 retained nodes; lines show pessimistic tie endpoints and hatching extends to optimistic endpoints. Solid circles encode Top-1, dashed open triangles within 500 m. The pale band is the retained hierarchical 95% CI envelope for Top-1 only. The dash-dot Top-1 curve instead contains all nine truths plus random fill from 169 other nodes. Squares show retained seeded pools; bars at P=20,45,90 are p5–p95 over 50 nested chains, not confidence intervals; endpoint pools have n=1. H1 annotations report seeded fixed-nine P178−P9 contrasts with paired hierarchical 95% CIs (B=2,000, seed 20260802; state→case→(noise,repeat)); both satisfy the declared −5 pp upper-bound rule. P=1 is trivially 100% because the truth is forced into the pool; P=1–8 remain in the supporting reference. The truth population never expands; these are not network-wide accuracy estimates.",
+      "caption_tex": "captions/fig05_candidate_density.tex",
+      "plotted_csv": "source/fig05_candidate_density.csv",
+      "plotted_csv_sha256": "ffb73dffbd89623e3273eed6b70c97f845fa5375f740d6242bf766e4a1f6df23",
+      "sources": [
+        {
+          "path": "results/report_support_20260928/figures/paper/source/fig05_candidate_density.csv",
+          "sha256": "12c92ebb524257926dcb97ff5b50dc5a66abb04d686c6d22dfce84a35f2d4ba4"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/curves.csv",
+          "sha256": "6cd4a09fac0a9559475a6684ef0f1aa3bd2bb6ebcfecd24d219af43b68295370"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_20260921/06_tables/point_top1_per_chain.csv",
+          "sha256": "83591d12427684832e99dbb5d7995e7b78ac60c3f858feb4d6c09925a312d515"
+        },
+        {
+          "path": "results\\candidate_density\\candidate_density_20260921\\06_tables\\primary_claim.json",
+          "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+        }
+      ],
+      "pdf_sha256": "880fde99bb8071a0639a76f448077d6056ece0ec6784f359240ed74f246ff760",
+      "verification": {
+        "protected_package_files_unchanged": 621,
+        "retained_inputs_verified": 24,
+        "external_manuscript_files_unchanged": 266,
+        "all_four_source_csvs_byte_identical": true,
+        "approved_F2_B_pdf_byte_identical": true,
+        "fig08_snr_accuracy_points_and_intervals_verified": 136,
+        "fig06_coverage_burden_points_and_intervals_verified": 98,
+        "all_17_shared_noisy_bin_trial_and_site_counts_verified": true,
+        "formal_H1_values_retained": {
+          "linear_nearest_signature": {
+            "macro_difference": -0.25462962962962954,
+            "ci_low": -0.37808641975308643,
+            "ci_high": -0.13348765432098764
+          },
+          "nonlinear_one_sparse": {
+            "macro_difference": -0.19058641975308643,
+            "ci_low": -0.2870370370370371,
+            "ci_high": -0.09953703703703706
+          }
+        },
+        "new_svg_palette_and_vector_checks_pass": true,
+        "all_four_figures_144mm_vector_PDFs": true,
+        "review_proof_caption_glyphs_verified": true,
+        "minimum_8pt_figure_text_no_clipping_or_text_overlap": true,
+        "all_three_12pt_Times_manuscript_builds_pass": true,
+        "no_simulation_fit_scoring_or_bootstrap_executed": true,
+        "F2_F5_all_three_exports_byte_identical_to_stage2": true,
+        "F8_final_interval_and_separate_noiseless_label_verified": true,
+        "F8_table_minimum_ink_gap_mm": 0.5845892857142827,
+        "F6_P9_k9_coverage_equals_1_verified": true,
+        "all_plotted_artist_coordinates_and_axis_limits_unchanged": true
+      }
+    },
+    {
+      "slot": "F8",
+      "status": "verified corrected assets, frozen; live integration withheld",
+      "pdf": "figures/fig08_snr_accuracy_refined.pdf",
+      "svg": "figures/fig08_snr_accuracy_refined.svg",
+      "png": "figures/fig08_snr_accuracy_refined.png",
+      "caption": "Accuracy against sensor SNR (RMS clean head signal over 12 sensors divided by noise standard deviation σ), P=178, Parent-to-Exact. The grid contains 4,752 trials per estimator: eight leak sizes × nine truths × three states × [noiseless + seven noise levels × three repeats]; none are excluded. (a,b) Pooled Top-1 and within-500-m accuracy in 17 fixed noisy bins. Lines are pessimistic tie endpoints; hatching extends to optimistic endpoints and pale bands retain the hierarchical 95% CI envelopes. Separate ∞ markers show 216 noiseless trials per estimator. The table gives exclusive upper bounds for the first 16 noisy bins (starting at zero); the last column denotes SNR ≥1000. Counts are trials per estimator and distinct truth sites. (c,d) Seeded Top-1 for four sensor-node and five non-sensor truths, separately by estimator; x is geometric-mean SNR within bin/type and bars are within-bin/type hierarchical 95% CIs. Filled/solid marks identify linear, open/dashed nonlinear; circles identify sensor-node truths and squares non-sensor truths in these lower panels. Retained intervals use B=2,000, seed 20260802, state→case→(σ,repeat). Bins share common random numbers and are not independent. Pooled panels are an approved descriptive characterisation; truth-type splits are post-hoc. No detection threshold or causal truth-type effect is identified.",
+      "caption_tex": "captions/fig08_snr_accuracy.tex",
+      "plotted_csv": "source/fig08_snr_accuracy.csv",
+      "plotted_csv_sha256": "5b7e3363c978305c7a6fa8a787c69042b7d296b1fa4e8fe9e36c870e594b1968",
+      "sources": [
+        {
+          "path": "results/report_support_20260928/figures/paper/source/fig08_snr_accuracy.csv",
+          "sha256": "1f627f91a954bd5b709572da973dce94f2be59dca50cc5911f88598775f0dd07"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_snr.csv",
+          "sha256": "cd9b6689527bca6dd8ed5d2cc2a158163c4d398b8cf4de78fba0ae563c3afab7"
+        },
+        {
+          "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+          "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+        },
+        {
+          "path": "results/report_support_20260928/tables/snr_support.csv",
+          "sha256": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284"
+        },
+        {
+          "path": "results/report_support_20260928/tables/sensor_split_snr.csv",
+          "sha256": "98eeb8c8ea05f0d23f26e6913c47fe9d0f360e246f835877480ddeb66a7ecb40"
+        }
+      ],
+      "pdf_sha256": "c814b0eadfa6de4dc6182ac943a0be4c2e4d92ac4a968bce0c21476077340c05",
+      "verification": {
+        "protected_package_files_unchanged": 621,
+        "retained_inputs_verified": 24,
+        "external_manuscript_files_unchanged": 266,
+        "all_four_source_csvs_byte_identical": true,
+        "approved_F2_B_pdf_byte_identical": true,
+        "fig08_snr_accuracy_points_and_intervals_verified": 136,
+        "fig06_coverage_burden_points_and_intervals_verified": 98,
+        "all_17_shared_noisy_bin_trial_and_site_counts_verified": true,
+        "formal_H1_values_retained": {
+          "linear_nearest_signature": {
+            "macro_difference": -0.25462962962962954,
+            "ci_low": -0.37808641975308643,
+            "ci_high": -0.13348765432098764
+          },
+          "nonlinear_one_sparse": {
+            "macro_difference": -0.19058641975308643,
+            "ci_low": -0.2870370370370371,
+            "ci_high": -0.09953703703703706
+          }
+        },
+        "new_svg_palette_and_vector_checks_pass": true,
+        "all_four_figures_144mm_vector_PDFs": true,
+        "review_proof_caption_glyphs_verified": true,
+        "minimum_8pt_figure_text_no_clipping_or_text_overlap": true,
+        "all_three_12pt_Times_manuscript_builds_pass": true,
+        "no_simulation_fit_scoring_or_bootstrap_executed": true,
+        "F2_F5_all_three_exports_byte_identical_to_stage2": true,
+        "F8_final_interval_and_separate_noiseless_label_verified": true,
+        "F8_table_minimum_ink_gap_mm": 0.5845892857142827,
+        "F6_P9_k9_coverage_equals_1_verified": true,
+        "all_plotted_artist_coordinates_and_axis_limits_unchanged": true
+      }
+    },
+    {
+      "slot": "F6",
+      "status": "verified corrected assets, frozen; live integration withheld",
+      "pdf": "figures/fig06_coverage_burden_refined.pdf",
+      "svg": "figures/fig06_coverage_burden_refined.svg",
+      "png": "figures/fig06_coverage_burden_refined.png",
+      "caption": "Stored-rank Top-k coverage versus mean incident Parent-pipe length (Exact-to-Exact; nine fixed truths, 12 sensors; 1,296 headline trials per estimator: three selected states, 5/10/20% leaks, all declared noise conditions). Curves identify pools P; markers advance k=1 to min(P,10). P=9 reaches 100% at k=9 by construction. Shading at P=9/178: hierarchical 95% coverage CIs (B=2,000, seed 20260802; state→case→(σ,repeat)). Whiskers at P=20/45/90: coverage and burden p5–p95 across 50 candidate chains, not CIs. Stored-rank Top-k and selected-point Top-1 can differ for nonlinear near-ties; formal H1 uses selected-point scoring. Burden counts each Parent pipe incident to the shortlist once: an inspection proxy, not a survey route, monetary cost or connected search zone. Post-hoc; no operating k is selected.",
+      "caption_tex": "captions/fig06_coverage_burden.tex",
+      "plotted_csv": "source/fig06_coverage_burden.csv",
+      "plotted_csv_sha256": "c434bbd177a67b36d55267138e911206bd9c779a7c1e297d1d56be1fa7dc27f9",
+      "sources": [
+        {
+          "path": "results/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv",
+          "sha256": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_20260921/06_tables/set_coverage_burden_curve.csv",
+          "sha256": "5b92e92fa7e6d17795a4a591ae90eca71f02effdf480af5646e487f58f86d4a2"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+          "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+        }
+      ],
+      "pdf_sha256": "2efac3663539a9827b9ecd89d75ec57749d9a57eda80e8e22c6331d360868f8f",
+      "verification": {
+        "protected_package_files_unchanged": 621,
+        "retained_inputs_verified": 24,
+        "external_manuscript_files_unchanged": 266,
+        "all_four_source_csvs_byte_identical": true,
+        "approved_F2_B_pdf_byte_identical": true,
+        "fig08_snr_accuracy_points_and_intervals_verified": 136,
+        "fig06_coverage_burden_points_and_intervals_verified": 98,
+        "all_17_shared_noisy_bin_trial_and_site_counts_verified": true,
+        "formal_H1_values_retained": {
+          "linear_nearest_signature": {
+            "macro_difference": -0.25462962962962954,
+            "ci_low": -0.37808641975308643,
+            "ci_high": -0.13348765432098764
+          },
+          "nonlinear_one_sparse": {
+            "macro_difference": -0.19058641975308643,
+            "ci_low": -0.2870370370370371,
+            "ci_high": -0.09953703703703706
+          }
+        },
+        "new_svg_palette_and_vector_checks_pass": true,
+        "all_four_figures_144mm_vector_PDFs": true,
+        "review_proof_caption_glyphs_verified": true,
+        "minimum_8pt_figure_text_no_clipping_or_text_overlap": true,
+        "all_three_12pt_Times_manuscript_builds_pass": true,
+        "no_simulation_fit_scoring_or_bootstrap_executed": true,
+        "F2_F5_all_three_exports_byte_identical_to_stage2": true,
+        "F8_final_interval_and_separate_noiseless_label_verified": true,
+        "F8_table_minimum_ink_gap_mm": 0.5845892857142827,
+        "F6_P9_k9_coverage_equals_1_verified": true,
+        "all_plotted_artist_coordinates_and_axis_limits_unchanged": true
+      }
+    }
+  ],
+  "retained_inputs": [
+    {
+      "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+      "sha256": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee"
+    },
+    {
+      "path": "results/representation/e5_20260915/e5_forward_map_gate.json",
+      "sha256": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_exact_reduced_state_errors.csv",
+      "sha256": "723b047b0fdcdf4bf0006713aa51ddb589e9fe3f4bccf4d55786a968bb5fb839"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_map_reduced_state_errors.csv",
+      "sha256": "6832555de5c3086541d35ab6bcb1594b406ecc4b564aa174e0b9802ab61d91c2"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/hydraulic_comparison_summary.json",
+      "sha256": "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019"
+    },
+    {
+      "path": "results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv",
+      "sha256": "4ecc1360936c28362533c62cf52b0d43cfdec61475dfae97ee6dc33730b1965e"
+    },
+    {
+      "path": "results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json",
+      "sha256": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/runtime_summary.csv",
+      "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig02_exactness_and_cost.csv",
+      "sha256": "8d35070b3b8e97a886b5894c9b858c7e7f538d405a05cbd5d2775dbabb9a236e"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig05_candidate_density.csv",
+      "sha256": "12c92ebb524257926dcb97ff5b50dc5a66abb04d686c6d22dfce84a35f2d4ba4"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig08_snr_accuracy.csv",
+      "sha256": "1f627f91a954bd5b709572da973dce94f2be59dca50cc5911f88598775f0dd07"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv",
+      "sha256": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308"
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/accuracy_by_snr.csv",
+      "sha256": "cd9b6689527bca6dd8ed5d2cc2a158163c4d398b8cf4de78fba0ae563c3afab7"
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+      "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+    },
+    {
+      "path": "results/report_support_20260928/tables/snr_support.csv",
+      "sha256": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284"
+    },
+    {
+      "path": "results/report_support_20260928/tables/sensor_split_snr.csv",
+      "sha256": "98eeb8c8ea05f0d23f26e6913c47fe9d0f360e246f835877480ddeb66a7ecb40"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/set_coverage_burden_curve.csv",
+      "sha256": "5b92e92fa7e6d17795a4a591ae90eca71f02effdf480af5646e487f58f86d4a2"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+    },
+    {
+      "path": "results\\report_support_20260928\\tables\\snr_support.csv",
+      "sha256": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284"
+    },
+    {
+      "path": "results\\final_report_figures_20261011_pilot_v1\\source\\primary_claim.json",
+      "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/curves.csv",
+      "sha256": "6cd4a09fac0a9559475a6684ef0f1aa3bd2bb6ebcfecd24d219af43b68295370"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/point_top1_per_chain.csv",
+      "sha256": "83591d12427684832e99dbb5d7995e7b78ac60c3f858feb4d6c09925a312d515"
+    },
+    {
+      "path": "results\\report_support_20260928\\figures\\paper\\fig05_candidate_density.caption.json",
+      "sha256": "525a72f878a50f5d30f645383255eb294621b2e08ee7bb59e1fa8c2cfef27ba7"
+    },
+    {
+      "path": "results\\candidate_density\\candidate_density_20260921\\06_tables\\primary_claim.json",
+      "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+    }
+  ]
+}

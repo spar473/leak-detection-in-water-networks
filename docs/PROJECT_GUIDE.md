@@ -826,7 +826,7 @@ delivery verification
 The active figures are `06_figures_v3/`; `06_figures/` and `06_figures_v2/` are
 retained failed or superseded exports. Report-ready tables and fixed figures
 built from these stored rows (post-hoc descriptive, including the sensor-node
-versus non-sensor split) are in `results/report_support_20260928/`.
+versus non-sensor split) are in `results/additional_report_figures/report_support_20260928/`.
 
 ### Attribution and open items
 

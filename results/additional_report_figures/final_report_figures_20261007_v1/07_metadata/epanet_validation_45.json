@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "evidence_role": "retained historical independent validation",
+  "error_percent": {
+    "head": 0.1455440556766522,
+    "flow": 0.004501812904349215
+  },
+  "head_count": 45,
+  "flow_count": 61,
+  "state": "baseline",
+  "figure": "epanet_validation_45",
+  "plotted_data": "05_plotted_data/epanet_validation_45.csv",
+  "sources": {
+    "results/next_phase/external_hydraulic_validation_v1/canonical_node_comparison.csv": "2a5a3f5e86b05a3040df225cb973118b0cd3a683f11f3734be570b3c8b4bade7",
+    "results/next_phase/external_hydraulic_validation_v1/canonical_pipe_comparison.csv": "2ee4544b51733dcab53d5ed8d18b433eddf9fcc2f4ef7a0df3f184068b5d6a4b",
+    "results/next_phase/external_hydraulic_validation_v1/validation_summary.json": "b7c2d48c62f9821f2f59236fff81b49724ad0deabfb5e40a530a67d6b58e6357",
+    "results/next_phase/external_hydraulic_validation_v1/validation_config.yaml": "fdb9d8eb2029ba2558aab080300c73e135009952e04f860e4c49cac0921dd878",
+    "results/next_phase/external_hydraulic_validation_v1/canonical_n45.inp": "cf8c5a6812a8511eb81c2aecc9ca6f7dcfac9bf8bbe46f27c6f62322ab6ad600"
+  },
+  "oracle_definition": "Known-true-magnitude residual ranking; non-deployable diagnostic; not a general upper bound.",
+  "burden_definition": "Total unique graph-edge length incident to at least one shortlisted location; a search-extent proxy, not measured travel or cost."
+}

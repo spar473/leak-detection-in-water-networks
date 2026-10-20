@@ -1,0 +1,79 @@
+{
+ "profile": {
+  "page": "A4, 25 mm margins, \\textwidth 160 mm",
+  "canvas_width_mm": 144.0,
+  "insert_as": "\\includegraphics[width=0.9\\textwidth]{...}",
+  "font": "Inter",
+  "sizes_pt": {
+   "base": 8.5,
+   "axis_label": 8.5,
+   "tick": 7.5,
+   "legend": 7.5,
+   "panel_heading": 9.0
+  },
+  "png_dpi": 400,
+  "palette": "FIGURE_GUIDE core colour system (UoA / P4P)"
+ },
+ "figures": {
+  "fig08_snr_accuracy": {
+   "inputs": [
+    {
+     "path": "results/report_support_20260928/figures/paper/source/fig08_snr_accuracy.csv",
+     "sha256": "1f627f91a954bd5b709572da973dce94f2be59dca50cc5911f88598775f0dd07"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "fig08_snr_accuracy.pdf",
+     "format": "pdf",
+     "sha256": "a28c93de59a0aef4bcd8f7bfa43f1743b9698d01d5bdbd24c220368103ce467d"
+    },
+    {
+     "path": "fig08_snr_accuracy.svg",
+     "format": "svg",
+     "sha256": "68784c16b150b520ee19f30295a2a0af7ff2f24f86527fcb0a9cd18d15198276"
+    },
+    {
+     "path": "fig08_snr_accuracy.png",
+     "format": "png",
+     "sha256": "94d742f1e10ecb582edbe9e55a30fc399158c7fabe043bab62d7751afb31fcb2"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/fig08_snr_accuracy.csv",
+    "sha256": "512dca083bfb9c39c380a9e6b300757abfb27b22da18adbcbd4050ede6bfcc16"
+   },
+   "values": "re-rendered; unchanged; estimators overlaid per metric instead of per panel"
+  },
+  "fig06_coverage_burden": {
+   "inputs": [
+    {
+     "path": "results/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv",
+     "sha256": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "fig06_coverage_burden.pdf",
+     "format": "pdf",
+     "sha256": "1625cb459c533699ce91580a5eb8c9313753975d581d13f2434d626defe516b3"
+    },
+    {
+     "path": "fig06_coverage_burden.svg",
+     "format": "svg",
+     "sha256": "a48160e43197ce9d9c7a1724fc2b8dc54fad10683c14b79ab7ed429a207ba2b6"
+    },
+    {
+     "path": "fig06_coverage_burden.png",
+     "format": "png",
+     "sha256": "75e70d0707fc62f238e4602f7a38ad95ad93938ae5d45532ee44658b6b28e0bb"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/fig06_coverage_burden.csv",
+    "sha256": "2e89ee18f1a4b632e0aed7546f301180de33d499661eb3d6ae872de561694744"
+   },
+   "values": "re-rendered; unchanged"
+  }
+ }
+}

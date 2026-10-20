@@ -1,0 +1,16 @@
+method,solver_variant,n_rows,n_fallback,n_unconverged,n_warm_start_failures,max_kkt_violation,median_kkt_violation,solver,n_fallback_or_unconverged,state_id,error,n_solver_reported_unconverged,independent_max_kkt_violation,independent_failed_rows
+nearest_signature,repaired,81,0,0,0,,,closed-form amplitude-optimised matched filter,0,195,,,,
+nearest_signature,repaired,81,0,0,0,,,closed-form amplitude-optimised matched filter,0,34,,,,
+nearest_signature,repaired,81,0,0,0,,,closed-form amplitude-optimised matched filter,0,114,,,,
+ridge,repaired,81,0,0,0,,,closed-form Tikhonov solve,0,195,,,,
+ridge,repaired,81,0,0,0,,,closed-form Tikhonov solve,0,34,,,,
+ridge,repaired,81,0,0,0,,,closed-form Tikhonov solve,0,114,,,,
+lasso,repaired,81,0,0,0,1.655396255940394e-14,2.394208938752478e-16,LassoLars warm start + Lawson-Hanson active set on the penalised normal equations,0,195,,0.0,1.655396255940394e-14,0.0
+lasso,repaired,81,0,0,0,4.1226125305615164e-15,3.417791498999603e-16,LassoLars warm start + Lawson-Hanson active set on the penalised normal equations,0,34,,0.0,4.1226125305615164e-15,0.0
+lasso,repaired,81,0,0,0,2.748397940954376e-15,4.553010782146849e-16,LassoLars warm start + Lawson-Hanson active set on the penalised normal equations,0,114,,0.0,2.748397940954376e-15,0.0
+nnls_bvls,repaired,81,0,0,0,,,"scipy.optimize.lsq_linear(method='bvls', bounds=(0, inf))",0,195,,,0.15651347220745265,27.0
+nnls_bvls,repaired,81,0,0,0,,,"scipy.optimize.lsq_linear(method='bvls', bounds=(0, inf))",0,34,,,0.050941147479693354,39.0
+nnls_bvls,repaired,81,0,0,0,,,"scipy.optimize.lsq_linear(method='bvls', bounds=(0, inf))",0,114,,,0.011389877773448704,28.0
+oracle_ml,repaired,81,0,0,0,,,known-magnitude matched filter (oracle),0,195,,,,
+oracle_ml,repaired,81,0,0,0,,,known-magnitude matched filter (oracle),0,34,,,,
+oracle_ml,repaired,81,0,0,0,,,known-magnitude matched filter (oracle),0,114,,,,

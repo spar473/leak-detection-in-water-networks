@@ -1,0 +1,100 @@
+{
+  "variants": [
+    {
+      "name": "network_45_raw",
+      "nodes": 45,
+      "links": 61,
+      "sensor_source_overlay": false,
+      "tested_truth_overlay": false,
+      "source_csv": "results/final_report_figures_20261007_v1/05_plotted_data/network_45.csv",
+      "source_sha256": "9ef56532db28af161193f14f1624c6c776b5152917d7660b2b49890291878fe7",
+      "sources": {},
+      "edge_geometry": "Straight endpoint segments in retained projected coordinates; no new pipe routes inferred.",
+      "topology_and_coordinates_checked": true,
+      "equal_aspect": true,
+      "files": {
+        "png": "raw_networks/network_45_raw.png",
+        "pdf": "raw_networks/network_45_raw.pdf",
+        "svg": "raw_networks/network_45_raw.svg"
+      }
+    },
+    {
+      "name": "network_45_raw_sensors",
+      "nodes": 45,
+      "links": 61,
+      "sensor_source_overlay": true,
+      "tested_truth_overlay": false,
+      "source_csv": "results/final_report_figures_20261007_v1/05_plotted_data/network_45.csv",
+      "source_sha256": "9ef56532db28af161193f14f1624c6c776b5152917d7660b2b49890291878fe7",
+      "sources": {},
+      "edge_geometry": "Straight endpoint segments in retained projected coordinates; no new pipe routes inferred.",
+      "topology_and_coordinates_checked": true,
+      "equal_aspect": true,
+      "files": {
+        "png": "raw_networks/network_45_raw_sensors.png",
+        "pdf": "raw_networks/network_45_raw_sensors.pdf",
+        "svg": "raw_networks/network_45_raw_sensors.svg"
+      }
+    },
+    {
+      "name": "network_179_raw",
+      "nodes": 179,
+      "links": 259,
+      "sensor_source_overlay": false,
+      "tested_truth_overlay": false,
+      "source_csv": "results/final_report_figures_20261007_v1/05_plotted_data/network_179.csv",
+      "source_sha256": "79a86154ffa2d2696d9d5a61961169e184e9c09143d933838e299ab4186da38d",
+      "sources": {},
+      "edge_geometry": "Straight endpoint segments in retained projected coordinates; no new pipe routes inferred.",
+      "topology_and_coordinates_checked": true,
+      "equal_aspect": true,
+      "files": {
+        "png": "raw_networks/network_179_raw.png",
+        "pdf": "raw_networks/network_179_raw.pdf",
+        "svg": "raw_networks/network_179_raw.svg"
+      }
+    },
+    {
+      "name": "network_179_raw_sensors",
+      "nodes": 179,
+      "links": 259,
+      "sensor_source_overlay": true,
+      "tested_truth_overlay": false,
+      "source_csv": "results/final_report_figures_20261007_v1/05_plotted_data/network_179.csv",
+      "source_sha256": "79a86154ffa2d2696d9d5a61961169e184e9c09143d933838e299ab4186da38d",
+      "sources": {},
+      "edge_geometry": "Straight endpoint segments in retained projected coordinates; no new pipe routes inferred.",
+      "topology_and_coordinates_checked": true,
+      "equal_aspect": true,
+      "files": {
+        "png": "raw_networks/network_179_raw_sensors.png",
+        "pdf": "raw_networks/network_179_raw_sensors.pdf",
+        "svg": "raw_networks/network_179_raw_sensors.svg"
+      }
+    },
+    {
+      "name": "network_770_raw",
+      "nodes": 770,
+      "links": 869,
+      "sensor_source_overlay": false,
+      "tested_truth_overlay": false,
+      "source_csv": "results/final_report_figures_20261007_v1/raw_networks/network_770_plotted_data.csv",
+      "source_sha256": "653ebf743c5f9df7c03d853e6d0c7e99ea4bc3e9d70a6d6215e744ad450128bf",
+      "sources": {
+        "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+        "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+        "data/network_design/titahi_bay_gloaming_hill/parent/parent_network.json": "7faaa436cce364e060a8baa60c8165314ff4b6ea2dfc26151d75c8a54d6514d3"
+      },
+      "edge_geometry": "Straight endpoint segments in retained projected coordinates; no new pipe routes inferred.",
+      "topology_and_coordinates_checked": true,
+      "equal_aspect": true,
+      "files": {
+        "png": "raw_networks/network_770_raw.png",
+        "pdf": "raw_networks/network_770_raw.pdf",
+        "svg": "raw_networks/network_770_raw.svg"
+      }
+    }
+  ],
+  "experiment_calls": 0,
+  "transparent_background": true
+}

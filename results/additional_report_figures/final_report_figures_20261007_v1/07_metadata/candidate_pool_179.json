@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETE WITH CAVEAT",
+  "evidence_role": "retained post-hoc descriptive candidate-density analysis",
+  "denominator_per_method": 1296,
+  "exploratory_excluded_per_method": 432,
+  "P_declared": [
+    9,
+    20,
+    45,
+    90,
+    178
+  ],
+  "P_max": 178,
+  "truth_guaranteed_in_pool": true,
+  "main_curve": "optimistic exact/near-tie endpoint; not seeded Top-1 accuracy",
+  "bootstrap": {
+    "B": 2000,
+    "seed": 20260802,
+    "clustering": "state -> case -> (sigma,repeat)",
+    "confidence": 0.95
+  },
+  "chain_bars": "5th\u201395th chain percentiles, not confidence intervals",
+  "no_new_nonlinear_inference": true,
+  "figure": "candidate_pool_179",
+  "plotted_data": "05_plotted_data/candidate_pool_179.csv",
+  "sources": {
+    "results/candidate_density/candidate_density_wrapup_20260926_v2/curves.csv": "6cd4a09fac0a9559475a6684ef0f1aa3bd2bb6ebcfecd24d219af43b68295370",
+    "results/candidate_density/candidate_density_wrapup_20260926_v2/per_site_curves.csv": "d0654a4ec74fca6b3f9314a54cff889e21723fbb4290125da247aa589aed60fb",
+    "results/candidate_density/candidate_density_wrapup_20260926_v2/chain_validation.csv": "4c83fbc91c7d1efc24ed358db383d7e295480efd02de21b501aedc911d62f205",
+    "results/candidate_density/candidate_density_wrapup_20260926_v2/manifest.json": "ec4bb7dde49cd684ceb42649be3243c0f377ad01a9e63918976a489d84721637",
+    "results/candidate_density/candidate_density_wrapup_20260926_v2/analysis_plan.json": "6e7f030ddca528428f709691c246f893ab1dfc68c5dcfc6d926bb5f202cb18cf",
+    "results/candidate_density/candidate_density_wrapup_20260926_completion/manifest.json": "71d896ac4a47bceb3dd801a9f4b3072512e3abcbd47de5edb4fb07121f38753a",
+    "results/candidate_density/candidate_density_wrapup_20260926_completion/tie_audit_scope.json": "9b72a22946f56df877798b39e4090539ce735adb4fcf1714054f83ea99aa2b01",
+    "results/candidate_density/candidate_density_wrapup_20260926_completion/tie_order_comparisons.csv": "62f93522adf11dc4b003c4316d267ef36be7db2b390ce18aa970632c44103fcb",
+    "results/candidate_density/candidate_density_20260921/03_pilot/chains.json": "dd37ae06bc9de81740719c8cfa6eeba1c512e35aab0a7238d45122facb99456f",
+    "results/candidate_density/candidate_density_20260921/04_inference_pool178/manifest.json": "a1a591dddd235a0be4d5a4bed17c3780ef1c2e9c3e105929b504232bb408ca7f",
+    "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5",
+    "results/candidate_density/candidate_density_20260921/06_tables/point_top1_accuracy.csv": "b34833aa9e449c181f81c3cc68dea3172bf415387ca7850778b8d012b34c8673",
+    "results/candidate_density/candidate_density_20260921/06_tables/set_coverage_burden.csv": "a8768c90e802c9d49adf68feee45ba5eed2919668a160a9f23820d83256c451c"
+  },
+  "oracle_definition": "Known-true-magnitude residual ranking; non-deployable diagnostic; not a general upper bound.",
+  "burden_definition": "Total unique graph-edge length incident to at least one shortlisted location; a search-extent proxy, not measured travel or cost."
+}

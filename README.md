@@ -10,6 +10,13 @@ network model. Its demands, sensors, leaks, boundaries, and several pipe
 attributes are modelled assumptions. Do not treat the outputs as field-validated
 predictions.
 
+**Who did what.** Completed work is tagged with the Auckland UPI of the team
+member who did it: `spar473` (Sooyoung Park) and `tpil529` (Tharun Pillay);
+shared work carries both. The tags below follow the contribution summary in
+`compendium/project-administration/TEAM_AND_CONTRIBUTIONS.md`, the final-report
+planning notes, and Git authorship of the files named. The fuller table is in
+`compendium/README.md` ("Who did what").
+
 ## Research question and claim boundary
 
 The project asks whether sparse pressure/head residuals can localise one or
@@ -68,20 +75,21 @@ older baseline manifests cite it.
 
 ## Primary commands
 
-Print the dependency-ordered baseline command map without writing outputs:
+Print the dependency-ordered baseline command map without writing outputs
+(`spar473`):
 
 ```bash
 python scripts/reproduce_current_baseline.py
 ```
 
-Run the canonical linear and nonlinear benchmarks:
+Run the canonical linear and nonlinear benchmarks (`tpil529`):
 
 ```bash
 python scripts/run_canonical_benchmark.py
 python scripts/run_nonlinear_refinement_benchmark.py
 ```
 
-Run the current tuning and stacked-reranker studies:
+Run the current tuning and stacked-reranker studies (`tpil529`):
 
 ```bash
 python scripts/run_optuna_tuning.py
@@ -95,16 +103,16 @@ named directory rather than overwriting retained evidence.
 Additional maintained commands include:
 
 ```bash
-# Map-backed network generation
+# Map-backed network generation (spar473)
 python scripts/generate_realistic_map_network.py --help
 
-# Cross-network inverse diagnostics
+# Cross-network inverse diagnostics (spar473)
 python scripts/run_inverse_diagnostics.py --help
 
-# Focused ambiguity, regularisation, and topology analysis
+# Focused ambiguity, regularisation, and topology analysis (spar473, tpil529)
 python scripts/run_research_analysis_suite.py --help
 
-# Frozen Phase 2-4 runners
+# Frozen Phase 2-4 runners (spar473)
 python scripts/run_phase2_numerical_stability.py --help
 python scripts/run_phase3_cross_seed_validation.py --help
 python scripts/run_phase4_graph_structured_inverse.py --help
@@ -122,17 +130,19 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
   states, nine candidate locations, 12 sensors, and three noisy replicates.
   It is separate from the locked point-estimation evaluation. Results, scope
   limits, and the excluded environment-mismatch attempt are documented in
-  `docs/PROJECT_GUIDE.md` and `docs/REPRODUCTION.md`.
+  `docs/PROJECT_GUIDE.md` and `docs/REPRODUCTION.md`. (`spar473`)
 - Phase 0 showed that calibration-selected graph-primary settings did not
   consistently beat residual-minimum selection on untouched test scenarios.
+  (`spar473`)
 - Phase 1 found close agreement with EPANET 2.2 under matched simplified
   assumptions, while external sensitivities improved but did not solve
-  structural localisation ambiguity.
+  structural localisation ambiguity. (`spar473`)
 - Phase 2 found 18 zero-start failures in the frozen large-network family;
   flow-derived initial heads recovered all 18 without losing a prior success.
+  (`spar473`)
 - Phase 3 could not support full n45-n150 generalisation because every n100 and
   n150 sensitivity generation failed. Claims are restricted to successful
-  n45-n75 families.
+  n45-n75 families. (`spar473`)
 - A separate EPANET closure follow-up completed matched matrices for all 25
   frozen Phase 3 networks. Its unusually strong n150 clean NNLS result is
   reproducible only as an exact-matrix noiseless ceiling and collapses under
@@ -141,33 +151,40 @@ gate, and phase-specific commands are in `docs/REPRODUCTION.md`.
   frozen finite-state/continuity gate. This does not revise the frozen Phase 3
   result; see
   `results/workstreams/epanet_large_network_closure_v2/RESULT_INDEX.md`.
+  (`spar473`)
 - A later numerical audit invalidated the Phase 4 bounded-solver evidence:
   15,081 of 23,040 reconstructed selected test solves fail the frozen numerical
-  contract despite backend-success flags.
+  contract despite backend-success flags. (`spar473`)
 - The numerically verified topology-prior replication passed its 79,450-case
   pre-test validity gate but found two primary test KKT failures and no
   reproducible, practically meaningful graph-prior benefit. The authoritative
   result is under `results/workstreams/numerically_verified_topology_prior_replication_v1/`;
   its required 25-section final report is
-  `completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md`.
+  `completion_supplement_v3/FINAL_WORKSTREAM_REPORT.md`. (`spar473`)
 - The parallel nonlinear/ML track contains promising synthetic case studies,
   but it remains separate from the frozen Phase 0-4 linear evidence chain.
+  (`tpil529`)
+- The adaptive staged shortlist, graph-aware inspection zones, time-series
+  testing, and Bayesian passive/active follow-up localisation were completed as
+  an independently packaged extension; see
+  [`extensions/localisation/`](extensions/localisation/) and
+  `docs/GRAPH_AWARE_ZONE_RESULTS.md`. (`tpil529`)
 - A network-redesign workstream built a 770-node canonical Parent network and
   validated an exact 179-node hydraulic reduction (`2.602e-18 m` equivalence
   error) with no measured localisation cost; the exact-reduced representation
   is recommended for downstream controlled work and a further heuristic
-  reduction arm was judged unnecessary.
+  reduction arm was judged unnecessary. (`spar473`)
 - A point-versus-set estimation workstream found that moving from a single
   candidate to a small set materially raises coverage at a rising inspection-
   burden cost; one discussion figure (`dfig01`) currently states two
   different operating points (k=4 and k=10) as "the" headline value with no
   recorded rationale for the split — an open internal-consistency question,
-  not a data error.
+  not a data error. (`spar473`)
 - An exploratory post-merge comparison on a packed version of the network-
   redesign network found linear and nonlinear point estimators close on
   exact-location accuracy under noise, with nonlinear inversion recovering
   leak magnitude substantially better; this does not replace the locked
-  point-estimation matrix.
+  point-estimation matrix. (`spar473`)
 
 Exact values, intervals, denominators, and caveats are summarised in
 `docs/PROJECT_GUIDE.md`. `docs/VALIDATION_CONTRACTS.md` maps each validation to
@@ -182,23 +199,23 @@ its own environment, tests, and provenance. See
 [`docs/BRANCH_CONSOLIDATION_20261017.md`](docs/BRANCH_CONSOLIDATION_20261017.md)
 for source commits, conflict decisions, verification, and remaining limitations.
 
-| Path | Purpose |
-| --- | --- |
-| `forward-model-refined/` | Network, hydraulic, sensitivity, and measurement code |
-| `inverse-model/` | Inverse solvers, metrics, refinement, experiments, and notebooks |
-| `scripts/` | Maintained entry points plus shared script support such as `network_generator.py` and `project_paths.py` |
-| `tests/` | Unit, integration, schema, and scientific regression tests |
-| `extensions/localisation/` | Independently packaged compact baseline, Bayesian and active/passive localisation, and L-Town adapter |
-| `report_figures/` | Retained-source final report figure package, input locks, and export QA |
-| `mid-year-report/` | Mid-year report LaTeX source, figures, and exports |
-| `compendium/` | Joint research-compendium guide, Canvas compliance map, meeting records, and submission controls |
-| `data/current/` | Active canonical datasets and sensor-density grid |
-| `results/current/` | Current benchmark and analysis outputs |
-| `results/representation/` | Representation-study results, audit, and candidate paper figures; see `results/README.md` |
-| `results/next_phase/` | Frozen Phase 0-4 evidence packages and retained attempts |
-| `results/final/`, `results/final_report_figures_*`, `results/report_support_20260928/` | Report figure and report-support packages. They stay at these paths because input locks and manifests hash them; see `report_figures/ARCHIVE_PLAN.md` |
-| `docs/archive/report_development/` | Historical report-development records formerly loose at the repository root, with an index from former to current paths |
-| `data/archive/`, `results/archive/` | Historical evidence not used for new claims |
+| Path | Purpose | Done by |
+| --- | --- | --- |
+| `forward-model-refined/` | Network, hydraulic, sensitivity, and measurement code | `spar473`, `tpil529` |
+| `inverse-model/` | Inverse solvers, metrics, refinement, experiments, and notebooks | `spar473`, `tpil529` |
+| `scripts/` | Maintained entry points plus shared script support such as `network_generator.py` and `project_paths.py`. Per-script attribution is in `compendium/README.md` | `spar473`, `tpil529` |
+| `tests/` | Unit, integration, schema, and scientific regression tests | `spar473`, `tpil529` |
+| `extensions/localisation/` | Independently packaged compact baseline, Bayesian and active/passive localisation, and L-Town adapter | `tpil529` |
+| `canvas-submissions-spar473/` | Canvas submissions of `spar473` (literature review, mid-year report, final report and declaration), the joint poster, the course handbook (reference only), and the final-report figure package `report_figures/` (code, input lock, export QA) | `spar473`; poster `spar473`, `tpil529` |
+| `mid-year-report/` | Mid-year report LaTeX source, figures, and exports | `spar473` (report); `spar473`, `tpil529` (joint conference figure series) |
+| `compendium/` | Joint research-compendium guide, Canvas compliance map, meeting records, and submission controls | `tpil529` (builder, structure), `spar473` (cleanup, meeting notes) |
+| `data/current/` | Active canonical datasets and sensor-density grid | `spar473` |
+| `results/current/` | Current benchmark and analysis outputs | `spar473`, `tpil529` |
+| `results/representation/` | Representation-study results, audit, and candidate paper figures; see `results/README.md` | `spar473` |
+| `results/next_phase/` | Frozen Phase 0-4 evidence packages and retained attempts | `spar473` |
+| `results/final/`, `results/additional_report_figures/` | Report figure and report-support packages (`final_report_figures_*`, `report_support_20260928/`). The figure input lock `canvas-submissions-spar473/report_figures/input_lock.json` hashes their contents at these paths | `spar473` |
+| `docs/archive/report_development/` | Historical report-development records formerly loose at the repository root, with an index from former to current paths | `spar473` |
+| `data/archive/`, `results/archive/` | Historical evidence not used for new claims | `spar473`, `tpil529` |
 
 The repository root intentionally contains no Python source files. Only files
 that conventionally or contractually belong at the root remain: this README,

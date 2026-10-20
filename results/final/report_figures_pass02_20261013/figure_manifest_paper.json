@@ -1,0 +1,59 @@
+{
+  "package": "P4P Pass 02A, 2026-10-13",
+  "branch": "s2-research-final",
+  "commit": "33bde9dfb0c29ff4643a482b08c5eecc50884d73",
+  "manuscript": "main-9.pdf; user-specified working snapshot; not modified",
+  "scientific_status": "retained-data visualisation, not fresh numerical reproduction",
+  "projection": {
+    "input": "EPSG:4326 longitude/latitude",
+    "output": "EPSG:3857",
+    "earth_radius_m": 6378137.0,
+    "common_origin_easting_northing_m": [
+      19461640.05673749,
+      -5029550.766419362
+    ],
+    "axes": "projected offsets in km; not ground distances",
+    "projection_check_max_component_difference_m": 0.001208215020596981
+  },
+  "font": {
+    "family": "DejaVu Sans",
+    "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\matplotlib\\mpl-data\\fonts\\ttf\\DejaVuSans.ttf",
+    "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "pdf": "embedded TrueType; pdf.fonttype=42",
+    "svg": "selectable/editable text; DejaVu Sans needed for identical rendering"
+  },
+  "figures": [
+    {
+      "id": "fig01_parent_exact_map",
+      "size_mm": [
+        160,
+        91
+      ],
+      "placement": "MAIN: Section 3.2; cross-reference from Section 3.6",
+      "evidence_class": "design fact",
+      "caption": "Controlled network representations of the synthetic, uncalibrated GIS-informed Titahi Bay/Gloaming Hill model: (a) Parent, 770 nodes and 869 physical model pipes; (b) Exact, 179 retained nodes and 259 equivalent hydraulic links, shown schematically as straight lines rather than physical pipe routes; and (c) Map, 45 nodes and 61 approximate route-derived links, drawn using their retained Parent-path crosswalks. All panels share the same Web Mercator projection, extent and orientation. Symbols identify the common source, 12 sensors and nine distinct physical truth sites; the four sensor/truth co-locations use combined square-and-disc symbols. Candidate records C6 and C9 share PN0466, which is displayed once. The controlled Map is distinct from the historical Semester 1 45-node benchmark.",
+      "alt_text": "Three aligned geographic panels compare dense Parent pipes, retained Exact equivalent-link chords and sparse controlled Map routes; the same source, 12 sensors and nine physical truth sites appear in each.",
+      "long_description": "Common north-up Web Mercator offsets preserve all Parent identities through Exact and Map crosswalks. Parent has 770 nodes/869 pipes; Exact 179/259; Map 45/61. Sensor squares and truth discs combine at PN0019, PN0048, PN0466 and PN0520. C6 and C9 are a single physical site PN0466. Solid, dashed and dotted edges distinguish physical model pipes, schematic equivalent links and approximate route-derived links respectively.",
+      "uncertainty": "not applicable: design geometry, not an estimated effect"
+    },
+    {
+      "id": "sfig01_reference_signature_alignment",
+      "size_mm": [
+        140,
+        89
+      ],
+      "placement": "APPENDIX; optional cross-reference from Section 3.4.2",
+      "evidence_class": "retained reference-state descriptive diagnostic",
+      "caption": "Finite-step sensor-signature alignment for two distinct physical sites in the retained Parent reference base demand profile (tensor index 0; total base demand 0.721273 L/s). Columns C4/PN0192 and C5/PN0520 are forward secants of model head drop with an added-demand step of 10⁻⁵ m³/s, each divided by its Euclidean norm across the same 12 sensors. The upper panel shows the unit-norm signatures; the lower panel shows C4 minus C5 on the same normalisation. Their cosine is 0.997963578386818. This describes alignment at this state and finite perturbation; it does not establish structural non-identifiability or explain localisation failures. The duplicate records C6/C9 are excluded as a pair of locations.",
+      "alt_text": "Two nearly aligned unit-norm profiles across sensors S1 to S12, with a separate signed-difference panel, illustrate a cosine of 0.997963578386818 for distinct sites PN0192 and PN0520.",
+      "long_description": "Reference Parent tensor index zero, base demand 0.721273 L/s, positive added-demand forward step 1e-5 m3/s. Columns C4 and C5 are independently divided by their 12-sensor Euclidean norm; the bottom panel shows their signed difference. The small difference is descriptive and gives no structural or causal inference.",
+      "uncertainty": "not applicable: one retained deterministic state, no sample/interval claim"
+    }
+  ],
+  "software": {
+    "python": "3.12.10",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "matplotlib": "3.11.1"
+  }
+}

@@ -12,8 +12,8 @@ import refine_section4_figures as plots
 import review_section4_figures as review
 
 ROOT = plots.ROOT
-BASE = ROOT / 'results/final_report_figures_20261011_stage2_v1'
-OUT = ROOT / 'results/final_report_figures_20261011_stage2_final_v1'
+BASE = ROOT / 'results/additional_report_figures/final_report_figures_20261011_stage2_v1'
+OUT = ROOT / 'results/additional_report_figures/final_report_figures_20261011_stage2_final_v1'
 F2, F5, F8, F6 = plots.STEMS
 CAPTIONS = dict(review.CAPTIONS)
 CAPTIONS[F8] = CAPTIONS[F8].replace(
@@ -202,7 +202,7 @@ def prepare():
 
 def freeze():
     # Extend the inherited provenance with F5's original upstream records.
-    meta_path = ROOT / 'results/report_support_20260928/figures/paper' / f'{F5}.caption.json'
+    meta_path = ROOT / 'results/additional_report_figures/report_support_20260928/figures/paper' / f'{F5}.caption.json'
     meta = json.loads(meta_path.read_text(encoding='utf-8'))
     shutil.copy2(meta_path, OUT / 'source' / meta_path.name)
     h1 = ROOT / 'results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json'

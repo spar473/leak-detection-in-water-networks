@@ -1,0 +1,62 @@
+{
+  "figure_id": "F6_coverage_burden",
+  "report_slot": "F6",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "Top-k coverage against the mean inspection-burden proxy for k = 1 to 10, P=178 headline trials (1,296 per estimator; 5/10/20% leaks, all noise conditions). The burden proxy is the total Parent pipe length with at least one endpoint in the shortlisted set (incident-pipe length; not crew travel, excavation cost or a connected search zone). P=9 and P=178 carry hierarchical 95% CIs on coverage (shaded); P=20/45/90 are means over 50 random nested chains with grey chain p5\u2013p95 ranges in both coverage and burden, which are not CIs. Coverage uses the seeded tie order stored in the retained ranking (true_location_rank); tie-order sensitivity is recorded in the wrap-up tie-order audit. P=9 is a closed world that always contains the truth.",
+  "alt_text": "Two panels of coverage versus mean burden, one per estimator, with a curve per pool size. Smaller pools reach higher coverage at a given burden; the P=178 curve is lowest.",
+  "denominators": {
+    "per_point": "1,296 headline trials per estimator",
+    "chains": 50
+  },
+  "uncertainty": "hierarchical 95% percentile bootstrap, B=2,000, seed 20260802, state -> case -> (sigma, repeat) for P=9 and P=178; chain p5-p95 otherwise",
+  "qualifications": [
+    "burden is a proxy (D-018)",
+    "P=9 closed-world",
+    "duplicate density panel and empty legend quadrant of the original F4 dropped"
+  ],
+  "evidence_status": "post-hoc descriptive",
+  "sources": [
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/set_coverage_burden_curve.csv",
+      "sha256": "5b92e92fa7e6d17795a4a591ae90eca71f02effdf480af5646e487f58f86d4a2"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/source/F6_coverage_burden.csv",
+    "sha256": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/F6_coverage_burden.pdf",
+      "format": "pdf",
+      "sha256": "82e7c7e17aac801c7aadb01f148e56e896a3cfaa9dcc976ae3d091d371bf3f81"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F6_coverage_burden.svg",
+      "format": "svg",
+      "sha256": "d6aefc970b1ed8afa6caa153d37ea923d6f89a3a62b78099bc147ab2c4a1f178"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F6_coverage_burden.png",
+      "format": "png",
+      "sha256": "cbd886dc88c0aa82aec18037d8c126f71592ce28c19878b6980d55e11d4b5ba6",
+      "pixel_dimensions": [
+        1997,
+        1285
+      ],
+      "placed_width_in_at_350dpi": 5.7057142857142855,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

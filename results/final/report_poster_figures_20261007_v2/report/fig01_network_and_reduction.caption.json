@@ -1,0 +1,674 @@
+{
+  "title": "Exact reduction preserves protected roles",
+  "caption": "Three common-scale network maps and the retained exact-reduction staircase show the representations. The approximate map branch is distinct from the exact-reduction ladder. truth network: Parent (770); inversion network: exact-reduced (179) / map-reduced (45); candidate pool: 9 selected identities; sensors: 12-sensor reference layout; sites states: 9 truth sites; protected roles throughout 610 operations; magnitudes noise: not a scoring experiment; denominator: 770 / 179 / 45 nodes; 869 / 259 / 61 links. Uncertainty: None; deterministic geometry and operation counts. Evidence status: design.",
+  "scope": {
+    "truth_network": "Parent (770)",
+    "inversion_network": "exact-reduced (179) / map-reduced (45)",
+    "candidate_pool": "9 selected identities",
+    "sensors": "12-sensor reference layout",
+    "sites_states": "9 truth sites; protected roles throughout 610 operations",
+    "magnitudes_noise": "not a scoring experiment",
+    "denominator": "770 / 179 / 45 nodes; 869 / 259 / 61 links"
+  },
+  "uncertainty": "None; deterministic geometry and operation counts",
+  "evidence_status": "design",
+  "claim_ids": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004"
+  ],
+  "condition_tag": "Parent (770) → exact-reduced (179) / map-reduced (45) | P = 9 selected identities | sensors = 12-sensor reference layout",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "fig01_network_and_reduction",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 125.28000000000002,
+  "sources": [
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+      "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+      "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+      "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_pipes.csv",
+      "sha256": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_node_parent_crosswalk.csv",
+      "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_edge_parent_paths.csv",
+      "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/parent_experiment_definition.json",
+      "sha256": "9ca4e2cdd41b25c3fcf11ad7f98a8a2ba8e371914a998de23ac80de0473047ce"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduction_operations.json",
+      "sha256": "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_edge_provenance.json",
+      "sha256": "58ceaf5534a70378600d7b79c4e4ce9857326e3c3b1f84a397874d528b0cc300"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig01_network_and_reduction.csv",
+      "sha256": "e14623a49b9f45a5fbb9016f1a81096645a92512aab026f1a4b9eb8abc347a9b"
+    },
+    {
+      "path": "results/representation/e5_20260915/e5_forward_map_gate.json",
+      "sha256": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig01_network_and_reduction.pdf",
+      "sha256": "25d9ca7147df3143edb7f4dff201b5d214d315af18448ebeb4000238ac484213"
+    },
+    {
+      "path": "report/fig01_network_and_reduction.svg",
+      "sha256": "e88955f32bef72d310a1bb68410870ed797a648759a5ae5411b1b586f4c4b547"
+    },
+    {
+      "path": "report/fig01_network_and_reduction.png",
+      "sha256": "18d614b333487dc5aee8f703a6032c8aebe604e23747a4583a35f6e07ea8f4f4"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig01_network_and_reduction.source.csv",
+    "sha256": "3b610dbf55fea85776b9d4ddfe5f665101b7a7026b96242155677d12c99f4b03"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 8.0,
+    "texts": [
+      {
+        "text": "500 m",
+        "font_pt": 8.7,
+        "bounds_px": [
+          59.50995757649912,
+          277.4425299562068,
+          40.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "(a) Parent (770)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          53.34760980902777,
+          462.4752889500455,
+          105.671875,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "500 m",
+        "font_pt": 8.7,
+        "bounds_px": [
+          232.09279892624576,
+          277.4425299562068,
+          40.00000000000003,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "(b) exact-reduced\n(179)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          225.93045115877445,
+          461.2657756036913,
+          120.99999999999997,
+          30.643717447916686
+        ]
+      },
+      {
+        "text": "500 m",
+        "font_pt": 8.7,
+        "bounds_px": [
+          404.67564027599235,
+          277.4425299562067,
+          40.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "(c) map-reduced\n(45)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          398.51329250852103,
+          461.26577560369134,
+          112.0,
+          30.740885416666686
+        ]
+      },
+      {
+        "text": "770",
+        "font_pt": 8.7,
+        "bounds_px": [
+          64.50281544762959,
+          219.00669646467722,
+          24.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "561",
+        "font_pt": 8.7,
+        "bounds_px": [
+          223.1729131023109,
+          173.85995422521756,
+          24.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "466",
+        "font_pt": 8.7,
+        "bounds_px": [
+          301.3691813244744,
+          153.3387077527359,
+          24.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "370",
+        "font_pt": 8.7,
+        "bounds_px": [
+          378.04707540640175,
+          132.60144815949124,
+          24.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "275",
+        "font_pt": 8.7,
+        "bounds_px": [
+          453.2065953480929,
+          112.08020168700956,
+          24.0,
+          12.083333333333329
+        ]
+      },
+      {
+        "text": "179",
+        "font_pt": 8.7,
+        "bounds_px": [
+          527.6069282196659,
+          91.34294209376493,
+          24.0,
+          12.083333333333329
+        ]
+      },
+      {
+        "text": "Protected throughout: 9 truth sites,\n12 sensors and the supply",
+        "font_pt": 8.7,
+        "bounds_px": [
+          282.5841456311857,
+          175.05447959402161,
+          216.25,
+          30.838053385416657
+        ]
+      },
+      {
+        "text": "Exact operations applied",
+        "font_pt": 8.7,
+        "bounds_px": [
+          233.55487183364778,
+          35.16766666666666,
+          149.0,
+          13.0
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          73.00281544762959,
+          53.72322222222222,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "100",
+        "font_pt": 8.0,
+        "bounds_px": [
+          141.92152245943882,
+          53.72322222222222,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "200",
+        "font_pt": 8.0,
+        "bounds_px": [
+          217.84022947124805,
+          53.72322222222222,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "300",
+        "font_pt": 8.0,
+        "bounds_px": [
+          293.7589364830573,
+          53.72322222222222,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "400",
+        "font_pt": 8.0,
+        "bounds_px": [
+          369.6776434948665,
+          53.72322222222222,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "500",
+        "font_pt": 8.0,
+        "bounds_px": [
+          445.5963505066758,
+          53.72322222222222,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "600",
+        "font_pt": 8.0,
+        "bounds_px": [
+          521.515057518485,
+          53.72322222222222,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "Network nodes",
+        "font_pt": 8.7,
+        "bounds_px": [
+          4.166999999999991,
+          111.64154144548223,
+          12.902832031250004,
+          90.0
+        ]
+      },
+      {
+        "text": "200",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.62538758680555,
+          84.94741424437052,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "400",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.62538758680555,
+          128.1500383969635,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "600",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.62538758680555,
+          171.3526625495565,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "800",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.62538758680555,
+          214.5552867021495,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "(d) Exact-reduction ladder; approximate branch is separate",
+        "font_pt": 8.7,
+        "bounds_px": [
+          53.34760980902777,
+          248.22652733540895,
+          406.0,
+          13.0
+        ]
+      },
+      {
+        "text": "pressure sensor",
+        "font_pt": 8.7,
+        "bounds_px": [
+          120.1468585958006,
+          10.874999999999996,
+          94.46875000000001,
+          12.180501302083332
+        ]
+      },
+      {
+        "text": "selected truth site",
+        "font_pt": 8.7,
+        "bounds_px": [
+          272.6156085958006,
+          10.972167968749996,
+          110.0,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "supply",
+        "font_pt": 8.7,
+        "bounds_px": [
+          440.61560859580055,
+          10.874999999999996,
+          40.0,
+          13.0
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "D-001",
+      "D-002",
+      "D-003",
+      "D-004"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "azure",
+        "delta_L_star": 67.81304226832343,
+        "delta_E_ab_normal": 85.9125083136173,
+        "delta_E_ab_protanopia": 69.84284470245626,
+        "delta_E_ab_deuteranopia": 64.87569761085851,
+        "delta_E_ab_tritanopia_model": 77.54808660909133
+      },
+      {
+        "a": "navy",
+        "b": "mahina",
+        "delta_L_star": 64.19482897669201,
+        "delta_E_ab_normal": 65.03198237500169,
+        "delta_E_ab_protanopia": 62.64494627693425,
+        "delta_E_ab_deuteranopia": 63.37521231787634,
+        "delta_E_ab_tritanopia_model": 62.58581112932751
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "coral",
+        "delta_L_star": 46.279852321575916,
+        "delta_E_ab_normal": 101.4463262069902,
+        "delta_E_ab_protanopia": 84.53717119975663,
+        "delta_E_ab_deuteranopia": 102.82226427702429,
+        "delta_E_ab_tritanopia_model": 96.58630884730866
+      },
+      {
+        "a": "navy",
+        "b": "pipe_grey",
+        "delta_L_star": 73.73497435065138,
+        "delta_E_ab_normal": 81.81331513752428,
+        "delta_E_ab_protanopia": 75.95647438936605,
+        "delta_E_ab_deuteranopia": 78.82768144329499,
+        "delta_E_ab_tritanopia_model": 72.31445560557239
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "azure",
+        "b": "mahina",
+        "delta_L_star": 3.6182132916314202,
+        "delta_E_ab_normal": 42.54958504425811,
+        "delta_E_ab_protanopia": 12.162584982029703,
+        "delta_E_ab_deuteranopia": 1.7747044070570555,
+        "delta_E_ab_tritanopia_model": 33.54381061318951
+      },
+      {
+        "a": "azure",
+        "b": "grey_navy",
+        "delta_L_star": 32.754940799061366,
+        "delta_E_ab_normal": 50.14140765241065,
+        "delta_E_ab_protanopia": 38.02017002249877,
+        "delta_E_ab_deuteranopia": 36.63971553474174,
+        "delta_E_ab_tritanopia_model": 54.07927043544509
+      },
+      {
+        "a": "azure",
+        "b": "coral",
+        "delta_L_star": 21.533189946747513,
+        "delta_E_ab_normal": 113.14231822828081,
+        "delta_E_ab_protanopia": 74.1935282279747,
+        "delta_E_ab_deuteranopia": 88.91194058417999,
+        "delta_E_ab_tritanopia_model": 121.97882924533663
+      },
+      {
+        "a": "azure",
+        "b": "pipe_grey",
+        "delta_L_star": 5.921932082327956,
+        "delta_E_ab_normal": 39.05540541375406,
+        "delta_E_ab_protanopia": 16.622183624043608,
+        "delta_E_ab_deuteranopia": 27.733438005722423,
+        "delta_E_ab_tritanopia_model": 42.41768943071837
+      },
+      {
+        "a": "azure",
+        "b": "white",
+        "delta_L_star": 24.880801666783455,
+        "delta_E_ab_normal": 48.35660173716733,
+        "delta_E_ab_protanopia": 32.32602610569951,
+        "delta_E_ab_deuteranopia": 44.080834684839694,
+        "delta_E_ab_tritanopia_model": 49.312685754363564
+      },
+      {
+        "a": "azure",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 16.574572707064917,
+        "delta_E_ab_normal": 43.49293280319576,
+        "delta_E_ab_protanopia": 25.087805210159498,
+        "delta_E_ab_deuteranopia": 36.8798816894269,
+        "delta_E_ab_tritanopia_model": 45.59335839617622
+      },
+      {
+        "a": "mahina",
+        "b": "grey_navy",
+        "delta_L_star": 29.136727507429946,
+        "delta_E_ab_normal": 36.87235785178915,
+        "delta_E_ab_protanopia": 36.65869365768685,
+        "delta_E_ab_deuteranopia": 36.01166177534125,
+        "delta_E_ab_tritanopia_model": 30.95565587021487
+      },
+      {
+        "a": "mahina",
+        "b": "coral",
+        "delta_L_star": 17.914976655116092,
+        "delta_E_ab_normal": 93.24199221394635,
+        "delta_E_ab_protanopia": 81.17908113252261,
+        "delta_E_ab_deuteranopia": 89.63957494215005,
+        "delta_E_ab_tritanopia_model": 90.50281314300548
+      },
+      {
+        "a": "mahina",
+        "b": "pipe_grey",
+        "delta_L_star": 9.540145373959376,
+        "delta_E_ab_normal": 30.139702992370868,
+        "delta_E_ab_protanopia": 28.11265020668101,
+        "delta_E_ab_deuteranopia": 29.141719991677846,
+        "delta_E_ab_tritanopia_model": 14.558226545782324
+      },
+      {
+        "a": "mahina",
+        "b": "white",
+        "delta_L_star": 28.499014958414875,
+        "delta_E_ab_normal": 46.773489216667386,
+        "delta_E_ab_protanopia": 44.401467209570704,
+        "delta_E_ab_deuteranopia": 45.77336013581626,
+        "delta_E_ab_tritanopia_model": 31.147725911574405
+      },
+      {
+        "a": "mahina",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 20.192785998696337,
+        "delta_E_ab_normal": 39.53276054393769,
+        "delta_E_ab_protanopia": 37.2415949605337,
+        "delta_E_ab_deuteranopia": 38.49446706292719,
+        "delta_E_ab_tritanopia_model": 23.529364535620147
+      },
+      {
+        "a": "grey_navy",
+        "b": "coral",
+        "delta_L_star": 11.221750852313853,
+        "delta_E_ab_normal": 77.40008714023112,
+        "delta_E_ab_protanopia": 55.769555572116836,
+        "delta_E_ab_deuteranopia": 68.69186409998531,
+        "delta_E_ab_tritanopia_model": 80.17739294363997
+      },
+      {
+        "a": "grey_navy",
+        "b": "pipe_grey",
+        "delta_L_star": 38.67687288138932,
+        "delta_E_ab_normal": 39.13981973571227,
+        "delta_E_ab_protanopia": 38.9216992489058,
+        "delta_E_ab_deuteranopia": 39.16128606472323,
+        "delta_E_ab_tritanopia_model": 38.63822240931926
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "coral",
+        "b": "pipe_grey",
+        "delta_L_star": 27.45512202907547,
+        "delta_E_ab_normal": 78.55817299766403,
+        "delta_E_ab_protanopia": 61.04346109555685,
+        "delta_E_ab_deuteranopia": 65.66360781537817,
+        "delta_E_ab_tritanopia_model": 82.53951622197968
+      },
+      {
+        "a": "coral",
+        "b": "white",
+        "delta_L_star": 46.41399161353097,
+        "delta_E_ab_normal": 83.66504679478574,
+        "delta_E_ab_protanopia": 68.08149429948323,
+        "delta_E_ab_deuteranopia": 68.20411771146244,
+        "delta_E_ab_tritanopia_model": 88.85954331499215
+      },
+      {
+        "a": "coral",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 38.10776265381243,
+        "delta_E_ab_normal": 80.58084895488145,
+        "delta_E_ab_protanopia": 63.87342436944463,
+        "delta_E_ab_deuteranopia": 65.82509724324449,
+        "delta_E_ab_tritanopia_model": 85.47325289831713
+      },
+      {
+        "a": "pipe_grey",
+        "b": "white",
+        "delta_L_star": 18.9588695844555,
+        "delta_E_ab_normal": 20.77664678908347,
+        "delta_E_ab_protanopia": 20.482128835548245,
+        "delta_E_ab_deuteranopia": 20.65673655242015,
+        "delta_E_ab_tritanopia_model": 19.005424222532767
+      },
+      {
+        "a": "pipe_grey",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 10.65264062473696,
+        "delta_E_ab_normal": 11.941635666813044,
+        "delta_E_ab_protanopia": 11.73924118812508,
+        "delta_E_ab_deuteranopia": 11.849582067598593,
+        "delta_E_ab_tritanopia_model": 10.696338042064882
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      }
+    ]
+  },
+  "alt_text": "Three common-scale network maps and the retained exact-reduction staircase show the representations. Parent (770) → exact-reduced (179) / map-reduced (45) | P = 9 selected identities | sensors = 12-sensor reference layout",
+  "long_description": "Three common-scale network maps and the retained exact-reduction staircase show the representations. The approximate map branch is distinct from the exact-reduction ladder. truth network: Parent (770); inversion network: exact-reduced (179) / map-reduced (45); candidate pool: 9 selected identities; sensors: 12-sensor reference layout; sites states: 9 truth sites; protected roles throughout 610 operations; magnitudes noise: not a scoring experiment; denominator: 770 / 179 / 45 nodes; 869 / 259 / 61 links. Uncertainty: None; deterministic geometry and operation counts. Evidence status: design.",
+  "caption_path": "report/fig01_network_and_reduction.caption.json"
+}

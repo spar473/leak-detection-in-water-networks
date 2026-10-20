@@ -1,0 +1,53 @@
+{
+  "figure_id": "F6_conditions_fixed",
+  "report_slot": "appendix",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "Top-1 accuracy by pool size across leak magnitudes (top; 1% is exploratory and greyed) and across noise \u03c3 with headline magnitudes pooled (heatmaps). Cells are retained-row means; intermediate pools average 50 chains. Cell text switches between white and navy by cell luminance, and the noiseless row now carries its values.",
+  "alt_text": "Four small line panels by magnitude and two heatmaps of top-1 by pool size and noise level.",
+  "denominators": "all retained slice rows per cell",
+  "uncertainty": "descriptive cell and line means",
+  "qualifications": [
+    "fix of F6_conditions_report: text contrast and noiseless numbers"
+  ],
+  "evidence_status": "declared; 0.01 exploratory",
+  "sources": [
+    {
+      "path": "results/candidate_density/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/source/F6_conditions_fixed.csv",
+    "sha256": "1433a15caf82d6705f2a8c53b9e5d711336f937f8aac444c939b9b0313d4f508"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/F6_conditions_fixed.pdf",
+      "format": "pdf",
+      "sha256": "3993b4d8ac8be2b66a55728ff573234d974c2bcbb56e1efc32a853e1050b4487"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F6_conditions_fixed.svg",
+      "format": "svg",
+      "sha256": "81fcd8733fd93fc1951e96c13a07d65e004c22a237a9e0ece3e07860fbd18fed"
+    },
+    {
+      "path": "results/report_support_20260928/figures/F6_conditions_fixed.png",
+      "format": "png",
+      "sha256": "6fec9e3763c842a0edc4c650b47da788f8f99097fb6f24920cd37b9df35b8886",
+      "pixel_dimensions": [
+        1997,
+        1867
+      ],
+      "placed_width_in_at_350dpi": 5.7057142857142855,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

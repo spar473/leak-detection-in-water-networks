@@ -1,0 +1,215 @@
+{
+  "checked_at_utc": "2026-10-06T12:18:13.733837+00:00",
+  "fresh_kernel_run": {
+    "passed": true,
+    "code_cells": 9,
+    "errors": 0
+  },
+  "retained_inputs_hash_matched": 28,
+  "generator_and_notebook_source_hashes_match": true,
+  "scientific_reconciliations": {
+    "network_inventories_and_matched_runtime": "passed",
+    "density_primary_vs_retained_trial_rows": "passed",
+    "solver_main_effect_vs_independent_arm_summaries": "passed",
+    "shortlist_curve_vs_headline_summary": "passed",
+    "epanet_metrics_vs_retained_comparison_rows": "passed"
+  },
+  "exports": [
+    {
+      "figure": "fig01_methodology",
+      "surface": "poster",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig01_methodology",
+      "surface": "report",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig02_network_reduction",
+      "surface": "poster",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig02_network_reduction",
+      "surface": "report",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig03_candidate_pool",
+      "surface": "poster",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig03_candidate_pool",
+      "surface": "report",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig04_solver_effect",
+      "surface": "poster",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig04_solver_effect",
+      "surface": "report",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig05_shortlist_tradeoff",
+      "surface": "poster",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig05_shortlist_tradeoff",
+      "surface": "report",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig06_hydraulic_validation",
+      "surface": "poster",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig06_hydraulic_validation",
+      "surface": "report",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig07_distance_error",
+      "surface": "poster",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    },
+    {
+      "figure": "fig07_distance_error",
+      "surface": "report",
+      "hashes": "passed",
+      "canvas_and_dpi": "passed",
+      "vector_font_structure": "passed"
+    }
+  ],
+  "text_bounds": [
+    {
+      "figure": "fig01_methodology",
+      "surface": "poster",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig02_network_reduction",
+      "surface": "poster",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig03_candidate_pool",
+      "surface": "poster",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig04_solver_effect",
+      "surface": "poster",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig05_shortlist_tradeoff",
+      "surface": "poster",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig06_hydraulic_validation",
+      "surface": "poster",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig07_distance_error",
+      "surface": "poster",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig01_methodology",
+      "surface": "report",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig02_network_reduction",
+      "surface": "report",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig03_candidate_pool",
+      "surface": "report",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig04_solver_effect",
+      "surface": "report",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig05_shortlist_tradeoff",
+      "surface": "report",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig06_hydraulic_validation",
+      "surface": "report",
+      "text_inside_canvas": "passed"
+    },
+    {
+      "figure": "fig07_distance_error",
+      "surface": "report",
+      "text_inside_canvas": "passed"
+    }
+  ],
+  "poster_report_plotted_values_identical": true,
+  "targeted_existing_style_tests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "new_module_ruff": "passed",
+  "repository_wide_ruff": {
+    "findings": 623,
+    "other_files": 79,
+    "new_module_findings": 0,
+    "scope": "unrelated repository findings left unchanged"
+  },
+  "full_pytest_run": {
+    "run": false,
+    "reason": "Full research suite includes hydraulic and inverse execution beyond this retained-evidence figure task."
+  },
+  "visual_qa": {
+    "standalone_colour_and_grayscale_previews": "reviewed",
+    "placed_poster_or_report_pages": "not yet supplied; inspect after placement",
+    "pdf_structure": "embedded TrueType fonts and ToUnicode; no Type3 fonts",
+    "pdf_viewer_render_inspection": "not performed; no PDF renderer installed in this environment"
+  },
+  "limitations": [
+    "Poster canvas defaults to 240 mm; regenerate for the actual poster column.",
+    "Original experiment and bootstrap environments are distinct from this rendering environment."
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "title": "Sensor count and placement are confounded",
+  "caption": "Linear-estimator accuracy is split by whether the truth site remains an active sensor, with individual subset points. The observed sensor-count pattern also tracks which truth-site sensors survive. truth network: Parent (770); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; random 9/6/3 subsets; sites states: 9 selected sites; 3 states; magnitudes noise: 5/10/20% leaks; σ = 0.1 mm; denominator: 3,888 attempted and accepted trials; 243 reference trials, 1,215 per lower sensor count; split n printed. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; tie intervals are bands; seeded CIs are whiskers; grey outer whiskers envelope the separately retained tie-endpoint CIs; hollow diamonds are individual subsets. Evidence status: characterisation; post-hoc descriptive. nearest-signature (linear) only. Five random subsets per lower count are fixed before scoring. Count and placement cannot be separated; the intervals condition on these sampled subsets. This is a subset study of the 12-sensor reference layout. One three-sensor subset has no on-active truth trials; its conditional accuracy is undefined and is not drawn, while its trials remain in the overall denominator.",
+  "scope": {
+    "truth_network": "Parent (770)",
+    "inversion_network": "exact-reduced (179)",
+    "candidate_pool": "full retained-node pool (P = 178)",
+    "sensors": "12-sensor reference layout; random 9/6/3 subsets",
+    "sites_states": "9 selected sites; 3 states",
+    "magnitudes_noise": "5/10/20% leaks; σ = 0.1 mm",
+    "denominator": "3,888 attempted and accepted trials; 243 reference trials, 1,215 per lower sensor count; split n printed"
+  },
+  "uncertainty": "Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; tie intervals are bands; seeded CIs are whiskers; grey outer whiskers envelope the separately retained tie-endpoint CIs; hollow diamonds are individual subsets",
+  "evidence_status": "characterisation; post-hoc descriptive",
+  "claim_ids": [
+    "N-001",
+    "N-002",
+    "N-003",
+    "N-004"
+  ],
+  "condition_tag": "Parent (770) → exact-reduced (179) | P = full retained-node pool (P = 178) | sensors = 12-sensor reference layout; random 9/6/3 subsets",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "fig09_sensor_count",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 126.72,
+  "sources": [
+    {
+      "path": "results/report_support_20260928/tables/sensor_count_mechanism.csv",
+      "sha256": "71a14234ce6c7eae924ecbbccdb3f0db9d7b562fbafae14965a02cbef1066af3"
+    },
+    {
+      "path": "results/candidate_density/sensor_count_20260926/subsets.csv",
+      "sha256": "89217660735d436f43faeef3fe97e1e38165a9b6491c83a4c2ce2ba0747a4c29"
+    },
+    {
+      "path": "results/candidate_density/sensor_count_20260926/summary.csv",
+      "sha256": "5f58ba2cf7a9b1bc746d769f3095846652d6b8f2bb11ff00fb3af2967ec7cc23"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig09_sensor_count.csv",
+      "sha256": "7700e35c130c106ea5e3734899abe2ee91b81263efb9365e013505933c8dc011"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig09_sensor_count.pdf",
+      "sha256": "2ef484d756b123327d7f41643b351139f165cc3b1c9bf523710e33457ca01159"
+    },
+    {
+      "path": "report/fig09_sensor_count.svg",
+      "sha256": "2fe182c7db950361749925c564f106cf1f6e2f1c3577a8ed0fdc5093d5d63bdc"
+    },
+    {
+      "path": "report/fig09_sensor_count.png",
+      "sha256": "d88fe2d4156ab6ebc2af935334cac7e640157b5104fd4dd055a6951480c5282c"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig09_sensor_count.source.csv",
+    "sha256": "4ba7bd36c2ea482b5f2c47c3c8448e77e0513d718c8e3df3504be6bf96f879c6"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 8.0,
+    "texts": [
+      {
+        "text": "n = 108",
+        "font_pt": 8.7,
+        "bounds_px": [
+          60.0625174418511,
+          413.6943043707589,
+          50.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "n = 297",
+        "font_pt": 8.7,
+        "bounds_px": [
+          124.91573643407105,
+          402.96064184008026,
+          50.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "n = 378",
+        "font_pt": 8.7,
+        "bounds_px": [
+          189.768955426291,
+          364.58103337954446,
+          50.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "n = 108",
+        "font_pt": 8.7,
+        "bounds_px": [
+          254.62217441851095,
+          398.067354509918,
+          50.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "Top-1 accuracy (%)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          4.166999999999998,
+          315.8042911719774,
+          13.000000000000007,
+          115.953125
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          36.72255555555556,
+          272.1913465430589,
+          17.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          319.07219612558185,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          365.95304570810475,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          412.8338952906277,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.72255555555556,
+          459.71474487315066,
+          31.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "(a) Truth on active sensor",
+        "font_pt": 8.7,
+        "bounds_px": [
+          63.44477777777778,
+          481.8278057640256,
+          173.671875,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "n = 1107",
+        "font_pt": 8.7,
+        "bounds_px": [
+          313.7870427272424,
+          292.23605992389736,
+          58.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "n = 918",
+        "font_pt": 8.7,
+        "bounds_px": [
+          382.6402617194623,
+          295.41974267890373,
+          50.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "n = 837",
+        "font_pt": 8.7,
+        "bounds_px": [
+          447.4934807116822,
+          298.08848174432245,
+          50.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "n = 135",
+        "font_pt": 8.7,
+        "bounds_px": [
+          512.3466997039021,
+          301.1802653727039,
+          50.0,
+          12.083333333333314
+        ]
+      },
+      {
+        "text": "(b) Truth off active sensor",
+        "font_pt": 8.7,
+        "bounds_px": [
+          321.1693030631691,
+          481.8278057640256,
+          175.671875,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "n = 108",
+        "font_pt": 8.7,
+        "bounds_px": [
+          60.0625174418511,
+          198.46290263620836,
+          50.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "n = 297",
+        "font_pt": 8.7,
+        "bounds_px": [
+          124.91573643407105,
+          187.41354414874502,
+          50.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "n = 378",
+        "font_pt": 8.7,
+        "bounds_px": [
+          189.768955426291,
+          158.27931727976016,
+          50.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "n = 108",
+        "font_pt": 8.7,
+        "bounds_px": [
+          254.62217441851095,
+          184.57228053768307,
+          50.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "Active pressure sensors",
+        "font_pt": 8.7,
+        "bounds_px": [
+          111.71734593018101,
+          4.166999999999998,
+          141.25,
+          12.180501302083332
+        ]
+      },
+      {
+        "text": "3",
+        "font_pt": 8.0,
+        "bounds_px": [
+          81.5625174418511,
+          21.903056857638884,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "6",
+        "font_pt": 8.0,
+        "bounds_px": [
+          146.41573643407105,
+          21.903056857638884,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "9",
+        "font_pt": 8.0,
+        "bounds_px": [
+          211.268955426291,
+          21.903056857638884,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "12",
+        "font_pt": 8.0,
+        "bounds_px": [
+          272.62217441851095,
+          21.903056857638884,
+          14.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "Within 500 m (%)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          4.264167968749998,
+          87.31898681427026,
+          12.902832031250007,
+          107.734375
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          36.72255555555556,
+          39.596667185351826,
+          17.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          86.4775167678747,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          133.35836635039757,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          180.23921593292044,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.72255555555556,
+          227.12006551544334,
+          31.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "(c) Truth on active sensor",
+        "font_pt": 8.7,
+        "bounds_px": [
+          63.44477777777778,
+          249.23312640631826,
+          172.671875,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "n = 1107",
+        "font_pt": 8.7,
+        "bounds_px": [
+          313.7870427272424,
+          101.482644692236,
+          58.0,
+          12.083333333333329
+        ]
+      },
+      {
+        "text": "n = 918",
+        "font_pt": 8.7,
+        "bounds_px": [
+          382.6402617194623,
+          96.32597544116939,
+          50.0,
+          12.083333333333329
+        ]
+      },
+      {
+        "text": "n = 837",
+        "font_pt": 8.7,
+        "bounds_px": [
+          447.4934807116822,
+          125.08905203512714,
+          50.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "n = 135",
+        "font_pt": 8.7,
+        "bounds_px": [
+          512.3466997039021,
+          144.98400755688596,
+          50.0,
+          12.083333333333343
+        ]
+      },
+      {
+        "text": "Active pressure sensors",
+        "font_pt": 8.7,
+        "bounds_px": [
+          369.44187121557223,
+          4.166999999999998,
+          141.25,
+          12.180501302083332
+        ]
+      },
+      {
+        "text": "3",
+        "font_pt": 8.0,
+        "bounds_px": [
+          339.2870427272424,
+          21.903056857638884,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "6",
+        "font_pt": 8.0,
+        "bounds_px": [
+          404.1402617194623,
+          21.903056857638884,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "9",
+        "font_pt": 8.0,
+        "bounds_px": [
+          468.9934807116822,
+          21.903056857638884,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "12",
+        "font_pt": 8.0,
+        "bounds_px": [
+          530.3466997039021,
+          21.903056857638884,
+          14.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "(d) Truth off active sensor",
+        "font_pt": 8.7,
+        "bounds_px": [
+          321.1693030631691,
+          249.23312640631826,
+          175.671875,
+          12.90283203125
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "N-001",
+      "N-002",
+      "N-003",
+      "N-004"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      }
+    ]
+  },
+  "alt_text": "Linear-estimator accuracy is split by whether the truth site remains an active sensor, with individual subset points. Parent (770) → exact-reduced (179) | P = full retained-node pool (P = 178) | sensors = 12-sensor reference layout; random 9/6/3 subsets",
+  "long_description": "Linear-estimator accuracy is split by whether the truth site remains an active sensor, with individual subset points. The observed sensor-count pattern also tracks which truth-site sensors survive. truth network: Parent (770); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; random 9/6/3 subsets; sites states: 9 selected sites; 3 states; magnitudes noise: 5/10/20% leaks; σ = 0.1 mm; denominator: 3,888 attempted and accepted trials; 243 reference trials, 1,215 per lower sensor count; split n printed. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; tie intervals are bands; seeded CIs are whiskers; grey outer whiskers envelope the separately retained tie-endpoint CIs; hollow diamonds are individual subsets. Evidence status: characterisation; post-hoc descriptive. nearest-signature (linear) only. Five random subsets per lower count are fixed before scoring. Count and placement cannot be separated; the intervals condition on these sampled subsets. This is a subset study of the 12-sensor reference layout. One three-sensor subset has no on-active truth trials; its conditional accuracy is undefined and is not drawn, while its trials remain in the overall denominator.",
+  "caption_path": "report/fig09_sensor_count.caption.json"
+}

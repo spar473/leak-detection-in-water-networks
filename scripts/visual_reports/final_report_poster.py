@@ -871,7 +871,8 @@ def notebook_code_digest(path: Path) -> str:
 # the v1 defaults. The notebook must explicitly select this retained-data v2 API.
 POSTER_WIDTH_MM = 240
 REPORT_WIDTH_MM = 144
-RS = "results/report_support_20260928"
+RS = "results/additional_report_figures/report_support_20260928"
+RELOCATED_REPORT_PACKAGES = ("results/report_support_20260928/", "results/final_report_figures_")
 WU = "results/candidate_density/candidate_density_wrapup_20260926_v2"
 SNR = "results/candidate_density/snr_detectability_20260926_v2"
 STYLE = {
@@ -1077,6 +1078,9 @@ def load_evidence_v2(root=ROOT, report_kit_folder=None):
             p = root / item["path"]
             if not p.exists() and item["path"].startswith("results/candidate_density_"):
                 p = root / item["path"].replace("results/", "results/candidate_density/", 1)
+            if not p.exists() and item["path"].startswith(RELOCATED_REPORT_PACKAGES):
+                # Relocated on 2026-10-20; retained captions keep the original paths.
+                p = root / item["path"].replace("results/", "results/additional_report_figures/", 1)
             require(p.is_file(), f"Unresolved paper source: {item['path']}")
             source_allowed(p)
             require(digest(p) == item["sha256"], f"Retained source hash mismatch: {p}")

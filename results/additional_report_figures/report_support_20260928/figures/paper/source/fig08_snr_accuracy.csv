@@ -1,0 +1,171 @@
+series_id,panel,plot_x,plot_y,estimator,metric,endpoint,tie_high,snr_bin,n_trials,ci_low,ci_high,source,n_sites,truth_type
+a:top1:low,a,0.0025607643568112,0.0250737463126843,linear_nearest_signature,top1,low,0.103244837758112,0,678.0,0.0,0.1726190476190476,accuracy_by_snr.csv (stored),,
+a:top1:low,a,0.0152134501990907,0.039426523297491,linear_nearest_signature,top1,low,0.1397849462365591,1,279.0,0.0,0.212121212121212,accuracy_by_snr.csv (stored),,
+a:top1:low,a,0.0342171283095428,0.0346320346320346,linear_nearest_signature,top1,low,0.1212121212121212,2,462.0,0.0061585745409274,0.1976744186046511,accuracy_by_snr.csv (stored),,
+a:top1:low,a,0.0770483071780421,0.073170731707317,linear_nearest_signature,top1,low,0.1653116531165311,3,369.0,0.037037037037037,0.2520325203252032,accuracy_by_snr.csv (stored),,
+a:top1:low,a,0.149942338884892,0.0873015873015873,linear_nearest_signature,top1,low,0.1851851851851851,4,378.0,0.0313390313390313,0.2842377260981912,accuracy_by_snr.csv (stored),,
+a:top1:low,a,0.3319600747880245,0.1099099099099099,linear_nearest_signature,top1,low,0.1441441441441441,5,555.0,0.0702897514145845,0.203160780519271,accuracy_by_snr.csv (stored),,
+a:top1:low,a,0.7696762755242521,0.2,linear_nearest_signature,top1,low,0.2,6,375.0,0.1403508771929824,0.2693708333333331,accuracy_by_snr.csv (stored),,
+a:top1:low,a,1.4679754581098503,0.3003300330033003,linear_nearest_signature,top1,low,0.3003300330033003,7,303.0,0.2112001569009359,0.4292929292929294,accuracy_by_snr.csv (stored),,
+a:top1:low,a,3.213604716307114,0.4257907542579075,linear_nearest_signature,top1,low,0.4257907542579075,8,411.0,0.3308642623716153,0.5420089976653286,accuracy_by_snr.csv (stored),,
+a:top1:low,a,7.520506679051245,0.568075117370892,linear_nearest_signature,top1,low,0.568075117370892,9,213.0,0.4506611095142283,0.6807778489116518,accuracy_by_snr.csv (stored),,
+a:top1:low,a,14.406878134134848,0.6242424242424243,linear_nearest_signature,top1,low,0.6242424242424243,10,165.0,0.503030303030303,0.8333333333333333,accuracy_by_snr.csv (stored),,
+a:top1:low,a,31.774607838044748,0.6547619047619048,linear_nearest_signature,top1,low,0.6547619047619048,11,168.0,0.5173771553192942,1.0,accuracy_by_snr.csv (stored),,
+a:top1:low,a,70.88440773131214,0.7638888888888888,linear_nearest_signature,top1,low,0.7638888888888888,12,72.0,0.5663888888888888,1.0,accuracy_by_snr.csv (stored),,
+a:top1:low,a,136.96235801678242,0.6875,linear_nearest_signature,top1,low,0.6875,13,48.0,0.4442708333333333,1.0,accuracy_by_snr.csv (stored),,
+a:top1:low,a,300.2108890907345,0.7692307692307693,linear_nearest_signature,top1,low,0.7692307692307693,14,39.0,0.5,1.0,accuracy_by_snr.csv (stored),,
+a:top1:low,a,751.2699334476442,1.0,linear_nearest_signature,top1,low,1.0,15,12.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+a:top1:low,a,1875.632656933513,1.0,linear_nearest_signature,top1,low,1.0,16,9.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+a:top1:noiseless,a,12000.0,0.8287037037037037,linear_nearest_signature,top1,low,0.8425925925925926,-1,216.0,0.7546296296296297,0.8981481481481481,"trial_rows.csv noiseless rows, pooled over 8 magnitudes",,
+a:within500:low,a,0.0025607643568112,0.1179941002949852,linear_nearest_signature,within500,low,0.1961651917404129,0,678.0,0.0,0.2662190570672713,accuracy_by_snr.csv (stored),,
+a:within500:low,a,0.0152134501990907,0.0931899641577061,linear_nearest_signature,within500,low,0.1935483870967742,1,279.0,0.0116959064327485,0.2622222222222221,accuracy_by_snr.csv (stored),,
+a:within500:low,a,0.0342171283095428,0.1103896103896103,linear_nearest_signature,within500,low,0.1969696969696969,2,462.0,0.0384578544061302,0.2795729823260412,accuracy_by_snr.csv (stored),,
+a:within500:low,a,0.0770483071780421,0.1138211382113821,linear_nearest_signature,within500,low,0.2059620596205962,3,369.0,0.0679012345679012,0.2808641975308642,accuracy_by_snr.csv (stored),,
+a:within500:low,a,0.149942338884892,0.1428571428571428,linear_nearest_signature,within500,low,0.2407407407407407,4,378.0,0.0964187327823691,0.3255828861061419,accuracy_by_snr.csv (stored),,
+a:within500:low,a,0.3319600747880245,0.1819819819819819,linear_nearest_signature,within500,low,0.2162162162162162,5,555.0,0.1310530679933665,0.2859998614190686,accuracy_by_snr.csv (stored),,
+a:within500:low,a,0.7696762755242521,0.352,linear_nearest_signature,within500,low,0.352,6,375.0,0.2706766917293233,0.44791875,accuracy_by_snr.csv (stored),,
+a:within500:low,a,1.4679754581098503,0.5742574257425742,linear_nearest_signature,within500,low,0.5742574257425742,7,303.0,0.4609929078014185,0.6819949978714346,accuracy_by_snr.csv (stored),,
+a:within500:low,a,3.213604716307114,0.6934306569343066,linear_nearest_signature,within500,low,0.6934306569343066,8,411.0,0.6053847414762085,0.7765253496503493,accuracy_by_snr.csv (stored),,
+a:within500:low,a,7.520506679051245,0.9342723004694836,linear_nearest_signature,within500,low,0.9342723004694836,9,213.0,0.8666666666666669,0.9833333333333332,accuracy_by_snr.csv (stored),,
+a:within500:low,a,14.406878134134848,0.9454545454545454,linear_nearest_signature,within500,low,0.9454545454545454,10,165.0,0.8833333333333333,1.0,accuracy_by_snr.csv (stored),,
+a:within500:low,a,31.774607838044748,0.9285714285714286,linear_nearest_signature,within500,low,0.9285714285714286,11,168.0,0.843111455108359,1.0,accuracy_by_snr.csv (stored),,
+a:within500:low,a,70.88440773131214,0.9722222222222222,linear_nearest_signature,within500,low,0.9722222222222222,12,72.0,0.8518518518518517,1.0,accuracy_by_snr.csv (stored),,
+a:within500:low,a,136.96235801678242,0.9791666666666666,linear_nearest_signature,within500,low,0.9791666666666666,13,48.0,0.9230769230769228,1.0,accuracy_by_snr.csv (stored),,
+a:within500:low,a,300.2108890907345,1.0,linear_nearest_signature,within500,low,1.0,14,39.0,0.9999999999999998,1.0,accuracy_by_snr.csv (stored),,
+a:within500:low,a,751.2699334476442,1.0,linear_nearest_signature,within500,low,1.0,15,12.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+a:within500:low,a,1875.632656933513,1.0,linear_nearest_signature,within500,low,1.0,16,9.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+a:within500:noiseless,a,12000.0,1.0,linear_nearest_signature,within500,low,1.0,-1,216.0,1.0,1.0,"trial_rows.csv noiseless rows, pooled over 8 magnitudes",,
+a:support,a_strip,0.0005197018375953658,678.0,,,,,bin_00,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,0.013784048752090224,279.0,,,,,bin_01,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,0.030659419433511782,462.0,,,,,bin_02,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,0.06892024376045111,369.0,,,,,bin_03,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,0.13784048752090222,378.0,,,,,bin_04,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,0.30659419433511786,555.0,,,,,bin_05,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,0.689202437604511,375.0,,,,,bin_06,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,1.378404875209022,303.0,,,,,bin_07,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,3.0659419433511785,411.0,,,,,bin_08,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,6.892024376045111,213.0,,,,,bin_09,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,13.784048752090222,165.0,,,,,bin_10,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,30.659419433511783,168.0,,,,,bin_11,,,,tables/snr_support.csv,9.0,
+a:support,a_strip,68.92024376045111,72.0,,,,,bin_12,,,,tables/snr_support.csv,7.0,
+a:support,a_strip,137.84048752090223,48.0,,,,,bin_13,,,,tables/snr_support.csv,6.0,
+a:support,a_strip,306.59419433511783,39.0,,,,,bin_14,,,,tables/snr_support.csv,6.0,
+a:support,a_strip,689.202437604511,12.0,,,,,bin_15,,,,tables/snr_support.csv,2.0,
+a:support,a_strip,1673.320053068151,9.0,,,,,bin_16,,,,tables/snr_support.csv,2.0,
+b:top1:low,b,0.0025607643568112,0.0250737463126843,nonlinear_one_sparse,top1,low,0.1165191740412979,0,678.0,0.0,0.1832917871376101,accuracy_by_snr.csv (stored),,
+b:top1:low,b,0.0152134501990907,0.039426523297491,nonlinear_one_sparse,top1,low,0.1505376344086021,1,279.0,0.0,0.2212885154061624,accuracy_by_snr.csv (stored),,
+b:top1:low,b,0.0342171283095428,0.0411255411255411,nonlinear_one_sparse,top1,low,0.1493506493506493,2,462.0,0.0154619349722442,0.2424370826913199,accuracy_by_snr.csv (stored),,
+b:top1:low,b,0.0770483071780421,0.070460704607046,nonlinear_one_sparse,top1,low,0.1869918699186991,3,369.0,0.032520325203252,0.2845528455284552,accuracy_by_snr.csv (stored),,
+b:top1:low,b,0.149942338884892,0.0873015873015873,nonlinear_one_sparse,top1,low,0.1904761904761904,4,378.0,0.0256147540983606,0.2897435897435897,accuracy_by_snr.csv (stored),,
+b:top1:low,b,0.3319600747880245,0.1027027027027027,nonlinear_one_sparse,top1,low,0.1513513513513513,5,555.0,0.0627999844163939,0.2162714837590665,accuracy_by_snr.csv (stored),,
+b:top1:low,b,0.7696762755242521,0.1946666666666666,nonlinear_one_sparse,top1,low,0.1946666666666666,6,375.0,0.1324200913242009,0.2678062678062678,accuracy_by_snr.csv (stored),,
+b:top1:low,b,1.4679754581098503,0.3234323432343234,nonlinear_one_sparse,top1,low,0.3234323432343234,7,303.0,0.2260674986580783,0.4750000000000001,accuracy_by_snr.csv (stored),,
+b:top1:low,b,3.213604716307114,0.4525547445255474,nonlinear_one_sparse,top1,low,0.4525547445255474,8,411.0,0.3553889318885449,0.5714285714285711,accuracy_by_snr.csv (stored),,
+b:top1:low,b,7.520506679051245,0.6291079812206573,nonlinear_one_sparse,top1,low,0.6291079812206573,9,213.0,0.5202481076534902,0.7979797979797979,accuracy_by_snr.csv (stored),,
+b:top1:low,b,14.406878134134848,0.7212121212121212,nonlinear_one_sparse,top1,low,0.7212121212121212,10,165.0,0.605263157894737,1.0,accuracy_by_snr.csv (stored),,
+b:top1:low,b,31.774607838044748,0.8392857142857143,nonlinear_one_sparse,top1,low,0.8392857142857143,11,168.0,0.7480570463128606,1.0,accuracy_by_snr.csv (stored),,
+b:top1:low,b,70.88440773131214,0.9444444444444444,nonlinear_one_sparse,top1,low,0.9444444444444444,12,72.0,0.8333333333333335,1.0,accuracy_by_snr.csv (stored),,
+b:top1:low,b,136.96235801678242,1.0,nonlinear_one_sparse,top1,low,1.0,13,48.0,0.9999999999999996,1.0,accuracy_by_snr.csv (stored),,
+b:top1:low,b,300.2108890907345,1.0,nonlinear_one_sparse,top1,low,1.0,14,39.0,0.9999999999999998,1.0,accuracy_by_snr.csv (stored),,
+b:top1:low,b,751.2699334476442,1.0,nonlinear_one_sparse,top1,low,1.0,15,12.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+b:top1:low,b,1875.632656933513,1.0,nonlinear_one_sparse,top1,low,1.0,16,9.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+b:top1:noiseless,b,12000.0,1.0,nonlinear_one_sparse,top1,low,1.0,-1,216.0,1.0,1.0,"trial_rows.csv noiseless rows, pooled over 8 magnitudes",,
+b:within500:low,b,0.0025607643568112,0.0929203539823008,nonlinear_one_sparse,within500,low,0.1843657817109144,0,678.0,0.0,0.2590579710144927,accuracy_by_snr.csv (stored),,
+b:within500:low,b,0.0152134501990907,0.078853046594982,nonlinear_one_sparse,within500,low,0.1899641577060931,1,279.0,0.0116959064327485,0.2575757575757575,accuracy_by_snr.csv (stored),,
+b:within500:low,b,0.0342171283095428,0.08008658008658,nonlinear_one_sparse,within500,low,0.1883116883116883,2,462.0,0.0451583841906422,0.2812589798850576,accuracy_by_snr.csv (stored),,
+b:within500:low,b,0.0770483071780421,0.0975609756097561,nonlinear_one_sparse,within500,low,0.2140921409214092,3,369.0,0.05420054200542,0.3086495031616984,accuracy_by_snr.csv (stored),,
+b:within500:low,b,0.149942338884892,0.1402116402116402,nonlinear_one_sparse,within500,low,0.2433862433862433,4,378.0,0.088,0.3256410256410256,accuracy_by_snr.csv (stored),,
+b:within500:low,b,0.3319600747880245,0.1783783783783784,nonlinear_one_sparse,within500,low,0.227027027027027,5,555.0,0.1294312072929822,0.3041223142124974,accuracy_by_snr.csv (stored),,
+b:within500:low,b,0.7696762755242521,0.3413333333333333,nonlinear_one_sparse,within500,low,0.3413333333333333,6,375.0,0.2662473794549266,0.4294871794871795,accuracy_by_snr.csv (stored),,
+b:within500:low,b,1.4679754581098503,0.5874587458745875,nonlinear_one_sparse,within500,low,0.5874587458745875,7,303.0,0.4811096014492755,0.6864903932253691,accuracy_by_snr.csv (stored),,
+b:within500:low,b,3.213604716307114,0.6958637469586375,nonlinear_one_sparse,within500,low,0.6958637469586375,8,411.0,0.6104781108649496,0.7785897364462024,accuracy_by_snr.csv (stored),,
+b:within500:low,b,7.520506679051245,0.9295774647887324,nonlinear_one_sparse,within500,low,0.9295774647887324,9,213.0,0.8636363636363634,0.9833333333333332,accuracy_by_snr.csv (stored),,
+b:within500:low,b,14.406878134134848,0.9515151515151516,nonlinear_one_sparse,within500,low,0.9515151515151516,10,165.0,0.8969696969696972,1.0,accuracy_by_snr.csv (stored),,
+b:within500:low,b,31.774607838044748,0.9702380952380952,nonlinear_one_sparse,within500,low,0.9702380952380952,11,168.0,0.9259121061359864,1.0,accuracy_by_snr.csv (stored),,
+b:within500:low,b,70.88440773131214,1.0,nonlinear_one_sparse,within500,low,1.0,12,72.0,0.9999999999999994,1.0,accuracy_by_snr.csv (stored),,
+b:within500:low,b,136.96235801678242,1.0,nonlinear_one_sparse,within500,low,1.0,13,48.0,0.9999999999999996,1.0,accuracy_by_snr.csv (stored),,
+b:within500:low,b,300.2108890907345,1.0,nonlinear_one_sparse,within500,low,1.0,14,39.0,0.9999999999999998,1.0,accuracy_by_snr.csv (stored),,
+b:within500:low,b,751.2699334476442,1.0,nonlinear_one_sparse,within500,low,1.0,15,12.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+b:within500:low,b,1875.632656933513,1.0,nonlinear_one_sparse,within500,low,1.0,16,9.0,1.0,1.0,accuracy_by_snr.csv (stored),,
+b:within500:noiseless,b,12000.0,1.0,nonlinear_one_sparse,within500,low,1.0,-1,216.0,1.0,1.0,"trial_rows.csv noiseless rows, pooled over 8 magnitudes",,
+b:support,b_strip,0.0005197018375953658,678.0,,,,,bin_00,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,0.013784048752090224,279.0,,,,,bin_01,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,0.030659419433511782,462.0,,,,,bin_02,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,0.06892024376045111,369.0,,,,,bin_03,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,0.13784048752090222,378.0,,,,,bin_04,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,0.30659419433511786,555.0,,,,,bin_05,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,0.689202437604511,375.0,,,,,bin_06,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,1.378404875209022,303.0,,,,,bin_07,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,3.0659419433511785,411.0,,,,,bin_08,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,6.892024376045111,213.0,,,,,bin_09,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,13.784048752090222,165.0,,,,,bin_10,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,30.659419433511783,168.0,,,,,bin_11,,,,tables/snr_support.csv,9.0,
+b:support,b_strip,68.92024376045111,72.0,,,,,bin_12,,,,tables/snr_support.csv,7.0,
+b:support,b_strip,137.84048752090223,48.0,,,,,bin_13,,,,tables/snr_support.csv,6.0,
+b:support,b_strip,306.59419433511783,39.0,,,,,bin_14,,,,tables/snr_support.csv,6.0,
+b:support,b_strip,689.202437604511,12.0,,,,,bin_15,,,,tables/snr_support.csv,2.0,
+b:support,b_strip,1673.320053068151,9.0,,,,,bin_16,,,,tables/snr_support.csv,2.0,
+c:linear_nearest_signature:sensor_node,c,0.0026375917108525807,0.0643939393939393,linear_nearest_signature,,,,bin_00,264.0,0.0,0.130439678809244,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,0.015948979860905623,0.0964912280701754,linear_nearest_signature,,,,bin_01,114.0,0.0,0.1717171717171717,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,0.03526016456033193,0.087431693989071,linear_nearest_signature,,,,bin_02,183.0,0.0151403743315508,0.1637426900584795,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,0.08037848124914616,0.173076923076923,linear_nearest_signature,,,,bin_03,156.0,0.0999621212121212,0.2592592592592592,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,0.15744181166491905,0.2115384615384615,linear_nearest_signature,,,,bin_04,156.0,0.0902777777777777,0.3214285714285714,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,0.343470428642753,0.2541666666666666,linear_nearest_signature,,,,bin_05,240.0,0.1666666666666666,0.3636480186480186,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,0.81661349204275,0.4484848484848485,linear_nearest_signature,,,,bin_06,165.0,0.3333333333333333,0.5757733585858585,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,1.5480647177891043,0.5891472868217055,linear_nearest_signature,,,,bin_07,129.0,0.4275315867707172,0.75,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,3.300555768583538,0.6666666666666666,linear_nearest_signature,,,,bin_08,195.0,0.5316356803797468,0.8138911088911086,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,7.872558580130937,0.7619047619047619,linear_nearest_signature,,,,bin_09,105.0,0.6227923976608188,0.9259548611111108,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,15.012555571680362,0.8452380952380952,linear_nearest_signature,,,,bin_10,84.0,0.7047619047619048,1.0,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,32.58647387583518,0.875,linear_nearest_signature,,,,bin_11,96.0,0.7539596273291925,1.0,tables/sensor_split_snr.csv,4.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,73.9866993036581,1.0,linear_nearest_signature,,,,bin_12,45.0,1.0,1.0,tables/sensor_split_snr.csv,3.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,144.42538049170685,0.9393939393939394,linear_nearest_signature,,,,bin_13,33.0,0.7878246753246754,1.0,tables/sensor_split_snr.csv,3.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,318.76588215347465,0.9,linear_nearest_signature,,,,bin_14,30.0,0.6666666666666666,1.0,tables/sensor_split_snr.csv,3.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,751.2699334476442,1.0,linear_nearest_signature,,,,bin_15,12.0,1.0,1.0,tables/sensor_split_snr.csv,2.0,sensor_node
+c:linear_nearest_signature:sensor_node,c,1875.632656933513,1.0,linear_nearest_signature,,,,bin_16,9.0,1.0,1.0,tables/sensor_split_snr.csv,2.0,sensor_node
+c:linear_nearest_signature:non_sensor,c,0.0025129456482787856,0.0,linear_nearest_signature,,,,bin_00,414.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,0.014725175964962305,0.0,linear_nearest_signature,,,,bin_01,165.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,0.0335497996285592,0.0,linear_nearest_signature,,,,bin_02,279.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,0.07469716404576682,0.0046948356807511,linear_nearest_signature,,,,bin_03,213.0,0.0,0.0260416666666666,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,0.1448871723439449,0.0,linear_nearest_signature,,,,bin_04,222.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,0.3234498826378437,0.0,linear_nearest_signature,,,,bin_05,315.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,0.7346975691347863,0.0047619047619047,linear_nearest_signature,,,,bin_06,210.0,0.0,0.0238095238095238,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,1.4112856929004014,0.0862068965517241,linear_nearest_signature,,,,bin_07,174.0,0.0185185185185185,0.1878787878787878,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,3.137076370754432,0.2083333333333333,linear_nearest_signature,,,,bin_08,216.0,0.1199947916666666,0.3026415470494417,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,7.193333782831038,0.3796296296296296,linear_nearest_signature,,,,bin_09,108.0,0.1388888888888889,0.5357142857142857,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,13.804565415839843,0.3950617283950617,linear_nearest_signature,,,,bin_10,81.0,0.0,0.5641304347826085,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,30.72349653765429,0.3611111111111111,linear_nearest_signature,,,,bin_11,72.0,0.0,0.580652841781874,tables/sensor_split_snr.csv,5.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,66.00028613008466,0.3703703703703703,linear_nearest_signature,,,,bin_12,27.0,0.0,0.7037037037037037,tables/sensor_split_snr.csv,4.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,121.8731884750007,0.1333333333333333,linear_nearest_signature,,,,bin_13,15.0,0.0,0.4016666666666575,tables/sensor_split_snr.csv,3.0,non_sensor
+c:linear_nearest_signature:non_sensor,c,245.81504996936454,0.3333333333333333,linear_nearest_signature,,,,bin_14,9.0,0.0,1.0,tables/sensor_split_snr.csv,3.0,non_sensor
+c:nonlinear_one_sparse:sensor_node,c,0.0026375917108525807,0.0643939393939393,nonlinear_one_sparse,,,,bin_00,264.0,0.0,0.130439678809244,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,0.015948979860905623,0.0964912280701754,nonlinear_one_sparse,,,,bin_01,114.0,0.0,0.1717171717171717,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,0.03526016456033193,0.1038251366120218,nonlinear_one_sparse,,,,bin_02,183.0,0.0404012654012654,0.1871345029239766,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,0.08037848124914616,0.1666666666666666,nonlinear_one_sparse,,,,bin_03,156.0,0.0888524590163935,0.2564207650273223,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,0.15744181166491905,0.2115384615384615,nonlinear_one_sparse,,,,bin_04,156.0,0.0793650793650793,0.3273809523809524,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,0.343470428642753,0.2375,nonlinear_one_sparse,,,,bin_05,240.0,0.1433691756272401,0.3627450980392157,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,0.81661349204275,0.4363636363636363,nonlinear_one_sparse,,,,bin_06,165.0,0.318799672744273,0.569848484848484,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,1.5480647177891043,0.5968992248062015,nonlinear_one_sparse,,,,bin_07,129.0,0.4347657566565555,0.7676767676767676,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,3.300555768583538,0.6615384615384615,nonlinear_one_sparse,,,,bin_08,195.0,0.5260831203602289,0.8095238095238095,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,7.872558580130937,0.7619047619047619,nonlinear_one_sparse,,,,bin_09,105.0,0.6227923976608188,0.9259548611111108,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,15.012555571680362,0.8333333333333334,nonlinear_one_sparse,,,,bin_10,84.0,0.6904556650246305,1.0,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,32.58647387583518,0.9166666666666666,nonlinear_one_sparse,,,,bin_11,96.0,0.8147777777777778,1.0,tables/sensor_split_snr.csv,4.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,73.9866993036581,1.0,nonlinear_one_sparse,,,,bin_12,45.0,1.0,1.0,tables/sensor_split_snr.csv,3.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,144.42538049170685,1.0,nonlinear_one_sparse,,,,bin_13,33.0,1.0,1.0,tables/sensor_split_snr.csv,3.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,318.76588215347465,1.0,nonlinear_one_sparse,,,,bin_14,30.0,1.0,1.0,tables/sensor_split_snr.csv,3.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,751.2699334476442,1.0,nonlinear_one_sparse,,,,bin_15,12.0,1.0,1.0,tables/sensor_split_snr.csv,2.0,sensor_node
+c:nonlinear_one_sparse:sensor_node,c,1875.632656933513,1.0,nonlinear_one_sparse,,,,bin_16,9.0,1.0,1.0,tables/sensor_split_snr.csv,2.0,sensor_node
+c:nonlinear_one_sparse:non_sensor,c,0.0025129456482787856,0.0,nonlinear_one_sparse,,,,bin_00,414.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,0.014725175964962305,0.0,nonlinear_one_sparse,,,,bin_01,165.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,0.0335497996285592,0.003584229390681,nonlinear_one_sparse,,,,bin_02,279.0,0.0,0.0177304964539007,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,0.07469716404576682,0.0,nonlinear_one_sparse,,,,bin_03,213.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,0.1448871723439449,0.0,nonlinear_one_sparse,,,,bin_04,222.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,0.3234498826378437,0.0,nonlinear_one_sparse,,,,bin_05,315.0,0.0,0.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,0.7346975691347863,0.0047619047619047,nonlinear_one_sparse,,,,bin_06,210.0,0.0,0.0238095238095238,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,1.4112856929004014,0.1206896551724138,nonlinear_one_sparse,,,,bin_07,174.0,0.0218579234972677,0.2575757575757575,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,3.137076370754432,0.2638888888888889,nonlinear_one_sparse,,,,bin_08,216.0,0.1590719696969697,0.3735737314269693,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,7.193333782831038,0.5,nonlinear_one_sparse,,,,bin_09,108.0,0.3333333333333333,0.7000595238095234,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,13.804565415839843,0.6049382716049383,nonlinear_one_sparse,,,,bin_10,81.0,0.4503003003003005,1.0,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,30.72349653765429,0.7361111111111112,nonlinear_one_sparse,,,,bin_11,72.0,0.5765765765765766,0.9444444444444444,tables/sensor_split_snr.csv,5.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,66.00028613008466,0.8518518518518519,nonlinear_one_sparse,,,,bin_12,27.0,0.5925925925925926,1.0,tables/sensor_split_snr.csv,4.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,121.8731884750007,1.0,nonlinear_one_sparse,,,,bin_13,15.0,1.0,1.0,tables/sensor_split_snr.csv,3.0,non_sensor
+c:nonlinear_one_sparse:non_sensor,c,245.81504996936454,1.0,nonlinear_one_sparse,,,,bin_14,9.0,1.0,1.0,tables/sensor_split_snr.csv,3.0,non_sensor

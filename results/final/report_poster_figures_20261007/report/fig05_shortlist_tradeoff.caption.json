@@ -1,0 +1,56 @@
+{
+  "title": "Larger shortlists improve coverage at higher search extent",
+  "caption": "Nearest-signature inversion on the historical 45-node network with 44 candidate locations and 12 sensors, locked-test partition only (42,840 retained trials across 11 usable locked-test states). The retained curve spans shortlist sizes 1–44; markers identify k=1 and the formally retained headline sizes k=5 and k=10. k=4 is not proposed as an operating recommendation. The horizontal measure is the total length of pipes incident to at least one shortlisted node, averaged over trials: it is a search-extent proxy, not measured crew travel, cost, a connected region, or a guaranteed field survey. No confidence interval is supplied for this retained curve, so none is invented. The source study records 41 hydraulic scenario failures across all partitions; these are retained in the source ledger and are not silently relabelled as scored trials. This is a separate study from the 178-candidate result; its rates must not be combined with that study's rates.",
+  "scope": {
+    "retained_locked_test_trials": 42840,
+    "usable_locked_test_states": 11,
+    "candidate_count": 44,
+    "study_hydraulic_scenario_failures_all_partitions": 41
+  },
+  "uncertainty": "Retained descriptive curve; no curve confidence interval available",
+  "evidence_status": "locked-test descriptive curve; retained headline sizes",
+  "figure_id": "fig05_shortlist_tradeoff",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 84.96,
+  "dpi_png": 350,
+  "canvas": "fixed physical size; no tight crop",
+  "sources": [
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/coverage_burden_curve.csv",
+      "sha256": "267bf8a976ca27852b123f623a1cd14ec47e5f78a7b8e26bc1f3e58ce62d190d"
+    },
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/headline_summary_table.csv",
+      "sha256": "31bceca50759aa6d6dc3f296f5fc707bfa24339982fdd6b29fc4c4226dfec88e"
+    },
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/states.csv",
+      "sha256": "4dff4ae976aefc6938f0fc246b9fa4f5dc70d855ac5b53b5a13631b78c7750ab"
+    },
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/run_config.json",
+      "sha256": "7e50910a5d7dd3b1dc1407bd7fc1f81d25d920156f75bf6a0d65d18337f2625c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig05_shortlist_tradeoff.pdf",
+      "sha256": "bf23fd68118da4fc515df79aafc07127ea1bceebd5838ea4d939d6d887cba7c9"
+    },
+    {
+      "path": "report/fig05_shortlist_tradeoff.svg",
+      "sha256": "d3b6f47f8a01d00a7b2bf5d64fc07300af1f4de3abd345c71a24af18eacfa095"
+    },
+    {
+      "path": "report/fig05_shortlist_tradeoff.png",
+      "sha256": "ed3db21022f88c1dd2ecdef45268ea21efc1e97a480ffbde35c26e8945100207"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig05_shortlist_tradeoff.source.csv",
+    "sha256": "0ccf16327eefc25aef126f68ddb45c2370380499d7aa06209338887346ed0858"
+  },
+  "alt_text": "Coverage-versus-pipe-length curve on the historical 44-candidate study. Shortlists of one, five and ten locations cover 32.3, 75.2 and 89.0 percent of true leaks, with increasing search extent. Length is a proxy, not measured crew workload.",
+  "long_description": "Nearest-signature inversion on the historical 45-node network with 44 candidate locations and 12 sensors, locked-test partition only (42,840 retained trials across 11 usable locked-test states). The retained curve spans shortlist sizes 1–44; markers identify k=1 and the formally retained headline sizes k=5 and k=10. k=4 is not proposed as an operating recommendation. The horizontal measure is the total length of pipes incident to at least one shortlisted node, averaged over trials: it is a search-extent proxy, not measured crew travel, cost, a connected region, or a guaranteed field survey. No confidence interval is supplied for this retained curve, so none is invented. The source study records 41 hydraulic scenario failures across all partitions; these are retained in the source ledger and are not silently relabelled as scored trials. This is a separate study from the 178-candidate result; its rates must not be combined with that study's rates."
+}

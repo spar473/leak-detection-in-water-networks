@@ -1,0 +1,192 @@
+{
+  "input_manifest_checks": {
+    "parent": {
+      "checked": 13,
+      "failed": 0
+    },
+    "parent_hydraulic": {
+      "checked": 8,
+      "failed": 0
+    },
+    "parent_experiment": {
+      "checked": 3,
+      "failed": 0
+    },
+    "exact_reduced": {
+      "checked": 15,
+      "failed": 0
+    },
+    "map_reduced": {
+      "checked": 12,
+      "failed": 0
+    },
+    "hydraulic_comparison": {
+      "checked": 4,
+      "failed": 0
+    },
+    "sensitivity_validation": {
+      "checked": 36,
+      "failed": 0
+    }
+  },
+  "crosswalk_checks": {
+    "Parent": {
+      "unique_nodes": 770,
+      "max_coordinate_difference_degrees": 0.0,
+      "sensors": 12,
+      "physical_truths": 9,
+      "overlaps": 4,
+      "source": [
+        "PN0000"
+      ]
+    },
+    "Exact": {
+      "unique_nodes": 179,
+      "max_coordinate_difference_degrees": 0.0,
+      "sensors": 12,
+      "physical_truths": 9,
+      "overlaps": 4,
+      "source": [
+        "PN0000"
+      ]
+    },
+    "Map": {
+      "unique_nodes": 45,
+      "max_coordinate_difference_degrees": 0.0,
+      "sensors": 12,
+      "physical_truths": 9,
+      "overlaps": 4,
+      "source": [
+        "PN0000"
+      ]
+    }
+  },
+  "connected_graphs": {
+    "Parent": true,
+    "Exact": true,
+    "Map": true
+  },
+  "counts": {
+    "Parent": [
+      770,
+      869
+    ],
+    "Exact": [
+      179,
+      259
+    ],
+    "Map": [
+      45,
+      61
+    ],
+    "sensors_each_panel": 12,
+    "truth_sites_each_panel": 9,
+    "candidate_records": 10,
+    "sensor_truth_overlap": 4,
+    "distinct_marked_nodes_including_source": 18
+  },
+  "overlap_parent_ids": [
+    "PN0019",
+    "PN0048",
+    "PN0466",
+    "PN0520"
+  ],
+  "duplicate_candidate_records": {
+    "PN0466": [
+      "C6",
+      "C9"
+    ]
+  },
+  "parent_polyline_endpoint_check": {
+    "max_offset_m_projected": 1.3248871644014841,
+    "count_above_0_1m": 223,
+    "handling": "retained vertices preserved; no snap/edit; node coordinates come from verified Parent identity",
+    "print_max_offset_mm_at_160mm_triptych": 0.02099501940188918
+  },
+  "map_path_checks": {
+    "contiguous_paths": 61,
+    "unique_parent_pipes_referenced": 282,
+    "max_length_check_difference_m": 5.684341886080802e-14,
+    "handling": "each approximate link preserves its Parent-path pipe segments; path sharing is not a partition of all Parent pipes"
+  },
+  "exact_edge_checks": {
+    "verified_provenance_trees": 259,
+    "geometry": "straight-line schematic; never interpreted as physical routes"
+  },
+  "signature": {
+    "matrix_shape": [
+      337,
+      12,
+      10
+    ],
+    "state": "base",
+    "tensor_index": 0,
+    "base_demand_m3s": 0.000721273,
+    "finite_entries": 40440,
+    "total_entries": 40440,
+    "candidate_records": 10,
+    "deduplicated_physical_sites": 9,
+    "C6_C9_identical_states": 337,
+    "columns": [
+      "C4/PN0192",
+      "C5/PN0520"
+    ],
+    "cosine_recomputed": 0.9979635783868182,
+    "cosine_retained_ambiguity_matrix": 0.997963578386818,
+    "normalisation": "each column L2 norm across 12 sensors",
+    "epsilon_m3s": 1e-05,
+    "max_abs_unit_norm_difference": 0.037070653219991034,
+    "decision": "APPENDIX",
+    "rationale": "The profile/difference makes finite-step alignment interpretable, but the methods main text already describes sensitivity and has a tight page budget. Appendix placement prevents a descriptive example from becoming a headline causal result."
+  },
+  "artifact_checks": {
+    "canvas_text_bounds": "PASS before export",
+    "raster": "350 dpi, white opaque background",
+    "exported_pdf_visual_review": "PASS: independently rendered PDF, all three panels and corrected diagnostic legend inspected",
+    "grayscale_review": "PASS: PDF grayscale; square/disc/triangle roles, combined overlaps and line styles remain distinct",
+    "colour_vision_redundancy_review": "PASS for hue-independent encoding; no colour-vision simulation performed",
+    "placed_manuscript_review": "PENDING: no Prism/manuscript integration authorized",
+    "independent_A4_proof": "PASS at 160 mm primary and 140 mm secondary; this is not a manuscript build"
+  },
+  "scope": "No solves, inverse runs, accuracy recomputation, manuscript edits, frozen-evidence edits, branch switch or commits.",
+  "all_registered_inputs_unchanged_after_generation": true,
+  "role_tables_independently_compared": {
+    "Map_sensor_records_vs_Exact": "12/12 in same order via carried Parent IDs",
+    "Map_candidate_records_vs_Exact": "10/10 in same order; 9 physical sites",
+    "Parent_experimental_roles_vs_common_tables": "source 1/1; sensors 12/12; physical truths 9/9"
+  },
+  "verification_commands": [
+    {
+      "command": "python -B -m pytest tests/test_p4p_figure_style.py -q --basetemp results/final/report_figures_pass02_20261013/release/qa/pytest_tmp -o cache_dir=results/final/report_figures_pass02_20261013/release/qa/pytest_cache",
+      "result": "19 passed in 2.02s; figure-only tests, no solves"
+    },
+    {
+      "command": "python -B -m ruff check --no-cache results/final/report_figures_pass02_20261013/generator",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B -m ruff check . --no-cache --output-format concise",
+      "result": "FAIL: 623 findings in unchanged files; complete output qa/repository_ruff.txt; no fixes applied"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS; tracked diff empty"
+    },
+    {
+      "command": "fresh-path generator reproduction",
+      "result": "PASS: both PNGs and all six derived CSV tables byte-identical"
+    }
+  ],
+  "full_pytest_status": "NOT RUN: full research suite can invoke numerical experiment/solver paths outside the authorized retained-data figure task; relevant existing figure tests ran instead.",
+  "final_registered_input_count": 111,
+  "retained_manifest_entries_checked": 91,
+  "historical_embedded_hash_audit": {
+    "map_metadata_parent_manifest_sha256": "583fa34b928c45679af548629b6ecfe77fb59421447d40e1eb2e2c08b89d6dcf",
+    "current_parent_manifest_sha256": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+    "parent_manifest_digest_matches": false,
+    "map_metadata_parent_network_json_sha256": "7faaa436cce364e060a8baa60c8165314ff4b6ea2dfc26151d75c8a54d6514d3",
+    "current_parent_network_json_sha256": "7faaa436cce364e060a8baa60c8165314ff4b6ea2dfc26151d75c8a54d6514d3",
+    "parent_network_digest_matches": true,
+    "interpretation": "Historical embedded Parent-manifest digest differs; embedded Parent-network JSON digest matches the current file. No cause inferred and no re-freeze/correction attempted. Current file-level manifests, carried identities, coordinates and paths checked directly."
+  }
+}

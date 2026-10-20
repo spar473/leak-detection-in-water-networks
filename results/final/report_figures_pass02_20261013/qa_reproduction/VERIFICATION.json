@@ -1,0 +1,152 @@
+{
+  "input_manifest_checks": {
+    "parent": {
+      "checked": 13,
+      "failed": 0
+    },
+    "parent_hydraulic": {
+      "checked": 8,
+      "failed": 0
+    },
+    "parent_experiment": {
+      "checked": 3,
+      "failed": 0
+    },
+    "exact_reduced": {
+      "checked": 15,
+      "failed": 0
+    },
+    "map_reduced": {
+      "checked": 12,
+      "failed": 0
+    },
+    "hydraulic_comparison": {
+      "checked": 4,
+      "failed": 0
+    },
+    "sensitivity_validation": {
+      "checked": 36,
+      "failed": 0
+    }
+  },
+  "crosswalk_checks": {
+    "Parent": {
+      "unique_nodes": 770,
+      "max_coordinate_difference_degrees": 0.0,
+      "sensors": 12,
+      "physical_truths": 9,
+      "overlaps": 4,
+      "source": [
+        "PN0000"
+      ]
+    },
+    "Exact": {
+      "unique_nodes": 179,
+      "max_coordinate_difference_degrees": 0.0,
+      "sensors": 12,
+      "physical_truths": 9,
+      "overlaps": 4,
+      "source": [
+        "PN0000"
+      ]
+    },
+    "Map": {
+      "unique_nodes": 45,
+      "max_coordinate_difference_degrees": 0.0,
+      "sensors": 12,
+      "physical_truths": 9,
+      "overlaps": 4,
+      "source": [
+        "PN0000"
+      ]
+    }
+  },
+  "connected_graphs": {
+    "Parent": true,
+    "Exact": true,
+    "Map": true
+  },
+  "counts": {
+    "Parent": [
+      770,
+      869
+    ],
+    "Exact": [
+      179,
+      259
+    ],
+    "Map": [
+      45,
+      61
+    ],
+    "sensors_each_panel": 12,
+    "truth_sites_each_panel": 9,
+    "candidate_records": 10,
+    "sensor_truth_overlap": 4,
+    "distinct_marked_nodes_including_source": 18
+  },
+  "overlap_parent_ids": [
+    "PN0019",
+    "PN0048",
+    "PN0466",
+    "PN0520"
+  ],
+  "duplicate_candidate_records": {
+    "PN0466": [
+      "C6",
+      "C9"
+    ]
+  },
+  "parent_polyline_endpoint_check": {
+    "max_offset_m_projected": 1.3248871644014841,
+    "count_above_0_1m": 223,
+    "handling": "retained vertices preserved; no snap/edit; node coordinates come from verified Parent identity",
+    "print_max_offset_mm_at_160mm_triptych": 0.02099501940188918
+  },
+  "map_path_checks": {
+    "contiguous_paths": 61,
+    "unique_parent_pipes_referenced": 282,
+    "max_length_check_difference_m": 5.684341886080802e-14,
+    "handling": "each approximate link preserves its Parent-path pipe segments; path sharing is not a partition of all Parent pipes"
+  },
+  "exact_edge_checks": {
+    "verified_provenance_trees": 259,
+    "geometry": "straight-line schematic; never interpreted as physical routes"
+  },
+  "signature": {
+    "matrix_shape": [
+      337,
+      12,
+      10
+    ],
+    "state": "base",
+    "tensor_index": 0,
+    "base_demand_m3s": 0.000721273,
+    "finite_entries": 40440,
+    "total_entries": 40440,
+    "candidate_records": 10,
+    "deduplicated_physical_sites": 9,
+    "C6_C9_identical_states": 337,
+    "columns": [
+      "C4/PN0192",
+      "C5/PN0520"
+    ],
+    "cosine_recomputed": 0.9979635783868182,
+    "cosine_retained_ambiguity_matrix": 0.997963578386818,
+    "normalisation": "each column L2 norm across 12 sensors",
+    "epsilon_m3s": 1e-05,
+    "max_abs_unit_norm_difference": 0.037070653219991034,
+    "decision": "APPENDIX",
+    "rationale": "The profile/difference makes finite-step alignment interpretable, but the methods main text already describes sensitivity and has a tight page budget. Appendix placement prevents a descriptive example from becoming a headline causal result."
+  },
+  "artifact_checks": {
+    "canvas_text_bounds": "PASS before export",
+    "raster": "350 dpi, white opaque background",
+    "exported_pdf_visual_review": "PENDING",
+    "grayscale_review": "PENDING",
+    "colour_vision_redundancy_review": "PENDING; shapes and line patterns encode roles without hue",
+    "placed_manuscript_review": "PENDING; integration explicitly outside scope"
+  },
+  "scope": "No solves, inverse runs, accuracy recomputation, manuscript edits, frozen-evidence edits, branch switch or commits.",
+  "all_registered_inputs_unchanged_after_generation": true
+}

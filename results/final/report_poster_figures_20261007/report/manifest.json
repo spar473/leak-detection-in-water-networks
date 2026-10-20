@@ -1,0 +1,557 @@
+{
+  "suite": "final_report_poster_20261007_v1",
+  "claim_boundary": "Controlled synthetic studies; study-specific denominators and metrics",
+  "no_hydraulic_or_inverse_runs": true,
+  "retained_inputs_unchanged": true,
+  "validation": {
+    "network_inventories_and_matched_runtime": "passed",
+    "density_primary_vs_retained_trial_rows": "passed",
+    "solver_main_effect_vs_independent_arm_summaries": "passed",
+    "shortlist_curve_vs_headline_summary": "passed",
+    "epanet_metrics_vs_retained_comparison_rows": "passed"
+  },
+  "sources": [
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+      "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+      "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+      "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_pipes.csv",
+      "sha256": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_node_parent_crosswalk.csv",
+      "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_edge_parent_paths.csv",
+      "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/parent_experiment_definition.json",
+      "sha256": "9ca4e2cdd41b25c3fcf11ad7f98a8a2ba8e371914a998de23ac80de0473047ce"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/runtime_summary.csv",
+      "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/exact_parent_closeout.csv",
+      "sha256": "72ed238442fd8027b25734fe5562152dd40a386580bc9c7bb1ff7e9d1a5aff69"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json",
+      "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/solver_contrasts_all_datasets.csv",
+      "sha256": "19181af9e7b4e6c397dd3ea532992ca55e94faec8846ea697db9e1931d29c8cb"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md",
+      "sha256": "5414184fe469b33a39f1adf3d8c9f28cb5ae83e7bed3c01b8dcd1e7809bff1b7"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/THRESHOLD_RATIFICATION.md",
+      "sha256": "e258bd240cd915ba68fa951d049d2cca6ff6aa61a2afacd52f2ed8e4f7be2e3a"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/pilot_states.csv",
+      "sha256": "5c9f5d710a4cc2a4a387137ce8a1c4550ce0c97f6ad234a182e1daa73916e0fe"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/pilot_states.csv",
+      "sha256": "89a857cb28adf141f7026382d7e64af0297d835e7bd71d39316fc4c064446cb8"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/summary_by_arm.csv",
+      "sha256": "e8e80d52b2db42b6c8e656b7222236b5bd4caea7df312d897fd08786e05f4ca1"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/summary_by_arm.csv",
+      "sha256": "f8e0a28537f06bf141eaa05c1116c1a8339d436df1e840d96d06a2ab039ac878"
+    },
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/coverage_burden_curve.csv",
+      "sha256": "267bf8a976ca27852b123f623a1cd14ec47e5f78a7b8e26bc1f3e58ce62d190d"
+    },
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/headline_summary_table.csv",
+      "sha256": "31bceca50759aa6d6dc3f296f5fc707bfa24339982fdd6b29fc4c4226dfec88e"
+    },
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/run_config.json",
+      "sha256": "7e50910a5d7dd3b1dc1407bd7fc1f81d25d920156f75bf6a0d65d18337f2625c"
+    },
+    {
+      "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/states.csv",
+      "sha256": "4dff4ae976aefc6938f0fc246b9fa4f5dc70d855ac5b53b5a13631b78c7750ab"
+    },
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1/canonical_node_comparison.csv",
+      "sha256": "2a5a3f5e86b05a3040df225cb973118b0cd3a683f11f3734be570b3c8b4bade7"
+    },
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1/canonical_pipe_comparison.csv",
+      "sha256": "2ee4544b51733dcab53d5ed8d18b433eddf9fcc2f4ef7a0df3f184068b5d6a4b"
+    },
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1/validation_summary.json",
+      "sha256": "b7c2d48c62f9821f2f59236fff81b49724ad0deabfb5e40a530a67d6b58e6357"
+    },
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/validation_summary.json",
+      "sha256": "5e1717e505d8f38112624ef9d91d27abd389f28daaa881e615bacb122db7cf7b"
+    },
+    {
+      "path": "docs/PROJECT_GUIDE.md",
+      "sha256": "54a3fe7ed1ac2c178b0fe572fb6e5b2b3e3e8a30ee955d5be4a31d8e0b77abfc"
+    },
+    {
+      "path": "docs/CORRECTIONS.md",
+      "sha256": "c2a6dc037420daf209593b33129143902ce3da63d6d66d4794d02f5c5ace0918"
+    }
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "matplotlib": "3.11.1"
+  },
+  "generator": {
+    "path": "scripts/visual_reports/final_report_poster.py",
+    "sha256": "047eae6288ec8cc66f0d9105131c8ea26e225784d04b5538f57762e15b5589d3"
+  },
+  "notebook": {
+    "path": "inverse-model/notebooks/final_report_poster_figures.ipynb",
+    "code_sha256": "130457bdad1baa7cc16eb7ff0375c48bfaf106b10b111e1c2a92537858f49d3b"
+  },
+  "surface": "report",
+  "figure_records": [
+    {
+      "title": "From sparse head changes to a ranked shortlist",
+      "caption": "Conceptual diagram of the implemented workflow. GIS informs network geometry; demands, sensors and observations are synthetic. The sensitivity matrix is a local linear approximation. Nonlinear hydraulic comparisons use the full forward model. A shortlist is a set of candidates and need not be a connected region. The solver head variable is a source-referenced head drop; an increase in that variable corresponds to lower absolute head.",
+      "scope": {
+        "denominator": "not applicable",
+        "role": "method illustration"
+      },
+      "uncertainty": "None displayed",
+      "evidence_status": "conceptual, protocol-backed",
+      "figure_id": "fig01_methodology",
+      "surface": "report",
+      "width_mm": 144.0,
+      "height_mm": 92.16000000000001,
+      "dpi_png": 350,
+      "canvas": "fixed physical size; no tight crop",
+      "sources": [
+        {
+          "path": "docs/PROJECT_GUIDE.md",
+          "sha256": "54a3fe7ed1ac2c178b0fe572fb6e5b2b3e3e8a30ee955d5be4a31d8e0b77abfc"
+        },
+        {
+          "path": "docs/CORRECTIONS.md",
+          "sha256": "c2a6dc037420daf209593b33129143902ce3da63d6d66d4794d02f5c5ace0918"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "report/fig01_methodology.pdf",
+          "sha256": "f5fdd6f8f87cdb09f3eae73fde15484900c9f89fdf5c17a1b7f5b5cbe1f21d4d"
+        },
+        {
+          "path": "report/fig01_methodology.svg",
+          "sha256": "cdf86b766a294ad366a8cef258f8702ee5d1f1ce0ce61756633d5af7c3d58f3a"
+        },
+        {
+          "path": "report/fig01_methodology.png",
+          "sha256": "735b833faafb956e2cad545fca2eacfc55f3d613e5451142e3005bedbf6c95fd"
+        }
+      ],
+      "plotted_source_csv": {
+        "path": "report/fig01_methodology.source.csv",
+        "sha256": "9f3e1be8d53b153e398ea37077fecb288902739d467341093804119447a6ed3b"
+      },
+      "alt_text": "Workflow diagram: GIS-informed hydraulics generate candidate signatures; synthetic sensor head changes and signatures enter inverse comparison to produce a ranked shortlist. The matrix model is a local approximation.",
+      "long_description": "Conceptual diagram of the implemented workflow. GIS informs network geometry; demands, sensors and observations are synthetic. The sensitivity matrix is a local linear approximation. Nonlinear hydraulic comparisons use the full forward model. A shortlist is a set of candidates and need not be a connected region. The solver head variable is a source-referenced head drop; an increase in that variable corresponds to lower absolute head.",
+      "caption_path": "report/fig01_methodology.caption.json"
+    },
+    {
+      "title": "Two network reductions with different fidelity",
+      "caption": "Parent (770 nodes, 869 pipes), Exact (179 nodes, 259 equivalent links), and the separate approximate Map arm (45 nodes, 61 links) at common spatial scale. Exact is drawn using its contributing Parent pipe segments; other edges are schematic endpoint connections, not surveyed pipe alignments. Exact and Map both descend from Parent. Exact removes 76.8% of nodes. Across 336 controlled states the retained maximum head discrepancy is 2.602e-18 m, with no measured primary localisation cost in the retained closeout. Bars are median times for a matched 40-solve forward workload over three repetitions; Exact is 75.95× faster. This is a forward workload, separate from inverse-estimator trials and the later full linear pipeline. Map is faster but not hydraulically equivalent. GIS context and synthetic experimental roles do not establish field calibration.",
+      "scope": {
+        "hydraulic_validation": "336 controlled states",
+        "runtime": "40 solves per suite; 3 repetitions per arm"
+      },
+      "uncertainty": "Runtime medians; no sampling confidence interval",
+      "evidence_status": "retained evidence",
+      "figure_id": "fig02_network_reduction",
+      "surface": "report",
+      "width_mm": 144.0,
+      "height_mm": 135.36,
+      "dpi_png": 350,
+      "canvas": "fixed physical size; no tight crop",
+      "sources": [
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+          "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+          "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+          "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_pipes.csv",
+          "sha256": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_node_parent_crosswalk.csv",
+          "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_edge_parent_paths.csv",
+          "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/parent_experiment_definition.json",
+          "sha256": "9ca4e2cdd41b25c3fcf11ad7f98a8a2ba8e371914a998de23ac80de0473047ce"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/runtime_summary.csv",
+          "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+        },
+        {
+          "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/exact_parent_closeout.csv",
+          "sha256": "72ed238442fd8027b25734fe5562152dd40a386580bc9c7bb1ff7e9d1a5aff69"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "report/fig02_network_reduction.pdf",
+          "sha256": "b2acd83b031450d25e4c9ec5c51c9924f1077a2ba44b2a469a9ec48531e48857"
+        },
+        {
+          "path": "report/fig02_network_reduction.svg",
+          "sha256": "f02eebb768b36751b549b51c28c3b52801b1287156a91dd5f1218c9c1f66d93e"
+        },
+        {
+          "path": "report/fig02_network_reduction.png",
+          "sha256": "fac137399e3103011bb14f157397f96f2572976aacbe50e8e4ec6ff7c000b72d"
+        }
+      ],
+      "plotted_source_csv": {
+        "path": "report/fig02_network_reduction.source.csv",
+        "sha256": "17b74582dc69ed2cbe8ef41626c1e2c9d4d8b6eaa5121ec4c429b57137ab30d3"
+      },
+      "alt_text": "Three network maps at a common scale, with sensors and selected leak sites. Parent has 770 nodes, Exact 179, and the separate approximate Map 45. A matched forward benchmark shows Exact about 76 times faster than Parent.",
+      "long_description": "Parent (770 nodes, 869 pipes), Exact (179 nodes, 259 equivalent links), and the separate approximate Map arm (45 nodes, 61 links) at common spatial scale. Exact is drawn using its contributing Parent pipe segments; other edges are schematic endpoint connections, not surveyed pipe alignments. Exact and Map both descend from Parent. Exact removes 76.8% of nodes. Across 336 controlled states the retained maximum head discrepancy is 2.602e-18 m, with no measured primary localisation cost in the retained closeout. Bars are median times for a matched 40-solve forward workload over three repetitions; Exact is 75.95× faster. This is a forward workload, separate from inverse-estimator trials and the later full linear pipeline. Map is faster but not hydraulically equivalent. GIS context and synthetic experimental roles do not establish field calibration.",
+      "caption_path": "report/fig02_network_reduction.caption.json"
+    },
+    {
+      "title": "Expanding the candidate search lowers exact recovery",
+      "caption": "Predeclared H1 comparison: inherited 9-site pool versus all 178 non-source nodes of Exact. Each pool always includes the true leak. Both estimators use 1,296 headline trials per pool: 9 selected truth sites × 3 selected demand states × 3 leak sizes (5/10/20% of demand) × 16 noise/repeat conditions. Endpoints use the retained seeded tie-breaking rule; displayed intervals are 95% hierarchical paired-bootstrap intervals on the P=178 minus P=9 contrast (2,000 resamples; state → case → noise/replicate). These intervals are not endpoint uncertainty bars or tie bounds. Full candidate search at selected truth sites is not network-wide accuracy.",
+      "scope": {
+        "attempted_per_pool_and_estimator": 1296,
+        "truth_sites": 9,
+        "states": 3,
+        "pool_design": "truth included in both pools"
+      },
+      "uncertainty": "Retained 95% hierarchical paired-bootstrap contrast intervals",
+      "evidence_status": "predeclared primary comparison",
+      "figure_id": "fig03_candidate_pool",
+      "surface": "report",
+      "width_mm": 144.0,
+      "height_mm": 83.52,
+      "dpi_png": 350,
+      "canvas": "fixed physical size; no tight crop",
+      "sources": [
+        {
+          "path": "results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json",
+          "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+          "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "report/fig03_candidate_pool.pdf",
+          "sha256": "c4410fc8a1ac0737e4085206186d07aa2a4519b72abcdca3a082f95a85f548d7"
+        },
+        {
+          "path": "report/fig03_candidate_pool.svg",
+          "sha256": "f1b4f0528d9e2355dab17d191deb9fcc7d0acf399c693ec05765121ed73c43f4"
+        },
+        {
+          "path": "report/fig03_candidate_pool.png",
+          "sha256": "42dfbc4d8f3b1ad9c32c24e9671580b5ad26fd2acb719350e4c3f6c33055b2e5"
+        }
+      ],
+      "plotted_source_csv": {
+        "path": "report/fig03_candidate_pool.source.csv",
+        "sha256": "dbc36e9a51d8a10a51c9ec20d3f1d748d8c4e87c44aeec0142e8625e70f23657"
+      },
+      "alt_text": "Paired recovery comparisons: expanding nine candidates to 178 lowers linear exact recovery from 54.2 to 28.8 percent and nonlinear recovery from 53.9 to 34.9 percent. Truth sites remain nine selected sites; intervals describe paired changes.",
+      "long_description": "Predeclared H1 comparison: inherited 9-site pool versus all 178 non-source nodes of Exact. Each pool always includes the true leak. Both estimators use 1,296 headline trials per pool: 9 selected truth sites × 3 selected demand states × 3 leak sizes (5/10/20% of demand) × 16 noise/repeat conditions. Endpoints use the retained seeded tie-breaking rule; displayed intervals are 95% hierarchical paired-bootstrap intervals on the P=178 minus P=9 contrast (2,000 resamples; state → case → noise/replicate). These intervals are not endpoint uncertainty bars or tie bounds. Full candidate search at selected truth sites is not network-wide accuracy.",
+      "caption_path": "report/fig03_candidate_pool.caption.json"
+    },
+    {
+      "title": "Changing the solver improves both tested networks",
+      "caption": "Amplitude-adjusted nearest-signature minus NNLS/BVLS on fresh 45- and 60-node networks, each with 12 sensors. (a) Change in within-two-hop success; (b) change in 90th-percentile graph-distance error. Positive values in (a) and negative values in (b) favour nearest-signature. Each main effect is the equal-weighted mean of paired contrasts across three primary placements; diagnostic D-optimal rows are excluded. Intervals are the retained 95% whole-state clustered bootstrap intervals (2,000 resamples). Each dataset retained 10 of 12 attempted locked-test states; failed states were recorded without replacement. Arm summaries contain 8,620 trials per arm for n45 and 10,740 for n60, including recorded abstentions. These are two controlled network studies, not universal solver superiority. Practical-effect verdicts remain subject to supervisor threshold ratification; the numerical estimates and intervals are independent of that ratification.",
+      "scope": {
+        "n45": {
+          "attempted_locked_states": 12,
+          "usable": 10,
+          "failed": 2,
+          "trials_per_arm": 8620
+        },
+        "n60": {
+          "attempted_locked_states": 12,
+          "usable": 10,
+          "failed": 2,
+          "trials_per_arm": 10740
+        }
+      },
+      "uncertainty": "Retained 95% whole-state clustered paired-bootstrap intervals",
+      "evidence_status": "frozen pilot estimates; verdict thresholds not yet ratified",
+      "figure_id": "fig04_solver_effect",
+      "surface": "report",
+      "width_mm": 144.0,
+      "height_mm": 86.4,
+      "dpi_png": 350,
+      "canvas": "fixed physical size; no tight crop",
+      "sources": [
+        {
+          "path": "results/current/solver_placement_generalisation_pilot_v1/solver_contrasts_all_datasets.csv",
+          "sha256": "19181af9e7b4e6c397dd3ea532992ca55e94faec8846ea697db9e1931d29c8cb"
+        },
+        {
+          "path": "results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md",
+          "sha256": "5414184fe469b33a39f1adf3d8c9f28cb5ae83e7bed3c01b8dcd1e7809bff1b7"
+        },
+        {
+          "path": "results/current/solver_placement_generalisation_pilot_v1/THRESHOLD_RATIFICATION.md",
+          "sha256": "e258bd240cd915ba68fa951d049d2cca6ff6aa61a2afacd52f2ed8e4f7be2e3a"
+        },
+        {
+          "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/pilot_states.csv",
+          "sha256": "5c9f5d710a4cc2a4a387137ce8a1c4550ce0c97f6ad234a182e1daa73916e0fe"
+        },
+        {
+          "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/pilot_states.csv",
+          "sha256": "89a857cb28adf141f7026382d7e64af0297d835e7bd71d39316fc4c064446cb8"
+        },
+        {
+          "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/summary_by_arm.csv",
+          "sha256": "e8e80d52b2db42b6c8e656b7222236b5bd4caea7df312d897fd08786e05f4ca1"
+        },
+        {
+          "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/summary_by_arm.csv",
+          "sha256": "f8e0a28537f06bf141eaa05c1116c1a8339d436df1e840d96d06a2ab039ac878"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "report/fig04_solver_effect.pdf",
+          "sha256": "3d2c23b3a5f5b35718dd7a9067985cc48bb267976686a4b7aadab70d5ea0eeae"
+        },
+        {
+          "path": "report/fig04_solver_effect.svg",
+          "sha256": "fc3645a8289361b6ff032f57d409f11fdb8f58ea00425e6550b44be6b520afac"
+        },
+        {
+          "path": "report/fig04_solver_effect.png",
+          "sha256": "daf0c979c8902ebdb482b06a8b8e3b731f81eafce99287010cbd92ac1fefd633"
+        }
+      ],
+      "plotted_source_csv": {
+        "path": "report/fig04_solver_effect.source.csv",
+        "sha256": "1ef4c951c80e96505fbfb2c6dd59db2078ee4c540d76e8b37754da032da445b9"
+      },
+      "alt_text": "Paired-effect plots with 95 percent intervals. Nearest-signature improves within-two-hop success over NNLS/BVLS by about 20.9 percentage points on each tested network and lowers tail error. These are two controlled network studies.",
+      "long_description": "Amplitude-adjusted nearest-signature minus NNLS/BVLS on fresh 45- and 60-node networks, each with 12 sensors. (a) Change in within-two-hop success; (b) change in 90th-percentile graph-distance error. Positive values in (a) and negative values in (b) favour nearest-signature. Each main effect is the equal-weighted mean of paired contrasts across three primary placements; diagnostic D-optimal rows are excluded. Intervals are the retained 95% whole-state clustered bootstrap intervals (2,000 resamples). Each dataset retained 10 of 12 attempted locked-test states; failed states were recorded without replacement. Arm summaries contain 8,620 trials per arm for n45 and 10,740 for n60, including recorded abstentions. These are two controlled network studies, not universal solver superiority. Practical-effect verdicts remain subject to supervisor threshold ratification; the numerical estimates and intervals are independent of that ratification.",
+      "caption_path": "report/fig04_solver_effect.caption.json"
+    },
+    {
+      "title": "Larger shortlists improve coverage at higher search extent",
+      "caption": "Nearest-signature inversion on the historical 45-node network with 44 candidate locations and 12 sensors, locked-test partition only (42,840 retained trials across 11 usable locked-test states). The retained curve spans shortlist sizes 1–44; markers identify k=1 and the formally retained headline sizes k=5 and k=10. k=4 is not proposed as an operating recommendation. The horizontal measure is the total length of pipes incident to at least one shortlisted node, averaged over trials: it is a search-extent proxy, not measured crew travel, cost, a connected region, or a guaranteed field survey. No confidence interval is supplied for this retained curve, so none is invented. The source study records 41 hydraulic scenario failures across all partitions; these are retained in the source ledger and are not silently relabelled as scored trials. This is a separate study from the 178-candidate result; its rates must not be combined with that study's rates.",
+      "scope": {
+        "retained_locked_test_trials": 42840,
+        "usable_locked_test_states": 11,
+        "candidate_count": 44,
+        "study_hydraulic_scenario_failures_all_partitions": 41
+      },
+      "uncertainty": "Retained descriptive curve; no curve confidence interval available",
+      "evidence_status": "locked-test descriptive curve; retained headline sizes",
+      "figure_id": "fig05_shortlist_tradeoff",
+      "surface": "report",
+      "width_mm": 144.0,
+      "height_mm": 84.96,
+      "dpi_png": 350,
+      "canvas": "fixed physical size; no tight crop",
+      "sources": [
+        {
+          "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/coverage_burden_curve.csv",
+          "sha256": "267bf8a976ca27852b123f623a1cd14ec47e5f78a7b8e26bc1f3e58ce62d190d"
+        },
+        {
+          "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/analysis/headline_summary_table.csv",
+          "sha256": "31bceca50759aa6d6dc3f296f5fc707bfa24339982fdd6b29fc4c4226dfec88e"
+        },
+        {
+          "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/states.csv",
+          "sha256": "4dff4ae976aefc6938f0fc246b9fa4f5dc70d855ac5b53b5a13631b78c7750ab"
+        },
+        {
+          "path": "results/workstreams/point_vs_set_estimation_v1/titahi_bay_gloaming_hill_n45_sensors12/run_config.json",
+          "sha256": "7e50910a5d7dd3b1dc1407bd7fc1f81d25d920156f75bf6a0d65d18337f2625c"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "report/fig05_shortlist_tradeoff.pdf",
+          "sha256": "bf23fd68118da4fc515df79aafc07127ea1bceebd5838ea4d939d6d887cba7c9"
+        },
+        {
+          "path": "report/fig05_shortlist_tradeoff.svg",
+          "sha256": "d3b6f47f8a01d00a7b2bf5d64fc07300af1f4de3abd345c71a24af18eacfa095"
+        },
+        {
+          "path": "report/fig05_shortlist_tradeoff.png",
+          "sha256": "ed3db21022f88c1dd2ecdef45268ea21efc1e97a480ffbde35c26e8945100207"
+        }
+      ],
+      "plotted_source_csv": {
+        "path": "report/fig05_shortlist_tradeoff.source.csv",
+        "sha256": "0ccf16327eefc25aef126f68ddb45c2370380499d7aa06209338887346ed0858"
+      },
+      "alt_text": "Coverage-versus-pipe-length curve on the historical 44-candidate study. Shortlists of one, five and ten locations cover 32.3, 75.2 and 89.0 percent of true leaks, with increasing search extent. Length is a proxy, not measured crew workload.",
+      "long_description": "Nearest-signature inversion on the historical 45-node network with 44 candidate locations and 12 sensors, locked-test partition only (42,840 retained trials across 11 usable locked-test states). The retained curve spans shortlist sizes 1–44; markers identify k=1 and the formally retained headline sizes k=5 and k=10. k=4 is not proposed as an operating recommendation. The horizontal measure is the total length of pipes incident to at least one shortlisted node, averaged over trials: it is a search-extent proxy, not measured crew travel, cost, a connected region, or a guaranteed field survey. No confidence interval is supplied for this retained curve, so none is invented. The source study records 41 hydraulic scenario failures across all partitions; these are retained in the source ledger and are not silently relabelled as scored trials. This is a separate study from the 178-candidate result; its rates must not be combined with that study's rates.",
+      "caption_path": "report/fig05_shortlist_tradeoff.caption.json"
+    },
+    {
+      "title": "Independent hydraulic comparison under matched assumptions",
+      "caption": "Canonical historical n45/12 baseline: 45 nodal heads and 61 signed pipe flows. Identity lines denote agreement. Head is plotted as drop from the common source datum, not calibrated absolute pressure. Normalised mean head error is 0.146%: mean absolute disagreement divided by maximum absolute EPANET source-referenced head. Normalised flow L1 error is 0.0045%: summed absolute flow disagreement divided by summed absolute EPANET flow. All 61 active flow directions agree. The separate freshly constructed 12×44 sensitivity comparison has 0.201% relative Frobenius difference, but its historical saved-cache reproduction gate failed; do not describe that entire gate as passed. This validates matched steady-state demand-driven, zero-elevation Hazen–Williams equations and implementation, not field calibration or operational performance.",
+      "scope": {
+        "nodes": 45,
+        "pipes": 61,
+        "active_directions_agree": 61
+      },
+      "uncertainty": "Deterministic matched-model comparison",
+      "evidence_status": "matched-equation validation",
+      "figure_id": "fig06_hydraulic_validation",
+      "surface": "report",
+      "width_mm": 144.0,
+      "height_mm": 79.20000000000002,
+      "dpi_png": 350,
+      "canvas": "fixed physical size; no tight crop",
+      "sources": [
+        {
+          "path": "results/next_phase/external_hydraulic_validation_v1/canonical_node_comparison.csv",
+          "sha256": "2a5a3f5e86b05a3040df225cb973118b0cd3a683f11f3734be570b3c8b4bade7"
+        },
+        {
+          "path": "results/next_phase/external_hydraulic_validation_v1/canonical_pipe_comparison.csv",
+          "sha256": "2ee4544b51733dcab53d5ed8d18b433eddf9fcc2f4ef7a0df3f184068b5d6a4b"
+        },
+        {
+          "path": "results/next_phase/external_hydraulic_validation_v1/validation_summary.json",
+          "sha256": "b7c2d48c62f9821f2f59236fff81b49724ad0deabfb5e40a530a67d6b58e6357"
+        },
+        {
+          "path": "results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/validation_summary.json",
+          "sha256": "5e1717e505d8f38112624ef9d91d27abd389f28daaa881e615bacb122db7cf7b"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "report/fig06_hydraulic_validation.pdf",
+          "sha256": "f7a67014a15676c483beec858e34afa2079a5447e5e70d2451e153bac38b8ceb"
+        },
+        {
+          "path": "report/fig06_hydraulic_validation.svg",
+          "sha256": "3302b75a6d88e2c43a48909c1771d42b6f88b5ca8aa591303b5987364b6ddfd4"
+        },
+        {
+          "path": "report/fig06_hydraulic_validation.png",
+          "sha256": "94fe37a80c12fb2139834c09353f7bed4e98d2a32e8c7bb84f79249f820ab466"
+        }
+      ],
+      "plotted_source_csv": {
+        "path": "report/fig06_hydraulic_validation.source.csv",
+        "sha256": "e125b4c203dc2b74e2156dd54e87f5b03e3aa920f6ac687d95e20fac09d06eae"
+      },
+      "alt_text": "Two parity plots compare source-referenced head drop and signed flow with EPANET 2.2. Values lie close to the identity lines under matched hydraulic assumptions; the comparison does not establish field calibration.",
+      "long_description": "Canonical historical n45/12 baseline: 45 nodal heads and 61 signed pipe flows. Identity lines denote agreement. Head is plotted as drop from the common source datum, not calibrated absolute pressure. Normalised mean head error is 0.146%: mean absolute disagreement divided by maximum absolute EPANET source-referenced head. Normalised flow L1 error is 0.0045%: summed absolute flow disagreement divided by summed absolute EPANET flow. All 61 active flow directions agree. The separate freshly constructed 12×44 sensitivity comparison has 0.201% relative Frobenius difference, but its historical saved-cache reproduction gate failed; do not describe that entire gate as passed. This validates matched steady-state demand-driven, zero-elevation Hazen–Williams equations and implementation, not field calibration or operational performance.",
+      "caption_path": "report/fig06_hydraulic_validation.caption.json"
+    },
+    {
+      "title": "How far wrong are the point predictions?",
+      "caption": "Empirical cumulative distance-error distributions for P=178, using 1,296 headline trials per estimator (9 selected truth sites, 3 demand states, 5/10/20% leaks, all retained noise/repeat conditions). Distance is the stored length-weighted shortest path on the common Parent pipe network, not straight-line geographic separation or a count of reduced-network edges. The step at zero is exact-location recovery under the seeded tie rule. Failed or missing winners would remain in the denominator and beyond every finite threshold; none occurs in this retained subset. All tails are displayed. No confidence bands were recomputed: these are descriptive empirical distributions conditional on the selected sites and states.",
+      "scope": {
+        "attempted_per_estimator": 1296,
+        "valid_per_estimator": 1296,
+        "failed": 0,
+        "truth_sites": 9,
+        "states": 3
+      },
+      "uncertainty": "No confidence band displayed; empirical distribution",
+      "evidence_status": "post-hoc descriptive, retained trial rows",
+      "figure_id": "fig07_distance_error",
+      "surface": "report",
+      "width_mm": 144.0,
+      "height_mm": 82.08,
+      "dpi_png": 350,
+      "canvas": "fixed physical size; no tight crop",
+      "sources": [
+        {
+          "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+          "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+        },
+        {
+          "path": "results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json",
+          "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "report/fig07_distance_error.pdf",
+          "sha256": "d07801fdc64227079fa68bb74559d48a1003ce5cbe5c6e4ade1782305cfb622f"
+        },
+        {
+          "path": "report/fig07_distance_error.svg",
+          "sha256": "22a322bdf4c286a0c18ba24a2a0170a45b4ffdb94e2955cb8a8358b36a02d24c"
+        },
+        {
+          "path": "report/fig07_distance_error.png",
+          "sha256": "63c649a2a5f74f7bddf75e418651e824db9109486d4406209ffacd6bb35f1af2"
+        }
+      ],
+      "plotted_source_csv": {
+        "path": "report/fig07_distance_error.source.csv",
+        "sha256": "7159a0d6cb0f28018fc19ae74abff341627617d9d66151c37327fcddc8b648dc"
+      },
+      "alt_text": "Cumulative distance-error curves for linear and nonlinear methods with 178 candidates. Both show many misses near the truth and long tails up to about three kilometres, conditional on nine selected truth sites and three demand states.",
+      "long_description": "Empirical cumulative distance-error distributions for P=178, using 1,296 headline trials per estimator (9 selected truth sites, 3 demand states, 5/10/20% leaks, all retained noise/repeat conditions). Distance is the stored length-weighted shortest path on the common Parent pipe network, not straight-line geographic separation or a count of reduced-network edges. The step at zero is exact-location recovery under the seeded tie rule. Failed or missing winners would remain in the denominator and beyond every finite threshold; none occurs in this retained subset. All tails are displayed. No confidence bands were recomputed: these are descriptive empirical distributions conditional on the selected sites and states.",
+      "caption_path": "report/fig07_distance_error.caption.json"
+    }
+  ]
+}

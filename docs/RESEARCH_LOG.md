@@ -2701,3 +2701,33 @@ explicitly retained, with a pre-merge comparison. Source commits, conflict
 decisions, test results and evidence-distribution limitations are recorded in
 `docs/BRANCH_CONSOLIDATION_20261017.md`. Local revised-report work, large SNR
 payloads, both stashes and all source branches are preserved.
+
+## 2026-10-20 - Compendium submission layout
+
+Reorganised the repository for the joint research-compendium submission. No new
+experiments were run and no numerical result was changed.
+
+- The report figure and report-support packages (`final_report_figures_*`,
+  `report_support_20260928/`) moved from `results/` to
+  `results/additional_report_figures/`. All 632 files from the former locations
+  are present at the new paths. The final-report figure package moved to
+  `canvas-submissions-spar473/report_figures/`; its root resolution and
+  `input_lock.json` paths were updated, and all 67 locked inputs still match
+  their recorded SHA-256 values (`verify_all()` passes). The
+  `scripts/visual_reports/` and report-support generators were repointed to the
+  new paths, and the poster pipeline resolves the original paths still recorded
+  in retained captions.
+- `canvas-submissions-spar473/` holds the files `spar473` submitted on Canvas
+  (literature review, mid-year report, final report and declaration), the joint
+  Display Day poster, and the course handbook as reference material. The
+  compendium builder files them under `07_Canvas_Submissions/` by author.
+- Loose report-development records formerly at the repository root are in
+  `docs/archive/report_development/`, with an index from former to current
+  paths. Older provenance records keep their original path strings.
+- Completed work in the main documents is tagged with the author's UPI
+  (`spar473`, `tpil529`). The compiled project meeting notes are in
+  `compendium/project-records/meetings/`.
+- Three hash-locked inputs under `results/representation/` are stored in Git
+  with normalised line endings, so their committed bytes differ from the lock;
+  the files on disk match it. They were left unchanged because existing
+  evidence blobs are not rewritten.

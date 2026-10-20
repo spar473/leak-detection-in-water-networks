@@ -1,0 +1,272 @@
+{
+  "inspection": "All 17 exports inspected in colour, grayscale, protanopia, deuteranopia and tritanopia model previews; final physical profiles checked.",
+  "sheets": [
+    {
+      "path": "qa/report_00_colour.jpg",
+      "sha256": "a2e035d36a82290b2e08d7f79b41c7aae9a5b8696f40219ff50fc7c8e869d061",
+      "figures": [
+        "fig01_network_and_reduction",
+        "fig02_exactness_and_cost",
+        "fig04_accuracy_by_truth_group",
+        "fig05_candidate_density"
+      ],
+      "mode": "colour"
+    },
+    {
+      "path": "qa/report_00_grayscale.jpg",
+      "sha256": "2d320bf703ba528b392d651adc38b97be34860e3e6d385bef04a5b71f729d810",
+      "figures": [
+        "fig01_network_and_reduction",
+        "fig02_exactness_and_cost",
+        "fig04_accuracy_by_truth_group",
+        "fig05_candidate_density"
+      ],
+      "mode": "grayscale"
+    },
+    {
+      "path": "qa/report_00_protanopia.jpg",
+      "sha256": "d0f05915a3a9b713c0cd65f82b7fc5b80b6a54e831a0d0547c8a0ee43c30122c",
+      "figures": [
+        "fig01_network_and_reduction",
+        "fig02_exactness_and_cost",
+        "fig04_accuracy_by_truth_group",
+        "fig05_candidate_density"
+      ],
+      "mode": "protanopia"
+    },
+    {
+      "path": "qa/report_00_deuteranopia.jpg",
+      "sha256": "260dec0cde78c390f5a1cd6bc22f28e9389011edeb28c61c2c9596f3e344e140",
+      "figures": [
+        "fig01_network_and_reduction",
+        "fig02_exactness_and_cost",
+        "fig04_accuracy_by_truth_group",
+        "fig05_candidate_density"
+      ],
+      "mode": "deuteranopia"
+    },
+    {
+      "path": "qa/report_00_tritanopia_model.jpg",
+      "sha256": "9f1fa633ff84e422e74251889ca213951cbe58c557e5560252ed24dd54efae95",
+      "figures": [
+        "fig01_network_and_reduction",
+        "fig02_exactness_and_cost",
+        "fig04_accuracy_by_truth_group",
+        "fig05_candidate_density"
+      ],
+      "mode": "tritanopia_model"
+    },
+    {
+      "path": "qa/report_01_colour.jpg",
+      "sha256": "e80b68367cc925ed2e93d37177cf8312afcc353695ff38ef40c9112b00d6530a",
+      "figures": [
+        "fig07_magnitude_error",
+        "fig08_snr_accuracy",
+        "fig09_sensor_count",
+        "sfig01_site_accuracy"
+      ],
+      "mode": "colour"
+    },
+    {
+      "path": "qa/report_01_grayscale.jpg",
+      "sha256": "1a3eeac4d068906dfe10f29cf06bb0ea6fa7ced24c16be412c266b0c20fcd163",
+      "figures": [
+        "fig07_magnitude_error",
+        "fig08_snr_accuracy",
+        "fig09_sensor_count",
+        "sfig01_site_accuracy"
+      ],
+      "mode": "grayscale"
+    },
+    {
+      "path": "qa/report_01_protanopia.jpg",
+      "sha256": "7254419acc33cfac9a21430f817429e6757e3355b01003fa2c71d5fc1c5ec839",
+      "figures": [
+        "fig07_magnitude_error",
+        "fig08_snr_accuracy",
+        "fig09_sensor_count",
+        "sfig01_site_accuracy"
+      ],
+      "mode": "protanopia"
+    },
+    {
+      "path": "qa/report_01_deuteranopia.jpg",
+      "sha256": "d6e2754c9c26fb2b8e922363498b2ca8e4f0e38b775fc9c33622f088dbee87e9",
+      "figures": [
+        "fig07_magnitude_error",
+        "fig08_snr_accuracy",
+        "fig09_sensor_count",
+        "sfig01_site_accuracy"
+      ],
+      "mode": "deuteranopia"
+    },
+    {
+      "path": "qa/report_01_tritanopia_model.jpg",
+      "sha256": "a296d6ee06d0ea4c47146a61725b5a2a2b75bbcbc618cada002a987687afdfd7",
+      "figures": [
+        "fig07_magnitude_error",
+        "fig08_snr_accuracy",
+        "fig09_sensor_count",
+        "sfig01_site_accuracy"
+      ],
+      "mode": "tritanopia_model"
+    },
+    {
+      "path": "qa/report_02_colour.jpg",
+      "sha256": "dc6d0a99831a74ebb1d04e234770a2d613aae5450cb5a770261831f5faef8b35",
+      "figures": [
+        "sfig02_distance_ecdf",
+        "sfig04_historical_shortlist",
+        "sfig05_historical_epanet",
+        "sfig06_historical_solver"
+      ],
+      "mode": "colour"
+    },
+    {
+      "path": "qa/report_02_grayscale.jpg",
+      "sha256": "269598bb8b2f64be66f3bcb80398e73b73b4af69e8ff0a84987aad6544f4d17f",
+      "figures": [
+        "sfig02_distance_ecdf",
+        "sfig04_historical_shortlist",
+        "sfig05_historical_epanet",
+        "sfig06_historical_solver"
+      ],
+      "mode": "grayscale"
+    },
+    {
+      "path": "qa/report_02_protanopia.jpg",
+      "sha256": "68b0909f98ccccfd92afbe9df5f3ab0cdb22ec7f2caac50c57d476d0fe40fa76",
+      "figures": [
+        "sfig02_distance_ecdf",
+        "sfig04_historical_shortlist",
+        "sfig05_historical_epanet",
+        "sfig06_historical_solver"
+      ],
+      "mode": "protanopia"
+    },
+    {
+      "path": "qa/report_02_deuteranopia.jpg",
+      "sha256": "c2fb8723d012aa9fa3ed10aa9740d2e41ff61bfed14463b28ce025ce9fb9b2dd",
+      "figures": [
+        "sfig02_distance_ecdf",
+        "sfig04_historical_shortlist",
+        "sfig05_historical_epanet",
+        "sfig06_historical_solver"
+      ],
+      "mode": "deuteranopia"
+    },
+    {
+      "path": "qa/report_02_tritanopia_model.jpg",
+      "sha256": "17d8156f29d9fa21f62b4db5487ea121e07743ce43c1e591ec5418a20506e929",
+      "figures": [
+        "sfig02_distance_ecdf",
+        "sfig04_historical_shortlist",
+        "sfig05_historical_epanet",
+        "sfig06_historical_solver"
+      ],
+      "mode": "tritanopia_model"
+    },
+    {
+      "path": "qa/poster_00_colour.jpg",
+      "sha256": "8f0d69260f83ec93ddc26bf71c319e2fcda6c4f5da7aad3aba225b2abcb15ec9",
+      "figures": [
+        "poster01_methodology",
+        "poster02_cost_accuracy",
+        "fig05_candidate_density",
+        "fig08_snr_accuracy"
+      ],
+      "mode": "colour"
+    },
+    {
+      "path": "qa/poster_00_grayscale.jpg",
+      "sha256": "39ed1f7a8a7104033ba6fab0031af530cf02d0c9c02baa75b22171a749a40173",
+      "figures": [
+        "poster01_methodology",
+        "poster02_cost_accuracy",
+        "fig05_candidate_density",
+        "fig08_snr_accuracy"
+      ],
+      "mode": "grayscale"
+    },
+    {
+      "path": "qa/poster_00_protanopia.jpg",
+      "sha256": "194d34b6df161d2090c49dda6c17159387d65f4da163725278c5204738721d17",
+      "figures": [
+        "poster01_methodology",
+        "poster02_cost_accuracy",
+        "fig05_candidate_density",
+        "fig08_snr_accuracy"
+      ],
+      "mode": "protanopia"
+    },
+    {
+      "path": "qa/poster_00_deuteranopia.jpg",
+      "sha256": "12431d28883d710284431e2deb0afc9e27da31f6a28838f0a36857b8881752b7",
+      "figures": [
+        "poster01_methodology",
+        "poster02_cost_accuracy",
+        "fig05_candidate_density",
+        "fig08_snr_accuracy"
+      ],
+      "mode": "deuteranopia"
+    },
+    {
+      "path": "qa/poster_00_tritanopia_model.jpg",
+      "sha256": "6435ff8a86c8ede37e031080aa4afabc2164c93216a3ffd47caf93564401ac57",
+      "figures": [
+        "poster01_methodology",
+        "poster02_cost_accuracy",
+        "fig05_candidate_density",
+        "fig08_snr_accuracy"
+      ],
+      "mode": "tritanopia_model"
+    },
+    {
+      "path": "qa/poster_01_colour.jpg",
+      "sha256": "fd345ff15bf684f7057f4593df41b6560113718424da49179f3174b2df24690a",
+      "figures": [
+        "sfig01_site_accuracy"
+      ],
+      "mode": "colour"
+    },
+    {
+      "path": "qa/poster_01_grayscale.jpg",
+      "sha256": "77b74a6250ff4d48bcb28d52f7a69f8275444a6b76512381c7c9d1b8131aa6b1",
+      "figures": [
+        "sfig01_site_accuracy"
+      ],
+      "mode": "grayscale"
+    },
+    {
+      "path": "qa/poster_01_protanopia.jpg",
+      "sha256": "3c1a6e473244cd4deac5eb44a3e629e268314e0fb4da9bfbf2ce69ebaf0a9008",
+      "figures": [
+        "sfig01_site_accuracy"
+      ],
+      "mode": "protanopia"
+    },
+    {
+      "path": "qa/poster_01_deuteranopia.jpg",
+      "sha256": "55f6156583db4844d63712081c38f881f9d985fc353d5a486304c86bfc68c80a",
+      "figures": [
+        "sfig01_site_accuracy"
+      ],
+      "mode": "deuteranopia"
+    },
+    {
+      "path": "qa/poster_01_tritanopia_model.jpg",
+      "sha256": "e78e405c22602097e91fb5a58940ac19597471383ac2418b895cd7ed8cb2f15e",
+      "figures": [
+        "sfig01_site_accuracy"
+      ],
+      "mode": "tritanopia_model"
+    }
+  ],
+  "observed_layout": "No remaining clipping or legend covering the data was found in the reviewed exports; overlapping estimator results are distinguished through line, marker, hatch and direct labels.",
+  "numerical_colour_acceptance": "Pending: no numeric acceptance thresholds supplied. No exception taken.",
+  "weak_pairs": [
+    "Azure/Mahina: delta_L_star=3.618213; deutan_delta_E76=1.774704",
+    "10% estimator tie fills: delta_L_star=1.291726; tritan_delta_E76=2.469769"
+  ],
+  "document_placement": "Standalone figures reviewed; final report/poster embedding and actual column width remain for user review."
+}

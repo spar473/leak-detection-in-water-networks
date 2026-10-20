@@ -6,7 +6,7 @@ PNG, a source CSV (the exact plotted values) and a caption JSON. Plotted values
 are re-read from the drawn artists and compared with the source CSV.
 
 Originals are never modified. Fixed versions are new files in
-``results/report_support_20260928/figures/``. Run after ``report_support.py``::
+``results/additional_report_figures/report_support_20260928/figures/``. Run after ``report_support.py``::
 
     python scripts/representation_study/candidate_density/report_support_figures.py
 """

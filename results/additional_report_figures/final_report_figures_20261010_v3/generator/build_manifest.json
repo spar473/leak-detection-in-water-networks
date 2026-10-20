@@ -1,0 +1,263 @@
+{
+ "figures": {
+  "fig01_network_and_reduction": {
+   "inputs": [
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+     "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+     "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+     "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_edge_provenance.json",
+     "sha256": "58ceaf5534a70378600d7b79c4e4ce9857326e3c3b1f84a397874d528b0cc300"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduction_operations.json",
+     "sha256": "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/reduction_statistics.json",
+     "sha256": "90a16563f001bec47b0ed97ffd34891b8ba2c87342bf8f2de1636e114dde66f8"
+    },
+    {
+     "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+     "sha256": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_node_parent_crosswalk.csv",
+     "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_edge_parent_paths.csv",
+     "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "fig01_network_and_reduction.pdf",
+     "format": "pdf",
+     "sha256": "5a24a4b5bbd104a63b0a8cd3c396837eeea1914ed9650815219378fe5fe168c8"
+    },
+    {
+     "path": "fig01_network_and_reduction.svg",
+     "format": "svg",
+     "sha256": "4f8ad6bade3c0e2704effdd49e9fdcc5b178356db601d62edf60fdf00c88e0fe"
+    },
+    {
+     "path": "fig01_network_and_reduction.png",
+     "format": "png",
+     "sha256": "9780194d848ed2d7c6002eecd4ef27982474f94025ebe3fbc3db5e64d6885a75"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/fig01_network_and_reduction.csv",
+    "sha256": "43933ffdb9040e94e6d24ba55e6d059809d1f41b7131204dbef3048bd964b7db"
+   },
+   "checks": {
+    "represented_parent_pipes": 608,
+    "removed_parent_pipes": 261,
+    "staircase_matches_e5_prefix_curve": true,
+    "projection_fit_max_error_m": 0.09321539727579875
+   }
+  },
+  "fig02_exactness_and_cost": {
+   "inputs": [
+    {
+     "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+     "sha256": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee"
+    },
+    {
+     "path": "results/representation/e5_20260915/e5_forward_map_gate.json",
+     "sha256": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_exact_reduced_state_errors.csv",
+     "sha256": "723b047b0fdcdf4bf0006713aa51ddb589e9fe3f4bccf4d55786a968bb5fb839"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/parent_vs_map_reduced_state_errors.csv",
+     "sha256": "6832555de5c3086541d35ab6bcb1594b406ecc4b564aa174e0b9802ab61d91c2"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/hydraulic_comparison_summary.json",
+     "sha256": "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019"
+    },
+    {
+     "path": "results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv",
+     "sha256": "4ecc1360936c28362533c62cf52b0d43cfdec61475dfae97ee6dc33730b1965e"
+    },
+    {
+     "path": "results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json",
+     "sha256": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/runtime_summary.csv",
+     "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+    },
+    {
+     "path": "results/report_support_20260928/figures/paper/source/fig02_exactness_and_cost.csv",
+     "sha256": "8d35070b3b8e97a886b5894c9b858c7e7f538d405a05cbd5d2775dbabb9a236e"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "fig02_exactness_and_cost.pdf",
+     "format": "pdf",
+     "sha256": "2b6dc3a9c9dc44b4ec8a6982bee3a145d86775fd85196c2b308ae3feae9c1684"
+    },
+    {
+     "path": "fig02_exactness_and_cost.svg",
+     "format": "svg",
+     "sha256": "4920f946f652a03c53a435043c1c2c33ba95ae85d117ccbb9104c99660e6f0e6"
+    },
+    {
+     "path": "fig02_exactness_and_cost.png",
+     "format": "png",
+     "sha256": "a1c4729e74ec78679389088ddbbd4f017d1ca23165e9dc9c92c689bac11c1126"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/fig02_exactness_and_cost.csv",
+    "sha256": "0dc80e757d715a0f6c510ae68db6d0afe74e49379ffb0060824c6ae30c27b90d"
+   },
+   "checks": {
+    "sensor_gate_matches_report_support": true,
+    "runtime_matches_report_support": true,
+    "exact_max_336_states_m": 2.6020852139652106e-18,
+    "map_max_336_states_m": 0.3819234696722226,
+    "ratios": {
+     "nonlinear_per_trial": 139.87961983052446,
+     "linear_full_sweep": 90.7284286831643,
+     "forward_parent_exact": 75.95177551250396,
+     "forward_parent_map": 184.8398727433241
+    }
+   }
+  },
+  "sfig07_method_shortlist": {
+   "inputs": [
+    {
+     "path": "results/final_report_figures_20261007_v1/05_plotted_data/shortlist_coverage_45.csv",
+     "sha256": "511c7151ca2728a64c1333b67ef320ef1fb42aa6870075e3e069593206b50f96"
+    },
+    {
+     "path": "results/final_report_figures_20261007_v1/05_plotted_data/shortlist_coverage_179.csv",
+     "sha256": "b2205a092ca741d31aba0e82da9d47e7f3f67bf66bffd9c4c8c873d957be3d92"
+    },
+    {
+     "path": "results/final_report_figures_20261007_v1/computations/shortlist_179/rankings.npy",
+     "sha256": "ffee914a4d5eb0b27f3ba7814d580e2feb7546da35d691c148e80b8dac7dfd34"
+    },
+    {
+     "path": "results/final_report_figures_20261007_v1/computations/shortlist_179/scores.npy",
+     "sha256": "46aa10867743abd6f2a72c5f183be22eb0aa0efe58e78383be36482b74363a56"
+    },
+    {
+     "path": "results/final_report_figures_20261007_v1/computations/shortlist_179/observation_index.csv",
+     "sha256": "a875d562a1171f74c6fe5e4b5dd976114e1e5ffdc53fa17327632e5c7a7cedca"
+    },
+    {
+     "path": "results/final_report_figures_20261007_v1/computations/shortlist_179/run_config.json",
+     "sha256": "9253024e0b3de9a53bdd2f139dadc4774ee785e95e9482e6d14a477ac34c28e1"
+    },
+    {
+     "path": "results/final_report_figures_20261007_v1/computations/historical_45/repair_common_seed_order.npy",
+     "sha256": "82dfca096e6c1098dee9d80f66d5c0e66310c0af31bd18a83d5e2822fc078f5d"
+    },
+    {
+     "path": "results/final_report_figures_20261007_v1/computations/historical_45/locked_trial_index.csv.gz",
+     "sha256": "9e9c6d9ba5f7feff95e0d7e50b267e2d4df704d9b96ae7b735a9b62c9b5f3c68"
+    },
+    {
+     "path": "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/scores.npy",
+     "sha256": "5a379c5ed556068ce8ca64f8b5ecf8f2d19eb91e06c4ca808a2df85ea5cb6414"
+    },
+    {
+     "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+     "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+    },
+    {
+     "path": "data/current/titahi_bay_gloaming_hill_n45_sensors12/pipes.csv",
+     "sha256": "92433d24dc6ced6fe93a4a897b1d8560db46b2f0e171f943c68dea66e93de096"
+    },
+    {
+     "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+     "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "sfig07_method_shortlist.pdf",
+     "format": "pdf",
+     "sha256": "dd2344029f43f23c6f5c36f6c6fc41442f0c27dc1fb3748db79254d6062c4cc8"
+    },
+    {
+     "path": "sfig07_method_shortlist.svg",
+     "format": "svg",
+     "sha256": "fb3e037466904433757b6dae497764c8e02802f8c0cdc4a70f3d34117d01321c"
+    },
+    {
+     "path": "sfig07_method_shortlist.png",
+     "format": "png",
+     "sha256": "5185eb5d167a77896e6ad473a3f78f9ba95ed76fb0d14b1d7b9ef139c2e8668c"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/sfig07_method_shortlist.csv",
+    "sha256": "300587be968c2c6c931e8a64c8c6ce81e1b8b85ba7429e007b32434e95847d70"
+   },
+   "checks": {
+    "retained_hits_and_burden_reconciled_80_values": true,
+    "snr_grid_linear_equals_five_method_nearest_signature": true
+   },
+   "derived_tables": [
+    "source/sfig07_method_shortlist_curves.csv",
+    "source/sfig07_snr_grid_rank_intervals.csv"
+   ]
+  },
+  "fig09_sensor_count": {
+   "inputs": [
+    {
+     "path": "results/report_support_20260928/figures/paper/source/fig09_sensor_count.csv",
+     "sha256": "7700e35c130c106ea5e3734899abe2ee91b81263efb9365e013505933c8dc011"
+    },
+    {
+     "path": "results/report_support_20260928/tables/sensor_count_mechanism.csv",
+     "sha256": "71a14234ce6c7eae924ecbbccdb3f0db9d7b562fbafae14965a02cbef1066af3"
+    },
+    {
+     "path": "results/report_support_20260928/figures/paper/fig09_sensor_count.caption.json",
+     "sha256": "7e6bb0e33214db79ad4fda9527852ec397a72b1f1865a33d80c067b991fa1537"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "fig09_sensor_count.pdf",
+     "format": "pdf",
+     "sha256": "0233024df72c093e93050217c321a6e742ea6f67317f233261fc9137a6d90548"
+    },
+    {
+     "path": "fig09_sensor_count.svg",
+     "format": "svg",
+     "sha256": "1ca614eb8f33e511a7d9593e33147f34b1df127d99f7cd41ef1ffb8b15083b3d"
+    },
+    {
+     "path": "fig09_sensor_count.png",
+     "format": "png",
+     "sha256": "66f565e77b5314d8da46f1af5e855e92ac7e5bc15fb4c3c386146c248fdb153d"
+    }
+   ],
+   "plotted_values": {
+    "path": "source/fig09_sensor_count.csv",
+    "sha256": "b1b6efa57205206e026a307c55b144595928152bd6e2386961bbcbd15388d7d9"
+   },
+   "change_from_report_support": "x tick '12 (designed)' -> '12 (reference)' per docs/CORRECTIONS.md 2026-10-04; legend moved above panels; plotted values byte-identical to report_support source"
+  }
+ }
+}

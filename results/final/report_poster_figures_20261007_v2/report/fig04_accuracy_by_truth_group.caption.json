@@ -1,0 +1,607 @@
+{
+  "title": "Truth-site choice changes reported accuracy",
+  "caption": "Seeded accuracy and retained intervals are shown by synthetic noise level and truth-site group. Original sensor-node truths have higher top-1 recovery than the original non-sensor and newly sampled groups. truth network: original: exact-reduced (179); new: Parent (770); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: original: 4 sensor-node and 5 non-sensor sites; new: 12 stratum-R sites; 3 states; magnitudes noise: 5/10/20% leaks; σ = 0, 0.05, 0.1, 0.2, 0.5, 1 mm; denominator: original groups: n = 108 / 135 per noisy σ; new retained: n = 108 per σ; all attempted rows retained. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; top-1 tie bounds are bands; within-500 m uses seeded CIs only. Evidence status: post-hoc descriptive. The tie interval is not retained for the within-500 m metric in this source table. PN0082 sits in stratum R. The repeats are not matched between the original and follow-up studies; noiseless denominators differ from noisy denominators.",
+  "scope": {
+    "truth_network": "original: exact-reduced (179); new: Parent (770)",
+    "inversion_network": "exact-reduced (179)",
+    "candidate_pool": "full retained-node pool (P = 178)",
+    "sensors": "12-sensor reference layout",
+    "sites_states": "original: 4 sensor-node and 5 non-sensor sites; new: 12 stratum-R sites; 3 states",
+    "magnitudes_noise": "5/10/20% leaks; σ = 0, 0.05, 0.1, 0.2, 0.5, 1 mm",
+    "denominator": "original groups: n = 108 / 135 per noisy σ; new retained: n = 108 per σ; all attempted rows retained"
+  },
+  "uncertainty": "Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; top-1 tie bounds are bands; within-500 m uses seeded CIs only",
+  "evidence_status": "post-hoc descriptive",
+  "claim_ids": [
+    "P-019",
+    "P-020",
+    "P-026"
+  ],
+  "condition_tag": "original: exact-reduced (179); new: Parent (770) → exact-reduced (179) | P = full retained-node pool (P = 178) | sensors = 12-sensor reference layout",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "fig04_accuracy_by_truth_group",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 135.36,
+  "sources": [
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig04_accuracy_by_truth_group.csv",
+      "sha256": "b1bb06161c79fb6d2b1530314c4cdf1be408e85f4afa74ec5e307f59853d7d4d"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_followup_20260923/03_inference/trial_rows.csv",
+      "sha256": "589197e0868f1e8f6073d219b9f80c554d523a871481404ecbb29d3a7df09f6c"
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+      "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig04_accuracy_by_truth_group.pdf",
+      "sha256": "6ebe398d37eedf8e45c43a9cec7b5dc8cb951b377ed89bc3091755b7e105cc07"
+    },
+    {
+      "path": "report/fig04_accuracy_by_truth_group.svg",
+      "sha256": "259429b3561b0448bed703b26a2deb03b6106a6f46174ce90fdbe9a7ae8fe32a"
+    },
+    {
+      "path": "report/fig04_accuracy_by_truth_group.png",
+      "sha256": "20896a3054ea23ff3615a6be69dffe6de5359206a857b2f9772cab929f3ea419"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig04_accuracy_by_truth_group.source.csv",
+    "sha256": "314dcf4883972797a08dadc71dd1e13470a11f620197863dbb17eb54d8f7e7b5"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 8.0,
+    "texts": [
+      {
+        "text": "n = 108 per σ",
+        "font_pt": 8.7,
+        "bounds_px": [
+          128.78146061242353,
+          467.950760808381,
+          86.0,
+          12.180501302083314
+        ]
+      },
+      {
+        "text": "Top-1 accuracy (%)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          4.166999999999998,
+          336.7754465152611,
+          13.000000000000007,
+          115.953125
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          36.72255555555556,
+          296.6099179095412,
+          17.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          341.78412589642124,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          386.95833388330124,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          432.1325418701813,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.72255555555556,
+          477.30674985706133,
+          31.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "(a) Original\nsensor-node truths",
+        "font_pt": 8.7,
+        "bounds_px": [
+          63.44477777777778,
+          498.00550041010496,
+          131.0,
+          30.740885416666686
+        ]
+      },
+      {
+        "text": "n = 135 per σ",
+        "font_pt": 8.7,
+        "bounds_px": [
+          299.6189496762904,
+          467.950760808381,
+          86.0,
+          12.180501302083314
+        ]
+      },
+      {
+        "text": "(b) Original\nnon-sensor truths",
+        "font_pt": 8.7,
+        "bounds_px": [
+          234.28226684164494,
+          498.00550041010496,
+          123.00000000000003,
+          30.740885416666686
+        ]
+      },
+      {
+        "text": "n = 108 per σ",
+        "font_pt": 8.7,
+        "bounds_px": [
+          470.4564387401574,
+          467.950760808381,
+          86.0,
+          12.180501302083314
+        ]
+      },
+      {
+        "text": "(c) New retained\ntruths",
+        "font_pt": 8.7,
+        "bounds_px": [
+          405.11975590551174,
+          498.00550041010496,
+          112.0,
+          30.643717447916686
+        ]
+      },
+      {
+        "text": "n = 108 per σ",
+        "font_pt": 8.7,
+        "bounds_px": [
+          128.78146061242353,
+          242.5239761523737,
+          86.0,
+          12.180501302083343
+        ]
+      },
+      {
+        "text": "σ (mm)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          119.26596675415578,
+          35.16766666666666,
+          46.0,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          67.11034041199397,
+          53.62605425347222,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          152.10101994651126,
+          53.62605425347222,
+          18.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          210.4215930963175,
+          53.62605425347222,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "Within 500 m (%)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          4.264167968749998,
+          115.4580368592537,
+          12.902832031250007,
+          107.734375
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          36.72255555555556,
+          71.18313325353374,
+          17.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          116.35734124041382,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          161.5315492272939,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.72255555555556,
+          206.70575721417396,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.72255555555556,
+          251.87996520105406,
+          31.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "(d) Within 500 m",
+        "font_pt": 8.7,
+        "bounds_px": [
+          63.44477777777778,
+          273.7882291004519,
+          113.0,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "n = 135 per σ",
+        "font_pt": 8.7,
+        "bounds_px": [
+          299.6189496762904,
+          242.5239761523737,
+          86.0,
+          12.180501302083343
+        ]
+      },
+      {
+        "text": "σ (mm)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          290.1034558180228,
+          35.16766666666666,
+          46.0,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          237.9478294758611,
+          53.62605425347222,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          322.93850901037825,
+          53.62605425347222,
+          18.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          381.2590821601844,
+          53.62605425347222,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "(e) Within 500 m",
+        "font_pt": 8.7,
+        "bounds_px": [
+          234.28226684164494,
+          273.7882291004519,
+          112.00000000000003,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "n = 108 per σ",
+        "font_pt": 8.7,
+        "bounds_px": [
+          470.4564387401574,
+          242.5239761523737,
+          86.0,
+          12.180501302083343
+        ]
+      },
+      {
+        "text": "σ (mm)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          460.9409448818897,
+          35.16766666666666,
+          46.0,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          408.78531853972794,
+          53.62605425347222,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          493.7759980742452,
+          53.62605425347222,
+          18.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          552.0965712240514,
+          53.62605425347222,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "(f) Within 500 m",
+        "font_pt": 8.7,
+        "bounds_px": [
+          405.11975590551174,
+          273.7882291004519,
+          109.0,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "nearest-signature (linear)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          132.6468585958006,
+          10.874999999999996,
+          152.46875,
+          13.0
+        ]
+      },
+      {
+        "text": "nonlinear one-sparse",
+        "font_pt": 8.7,
+        "bounds_px": [
+          343.11560859580055,
+          10.874999999999996,
+          125.0,
+          13.0
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "P-019",
+      "P-020",
+      "P-026"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "blue",
+        "delta_L_star": 23.973321398691457,
+        "delta_E_ab_normal": 62.770290000457486,
+        "delta_E_ab_protanopia": 53.92751809749368,
+        "delta_E_ab_deuteranopia": 56.827939335385246,
+        "delta_E_ab_tritanopia_model": 31.93596939922764
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 85.67934120513765,
+        "delta_E_ab_normal": 92.68622222289551,
+        "delta_E_ab_protanopia": 87.1488336439261,
+        "delta_E_ab_deuteranopia": 89.79779322870135,
+        "delta_E_ab_tritanopia_model": 84.10933464986417
+      },
+      {
+        "a": "blue",
+        "b": "grey_navy",
+        "delta_L_star": 11.08478007057061,
+        "delta_E_ab_normal": 88.24866332059592,
+        "delta_E_ab_protanopia": 67.5777031567102,
+        "delta_E_ab_deuteranopia": 76.2884295019151,
+        "delta_E_ab_tritanopia_model": 23.413218033782993
+      },
+      {
+        "a": "blue",
+        "b": "white",
+        "delta_L_star": 68.72052253641543,
+        "delta_E_ab_normal": 122.76912037330587,
+        "delta_E_ab_protanopia": 100.67019671907418,
+        "delta_E_ab_deuteranopia": 110.15171599337954,
+        "delta_E_ab_tritanopia_model": 67.76347368404141
+      },
+      {
+        "a": "blue",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 60.41429357669689,
+        "delta_E_ab_normal": 115.73197615510036,
+        "delta_E_ab_protanopia": 93.5580909828917,
+        "delta_E_ab_deuteranopia": 103.1217976362062,
+        "delta_E_ab_tritanopia_model": 59.90551212248746
+      },
+      {
+        "a": "blue",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 61.70601980644619,
+        "delta_E_ab_normal": 111.89564042860957,
+        "delta_E_ab_protanopia": 90.10823841437373,
+        "delta_E_ab_deuteranopia": 99.61569198137911,
+        "delta_E_ab_tritanopia_model": 60.329757950833454
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "grey_navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 50.621239735875584,
+        "delta_E_ab_normal": 50.95592762355901,
+        "delta_E_ab_protanopia": 50.786048384953745,
+        "delta_E_ab_deuteranopia": 50.94179612027741,
+        "delta_E_ab_tritanopia_model": 50.558860730893294
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      },
+      {
+        "a": "white",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 7.014502729969237,
+        "delta_E_ab_normal": 11.191884794883311,
+        "delta_E_ab_protanopia": 10.863045974379949,
+        "delta_E_ab_deuteranopia": 10.992180182067198,
+        "delta_E_ab_tritanopia_model": 7.492429931246195
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 1.291726229749301,
+        "delta_E_ab_normal": 5.768845059854501,
+        "delta_E_ab_protanopia": 5.6679317088754,
+        "delta_E_ab_deuteranopia": 5.57333891954687,
+        "delta_E_ab_tritanopia_model": 2.4697687039283225
+      }
+    ]
+  },
+  "alt_text": "Seeded accuracy and retained intervals are shown by synthetic noise level and truth-site group. original: exact-reduced (179); new: Parent (770) → exact-reduced (179) | P = full retained-node pool (P = 178) | sensors = 12-sensor reference layout",
+  "long_description": "Seeded accuracy and retained intervals are shown by synthetic noise level and truth-site group. Original sensor-node truths have higher top-1 recovery than the original non-sensor and newly sampled groups. truth network: original: exact-reduced (179); new: Parent (770); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: original: 4 sensor-node and 5 non-sensor sites; new: 12 stratum-R sites; 3 states; magnitudes noise: 5/10/20% leaks; σ = 0, 0.05, 0.1, 0.2, 0.5, 1 mm; denominator: original groups: n = 108 / 135 per noisy σ; new retained: n = 108 per σ; all attempted rows retained. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; top-1 tie bounds are bands; within-500 m uses seeded CIs only. Evidence status: post-hoc descriptive. The tie interval is not retained for the within-500 m metric in this source table. PN0082 sits in stratum R. The repeats are not matched between the original and follow-up studies; noiseless denominators differ from noisy denominators.",
+  "caption_path": "report/fig04_accuracy_by_truth_group.caption.json"
+}

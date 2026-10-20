@@ -813,7 +813,7 @@ remote (a new tool for four files). A public DOI deposit (Zenodo or the
 University of Auckland's institutional Figshare) remains open if the work is
 published; the register and inventory are the file list for it.
 
-**Report-support package.** `results/report_support_20260928/` contains
+**Report-support package.** `results/additional_report_figures/report_support_20260928/` contains
 post-hoc descriptive tables and report figures built from stored rows only (no
 solve, inference, refit or rerun), with input and output SHA-256 values in its
 `manifest.json`. Regenerate it into a fresh directory; both scripts refuse to

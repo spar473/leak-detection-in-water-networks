@@ -1,0 +1,263 @@
+{
+  "title": "Historical solver comparisons",
+  "caption": "Retained paired solver contrasts compare nearest-signature with NNLS/BVLS in historical network benchmarks. The observed solver contrasts favour nearest-signature on both tested networks. truth network: historical n45 benchmark (45 nodes, 44 candidates); separate n60 companion; inversion network: same historical network(s); candidate pool: 44 in n45; 59 in the n60 companion; sensors: 12 sensors per historical benchmark; sites states: historical study-specific states and sites; magnitudes noise: historical retained configuration; separate from representation and density noise grids; denominator: each dataset: 10 usable / 12 attempted locked-test states, 2 failed retained; n45 8,620 and n60 10,740 trials per arm. Uncertainty: Retained 95% whole-state clustered paired bootstrap CIs, B = 2,000; no new resampling; frozen pilot estimates. Evidence status: historical retained appendix evidence. These historical rates are not combined with P = 178. Practical-effect thresholds for the solver pilot remain unratified. The historical saved-sensitivity cache reproduction gate fails; the matched freshly constructed sensitivity comparison does not upgrade that gate.",
+  "scope": {
+    "truth_network": "historical n45 benchmark (45 nodes, 44 candidates); separate n60 companion",
+    "inversion_network": "same historical network(s)",
+    "candidate_pool": "44 in n45; 59 in the n60 companion",
+    "sensors": "12 sensors per historical benchmark",
+    "sites_states": "historical study-specific states and sites",
+    "magnitudes_noise": "historical retained configuration; separate from representation and density noise grids",
+    "denominator": "each dataset: 10 usable / 12 attempted locked-test states, 2 failed retained; n45 8,620 and n60 10,740 trials per arm"
+  },
+  "uncertainty": "Retained 95% whole-state clustered paired bootstrap CIs, B = 2,000; no new resampling; frozen pilot estimates",
+  "evidence_status": "historical retained appendix evidence",
+  "claim_ids": [
+    "H-007",
+    "H-008"
+  ],
+  "condition_tag": "historical n45 benchmark (45 nodes, 44 candidates); separate n60 companion → same historical network(s) | P = 44 in n45; 59 in the n60 companion | sensors = 12 sensors per historical benchmark",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "sfig06_historical_solver",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 97.92000000000002,
+  "sources": [
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/solver_contrasts_all_datasets.csv",
+      "sha256": "19181af9e7b4e6c397dd3ea532992ca55e94faec8846ea697db9e1931d29c8cb"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/PREREGISTRATION.md",
+      "sha256": "5414184fe469b33a39f1adf3d8c9f28cb5ae83e7bed3c01b8dcd1e7809bff1b7"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/THRESHOLD_RATIFICATION.md",
+      "sha256": "e258bd240cd915ba68fa951d049d2cca6ff6aa61a2afacd52f2ed8e4f7be2e3a"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/pilot_states.csv",
+      "sha256": "5c9f5d710a4cc2a4a387137ce8a1c4550ce0c97f6ad234a182e1daa73916e0fe"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/pilot_states.csv",
+      "sha256": "89a857cb28adf141f7026382d7e64af0297d835e7bd71d39316fc4c064446cb8"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/summary_by_arm.csv",
+      "sha256": "e8e80d52b2db42b6c8e656b7222236b5bd4caea7df312d897fd08786e05f4ca1"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/summary_by_arm.csv",
+      "sha256": "f8e0a28537f06bf141eaa05c1116c1a8339d436df1e840d96d06a2ab039ac878"
+    },
+    {
+      "path": "data/current/titahi_bay_gloaming_hill_n60_sensors12/network.json",
+      "sha256": "7ebac991157f874f8fe6227c04d5ae98a02687ef4874dad43c3f8e95b6ab4b88"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n45_sensors12/config.json",
+      "sha256": "a115047d0e4c8cf4b6fdd7744089e02e86ab879498a5c1ffb2faee50d56b05d0"
+    },
+    {
+      "path": "results/current/solver_placement_generalisation_pilot_v1/n60_sensors12/config.json",
+      "sha256": "68ef67352c4ccc9ac2d1fe4e3dca32e27f08cc3945f27852b0a313c854baf4a6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/sfig06_historical_solver.pdf",
+      "sha256": "0199c84de4a94d7cb2425808919634f61a7453278bf44c7f221d8ebb212bbe18"
+    },
+    {
+      "path": "report/sfig06_historical_solver.svg",
+      "sha256": "d106258c33235a7324c38fdfa6fc274907854ab6b12cadc82bcf1ba7317078bd"
+    },
+    {
+      "path": "report/sfig06_historical_solver.png",
+      "sha256": "d8a38d6e8a81fe7a7bf24a795acf37b8c6e1c65254f038307560cf4c32f3836f"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/sfig06_historical_solver.source.csv",
+    "sha256": "896ade1ea7bf8116c9544f4437da9a74b8757276e18259d1001c5b49ffe199d8"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 8.0,
+    "texts": [
+      {
+        "text": "Change in within-2-hop\naccuracy (pp)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          119.59339457567802,
+          4.167000000000009,
+          141.0,
+          30.838053385416664
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          105.49869243617276,
+          40.56060894097223,
+          7.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "10",
+        "font_pt": 8.0,
+        "bounds_px": [
+          159.46220474344852,
+          40.56060894097223,
+          14.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "20",
+        "font_pt": 8.0,
+        "bounds_px": [
+          216.9257170507243,
+          40.56060894097223,
+          14.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "n45",
+        "font_pt": 8.0,
+        "bounds_px": [
+          70.167,
+          134.49146848941245,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "n60 companion",
+        "font_pt": 8.0,
+        "bounds_px": [
+          4.167000000000002,
+          294.46690286407073,
+          87.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "Change in 90th-percentile\nerror (hops)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          394.6907740048119,
+          4.167000000000009,
+          157.73437499999994,
+          30.838053385416664
+        ]
+      },
+      {
+        "text": "−8",
+        "font_pt": 8.0,
+        "bounds_px": [
+          377.4115461357845,
+          40.56060894097223,
+          16.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "−6",
+        "font_pt": 8.0,
+        "bounds_px": [
+          419.7218255129177,
+          40.56060894097223,
+          16.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "−4",
+        "font_pt": 8.0,
+        "bounds_px": [
+          462.03210489005085,
+          40.56060894097223,
+          16.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "−2",
+        "font_pt": 8.0,
+        "bounds_px": [
+          504.3423842671841,
+          40.56060894097223,
+          16.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          551.1526636443173,
+          40.56060894097223,
+          7.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "n45",
+        "font_pt": 8.0,
+        "bounds_px": [
+          353.63156692913384,
+          134.49146848941245,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "n60 companion",
+        "font_pt": 8.0,
+        "bounds_px": [
+          287.63156692913384,
+          294.46690286407073,
+          87.0,
+          11.111111111111143
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "H-007",
+      "H-008"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      }
+    ]
+  },
+  "alt_text": "Retained paired solver contrasts compare nearest-signature with NNLS/BVLS in historical network benchmarks. historical n45 benchmark (45 nodes, 44 candidates); separate n60 companion → same historical network(s) | P = 44 in n45; 59 in the n60 companion | sensors = 12 sensors per historical benchmark",
+  "long_description": "Retained paired solver contrasts compare nearest-signature with NNLS/BVLS in historical network benchmarks. The observed solver contrasts favour nearest-signature on both tested networks. truth network: historical n45 benchmark (45 nodes, 44 candidates); separate n60 companion; inversion network: same historical network(s); candidate pool: 44 in n45; 59 in the n60 companion; sensors: 12 sensors per historical benchmark; sites states: historical study-specific states and sites; magnitudes noise: historical retained configuration; separate from representation and density noise grids; denominator: each dataset: 10 usable / 12 attempted locked-test states, 2 failed retained; n45 8,620 and n60 10,740 trials per arm. Uncertainty: Retained 95% whole-state clustered paired bootstrap CIs, B = 2,000; no new resampling; frozen pilot estimates. Evidence status: historical retained appendix evidence. These historical rates are not combined with P = 178. Practical-effect thresholds for the solver pilot remain unratified. The historical saved-sensitivity cache reproduction gate fails; the matched freshly constructed sensitivity comparison does not upgrade that gate.",
+  "caption_path": "report/sfig06_historical_solver.caption.json"
+}

@@ -1,0 +1,685 @@
+{
+  "title": "A larger candidate pool lowers recovery",
+  "caption": "Seeded nested-pool accuracy is drawn as lines and markers, separately from continuous random-pool tie bands. The retained paired H1 intervals show lower top-1 recovery at the full pool for both estimators. truth network: exact-reduced (179); inversion network: exact-reduced (179); candidate pool: known-shortlist scenario (P = 9, closed world) → full retained-node pool (P = 178); random pools P = 1–178; sensors: 12-sensor reference layout; sites states: 9 selected truth sites; 3 states; magnitudes noise: 5/10/20% leaks; all 6 retained σ levels and their repeats; denominator: 1,296 attempted trials per endpoint and estimator; 50 chains at P = 20/45/90. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; seeded P178 whiskers and paired-change CIs; tie bands describe ambiguity, not sampling uncertainty; chain 5th–95th percentiles are not a confidence interval. Evidence status: H1 endpoints pre-declared; curves post-hoc descriptive. The linear P9 seeded CI is retained in the F6 k=1 source and its outcomes match point recovery on every trial. The nonlinear F6 k=1 outcomes differ on 15 P9 trials, so that CI cannot be transferred. A nonlinear seeded P9 CI and within-500 m P9 CIs remain pending; no new bootstrap is run. Fixed-nine inclusion guarantees a harder candidate comparison for a given truth but does not order every seeded point against a random-pool tie bound. Programmatically, seeded top-1 is below the random-pool lower bound only for nearest-signature (linear): P = 45, 90; nonlinear one-sparse: P = 20, 45, 90. Seeded values otherwise overlap the tie band; P178 is shared. The lines connect retained pool sizes and do not imply new seeded evaluations at intermediate P.",
+  "scope": {
+    "truth_network": "exact-reduced (179)",
+    "inversion_network": "exact-reduced (179)",
+    "candidate_pool": "known-shortlist scenario (P = 9, closed world) → full retained-node pool (P = 178); random pools P = 1–178",
+    "sensors": "12-sensor reference layout",
+    "sites_states": "9 selected truth sites; 3 states",
+    "magnitudes_noise": "5/10/20% leaks; all 6 retained σ levels and their repeats",
+    "denominator": "1,296 attempted trials per endpoint and estimator; 50 chains at P = 20/45/90"
+  },
+  "uncertainty": "Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; seeded P178 whiskers and paired-change CIs; tie bands describe ambiguity, not sampling uncertainty; chain 5th–95th percentiles are not a confidence interval",
+  "evidence_status": "H1 endpoints pre-declared; curves post-hoc descriptive",
+  "claim_ids": [
+    "P-001",
+    "P-002",
+    "P-003",
+    "P-004",
+    "P-005",
+    "P-006"
+  ],
+  "condition_tag": "exact→exact | P = 9–178 | sensors = 12",
+  "status": "partial",
+  "pending_items": [
+    "Nonlinear seeded P9 endpoint CI and within-500 m P9 CIs are not retained for these metrics; no new bootstrap authorised"
+  ],
+  "figure_id": "fig05_candidate_density",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 148.32000000000002,
+  "sources": [
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/curves.csv",
+      "sha256": "6cd4a09fac0a9559475a6684ef0f1aa3bd2bb6ebcfecd24d219af43b68295370"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/05_rung_slices/slices_long.csv.gz",
+      "sha256": "fe45422874afa2a003a69df442d56802d4eddd4a6d7f52acadf155601a5a612b"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/point_top1_per_chain.csv",
+      "sha256": "83591d12427684832e99dbb5d7995e7b78ac60c3f858feb4d6c09925a312d515"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json",
+      "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/shortlist_curve.csv",
+      "sha256": "e59362eecd9f210559a0f01b6f212d436fd3fe2e7496ccbd50aacd38f238b21d"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/distance_thresholds.csv",
+      "sha256": "71283aeeedfd8309ec8c54d37c409ad0b404ce147b93f1fb2721c256a19ea45e"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig05_candidate_density.csv",
+      "sha256": "12c92ebb524257926dcb97ff5b50dc5a66abb04d686c6d22dfce84a35f2d4ba4"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/source/fig06_coverage_burden.csv",
+      "sha256": "259f3a53f704a5388722855f96f9fbaa7a179d80dd054ac0d5d41793c8f1a308"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv",
+      "sha256": "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig05_candidate_density.pdf",
+      "sha256": "a285981d4218613737c39276703b9bffaedc3842a0473ecaa63526c876098077"
+    },
+    {
+      "path": "report/fig05_candidate_density.svg",
+      "sha256": "d3062469a106458fcfa269e1209a52e0da52953b692d06f9c0b10e69ed24ff34"
+    },
+    {
+      "path": "report/fig05_candidate_density.png",
+      "sha256": "926b927b7921b2cedde4e10fe43ad6629e2aa03667ff0ba4b3c79a0780e27b24"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig05_candidate_density.source.csv",
+    "sha256": "219c1e3fa8d822e5ba95ef883a72a8622087cfebc0962b2bf500aadfee67093b"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 8.0,
+    "texts": [
+      {
+        "text": "Chance: 1/P",
+        "font_pt": 8.7,
+        "bounds_px": [
+          210.21210123919099,
+          511.52223475052574,
+          72.0,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "n = 1,296 / pool / estimator",
+        "font_pt": 8.7,
+        "bounds_px": [
+          385.0843031430886,
+          537.0140097858138,
+          168.0,
+          13.0
+        ]
+      },
+      {
+        "text": "1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          153.88922222222223,
+          391.31671277664367,
+          7.0,
+          11.111111111111086
+        ]
+      },
+      {
+        "text": "9",
+        "font_pt": 8.0,
+        "bounds_px": [
+          321.333787066274,
+          391.31671277664367,
+          7.0,
+          11.111111111111086
+        ]
+      },
+      {
+        "text": "20",
+        "font_pt": 8.0,
+        "bounds_px": [
+          378.6859070984956,
+          391.31671277664367,
+          14.0,
+          11.111111111111086
+        ]
+      },
+      {
+        "text": "45",
+        "font_pt": 8.0,
+        "bounds_px": [
+          440.4847139086098,
+          391.31671277664367,
+          14.0,
+          11.111111111111086
+        ]
+      },
+      {
+        "text": "90",
+        "font_pt": 8.0,
+        "bounds_px": [
+          493.30759292557855,
+          391.31671277664367,
+          14.0,
+          11.111111111111086
+        ]
+      },
+      {
+        "text": "178",
+        "font_pt": 8.0,
+        "bounds_px": [
+          541.7789848092689,
+          391.31671277664367,
+          21.0,
+          11.111111111111086
+        ]
+      },
+      {
+        "text": "Top-1 accuracy (%)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          98.11144444444444,
+          426.73346449199636,
+          13.0,
+          115.95312499999994
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          130.667,
+          408.0240448856412,
+          17.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          123.667,
+          442.5764167342219,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          123.667,
+          477.12878858280254,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          123.667,
+          511.68116043138315,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          116.667,
+          546.2335322799639,
+          31.0,
+          11.111111111111086
+        ]
+      },
+      {
+        "text": "(a) Seeded line / random-pool tie band",
+        "font_pt": 8.7,
+        "bounds_px": [
+          157.38922222222223,
+          566.7700078740157,
+          262.0,
+          13.0
+        ]
+      },
+      {
+        "text": "n = 1,296 / pool / estimator",
+        "font_pt": 8.7,
+        "bounds_px": [
+          385.0843031430886,
+          340.2267146884417,
+          168.0,
+          13.0
+        ]
+      },
+      {
+        "text": "Chain 5–95%: not a CI",
+        "font_pt": 8.7,
+        "bounds_px": [
+          169.50233694428957,
+          232.77671362832018,
+          134.00000000000003,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "Candidate pool size P (log scale)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          262.7744675900112,
+          175.97386212371583,
+          193.0,
+          13.0
+        ]
+      },
+      {
+        "text": "1",
+        "font_pt": 8.0,
+        "bounds_px": [
+          153.88922222222223,
+          194.52941767927138,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "9",
+        "font_pt": 8.0,
+        "bounds_px": [
+          321.333787066274,
+          194.52941767927138,
+          7.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "20",
+        "font_pt": 8.0,
+        "bounds_px": [
+          378.6859070984956,
+          194.52941767927138,
+          14.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "45",
+        "font_pt": 8.0,
+        "bounds_px": [
+          440.4847139086098,
+          194.52941767927138,
+          14.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "90",
+        "font_pt": 8.0,
+        "bounds_px": [
+          493.30759292557855,
+          194.52941767927138,
+          14.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "178",
+        "font_pt": 8.0,
+        "bounds_px": [
+          541.7789848092689,
+          194.52941767927138,
+          21.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "Within 500 m (%)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          98.20861241319444,
+          234.05554439462418,
+          12.90283203125,
+          107.734375
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          130.667,
+          211.23674978826895,
+          17.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          123.667,
+          245.78912163684964,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          123.667,
+          280.34149348543036,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          123.667,
+          314.893865334011,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          116.667,
+          349.4462371825917,
+          31.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "(b) Seeded line / random-pool tie band",
+        "font_pt": 8.7,
+        "bounds_px": [
+          157.38922222222223,
+          369.9827127766436,
+          263.0,
+          13.0
+        ]
+      },
+      {
+        "text": "Seeded top-1 change: P = 178 − P = 9 (pp)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          225.27446759001123,
+          4.166999999999973,
+          268.0,
+          13.0
+        ]
+      },
+      {
+        "text": "−35",
+        "font_pt": 8.0,
+        "bounds_px": [
+          191.51004390273556,
+          22.722555555555527,
+          23.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "−30",
+        "font_pt": 8.0,
+        "bounds_px": [
+          240.0523960356956,
+          22.722555555555527,
+          23.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "−25",
+        "font_pt": 8.0,
+        "bounds_px": [
+          288.5947481686556,
+          22.722555555555527,
+          23.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "−20",
+        "font_pt": 8.0,
+        "bounds_px": [
+          337.13710030161565,
+          22.722555555555527,
+          23.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "−15",
+        "font_pt": 8.0,
+        "bounds_px": [
+          385.67945243457564,
+          22.722555555555527,
+          23.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "−10",
+        "font_pt": 8.0,
+        "bounds_px": [
+          434.2218045675357,
+          22.722555555555527,
+          23.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "−5",
+        "font_pt": 8.0,
+        "bounds_px": [
+          486.26415670049573,
+          22.722555555555527,
+          16.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          539.3065088334557,
+          22.722555555555527,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "nearest-signature (linear)",
+        "font_pt": 8.0,
+        "bounds_px": [
+          4.167000000000002,
+          61.78261136426228,
+          143.5,
+          11.669270833333329
+        ]
+      },
+      {
+        "text": "nonlinear one-sparse",
+        "font_pt": 8.0,
+        "bounds_px": [
+          27.667,
+          112.57459798167578,
+          120.0,
+          11.669270833333329
+        ]
+      },
+      {
+        "text": "(c) Paired H1 CIs",
+        "font_pt": 8.7,
+        "bounds_px": [
+          157.38922222222223,
+          154.73703009246586,
+          110.67187499999997,
+          12.90283203125
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "P-001",
+      "P-002",
+      "P-003",
+      "P-004",
+      "P-005",
+      "P-006"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "blue",
+        "delta_L_star": 23.973321398691457,
+        "delta_E_ab_normal": 62.770290000457486,
+        "delta_E_ab_protanopia": 53.92751809749368,
+        "delta_E_ab_deuteranopia": 56.827939335385246,
+        "delta_E_ab_tritanopia_model": 31.93596939922764
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 85.67934120513765,
+        "delta_E_ab_normal": 92.68622222289551,
+        "delta_E_ab_protanopia": 87.1488336439261,
+        "delta_E_ab_deuteranopia": 89.79779322870135,
+        "delta_E_ab_tritanopia_model": 84.10933464986417
+      },
+      {
+        "a": "blue",
+        "b": "grey_navy",
+        "delta_L_star": 11.08478007057061,
+        "delta_E_ab_normal": 88.24866332059592,
+        "delta_E_ab_protanopia": 67.5777031567102,
+        "delta_E_ab_deuteranopia": 76.2884295019151,
+        "delta_E_ab_tritanopia_model": 23.413218033782993
+      },
+      {
+        "a": "blue",
+        "b": "white",
+        "delta_L_star": 68.72052253641543,
+        "delta_E_ab_normal": 122.76912037330587,
+        "delta_E_ab_protanopia": 100.67019671907418,
+        "delta_E_ab_deuteranopia": 110.15171599337954,
+        "delta_E_ab_tritanopia_model": 67.76347368404141
+      },
+      {
+        "a": "blue",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 60.41429357669689,
+        "delta_E_ab_normal": 115.73197615510036,
+        "delta_E_ab_protanopia": 93.5580909828917,
+        "delta_E_ab_deuteranopia": 103.1217976362062,
+        "delta_E_ab_tritanopia_model": 59.90551212248746
+      },
+      {
+        "a": "blue",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 61.70601980644619,
+        "delta_E_ab_normal": 111.89564042860957,
+        "delta_E_ab_protanopia": 90.10823841437373,
+        "delta_E_ab_deuteranopia": 99.61569198137911,
+        "delta_E_ab_tritanopia_model": 60.329757950833454
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "grey_navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 50.621239735875584,
+        "delta_E_ab_normal": 50.95592762355901,
+        "delta_E_ab_protanopia": 50.786048384953745,
+        "delta_E_ab_deuteranopia": 50.94179612027741,
+        "delta_E_ab_tritanopia_model": 50.558860730893294
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      },
+      {
+        "a": "white",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 7.014502729969237,
+        "delta_E_ab_normal": 11.191884794883311,
+        "delta_E_ab_protanopia": 10.863045974379949,
+        "delta_E_ab_deuteranopia": 10.992180182067198,
+        "delta_E_ab_tritanopia_model": 7.492429931246195
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 1.291726229749301,
+        "delta_E_ab_normal": 5.768845059854501,
+        "delta_E_ab_protanopia": 5.6679317088754,
+        "delta_E_ab_deuteranopia": 5.57333891954687,
+        "delta_E_ab_tritanopia_model": 2.4697687039283225
+      }
+    ]
+  },
+  "alt_text": "Seeded nested-pool accuracy is drawn as lines and markers, separately from continuous random-pool tie bands. exact→exact | P = 9–178 | sensors = 12",
+  "long_description": "Seeded nested-pool accuracy is drawn as lines and markers, separately from continuous random-pool tie bands. The retained paired H1 intervals show lower top-1 recovery at the full pool for both estimators. truth network: exact-reduced (179); inversion network: exact-reduced (179); candidate pool: known-shortlist scenario (P = 9, closed world) → full retained-node pool (P = 178); random pools P = 1–178; sensors: 12-sensor reference layout; sites states: 9 selected truth sites; 3 states; magnitudes noise: 5/10/20% leaks; all 6 retained σ levels and their repeats; denominator: 1,296 attempted trials per endpoint and estimator; 50 chains at P = 20/45/90. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; seeded P178 whiskers and paired-change CIs; tie bands describe ambiguity, not sampling uncertainty; chain 5th–95th percentiles are not a confidence interval. Evidence status: H1 endpoints pre-declared; curves post-hoc descriptive. The linear P9 seeded CI is retained in the F6 k=1 source and its outcomes match point recovery on every trial. The nonlinear F6 k=1 outcomes differ on 15 P9 trials, so that CI cannot be transferred. A nonlinear seeded P9 CI and within-500 m P9 CIs remain pending; no new bootstrap is run. Fixed-nine inclusion guarantees a harder candidate comparison for a given truth but does not order every seeded point against a random-pool tie bound. Programmatically, seeded top-1 is below the random-pool lower bound only for nearest-signature (linear): P = 45, 90; nonlinear one-sparse: P = 20, 45, 90. Seeded values otherwise overlap the tie band; P178 is shared. The lines connect retained pool sizes and do not imply new seeded evaluations at intermediate P.",
+  "caption_path": "report/fig05_candidate_density.caption.json"
+}

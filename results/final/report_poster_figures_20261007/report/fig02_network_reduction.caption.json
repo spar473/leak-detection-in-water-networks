@@ -1,0 +1,74 @@
+{
+  "title": "Two network reductions with different fidelity",
+  "caption": "Parent (770 nodes, 869 pipes), Exact (179 nodes, 259 equivalent links), and the separate approximate Map arm (45 nodes, 61 links) at common spatial scale. Exact is drawn using its contributing Parent pipe segments; other edges are schematic endpoint connections, not surveyed pipe alignments. Exact and Map both descend from Parent. Exact removes 76.8% of nodes. Across 336 controlled states the retained maximum head discrepancy is 2.602e-18 m, with no measured primary localisation cost in the retained closeout. Bars are median times for a matched 40-solve forward workload over three repetitions; Exact is 75.95× faster. This is a forward workload, separate from inverse-estimator trials and the later full linear pipeline. Map is faster but not hydraulically equivalent. GIS context and synthetic experimental roles do not establish field calibration.",
+  "scope": {
+    "hydraulic_validation": "336 controlled states",
+    "runtime": "40 solves per suite; 3 repetitions per arm"
+  },
+  "uncertainty": "Runtime medians; no sampling confidence interval",
+  "evidence_status": "retained evidence",
+  "figure_id": "fig02_network_reduction",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 135.36,
+  "dpi_png": 350,
+  "canvas": "fixed physical size; no tight crop",
+  "sources": [
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+      "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+      "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+      "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_pipes.csv",
+      "sha256": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_node_parent_crosswalk.csv",
+      "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_edge_parent_paths.csv",
+      "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/parent_experiment_definition.json",
+      "sha256": "9ca4e2cdd41b25c3fcf11ad7f98a8a2ba8e371914a998de23ac80de0473047ce"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/runtime_summary.csv",
+      "sha256": "62615902311e019f467f7e451453aa3316d170c94f161e28462816ec0a341894"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/phase9_decision/exact_parent_closeout.csv",
+      "sha256": "72ed238442fd8027b25734fe5562152dd40a386580bc9c7bb1ff7e9d1a5aff69"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/fig02_network_reduction.pdf",
+      "sha256": "b2acd83b031450d25e4c9ec5c51c9924f1077a2ba44b2a469a9ec48531e48857"
+    },
+    {
+      "path": "report/fig02_network_reduction.svg",
+      "sha256": "f02eebb768b36751b549b51c28c3b52801b1287156a91dd5f1218c9c1f66d93e"
+    },
+    {
+      "path": "report/fig02_network_reduction.png",
+      "sha256": "fac137399e3103011bb14f157397f96f2572976aacbe50e8e4ec6ff7c000b72d"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/fig02_network_reduction.source.csv",
+    "sha256": "17b74582dc69ed2cbe8ef41626c1e2c9d4d8b6eaa5121ec4c429b57137ab30d3"
+  },
+  "alt_text": "Three network maps at a common scale, with sensors and selected leak sites. Parent has 770 nodes, Exact 179, and the separate approximate Map 45. A matched forward benchmark shows Exact about 76 times faster than Parent.",
+  "long_description": "Parent (770 nodes, 869 pipes), Exact (179 nodes, 259 equivalent links), and the separate approximate Map arm (45 nodes, 61 links) at common spatial scale. Exact is drawn using its contributing Parent pipe segments; other edges are schematic endpoint connections, not surveyed pipe alignments. Exact and Map both descend from Parent. Exact removes 76.8% of nodes. Across 336 controlled states the retained maximum head discrepancy is 2.602e-18 m, with no measured primary localisation cost in the retained closeout. Bars are median times for a matched 40-solve forward workload over three repetitions; Exact is 75.95× faster. This is a forward workload, separate from inverse-estimator trials and the later full linear pipeline. Map is faster but not hydraulically equivalent. GIS context and synthetic experimental roles do not establish field calibration."
+}

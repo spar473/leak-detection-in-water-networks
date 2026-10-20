@@ -1,0 +1,33 @@
+{
+  "protected_package_files_unchanged": 621,
+  "retained_inputs_verified": 24,
+  "external_manuscript_files_unchanged": 266,
+  "all_four_source_csvs_byte_identical": true,
+  "approved_F2_B_pdf_byte_identical": true,
+  "fig08_snr_accuracy_points_and_intervals_verified": 136,
+  "fig06_coverage_burden_points_and_intervals_verified": 98,
+  "all_17_shared_noisy_bin_trial_and_site_counts_verified": true,
+  "formal_H1_values_retained": {
+    "linear_nearest_signature": {
+      "macro_difference": -0.25462962962962954,
+      "ci_low": -0.37808641975308643,
+      "ci_high": -0.13348765432098764
+    },
+    "nonlinear_one_sparse": {
+      "macro_difference": -0.19058641975308643,
+      "ci_low": -0.2870370370370371,
+      "ci_high": -0.09953703703703706
+    }
+  },
+  "new_svg_palette_and_vector_checks_pass": true,
+  "all_four_figures_144mm_vector_PDFs": true,
+  "review_proof_caption_glyphs_verified": true,
+  "minimum_8pt_figure_text_no_clipping_or_text_overlap": true,
+  "all_three_12pt_Times_manuscript_builds_pass": true,
+  "no_simulation_fit_scoring_or_bootstrap_executed": true,
+  "F2_F5_all_three_exports_byte_identical_to_stage2": true,
+  "F8_final_interval_and_separate_noiseless_label_verified": true,
+  "F8_table_minimum_ink_gap_mm": 0.5845892857142827,
+  "F6_P9_k9_coverage_equals_1_verified": true,
+  "all_plotted_artist_coordinates_and_axis_limits_unchanged": true
+}

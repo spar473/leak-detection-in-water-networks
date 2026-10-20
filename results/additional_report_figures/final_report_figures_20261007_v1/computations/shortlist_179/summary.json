@@ -1,0 +1,20 @@
+{
+  "gates": {
+    "243_observations": true,
+    "all_rankings_valid_permutations": true,
+    "safe_integer_dtype": true,
+    "noise_hashes": true,
+    "magnitudes": true,
+    "observation_norm": true,
+    "nearest_scores": true,
+    "nearest_rank_arrays": true,
+    "nearest_points": true,
+    "all_numerical_fits": true
+  },
+  "failed_method_observations": 0,
+  "elapsed_seconds": 5.579153400030918,
+  "new_hydraulic_solves": 0,
+  "planned_method_observations": 1215,
+  "all_gates_passed": true,
+  "bvls_audit_correction": "Strict x>0 produced 94 floating-bound false failures. Activity tolerance = 64*float64_eps*max(abs(x)); same 1e-6 relative KKT threshold. Initial reading retained; scores and ranks unchanged; no fits rerun."
+}

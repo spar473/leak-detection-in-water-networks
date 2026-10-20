@@ -180,16 +180,11 @@ results/**/*.db-journal
 **/*archive*/
 **/*archive*/**
 
-# Documentation archives that must stay versioned: the frozen protocol
-# authorities (repository maintenance requires them) and the historical
-# report-development and Stage 0 records relocated from the repository root.
+# Frozen documentation contracts are the sole archive exception: repository
+# maintenance requires these protocol authorities to stay versioned.
 !docs/archive/
 !docs/archive/frozen_validation/
 !docs/archive/frozen_validation/**
-!docs/archive/report_development/
-!docs/archive/report_development/**
-!docs/archive/representation_study/
-!docs/archive/representation_study/**
 *.log
 .mplconfig/
 
@@ -258,3 +253,16 @@ results/candidate_density/snr_detectability_20260926_v2/05_analysis/raw_random17
 # E5 closeout records cited by docs/CORRECTIONS.md (pre-writing consolidation, 2026-10-04).
 !docs/archive/E5_CLOSEOUT.md
 !docs/archive/E5_INTERPRETATION_NOTE.md
+
+# Operating-system metadata files never belong in the repository.
+desktop.ini
+Thumbs.db
+
+# Report figure and report-support packages relocated to results/additional_report_figures/
+# are versioned in full: the figure input lock and package manifests hash their tables,
+# manifests and rendered figures. Run logs stay ignored under the global *.log rule.
+!results/additional_report_figures/**/*.csv
+!results/additional_report_figures/**/*.json
+!results/additional_report_figures/**/*.png
+!results/additional_report_figures/**/*.svg
+!results/additional_report_figures/**/*.html

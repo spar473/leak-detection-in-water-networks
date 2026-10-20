@@ -1,0 +1,19 @@
+{
+  "targeted_pytest": {
+    "command": "python -m pytest tests/test_p4p_figure_style.py tests/test_report_paper_figures.py -q",
+    "passed": 21,
+    "failed": 0
+  },
+  "targeted_ruff": {
+    "command": "python -m ruff check scripts/visual_reports/finalize_section4_figures.py",
+    "exit_code": 0
+  },
+  "full_ruff": {
+    "findings": 623,
+    "new_script_findings": 0,
+    "detail": "ruff_full.json"
+  },
+  "git_diff_check": "passed",
+  "branch": "s2-research-final",
+  "full_pytest": "Not run: it executes hydraulic/inverse calculations; user prohibits experiment reruns."
+}

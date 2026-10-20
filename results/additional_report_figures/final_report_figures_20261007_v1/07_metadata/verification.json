@@ -1,0 +1,44 @@
+{
+  "focused_pytest": {
+    "command": "python -m pytest tests/test_legacy_poster_package.py tests/test_point_set_estimation.py tests/test_localisation_validation.py --basetemp=.tmp/pytest_legacy_poster_final_20261008 -q",
+    "passed": 77,
+    "failed": 0
+  },
+  "new_source_ruff": {
+    "passed": true,
+    "issue_count": 0
+  },
+  "repository_ruff": {
+    "passed": false,
+    "issue_count": 623,
+    "new_source_issue_count": 0,
+    "findings": "07_metadata/repository_lint_findings.json"
+  },
+  "full_pytest": {
+    "run": false,
+    "reason": "Verification was scoped to the approved figure package and its ranking/solver contracts; unrelated research-pipeline tests were not run in this delivery."
+  },
+  "package_qa": {
+    "passed": true,
+    "check_count": 200
+  },
+  "notebook": {
+    "fresh_kernel": true,
+    "cells": 24,
+    "code_cells": 12,
+    "embedded_figures": 8,
+    "experiment_calls": 0
+  },
+  "visual_review": {
+    "contact_sheet_colour": true,
+    "contact_sheet_grayscale": true,
+    "actual_notebook_outputs": true,
+    "poster_shortlist_and_pool": true
+  },
+  "tracked_git_diff_check": {
+    "passed": true,
+    "tracked_diff_empty": true
+  },
+  "commit_performed": false,
+  "push_performed": false
+}

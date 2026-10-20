@@ -3,7 +3,7 @@
 Post-hoc descriptive. No hydraulic solve, inference, refit or rerun. Every
 number is computed at run time from a retained file whose SHA-256 is recorded
 in the package ``manifest.json``. Existing result packages are read-only; the
-single output package is ``results/report_support_20260928/``.
+single output package is ``results/additional_report_figures/report_support_20260928/``.
 
 Uncertainty uses the retained hierarchy of ``research_pipeline.hierarchical_bootstrap``
 (``build_nested_index`` / ``resample_indices``; B = 2,000, seed 20260802,
@@ -43,7 +43,7 @@ from research_pipeline.hierarchical_bootstrap import (  # noqa: E402
     resample_indices,
 )
 
-OUT = ROOT / "results/report_support_20260928"
+OUT = ROOT / "results/additional_report_figures/report_support_20260928"
 CD = ROOT / "results/candidate_density"
 SNR = CD / "snr_detectability_20260926_v2"
 P178 = CD / "candidate_density_20260921"
@@ -952,7 +952,7 @@ def run(out: Path) -> dict:
     checks.to_csv(check_path, index=False, lineterminator="\n")
     outputs[rel(check_path)] = sha256(check_path)
     manifest = {
-        "package": "results/report_support_20260928",
+        "package": "results/additional_report_figures/report_support_20260928",
         "brief": "report_kit/code_agent_brief_2026-09-28.md (Claude project doc)",
         "evidence_status": POSTHOC,
         "purpose": "Report-support tables and figures from stored rows only; no solves, inference, refits or reruns",

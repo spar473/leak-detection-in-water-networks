@@ -1,0 +1,448 @@
+{
+  "title": "Historical n45 hydraulic agreement",
+  "caption": "Historical n45 nodal heads and pipe flows are compared with matched EPANET equations. The retained comparison supports equation-level hydraulic agreement under the matched assumptions. truth network: historical n45 benchmark (45 nodes, 44 candidates); inversion network: same historical network(s); candidate pool: 44 in n45; sensors: 12 sensors per historical benchmark; sites states: historical study-specific states and sites; magnitudes noise: historical retained configuration; separate from representation and density noise grids; denominator: 45 nodal heads; 61 signed pipe flows; deterministic matched baseline. Uncertainty: None; deterministic matched-equation validation. Evidence status: historical retained appendix evidence. These historical rates are not combined with P = 178. Practical-effect thresholds for the solver pilot remain unratified. The historical saved-sensitivity cache reproduction gate fails; the matched freshly constructed sensitivity comparison does not upgrade that gate.",
+  "scope": {
+    "truth_network": "historical n45 benchmark (45 nodes, 44 candidates)",
+    "inversion_network": "same historical network(s)",
+    "candidate_pool": "44 in n45",
+    "sensors": "12 sensors per historical benchmark",
+    "sites_states": "historical study-specific states and sites",
+    "magnitudes_noise": "historical retained configuration; separate from representation and density noise grids",
+    "denominator": "45 nodal heads; 61 signed pipe flows; deterministic matched baseline"
+  },
+  "uncertainty": "None; deterministic matched-equation validation",
+  "evidence_status": "historical retained appendix evidence",
+  "claim_ids": [
+    "M-009"
+  ],
+  "condition_tag": "historical n45 benchmark (45 nodes, 44 candidates) → same historical network(s) | P = 44 in n45 | sensors = 12 sensors per historical benchmark",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "sfig05_historical_epanet",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 97.92000000000002,
+  "sources": [
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1/canonical_node_comparison.csv",
+      "sha256": "2a5a3f5e86b05a3040df225cb973118b0cd3a683f11f3734be570b3c8b4bade7"
+    },
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1/canonical_pipe_comparison.csv",
+      "sha256": "2ee4544b51733dcab53d5ed8d18b433eddf9fcc2f4ef7a0df3f184068b5d6a4b"
+    },
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1/validation_summary.json",
+      "sha256": "b7c2d48c62f9821f2f59236fff81b49724ad0deabfb5e40a530a67d6b58e6357"
+    },
+    {
+      "path": "results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/validation_summary.json",
+      "sha256": "5e1717e505d8f38112624ef9d91d27abd389f28daaa881e615bacb122db7cf7b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/sfig05_historical_epanet.pdf",
+      "sha256": "cc8a2765d8d18ddaefa4a48000a034496656b289231cd6d71d770855edb0a633"
+    },
+    {
+      "path": "report/sfig05_historical_epanet.svg",
+      "sha256": "67400c2a9454b6d3d9876080ee640e01b9ae774f8d847c04a02696ce1c41db0b"
+    },
+    {
+      "path": "report/sfig05_historical_epanet.png",
+      "sha256": "ebcf101adcb3cd7f7a9b4252e3a034eef9e6bf63c5941988b160ae03114f5b9f"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/sfig05_historical_epanet.source.csv",
+    "sha256": "c90ee75e1b5780fed36170dbae3df6cc42151e64a8d0b6344325ef26dd1d9176"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 8.0,
+    "texts": [
+      {
+        "text": "Local model\nSource-referenced head drop (m)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          71.4869924238136,
+          4.167000000000009,
+          201.9375,
+          30.740885416666664
+        ]
+      },
+      {
+        "text": "0.000",
+        "font_pt": 8.0,
+        "bounds_px": [
+          67.28339885355376,
+          40.46344097222223,
+          32.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0.025",
+        "font_pt": 8.0,
+        "bounds_px": [
+          113.03897155734026,
+          40.46344097222223,
+          32.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0.050",
+        "font_pt": 8.0,
+        "bounds_px": [
+          158.79454426112676,
+          40.46344097222223,
+          32.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0.075",
+        "font_pt": 8.0,
+        "bounds_px": [
+          204.55011696491326,
+          40.46344097222223,
+          32.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0.100",
+        "font_pt": 8.0,
+        "bounds_px": [
+          250.30568966869976,
+          40.46344097222223,
+          32.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "EPANET 2.2\nSource-referenced head drop (m)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          4.167000000000002,
+          109.10204266458885,
+          29.92138671875,
+          201.9375
+        ]
+      },
+      {
+        "text": "0.00",
+        "font_pt": 8.0,
+        "bounds_px": [
+          39.64394227430556,
+          67.93149409324545,
+          25.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.02",
+        "font_pt": 8.0,
+        "bounds_px": [
+          39.64394227430556,
+          123.45005626715914,
+          25.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.04",
+        "font_pt": 8.0,
+        "bounds_px": [
+          39.64394227430556,
+          178.96861844107286,
+          25.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.06",
+        "font_pt": 8.0,
+        "bounds_px": [
+          39.64394227430556,
+          234.48718061498656,
+          25.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.08",
+        "font_pt": 8.0,
+        "bounds_px": [
+          39.64394227430556,
+          290.00574278890025,
+          25.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "0.10",
+        "font_pt": 8.0,
+        "bounds_px": [
+          39.64394227430556,
+          345.5243049628139,
+          25.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "(a) Heads",
+        "font_pt": 8.7,
+        "bounds_px": [
+          74.36616449652779,
+          368.4419789923721,
+          64.00000000000001,
+          12.90283203125
+        ]
+      },
+      {
+        "text": "Local model\nSigned pipe flow (L/s)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          394.9259845992808,
+          4.167000000000009,
+          132.0,
+          30.740885416666664
+        ]
+      },
+      {
+        "text": "−0.50",
+        "font_pt": 8.0,
+        "bounds_px": [
+          346.4673914711375,
+          40.46344097222223,
+          34.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "−0.25",
+        "font_pt": 8.0,
+        "bounds_px": [
+          393.16733965411845,
+          40.46344097222223,
+          34.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0.00",
+        "font_pt": 8.0,
+        "bounds_px": [
+          444.36728783709935,
+          40.46344097222223,
+          25.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0.25",
+        "font_pt": 8.0,
+        "bounds_px": [
+          491.06723602008026,
+          40.46344097222223,
+          25.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "0.50",
+        "font_pt": 8.0,
+        "bounds_px": [
+          537.7671842030612,
+          40.46344097222223,
+          25.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "EPANET 2.2\nSigned pipe flow (L/s)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          290.6372421754671,
+          144.07079266458885,
+          29.92138671875,
+          132.0
+        ]
+      },
+      {
+        "text": "−0.4",
+        "font_pt": 8.0,
+        "bounds_px": [
+          326.11418444977267,
+          83.69582877751223,
+          27.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "−0.2",
+        "font_pt": 8.0,
+        "bounds_px": [
+          326.11418444977267,
+          140.36027036368023,
+          27.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          335.11418444977267,
+          197.02471194984827,
+          18.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "0.2",
+        "font_pt": 8.0,
+        "bounds_px": [
+          335.11418444977267,
+          253.68915353601625,
+          18.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "0.4",
+        "font_pt": 8.0,
+        "bounds_px": [
+          335.11418444977267,
+          310.35359512218423,
+          18.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "(b) Flows",
+        "font_pt": 8.7,
+        "bounds_px": [
+          362.8364066719949,
+          368.4419789923721,
+          61.0,
+          12.90283203125
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "M-009"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "mahina",
+        "delta_L_star": 64.19482897669201,
+        "delta_E_ab_normal": 65.03198237500169,
+        "delta_E_ab_protanopia": 62.64494627693425,
+        "delta_E_ab_deuteranopia": 63.37521231787634,
+        "delta_E_ab_tritanopia_model": 62.58581112932751
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "mahina",
+        "b": "grey_navy",
+        "delta_L_star": 29.136727507429946,
+        "delta_E_ab_normal": 36.87235785178915,
+        "delta_E_ab_protanopia": 36.65869365768685,
+        "delta_E_ab_deuteranopia": 36.01166177534125,
+        "delta_E_ab_tritanopia_model": 30.95565587021487
+      },
+      {
+        "a": "mahina",
+        "b": "white",
+        "delta_L_star": 28.499014958414875,
+        "delta_E_ab_normal": 46.773489216667386,
+        "delta_E_ab_protanopia": 44.401467209570704,
+        "delta_E_ab_deuteranopia": 45.77336013581626,
+        "delta_E_ab_tritanopia_model": 31.147725911574405
+      },
+      {
+        "a": "mahina",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 20.192785998696337,
+        "delta_E_ab_normal": 39.53276054393769,
+        "delta_E_ab_protanopia": 37.2415949605337,
+        "delta_E_ab_deuteranopia": 38.49446706292719,
+        "delta_E_ab_tritanopia_model": 23.529364535620147
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      }
+    ]
+  },
+  "alt_text": "Historical n45 nodal heads and pipe flows are compared with matched EPANET equations. historical n45 benchmark (45 nodes, 44 candidates) → same historical network(s) | P = 44 in n45 | sensors = 12 sensors per historical benchmark",
+  "long_description": "Historical n45 nodal heads and pipe flows are compared with matched EPANET equations. The retained comparison supports equation-level hydraulic agreement under the matched assumptions. truth network: historical n45 benchmark (45 nodes, 44 candidates); inversion network: same historical network(s); candidate pool: 44 in n45; sensors: 12 sensors per historical benchmark; sites states: historical study-specific states and sites; magnitudes noise: historical retained configuration; separate from representation and density noise grids; denominator: 45 nodal heads; 61 signed pipe flows; deterministic matched baseline. Uncertainty: None; deterministic matched-equation validation. Evidence status: historical retained appendix evidence. These historical rates are not combined with P = 178. Practical-effect thresholds for the solver pilot remain unratified. The historical saved-sensitivity cache reproduction gate fails; the matched freshly constructed sensitivity comparison does not upgrade that gate.",
+  "caption_path": "report/sfig05_historical_epanet.caption.json"
+}

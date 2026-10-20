@@ -20,9 +20,9 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import NullLocator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-APPROVED = ROOT / "results/final_report_figures_20261010_a4"
-PREVIOUS = ROOT / "results/final_report_figures_20261011_pilot_v1"
-OUT = ROOT / "results/final_report_figures_20261011_stage2_v1"
+APPROVED = ROOT / "results/additional_report_figures/final_report_figures_20261010_a4"
+PREVIOUS = ROOT / "results/additional_report_figures/final_report_figures_20261011_pilot_v1"
+OUT = ROOT / "results/additional_report_figures/final_report_figures_20261011_stage2_v1"
 F2, F5 = pilot.F2, pilot.F5
 F8, F6 = "fig08_snr_accuracy", "fig06_coverage_burden"
 STEMS = [F2,F5,F8,F6]
@@ -243,14 +243,14 @@ def build(rerender=False):
             for ext in ["pdf","svg","png"]:
                 shutil.copy2(ref.with_suffix('.'+ext),OUT/"reference"/f"{stem}.{ext}")
         for stem in [F8,F6]:
-            p=ROOT/"results/report_support_20260928/figures/paper"/f"{stem}.caption.json"
+            p=ROOT/"results/additional_report_figures/report_support_20260928/figures/paper"/f"{stem}.caption.json"
             meta=json.loads(p.read_text(encoding="utf-8"))
             shutil.copy2(p,OUT/"source"/p.name)
             for r in meta["sources"]:
                 # Preserve recorded source hashes and verify live retained evidence.
                 assert sha(ROOT/r["path"])==r["sha256"],r["path"]
                 inputs.append(r)
-        for name,p in [("snr_support.csv",ROOT/"results/report_support_20260928/tables/snr_support.csv"),
+        for name,p in [("snr_support.csv",ROOT/"results/additional_report_figures/report_support_20260928/tables/snr_support.csv"),
                        ("primary_claim.json",PREVIOUS/"source/primary_claim.json")]:
             shutil.copy2(p,OUT/"source"/name)
             inputs.append({"path":str(p.relative_to(ROOT)),"sha256":sha(p)})

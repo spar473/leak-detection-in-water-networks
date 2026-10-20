@@ -1,0 +1,234 @@
+{
+  "title": "Separate truth, inversion and scoring networks",
+  "caption": "Two study-specific lanes connect synthetic observations and candidate inversion to common Parent scoring. The truth network is study-specific and the scoring geometry is retained separately from inversion. truth network: study-specific: Parent (770) / exact-reduced (179); inversion network: exact-reduced (179) / map-reduced (45); candidate pool: study-specific: 9–178; sensors: study-specific: 3–12; sites states: study-specific retained sites and states; magnitudes noise: chosen synthetic noise and leak withdrawals; denominator: conceptual schematic; no pooled denominator. Uncertainty: None; method schematic. Evidence status: design. Steady-state, demand-driven Hazen–Williams hydraulics; a leak is an additional withdrawal. Supply conditions are fixed; no pumps, tanks, valves or transients are represented. Nonlinear one-sparse uses retained forward re-solves; this notebook performs no solve.",
+  "scope": {
+    "truth_network": "study-specific: Parent (770) / exact-reduced (179)",
+    "inversion_network": "exact-reduced (179) / map-reduced (45)",
+    "candidate_pool": "study-specific: 9–178",
+    "sensors": "study-specific: 3–12",
+    "sites_states": "study-specific retained sites and states",
+    "magnitudes_noise": "chosen synthetic noise and leak withdrawals",
+    "denominator": "conceptual schematic; no pooled denominator"
+  },
+  "uncertainty": "None; method schematic",
+  "evidence_status": "design",
+  "claim_ids": [
+    "D-001",
+    "D-003",
+    "D-005",
+    "D-012"
+  ],
+  "condition_tag": "Study-specific truth→inversion | P and sensors vary",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "poster01_methodology",
+  "surface": "poster",
+  "width_mm": 240.0,
+  "height_mm": 252.00000000000003,
+  "sources": [
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent_experiment/parent_experiment_definition.json",
+      "sha256": "9ca4e2cdd41b25c3fcf11ad7f98a8a2ba8e371914a998de23ac80de0473047ce"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+    },
+    {
+      "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+      "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f"
+    },
+    {
+      "path": "docs/FIGURE_GUIDE.md",
+      "sha256": "1ca1d0ecd3b6d6d397bfd39ff1af002fcb58a6ec795afcbfa927467f7a127329"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "poster/poster01_methodology.pdf",
+      "sha256": "01fce5f623dd1d85e86ef531a688cbffc399d37d0a62bac9f5b389cde808e26a"
+    },
+    {
+      "path": "poster/poster01_methodology.svg",
+      "sha256": "69373582552013bbfda1b25c2a1b5129de21b3e637251ae8e13ca7f2aaeb89fa"
+    },
+    {
+      "path": "poster/poster01_methodology.png",
+      "sha256": "203712cde5bd20533ccd1c02e078aef8e415408fbcae5d19c842c650c190c9dc"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "poster/poster01_methodology.source.csv",
+    "sha256": "8667d5c99bde5afbb8cbc85f7359937e93ac779f52cf4660d5853fa6d8722549"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 20.0,
+    "texts": [
+      {
+        "text": "Truth lane: study-specific truth network\nParent (770) or exact-reduced (179)\n+ leak + chosen synthetic head noise → y",
+        "font_pt": 20.0,
+        "bounds_px": [
+          172.25820543307094,
+          700.8561931328946,
+          591.0,
+          100.01627604166674
+        ]
+      },
+      {
+        "text": "Inversion lane: exact-reduced / map-reduced\nCandidate signatures A; y ≈ Ax + ε\nnearest-signature (linear) / nonlinear one-sparse\n→ ranked candidate identities",
+        "font_pt": 20.0,
+        "bounds_px": [
+          124.86758043307094,
+          414.1523443847742,
+          685.78125,
+          133.35503472222229
+        ]
+      },
+      {
+        "text": "Scored on Parent pipe paths\nTop-k coverage and localisation distance (m)",
+        "font_pt": 20.0,
+        "bounds_px": [
+          153.61758043307094,
+          136.61108366302363,
+          628.28125,
+          66.67751736111109
+        ]
+      },
+      {
+        "text": "Separate truth, inversion and scoring networks",
+        "font_pt": 22.0,
+        "bounds_px": [
+          57.940944881889834,
+          956.618489460302,
+          829.0,
+          31.34049479166663
+        ]
+      },
+      {
+        "text": "Study-specific truth→inversion | P and sensors vary",
+        "font_pt": 20.0,
+        "bounds_px": [
+          109.68313238188983,
+          4.167000000000001,
+          725.515625,
+          28.104600694444443
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "D-001",
+      "D-003",
+      "D-005",
+      "D-012"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "pale_cyan",
+        "delta_L_star": 89.56307829666167,
+        "delta_E_ab_normal": 100.02204798194727,
+        "delta_E_ab_protanopia": 93.11695502728638,
+        "delta_E_ab_deuteranopia": 94.37557379897706,
+        "delta_E_ab_tritanopia_model": 87.81167568417023
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "pale_cyan",
+        "b": "grey_navy",
+        "delta_L_star": 54.50497682739961,
+        "delta_E_ab_normal": 56.58350463070106,
+        "delta_E_ab_protanopia": 55.986440839449926,
+        "delta_E_ab_deuteranopia": 54.96362832525625,
+        "delta_E_ab_tritanopia_model": 54.81209345808028
+      },
+      {
+        "a": "pale_cyan",
+        "b": "white",
+        "delta_L_star": 3.1307656384452116,
+        "delta_E_ab_normal": 7.94636837488999,
+        "delta_E_ab_protanopia": 3.628153092172607,
+        "delta_E_ab_deuteranopia": 5.76467672923604,
+        "delta_E_ab_tritanopia_model": 10.519405819193238
+      },
+      {
+        "a": "pale_cyan",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 5.175463321273327,
+        "delta_E_ab_normal": 9.019063090363327,
+        "delta_E_ab_protanopia": 5.840018892405823,
+        "delta_E_ab_deuteranopia": 4.993123715609597,
+        "delta_E_ab_tritanopia_model": 10.730384742156225
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      }
+    ]
+  },
+  "alt_text": "Two study-specific lanes connect synthetic observations and candidate inversion to common Parent scoring. Study-specific truth→inversion | P and sensors vary",
+  "long_description": "Two study-specific lanes connect synthetic observations and candidate inversion to common Parent scoring. The truth network is study-specific and the scoring geometry is retained separately from inversion. truth network: study-specific: Parent (770) / exact-reduced (179); inversion network: exact-reduced (179) / map-reduced (45); candidate pool: study-specific: 9–178; sensors: study-specific: 3–12; sites states: study-specific retained sites and states; magnitudes noise: chosen synthetic noise and leak withdrawals; denominator: conceptual schematic; no pooled denominator. Uncertainty: None; method schematic. Evidence status: design. Steady-state, demand-driven Hazen–Williams hydraulics; a leak is an additional withdrawal. Supply conditions are fixed; no pumps, tanks, valves or transients are represented. Nonlinear one-sparse uses retained forward re-solves; this notebook performs no solve.",
+  "caption_path": "poster/poster01_methodology.caption.json"
+}

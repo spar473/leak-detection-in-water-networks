@@ -16,7 +16,7 @@ from pathlib import Path
 import pymupdf as fitz
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results/final_report_figures_20261011_pilot_v1"
+OUT = ROOT / "results/additional_report_figures/final_report_figures_20261011_pilot_v1"
 SOURCE = Path(r"C:\Users\User\Downloads\ENGSCI700-FInal-Research-Report")
 F2, F5 = "fig02_exactness_and_cost", "fig05_candidate_density"
 PT = 72 / 25.4
@@ -142,7 +142,7 @@ def reference_caption(stem):
         doc=fitz.open(r"C:\Users\User\Downloads\main-7.pdf")
         t=doc[20].get_text()
         return " ".join(t.split("Figure 4.1:",1)[1].split("40-forward-solve suite, median times",1)[0].split())
-    text=(ROOT/"results/final_report_figures_20261010_a4/FIGURE_CAPTIONS.md").read_text(encoding="utf-8")
+    text=(ROOT/"results/additional_report_figures/final_report_figures_20261010_a4/FIGURE_CAPTIONS.md").read_text(encoding="utf-8")
     part=text.split("## Figure 3",1)[1]
     return part.split("**Caption.**",1)[1].split("**Alt text.**",1)[0].strip()
 

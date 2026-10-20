@@ -1,0 +1,75 @@
+{
+  "figure_id": "fig02_exactness_and_cost",
+  "report_slot": "F2",
+  "surface": "paper",
+  "target_placed_width_mm": 144.0,
+  "caption": "(a) Maximum sensor-head difference against the 179-node rung (forward-map identity gate over 1,296 values per rung) and maximum retained-node head error at each rung for demand states 0 and 114; exact zeros are plotted on the axis break marked 0, and the dashed line is the 1e-09 m gate. (b) Two different workloads on a log axis: mean nonlinear one-sparse wall time per trial (nine clean trials per rung; 9.77 s to 1,366.0 s) and the sequential linear sweep of 16 Sep 2026 (matrix build, clean-truth generation and 1,728 scored trials; 5.0 s to 450.1 s). Ratios are 770-node over 179-node times. The linear total is dominated by forward solves for clean-truth generation. Single-machine wall times; the two series are not comparable with each other.",
+  "alt_text": "Two log-scale panels. Left: head differences at six rungs from 179 to 770 nodes are zero or about 1e-16 m, far below a 1e-9 m gate. Right: runtime rising with node count for two workloads, 140x and 90.7x.",
+  "denominators": {
+    "exactness": "1,296 sensor values per rung; prefix curve at rung node counts, 2 states",
+    "runtime": "9 nonlinear trials per rung; one sequential linear sweep per rung"
+  },
+  "uncertainty": "none (deterministic maxima; single timing runs)",
+  "qualifications": [
+    "efig03 (e5_rungs_clean_20260921) is superseded and not used",
+    "speed_vs_accuracy.csv was not read",
+    "runtime workloads differ; never merge the two ratios"
+  ],
+  "evidence_status": "validation gate (a); post-hoc descriptive runtime (b)",
+  "title": "Exactness and cost of the reduction ladder",
+  "sources": [
+    {
+      "path": "results/representation/e5_20260915/e5_forward_map_gate.json",
+      "sha256": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353"
+    },
+    {
+      "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+      "sha256": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee"
+    },
+    {
+      "path": "results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv",
+      "sha256": "4ecc1360936c28362533c62cf52b0d43cfdec61475dfae97ee6dc33730b1965e"
+    },
+    {
+      "path": "results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json",
+      "sha256": "cc76ff4a3e41a5b8aaeb892187e998a3f9f8d72f610a9c99de2722473a3ddbf0"
+    }
+  ],
+  "plotted_values": {
+    "path": "results/report_support_20260928/figures/paper/source/fig02_exactness_and_cost.csv",
+    "sha256": "8d35070b3b8e97a886b5894c9b858c7e7f538d405a05cbd5d2775dbabb9a236e"
+  },
+  "plotted_values_max_abs_difference": 0.0,
+  "manual_values_used": false,
+  "outputs": [
+    {
+      "path": "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.pdf",
+      "format": "pdf",
+      "sha256": "95590d144f568f29090322e01cc5cddf91ec4c2ea3b94154e8510bdcb60a123b"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.svg",
+      "format": "svg",
+      "sha256": "26faffe20eb9662b54b6f84fd4196d0d51069096c214134349a77e576cfefed4"
+    },
+    {
+      "path": "results/report_support_20260928/figures/paper/fig02_exactness_and_cost.png",
+      "format": "png",
+      "sha256": "861d93487f2b49f935ad58d0410a7a4c8a1ded02695b6097af908f418824f19e",
+      "pixel_dimensions": [
+        1997,
+        975
+      ],
+      "placed_width_in_at_350dpi": 5.706,
+      "dpi": 350
+    }
+  ],
+  "generator": {
+    "path": "scripts/representation_study/candidate_density/report_paper_figures.py",
+    "sha256": "134cc6dbacbd3bd3cb287415a7fa8b8104d86c9ede73463738cd307968735bd8"
+  },
+  "builder": {
+    "path": "scripts/representation_study/candidate_density/report_support_figures.py",
+    "sha256": "8cb6641bf3a0e096ac83787913bdfbb318bfc73fde70712e12c27b49c8fef8a9"
+  }
+}

@@ -152,7 +152,7 @@ evidence source at the first level.
 
 ### Report-support figures (2026-09-28)
 
-`results/report_support_20260928/figures/` holds new and fixed report figures
+`results/additional_report_figures/report_support_20260928/figures/` holds new and fixed report figures
 built from stored rows only, at the paper profile and the final printed width
 (0.9 × 16 cm = 144 mm): PDF, SVG and 350-dpi PNG, each with a source CSV of the
 exact plotted values (`figures/source/`) and a caption JSON with sources,
@@ -172,7 +172,7 @@ byte-preserved.
 | F9 | `F9_sensor_count_mechanism` | Linear, P=178, σ=0.1 mm; 243 per subset; 12 reference layout, 9/6/3 five seeded subsets | Post-hoc descriptive |
 | Appendix | `S2_location_heterogeneity_fixed`, `F6_conditions_fixed`, `F_map_fixed`, `efig06_warm_start_threshold_fixed`, `F_snr_collapse_copy` (caption-only fix, byte copy), `F_sigma_trimmed`, `F_dens_snr_trimmed` | As the originals; see each caption JSON | As the originals |
 
-**Final paper suite (2026-09-29).** `results/report_support_20260928/figures/paper/`
+**Final paper suite (2026-09-29).** `results/additional_report_figures/report_support_20260928/figures/paper/`
 is the set to place in the report. It follows the final-paper standard above:
 neutral headings with bold `(a)` labels, at most four legend entries, thin
 lines, DejaVu Sans embedded as TrueType, notes moved into captions. File

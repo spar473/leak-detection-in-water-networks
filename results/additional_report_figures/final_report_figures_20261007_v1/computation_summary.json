@@ -1,0 +1,102 @@
+{
+  "approved_computations": 3,
+  "epanet_179": {
+    "metrics": {
+      "head_normalised_mae_percent": 1.1767465203447507e-10,
+      "head_normalised_max_error": 5.430121374182479e-12,
+      "flow_normalised_l1_percent": 3.1599859739683874e-09,
+      "local_continuity_m3s": 5.2869736649660154e-14,
+      "epanet_continuity_m3s": 1.0427187338937251e-16,
+      "source_supply_abs_error_m3s": 8.57603918436034e-17,
+      "active_direction_agreement": 1.0,
+      "n_nodes": 179,
+      "n_links": 259,
+      "resistance_max_relative_error": 1.2212453270876722e-15,
+      "local_converged_flag": true,
+      "local_message": "The solution converged.",
+      "epanet_warning_code": 6,
+      "epanet_warnings": [],
+      "local_warnings": []
+    },
+    "gates": {
+      "resistance": true,
+      "inventory": true,
+      "finite": true,
+      "local_converged": true,
+      "epanet_no_warning": false,
+      "local_continuity": true,
+      "epanet_continuity": true,
+      "source_supply": true,
+      "head_mae": true,
+      "head_max": true,
+      "flow_l1": true,
+      "active_direction": true
+    },
+    "all_gates_passed": false,
+    "elapsed_seconds": 0.14517510001314804,
+    "warning_interpretation": "Source-zero/elevation-zero algebraic comparison; negative-pressure warnings, if present, are retained and are not physical pressure validation."
+  },
+  "shortlist_179": {
+    "gates": {
+      "243_observations": true,
+      "all_rankings_valid_permutations": true,
+      "safe_integer_dtype": true,
+      "noise_hashes": true,
+      "magnitudes": true,
+      "observation_norm": true,
+      "nearest_scores": true,
+      "nearest_rank_arrays": true,
+      "nearest_points": true,
+      "all_numerical_fits": true
+    },
+    "failed_method_observations": 0,
+    "elapsed_seconds": 5.579153400030918,
+    "new_hydraulic_solves": 0,
+    "planned_method_observations": 1215,
+    "all_gates_passed": true,
+    "bvls_audit_correction": "Strict x>0 produced 94 floating-bound false failures. Activity tolerance = 64*float64_eps*max(abs(x)); same 1e-6 relative KKT threshold. Initial reading retained; scores and ranks unchanged; no fits rerun."
+  },
+  "candidate_pool_45": {
+    "status": "COMPLETE WITH CAVEAT",
+    "evidence_role": "new post-hoc descriptive derivation",
+    "P_max": 44,
+    "truth_guaranteed_in_pool": true,
+    "chain_seed": 20261007,
+    "n_chains": 50,
+    "interval_meanings": {
+      "low_high": "exact-tie ordering envelope",
+      "chain_p5_p95": "chain percentiles, not confidence intervals"
+    },
+    "elapsed_seconds": 1.7129276000196114,
+    "new_hydraulic_solves": 0,
+    "new_estimator_fits": 0,
+    "figure": "candidate_pool_45",
+    "plotted_data": "05_plotted_data/candidate_pool_45.csv",
+    "sources": {
+      "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/trials.csv.gz": "a73591cca6397c410aaec0bd4a5d4797cec72105a6d9c394ccf4ae406d796c33",
+      "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/scores.npy": "5a379c5ed556068ce8ca64f8b5ecf8f2d19eb91e06c4ca808a2df85ea5cb6414",
+      "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/precompute.npz": "94ca0a45073ca4f2dcb69919d710954010adf14f93ef5b44a13589021cbc653b",
+      "results/workstreams/point_vs_set_estimation_v1_repaired/titahi_bay_gloaming_hill_n45_sensors12__repaired/run_config.json": "dcdd5038ec204b3dab66d55b734b7302766005c38793c139ea26644e76b58207",
+      "results/final_report_figures_20261007_v1/computations/candidate_pool_45/chains.json": "73bd13bc58eb185849a6ab78bba002818bccdd108a266527f1dad11f434a251b",
+      "results/final_report_figures_20261007_v1/computations/candidate_pool_45/run_config.json": "e273a9335d96b5f618aaaea20a45faa1c9171d9be13a756b5eecbdfb9da4e939"
+    },
+    "oracle_definition": "Known-true-magnitude residual ranking; non-deployable diagnostic; not a general upper bound.",
+    "burden_definition": "Total unique graph-edge length incident to at least one shortlisted location; a search-extent proxy, not measured travel or cost."
+  },
+  "historical_extraction": {
+    "elapsed_seconds": 22.205705300031696,
+    "coverage_reconciliation": "passed all 20 values",
+    "ordering_seed": 20260917,
+    "new_hydraulic_solves": 0,
+    "new_estimator_fits": 0
+  },
+  "nonlinear_candidate_density_rerun": false,
+  "historical_nonlinear_pool_experiment": false,
+  "evaluation_tuning": false,
+  "authoring_corrections": [
+    "state-index schema uses state/tensor_position; fixed before scoring",
+    "reviewed chain table lacks P178; endpoint read from retained primary tables",
+    "strict positive-support BVLS audit replaced by floating-bound activity audit; initial reading retained, no fits rerun",
+    "CSV round_trip parsing required to preserve tiny matched-equation EPANET discrepancies"
+  ]
+}

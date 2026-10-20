@@ -1,0 +1,31 @@
+series_id,panel,plot_x,plot_y,node_count,value_m,exact_zero_shown_at_floor,gate_m,seconds,workload,source
+a:sensor_dh,a,179.0,1e-21,179,0.0,True,1e-09,,,
+a:sensor_dh,a,275.0,3.642919299551295e-17,275,3.642919299551295e-17,False,1e-09,,,
+a:sensor_dh,a,370.0,3.5561831257524545e-17,370,3.5561831257524545e-17,False,1e-09,,,
+a:sensor_dh,a,466.0,3.729655473350135e-17,466,3.729655473350135e-17,False,1e-09,,,
+a:sensor_dh,a,561.0,3.5561831257524545e-17,561,3.5561831257524545e-17,False,1e-09,,,
+a:sensor_dh,a,770.0,4.163336342344337e-17,770,4.163336342344337e-17,False,1e-09,,,
+a:head_state0,a,179.0,1.0842021724855044e-19,179,1.0842021724855044e-19,False,1e-09,,,
+a:head_state0,a,275.0,5.421010862427522e-20,275,5.421010862427522e-20,False,1e-09,,,
+a:head_state0,a,370.0,5.421010862427522e-20,370,5.421010862427522e-20,False,1e-09,,,
+a:head_state0,a,466.0,5.421010862427522e-20,466,5.421010862427522e-20,False,1e-09,,,
+a:head_state0,a,561.0,5.421010862427522e-20,561,5.421010862427522e-20,False,1e-09,,,
+a:head_state0,a,770.0,1e-21,770,0.0,True,1e-09,,,
+a:head_state114,a,179.0,8.673617379884035e-19,179,8.673617379884035e-19,False,1e-09,,,
+a:head_state114,a,275.0,8.673617379884035e-19,275,8.673617379884035e-19,False,1e-09,,,
+a:head_state114,a,370.0,8.673617379884035e-19,370,8.673617379884035e-19,False,1e-09,,,
+a:head_state114,a,466.0,8.673617379884035e-19,466,8.673617379884035e-19,False,1e-09,,,
+a:head_state114,a,561.0,1.734723475976807e-18,561,1.734723475976807e-18,False,1e-09,,,
+a:head_state114,a,770.0,1e-21,770,0.0,True,1e-09,,,
+b:nonlinear_per_trial,b,179.0,9.76559708888332,179,,,,9.76559708888332,Nonlinear: mean per trial (9 trials),results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv
+b:nonlinear_per_trial,b,275.0,23.808494777729116,275,,,,23.808494777729116,Nonlinear: mean per trial (9 trials),results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv
+b:nonlinear_per_trial,b,370.0,231.3041710333588,370,,,,231.3041710333588,Nonlinear: mean per trial (9 trials),results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv
+b:nonlinear_per_trial,b,466.0,283.61323602223354,466,,,,283.61323602223354,Nonlinear: mean per trial (9 trials),results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv
+b:nonlinear_per_trial,b,561.0,497.9564489998544,561,,,,497.9564489998544,Nonlinear: mean per trial (9 trials),results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv
+b:nonlinear_per_trial,b,770.0,1366.008008211075,770,,,,1366.008008211075,Nonlinear: mean per trial (9 trials),results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv
+b:linear_sequential_sweep,b,179.0,4.960569200105965,179,,,,4.960569200105965,"Linear: sequential full sweep (matrix + truth generation + 1,728 trials)",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total
+b:linear_sequential_sweep,b,275.0,14.655210600234568,275,,,,14.655210600234568,"Linear: sequential full sweep (matrix + truth generation + 1,728 trials)",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total
+b:linear_sequential_sweep,b,370.0,148.10313759976998,370,,,,148.10313759976998,"Linear: sequential full sweep (matrix + truth generation + 1,728 trials)",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total
+b:linear_sequential_sweep,b,466.0,239.83071090001613,466,,,,239.83071090001613,"Linear: sequential full sweep (matrix + truth generation + 1,728 trials)",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total
+b:linear_sequential_sweep,b,561.0,282.4641648000106,561,,,,282.4641648000106,"Linear: sequential full sweep (matrix + truth generation + 1,728 trials)",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total
+b:linear_sequential_sweep,b,770.0,450.0646488997154,770,,,,450.0646488997154,"Linear: sequential full sweep (matrix + truth generation + 1,728 trials)",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total

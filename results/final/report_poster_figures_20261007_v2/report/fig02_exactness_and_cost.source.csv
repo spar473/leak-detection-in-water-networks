@@ -1,0 +1,22 @@
+series_id,panel,plot_x,plot_y,node_count,value_m,exact_zero_shown_at_floor,gate_m,seconds,workload,source,arm,task,n,median_s,p25_s,p75_s,min_s,max_s,parent_over_arm_speedup
+a:sensor_dh,a,179.0,1e-21,179.0,0.0,True,1e-09,,,,,,,,,,,,
+a:sensor_dh,a,275.0,3.642919299551295e-17,275.0,3.642919299551295e-17,False,1e-09,,,,,,,,,,,,
+a:sensor_dh,a,370.0,3.5561831257524545e-17,370.0,3.5561831257524545e-17,False,1e-09,,,,,,,,,,,,
+a:sensor_dh,a,466.0,3.729655473350135e-17,466.0,3.729655473350135e-17,False,1e-09,,,,,,,,,,,,
+a:sensor_dh,a,561.0,3.5561831257524545e-17,561.0,3.5561831257524545e-17,False,1e-09,,,,,,,,,,,,
+a:sensor_dh,a,770.0,4.163336342344337e-17,770.0,4.163336342344337e-17,False,1e-09,,,,,,,,,,,,
+b:nonlinear_per_trial,b,179.0,9.76559708888332,179.0,,,,9.76559708888332,"nonlinear, per trial",results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv,,,,,,,,,
+b:nonlinear_per_trial,b,275.0,23.808494777729116,275.0,,,,23.808494777729116,"nonlinear, per trial",results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv,,,,,,,,,
+b:nonlinear_per_trial,b,370.0,231.3041710333588,370.0,,,,231.3041710333588,"nonlinear, per trial",results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv,,,,,,,,,
+b:nonlinear_per_trial,b,466.0,283.61323602223354,466.0,,,,283.61323602223354,"nonlinear, per trial",results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv,,,,,,,,,
+b:nonlinear_per_trial,b,561.0,497.9564489998544,561.0,,,,497.9564489998544,"nonlinear, per trial",results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv,,,,,,,,,
+b:nonlinear_per_trial,b,770.0,1366.008008211075,770.0,,,,1366.008008211075,"nonlinear, per trial",results/representation/e5_rungs_clean_20260921/figures/tables/nonlinear_tractability.csv,,,,,,,,,
+b:linear_sequential_sweep,b,179.0,4.960569200105965,179.0,,,,4.960569200105965,"linear, full sweep",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total,,,,,,,,,
+b:linear_sequential_sweep,b,275.0,14.655210600234568,275.0,,,,14.655210600234568,"linear, full sweep",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total,,,,,,,,,
+b:linear_sequential_sweep,b,370.0,148.10313759976998,370.0,,,,148.10313759976998,"linear, full sweep",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total,,,,,,,,,
+b:linear_sequential_sweep,b,466.0,239.83071090001613,466.0,,,,239.83071090001613,"linear, full sweep",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total,,,,,,,,,
+b:linear_sequential_sweep,b,561.0,282.4641648000106,561.0,,,,282.4641648000106,"linear, full sweep",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total,,,,,,,,,
+b:linear_sequential_sweep,b,770.0,450.0646488997154,770.0,,,,450.0646488997154,"linear, full sweep",results/representation/e5_rerun_noisebank_20260916/1F_linear/1F_linear_summary.json rungs[].timing_seconds.total,,,,,,,,,
+,,,,,,,,,,,exact_reduced,selected_40_solve_suite,3.0,0.5890388999832775,0.5885947499773447,0.5914539999794197,0.588150599971412,0.5938690999755619,75.95177551250396
+,,,,,,,,,,,map_reduced,selected_40_solve_suite,3.0,0.2420394995715447,0.24111749965231655,0.24388449970865425,0.2401954997330884,0.2457294998457638,184.8398727433241
+,,,,,,,,,,,parent,selected_40_solve_suite,3.0,44.738550299662165,44.56910949992016,44.890095350157935,44.399668700178154,45.041640400653705,1.0

@@ -1,0 +1,413 @@
+{
+  "title": "Point predictions include long distance tails",
+  "caption": "Distance-error ECDFs are compared with a uniformly random retained candidate on the Parent pipe graph. Both estimators outperform the chance reference but retain long distance-error tails. truth network: exact-reduced (179); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: 9 selected truth sites; 3 states; magnitudes noise: 5/10/20% leaks; pooled over all 6 retained σ levels and repeats; denominator: 1,296 attempted trials per estimator; zero failed winners. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; retained threshold CIs only; ECDF lines and deterministic chance curve have no new confidence band. Evidence status: post-hoc descriptive. 300 m: BattLeDIM true-positive radius (Vrachimis et al., 2022), reference only. 500 m: study-defined Parent pipe-path reporting tolerance. Distances are shortest pipe-path lengths, not Euclidean distances or reduced-network hop counts; failed winners would remain beyond finite thresholds. Reference: https://battledim.ucy.ac.cy/?page_id=144.",
+  "scope": {
+    "truth_network": "exact-reduced (179)",
+    "inversion_network": "exact-reduced (179)",
+    "candidate_pool": "full retained-node pool (P = 178)",
+    "sensors": "12-sensor reference layout",
+    "sites_states": "9 selected truth sites; 3 states",
+    "magnitudes_noise": "5/10/20% leaks; pooled over all 6 retained σ levels and repeats",
+    "denominator": "1,296 attempted trials per estimator; zero failed winners"
+  },
+  "uncertainty": "Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; retained threshold CIs only; ECDF lines and deterministic chance curve have no new confidence band",
+  "evidence_status": "post-hoc descriptive",
+  "claim_ids": [
+    "P-005",
+    "P-006"
+  ],
+  "condition_tag": "exact-reduced (179) → exact-reduced (179) | P = full retained-node pool (P = 178) | sensors = 12-sensor reference layout",
+  "status": "built",
+  "pending_items": [],
+  "figure_id": "sfig02_distance_ecdf",
+  "surface": "report",
+  "width_mm": 144.0,
+  "height_mm": 103.68,
+  "sources": [
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/distance_ecdf.csv",
+      "sha256": "2f9571d8a15b901b86f624e86c66061fae69679d9a54b82285feb786863f1f08"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_wrapup_20260926_v2/distance_thresholds.csv",
+      "sha256": "71283aeeedfd8309ec8c54d37c409ad0b404ce147b93f1fb2721c256a19ea45e"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/04_inference_pool178/case_results.csv",
+      "sha256": "215ad28508eba03cd7df27eea7a5457041ea82d317304a6d250adaf4a91157e5"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+      "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64"
+    },
+    {
+      "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+      "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b"
+    },
+    {
+      "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv",
+      "sha256": "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "report/sfig02_distance_ecdf.pdf",
+      "sha256": "e4e3bb80b2fb6a760ff99e432779d39c5b3c88bd16d32d0f4daf2970bb1fe7d4"
+    },
+    {
+      "path": "report/sfig02_distance_ecdf.svg",
+      "sha256": "c6f2557478e826deab65f8bd70aaa57c4840d7801e5fae17138001227d41a302"
+    },
+    {
+      "path": "report/sfig02_distance_ecdf.png",
+      "sha256": "19e90bd0769d09be9383ee571c597b1c9d46a757802689ec84297cb038ae2ad3"
+    }
+  ],
+  "plotted_source_csv": {
+    "path": "report/sfig02_distance_ecdf.source.csv",
+    "sha256": "e84ebe3dfd3e12320ae7e15c46767f68658a826fd9f8b5776a4cb96a755f5a89"
+  },
+  "caption_placement": "Below asset, in notebook/manuscript; report asset has panel headings only",
+  "font_family": "DejaVu Sans",
+  "font_embedded_pdf": "TrueType; verified by PDF font inventory at package QA",
+  "text_qa": {
+    "problems": [],
+    "minimum_rendered_font_pt": 8.0,
+    "texts": [
+      {
+        "text": "300 m: BattLeDIM reference\n500 m: study reporting tolerance",
+        "font_pt": 8.7,
+        "bounds_px": [
+          288.0841456311857,
+          118.64891479012877,
+          201.734375,
+          30.740885416666657
+        ]
+      },
+      {
+        "text": "Parent pipe-path distance from prediction to truth (m)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          148.72674683364772,
+          4.167000000000002,
+          328.65625,
+          13.0
+        ]
+      },
+      {
+        "text": "0",
+        "font_pt": 8.0,
+        "bounds_px": [
+          82.54826999308415,
+          22.722555555555555,
+          7.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "500",
+        "font_pt": 8.0,
+        "bounds_px": [
+          147.9210400809057,
+          22.722555555555555,
+          21.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "1000",
+        "font_pt": 8.0,
+        "bounds_px": [
+          216.79381016872722,
+          22.722555555555555,
+          28.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "1500",
+        "font_pt": 8.0,
+        "bounds_px": [
+          289.16658025654874,
+          22.722555555555555,
+          28.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "2000",
+        "font_pt": 8.0,
+        "bounds_px": [
+          361.5393503443703,
+          22.722555555555555,
+          28.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "2500",
+        "font_pt": 8.0,
+        "bounds_px": [
+          433.9121204321918,
+          22.722555555555555,
+          28.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "3000",
+        "font_pt": 8.0,
+        "bounds_px": [
+          506.2848905200133,
+          22.722555555555555,
+          28.0,
+          11.11111111111111
+        ]
+      },
+      {
+        "text": "Trials within distance (%)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          4.166999999999996,
+          148.6717451334208,
+          12.902832031250009,
+          150.234375
+        ]
+      },
+      {
+        "text": "0%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          36.62538758680556,
+          43.53171863074407,
+          17.0,
+          11.111111111111107
+        ]
+      },
+      {
+        "text": "25%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.62538758680556,
+          129.35697755671168,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "50%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.62538758680556,
+          215.1822364826793,
+          24.0,
+          11.111111111111114
+        ]
+      },
+      {
+        "text": "75%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          29.62538758680556,
+          301.0074954086469,
+          24.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "100%",
+        "font_pt": 8.0,
+        "bounds_px": [
+          22.62538758680556,
+          386.8327543346145,
+          31.0,
+          11.111111111111143
+        ]
+      },
+      {
+        "text": "nearest-signature (linear)",
+        "font_pt": 8.7,
+        "bounds_px": [
+          389.10588385826765,
+          92.41705425347222,
+          152.46874999999994,
+          13.0
+        ]
+      },
+      {
+        "text": "nonlinear one-sparse",
+        "font_pt": 8.7,
+        "bounds_px": [
+          389.10588385826765,
+          73.37538758680554,
+          124.99999999999994,
+          13.0
+        ]
+      },
+      {
+        "text": "Uniform random candidate",
+        "font_pt": 8.7,
+        "bounds_px": [
+          389.10588385826765,
+          54.43088888888889,
+          162.78124999999994,
+          12.90283203125
+        ]
+      }
+    ]
+  },
+  "claim_reconciliation": {
+    "pending": [
+      "P-005",
+      "P-006"
+    ],
+    "checked": [],
+    "status": "pending: full claim table unavailable",
+    "row_count": 0
+  },
+  "colour_qa": {
+    "metric": "CIE 1976 ΔE*ab; D65; sRGB; Machado severity 1.0, clipped linear RGB",
+    "simulation_source": "https://raw.githubusercontent.com/colour-science/colour/develop/colour/blindness/datasets/machado2010.py",
+    "criterion": "No numerical ΔL*/ΔE acceptance threshold supplied by user or FIGURE_GUIDE; measurements require review, no palette exception",
+    "pairs": [
+      {
+        "a": "navy",
+        "b": "blue",
+        "delta_L_star": 23.973321398691457,
+        "delta_E_ab_normal": 62.770290000457486,
+        "delta_E_ab_protanopia": 53.92751809749368,
+        "delta_E_ab_deuteranopia": 56.827939335385246,
+        "delta_E_ab_tritanopia_model": 31.93596939922764
+      },
+      {
+        "a": "navy",
+        "b": "grey_navy",
+        "delta_L_star": 35.05810146926207,
+        "delta_E_ab_normal": 45.873858451819004,
+        "delta_E_ab_protanopia": 39.21605416543425,
+        "delta_E_ab_deuteranopia": 42.390445572808495,
+        "delta_E_ab_tritanopia_model": 34.02998971203247
+      },
+      {
+        "a": "navy",
+        "b": "white",
+        "delta_L_star": 92.69384393510688,
+        "delta_E_ab_normal": 102.48955450100465,
+        "delta_E_ab_protanopia": 96.30807439880572,
+        "delta_E_ab_deuteranopia": 99.31379134746878,
+        "delta_E_ab_tritanopia_model": 91.31535627362086
+      },
+      {
+        "a": "navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 84.38761497538835,
+        "delta_E_ab_normal": 93.68961313964172,
+        "delta_E_ab_protanopia": 87.57766786508333,
+        "delta_E_ab_deuteranopia": 90.55183225976857,
+        "delta_E_ab_tritanopia_model": 83.00873232228203
+      },
+      {
+        "a": "navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 85.67934120513765,
+        "delta_E_ab_normal": 92.68622222289551,
+        "delta_E_ab_protanopia": 87.1488336439261,
+        "delta_E_ab_deuteranopia": 89.79779322870135,
+        "delta_E_ab_tritanopia_model": 84.10933464986417
+      },
+      {
+        "a": "blue",
+        "b": "grey_navy",
+        "delta_L_star": 11.08478007057061,
+        "delta_E_ab_normal": 88.24866332059592,
+        "delta_E_ab_protanopia": 67.5777031567102,
+        "delta_E_ab_deuteranopia": 76.2884295019151,
+        "delta_E_ab_tritanopia_model": 23.413218033782993
+      },
+      {
+        "a": "blue",
+        "b": "white",
+        "delta_L_star": 68.72052253641543,
+        "delta_E_ab_normal": 122.76912037330587,
+        "delta_E_ab_protanopia": 100.67019671907418,
+        "delta_E_ab_deuteranopia": 110.15171599337954,
+        "delta_E_ab_tritanopia_model": 67.76347368404141
+      },
+      {
+        "a": "blue",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 60.41429357669689,
+        "delta_E_ab_normal": 115.73197615510036,
+        "delta_E_ab_protanopia": 93.5580909828917,
+        "delta_E_ab_deuteranopia": 103.1217976362062,
+        "delta_E_ab_tritanopia_model": 59.90551212248746
+      },
+      {
+        "a": "blue",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 61.70601980644619,
+        "delta_E_ab_normal": 111.89564042860957,
+        "delta_E_ab_protanopia": 90.10823841437373,
+        "delta_E_ab_deuteranopia": 99.61569198137911,
+        "delta_E_ab_tritanopia_model": 60.329757950833454
+      },
+      {
+        "a": "grey_navy",
+        "b": "white",
+        "delta_L_star": 57.63574246584482,
+        "delta_E_ab_normal": 59.43055460077516,
+        "delta_E_ab_protanopia": 58.922248436990515,
+        "delta_E_ab_deuteranopia": 59.386204039061504,
+        "delta_E_ab_tritanopia_model": 57.6066866889579
+      },
+      {
+        "a": "grey_navy",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 49.32951350612628,
+        "delta_E_ab_normal": 50.62850234195232,
+        "delta_E_ab_protanopia": 50.21784936918667,
+        "delta_E_ab_deuteranopia": 50.609041519699815,
+        "delta_E_ab_tritanopia_model": 49.297364471219815
+      },
+      {
+        "a": "grey_navy",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 50.621239735875584,
+        "delta_E_ab_normal": 50.95592762355901,
+        "delta_E_ab_protanopia": 50.786048384953745,
+        "delta_E_ab_deuteranopia": 50.94179612027741,
+        "delta_E_ab_tritanopia_model": 50.558860730893294
+      },
+      {
+        "a": "white",
+        "b": "linear_nearest_signature_tie_fill",
+        "delta_L_star": 8.306228959718538,
+        "delta_E_ab_normal": 8.86668788503612,
+        "delta_E_ab_protanopia": 8.77184608061262,
+        "delta_E_ab_deuteranopia": 8.835049703575299,
+        "delta_E_ab_tritanopia_model": 8.313085764122937
+      },
+      {
+        "a": "white",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 7.014502729969237,
+        "delta_E_ab_normal": 11.191884794883311,
+        "delta_E_ab_protanopia": 10.863045974379949,
+        "delta_E_ab_deuteranopia": 10.992180182067198,
+        "delta_E_ab_tritanopia_model": 7.492429931246195
+      },
+      {
+        "a": "linear_nearest_signature_tie_fill",
+        "b": "nonlinear_one_sparse_tie_fill",
+        "delta_L_star": 1.291726229749301,
+        "delta_E_ab_normal": 5.768845059854501,
+        "delta_E_ab_protanopia": 5.6679317088754,
+        "delta_E_ab_deuteranopia": 5.57333891954687,
+        "delta_E_ab_tritanopia_model": 2.4697687039283225
+      }
+    ]
+  },
+  "alt_text": "Distance-error ECDFs are compared with a uniformly random retained candidate on the Parent pipe graph. exact-reduced (179) → exact-reduced (179) | P = full retained-node pool (P = 178) | sensors = 12-sensor reference layout",
+  "long_description": "Distance-error ECDFs are compared with a uniformly random retained candidate on the Parent pipe graph. Both estimators outperform the chance reference but retain long distance-error tails. truth network: exact-reduced (179); inversion network: exact-reduced (179); candidate pool: full retained-node pool (P = 178); sensors: 12-sensor reference layout; sites states: 9 selected truth sites; 3 states; magnitudes noise: 5/10/20% leaks; pooled over all 6 retained σ levels and repeats; denominator: 1,296 attempted trials per estimator; zero failed winners. Uncertainty: Retained 95% hierarchical percentile bootstrap CI; B = 2,000, seed = 20260802; state → case → (σ, repeat); conditional on the retained sites and states; retained threshold CIs only; ECDF lines and deterministic chance curve have no new confidence band. Evidence status: post-hoc descriptive. 300 m: BattLeDIM true-positive radius (Vrachimis et al., 2022), reference only. 500 m: study-defined Parent pipe-path reporting tolerance. Distances are shortest pipe-path lengths, not Euclidean distances or reduced-network hop counts; failed winners would remain beyond finite thresholds. Reference: https://battledim.ucy.ac.cy/?page_id=144.",
+  "caption_path": "report/sfig02_distance_ecdf.caption.json"
+}

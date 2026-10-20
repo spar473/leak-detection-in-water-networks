@@ -1,0 +1,44 @@
+quantity,scope,value,unit,source_path,note
+total_consumer_demand,state_195,0.25745300000000004,L/s,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"true_magnitude_m3s / magnitude_fraction, constant within state"
+total_consumer_demand,state_34,0.6868460000000001,L/s,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"true_magnitude_m3s / magnitude_fraction, constant within state"
+total_consumer_demand,state_114,1.450452,L/s,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"true_magnitude_m3s / magnitude_fraction, constant within state"
+state_order_by_demand,all,195;34;114,state_id,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,
+leak_magnitude_min,headline_grid_5_10_20pct,0.012872650000000005,L/s,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,
+leak_magnitude_max,headline_grid_5_10_20pct,0.29009039999999997,L/s,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,
+leak_magnitude_min,snr_grid_0.1_to_20pct,0.00025745300000000004,L/s,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,
+leak_magnitude_max,snr_grid_0.1_to_20pct,0.29009039999999997,L/s,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,
+clean_signal_norm_median,headline_magnitudes_all_states,0.6419418071546,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,L2 norm of the noiseless 12-sensor head signal; n_cases=81
+clean_signal_norm_min,headline_magnitudes_all_states,0.011670596891618203,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,L2 norm of the noiseless 12-sensor head signal; n_cases=81
+clean_signal_norm_max,headline_magnitudes_all_states,103.844997121571,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,L2 norm of the noiseless 12-sensor head signal; n_cases=81
+clean_signal_norm_median,headline_magnitudes_state_34,0.8650363358515,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,n_cases=27
+clean_signal_norm_median,headline_magnitudes_state_114,3.4536238429455,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,n_cases=27
+clean_signal_norm_median,headline_magnitudes_state_195,0.1405341393149,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,n_cases=27
+clean_signal_norm_median,all_snr_magnitudes_all_states,0.08069398499620273,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,L2 norm of the noiseless 12-sensor head signal; n_cases=216
+clean_signal_norm_min,all_snr_magnitudes_all_states,0.00022471319844419947,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,L2 norm of the noiseless 12-sensor head signal; n_cases=216
+clean_signal_norm_max,all_snr_magnitudes_all_states,103.844997121571,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,L2 norm of the noiseless 12-sensor head signal; n_cases=216
+clean_signal_norm_median,all_snr_magnitudes_state_34,0.08330012699279246,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,n_cases=72
+clean_signal_norm_median,all_snr_magnitudes_state_114,0.3325725070348,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,n_cases=72
+clean_signal_norm_median,all_snr_magnitudes_state_195,0.013532968777982848,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,n_cases=72
+noise_sigma,sigma_0mm,0.0,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_0mm,0.0,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+noise_sigma,sigma_0.01mm,0.01,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_0.01mm,0.0980665,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+noise_sigma,sigma_0.02mm,0.02,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_0.02mm,0.196133,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+noise_sigma,sigma_0.05mm,0.05,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_0.05mm,0.4903325,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+noise_sigma,sigma_0.1mm,0.1,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_0.1mm,0.980665,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+noise_sigma,sigma_0.2mm,0.2,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_0.2mm,1.96133,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+noise_sigma,sigma_0.5mm,0.5,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_0.5mm,4.903325,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+noise_sigma,sigma_1mm,1.0,mm,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"i.i.d. Gaussian head noise, chosen synthetic"
+noise_sigma_pressure,sigma_1mm,9.80665,Pa,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,"rho*g*sigma with rho=1000 kg/m3, g=9.80665 m/s2 (unit convention)"
+finite_difference_step_epsilon,sensitivity_matrix,1e-05,m3/s,data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/validation_summary.json,"A is materially epsilon-dependent: eps=1e-5 reproduces the checked-in reference matrix to 1.2e-6 relative, while eps=1e-4 and eps=1e-6 differ from it by 56% and 6.3%. A is a finite-difference secant, not a true derivative."
+epsilon_over_smallest_leak,state_195,38.84204107157422,ratio,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,smallest SNR-grid leak = 0.001 x state total
+epsilon_over_smallest_leak,state_34,14.559304414672285,ratio,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,smallest SNR-grid leak = 0.001 x state total
+epsilon_over_smallest_leak,state_114,6.894402572439488,ratio,results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv,smallest SNR-grid leak = 0.001 x state total
+head_convention,all,head at the source boundary PN0000 fixed at 0 as reference,text,data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/validation_summary.json,
+leak_convention,all,a leak is an added positive demand at the candidate's parent node,text,data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/validation_summary.json,
+sign_convention,all,positive - a leak raises head under this reference convention,text,data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/validation_summary.json,
