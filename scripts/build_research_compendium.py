@@ -34,9 +34,6 @@ FULL_RESULT_ROOTS = (
     "results/current/",
     "results/representation/",
     "results/candidate_density/",
-    "results/final/",
-    "results/report_support_20260928/",
-    "results/final_report_figures_",
     "results/workstreams/numerically_verified_topology_prior_replication_v1/",
     "results/workstreams/epanet_",
     "results/workstreams/point_vs_set_estimation_synthesis_figures_v1/",
@@ -46,6 +43,15 @@ FULL_RESULT_ROOTS = (
     "results/next_phase/graph_structured_inverse_v1/",
     "results/next_phase/phase1_publication_figures/",
     "results/next_phase/phase2_publication_figures/",
+)
+
+# Report figure and report-support packages are kept at their repository paths (their
+# manifests and input locks hash those paths) but are presented in the archive beside the
+# other report material, under 03_Reports_Portfolio_and_Figures/Report_Figure_Packages/.
+REPORT_PACKAGE_ROOTS = (
+    "results/final/",
+    "results/final_report_figures_",
+    "results/report_support_20260928/",
 )
 
 SUMMARY_ONLY_RESULT_ROOTS = (
@@ -97,6 +103,11 @@ SUPPORT_NAME_MARKERS = (
     "decision",
     "verification",
 )
+
+# Small text records (failure notes, plans, commit messages) in otherwise unclassified
+# result folders are part of the audit trail and cost almost nothing to keep.
+SMALL_RECORD_SUFFIXES = {".md", ".txt", ".json", ".csv", ".yaml", ".yml"}
+SMALL_RECORD_MAX_BYTES = 1_000_000
 
 
 @dataclass(frozen=True)
@@ -221,6 +232,15 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
             "repository orientation",
         )
 
+    if path.startswith("docs/archive/report_development/"):
+        relative = path.removeprefix("docs/archive/report_development/")
+        return FileDecision(
+            path,
+            f"03_Reports_Portfolio_and_Figures/Report_Development_Archive/{relative}",
+            size_bytes,
+            "report_development",
+            "retained report-development audit or evidence",
+        )
     if path.startswith("docs/reports/"):
         return FileDecision(
             path,
@@ -282,6 +302,14 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
             "input dataset, network model, scenario, or provenance",
         )
 
+    if _starts_with_any(path, REPORT_PACKAGE_ROOTS):
+        return FileDecision(
+            path,
+            "03_Reports_Portfolio_and_Figures/Report_Figure_Packages/" + path.removeprefix("results/"),
+            size_bytes,
+            "report_package",
+            "report figure or report-support package included in full",
+        )
     if path == "results/README.md" or _starts_with_any(path, FULL_RESULT_ROOTS):
         return FileDecision(
             path,
@@ -323,29 +351,20 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
                 "result_summary",
                 "compact result support file",
             )
+        if pure.suffix.lower() in SMALL_RECORD_SUFFIXES and size_bytes <= SMALL_RECORD_MAX_BYTES:
+            return FileDecision(
+                path,
+                _archive_path("06_Experimental_Data_and_Results", path),
+                size_bytes,
+                "result_summary",
+                "small text record retained as part of the audit trail",
+            )
         return FileDecision(
             path,
             None,
             size_bytes,
             "omitted_unclassified_result",
             "non-primary result payload omitted to preserve the Canvas size budget",
-        )
-
-    if path.startswith((".codex_review_midyear/", "_evidence_second_pass/")) or pure.name.startswith("P4P_"):
-        return FileDecision(
-            path,
-            _archive_path("03_Reports_Portfolio_and_Figures/Report_Development_Archive", path),
-            size_bytes,
-            "report_development",
-            "retained report-development audit or evidence",
-        )
-    if pure.name.startswith("P4P-") or path == "STAGE0_INVENTORY.md":
-        return FileDecision(
-            path,
-            _archive_path("02_Project_Records_and_Research/Root_Evidence", path),
-            size_bytes,
-            "project_record",
-            "root evidence or inventory retained for provenance",
         )
 
     return FileDecision(

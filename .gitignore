@@ -180,11 +180,16 @@ results/**/*.db-journal
 **/*archive*/
 **/*archive*/**
 
-# Frozen documentation contracts are the sole archive exception: repository
-# maintenance requires these protocol authorities to stay versioned.
+# Documentation archives that must stay versioned: the frozen protocol
+# authorities (repository maintenance requires them) and the historical
+# report-development and Stage 0 records relocated from the repository root.
 !docs/archive/
 !docs/archive/frozen_validation/
 !docs/archive/frozen_validation/**
+!docs/archive/report_development/
+!docs/archive/report_development/**
+!docs/archive/representation_study/
+!docs/archive/representation_study/**
 *.log
 .mplconfig/
 

@@ -34,6 +34,56 @@ def test_classification_keeps_primary_material_and_summarises_large_workstreams(
     assert compact_report.included
 
 
+def test_small_text_records_in_unclassified_result_folders_are_kept() -> None:
+    # Failure notes and plans are part of the audit trail; omitting them contradicts
+    # the compendium's statement that failed experiments stay visible.
+    for name in ("execution_error.json", "analysis_plan.json", "PROBE_NOTE.md", "commit_message.txt"):
+        decision = MODULE.classify_path(f"results/some_new_review_20261001/{name}", 2_000)
+        assert decision.included, name
+        assert decision.archive_path == f"06_Experimental_Data_and_Results/results/some_new_review_20261001/{name}"
+
+    # Bulky or binary payloads in the same kind of folder are still omitted and ledgered.
+    for path, size in (
+        ("results/some_new_review_20261001/records.csv", 5_000_000),
+        ("results/some_new_review_20261001/arrays.npy", 2_000),
+    ):
+        decision = MODULE.classify_path(path, size)
+        assert not decision.included, path
+        assert decision.category == "omitted_unclassified_result"
+
+
+def test_report_packages_are_presented_with_report_material() -> None:
+    cases = {
+        "results/final/report_figures_pass02_20261013/release/FIGURE_PROVENANCE.md": "final/report_figures_pass02_20261013/",
+        "results/final_report_figures_20261011_stage2_final_v1/manifest.json": "final_report_figures_20261011_stage2_final_v1/",
+        "results/report_support_20260928/tables/snr_support.csv": "report_support_20260928/",
+    }
+    for path, tail in cases.items():
+        decision = MODULE.classify_path(path, 2_000)
+        assert decision.included, path
+        assert decision.category == "report_package"
+        assert decision.archive_path.startswith(f"03_Reports_Portfolio_and_Figures/Report_Figure_Packages/{tail}")
+
+    # Genuine research results stay in section 06.
+    research = MODULE.classify_path("results/representation/e5/summary.csv", 2_000)
+    assert research.archive_path.startswith("06_Experimental_Data_and_Results/results/representation/")
+
+
+def test_relocated_report_development_records_keep_their_archive_section() -> None:
+    decision = MODULE.classify_path(
+        "docs/archive/report_development/source_audits/P4P_S34_SOURCE_AUDIT.md",
+        60_000,
+    )
+    assert decision.category == "report_development"
+    assert decision.archive_path == (
+        "03_Reports_Portfolio_and_Figures/Report_Development_Archive/source_audits/P4P_S34_SOURCE_AUDIT.md"
+    )
+
+    inventory = MODULE.classify_path("docs/archive/representation_study/STAGE0_INVENTORY.md", 33_000)
+    assert inventory.included
+    assert inventory.archive_path.startswith("02_Project_Records_and_Research/docs/archive/")
+
+
 def test_archive_mapping_separates_meeting_records_and_project_administration() -> None:
     decision = MODULE.classify_path(
         "compendium/project-records/meetings/tpil529/P4P-1_meeting-records.pdf",

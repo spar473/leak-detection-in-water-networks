@@ -13,8 +13,8 @@ not create separate student compendium folders.
 
 ## 02_Project_Records_and_Research
 
-Project guides, chronological research log, corrections, meeting/research
-notes preserved in the curated seven-page meeting extract, validation contracts,
+Project guides, chronological research log, corrections, the compiled meeting
+notes and the curated seven-page meeting extract, validation contracts,
 repository-maintenance decisions, archived protocols, closeouts, and source
 audits. Start with:
 
@@ -23,6 +23,9 @@ audits. Start with:
 - `docs/VALIDATION_CONTRACTS.md`
 - `docs/CORRECTIONS.md`
 - `docs/COMPLETE_DOCUMENTATION.md`
+
+The compiled project meeting notes are in `Curated_Records/meetings/joint/`
+with a provenance note and hash.
 
 The supplied 224-page portfolio PDF is intentionally excluded. Its documented
 meeting material is limited to source pages 5-6 and 74-78 and is stored under
@@ -34,6 +37,16 @@ Mid-year report sources and exports, report-support documents, final report
 figure code and outputs, poster/portfolio material, and retained report
 development audits. Generated figures remain paired with their source tables,
 captions, and manifests wherever present.
+
+- `Report_Figure_Packages/` holds the report figure and report-support result
+  packages (`final/`, `final_report_figures_*`, `report_support_20260928/`),
+  included in full. In the repository they sit under `results/`; they are
+  presented here with the other report material, and `FILE_MANIFEST.csv` records
+  each file's original repository path.
+- `Report_Development_Archive/` holds historical report working records (Chapter
+  3 compression plan, section source audits, evidence extracts). Its `README.md`
+  maps the former repository-root paths cited by older provenance records to
+  their current locations.
 
 ## 04_Source_Code_and_Tests
 
@@ -49,8 +62,9 @@ is not a field-calibrated digital twin.
 
 ## 06_Experimental_Data_and_Results
 
-Current, representation, candidate-density, report-support, and final result
-packages are included in full subject to the hard archive budget. For the
+Current, representation, candidate-density, and other primary result packages
+are included in full subject to the hard archive budget; the report figure and
+report-support packages are in section 03. For the
 largest historical workstreams, the archive retains their indexes, manifests,
 protocols, summaries, tables, and figures while omitting bulky duplicate or
 regenerable raw arrays. Every excluded tracked file is listed in

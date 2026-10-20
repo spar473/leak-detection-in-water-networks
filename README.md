@@ -190,11 +190,14 @@ for source commits, conflict decisions, verification, and remaining limitations.
 | `tests/` | Unit, integration, schema, and scientific regression tests |
 | `extensions/localisation/` | Independently packaged compact baseline, Bayesian and active/passive localisation, and L-Town adapter |
 | `report_figures/` | Retained-source final report figure package, input locks, and export QA |
+| `mid-year-report/` | Mid-year report LaTeX source, figures, and exports |
 | `compendium/` | Joint research-compendium guide, Canvas compliance map, meeting records, and submission controls |
 | `data/current/` | Active canonical datasets and sensor-density grid |
 | `results/current/` | Current benchmark and analysis outputs |
 | `results/representation/` | Representation-study results, audit, and candidate paper figures; see `results/README.md` |
 | `results/next_phase/` | Frozen Phase 0-4 evidence packages and retained attempts |
+| `results/final/`, `results/final_report_figures_*`, `results/report_support_20260928/` | Report figure and report-support packages. They stay at these paths because input locks and manifests hash them; see `report_figures/ARCHIVE_PLAN.md` |
+| `docs/archive/report_development/` | Historical report-development records formerly loose at the repository root, with an index from former to current paths |
 | `data/archive/`, `results/archive/` | Historical evidence not used for new claims |
 
 The repository root intentionally contains no Python source files. Only files
@@ -202,7 +205,10 @@ that conventionally or contractually belong at the root remain: this README,
 the small agent-discovery file `AGENTS.md`, Git attributes/ignore rules,
 `pyproject.toml`, and dependency files whose exact paths are used by CI, frozen
 protocols, hashes, or retained result manifests. Detailed maintenance
-instructions live in `docs/REPOSITORY_MAINTENANCE.md`.
+instructions live in `docs/REPOSITORY_MAINTENANCE.md`. Historical report
+working files that used to sit loose at the root now live in
+`docs/archive/report_development/`; older provenance records keep their
+original root-level path strings, which that folder's index resolves.
 
 Retired working files may be kept in ignored local `archive/` folders beside
 their former locations. Previously tracked result evidence remains versioned at
