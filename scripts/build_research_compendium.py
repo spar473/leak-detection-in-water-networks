@@ -192,7 +192,7 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
             f"01_Project_Administration/{relative}",
             size_bytes,
             "project_administration",
-            "Canvas compliance, team record, contribution record, or submission control",
+            "Canvas compliance, team/contribution summary, or submission control",
         )
     if path.startswith("compendium/project-records/"):
         relative = path.removeprefix("compendium/project-records/")
