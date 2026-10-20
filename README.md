@@ -190,6 +190,7 @@ for source commits, conflict decisions, verification, and remaining limitations.
 | `tests/` | Unit, integration, schema, and scientific regression tests |
 | `extensions/localisation/` | Independently packaged compact baseline, Bayesian and active/passive localisation, and L-Town adapter |
 | `report_figures/` | Retained-source final report figure package, input locks, and export QA |
+| `compendium/` | Research-compendium guide, content map, submission controls, and individual student files |
 | `data/current/` | Active canonical datasets and sensor-density grid |
 | `results/current/` | Current benchmark and analysis outputs |
 | `results/representation/` | Representation-study results, audit, and candidate paper figures; see `results/README.md` |
@@ -207,6 +208,22 @@ Retired working files may be kept in ignored local `archive/` folders beside
 their former locations. Previously tracked result evidence remains versioned at
 its established paths when those local archive moves are excluded from a
 publication.
+
+## Research compendium
+
+The repository is larger than the Canvas 2 GB submission limit. The maintained
+builder creates a curated, auditable submission archive without moving or
+renaming the frozen evidence paths used by protocols and manifests:
+
+```bash
+python scripts/build_research_compendium.py
+```
+
+Start with [`compendium/README.md`](compendium/README.md). The build records
+every included file and every omission, checks ZIP integrity and size, rejects
+Git LFS pointers, and requires substantive individual submissions from both
+`tpil529` and `spar473`. The expected final filename is
+`070_tpil529_spar473-Compendium.zip`.
 
 The root dependency files are intentionally not moved. CI and frozen research
 records refer to their exact paths, and several phase packages record their
