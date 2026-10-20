@@ -220,8 +220,9 @@ python scripts/build_research_compendium.py
 ```
 
 Start with [`compendium/README.md`](compendium/README.md). The build records
-every included file and every omission, checks ZIP integrity and size, rejects
-Git LFS pointers, and produces one joint team archive. The expected final filename is
+every included file and every omission, checks ZIP integrity and size, excludes
+Git LFS payloads that cannot fit within Canvas's limit, and produces one joint
+team archive. The expected final filename is
 `070_tpil529_spar473-Compendium.zip`.
 
 The root dependency files are intentionally not moved. CI and frozen research

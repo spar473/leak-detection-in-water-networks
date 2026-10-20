@@ -28,7 +28,6 @@ ARCHIVE_STEM = f"{PROJECT_NUMBER}_{'_'.join(TEAM_USERNAMES)}-Compendium"
 DEFAULT_OUTPUT = f"{ARCHIVE_STEM}.zip"
 CANVAS_HARD_LIMIT_BYTES = 2_000_000_000
 DEFAULT_UNCOMPRESSED_BUDGET_BYTES = 1_800_000_000
-MAX_INCLUDED_LFS_FILE_BYTES = 5_000_000
 FIXED_ZIP_TIMESTAMP = (2026, 10, 20, 0, 0, 0)
 
 FULL_RESULT_ROOTS = (
@@ -397,14 +396,15 @@ def collect_decisions(repo_root: Path, paths: Iterable[str] | None = None) -> li
         declared_size = lfs_pointer_declared_size(source) if path in lfs_paths else None
         effective_size = declared_size if declared_size is not None else source.stat().st_size
         decision = classify_path(path, effective_size)
-        if decision.included and path in lfs_paths and effective_size > MAX_INCLUDED_LFS_FILE_BYTES:
+        if decision.included and path in lfs_paths:
             decision = FileDecision(
                 path,
                 None,
                 effective_size,
-                "omitted_large_lfs_payload",
-                "individual LFS payload exceeds the 5 MB Canvas-compendium cap; "
-                "compact derivatives remain included and the payload is recoverable from Git",
+                "omitted_lfs_payload",
+                "Git LFS payload excluded because the repository's LFS evidence alone exceeds "
+                "the Canvas limit; compact derivatives remain included and the payload is "
+                "recoverable from Git",
             )
         decisions.append(decision)
     return decisions
@@ -452,7 +452,6 @@ def build_archive(
     output_path: Path,
     *,
     uncompressed_budget_bytes: int = DEFAULT_UNCOMPRESSED_BUDGET_BYTES,
-    allow_lfs_pointers: bool = False,
 ) -> Path:
     decisions = collect_decisions(repo_root)
     included = sorted((item for item in decisions if item.included), key=lambda item: item.archive_path or "")
@@ -467,14 +466,6 @@ def build_archive(
         raise RuntimeError(
             f"Selected payload is {total_uncompressed:,} bytes, above the configured "
             f"{uncompressed_budget_bytes:,}-byte uncompressed budget."
-        )
-
-    selected_lfs_pointers = [item.repository_path for item in included if is_lfs_pointer(repo_root / item.repository_path)]
-    if selected_lfs_pointers and not allow_lfs_pointers:
-        preview = ", ".join(selected_lfs_pointers[:5])
-        raise RuntimeError(
-            "Selected Git LFS files are pointer text rather than materialised payloads. "
-            f"Run `git lfs pull` first. Examples: {preview}"
         )
 
     git_context = _git_context(repo_root)
@@ -523,10 +514,10 @@ def build_archive(
         f"- Omitted tracked files: {len(omitted):,}\n"
         f"- Selected uncompressed bytes: {total_uncompressed:,}\n"
         f"- Configured uncompressed budget: {uncompressed_budget_bytes:,}\n"
-        f"- Maximum included individual LFS payload: {MAX_INCLUDED_LFS_FILE_BYTES:,} bytes\n"
+        "- Git LFS payload policy: excluded and recorded in omission ledger\n"
         f"- Canvas hard limit checked after compression: {CANVAS_HARD_LIMIT_BYTES:,} bytes\n"
         "- Submission mode: one joint team compendium; no separate student packages\n"
-        f"- Materialised-LFS override used: {'yes' if allow_lfs_pointers else 'no'}\n\n"
+        "- Git LFS pointer files included: no\n\n"
         "The ZIP is a curated snapshot. Recover omitted tracked evidence from the recorded\n"
         "commit and consult `OMITTED_FILES.csv` for the reason each path was excluded.\n"
     ).encode("utf-8")
@@ -580,11 +571,6 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default=DEFAULT_UNCOMPRESSED_BUDGET_BYTES,
         help="Fail before compression when selected files exceed this many bytes.",
     )
-    parser.add_argument(
-        "--allow-lfs-pointers",
-        action="store_true",
-        help="Preview only: permit Git LFS pointer text in place of payloads.",
-    )
     return parser.parse_args(argv)
 
 
@@ -597,7 +583,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             repo_root,
             output,
             uncompressed_budget_bytes=args.uncompressed_budget_bytes,
-            allow_lfs_pointers=args.allow_lfs_pointers,
         )
     except (RuntimeError, subprocess.CalledProcessError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

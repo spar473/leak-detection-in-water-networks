@@ -80,5 +80,6 @@ their figures.
 The Canvas archive is deliberately curated below 2 GB. Consult
 `00_READ_ME/OMITTED_FILES.csv` for every tracked file not included. Rehydrate
 those files from the Git commit in `00_READ_ME/BUILD_REPORT.md` before attempting
-a full raw-evidence audit. Git LFS must be materialised; LFS pointer text is not
-the underlying scientific payload.
+a full raw-evidence audit. Git LFS payloads are excluded because they total more
+than the complete Canvas allowance; pointer text is never included as a
+substitute for scientific data.
