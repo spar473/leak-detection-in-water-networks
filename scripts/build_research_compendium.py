@@ -28,6 +28,7 @@ ARCHIVE_STEM = f"{PROJECT_NUMBER}_{'_'.join(TEAM_USERNAMES)}-Compendium"
 DEFAULT_OUTPUT = f"{ARCHIVE_STEM}.zip"
 CANVAS_HARD_LIMIT_BYTES = 2_000_000_000
 DEFAULT_UNCOMPRESSED_BUDGET_BYTES = 1_800_000_000
+MAX_INCLUDED_LFS_FILE_BYTES = 5_000_000
 FIXED_ZIP_TIMESTAMP = (2026, 10, 20, 0, 0, 0)
 
 FULL_RESULT_ROOTS = (
@@ -357,13 +358,55 @@ def classify_path(repository_path: str, size_bytes: int) -> FileDecision:
     )
 
 
+def lfs_tracked_files(repo_root: Path, paths: Sequence[str]) -> set[str]:
+    if not paths:
+        return set()
+    request = b"\0".join(path.encode("utf-8") for path in paths) + b"\0"
+    result = subprocess.run(
+        ["git", "check-attr", "-z", "filter", "--stdin"],
+        cwd=repo_root,
+        input=request,
+        check=True,
+        stdout=subprocess.PIPE,
+    ).stdout.split(b"\0")
+    fields = [field.decode("utf-8") for field in result if field]
+    return {
+        fields[index]
+        for index in range(0, len(fields), 3)
+        if index + 2 < len(fields) and fields[index + 2] == "lfs"
+    }
+
+
+def lfs_pointer_declared_size(path: Path) -> int | None:
+    if not is_lfs_pointer(path):
+        return None
+    for line in path.read_text(encoding="ascii").splitlines():
+        if line.startswith("size "):
+            return int(line.removeprefix("size "))
+    raise RuntimeError(f"Malformed Git LFS pointer without a size line: {path}")
+
+
 def collect_decisions(repo_root: Path, paths: Iterable[str] | None = None) -> list[FileDecision]:
+    selected_paths = list(paths) if paths is not None else tracked_files(repo_root)
+    lfs_paths = lfs_tracked_files(repo_root, selected_paths)
     decisions: list[FileDecision] = []
-    for path in paths or tracked_files(repo_root):
+    for path in selected_paths:
         source = repo_root / path
         if not source.is_file():
             continue
-        decisions.append(classify_path(path, source.stat().st_size))
+        declared_size = lfs_pointer_declared_size(source) if path in lfs_paths else None
+        effective_size = declared_size if declared_size is not None else source.stat().st_size
+        decision = classify_path(path, effective_size)
+        if decision.included and path in lfs_paths and effective_size > MAX_INCLUDED_LFS_FILE_BYTES:
+            decision = FileDecision(
+                path,
+                None,
+                effective_size,
+                "omitted_large_lfs_payload",
+                "individual LFS payload exceeds the 5 MB Canvas-compendium cap; "
+                "compact derivatives remain included and the payload is recoverable from Git",
+            )
+        decisions.append(decision)
     return decisions
 
 
@@ -480,6 +523,7 @@ def build_archive(
         f"- Omitted tracked files: {len(omitted):,}\n"
         f"- Selected uncompressed bytes: {total_uncompressed:,}\n"
         f"- Configured uncompressed budget: {uncompressed_budget_bytes:,}\n"
+        f"- Maximum included individual LFS payload: {MAX_INCLUDED_LFS_FILE_BYTES:,} bytes\n"
         f"- Canvas hard limit checked after compression: {CANVAS_HARD_LIMIT_BYTES:,} bytes\n"
         "- Submission mode: one joint team compendium; no separate student packages\n"
         f"- Materialised-LFS override used: {'yes' if allow_lfs_pointers else 'no'}\n\n"

@@ -54,6 +54,28 @@ def _git(repo: Path, *args: str) -> None:
     subprocess.run(["git", *args], cwd=repo, check=True, stdout=subprocess.PIPE)
 
 
+def test_large_lfs_payload_is_omitted_using_pointer_declared_size(tmp_path: Path) -> None:
+    _git(tmp_path, "init")
+    (tmp_path / ".gitattributes").write_text(
+        "data/*.bin filter=lfs diff=lfs merge=lfs -text\n",
+        encoding="utf-8",
+    )
+    payload = tmp_path / "data" / "large.bin"
+    payload.parent.mkdir()
+    payload.write_text(
+        "version https://git-lfs.github.com/spec/v1\n"
+        "oid sha256:0000000000000000000000000000000000000000000000000000000000000000\n"
+        "size 6000000\n",
+        encoding="ascii",
+    )
+    _git(tmp_path, "add", ".")
+
+    decisions = {item.repository_path: item for item in MODULE.collect_decisions(tmp_path)}
+    assert not decisions["data/large.bin"].included
+    assert decisions["data/large.bin"].size_bytes == 6_000_000
+    assert decisions["data/large.bin"].category == "omitted_large_lfs_payload"
+
+
 def test_preview_build_writes_manifest_and_omission_ledger(tmp_path: Path) -> None:
     _git(tmp_path, "init")
     _git(tmp_path, "config", "user.email", "test@example.com")
