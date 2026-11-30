@@ -185,9 +185,11 @@ The repository includes the input data used by the studies:
   (Vrachimis et al., 2022), available from its [Zenodo record](https://zenodo.org/record/6641304)
   under CC BY 4.0.
 
-TODO: confirm Wellington Water's terms of use for the GIS snapshot before
-publication. The MIT licence covers this repository's code and documentation,
-not third-party data.
+The GIS service states its copyright as Wellington Water Ltd and Porirua City
+Council and does not state a reuse licence. The snapshot is included, with
+attribution, so that the network construction can be reproduced; for any other
+use, check the terms with Wellington Water. The MIT licence covers this
+repository's code and documentation, not third-party data.
 
 All pressures, demands, sensors and leaks in the studies are synthetic or
 modelled assumptions on top of this geometry.
@@ -209,18 +211,31 @@ The EPANET follow-up is reported in
 
 ## Authors and contributions
 
-- Sooyoung Park ([`spar473`](https://github.com/spar473))
-- TODO: tpil529's full name ([`tpil529`](https://github.com/tpil529))
+This was a two-person Part IV project in the Department of Engineering Science
+and Biomedical Engineering, University of Auckland.
 
-TODO: describe the split of work between the two authors. The Git history
-records who committed each change.
+- **Sooyoung Park** ([`spar473`](https://github.com/spar473))
+- **Tharun Pillay** ([`tpil529`](https://github.com/tpil529))
+
+The forward hydraulic solver, its EPANET verification, the sensitivity
+construction and the estimator implementations were developed jointly.
+Sooyoung Park designed, ran and analysed the 770-node network, its Exact and
+Map representations, and the network-reduction, candidate-pool, truth-site,
+leak-size, noise and sensor studies. Tharun Pillay investigated multiple leaks,
+unknown leak counts, staged refinement, adaptive shortlisting with graph-based
+inspection zones, and passive and active follow-up tests on the 45-node
+development network, and packaged the implementation in
+[`extensions/localisation/`](extensions/localisation/). Each author wrote a
+separate Part IV report; the Git history records who committed each change.
 
 ## Acknowledgements
 
-TODO: supervisor(s) and any funders.
+The project was supervised by Dr Oliver Maclaren and Dr Ruanui Nicholson
+(University of Auckland), with thanks for their guidance and critical feedback
+throughout the year.
 
-Network geometry: Wellington Water and Porirua City Council, via the Wellington
-Water GIS service. Benchmark network: the L-Town model and data from the
+Network geometry: Wellington Water and Porirua City Council, who make their GIS
+asset data publicly available through the Wellington Water GIS service. Benchmark network: the L-Town model and data from the
 Battle of the Leakage Detection and Isolation Methods (BattLeDIM), Vrachimis
 et al. (2022), [Zenodo](https://zenodo.org/record/6641304), CC BY 4.0. Figures are set in
 [Inter](https://rsms.me/inter/) by Rasmus Andersson.
