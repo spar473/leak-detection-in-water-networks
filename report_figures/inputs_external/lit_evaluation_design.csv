@@ -1,0 +1,12 @@
+citation_key,study_label,case,candidate_set_size,candidate_unit,tested_leak_locations,tested_locations_note,sensors,sensor_note,source_status,locator
+perez2011sensitivity,Pérez et al. (2011),Plaça del Diamant DMA (simulation),1600,nodes,39,one leak per indiscernible node group,8,GA-optimised pressure sensors,Verified (author copy),§4–5 case study
+quevedo2011correlation,Quevedo et al. (2011),Nova Icària DMA (simulation),1996,nodes,1,single reported leak location,15,results also for 3 and 100 sensors,Verified (full text),§4 case study
+perez2014assessment,Pérez et al. (2014; assessment),Nova Icària DMA (simulation),3377,nodes,31,representative leak nodes,7,1–7 pressure sensors added incrementally (+2 inflow meters),Verified (full text),§3 case study; Figs 5–6
+blocher2021priors,Blocher et al. (2021),L-Town areas A/B (benchmark model),690,nodes,12,leak events on specified pipes,30,+ flow at 2 PRVs and pump,Verified (full text),§2.1; §4.1–4.3
+marzola2022comparison,Marzola et al. (2022),L-Town area A (benchmark),765,pipes,26,known leakages in 2-year dataset,29,reduced to 25/20/15/10 in sensor study,Verified (full text),§3 case study; Table 2
+soldevila2016mixed,Soldevila et al. (2016),Hanoi benchmark,31,nodes,31,every node (single leaks),2,,Verified (author copy),§4 case studies
+moser2015reduction,Moser et al. (2015),Lausanne sub-network,265,nodes,265,every node of the non-reduced network (x6 intensities),3,flow meters (not pressure),Verified (full text),§3 scenario generation
+vrachimis2022battledim,Vrachimis et al. (2022) BattLeDIM,L-Town (benchmark),905,pipes,23,19 new + 4 continuing leaks evaluated in 2019,33,+3 flow; 82 AMR,Verified (full text),results table; scoring section
+this_study,This study,Exact network; closed-world pool,9,nodes,9,nine original truth sites,12,,Report Section 4.4,Section 4.4
+this_study,This study,Exact network; full retained-node pool,178,nodes,9,nine original truth sites,12,,Report Section 4.4,Section 4.4
+this_study,This study,Exact network; with newly sampled retained truths,178,nodes,21,nine original + 12 newly sampled retained-node truths,12,,Report Section 4.4,Section 4.4

@@ -266,3 +266,17 @@ Thumbs.db
 !results/additional_report_figures/**/*.png
 !results/additional_report_figures/**/*.svg
 !results/additional_report_figures/**/*.html
+
+# Tool caches
+.ruff_cache/
+
+# Figure package: local QA dependencies and reproducibility-check output
+report_figures/_vendor/
+report_figures/.cache/
+report_figures/repro_check/
+
+# Font files are never committed; figures use system-installed Inter.
+*.ttf
+*.otf
+*.woff
+*.woff2

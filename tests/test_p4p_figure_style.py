@@ -131,6 +131,10 @@ def test_palette_tokens_are_the_declared_hex_values() -> None:
 
 synthesis = pytest.importorskip("visual_reports.create_point_vs_set_synthesis_figures")
 
+from tests.public_snapshot import REGENERATE_POINT_VS_SET, requires_generated  # noqa: E402
+
+needs_synthesis_sources = requires_generated(*synthesis.SOURCES.values(), regenerate=REGENERATE_POINT_VS_SET)
+
 
 def test_spread_labels_separates_crowded_end_labels() -> None:
     values = [88.3, 85.8, 85.7, 32.8, 27.3]
@@ -189,11 +193,13 @@ def test_every_figure_id_built_has_a_metadata_contract() -> None:
         assert entry["claim_boundary"].strip(), f"{figure_id} has no claim boundary"
 
 
+@needs_synthesis_sources
 def test_declared_sources_all_exist_in_the_retained_packages() -> None:
     missing = [str(path) for path in synthesis.SOURCES.values() if not path.exists()]
     assert not missing, f"declared evidence is missing: {missing}"
 
 
+@needs_synthesis_sources
 def test_operating_point_values_come_from_the_retained_curve() -> None:
     """The k=1/3/5/10 table is read, never transcribed."""
     evidence = synthesis.load_evidence()

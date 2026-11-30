@@ -14,10 +14,17 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from visual_reports import final_report_poster as figures
 
+from tests.public_snapshot import REGENERATE_POINT_VS_SET, skip_missing_generated  # noqa: E402
+
 
 @pytest.fixture(scope="module")
 def evidence():
-    return figures.load_evidence_v2()
+    try:
+        return figures.load_evidence_v2()
+    except ValueError as error:
+        if "Missing retained source" not in str(error):
+            raise
+        skip_missing_generated(error, regenerate=REGENERATE_POINT_VS_SET)
 
 
 def test_v1_registry_and_finalise_expectation_remain_independent():

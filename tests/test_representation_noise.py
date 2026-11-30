@@ -5,6 +5,10 @@ from representation_study.config import CONFIG
 from representation_study.gates import GateFailure
 from representation_study.noise import NoiseBank
 
+from tests.public_snapshot import requires_packed_noise_package
+
+pytestmark = requires_packed_noise_package()
+
 
 @pytest.fixture(scope="module")
 def bank():

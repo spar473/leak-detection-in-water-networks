@@ -2,6 +2,8 @@ from representation_study.arms import Case
 from representation_study.estimators import METHODS
 from representation_study.grid import run_grid
 
+from tests.public_snapshot import requires_packed_noise_package
+
 
 def test_completed_case_does_not_touch_probes_or_noise():
     case = Case(195, 195, "PN0399", 0, 0.05, 0)
@@ -13,6 +15,7 @@ def test_completed_case_does_not_touch_probes_or_noise():
     assert rows == []
 
 
+@requires_packed_noise_package()
 def test_hydraulic_results_identical_across_worker_count_and_case_order():
     from concurrent.futures import ProcessPoolExecutor
 

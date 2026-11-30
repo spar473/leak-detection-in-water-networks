@@ -1,0 +1,732 @@
+{
+  "workflow": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_pilot_v1/staging_asset_repair/generator/build_methodology_workflow.py",
+    "sha256": "37a5a7cc5232c8cf6caea06f4bf332669b4b3ad17711d9b15d37800b71367fbc",
+    "register_status": "CAPTURED",
+    "register_checks": []
+  },
+  "nodes": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_nodes.csv",
+    "sha256": "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ],
+      [
+        "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+        "data/network_design/titahi_bay_gloaming_hill/parent/MANIFEST.json"
+      ],
+      [
+        "21fd139ae131bfa8b594caa63298d275f656796d3c0e1856d41caa1c21542d64",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "pipes": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/parent/parent_pipes.csv",
+    "sha256": "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ],
+      [
+        "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ],
+      [
+        "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+        "data/network_design/titahi_bay_gloaming_hill/parent/MANIFEST.json"
+      ],
+      [
+        "c3f8294730190a94aca508c193d94ec25a930473f6cd2686ec9750482433413b",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "exact_nodes": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_nodes.csv",
+    "sha256": "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ],
+      [
+        "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a",
+        "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json"
+      ],
+      [
+        "a2b536555e7acf72d6dffbde335b1d56e9aa03330f1a49d47a7de5abe13ccf0a",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "exact_pipes": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduced_pipes.csv",
+    "sha256": "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7",
+        "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json"
+      ],
+      [
+        "696ae814b0db9d3bb550568332cef601291cb147abd372b617e3e66f29a42fc7",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "map_nodes": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_node_parent_crosswalk.csv",
+    "sha256": "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ],
+      [
+        "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "f91c4b449332fcf1f8c75a5cbdeffa60e19e1a843a64ac0c1d8c1d3af52669c5",
+        "data/network_design/titahi_bay_gloaming_hill/map_reduced/MANIFEST.json"
+      ]
+    ]
+  },
+  "map_paths": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/map_reduced_edge_parent_paths.csv",
+    "sha256": "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ],
+      [
+        "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "6f094a3bd68437f5279ce939ea3ac47a22088f84018d6db84a645bed33e4870a",
+        "data/network_design/titahi_bay_gloaming_hill/map_reduced/MANIFEST.json"
+      ]
+    ]
+  },
+  "sensors": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/sensor_nodes.csv",
+    "sha256": "c8c68f4a8ac93ef4ad631d19b77b98152ed4d2eedfe9ef06002f685dad394e86",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "c8c68f4a8ac93ef4ad631d19b77b98152ed4d2eedfe9ef06002f685dad394e86",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "c8c68f4a8ac93ef4ad631d19b77b98152ed4d2eedfe9ef06002f685dad394e86",
+        "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json"
+      ],
+      [
+        "c8c68f4a8ac93ef4ad631d19b77b98152ed4d2eedfe9ef06002f685dad394e86",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "truths": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/leak_candidate_records.csv",
+    "sha256": "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb",
+        "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json"
+      ],
+      [
+        "093e2dde62ebeaa044424490686d0faf0e07d477c91c0f0fa6b971e1f57e8dcb",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "matrix": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/A_parent_reference_state.csv",
+    "sha256": "c81e42d0eb0d05f1727c951945e31cf361259e49c960369835bb361eed60636f",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "c81e42d0eb0d05f1727c951945e31cf361259e49c960369835bb361eed60636f",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "c81e42d0eb0d05f1727c951945e31cf361259e49c960369835bb361eed60636f",
+        "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/MANIFEST.json"
+      ]
+    ]
+  },
+  "columns": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/candidate_columns.csv",
+    "sha256": "b64e01d2dae2879f3ba3928f9c5a388498eef941fb5592695f1cfd9686908e66",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "b64e01d2dae2879f3ba3928f9c5a388498eef941fb5592695f1cfd9686908e66",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "b64e01d2dae2879f3ba3928f9c5a388498eef941fb5592695f1cfd9686908e66",
+        "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/MANIFEST.json"
+      ]
+    ]
+  },
+  "sensor_rows": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/sensor_rows.csv",
+    "sha256": "aa666451c5ff328547cb5407e8340b58a8f73af439ed1aa4ee608c6ac80f2c2c",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "aa666451c5ff328547cb5407e8340b58a8f73af439ed1aa4ee608c6ac80f2c2c",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "aa666451c5ff328547cb5407e8340b58a8f73af439ed1aa4ee608c6ac80f2c2c",
+        "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/MANIFEST.json"
+      ]
+    ]
+  },
+  "states": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/state_index.csv",
+    "sha256": "23ced5a4833e1fc921fdd877ff7213ad45024f3ce53e8e1a2e128130396b5312",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "23ced5a4833e1fc921fdd877ff7213ad45024f3ce53e8e1a2e128130396b5312",
+        "results/final/report_figures_pass02_20261013/release/source_manifest.json"
+      ],
+      [
+        "23ced5a4833e1fc921fdd877ff7213ad45024f3ce53e8e1a2e128130396b5312",
+        "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/MANIFEST.json"
+      ]
+    ]
+  },
+  "fidelity": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/source/fig02_exactness_and_cost.csv",
+    "sha256": "5183554f003d587c8d18ce8807b5d4332f2e882b9a7f1bfa212a881ece4f7aee",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "5183554f003d587c8d18ce8807b5d4332f2e882b9a7f1bfa212a881ece4f7aee",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "discharge": {
+    "path": "results/additional_report_figures/final_report_figures_20261010_a4/source/fig07_magnitude_error.csv",
+    "sha256": "dab1b8b4ded62c3678b6fe76dbc75fd40a67e4a01be9fef4061fcc9e61c1ace0",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "dab1b8b4ded62c3678b6fe76dbc75fd40a67e4a01be9fef4061fcc9e61c1ace0",
+        "results\\final_report_figures_20261010_a4\\generator\\build_manifest.json"
+      ]
+    ]
+  },
+  "magnitude": {
+    "path": "results/additional_report_figures/report_support_20260928/tables/magnitude_tables.csv",
+    "sha256": "405a3dc7f94da6cc7cecd04fb29350a44893418a0275b57a73429c5881e697c8",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "405a3dc7f94da6cc7cecd04fb29350a44893418a0275b57a73429c5881e697c8",
+        "results/additional_report_figures/report_support_20260928/manifest.json"
+      ]
+    ]
+  },
+  "groups": {
+    "path": "results/additional_report_figures/final_report_figures_20261010_a4/source/fig04_accuracy_by_truth_group.csv",
+    "sha256": "cfa5ca7a68bc6b10a8c417e09a370c4cd40b5525f1352042ce108ade7f7c946c",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "cfa5ca7a68bc6b10a8c417e09a370c4cd40b5525f1352042ce108ade7f7c946c",
+        "results\\final_report_figures_20261010_a4\\generator\\build_manifest.json"
+      ]
+    ]
+  },
+  "pool": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/source/fig05_candidate_density.csv",
+    "sha256": "ffb73dffbd89623e3273eed6b70c97f845fa5375f740d6242bf766e4a1f6df23",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "ffb73dffbd89623e3273eed6b70c97f845fa5375f740d6242bf766e4a1f6df23",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "contrast": {
+    "path": "results/candidate_density/candidate_density_20260921/06_tables/primary_claim.json",
+    "sha256": "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "630a7be2658142dc61f72f829075463fd82adb1a6c5ec32f302cd27b597186fa",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "snr": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/source/fig08_snr_accuracy.csv",
+    "sha256": "5b7e3363c978305c7a6fa8a787c69042b7d296b1fa4e8fe9e36c870e594b1968",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "5b7e3363c978305c7a6fa8a787c69042b7d296b1fa4e8fe9e36c870e594b1968",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "support": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/source/snr_support.csv",
+    "sha256": "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "966617d23e2f55c7225af77125da6408244cc7e7f8d6a0d8f75dc37bfe273284",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "attractor": {
+    "path": "results/additional_report_figures/report_support_20260928/tables/sensor_attractor.csv",
+    "sha256": "1c12c7139300e8be83444b43e94d53edf639ee56e89fd0af79ae9adad488c91b",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "1c12c7139300e8be83444b43e94d53edf639ee56e89fd0af79ae9adad488c91b",
+        "results/additional_report_figures/report_support_20260928/manifest.json"
+      ]
+    ]
+  },
+  "subsets": {
+    "path": "results/additional_report_figures/final_report_figures_20261010_a4/source/fig09_sensor_count.csv",
+    "sha256": "b1b6efa57205206e026a307c55b144595928152bd6e2386961bbcbd15388d7d9",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "b1b6efa57205206e026a307c55b144595928152bd6e2386961bbcbd15388d7d9",
+        "results\\final_report_figures_20261010_a4\\generator\\build_manifest.json"
+      ]
+    ]
+  },
+  "sensor_mechanism": {
+    "path": "results/additional_report_figures/report_support_20260928/tables/sensor_count_mechanism.csv",
+    "sha256": "71a14234ce6c7eae924ecbbccdb3f0db9d7b562fbafae14965a02cbef1066af3",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "71a14234ce6c7eae924ecbbccdb3f0db9d7b562fbafae14965a02cbef1066af3",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ],
+      [
+        "71a14234ce6c7eae924ecbbccdb3f0db9d7b562fbafae14965a02cbef1066af3",
+        "results/additional_report_figures/report_support_20260928/manifest.json"
+      ]
+    ]
+  },
+  "sensor_summary": {
+    "path": "results/candidate_density/sensor_count_20260926/summary.csv",
+    "sha256": "5f58ba2cf7a9b1bc746d769f3095846652d6b8f2bb11ff00fb3af2967ec7cc23",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "5f58ba2cf7a9b1bc746d769f3095846652d6b8f2bb11ff00fb3af2967ec7cc23",
+        "results\\candidate_density\\sensor_count_20260926\\manifest.json"
+      ]
+    ]
+  },
+  "sensor_claims": {
+    "path": "results/candidate_density/candidate_density_wrapup_20260926_completion/proposed_claim_rows.csv",
+    "sha256": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e",
+        "results/candidate_density/candidate_density_review_20260926_v2/manifest.json authorised_existing_file_change.after_sha256"
+      ]
+    ],
+    "correction_history": {
+      "before_sha256": "37963817acb7e75e80d1674ca73f201a5935d6a814811adc6fe649dc85e07a81",
+      "before_snapshot": "results/candidate_density/candidate_density_review_20260926_v2/proposed_claim_rows_before_review.csv",
+      "after_sha256": "57c1ec891d1a01bd096a8bee1a07f706f44b7ac9620b5c8fe89510b1aa8fc73e"
+    }
+  },
+  "coverage": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/source/fig06_coverage_burden.csv",
+    "sha256": "c434bbd177a67b36d55267138e911206bd9c779a7c1e297d1d56be1fa7dc27f9",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "c434bbd177a67b36d55267138e911206bd9c779a7c1e297d1d56be1fa7dc27f9",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "authority_0": {
+    "path": "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json",
+    "sha256": "9e8fd5ae99c0e87d4485b3f5af557e5429cc54fb93b05d52a3a45924e7ec3475",
+    "register_status": "CAPTURED"
+  },
+  "authority_1": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json",
+    "sha256": "5008c636d12fc20614f8f8928f331cc105fa43c63237ddc13ec7571b2e696c2b",
+    "register_status": "CAPTURED"
+  },
+  "authority_2": {
+    "path": "results/final/report_figures_pass02_20261013/release/source_manifest.json",
+    "sha256": "032058a7767d427d55644a37c796707abe22b967b2c8b2407d63a3f38664c934",
+    "register_status": "CAPTURED"
+  },
+  "authority_3": {
+    "path": "results/additional_report_figures/report_support_20260928/manifest.json",
+    "sha256": "19f639306e392a8e60dd78c281a63e606fd1cb62b6e582b24c8ba8a128c1d303",
+    "register_status": "CAPTURED"
+  },
+  "authority_4": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/parent/MANIFEST.json",
+    "sha256": "4b0d01861c0f2bed10e828088a14372882a4629a8be0f247a530e53547248e50",
+    "register_status": "CAPTURED"
+  },
+  "authority_5": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json",
+    "sha256": "cd485d90ec6f8ed8b1caa284e841756fc5eb4479a9769c8c210130d9b9666aa9",
+    "register_status": "CAPTURED"
+  },
+  "authority_6": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/map_reduced/MANIFEST.json",
+    "sha256": "daa5e334b4a27e1550e93584157adbd2d6a205c2aa9213f21e478ffbbb79fc52",
+    "register_status": "CAPTURED"
+  },
+  "authority_7": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/sensitivity_validation/MANIFEST.json",
+    "sha256": "429f2254bf366e2d25a185b4e892d7281147469fd297922bf69245248ef00a8d",
+    "register_status": "CAPTURED"
+  },
+  "p9_metrics": {
+    "path": "results/representation/execution_20260912/metrics/metrics_by_noise.csv",
+    "sha256": "69997cc84c36a3b9c9ee3f88795ed3195435e6bed2c6c872794bd50460e4cc7b",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9c5b689ae9e13ac4953b999ea0f17106ce6be0422895ef8983fcf17c8689b249",
+        "results/representation/execution_20260912/metrics/metrics_manifest.json"
+      ]
+    ],
+    "sha256_crlf_checkout": "9c5b689ae9e13ac4953b999ea0f17106ce6be0422895ef8983fcf17c8689b249",
+    "note": "Originally locked from a CRLF checkout; content is identical, committed bytes use LF."
+  },
+  "p9_authority": {
+    "path": "results/representation/execution_20260912/metrics/metrics_manifest.json",
+    "sha256": "d315839e17bb0d97f689ad03e087d8ab4d9fa6b916fb73c019cac5a8aa94b7ff",
+    "register_status": "CAPTURED",
+    "sha256_crlf_checkout": "a1e81caf6964dee2b085c3b256e1204ed8a080b179bd12e1b73e8098b16d389d",
+    "note": "Originally locked from a CRLF checkout; content is identical, committed bytes use LF."
+  },
+  "workflow_reference": {
+    "path": "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/integration/source_snapshot/final_report_figures_20261010_a4/figures/methodology_workflow_v5.svg",
+    "sha256": "b38737eb04bbff690165ca12cff5fc52131773171734424f1e2992e1da5983c2",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "b38737eb04bbff690165ca12cff5fc52131773171734424f1e2992e1da5983c2",
+        "results/additional_report_figures/final_report_figures_20261011_stage2_final_v1/manifest.json"
+      ]
+    ]
+  },
+  "sensor_claims_authority": {
+    "path": "results/candidate_density/candidate_density_review_20260926_v2/manifest.json",
+    "sha256": "a39fc9a9dfd6d3ea32def2a3b69d8975cfeb06c9e20b77c0dff021170807ad13",
+    "register_status": "CAPTURED"
+  },
+  "signature_tensor": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/A_pool178.npy",
+    "sha256": "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\g0_summary.json tensor_sha256"
+      ],
+      [
+        "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ],
+      [
+        "28bd19c11bbfe0dd60d7818a66a5356243374ef64a524cb9430165ef0a6aaf4b",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "signature_states": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/state_index.csv",
+    "sha256": "9237bf5a26904249fad20348c8f732c81fbea0100b67ceda5bcc7886994e8c54",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9237bf5a26904249fad20348c8f732c81fbea0100b67ceda5bcc7886994e8c54",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ],
+      [
+        "9237bf5a26904249fad20348c8f732c81fbea0100b67ceda5bcc7886994e8c54",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "signature_columns": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/candidate_columns.csv",
+    "sha256": "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ],
+      [
+        "da741e25f2d285688397c8fa05031ae77b6510823eac61962eda03a8ed1b0d11",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "signature_sensors": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensor_rows.csv",
+    "sha256": "9032bbfc1fe26f9a63a893b97eff32fb628416263b83e03504272252beec37c7",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9032bbfc1fe26f9a63a893b97eff32fb628416263b83e03504272252beec37c7",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ],
+      [
+        "9032bbfc1fe26f9a63a893b97eff32fb628416263b83e03504272252beec37c7",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "signature_diagnostics": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/sensitivity_diagnostics.csv",
+    "sha256": "5f6324bbcafe3117ed82e83cc5b63f6628bc487f91ee46e94df2021e37f6195f",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "5f6324bbcafe3117ed82e83cc5b63f6628bc487f91ee46e94df2021e37f6195f",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_gate": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/g0_summary.json",
+    "sha256": "9e5311ef9417296b507c2e3e30c5fcea4c999970dfef8cbda0ecc30386a722a3",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "9e5311ef9417296b507c2e3e30c5fcea4c999970dfef8cbda0ecc30386a722a3",
+        "results\\candidate_density\\candidate_density_20260921\\01_sensitivity_pool178\\manifest.json output_sha256"
+      ]
+    ]
+  },
+  "signature_manifest": {
+    "path": "results/candidate_density/candidate_density_20260921/01_sensitivity_pool178/manifest.json",
+    "sha256": "c3808f3009225c905453732d5f3e020d59bd23265fc72cf0837538e8ea86648a",
+    "register_status": "CAPTURED",
+    "register_checks": []
+  },
+  "reduction_operations": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/exact_reduction_operations.json",
+    "sha256": "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63",
+        "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json#/files/exact_reduction_operations.json"
+      ],
+      [
+        "eaba7ade812d01b9200f30cbee4d713ca8fca60f1bf3f0803ad530278be6be63",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ]
+    ]
+  },
+  "reduction_statistics": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/exact_reduced/reduction_statistics.json",
+    "sha256": "90a16563f001bec47b0ed97ffd34891b8ba2c87342bf8f2de1636e114dde66f8",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "90a16563f001bec47b0ed97ffd34891b8ba2c87342bf8f2de1636e114dde66f8",
+        "data/network_design/titahi_bay_gloaming_hill/exact_reduced/MANIFEST.json#/files/reduction_statistics.json"
+      ],
+      [
+        "90a16563f001bec47b0ed97ffd34891b8ba2c87342bf8f2de1636e114dde66f8",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ]
+    ]
+  },
+  "reduction_curve": {
+    "path": "results/representation/e5_20260915/figures/tables/head_error_curve.csv",
+    "sha256": "6eadb7d8eac076c4fc78460bc5bafb11b35eb8feb6396c987703d76cc36c17ba",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ]
+    ],
+    "sha256_crlf_checkout": "0dc79cdf18fd63c9910352bfca5c44e07fdabe30be919ca90205618a43961cee",
+    "note": "Originally locked from a CRLF checkout; content is identical, committed bytes use LF."
+  },
+  "reduction_gate": {
+    "path": "results/representation/e5_20260915/e5_forward_map_gate.json",
+    "sha256": "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "b4f09c216a2192b5c0a52de2b16dda89e6bb1e5b2e434b79487539c488819353",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ]
+    ]
+  },
+  "hydraulic_summary": {
+    "path": "data/network_design/titahi_bay_gloaming_hill/hydraulic_comparison/hydraulic_comparison_summary.json",
+    "sha256": "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "7e484af57cdf9004244ca3a082e993f03959ba1e00cc9431ca7514bb7f5d8019",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ]
+    ]
+  },
+  "epanet_heads": {
+    "path": "results/next_phase/external_hydraulic_validation_v1/canonical_node_comparison.csv",
+    "sha256": "2a5a3f5e86b05a3040df225cb973118b0cd3a683f11f3734be570b3c8b4bade7",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "2a5a3f5e86b05a3040df225cb973118b0cd3a683f11f3734be570b3c8b4bade7",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "epanet_pipes": {
+    "path": "results/next_phase/external_hydraulic_validation_v1/canonical_pipe_comparison.csv",
+    "sha256": "2ee4544b51733dcab53d5ed8d18b433eddf9fcc2f4ef7a0df3f184068b5d6a4b",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "2ee4544b51733dcab53d5ed8d18b433eddf9fcc2f4ef7a0df3f184068b5d6a4b",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "epanet_summary": {
+    "path": "results/next_phase/external_hydraulic_validation_v1/validation_summary.json",
+    "sha256": "b7c2d48c62f9821f2f59236fff81b49724ad0deabfb5e40a530a67d6b58e6357",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "b7c2d48c62f9821f2f59236fff81b49724ad0deabfb5e40a530a67d6b58e6357",
+        "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv"
+      ]
+    ]
+  },
+  "epanet_columns": {
+    "path": "results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/full_column_metrics.csv",
+    "sha256": "57d14af0ff6b054a12e294fc6faef581c157520ebfbf4679b9426fac0f6302ee",
+    "register_status": "CAPTURED",
+    "register_checks": []
+  },
+  "epanet_sensitivity_summary": {
+    "path": "results/next_phase/external_hydraulic_validation_v1_leak_sensitivity/validation_summary.json",
+    "sha256": "5e1717e505d8f38112624ef9d91d27abd389f28daaa881e615bacb122db7cf7b",
+    "register_status": "CAPTURED",
+    "register_checks": []
+  },
+  "epanet_inverse": {
+    "path": "results/next_phase/external_hydraulic_validation_v1_inverse/aggregate_localisation.csv",
+    "sha256": "f5d2072894065558c1696d69efd3ff7e6b39c3c013c61e1735656fd206e62de3",
+    "register_status": "CAPTURED",
+    "register_checks": []
+  },
+  "leak_accuracy": {
+    "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/noiseless_accuracy.csv",
+    "sha256": "11957670ac3e1a56507e9c8f296029abe4059a47e71e999f9cf64fd76b91385c",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "11957670ac3e1a56507e9c8f296029abe4059a47e71e999f9cf64fd76b91385c",
+        "results/candidate_density/snr_detectability_20260926_v2/05_analysis/manifest.json#/output_sha256/results/candidate_density/snr_detectability_20260926_v2/05_analysis/noiseless_accuracy.csv"
+      ]
+    ]
+  },
+  "leak_signals": {
+    "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/truth_signatures.json",
+    "sha256": "b8d2d34e67f504bb3ccca43a61360eeda3fd3469ab3f8fd504c5b046311eae49",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "b8d2d34e67f504bb3ccca43a61360eeda3fd3469ab3f8fd504c5b046311eae49",
+        "results/candidate_density/snr_detectability_20260926_v2/05_analysis/manifest.json#/output_sha256/results/candidate_density/snr_detectability_20260926_v2/05_analysis/truth_signatures.json"
+      ]
+    ]
+  },
+  "leak_trials": {
+    "path": "results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv",
+    "sha256": "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f",
+    "register_status": "MATCH",
+    "register_checks": [
+      [
+        "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f",
+        "results/candidate_density/snr_detectability_20260926_v2/05_analysis/manifest.json#/output_sha256/results/candidate_density/snr_detectability_20260926_v2/05_analysis/trial_rows.csv"
+      ],
+      [
+        "593d35c14191216a5e381061edc8de6bec685427cc3dbe2a678c6a02135a5c2f",
+        "results/additional_report_figures/final_report_figures_20261010_a4/generator/build_manifest.json"
+      ]
+    ]
+  },
+  "literature_design": {
+    "path": "report_figures/inputs_external/lit_evaluation_design.csv",
+    "sha256": "4d5541113bbf79e14b826947bfe89dfc814331904c90dd55814b55df1bcd9bb2",
+    "register_status": "CAPTURED",
+    "register_checks": []
+  },
+  "development_authority": {
+    "path": "results/additional_report_figures/final_report_figures_20261007_v1/evidence_sources.csv",
+    "sha256": "0481d95b8e4305b55f05ebc88257452c6bb4798c5a12c34df35ecd76f1df21ba",
+    "register_status": "CAPTURED",
+    "register_checks": []
+  }
+}

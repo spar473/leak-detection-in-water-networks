@@ -14,8 +14,8 @@ def set_research_style() -> None:
     plt.style.use("seaborn-v0_8-whitegrid")
     plt.rcParams.update(
         {
-            "font.family": "serif",
-            "font.serif": ["Times New Roman", "DejaVu Serif", "STIXGeneral"],
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Inter", "DejaVu Sans"],
             "font.size": 11,
             "axes.labelsize": 12,
             "axes.titlesize": 13,

@@ -19,8 +19,16 @@ from scripts.epanet_large_network_closure_v2 import (
     perturb_observation,
     snapshot_v1,
 )
+from tests.public_snapshot import requires_generated
+
+needs_v1_outputs = requires_generated(
+    V1_ROOT / "manifests/output_hashes.json",
+    V1_ROOT / "inverse/case_results.csv",
+    regenerate="scripts/epanet_large_network_closure.py",
+)
 
 
+@needs_v1_outputs
 def test_v1_pilot_values_reproduce_from_retained_evidence(tmp_path: Path) -> None:
     initialise_v2(tmp_path, "pytest")
     result = snapshot_v1(tmp_path)
@@ -66,6 +74,7 @@ def test_candidate_label_permutation_is_detected() -> None:
     assert "true_label_order_mismatch" in issues
 
 
+@needs_v1_outputs
 def test_independent_reconstruction_retained_rankings_are_present() -> None:
     retained = pd.read_csv(V1_ROOT / "inverse/case_results.csv")
     rows = retained[(retained.engine == "epanet_matched") & (retained.method == "nnls") & (retained.scope == "all_node")]

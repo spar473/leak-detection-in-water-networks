@@ -15,11 +15,17 @@ if str(ROOT / "scripts") not in sys.path:
 pytest.importorskip("matplotlib")
 suite = pytest.importorskip("visual_reports.create_e1_e5_cross_study_figures")
 
+from tests.public_snapshot import REGENERATE_POINT_VS_SET, requires_generated  # noqa: E402
 
+needs_sources = requires_generated(*suite.SOURCES.values(), regenerate=REGENERATE_POINT_VS_SET)
+
+
+@needs_sources
 def test_declared_sources_exist() -> None:
     assert all(path.exists() for path in suite.SOURCES.values())
 
 
+@needs_sources
 def test_saved_e3_rows_support_one_percent_without_rerun() -> None:
     tables = suite.build_source_tables(suite.load_sources())
     accuracy = tables["fig01_accuracy_by_noise_source.csv"]
@@ -32,6 +38,7 @@ def test_saved_e3_rows_support_one_percent_without_rerun() -> None:
     assert set(one_percent.loc[one_percent["noise_sd_mm"] > 0, "n_cases"]) == {81}
 
 
+@needs_sources
 def test_cross_study_tables_keep_lineages_separate() -> None:
     tables = suite.build_source_tables(suite.load_sources())
     assert set(tables["fig03_model_fidelity_source.csv"]["n_paired_cases"]) == {3300, 99000}
@@ -41,6 +48,7 @@ def test_cross_study_tables_keep_lineages_separate() -> None:
     assert set(point_set["n_cases"]) == {42840}
 
 
+@needs_sources
 def test_e5_accuracy_is_invariant_and_speedup_is_large() -> None:
     tables = suite.build_source_tables(suite.load_sources())
     e5 = tables["fig05_e5_scaling_source.csv"]
@@ -50,6 +58,7 @@ def test_e5_accuracy_is_invariant_and_speedup_is_large() -> None:
     assert smallest["speedup_vs_770"] == pytest.approx(90.73, rel=0.002)
 
 
+@needs_sources
 def test_cross_dataset_point_set_table_preserves_distinct_designs() -> None:
     tables = suite.build_source_tables(suite.load_sources())
     curve = tables["fig06_cross_dataset_point_set_source.csv"]
@@ -65,6 +74,7 @@ def test_cross_dataset_point_set_table_preserves_distinct_designs() -> None:
     assert set(historical["k"]) == {1, 3}
 
 
+@needs_sources
 def test_packed_top3_is_a_valid_set_extension_of_top1() -> None:
     tables = suite.build_source_tables(suite.load_sources())
     topk = tables["fig07_packed_topk_by_noise_source.csv"]

@@ -1,0 +1,28 @@
+# Conda environment for the verified test run (CPython 3.12, 1 December 2026).
+# Direct dependencies are pinned to the versions that passed the full test
+# suite. CI installs the same core versions with pip; see README "Reproducing".
+name: leak-detection
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.5.1
+      - scipy==1.18.0
+      - pandas==3.0.3
+      - networkx==3.6.1
+      - matplotlib==3.11.0
+      - pillow==12.3.0
+      - scikit-learn==1.9.1
+      - joblib==1.6.0
+      - optuna==5.1.0
+      - requests==2.34.2
+      - seaborn==0.13.2
+      - folium==1.0.0
+      - wntr==1.5.0
+      - notebook==7.6.5
+      - ipython==9.19.1
+      - pytest==8.0.2
+      - ruff==0.15.20
+      - pyright==1.1.411

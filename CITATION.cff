@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "Leak detection in water networks: inverse modelling to estimate leak locations and magnitudes in water distribution networks"
+abstract: >-
+  Code and retained evidence for a Part IV honours project at the University
+  of Auckland. Sparse pressure residuals are inverted through linearised
+  leak-to-sensor sensitivity matrices, with regularised and nonlinear
+  estimators, to localise synthetic leaks and estimate their magnitudes on
+  GIS-informed, uncalibrated network models. The results are controlled
+  synthetic studies, not field validation.
+authors:
+  - given-names: Sooyoung
+    family-names: Park
+    alias: spar473
+    affiliation: University of Auckland
+  # TODO: replace with tpil529's full name once confirmed.
+  - alias: tpil529
+    affiliation: University of Auckland
+repository-code: "https://github.com/spar473/leak-detection-in-water-networks"
+license: MIT
+keywords:
+  - water distribution networks
+  - leak localisation
+  - inverse problems
+  - sensitivity analysis
+  - regularisation
+  - hydraulic modelling

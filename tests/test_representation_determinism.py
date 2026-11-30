@@ -31,6 +31,8 @@ from representation_study.noise import NoiseBank
 from representation_study.probes import exact_probe
 from research_pipeline import nonlinear_estimation as nle
 
+from tests.public_snapshot import requires_packed_noise_package
+
 #: Relative drift in ``q_hat`` allowed from a one-ULP input perturbation.
 DRIFT_TOLERANCE = 1e-6
 
@@ -49,6 +51,7 @@ def _estimate(probe_factory, candidates, matrix, observation, total):
     return float(estimate.fits[winner].q_hat), winner, estimate.total_function_evaluations()
 
 
+@requires_packed_noise_package()
 def test_one_ulp_observation_change_stays_bounded_and_decision_preserving():
     context, noise = study_context(), NoiseBank()
     case = next(c for c in cases(context) if c.case_id == CASE_ID)
@@ -83,6 +86,7 @@ def test_one_ulp_observation_change_stays_bounded_and_decision_preserving():
     assert abs(bumped_q - base_q) / magnitude < DRIFT_TOLERANCE
 
 
+@requires_packed_noise_package()
 def test_repeated_estimation_of_one_cell_is_reproducible_in_process():
     """The estimator is deterministic for *identical* inputs; only last-bit
     input differences perturb it. This separates genuine nondeterminism (which

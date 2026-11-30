@@ -1,7 +1,11 @@
 """User-approved regression: stored predictions and before/after objectives.
 
-The historical CSV has no objectives. The unmodified source at 55987b4 supplies
+The historical CSV has no objectives. The unmodified source at 5117809 supplies
 the objective reference; no historical value is invented or backfilled.
+
+5117809 is the public-history hash of the commit originally recorded as 55987b4
+("Updated results with a variety of noise"). The history was rewritten to remove
+report files before publication; the script content at this commit is unchanged.
 """
 import ast
 import csv
@@ -17,11 +21,19 @@ from research_pipeline.packed_comparison import load_retained_arrays, stable_rng
 from research_pipeline.packed_probes import ExactPackedProbe
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_COMMIT = "55987b46b5157da1d67f124aaa44ffb639ad0435"
+BASE_COMMIT = "51178098d376350d6a7b60f99da234b3a55232ee"
 
 
 @pytest.fixture(scope="module")
 def regression_inputs():
+    available = subprocess.run(
+        ["git", "cat-file", "-e", f"{BASE_COMMIT}^{{commit}}"], cwd=ROOT, capture_output=True, check=False,
+    )
+    if available.returncode != 0:
+        pytest.skip(
+            f"needs commit {BASE_COMMIT[:7]} for the unmodified historical probe source; this checkout "
+            "does not contain it (for example a shallow clone). Clone with full history to run this check."
+        )
     source = subprocess.check_output(
         ["git", "show", f"{BASE_COMMIT}:scripts/benchmarks/run_final_packed_network_comparison.py"],
         cwd=ROOT, text=True, encoding="utf-8",

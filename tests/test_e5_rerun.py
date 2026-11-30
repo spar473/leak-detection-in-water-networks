@@ -12,6 +12,8 @@ from representation_study.config import CONFIG, ROOT
 from representation_study.estimators import linear_priorities, linear_priority_key
 from representation_study.noise import NoiseBank
 
+from tests.public_snapshot import requires_packed_noise_package
+
 
 def test_reported_linear_key_reconstructs_production_priorities():
     case = Case(114, 114, CONFIG.candidate_ids[2], 2, 0.10, 8)
@@ -24,6 +26,7 @@ def test_reported_linear_key_reconstructs_production_priorities():
     assert np.array_equal(actual, expected)
 
 
+@requires_packed_noise_package()
 def test_e5_noise_bank_maps_to_declared_grid():
     bank = NoiseBank()
     report = validate_noise_mapping(bank, study_cases(bank.state_ids))

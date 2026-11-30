@@ -1,0 +1,33 @@
+Exact
+179 nodes
+Map
+45 nodes
+10−18
+10−12
+10−6
+1
+Max. head difference (m)
+2.602 × 10−18
+0.382
+(a)  Difference from Parent
+Separate workload Parent Exact Map
+40 forward solves
+median of 3 runs
+44.739 0.589
+76.0×
+0.242
+184.8×
+Sequential linear
+full sweep; 1,728 trials
+450.065 4.961
+90.7×
+—
+Sequential nonlinear
+one-sparse; mean/trial
+9 clean trials
+1366.008 9.766
+139.9×
+—
+(b)  Wall time (s)
+Parent: 770 nodes
+Ratios: Parent ÷ reduced; — = unmeasured

@@ -1,0 +1,473 @@
+{
+  "integrity": "PASS",
+  "figures": {
+    "f02_methodology_workflow": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 54.999999999991665,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/EMBOBT+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/BKSRIW+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 0
+    },
+    "f03_networks": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/GZGUGU+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/BUBAYH+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/HCNMMY+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 0
+    },
+    "f04_signatures": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 89.99999999999278,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/GEIJTO+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/OYTPPP+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/DCHCPJ+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {
+        "heatmap": true,
+        "sensor_rug": true,
+        "truth_rug": true,
+        "display_policy": true,
+        "state_0_cosine_equivalence": true,
+        "state_1_cosine_equivalence": true,
+        "state_2_cosine_equivalence": true,
+        "censored_cdf_0": true,
+        "censored_cdf_1": true,
+        "pair_0": true,
+        "profiles_0": true,
+        "difference_0": true,
+        "pair_1": true,
+        "profiles_1": true,
+        "difference_1": true
+      },
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 0
+    },
+    "f05_fidelity_cost": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/ERVKXR+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/EVHJQU+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/BZPUBP+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 4
+    },
+    "f06_discharge_error": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/CXLRCU+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/BKGAER+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/NRFJLN+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 988
+    },
+    "f07_candidate_pool": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/GYVORJ+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/CQRBUC+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 1038
+    },
+    "f08_truth_groups": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 118.00000000000779,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/CXKRIB+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/GYZMDP+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/NRFJLN+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 72
+    },
+    "f09_snr_accuracy": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 118.00000000000779,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/EPTHVN+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/HFOHUT+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/DWWNUG+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 136
+    },
+    "f10_sensor_subsets": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/BQKDUW+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/GYZBOD+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/NRFJLN+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 74
+    },
+    "f11_coverage_burden": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/GYVORJ+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/FDHNNK+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/EFGNFB+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {},
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 98
+    },
+    "f12_reduction_sequence": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/DYMXTV+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/DXLEMX+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/HCNMMY+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.0,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "operation_sequence": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 1220
+    },
+    "f13_forward_verification": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/DRLBTV+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/FVATPR+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/DICBVQ+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "head_parity": true,
+        "column_mae": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 0
+    },
+    "f14_leak_size": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 70.00000000000222,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/ETPBAL+Inter-Bold",
+          "embedded": true
+        },
+        {
+          "name": "/DBCBAH+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/EKOUZS+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "accuracy_0": true,
+        "accuracy_1": true,
+        "response_errors_0": true,
+        "response_errors_1": true,
+        "response_errors_2": true,
+        "response_medians": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 0
+    },
+    "f15_lit_evaluation_design": {
+      "status": "OK",
+      "width_mm": 144.00000000001666,
+      "height_mm": 75.0000000000175,
+      "jargon": [],
+      "fonts": [
+        {
+          "name": "/SAYIRM+Inter-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/DWWNUG+Inter-Regular",
+          "embedded": true
+        }
+      ],
+      "fonts_ok": true,
+      "source_points_match": true,
+      "source_errors": [],
+      "min_font_pt": 7.04,
+      "ascii_numeric_minus": [],
+      "signature_checks": {},
+      "retained_data_checks": {
+        "literature_coordinates": true,
+        "sensor_shading": true,
+        "study_coordinates": true
+      },
+      "encoding_ok": true,
+      "raster_images": [],
+      "clipped_text": [],
+      "overlapping_text": [],
+      "points_checked": 0
+    }
+  }
+}
